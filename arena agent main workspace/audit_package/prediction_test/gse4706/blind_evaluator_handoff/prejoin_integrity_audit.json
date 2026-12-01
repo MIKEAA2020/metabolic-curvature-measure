@@ -1,0 +1,19 @@
+{
+  "status": "outcome-free predictor and split integrity checks passed; no GSE4706 outcomes were joined to predictors and no association/prediction was computed", 
+  "panel_rows": 433,
+  "unique_gene_ids": true,
+  "candidate_matches_public_v7_artifact_rowwise": true,
+  "candidate_nonzero_scores": 424,
+  "feature_rows_complete": true,
+  "p0_flux_controls_finite_all_panel_genes": true,
+  "baseline_expression_complete_all_panel_genes": true,
+  "frozen_gene_group_rows": 433,
+  "fold_count": 5,
+  "operon_groups_split_across_folds": false,
+  "regulon_edges_in_panel": 1304,
+  "handoff_archive_contains_no_outcome_data": true,
+  "handoff_files": 23,
+  "analysis_status": "NO outcome-score association or predictive analysis has been run",
+  "exposure_disclosure": "The GEO series matrix and metadata were downloaded during feasibility work and a few raw values were visible on GSM106337; they were not joined to scores or used in prediction. This package omits all outcome data to support a fresh external evaluator." ,
+  "public_score_sha256": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55"
+}

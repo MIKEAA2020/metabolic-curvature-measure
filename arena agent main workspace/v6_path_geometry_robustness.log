@@ -1,0 +1,51 @@
+[polyline_normalized_arclength] solved 10/57
+[polyline_normalized_arclength] solved 20/57
+[polyline_normalized_arclength] solved 30/57
+[polyline_normalized_arclength] solved 40/57
+[polyline_normalized_arclength] solved 50/57
+[polyline_normalized_arclength] solved 57/57
+[polyline_normalized_arclength] r=+0.3954 partial=+0.2692 rho_locked=+0.9999 nonzero=424
+[endpoint_chord] solved 10/57
+[endpoint_chord] solved 20/57
+[endpoint_chord] solved 30/57
+[endpoint_chord] solved 40/57
+[endpoint_chord] solved 50/57
+[endpoint_chord] solved 57/57
+[endpoint_chord] r=+0.4195 partial=+0.3062 rho_locked=+0.9478 nonzero=424
+[rounded_polyline_trim12pct] solved 10/57
+[rounded_polyline_trim12pct] solved 20/57
+[rounded_polyline_trim12pct] solved 30/57
+[rounded_polyline_trim12pct] solved 40/57
+[rounded_polyline_trim12pct] solved 50/57
+[rounded_polyline_trim12pct] solved 57/57
+[rounded_polyline_trim12pct] r=+0.3954 partial=+0.2692 rho_locked=+0.9999 nonzero=424
+{
+  "paths": {
+    "polyline_normalized_arclength": {
+      "pearson": 0.3953508721750254,
+      "partial": 0.2692288984642088,
+      "rho_locked": 0.9999473908092456,
+      "rho_score_flux": 0.9999176647746426
+    },
+    "endpoint_chord": {
+      "pearson": 0.4194751223684108,
+      "partial": 0.30621441923228554,
+      "rho_locked": 0.9477947866760108,
+      "rho_score_flux": 0.9444670750315026
+    },
+    "rounded_polyline_trim12pct": {
+      "pearson": 0.39535087217390824,
+      "partial": 0.2692288984623507,
+      "rho_locked": 0.9999485368075326,
+      "rho_score_flux": 0.9999214053479801
+    },
+    "locked_original_equal_segment_sampling": {
+      "pearson": 0.3953508721713834,
+      "partial": 0.2692288984601196,
+      "rho_locked": 1.0,
+      "rho_score_flux": null
+    }
+  },
+  "base_score_reconstruction_error": 9.84455572616838e-17,
+  "wall_seconds": 752.2432663440704
+}

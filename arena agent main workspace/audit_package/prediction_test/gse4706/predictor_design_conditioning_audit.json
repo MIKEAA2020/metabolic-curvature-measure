@@ -1,0 +1,57 @@
+{
+  "purpose": "predictor-only numerical design diagnostic; no GSE4706 response read",
+  "continuous_scaling": "training-fold mean and population SD (ddof=0); binary nonzero indicator unscaled",
+  "score_transform": "log10(kappa_mu) for nonzero genes, zero otherwise",
+  "folds": [
+    {
+      "heldout_fold": 0,
+      "n_train": 359,
+      "rank_M0": 3,
+      "columns_M0": 3,
+      "condition_number_M0": 1.3021472050652758,
+      "rank_M1": 5,
+      "columns_M1": 5,
+      "condition_number_M1": 15.906835000424765
+    },
+    {
+      "heldout_fold": 1,
+      "n_train": 367,
+      "rank_M0": 3,
+      "columns_M0": 3,
+      "condition_number_M0": 1.2638201054610485,
+      "rank_M1": 5,
+      "columns_M1": 5,
+      "condition_number_M1": 13.98903620034547
+    },
+    {
+      "heldout_fold": 2,
+      "n_train": 331,
+      "rank_M0": 3,
+      "columns_M0": 3,
+      "condition_number_M0": 1.3155713831461053,
+      "rank_M1": 5,
+      "columns_M1": 5,
+      "condition_number_M1": 12.605248263588868
+    },
+    {
+      "heldout_fold": 3,
+      "n_train": 342,
+      "rank_M0": 3,
+      "columns_M0": 3,
+      "condition_number_M0": 1.3910227545500342,
+      "rank_M1": 5,
+      "columns_M1": 5,
+      "condition_number_M1": 15.454054853188637
+    },
+    {
+      "heldout_fold": 4,
+      "n_train": 333,
+      "rank_M0": 3,
+      "columns_M0": 3,
+      "condition_number_M0": 1.3539426775982335,
+      "rank_M1": 5,
+      "columns_M1": 5,
+      "condition_number_M1": 14.167820584794677
+    }
+  ]
+}

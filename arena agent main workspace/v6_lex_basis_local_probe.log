@@ -1,0 +1,98 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+anchor 2 anchor: basis ['cc17e404f6dfaeca', '0fb6520d67679916', '3345d4f6729f9c61'] scipy_err=4.65e-13
+anchor 2 incoming_minus10: basis ['4ab904539c1a4e5a', 'a41efb453218eb7d', '12d8c0932602a15b'] scipy_err=1.78e-12
+anchor 2 incoming_center: basis ['75266f718755695c', '8c79704c61d447b7', '6afb5b264118db2c'] scipy_err=3.22e-12
+anchor 2 incoming_plus10: basis ['cc47fc485faa616a', '7f1fac785ed87617', 'f2ee4cc2ae5438f5'] scipy_err=8.38e-13
+anchor 2 outgoing_minus10: basis ['9ceb2681aa9e7f4a', '14d1856b1e39a39b', '8073a4e764d96986'] scipy_err=1.88e-12
+anchor 2 outgoing_center: basis ['63fc22d27e1febdf', '2680e542b5b9d4bf', 'cbd9a12315bd3beb'] scipy_err=2.83e-12
+anchor 2 outgoing_plus10: basis ['88fb8505d6a8f083', 'dad8f68dc8b03f45', 'f7ac9cc0a78b45f3'] scipy_err=1.41e-12
+anchor 4 anchor: basis ['7ec195cf308c694a', '102f77d6ae0c64d6', 'd51b0a45e071ae20'] scipy_err=4.55e-13
+anchor 4 incoming_minus10: basis ['40ac8953c58b9db0', '1a0bb885e4447e62', 'c3152350e283a2e8'] scipy_err=8.53e-13
+anchor 4 incoming_center: basis ['e720b7c47f3015d4', '24d37f7e4e9839d7', '87c2dee1752d87e2'] scipy_err=6.27e-13
+anchor 4 incoming_plus10: basis ['64839ca95085407d', '48dae7030a6dece4', 'a519f8823062cde3'] scipy_err=7.00e-13
+anchor 4 outgoing_minus10: basis ['8927f1472bf60715', '66645b32abc3f11a', 'fa4eabb9857ccb57'] scipy_err=7.75e-13
+anchor 4 outgoing_center: basis ['a7e5f6186f2bd2cd', '6f38f88503d17058', '66d371dad9429e0d'] scipy_err=1.88e-12
+anchor 4 outgoing_plus10: basis ['ec6fa77ccd8267ba', '0cd710c814ec44c8', 'e30087147fe75379'] scipy_err=1.72e-13
+anchor 5 anchor: basis ['b8c66f66378b1289', '972719903bf8a352', 'bc50523e4a55da4f'] scipy_err=4.17e-13
+anchor 5 incoming_minus10: basis ['f00f7c85677babeb', '1cf0fc09aa78243d', '83ee636cc44e9568'] scipy_err=1.55e-13
+anchor 5 incoming_center: basis ['596b5832932253fc', '6f95537f90bcd0b0', '74c253407aca3079'] scipy_err=1.44e-12
+anchor 5 incoming_plus10: basis ['678f73cf727583d8', '817dc10cffadceb5', '18676ce5a337e37c'] scipy_err=6.39e-13
+anchor 5 outgoing_minus10: basis ['084bb8faa98bc9ca', 'a1b1a2426d9ad7ea', '9d392664bedb223b'] scipy_err=3.28e-13
+anchor 5 outgoing_center: basis ['324e876b7a173165', '7e6facfc1a598c3a', '64445969e9e3d63c'] scipy_err=8.36e-13
+anchor 5 outgoing_plus10: basis ['f1759bd57c92a61a', 'ce1b357671686d58', '840140323f9ab9c6'] scipy_err=6.74e-13
+anchor 6 anchor: basis ['f1b718016c1db79d', '6bff7066f8084d4a', '574d3786413ece5a'] scipy_err=5.37e-13
+anchor 6 incoming_minus10: basis ['1a9f3074efe6144b', '64a4add8632214ad', '7d8e0379731c5490'] scipy_err=6.18e-13
+anchor 6 incoming_center: basis ['69b269fc94b459b3', '5f98aa0bc9fe2988', 'ebb8d53902955fff'] scipy_err=3.14e-13
+anchor 6 incoming_plus10: basis ['1e56d53d286a0a37', 'ca01e1a1a9dc6034', 'e809f53b272b0cab'] scipy_err=4.90e-13
+anchor 6 outgoing_minus10: basis ['64bf85f449de8cc2', '2b53de8fd8a0af15', '8fe5adb39a986b7c'] scipy_err=4.80e-13
+anchor 6 outgoing_center: basis ['397bc1cb91deeff9', 'b6950db7da94a92e', '68f4de3fdd1a71d8'] scipy_err=1.07e-12
+anchor 6 outgoing_plus10: basis ['18db456f8a99721d', '1ae0cfe861bec290', '8465235b73a77442'] scipy_err=9.56e-13
+{
+  "description": "Highs 1.16 simplex basis audit at each anchor and six nearby points (four path-side rays and two +/-10-degree perturbations per side) at radius 1e-3. Full certification requires strict basis/optimality margins over a neighborhood; zero reduced costs flag degeneracy and block a strict local certificate.",
+  "solver": "highspy 1.16.0; presolve off; dual simplex; three sequential LPs follow LPEngine formulas",
+  "n_points": 28,
+  "wall_seconds": 173.1802089214325,
+  "summary": [
+    {
+      "anchor_k": 2,
+      "n_points": 7,
+      "n_distinct_basis_signatures_by_stage": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "max_scipy_flux_difference": 3.222699884730673e-12,
+      "degeneracy_counts": {
+        "s1_points_nonbasic_zero_rc": 7,
+        "s2_points_nonbasic_zero_rc": 7,
+        "s3_points_nonbasic_zero_rc": 0
+      }
+    },
+    {
+      "anchor_k": 4,
+      "n_points": 7,
+      "n_distinct_basis_signatures_by_stage": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "max_scipy_flux_difference": 1.8758328224066645e-12,
+      "degeneracy_counts": {
+        "s1_points_nonbasic_zero_rc": 7,
+        "s2_points_nonbasic_zero_rc": 7,
+        "s3_points_nonbasic_zero_rc": 0
+      }
+    },
+    {
+      "anchor_k": 5,
+      "n_points": 7,
+      "n_distinct_basis_signatures_by_stage": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "max_scipy_flux_difference": 1.4355183708403274e-12,
+      "degeneracy_counts": {
+        "s1_points_nonbasic_zero_rc": 7,
+        "s2_points_nonbasic_zero_rc": 7,
+        "s3_points_nonbasic_zero_rc": 0
+      }
+    },
+    {
+      "anchor_k": 6,
+      "n_points": 7,
+      "n_distinct_basis_signatures_by_stage": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "max_scipy_flux_difference": 1.0677986272966677e-12,
+      "degeneracy_counts": {
+        "s1_points_nonbasic_zero_rc": 7,
+        "s2_points_nonbasic_zero_rc": 7,
+        "s3_points_nonbasic_zero_rc": 0
+      }
+    }
+  ]
+}

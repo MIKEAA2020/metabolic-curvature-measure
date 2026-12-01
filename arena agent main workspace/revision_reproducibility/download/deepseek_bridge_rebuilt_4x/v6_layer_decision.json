@@ -1,0 +1,322 @@
+{
+ "experiment": "V6 layer-decision: which curvature layer carries the E24 association (the follow-up audit's direct computation)",
+ "engine": "lex-pFBA (seed 20240901), iJO1366, E22 physiology (identical to V5)",
+ "value_kink_census": {
+  "n_grid_points": 29,
+  "refine": 4,
+  "n_value_kinks_total": 4,
+  "n_anchor_corner_kinks": 4,
+  "n_interior_chamber_kinks": 0,
+  "value_strain_total": 0.4180835073797047,
+  "flux_strain_total": 288.76892298557095,
+  "value_over_flux_mass_ratio": 0.0014478133694483296,
+  "kinks": [
+   {
+    "grid_index": 8,
+    "t": 0.2857142857142857,
+    "t_phys": [
+     3.4,
+     15.0
+    ],
+    "is_anchor_corner": true,
+    "delta_phi_slope": 0.06968058456336079,
+    "flux_L1_slope_jump": 48.12815382957787,
+    "cT_jump": 0.06968058456336079,
+    "coupling_err": 0.0,
+    "n_reactions_in_dual_jump": 134,
+    "dual_uptake_jump": [
+     0.0,
+     0.0
+    ],
+    "dual_jump_L1": 0.5795544815251962,
+    "dual_jump_rxn_ids": [
+     "BIOMASS_Ec_iJO1366_WT_53p95M",
+     "EX_23cump_e",
+     "EX_3ump_e",
+     "EX_LalaDgluMdapDala_e",
+     "EX_csn_e",
+     "EX_dump_e",
+     "EX_duri_e",
+     "EX_fum_e",
+     "EX_hdca_e",
+     "EX_succ_e",
+     "EX_tartr__D_e",
+     "EX_tartr__L_e"
+    ]
+   },
+   {
+    "grid_index": 16,
+    "t": 0.5714285714285714,
+    "t_phys": [
+     2.0,
+     9.0
+    ],
+    "is_anchor_corner": true,
+    "delta_phi_slope": 0.13936116912627472,
+    "flux_L1_slope_jump": 96.25630765859839,
+    "cT_jump": 0.13936116912627472,
+    "coupling_err": 0.0,
+    "n_reactions_in_dual_jump": 0,
+    "dual_uptake_jump": [
+     0.0,
+     0.0
+    ],
+    "dual_jump_L1": 0.0,
+    "dual_jump_rxn_ids": []
+   },
+   {
+    "grid_index": 20,
+    "t": 0.7142857142857142,
+    "t_phys": [
+     1.5,
+     7.0
+    ],
+    "is_anchor_corner": true,
+    "delta_phi_slope": 0.13936116912649427,
+    "flux_L1_slope_jump": 96.25630765875113,
+    "cT_jump": 0.13936116912649427,
+    "coupling_err": 0.0,
+    "n_reactions_in_dual_jump": 46,
+    "dual_uptake_jump": [
+     0.0,
+     0.0
+    ],
+    "dual_jump_L1": 0.2515282769385577,
+    "dual_jump_rxn_ids": [
+     "BIOMASS_Ec_iJO1366_WT_53p95M",
+     "EX_hdca_e",
+     "2AGPEAT160",
+     "2AGPEAT180",
+     "2AGPEAT181",
+     "2AGPGAT120",
+     "2AGPGAT160",
+     "2AGPGAT180",
+     "2AGPGAT181",
+     "AGPAT180",
+     "CFAS180E",
+     "CFAS180G"
+    ]
+   },
+   {
+    "grid_index": 24,
+    "t": 0.8571428571428571,
+    "t_phys": [
+     1.2,
+     5.5
+    ],
+    "is_anchor_corner": true,
+    "delta_phi_slope": 0.0696805845635749,
+    "flux_L1_slope_jump": 48.12815382966667,
+    "cT_jump": 0.0696805845635749,
+    "coupling_err": 0.0,
+    "n_reactions_in_dual_jump": 0,
+    "dual_uptake_jump": [
+     4.163336342344337e-17,
+     0.0
+    ],
+    "dual_jump_L1": 0.0,
+    "dual_jump_rxn_ids": []
+   }
+  ]
+ },
+ "arms": {
+  "A kappa_mu (flux layer, all events)": {
+   "all": {
+    "label": "A kappa_mu (flux layer, all events) [all n]",
+    "n": 424,
+    "pearson_r": 0.3954,
+    "pearson_p": 2.5828973743162846e-17,
+    "spearman_r": 0.4297,
+    "spearman_p": 1.780963552335262e-20,
+    "perm_p_mc": 0.001,
+    "boot_ci95": [
+     0.3187,
+     0.4684
+    ]
+   },
+   "nonzero": {
+    "label": "A kappa_mu (flux layer, all events) [nonzero]",
+    "n": 424,
+    "pearson_r": 0.3954,
+    "pearson_p": 2.5828973743162846e-17,
+    "spearman_r": 0.4297,
+    "spearman_p": 1.780963552335262e-20,
+    "perm_p_mc": 0.001,
+    "boot_ci95": [
+     0.3187,
+     0.4684
+    ]
+   },
+   "n_nonzero": 424,
+   "spearman_raw_full_panel": [
+    0.4138158727211874,
+    2.4205546557806014e-19
+   ]
+  },
+  "B1 kappa_vg (value-gated flux strain)": {
+   "all": {
+    "label": "B1 kappa_vg (value-gated flux strain) [all n]",
+    "n": 424,
+    "pearson_r": 0.3954,
+    "pearson_p": 2.5828973743162846e-17,
+    "spearman_r": 0.4297,
+    "spearman_p": 1.780963552335262e-20,
+    "perm_p_mc": 0.001,
+    "boot_ci95": [
+     0.3187,
+     0.4684
+    ]
+   },
+   "nonzero": {
+    "label": "B1 kappa_vg (value-gated flux strain) [nonzero]",
+    "n": 424,
+    "pearson_r": 0.3954,
+    "pearson_p": 2.5828973743162846e-17,
+    "spearman_r": 0.4297,
+    "spearman_p": 1.780963552335262e-20,
+    "perm_p_mc": 0.001,
+    "boot_ci95": [
+     0.3187,
+     0.4684
+    ]
+   },
+   "n_nonzero": 424,
+   "spearman_raw_full_panel": [
+    0.4138158727211874,
+    2.4205546557806014e-19
+   ]
+  },
+  "B1b kappa_vg interior kinks only": {
+   "all": {
+    "label": "B1b kappa_vg interior kinks only [all n]",
+    "n": 0,
+    "pearson_r": null,
+    "n_note": "degenerate predictor (n<3 or zero variance)"
+   },
+   "nonzero": {
+    "label": "B1b kappa_vg interior kinks only [nonzero]",
+    "n": 0,
+    "pearson_r": null,
+    "n_note": "degenerate predictor (n<3 or zero variance)"
+   },
+   "n_nonzero": 0,
+   "spearman_raw_full_panel": [
+    NaN,
+    NaN
+   ]
+  },
+  "B2 kappa_c (c-attribution)": {
+   "all": {
+    "label": "B2 kappa_c (c-attribution) [all n]",
+    "n": 0,
+    "pearson_r": null,
+    "n_note": "degenerate predictor (n<3 or zero variance)"
+   },
+   "nonzero": {
+    "label": "B2 kappa_c (c-attribution) [nonzero]",
+    "n": 0,
+    "pearson_r": null,
+    "n_note": "degenerate predictor (n<3 or zero variance)"
+   },
+   "n_nonzero": 0,
+   "spearman_raw_full_panel": [
+    NaN,
+    NaN
+   ]
+  },
+  "B3 kappa_dual (shadow-price jump)": {
+   "all": {
+    "label": "B3 kappa_dual (shadow-price jump) [all n]",
+    "n": 48,
+    "pearson_r": -0.1978,
+    "pearson_p": 0.17767441321009858,
+    "spearman_r": -0.098,
+    "spearman_p": 0.5073758678322657,
+    "perm_p_mc": 0.17882,
+    "boot_ci95": [
+     -0.4181,
+     0.0469
+    ]
+   },
+   "nonzero": {
+    "label": "B3 kappa_dual (shadow-price jump) [nonzero]",
+    "n": 48,
+    "pearson_r": -0.1978,
+    "pearson_p": 0.17767441321009858,
+    "spearman_r": -0.098,
+    "spearman_p": 0.5073758678322657,
+    "perm_p_mc": 0.17882,
+    "boot_ci95": [
+     -0.4181,
+     0.0469
+    ]
+   },
+   "n_nonzero": 48,
+   "spearman_raw_full_panel": [
+    -0.10998449354065824,
+    0.02208159245789893
+   ]
+  },
+  "kappa_V_lex (V5 engine control)": {
+   "all": {
+    "label": "kappa_V_lex (V5 engine control) [all n]",
+    "n": 424,
+    "pearson_r": 0.3954,
+    "pearson_p": 2.5828973744316792e-17,
+    "spearman_r": 0.4295,
+    "spearman_p": 1.8489264450228004e-20,
+    "perm_p_mc": 0.001,
+    "boot_ci95": [
+     0.3187,
+     0.4684
+    ]
+   },
+   "nonzero": {
+    "label": "kappa_V_lex (V5 engine control) [nonzero]",
+    "n": 424,
+    "pearson_r": 0.3954,
+    "pearson_p": 2.5828973744316792e-17,
+    "spearman_r": 0.4295,
+    "spearman_p": 1.8489264450228004e-20,
+    "perm_p_mc": 0.001,
+    "boot_ci95": [
+     0.3187,
+     0.4684
+    ]
+   },
+   "n_nonzero": 424,
+   "spearman_raw_full_panel": [
+    0.41354501317536285,
+    2.5674129805186876e-19
+   ]
+  }
+ },
+ "partial_r_given_ref_level": {
+  "A kappa_mu": 0.2692,
+  "B1 kappa_vg": 0.2692,
+  "B3 kappa_dual": -0.1962
+ },
+ "predictor_agreement": {
+  "spearman_kappamu_vs_kappaVE22": [
+   0.9320381878564332,
+   4.021109068398906e-192
+  ],
+  "spearman_kappamu_vs_kappaVlex": [
+   0.999939663843314,
+   0.0
+  ],
+  "spearman_kappamu_vs_kappa_vg": [
+   0.9999999999999999,
+   0.0
+  ],
+  "spearman_kappamu_vs_kappa_dual": [
+   -0.15765656877664766,
+   0.0009956738150606376
+  ]
+ },
+ "layer_decision": {
+  "biomass_reaction_genes": [],
+  "kappa_c_n_nonzero": 0,
+  "note": "kappa_c is structurally degenerate: the sparse FBA objective attributes the value strain to the biomass pseudo-reaction alone, which carries no GPR -- per-gene attribution from the value layer is impossible (Theorem C, sparse-objective corollary)"
+ }
+}

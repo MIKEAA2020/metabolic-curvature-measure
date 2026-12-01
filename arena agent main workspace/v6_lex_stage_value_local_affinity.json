@@ -1,0 +1,177 @@
+{
+  "description": "Least-squares affine checks of the unique optimal values passed between the sequential lexicographic LP stages. Fits use all six incoming/outgoing +/-10-degree ray directions at radii .01, .003, .001. They are sampled local diagnostics, not a dual certificate over a continuum.",
+  "checks": [
+    {
+      "anchor_k": 2,
+      "q_anchor": [
+        3.4,
+        15.0
+      ],
+      "side": "incoming",
+      "n_probe_points": 9,
+      "mu": {
+        "intercept": 0.3253834439874708,
+        "gradient_q_glc": 0.0995436922345975,
+        "gradient_q_o2": -4.403650681142557e-13,
+        "max_abs_residual": 5.162537064506978e-15
+      },
+      "s2": {
+        "intercept": 245.24253875625882,
+        "gradient_q_glc": 68.75450540217074,
+        "gradient_q_o2": -2.5692144425603753e-10,
+        "max_abs_residual": 4.177991286269389e-12
+      }
+    },
+    {
+      "anchor_k": 2,
+      "q_anchor": [
+        3.4,
+        15.0
+      ],
+      "side": "outgoing",
+      "n_probe_points": 9,
+      "mu": {
+        "intercept": 0.3253834439874699,
+        "gradient_q_glc": 0.09954369223413892,
+        "gradient_q_o2": -3.8868178116242214e-13,
+        "max_abs_residual": 1.8318679906315083e-15
+      },
+      "s2": {
+        "intercept": 245.24253875625777,
+        "gradient_q_glc": 68.75450540277393,
+        "gradient_q_o2": -3.7229490291624647e-10,
+        "max_abs_residual": 1.3926637620897964e-12
+      }
+    },
+    {
+      "anchor_k": 4,
+      "q_anchor": [
+        2.0,
+        9.0
+      ],
+      "side": "incoming",
+      "n_probe_points": 9,
+      "mu": {
+        "intercept": 0.18602227486090864,
+        "gradient_q_glc": 0.09954369223366419,
+        "gradient_q_o2": -1.6832622572124888e-13,
+        "max_abs_residual": 2.7478019859472624e-15
+      },
+      "s2": {
+        "intercept": 148.98623119374957,
+        "gradient_q_glc": 68.75450540239748,
+        "gradient_q_o2": -1.72736279697165e-10,
+        "max_abs_residual": 2.3590018827235326e-12
+      }
+    },
+    {
+      "anchor_k": 4,
+      "q_anchor": [
+        2.0,
+        9.0
+      ],
+      "side": "outgoing",
+      "n_probe_points": 9,
+      "mu": {
+        "intercept": 0.18602227486090606,
+        "gradient_q_glc": 0.09954369223262662,
+        "gradient_q_o2": 4.9040895273764876e-14,
+        "max_abs_residual": 6.855627177060342e-15
+      },
+      "s2": {
+        "intercept": 148.9862311937476,
+        "gradient_q_glc": 68.7545054017022,
+        "gradient_q_o2": -6.044858557245817e-11,
+        "max_abs_residual": 5.087485988042317e-12
+      }
+    },
+    {
+      "anchor_k": 5,
+      "q_anchor": [
+        1.5,
+        7.0
+      ],
+      "side": "incoming",
+      "n_probe_points": 9,
+      "mu": {
+        "intercept": 0.1362504287442767,
+        "gradient_q_glc": 0.09954369223283853,
+        "gradient_q_o2": -1.5714627997972258e-14,
+        "max_abs_residual": 6.966649479522857e-15
+      },
+      "s2": {
+        "intercept": 114.608978492852,
+        "gradient_q_glc": 68.75450540160793,
+        "gradient_q_o2": -1.316409133658827e-10,
+        "max_abs_residual": 5.9401372709544376e-12
+      }
+    },
+    {
+      "anchor_k": 5,
+      "q_anchor": [
+        1.5,
+        7.0
+      ],
+      "side": "outgoing",
+      "n_probe_points": 9,
+      "mu": {
+        "intercept": 0.1362504287442764,
+        "gradient_q_glc": 0.09954369223438297,
+        "gradient_q_o2": -7.582291269505221e-14,
+        "max_abs_residual": 4.6351811278100286e-15
+      },
+      "s2": {
+        "intercept": 114.6089784928513,
+        "gradient_q_glc": 68.75450540279401,
+        "gradient_q_o2": -6.733231195342229e-11,
+        "max_abs_residual": 3.169020601490047e-12
+      }
+    },
+    {
+      "anchor_k": 6,
+      "q_anchor": [
+        1.2,
+        5.5
+      ],
+      "side": "incoming",
+      "n_probe_points": 9,
+      "mu": {
+        "intercept": 0.10638732107430088,
+        "gradient_q_glc": 0.09954369223408034,
+        "gradient_q_o2": -4.430140544101727e-13,
+        "max_abs_residual": 2.525757381022231e-15
+      },
+      "s2": {
+        "intercept": 93.98262687231558,
+        "gradient_q_glc": 68.7545054022425,
+        "gradient_q_o2": -3.9789112685530956e-10,
+        "max_abs_residual": 1.5347723092418164e-12
+      }
+    },
+    {
+      "anchor_k": 6,
+      "q_anchor": [
+        1.2,
+        5.5
+      ],
+      "side": "outgoing",
+      "n_probe_points": 9,
+      "mu": {
+        "intercept": 0.10638732107429955,
+        "gradient_q_glc": 0.099543692233673,
+        "gradient_q_o2": 3.036583346631036e-14,
+        "max_abs_residual": 3.969047313034935e-15
+      },
+      "s2": {
+        "intercept": 93.98262687231397,
+        "gradient_q_glc": 68.75450540199773,
+        "gradient_q_o2": 5.314145145736019e-11,
+        "max_abs_residual": 3.410605131648481e-12
+      }
+    }
+  ],
+  "global_max_residuals": {
+    "mu": 6.966649479522857e-15,
+    "s2": 5.9401372709544376e-12
+  }
+}

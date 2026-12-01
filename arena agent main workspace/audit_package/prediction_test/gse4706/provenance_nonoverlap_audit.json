@@ -1,0 +1,152 @@
+{
+  "scope": "Provenance-only investigation. No expression values were used in the overlap assessment. The original analyst downloaded the GSE4706 matrix and a few raw GSM106337 values were visible during feasibility/metadata inspection; no score-outcome join or association/prediction was performed.",
+  "m3d_archive_sha256": "e73088f7b9318dd592a9790683fa1255c0dfc38f7813ff2a744ee2dd73fa976e",
+  "m3d_compendium_chip_records": 907,
+  "m3d_experiment_feature_rows": 10282,
+  "baseline_reference_chips": [
+    "WT_MOPS_glucose_r1",
+    "WT_MOPS_glucose_r2",
+    "WT_MOPS_glucose_r3",
+    "WT_MOPS_glucose_r4",
+    "WT_MOPS_glucose_r5"
+  ],
+  "baseline_metadata_rows": [
+    {
+      "chip_name": "WT_MOPS_glucose_r1",
+      "experiment_name": "WT_MOPS_glucose",
+      "description": "aeration:aerobic, ammonium_chloride:9.5 mM, ammonium_molybdate:2.9e-06 mM, boric_acid:0.0004 mM, calcium_chloride:0.0005 mM, cell_density:0.2 OD600, cobalt_chloride:3e-05 mM, culture_ph:7.2 , culture_temperature:37 Celsius, cupric_sulfate:9.6e-06 mM, experimenter:Allen TE, ferrous_sulfate:0.01 mM, glucose:5.6 mM, growth_phase:log, magnesium_chloride:0.53 mM, manganese(ii)_chloride:8.1e-05 mM, mops:40 mM, note:some of these chips overlap with the Blattner F carbon source foraging; to avoid duplication, they've only been entered here, potassium_phosphate_monobasic:1.3 mM, potassium_sulfate:0.28 mM, rna_prep_type:MasterPure, rna_stop_solution:RNAprotect, sodium_chloride:50 mM, strain:MG1655, structured_metadata:complete, thiamine_hcl:0.3 mM, time_point:0 minutes, tricine:4 mM, zinc_sulfate:9.7e-06 mM"
+    },
+    {
+      "chip_name": "WT_MOPS_glucose_r2",
+      "experiment_name": "WT_MOPS_glucose",
+      "description": "aeration:aerobic, ammonium_chloride:9.5 mM, ammonium_molybdate:2.9e-06 mM, boric_acid:0.0004 mM, calcium_chloride:0.0005 mM, cell_density:0.2 OD600, cobalt_chloride:3e-05 mM, culture_ph:7.2 , culture_temperature:37 Celsius, cupric_sulfate:9.6e-06 mM, experimenter:Allen TE, ferrous_sulfate:0.01 mM, glucose:5.6 mM, growth_phase:log, magnesium_chloride:0.53 mM, manganese(ii)_chloride:8.1e-05 mM, mops:40 mM, note:some of these chips overlap with the Blattner F carbon source foraging; to avoid duplication, they've only been entered here, potassium_phosphate_monobasic:1.3 mM, potassium_sulfate:0.28 mM, rna_prep_type:MasterPure, rna_stop_solution:RNAprotect, sodium_chloride:50 mM, strain:MG1655, structured_metadata:complete, thiamine_hcl:0.3 mM, time_point:0 minutes, tricine:4 mM, zinc_sulfate:9.7e-06 mM"
+    },
+    {
+      "chip_name": "WT_MOPS_glucose_r3",
+      "experiment_name": "WT_MOPS_glucose",
+      "description": "aeration:aerobic, ammonium_chloride:9.5 mM, ammonium_molybdate:2.9e-06 mM, boric_acid:0.0004 mM, calcium_chloride:0.0005 mM, cell_density:0.2 OD600, cobalt_chloride:3e-05 mM, culture_ph:7.2 , culture_temperature:37 Celsius, cupric_sulfate:9.6e-06 mM, experimenter:Allen TE, ferrous_sulfate:0.01 mM, glucose:5.6 mM, growth_phase:log, magnesium_chloride:0.53 mM, manganese(ii)_chloride:8.1e-05 mM, mops:40 mM, note:some of these chips overlap with the Blattner F carbon source foraging; to avoid duplication, they've only been entered here, potassium_phosphate_monobasic:1.3 mM, potassium_sulfate:0.28 mM, rna_prep_type:MasterPure, rna_stop_solution:RNAprotect, sodium_chloride:50 mM, strain:MG1655, structured_metadata:complete, thiamine_hcl:0.3 mM, time_point:0 minutes, tricine:4 mM, zinc_sulfate:9.7e-06 mM"
+    },
+    {
+      "chip_name": "WT_MOPS_glucose_r4",
+      "experiment_name": "WT_MOPS_glucose",
+      "description": "aeration:aerobic, ammonium_chloride:9.5 mM, ammonium_molybdate:2.9e-06 mM, boric_acid:0.0004 mM, calcium_chloride:0.0005 mM, cell_density:0.2 OD600, cobalt_chloride:3e-05 mM, culture_ph:7.2 , culture_temperature:37 Celsius, cupric_sulfate:9.6e-06 mM, experimenter:Allen TE, ferrous_sulfate:0.01 mM, glucose:5.6 mM, growth_phase:log, magnesium_chloride:0.53 mM, manganese(ii)_chloride:8.1e-05 mM, mops:40 mM, note:some of these chips overlap with the Blattner F carbon source foraging; to avoid duplication, they've only been entered here, potassium_phosphate_monobasic:1.3 mM, potassium_sulfate:0.28 mM, rna_prep_type:MasterPure, rna_stop_solution:RNAprotect, sodium_chloride:50 mM, strain:MG1655, structured_metadata:complete, thiamine_hcl:0.3 mM, time_point:0 minutes, tricine:4 mM, zinc_sulfate:9.7e-06 mM"
+    },
+    {
+      "chip_name": "WT_MOPS_glucose_r5",
+      "experiment_name": "WT_MOPS_glucose",
+      "description": "aeration:aerobic, ammonium_chloride:9.5 mM, ammonium_molybdate:2.9e-06 mM, boric_acid:0.0004 mM, calcium_chloride:0.0005 mM, cell_density:0.2 OD600, cobalt_chloride:3e-05 mM, culture_ph:7.2 , culture_temperature:37 Celsius, cupric_sulfate:9.6e-06 mM, experimenter:Allen TE, ferrous_sulfate:0.01 mM, glucose:5.6 mM, growth_phase:log, magnesium_chloride:0.53 mM, manganese(ii)_chloride:8.1e-05 mM, mops:40 mM, note:some of these chips overlap with the Blattner F carbon source foraging; to avoid duplication, they've only been entered here, potassium_phosphate_monobasic:1.3 mM, potassium_sulfate:0.28 mM, rna_prep_type:MasterPure, rna_stop_solution:RNAprotect, sodium_chloride:50 mM, strain:MG1655, structured_metadata:complete, thiamine_hcl:0.3 mM, time_point:0 minutes, tricine:4 mM, zinc_sulfate:9.7e-06 mM"
+    }
+  ],
+  "search_terms": [
+    {
+      "term": "franchini",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "egli",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "glucose-limited",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "glucose limited",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "continuous culture",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "chemostat",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "GSE4706",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "GSM106337",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "GSM106338",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "GSM106339",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "GSM106340",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "GSM106341",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    },
+    {
+      "term": "GSM106342",
+      "experiment_description_rows_hit": 0,
+      "feature_description_rows_hit": 0
+    }
+  ],
+  "interpretation": "No accession/name/source-string matches for GSE4706/Franchini/Egli or glucose-limited continuous culture appear in the M3D descriptive metadata searched. However M3D records are curated chip/experiment labels, not GSM accessions; absence of strings does not establish accession-level or all-source non-overlap. The baseline record also notes potential overlap with Blattner carbon-source-foraging chips, so source provenance must not be overstated.",
+  "GSE4706_GEO_URL": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4706",
+  "GSE4706_metadata_as_fetched": "Public on 2006-04-26; contributors Franchini AG and Egli T; cited paper Microbiology (Reading) 2006;152(Pt 7):2111-2127, PMID 16804185; platform GPL534 MWG E. coli K12 Array; samples GSM106337-GSM106342.",
+  "M3D_description_source": "E_coli_v4_Build_6/E_coli_v4_Build_6.experiment_descriptions and experiment_feature_descriptions within M3D Build 6 archive.",
+  "orthogonal_platform_and_source_evidence": {
+    "m3d_platform": "The M3D methods paper states the compendium contains only single-channel Affymetrix microarrays; E_coli_v4_Build_6 is the 907-chip, 4297-gene compendium used for this baseline.",
+    "gse4706_platform": "GEO identifies GPL534 as the MWG E. coli K12 spotted-oligonucleotide platform. GSE4706 samples are GSM106337\u2013GSM106342 on GPL534; the deposited measurements are two-channel Cy5/Cy3 ratios.",
+    "different_study_provenance": "GEO identifies GSE4706 contributors as Franchini AG and Egli T, published 2006; the five M3D baseline chips are named WT_MOPS_glucose_r1\u2013r5 and their curated record says experimenter Allen TE. The same M3D record caveats that some chips overlap with the Blattner F carbon-source-foraging data, so its precise source is not a clean single-study accession.",
+    "different_condition_records": "M3D baseline record: aerobic MG1655, MOPS 40 mM, approximately 5.55 mM glucose, log phase, OD600 0.2. GSE4706: glucose-excess batch reference at 4 g/L (approximately 22.2 mM) versus 40 h or 500 h glucose-limited continuous culture; GEO sample metadata describes batch control at OD546 approximately 0.4.",
+    "implication": "The same array assay/data records cannot be shared between these two inputs because M3D is single-channel Affymetrix while GSE4706 is two-channel spotted GPL534. The source studies and experimental records also differ. This is strong evidence against dataset-level overlap, including the baseline chips.",
+    "residual_limit": "The M3D archive contains no GSM/BioSample crosswalk for its chip labels. Therefore an unusual reuse of the same biological culture aliquot followed by hybridization on both platforms cannot be ruled out with accession-level certainty. No evidence of such reuse was found; do not claim mathematical proof of aliquot-level independence.",
+    "gse4706_channel_metadata": "All six GSM records specify channel 1 Cy3 as the batch reference and channel 2 Cy5 as the 40 h or 500 h glucose-limited sample; deposited VALUE is log10(Cy5/Cy3), not normalized across arrays. See gse4706_sample_metadata.csv.",
+    "m3d_platform_specificity": "The M3D source paper explicitly says M3D contains only single-channel Affymetrix arrays, using one array design per build. This is stronger than merely noting different accession formats."
+  },
+  "external_source_records": [
+    {
+      "url": "https://academic.oup.com/nar/article/36/suppl_1/D866/2506753",
+      "supports": "M3D Affymetrix compendium and single-channel platform methodology."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL534",
+      "supports": "GPL534 is MWG E. coli K12 spotted oligonucleotide platform."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4706",
+      "supports": "GSE4706 design, Franchini/Egli provenance, sample accessions, 40/500-hour culture contrasts, GPL534."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM106337",
+      "supports": "40-hour sample metadata and two-channel ratio context."
+    },
+    {
+      "url": "https://journals.asm.org/doi/10.1128/jb.185.21.6392-6399.2003",
+      "supports": "Allen TE et al. 2003 study associated with the M3D experimenter label; exact sample crosswalk not available."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17932051/",
+      "supports": "M3D methods: only single-channel Affymetrix microarrays in the compendium."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16804185/",
+      "supports": "Franchini/Egli 2006 GSE4706 publication and glucose-limited continuous-culture design."
+    }
+  ],
+  "overall_assessment": "No evidence of direct assay/data overlap; platform and source-study evidence strongly support non-overlap of the GSE4706 dataset from M3D, including the baseline chips. Accession-level proof against an unusual re-hybridization of the same biological aliquot is unavailable."
+}

@@ -1,0 +1,566 @@
+{
+  "title": "E25/E27 outcome-table reanalysis with V6 locked kappa_mu",
+  "source_commit": "9085e1c57ce50915765e42c989642e3331471c5c",
+  "performed": "2026-12-01",
+  "method": "Join V6 locked predictor to deposited E25/E27 gene-level outcome tables; log10(kappa_mu); Pearson/Spearman and nominal analytic p-values; percentile bootstrap resampling genes as rows (20,000 draws, seed 20261201).",
+  "limitations": [
+    "Outcomes inherited from deposited artifacts; E25/E27 raw-processing scripts not rerun.",
+    "Bootstrap and nominal p-values treat genes as independent/exchangeable; no operon/regulon/pathway clustering.",
+    "E25 max-over-condition outcomes are descriptive transfer summaries and inherit selection over conditions.",
+    "No causal or equivalence interpretation."
+  ],
+  "join_counts": {
+    "E25_rows": 433,
+    "E25_nonzero_mu": 424,
+    "E27_rows": 433,
+    "E27_nonzero_mu": 424
+  },
+  "arms": [
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D array switch glycerol (absolute response)",
+      "n": 424,
+      "pearson_r": 0.1948929679420072,
+      "pearson_p_nominal": 5.3439851002494304e-05,
+      "spearman_rho": 0.2398138430523659,
+      "spearman_p_nominal": 5.835330592926312e-07,
+      "row_bootstrap_ci95": [
+        0.09891694040247379,
+        0.2867038881840273
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D array switch glycerol (absolute response)",
+      "n": 433,
+      "pearson_r": 0.19101122662271822,
+      "pearson_p_nominal": 6.331950770289301e-05,
+      "spearman_rho": 0.2419086759149884,
+      "spearman_p_nominal": 3.4853504991691106e-07,
+      "row_bootstrap_ci95": [
+        0.10217441262623751,
+        0.2779172729230752
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D array switch acetate (absolute response)",
+      "n": 424,
+      "pearson_r": 0.1663782096975835,
+      "pearson_p_nominal": 0.000582083636504735,
+      "spearman_rho": 0.23891857402193512,
+      "spearman_p_nominal": 6.445227083430892e-07,
+      "row_bootstrap_ci95": [
+        0.07238417626429916,
+        0.2644808481780936
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D array switch acetate (absolute response)",
+      "n": 433,
+      "pearson_r": 0.15815183589072518,
+      "pearson_p_nominal": 0.0009592314484259445,
+      "spearman_rho": 0.227544961202032,
+      "spearman_p_nominal": 1.717402126404076e-06,
+      "row_bootstrap_ci95": [
+        0.06924232705437307,
+        0.249693954592444
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D array switch proline (absolute response)",
+      "n": 424,
+      "pearson_r": 0.17518714867170446,
+      "pearson_p_nominal": 0.00028924678292682304,
+      "spearman_rho": 0.21373786466242778,
+      "spearman_p_nominal": 9.014883027636092e-06,
+      "row_bootstrap_ci95": [
+        0.08640174350437349,
+        0.26146676683438025
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D array switch proline (absolute response)",
+      "n": 433,
+      "pearson_r": 0.16521712049337964,
+      "pearson_p_nominal": 0.0005569472246931007,
+      "spearman_rho": 0.20224488222977485,
+      "spearman_p_nominal": 2.233461073862591e-05,
+      "row_bootstrap_ci95": [
+        0.08342787730059854,
+        0.24517579675988485
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D array switch MAX (absolute response)",
+      "n": 424,
+      "pearson_r": 0.2062978560598684,
+      "pearson_p_nominal": 1.8560892422759892e-05,
+      "spearman_rho": 0.3059955553440985,
+      "spearman_p_nominal": 1.216293707246283e-10,
+      "row_bootstrap_ci95": [
+        0.11345141463985679,
+        0.30175665733875506
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D array switch MAX (absolute response)",
+      "n": 433,
+      "pearson_r": 0.19639611152968303,
+      "pearson_p_nominal": 3.870626619059554e-05,
+      "spearman_rho": 0.29445883738238254,
+      "spearman_p_nominal": 4.1401736179982244e-10,
+      "row_bootstrap_ci95": [
+        0.10993198170552027,
+        0.28536136089222
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D array stress heat shock (absolute response)",
+      "n": 424,
+      "pearson_r": 0.30736093888273064,
+      "pearson_p_nominal": 9.965133525634758e-11,
+      "spearman_rho": 0.3182020795932899,
+      "spearman_p_nominal": 1.973375817048092e-11,
+      "row_bootstrap_ci95": [
+        0.22223745836769976,
+        0.38798433714067976
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D array stress heat shock (absolute response)",
+      "n": 433,
+      "pearson_r": 0.2946799237122078,
+      "pearson_p_nominal": 4.0119885909616193e-10,
+      "spearman_rho": 0.30068036253014946,
+      "spearman_p_nominal": 1.6910578706024522e-10,
+      "row_bootstrap_ci95": [
+        0.20964548522112592,
+        0.37551879794577747
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D array stress acid shock (absolute response)",
+      "n": 424,
+      "pearson_r": 0.3081909868524844,
+      "pearson_p_nominal": 8.823583480607758e-11,
+      "spearman_rho": 0.32093216311157413,
+      "spearman_p_nominal": 1.2988946815820011e-11,
+      "row_bootstrap_ci95": [
+        0.2228181595244861,
+        0.39119211443659135
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D array stress acid shock (absolute response)",
+      "n": 433,
+      "pearson_r": 0.3030297920959625,
+      "pearson_p_nominal": 1.1991628084729871e-10,
+      "spearman_rho": 0.3134971685723042,
+      "spearman_p_nominal": 2.496646400271667e-11,
+      "row_bootstrap_ci95": [
+        0.2187033645644456,
+        0.3834061279389747
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D array stress ciprofloxacin (absolute response)",
+      "n": 424,
+      "pearson_r": 0.2855073061314837,
+      "pearson_p_nominal": 2.1419563450259876e-09,
+      "spearman_rho": 0.28149172713997433,
+      "spearman_p_nominal": 3.660304180363971e-09,
+      "row_bootstrap_ci95": [
+        0.1971934139512528,
+        0.36958234224102754
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D array stress ciprofloxacin (absolute response)",
+      "n": 433,
+      "pearson_r": 0.2834596778834794,
+      "pearson_p_nominal": 1.9137151881703784e-09,
+      "spearman_rho": 0.27829353172498095,
+      "spearman_p_nominal": 3.83994135453514e-09,
+      "row_bootstrap_ci95": [
+        0.19781701697762666,
+        0.3658904185870507
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D array stress MAX (absolute response)",
+      "n": 424,
+      "pearson_r": 0.31148143098789005,
+      "pearson_p_nominal": 5.426871321379131e-11,
+      "spearman_rho": 0.3263860314695135,
+      "spearman_p_nominal": 5.5614327469201865e-12,
+      "row_bootstrap_ci95": [
+        0.22672064416771429,
+        0.39176578906725223
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D array stress MAX (absolute response)",
+      "n": 433,
+      "pearson_r": 0.2978741776300861,
+      "pearson_p_nominal": 2.5392579952750583e-10,
+      "spearman_rho": 0.3058399068519757,
+      "spearman_p_nominal": 7.916977927007645e-11,
+      "row_bootstrap_ci95": [
+        0.21285412758645697,
+        0.37808259255999094
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 carbon starvation 1h (signed log2FC)",
+      "n": 239,
+      "pearson_r": -0.03875913875474151,
+      "pearson_p_nominal": 0.5509852550580282,
+      "spearman_rho": -0.05371637397456946,
+      "spearman_p_nominal": 0.40841944523589857,
+      "row_bootstrap_ci95": [
+        -0.15039678729843345,
+        0.07232863019282548
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 carbon starvation 1h (signed log2FC)",
+      "n": 240,
+      "pearson_r": -0.019803884762884787,
+      "pearson_p_nominal": 0.7601920204558875,
+      "spearman_rho": -0.026204280632142685,
+      "spearman_p_nominal": 0.6862826466185286,
+      "row_bootstrap_ci95": [
+        -0.13169549534247088,
+        0.09221087596526757
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 carbon starvation 2h (signed log2FC)",
+      "n": 239,
+      "pearson_r": -0.11645134723196313,
+      "pearson_p_nominal": 0.07233971496455356,
+      "spearman_rho": -0.1440316904518194,
+      "spearman_p_nominal": 0.02597237228334842,
+      "row_bootstrap_ci95": [
+        -0.24064838900848848,
+        0.00765762421662429
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 carbon starvation 2h (signed log2FC)",
+      "n": 240,
+      "pearson_r": -0.08705174343850947,
+      "pearson_p_nominal": 0.17891219794128008,
+      "spearman_rho": -0.10981597946507578,
+      "spearman_p_nominal": 0.08959886111049473,
+      "row_bootstrap_ci95": [
+        -0.2106289084171546,
+        0.03640378278989376
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 carbon starvation 4h (signed log2FC)",
+      "n": 239,
+      "pearson_r": -0.21935295317920075,
+      "pearson_p_nominal": 0.0006377707254018982,
+      "spearman_rho": -0.29799272220931194,
+      "spearman_p_nominal": 2.73627454482368e-06,
+      "row_bootstrap_ci95": [
+        -0.3443516167312723,
+        -0.09418047344407834
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 carbon starvation 4h (signed log2FC)",
+      "n": 240,
+      "pearson_r": -0.18265471885484624,
+      "pearson_p_nominal": 0.004528039342705973,
+      "spearman_rho": -0.259808025628634,
+      "spearman_p_nominal": 4.619364797710359e-05,
+      "row_bootstrap_ci95": [
+        -0.30846778498791655,
+        -0.057569709942713224
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 carbon starvation 6h (signed log2FC)",
+      "n": 239,
+      "pearson_r": 0.0025672990923389276,
+      "pearson_p_nominal": 0.9685065321065848,
+      "spearman_rho": -0.018421612932226727,
+      "spearman_p_nominal": 0.7769298767906726,
+      "row_bootstrap_ci95": [
+        -0.13468229575574006,
+        0.13890213401956664
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 carbon starvation 6h (signed log2FC)",
+      "n": 240,
+      "pearson_r": 0.015911783632605196,
+      "pearson_p_nominal": 0.806276138156618,
+      "spearman_rho": -0.005461529197594497,
+      "spearman_p_nominal": 0.9329224318068984,
+      "row_bootstrap_ci95": [
+        -0.11738041073749983,
+        0.1519333345754688
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 carbon starvation MAX (absolute response)",
+      "n": 239,
+      "pearson_r": 0.2309073926284498,
+      "pearson_p_nominal": 0.0003184675940969018,
+      "spearman_rho": 0.28539992338970044,
+      "spearman_p_nominal": 7.3730033320159905e-06,
+      "row_bootstrap_ci95": [
+        0.10474757999157873,
+        0.3528489643706625
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 carbon starvation MAX (absolute response)",
+      "n": 240,
+      "pearson_r": 0.18686391625223908,
+      "pearson_p_nominal": 0.003667786462574524,
+      "spearman_rho": 0.2447623932088779,
+      "spearman_p_nominal": 0.00012789771671877325,
+      "row_bootstrap_ci95": [
+        0.05920102783370584,
+        0.31192532360170466
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 carbon starvation MAX, PE libraries merged",
+      "n": 239,
+      "pearson_r": 0.2309073926284498,
+      "pearson_p_nominal": 0.0003184675940969018,
+      "spearman_rho": 0.28539992338970044,
+      "spearman_p_nominal": 7.3730033320159905e-06,
+      "row_bootstrap_ci95": [
+        0.10474757999157873,
+        0.3528489643706625
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 carbon starvation MAX, PE libraries merged",
+      "n": 240,
+      "pearson_r": 0.18686391625223908,
+      "pearson_p_nominal": 0.003667786462574524,
+      "spearman_rho": 0.2447623932088779,
+      "spearman_p_nominal": 0.00012789771671877325,
+      "row_bootstrap_ci95": [
+        0.05920102783370584,
+        0.31192532360170466
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 carbon starvation mean absolute response",
+      "n": 239,
+      "pearson_r": 0.17104248028236665,
+      "pearson_p_nominal": 0.008050471356579412,
+      "spearman_rho": 0.19640292449413566,
+      "spearman_p_nominal": 0.002287198192377379,
+      "row_bootstrap_ci95": [
+        0.04044527285741171,
+        0.2962131869034104
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 carbon starvation mean absolute response",
+      "n": 240,
+      "pearson_r": 0.13419383116127973,
+      "pearson_p_nominal": 0.03775785093358256,
+      "spearman_rho": 0.15790026061109802,
+      "spearman_p_nominal": 0.014333673340246017,
+      "row_bootstrap_ci95": [
+        0.004881775391353724,
+        0.2609711256491049
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 phosphorus starvation MAX (absolute response)",
+      "n": 239,
+      "pearson_r": 0.05363426257136173,
+      "pearson_p_nominal": 0.4091372875925289,
+      "spearman_rho": 0.16951238152207365,
+      "spearman_p_nominal": 0.008642292249099598,
+      "row_bootstrap_ci95": [
+        -0.06590814608011285,
+        0.1713296242426565
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 phosphorus starvation MAX (absolute response)",
+      "n": 240,
+      "pearson_r": 0.0387936601968861,
+      "pearson_p_nominal": 0.5497890138237435,
+      "spearman_rho": 0.14807511590588004,
+      "spearman_p_nominal": 0.02175276236433906,
+      "row_bootstrap_ci95": [
+        -0.08206392588059949,
+        0.1558967102461308
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 heat shock MAX (absolute response)",
+      "n": 239,
+      "pearson_r": 0.36195732835158856,
+      "pearson_p_nominal": 8.264164032881733e-09,
+      "spearman_rho": 0.4129088901456483,
+      "spearman_p_nominal": 2.9508651880736344e-11,
+      "row_bootstrap_ci95": [
+        0.24407840265550315,
+        0.47390650666065737
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 heat shock MAX (absolute response)",
+      "n": 240,
+      "pearson_r": 0.3421589324208297,
+      "pearson_p_nominal": 5.3865983831222785e-08,
+      "spearman_rho": 0.3896426070345756,
+      "spearman_p_nominal": 4.0080905407788135e-10,
+      "row_bootstrap_ci95": [
+        0.22151449160646447,
+        0.4561319122947987
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "Schmidt S8 exhaustion protein MAX |log2FC|",
+      "n": 358,
+      "pearson_r": -0.09313720146389692,
+      "pearson_p_nominal": 0.07842429598503556,
+      "spearman_rho": -0.03808490480322384,
+      "spearman_p_nominal": 0.47254720813897283,
+      "row_bootstrap_ci95": [
+        -0.20303147458956602,
+        0.024858916093512387
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "Schmidt S8 exhaustion protein MAX |log2FC|",
+      "n": 365,
+      "pearson_r": -0.08600176331390474,
+      "pearson_p_nominal": 0.10090827404304986,
+      "spearman_rho": -0.03270233329660232,
+      "spearman_p_nominal": 0.5334154490763061,
+      "row_bootstrap_ci95": [
+        -0.1930239174837351,
+        0.029620324649976347
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "M3D transcript exhaustion MAX |log2FC| (matched proteins)",
+      "n": 424,
+      "pearson_r": 0.3953508721724237,
+      "pearson_p_nominal": 2.5828973740050062e-17,
+      "spearman_rho": 0.4294854014749407,
+      "spearman_p_nominal": 1.8487148371089145e-20,
+      "row_bootstrap_ci95": [
+        0.3204586389941649,
+        0.4668334693245557
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "M3D transcript exhaustion MAX |log2FC| (matched proteins)",
+      "n": 433,
+      "pearson_r": 0.3738902394158559,
+      "pearson_p_nominal": 8.176722988556612e-16,
+      "spearman_rho": 0.3990522688704579,
+      "spearman_p_nominal": 5.556468465455228e-18,
+      "row_bootstrap_ci95": [
+        0.29897272017128906,
+        0.4444953455937757
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 transcript starvation MAX |log2FC| (matched proteins)",
+      "n": 239,
+      "pearson_r": 0.2309073926284498,
+      "pearson_p_nominal": 0.0003184675940969018,
+      "spearman_rho": 0.28539992338970044,
+      "spearman_p_nominal": 7.3730033320159905e-06,
+      "row_bootstrap_ci95": [
+        0.10474757999157873,
+        0.3528489643706625
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 transcript starvation MAX |log2FC| (matched proteins)",
+      "n": 240,
+      "pearson_r": 0.18686391625223908,
+      "pearson_p_nominal": 0.003667786462574524,
+      "spearman_rho": 0.2447623932088779,
+      "spearman_p_nominal": 0.00012789771671877325,
+      "row_bootstrap_ci95": [
+        0.05920102783370584,
+        0.31192532360170466
+      ]
+    },
+    {
+      "metric": "V6 locked kappa_mu",
+      "outcome": "GSE64021 protein spectral-count MAX (matched proteins)",
+      "n": 169,
+      "pearson_r": 0.01694407228584063,
+      "pearson_p_nominal": 0.8269197187016002,
+      "spearman_rho": 0.002936657523660073,
+      "spearman_p_nominal": 0.9697727614247678,
+      "row_bootstrap_ci95": [
+        -0.12213243798535445,
+        0.1480124595487455
+      ]
+    },
+    {
+      "metric": "historical E22 log10 kappa_V",
+      "outcome": "GSE64021 protein spectral-count MAX (matched proteins)",
+      "n": 169,
+      "pearson_r": 0.007646541603920593,
+      "pearson_p_nominal": 0.9214013034511995,
+      "spearman_rho": -0.00849222033813668,
+      "spearman_p_nominal": 0.9127412941346724,
+      "row_bootstrap_ci95": [
+        -0.13258666229376273,
+        0.13796714137745056
+      ]
+    }
+  ]
+}

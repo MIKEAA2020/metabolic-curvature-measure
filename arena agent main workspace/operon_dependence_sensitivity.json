@@ -1,0 +1,166 @@
+{
+  "title": "Operon-dependence sensitivity of locked kappa^mu associations",
+  "source_commit": "9085e1c57ce50915765e42c989642e3331471c5c",
+  "mapping": "operon groups from checked-in PRECISE gene_info.csv; genes without a mapped operon treated as singletons.",
+  "method": "5000 bootstrap draws; resample operons with replacement. Report gene-weighted r with block bootstrap CI and equal-weight operon-mean correlation with bootstrap CI.",
+  "limitations": [
+    "Operons are an imperfect dependence block; genes across operons may share regulons/pathways.",
+    "Operon-level means change the estimand and discard within-operon variation.",
+    "All p-values nominal; this does not establish causal incrementality or equivalence."
+  ],
+  "arms": [
+    {
+      "label": "M3D E24 stationary exhaustion, max |log2FC|",
+      "n_genes": 424,
+      "n_operons": 276,
+      "gene_weighted_r": 0.3953508721724237,
+      "gene_weighted_p_nominal": 2.5828973740050062e-17,
+      "gene_weighted_operon_bootstrap_ci95": [
+        0.2807467856092065,
+        0.5033422520588757
+      ],
+      "operon_mean_r": 0.3439625687732912,
+      "operon_mean_p_nominal": 4.399385711242754e-09,
+      "operon_mean_bootstrap_ci95": [
+        0.2502221910432946,
+        0.4349725321981967
+      ]
+    },
+    {
+      "label": "M3D carbon switch, max |log2FC|",
+      "n_genes": 424,
+      "n_operons": 276,
+      "gene_weighted_r": 0.2062978560598684,
+      "gene_weighted_p_nominal": 1.8560892422759892e-05,
+      "gene_weighted_operon_bootstrap_ci95": [
+        0.07829049673215285,
+        0.3396048702884811
+      ],
+      "operon_mean_r": 0.18382626459758356,
+      "operon_mean_p_nominal": 0.0021675263493328044,
+      "operon_mean_bootstrap_ci95": [
+        0.06386909389879027,
+        0.31048163278256236
+      ]
+    },
+    {
+      "label": "M3D non-carbon stress, max |log2FC|",
+      "n_genes": 424,
+      "n_operons": 276,
+      "gene_weighted_r": 0.31148143098789005,
+      "gene_weighted_p_nominal": 5.426871321379131e-11,
+      "gene_weighted_operon_bootstrap_ci95": [
+        0.17923236608257717,
+        0.4199827096892253
+      ],
+      "operon_mean_r": 0.2705518032500481,
+      "operon_mean_p_nominal": 5.123515288793352e-06,
+      "operon_mean_bootstrap_ci95": [
+        0.16925750429098585,
+        0.36563106762720543
+      ]
+    },
+    {
+      "label": "GSE64021 carbon starvation, max |log2FC|",
+      "n_genes": 239,
+      "n_operons": 132,
+      "gene_weighted_r": 0.2309073926284498,
+      "gene_weighted_p_nominal": 0.0003184675940969018,
+      "gene_weighted_operon_bootstrap_ci95": [
+        0.006156017578723558,
+        0.43056597316902456
+      ],
+      "operon_mean_r": 0.14090874861916095,
+      "operon_mean_p_nominal": 0.1070551417811272,
+      "operon_mean_bootstrap_ci95": [
+        -0.043863148916965626,
+        0.3265524667493752
+      ]
+    },
+    {
+      "label": "GSE64021 heat shock, max |log2FC|",
+      "n_genes": 239,
+      "n_operons": 132,
+      "gene_weighted_r": 0.36195732835158856,
+      "gene_weighted_p_nominal": 8.264164032881733e-09,
+      "gene_weighted_operon_bootstrap_ci95": [
+        0.13592121915367766,
+        0.5365890638814359
+      ],
+      "operon_mean_r": 0.29322616333633233,
+      "operon_mean_p_nominal": 0.0006444237697850753,
+      "operon_mean_bootstrap_ci95": [
+        0.12584433584613353,
+        0.4499340231004696
+      ]
+    },
+    {
+      "label": "Schmidt S8 protein exhaustion, max |log2FC|",
+      "n_genes": 358,
+      "n_operons": 231,
+      "gene_weighted_r": -0.09313720146389692,
+      "gene_weighted_p_nominal": 0.07842429598503556,
+      "gene_weighted_operon_bootstrap_ci95": [
+        -0.2167995653475409,
+        0.040130851274971686
+      ],
+      "operon_mean_r": -0.12286179199971409,
+      "operon_mean_p_nominal": 0.06228284417092818,
+      "operon_mean_bootstrap_ci95": [
+        -0.22953461880230777,
+        0.003842160003436767
+      ]
+    },
+    {
+      "label": "PRECISE carbon switch, max |log2FC|",
+      "n_genes": 424,
+      "n_operons": 276,
+      "gene_weighted_r": -0.044287181681813545,
+      "gene_weighted_p_nominal": 0.36298962918711924,
+      "gene_weighted_operon_bootstrap_ci95": [
+        -0.204935383831084,
+        0.13761202060511385
+      ],
+      "operon_mean_r": 0.08768990805327638,
+      "operon_mean_p_nominal": 0.14622296412631633,
+      "operon_mean_bootstrap_ci95": [
+        -0.016339440839683844,
+        0.19240156996520297
+      ]
+    },
+    {
+      "label": "PaxDb baseline protein abundance, log10 ppm",
+      "n_genes": 419,
+      "n_operons": 271,
+      "gene_weighted_r": 0.33913184310887234,
+      "gene_weighted_p_nominal": 9.777088845091377e-13,
+      "gene_weighted_operon_bootstrap_ci95": [
+        0.2268498181174077,
+        0.4509220895929726
+      ],
+      "operon_mean_r": 0.32202105683770654,
+      "operon_mean_p_nominal": 5.9022841837506206e-08,
+      "operon_mean_bootstrap_ci95": [
+        0.20004649778882666,
+        0.4415085044997648
+      ]
+    },
+    {
+      "label": "GSE64021 spectral-count protein response",
+      "n_genes": 169,
+      "n_operons": 102,
+      "gene_weighted_r": 0.01694407228584063,
+      "gene_weighted_p_nominal": 0.8269197187016002,
+      "gene_weighted_operon_bootstrap_ci95": [
+        -0.12807321581677644,
+        0.18135436430506705
+      ],
+      "operon_mean_r": 0.07893507333862539,
+      "operon_mean_p_nominal": 0.43033908772962454,
+      "operon_mean_bootstrap_ci95": [
+        -0.11280426231350787,
+        0.25357227261159543
+      ]
+    }
+  ]
+}

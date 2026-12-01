@@ -1,0 +1,68 @@
+{
+  "description": "Highs 1.16 simplex basis audit at each anchor and six nearby points (four path-side rays and two +/-10-degree perturbations per side) at radius 1e-3. Full certification requires strict basis/optimality margins over a neighborhood; zero reduced costs flag degeneracy and block a strict local certificate.",
+  "solver": "highspy 1.16.0; presolve off; dual simplex; three sequential LPs follow LPEngine formulas",
+  "n_points": 28,
+  "wall_seconds": 173.1802089214325,
+  "summary": [
+    {
+      "anchor_k": 2,
+      "n_points": 7,
+      "n_distinct_basis_signatures_by_stage": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "max_scipy_flux_difference": 3.222699884730673e-12,
+      "degeneracy_counts": {
+        "s1_points_nonbasic_zero_rc": 7,
+        "s2_points_nonbasic_zero_rc": 7,
+        "s3_points_nonbasic_zero_rc": 0
+      }
+    },
+    {
+      "anchor_k": 4,
+      "n_points": 7,
+      "n_distinct_basis_signatures_by_stage": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "max_scipy_flux_difference": 1.8758328224066645e-12,
+      "degeneracy_counts": {
+        "s1_points_nonbasic_zero_rc": 7,
+        "s2_points_nonbasic_zero_rc": 7,
+        "s3_points_nonbasic_zero_rc": 0
+      }
+    },
+    {
+      "anchor_k": 5,
+      "n_points": 7,
+      "n_distinct_basis_signatures_by_stage": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "max_scipy_flux_difference": 1.4355183708403274e-12,
+      "degeneracy_counts": {
+        "s1_points_nonbasic_zero_rc": 7,
+        "s2_points_nonbasic_zero_rc": 7,
+        "s3_points_nonbasic_zero_rc": 0
+      }
+    },
+    {
+      "anchor_k": 6,
+      "n_points": 7,
+      "n_distinct_basis_signatures_by_stage": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "max_scipy_flux_difference": 1.0677986272966677e-12,
+      "degeneracy_counts": {
+        "s1_points_nonbasic_zero_rc": 7,
+        "s2_points_nonbasic_zero_rc": 7,
+        "s3_points_nonbasic_zero_rc": 0
+      }
+    }
+  ]
+}

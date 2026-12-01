@@ -1,0 +1,29 @@
+{
+  "claim_tier": "independent (numerical residual checks)",
+  "method": "Raw locked BiGG JSON assembly; SciPy sparse arithmetic only for matrix products; no COBRApy or LPEngine; checks stored HiGHS primal/dual witnesses.",
+  "solver_used_for_check": false,
+  "model_sha256": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+  "witness_sha256": "77dadc69a19873b0486af07984ecf3c4390144030faac3b6a89dd92ec7c4aa3d",
+  "n_vertices": 18,
+  "n_stage_witnesses_checked": 54,
+  "n_triangle_stage_crosschecks": 48,
+  "worst_residuals": {
+    "bound_reconstruction": 0.0,
+    "primal_bound": 0.0,
+    "primal_row": 3.852473895449293e-13,
+    "stationarity": 1.716848885280342e-11,
+    "dual_gap": 7.692051440244541e-10,
+    "bad_signs": 0
+  },
+  "max_cross_complementarity": 4.547473508864641e-10,
+  "checks": {
+    "reconstructed_bounds_exact_float_match": true,
+    "primal_bound_residual_pass": true,
+    "primal_row_residual_pass": true,
+    "stationarity_residual_pass": true,
+    "duality_gap_pass": true,
+    "dual_signs_pass": true,
+    "cross_complementarity_pass": true
+  },
+  "all_pass": true
+}

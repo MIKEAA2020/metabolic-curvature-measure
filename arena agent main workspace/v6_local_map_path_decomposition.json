@@ -1,0 +1,131 @@
+{
+  "status": "Numerical one-sided local affine probe; NOT a formal exact basis certificate. Stage-1/2 basis degeneracy in the separate HiGHS audit prevents certifying a single stable full lexicographic basis on an open neighborhood. Stage 3 has no zero nonbasic reduced costs at sampled points; local map slopes are nevertheless corroborated by multi-ray/multi-radius flux probes.",
+  "affine_probe_radii": [
+    0.01,
+    0.003,
+    0.001
+  ],
+  "fit_radius_used": 0.01,
+  "scale_sensitivity": [
+    {
+      "radius": 0.003,
+      "map_component_l1": 1.7671485947984784e-07,
+      "path_component_l1": 288.76892299124836,
+      "observed_l1": 288.7689229762646,
+      "reconstruction_l1_error": 1.6348381799244808e-07,
+      "max_abs_reconstruction_error": 6.754586612256475e-09
+    },
+    {
+      "radius": 0.001,
+      "map_component_l1": 4.4728094272439766e-07,
+      "path_component_l1": 288.76892299798646,
+      "observed_l1": 288.7689229762646,
+      "reconstruction_l1_error": 4.2699361300592533e-07,
+      "max_abs_reconstruction_error": 1.5106704075174004e-08
+    }
+  ],
+  "event_results": [
+    {
+      "waypoint_k": 2,
+      "q_glc": 3.4,
+      "q_o2": 15.0,
+      "incoming_fit_relative_l2": 5.883836286477351e-11,
+      "incoming_fit_max_abs": 1.5334632869068443e-10,
+      "outgoing_fit_relative_l2": 2.6292853631046844e-11,
+      "outgoing_fit_max_abs": 7.023323242427715e-11,
+      "Kminus_l1_glucose_column": 68.75450547196576,
+      "Kplus_l1_glucose_column": 68.75450547168305,
+      "Kminus_l1_oxygen_column": 8.766476231508842e-10,
+      "Kplus_l1_oxygen_column": 3.2689265540423813e-10,
+      "Kplus_minus_Kminus_l1": 2.9024495281075255e-09,
+      "map_jump_l1": 1.7302136136761287e-08,
+      "path_jump_l1": 48.128153829068566,
+      "observed_jump_l1": 48.12815382934652,
+      "predicted_total_l1": 48.128153819467684,
+      "map_term_vs_observed_max_abs": 9.991429725389495e-10,
+      "split_reconstruction_l1_error": 1.7957108865506608e-08,
+      "split_reconstruction_max_abs_error": 1.0145586593068856e-09
+    },
+    {
+      "waypoint_k": 4,
+      "q_glc": 2.0,
+      "q_o2": 9.0,
+      "incoming_fit_relative_l2": 4.078694940458976e-11,
+      "incoming_fit_max_abs": 1.0884446816072924e-10,
+      "outgoing_fit_relative_l2": 1.394053553652124e-11,
+      "outgoing_fit_max_abs": 2.5667246106308994e-11,
+      "Kminus_l1_glucose_column": 68.75450547110205,
+      "Kplus_l1_glucose_column": 68.75450547054373,
+      "Kminus_l1_oxygen_column": 6.470613949018775e-10,
+      "Kplus_l1_oxygen_column": 1.3339794146847585e-10,
+      "Kplus_minus_Kminus_l1": 2.5410572150000137e-09,
+      "map_jump_l1": 4.8873409307025626e-09,
+      "path_jump_l1": 96.25630765897844,
+      "observed_jump_l1": 96.25630765876,
+      "predicted_total_l1": 96.25630766020933,
+      "map_term_vs_observed_max_abs": 7.570726260209434e-10,
+      "split_reconstruction_l1_error": 5.8771073811484775e-09,
+      "split_reconstruction_max_abs_error": 9.517899246525019e-10
+    },
+    {
+      "waypoint_k": 5,
+      "q_glc": 1.5,
+      "q_o2": 7.0,
+      "incoming_fit_relative_l2": 1.2678186908005638e-11,
+      "incoming_fit_max_abs": 2.3515467351131747e-11,
+      "outgoing_fit_relative_l2": 1.698857181219518e-11,
+      "outgoing_fit_max_abs": 2.823830058673593e-11,
+      "Kminus_l1_glucose_column": 68.75450547010288,
+      "Kplus_l1_glucose_column": 68.75450547161012,
+      "Kminus_l1_oxygen_column": 5.327651088978487e-10,
+      "Kplus_l1_oxygen_column": 5.9692837860205e-10,
+      "Kplus_minus_Kminus_l1": 4.179995389752832e-09,
+      "map_jump_l1": 1.4671892952655998e-08,
+      "path_jump_l1": 96.25630765897834,
+      "observed_jump_l1": 96.25630765875624,
+      "predicted_total_l1": 96.25630765005651,
+      "map_term_vs_observed_max_abs": 9.54470362554899e-10,
+      "split_reconstruction_l1_error": 1.4249642619174102e-08,
+      "split_reconstruction_max_abs_error": 9.402425504845269e-10
+    },
+    {
+      "waypoint_k": 6,
+      "q_glc": 1.2,
+      "q_o2": 5.5,
+      "incoming_fit_relative_l2": 1.17939975016694e-11,
+      "incoming_fit_max_abs": 2.098987650356321e-11,
+      "outgoing_fit_relative_l2": 1.1527599421429595e-11,
+      "outgoing_fit_max_abs": 3.811256518715389e-11,
+      "Kminus_l1_glucose_column": 68.75450547128784,
+      "Kplus_l1_glucose_column": 68.75450547138001,
+      "Kminus_l1_oxygen_column": 7.212681531418098e-10,
+      "Kplus_l1_oxygen_column": 4.991444051644071e-10,
+      "Kplus_minus_Kminus_l1": 2.6057444684534465e-09,
+      "map_jump_l1": 5.558734185978201e-09,
+      "path_jump_l1": 48.1281538283002,
+      "observed_jump_l1": 48.12815382940182,
+      "predicted_total_l1": 48.128153826326916,
+      "map_term_vs_observed_max_abs": 5.519056814573328e-10,
+      "split_reconstruction_l1_error": 5.86738682452257e-09,
+      "split_reconstruction_max_abs_error": 3.5471581227852766e-10
+    }
+  ],
+  "reaction_aggregate": {
+    "observed_total_l1_second_difference_mass": 288.7689229762646,
+    "predicted_total_l1": 288.76892295606046,
+    "map_component_l1": 4.2420104206098044e-08,
+    "path_component_l1": 288.76892297532555,
+    "split_reconstruction_l1_error": 4.3951245690351754e-08,
+    "max_abs_event_reconstruction_error": 1.0145586593068856e-09
+  },
+  "gene_aggregate": {
+    "n_panel_genes": 433,
+    "max_abs_observed_vs_locked_kappa_mu": 3.5364489114897424e-11,
+    "max_abs_predicted_vs_locked_kappa_mu": 9.56721590839038e-10,
+    "max_gene_map_peak_component": 9.991429725389495e-10,
+    "max_gene_path_peak_component": 7.560567078918786,
+    "genes_with_map_peak_component_gt_1e-6": 0,
+    "genes_with_path_peak_component_gt_1e-6": 415,
+    "max_gene_path_TV_component": 22.681701236592243
+  }
+}

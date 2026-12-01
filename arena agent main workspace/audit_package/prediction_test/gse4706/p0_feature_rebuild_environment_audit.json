@@ -1,0 +1,22 @@
+{
+  "status": "outcome-free P0 feature rebuild rerun successfully on 2026-12-01",
+  "python": "3.13.18",
+  "packages": {
+    "cobra": "0.30.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.1"
+  },
+  "solver": "scipy.optimize.linprog(method='highs') via included lp_engine.py",
+  "public_repository_commit": "9085e1c57ce50915765e42c989642e3331471c5c",
+  "candidate_score_sha256": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55",
+  "model_sha256": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+  "lp_engine_sha256": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+  "rebuild_script_sha256": "16110506a33d0f4268d39a1f2aebc828701bc16c31ec426f33d6605c3493a68d",
+  "model_features_sha256": "ca267dda03682b42d703e211cf08d966eaa464f4f162707b4dad839590b1de55",
+  "recomputed_score_max_abs_difference": 9.0821572484856e-11,
+  "panel_genes": 433,
+  "nonzero_scores": 424,
+  "missing_gene_reaction_maps": 0,
+  "outcome_analysis": "none"
+}

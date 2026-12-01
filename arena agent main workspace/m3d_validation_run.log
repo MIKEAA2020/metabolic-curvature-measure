@@ -1,0 +1,79 @@
+{
+  "source": "M3D E. coli v4 Build 6 archive at http://m3d.mssm.edu/norm/E_coli_v4_Build_6.tar.gz",
+  "archive_sha256": "e73088f7b9318dd592a9790683fa1255c0dfc38f7813ff2a744ee2dd73fa976e",
+  "matrix_dimensions_after_probe_to_locus_merge": [
+    4297,
+    907
+  ],
+  "matrix_sha256": "abca6ad10106d4f0201b6d4b67b2e19c7472f898cf28010284ecc34aad71e142",
+  "method": "Independent pandas reconstruction of the E25 M3D contrasts and E27 M3D stationary exhaustion max absolute log2 fold change; matches deposited contrast definitions and 5-chip glucose reference.",
+  "comparisons": {
+    "array_switch_max": {
+      "matched_n": 433,
+      "max_abs_difference": 2.220446049250313e-16,
+      "mean_abs_difference": 2.462666329521809e-17,
+      "locked_kappamu_association": {
+        "n": 424,
+        "r": 0.20629785605986842,
+        "p_nominal": 1.8560892422759892e-05
+      }
+    },
+    "array_stress_max": {
+      "matched_n": 433,
+      "max_abs_difference": 4.440892098500626e-16,
+      "mean_abs_difference": 3.709824338924996e-17,
+      "locked_kappamu_association": {
+        "n": 424,
+        "r": 0.31148143098789005,
+        "p_nominal": 5.426871321379131e-11
+      }
+    },
+    "stationary_exhaustion": {
+      "stored_match_n": 433,
+      "locked_kappamu_association": {
+        "n": 424,
+        "r": 0.3953508721724238,
+        "p_nominal": 2.5828973740050062e-17
+      }
+    },
+    "array_switch_arms": {
+      "glycerol": {
+        "n": 424,
+        "r": 0.19489296794200722,
+        "p_nominal": 5.3439851002494304e-05
+      },
+      "acetate": {
+        "n": 424,
+        "r": 0.16637820969758346,
+        "p_nominal": 0.000582083636504735
+      },
+      "proline": {
+        "n": 424,
+        "r": 0.17518714867170448,
+        "p_nominal": 0.00028924678292682304
+      }
+    },
+    "array_stress_arms": {
+      "heatShock": {
+        "n": 424,
+        "r": 0.3073609388827308,
+        "p_nominal": 9.965133525634758e-11
+      },
+      "acidShock": {
+        "n": 424,
+        "r": 0.3081909868524844,
+        "p_nominal": 8.823583480607758e-11
+      },
+      "cipro": {
+        "n": 424,
+        "r": 0.28550730613148373,
+        "p_nominal": 2.1419563450259876e-09
+      }
+    }
+  },
+  "caveats": [
+    "The source archive checksum is verified; the 30.8 MB processed matrix is also retained persistently under revision_reproducibility/data/m3d with its own SHA-256.",
+    "M3D processed array data are not raw experimental intensities.",
+    "Nominal Pearson inference and gene-row independence only; no cluster-aware adjustment."
+  ]
+}

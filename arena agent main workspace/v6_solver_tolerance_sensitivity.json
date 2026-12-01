@@ -1,0 +1,47 @@
+{
+  "same_gene_order": true,
+  "kappa_mu": {
+    "max_abs_diff": 5.704631211855826e-11,
+    "n_positive_both": 424,
+    "pearson_positive_raw": 0.9999999999999994,
+    "spearman_positive": 0.9999461335081496
+  },
+  "kappa_v_lex": {
+    "max_abs_diff": 2.8990143619012088e-12,
+    "n_positive_both": 424,
+    "pearson_positive_raw": 0.9999999999999999,
+    "spearman_positive": 0.9999999999999999
+  },
+  "kappa_dual": {
+    "max_abs_diff": 0.0,
+    "n_positive_both": 51,
+    "pearson_positive_raw": 1.0,
+    "spearman_positive": 0.9999999999999999
+  },
+  "kappa_vg_all": {
+    "max_abs_diff": 5.704631211855826e-11,
+    "n_positive_both": 424,
+    "pearson_positive_raw": 0.9999999999999994,
+    "spearman_positive": 0.9999461335081496
+  },
+  "T": {
+    "shape": [
+      57,
+      2
+    ],
+    "max_abs_diff": 0.0
+  },
+  "fluxes": {
+    "shape": [
+      57,
+      2583
+    ],
+    "max_abs_diff": 2.3656632208712836e-12
+  },
+  "growth_rate": {
+    "shape": [
+      57
+    ],
+    "max_abs_diff": 4.996003610813204e-16
+  }
+}

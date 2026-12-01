@@ -1,0 +1,50 @@
+{
+  "revision": "v27",
+  "purpose": "Machine-readable record of new internal connections added to the manuscript; all new numerical links are diagnostic and scoped to the recorded models/protocols.",
+  "connections": [
+    {
+      "id": "one_event_identity_two_empirical_regimes",
+      "equation": "Delta_dot_v = 0.5*(K_plus-K_minus)*(tau_plus+tau_minus) + 0.5*(K_plus+K_minus)*(tau_plus-tau_minus)",
+      "tier": "diagnostic synthesis of separately validated regimes",
+      "straight_sweep_regime": {
+        "model": "iML1515",
+        "path_tangent_change": 0,
+        "reported_response_mass_at_detected_active_set_boundaries": "0.934-1.000 across 11 crossing sweeps"
+      },
+      "certified_path_regime": {
+        "model": "iJO1366, fixed E22 context, V6 reference path within D",
+        "max_pairwise_triangle_Jacobian_difference_L1": 1.9563494256597535e-11,
+        "max_gene_map_component_peak": 4.6e-10,
+        "max_path_only_vs_locked_gene_score_error": 4.6e-10
+      },
+      "negative_control": "aceA under glucose excess: zero detected active-set crossings and zero curvature mass under the stated protocol",
+      "scope_note": "The table contrasts mechanisms in distinct model/parameter experiments; it is not a pooled or causal estimate."
+    },
+    {
+      "id": "common_affine_map_predicts_value_path_kinks",
+      "identity": "On D, Phi(q)=c^T(Kq+b), so Delta(Phi_dot)=c^T K Delta(tau) at path corners.",
+      "tier": "diagnostic numerical consequence of the global certificate",
+      "evidence": "/home/user/v6_affine_value_path_link_v27.json",
+      "max_segment_slope_error": 3.26405569239796e-14,
+      "max_corner_slope_jump_error": 5.795364188543317e-14,
+      "predicted_nonzero_value_kinks": 4,
+      "inference_limit": "This is an event-level value projection, not a gene-level objective attribution; the biomass objective has no GPR."
+    },
+    {
+      "id": "event_sum_and_peak_are_redundant_on_this_path",
+      "tier": "diagnostic numerical consequence of the common Jacobian and path geometry",
+      "evidence": "/home/user/v6_event_TV_peak_link_v27.json",
+      "n_nonzero_genes": 424,
+      "event_TV_over_peak_ratio_range": [2.9999999999871014, 3.000000000000005],
+      "max_abs_ratio_minus_3": 1.2898571100095069e-11,
+      "inference_limit": "The event-summed curvature score adds no independent ranking check for this reference path; do not generalize this proportionality to other paths. It is distinct from the first-difference flux-movement controls in the existing regression analyses."
+    }
+  ],
+  "corrected_internal_statement": "The locked reference-path score is decomposed into map-change and path-tangent contributions; this is protocol/path-specific and does not establish invariance over arbitrary paths/selections or causal transcriptional interpretation.",
+  "not_claimed": [
+    "causal mechanism from modeled flux geometry to gene expression",
+    "gene-level contraction of the biomass objective measure",
+    "path invariance or selector invariance outside the locked analyses",
+    "equivalence of first-difference flux movement, peak curvature, event-summed curvature, and ambient Hessian measure"
+  ]
+}

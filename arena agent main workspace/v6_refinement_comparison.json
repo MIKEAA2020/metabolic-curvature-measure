@@ -1,0 +1,40 @@
+{
+  "n_points": 29,
+  "total_l1_second_difference_mass": 288.768922985571,
+  "anchor_mass": 288.76892297727966,
+  "interior_mass": 8.291348555641487e-09,
+  "interior_mass_fraction": 2.8712745367186836e-11,
+  "max_anchor_interval_affinity_residual": 3.238131984772963e-12,
+  "refinement_8x": {
+    "n_points": 57,
+    "total_l1_second_difference_mass": 288.768923008912,
+    "anchor_mass": 288.76892297877674,
+    "interior_mass": 3.013526692329213e-08,
+    "interior_mass_fraction": 1.0435772177036548e-10,
+    "max_anchor_interval_affinity_residual": 4.887534821307327e-12
+  },
+  "score_comparison": {
+    "kappa_mu": {
+      "n_positive": 424,
+      "max_abs_difference": 3.971349638032251e-11,
+      "pearson_log_scores": 1.0,
+      "spearman": 0.9999464485336939
+    },
+    "kappa_v_lex": {
+      "n_positive": 424,
+      "max_abs_difference": 0.0,
+      "pearson_log_scores": 0.9999999999999998,
+      "spearman": 0.9999999999999999
+    }
+  },
+  "8x_vs_deposited_locked_score": {
+    "kappa_mu": {
+      "max_abs_difference": 9.0821572484856e-11,
+      "same_gene_order": true
+    },
+    "kappa_v_lex": {
+      "max_abs_difference": 3.871036824421026e-11,
+      "same_gene_order": true
+    }
+  }
+}

@@ -1,0 +1,963 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(./journal_manuscript_v25_empirical_reconciliation_draft.tex
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/jknapltx/mathrsfs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/lineno/lineno.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+No file journal_manuscript_v25_empirical_reconciliation_draft.aux.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/jknapltx/ursfs.fd)
+
+Package natbib Warning: Citation `varma1994' on page 1 undefined on input line 
+308.
+
+
+Package natbib Warning: Citation `orth2010' on page 1 undefined on input line 3
+08.
+
+
+Package natbib Warning: Citation `lewis2010' on page 1 undefined on input line 
+308.
+
+
+Package natbib Warning: Citation `borrelli2003' on page 1 undefined on input li
+ne 310.
+
+
+LaTeX Warning: Reference `prop:lexpwa' on page 1 undefined on input line 314.
+
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+LaTeX Warning: Reference `prop:lexpwa' on page 2 undefined on input line 335.
+
+
+LaTeX Warning: Reference `def:kmu' on page 2 undefined on input line 340.
+
+
+LaTeX Warning: Reference `sec:measure' on page 2 undefined on input line 375.
+
+
+LaTeX Warning: Reference `sec:computational' on page 2 undefined on input line 
+377.
+
+
+LaTeX Warning: Reference `sec:empirical' on page 2 undefined on input line 378.
+
+
+
+[2]
+
+LaTeX Warning: Reference `sec:methods' on page 3 undefined on input line 406.
+
+
+Package natbib Warning: Citation `borrelli2003' on page 3 undefined on input li
+ne 407.
+
+
+LaTeX Warning: Reference `prop:seclaw' on page 3 undefined on input line 460.
+
+
+Package natbib Warning: Citation `billingsley1999' on page 3 undefined on input
+ line 468.
+
+
+Package natbib Warning: Citation `alexandrov1939' on page 3 undefined on input 
+line 469.
+
+
+Package natbib Warning: Citation `gutierrez2001' on page 3 undefined on input l
+ine 469.
+
+
+Package natbib Warning: Citation `regge1961' on page 3 undefined on input line 
+471.
+
+
+Package natbib Warning: Citation `cheeger1984' on page 3 undefined on input lin
+e 471.
+
+
+Package natbib Warning: Citation `rockafellar1970' on page 3 undefined on input
+ line 473.
+
+
+Package natbib Warning: Citation `ziegler1995' on page 3 undefined on input lin
+e 473.
+
+
+Package natbib Warning: Citation `borrelli2003' on page 3 undefined on input li
+ne 473.
+
+
+Package natbib Warning: Citation `villani2009' on page 3 undefined on input lin
+e 476.
+
+
+[3]
+
+LaTeX Warning: Reference `prop:pathdecomp' on page 4 undefined on input line 50
+5.
+
+
+LaTeX Warning: Reference `def:mu' on page 4 undefined on input line 508.
+
+
+[4]
+
+LaTeX Warning: Reference `prop:pathdecomp' on page 5 undefined on input line 59
+7.
+
+
+Overfull \hbox (6.85114pt too wide) in paragraph at lines 587--602
+[][]\OT1/cmr/m/it/10.95 Remark \OT1/cmr/m/n/10.95 2.5 (In-ter-pre-ta-tion and r
+es-o-lu-tion)\OT1/cmr/m/it/10.95 . []\OT1/cmr/m/n/10.95 For a piecewise-affine 
+flux map re-stricted to a piecewise-
+
+LaTeX Warning: Reference `def:kmu' on page 5 undefined on input line 608.
+
+
+LaTeX Warning: Reference `ass:lex' on page 5 undefined on input line 631.
+
+
+Package natbib Warning: Citation `alexandrov1939' on page 5 undefined on input 
+line 641.
+
+
+LaTeX Warning: Reference `prop:semiconvex' on page 5 undefined on input line 65
+1.
+
+
+Package natbib Warning: Citation `edwards2001' on page 5 undefined on input lin
+e 658.
+
+
+Package natbib Warning: Citation `ibarra2002' on page 5 undefined on input line
+ 658.
+
+
+[5]
+
+Package natbib Warning: Citation `edwards2001' on page 6 undefined on input lin
+e 696.
+
+
+Package natbib Warning: Citation `ibarra2002' on page 6 undefined on input line
+ 696.
+
+
+LaTeX Warning: Reference `sec:m1' on page 6 undefined on input line 701.
+
+
+LaTeX Warning: Reference `thm:coupling' on page 6 undefined on input line 703.
+
+
+LaTeX Warning: Reference `ass:lex' on page 6 undefined on input line 704.
+
+
+LaTeX Warning: Reference `ass:lex' on page 6 undefined on input line 709.
+
+
+[6]
+
+LaTeX Warning: Reference `prop:lexpwa' on page 7 undefined on input line 765.
+
+
+LaTeX Warning: Reference `ass:lex' on page 7 undefined on input line 777.
+
+
+LaTeX Warning: Reference `fig:coupling' on page 7 undefined on input line 799.
+
+
+Overfull \hbox (4.21873pt too wide) in paragraph at lines 807--831
+[][]\OT1/cmr/bx/n/10.95 Proposition 2.15 \OT1/cmr/m/n/10.95 (Semi-con-vex-ity c
+ol-lapse; signed layer for mixed GPRs)\OT1/cmr/bx/n/10.95 . []\OT1/cmr/m/it/10.
+95 A con-tin-u-ous piecewise-
+
+[7]
+
+LaTeX Warning: Reference `def:mu' on page 8 undefined on input line 851.
+
+
+LaTeX Warning: Reference `prop:semiconvex' on page 8 undefined on input line 85
+5.
+
+
+LaTeX Warning: Reference `prop:maatom' on page 8 undefined on input line 864.
+
+
+LaTeX Warning: Reference `ass:lex' on page 8 undefined on input line 869.
+
+
+LaTeX Warning: Reference `thm:coupling' on page 8 undefined on input line 869.
+
+
+LaTeX Warning: Reference `def:mu' on page 8 undefined on input line 913.
+
+
+LaTeX Warning: Reference `thm:coupling' on page 8 undefined on input line 923.
+
+
+[8]
+
+LaTeX Warning: Reference `rem:lock' on page 9 undefined on input line 955.
+
+
+LaTeX Warning: Reference `prop:alex' on page 9 undefined on input line 956.
+
+
+LaTeX Warning: Reference `sec:v8' on page 9 undefined on input line 958.
+
+
+Package natbib Warning: Citation `monk2017' on page 9 undefined on input line 9
+85.
+
+
+Package natbib Warning: Citation `orth2011' on page 9 undefined on input line 9
+86.
+
+
+LaTeX Warning: Reference `sec:measure' on page 9 undefined on input line 987.
+
+
+LaTeX Warning: Reference `sec:theoremB' on page 9 undefined on input line 987.
+
+
+LaTeX Warning: Reference `fig:m1' on page 9 undefined on input line 998.
+
+
+[9]
+
+LaTeX Warning: Reference `sec:methods' on page 10 undefined on input line 1033.
+
+
+
+LaTeX Warning: Reference `sec:methods' on page 10 undefined on input line 1033.
+
+
+
+LaTeX Warning: Reference `thm:coupling' on page 10 undefined on input line 1047
+.
+
+
+LaTeX Warning: Reference `thm:coupling' on page 10 undefined on input line 1047
+.
+
+
+LaTeX Warning: Reference `sec:m1' on page 10 undefined on input line 1054.
+
+
+[10 <./m1_m3/fig_m1_summary.png> <./alexandrov_bridge/coupling_figures.png>]
+
+LaTeX Warning: Reference `tab:walls' on page 11 undefined on input line 1071.
+
+
+[11]
+
+LaTeX Warning: Reference `sec:e22' on page 12 undefined on input line 1158.
+
+
+LaTeX Warning: Reference `sec:anatomy' on page 12 undefined on input line 1165.
+
+
+
+Package natbib Warning: Citation `segre2002' on page 12 undefined on input line
+ 1195.
+
+
+[12]
+
+LaTeX Warning: Reference `sec:theoremB' on page 13 undefined on input line 1244
+.
+
+
+LaTeX Warning: Reference `prop:alex' on page 13 undefined on input line 1259.
+
+
+LaTeX Warning: Reference `prop:alex' on page 13 undefined on input line 1271.
+
+
+LaTeX Warning: Reference `cor:valueflux' on page 13 undefined on input line 127
+2.
+
+
+LaTeX Warning: Reference `thm:coupling' on page 13 undefined on input line 1273
+.
+
+
+LaTeX Warning: Reference `prop:semiconvex' on page 13 undefined on input line 1
+301.
+
+
+LaTeX Warning: Reference `sec:v5' on page 13 undefined on input line 1317.
+
+
+[13]
+
+LaTeX Warning: Reference `def:kmu' on page 14 undefined on input line 1338.
+
+
+Package natbib Warning: Citation `faith2008' on page 14 undefined on input line
+ 1339.
+
+
+LaTeX Warning: Reference `fig:v5' on page 14 undefined on input line 1340.
+
+
+[14]
+
+LaTeX Warning: Reference `sec:v5' on page 15 undefined on input line 1410.
+
+
+LaTeX Warning: Reference `sec:walls' on page 15 undefined on input line 1418.
+
+
+Package natbib Warning: Citation `sastry2019' on page 15 undefined on input lin
+e 1429.
+
+
+LaTeX Warning: Reference `tab:regulons' on page 15 undefined on input line 1431
+.
+
+
+[15]
+
+LaTeX Warning: Reference `sec:v5' on page 16 undefined on input line 1516.
+
+
+LaTeX Warning: Reference `sec:v5' on page 16 undefined on input line 1520.
+
+
+LaTeX Warning: Reference `sec:v5' on page 16 undefined on input line 1524.
+
+
+LaTeX Warning: Reference `def:kmu' on page 16 undefined on input line 1539.
+
+
+[16]
+[17]
+
+LaTeX Warning: Reference `fig:v7' on page 18 undefined on input line 1654.
+
+
+LaTeX Warning: Reference `sec:v6' on page 18 undefined on input line 1655.
+
+
+LaTeX Warning: Reference `sec:v6' on page 18 undefined on input line 1668.
+
+
+LaTeX Warning: Reference `rem:lock' on page 18 undefined on input line 1702.
+
+
+[18]
+
+LaTeX Warning: Reference `prop:alex' on page 19 undefined on input line 1735.
+
+
+LaTeX Warning: Reference `prop:alex' on page 19 undefined on input line 1735.
+
+
+Overfull \hbox (5.24518pt too wide) in paragraph at lines 1737--1749
+ [][] 
+
+LaTeX Warning: Reference `tab:v8' on page 19 undefined on input line 1751.
+
+
+LaTeX Warning: Reference `fig:v8' on page 19 undefined on input line 1751.
+
+
+LaTeX Warning: Reference `prop:alex' on page 19 undefined on input line 1766.
+
+
+LaTeX Warning: Reference `sec:m1' on page 19 undefined on input line 1779.
+
+
+LaTeX Warning: Reference `fig:e32' on page 19 undefined on input line 1786.
+
+
+[19]
+
+LaTeX Warning: Reference `thm:Bprime' on page 20 undefined on input line 1820.
+
+
+[20]
+Overfull \hbox (8.71835pt too wide) in paragraph at lines 1917--1930
+\OT1/cmr/m/n/10.95 We sep-a-rated base-line pro-tein abun-dance from condition-
+dependent pro-tein change and re-evaluated
+
+Package natbib Warning: Citation `schmidt2016' on page 21 undefined on input li
+ne 1934.
+
+
+[21 <./association_robustness/v5_e24_recalibration.png>]
+
+LaTeX Warning: Reference `def:kmu' on page 22 undefined on input line 1954.
+
+
+LaTeX Warning: Reference `sec:theoremB' on page 22 undefined on input line 1955
+.
+
+
+[22 <./association_robustness/v7_path_robustness.png>]
+
+Package natbib Warning: Citation `kacser1973' on page 23 undefined on input lin
+e 1973.
+
+
+Package natbib Warning: Citation `heinrich1974' on page 23 undefined on input l
+ine 1973.
+
+
+[23 <./association_robustness/v8_tiebreak_robustness.png>]
+
+LaTeX Warning: Reference `sec:computational' on page 24 undefined on input line
+ 2028.
+
+
+LaTeX Warning: Reference `sec:e27' on page 24 undefined on input line 2032.
+
+
+[24 <./association_robustness/e32_event_measure_stabilization.png>]
+
+LaTeX Warning: Reference `rem:lock' on page 25 undefined on input line 2064.
+
+
+LaTeX Warning: Reference `sec:v8' on page 25 undefined on input line 2066.
+
+
+LaTeX Warning: Reference `sec:v5' on page 25 undefined on input line 2072.
+
+
+LaTeX Warning: Reference `sec:anatomy' on page 25 undefined on input line 2086.
+
+
+
+LaTeX Warning: Reference `sec:walls' on page 25 undefined on input line 2089.
+
+
+LaTeX Warning: Reference `sec:memory' on page 25 undefined on input line 2089.
+
+
+Package natbib Warning: Citation `zai2026categorical' on page 25 undefined on i
+nput line 2109.
+
+
+[25]
+
+Package natbib Warning: Citation `danskin1967' on page 26 undefined on input li
+ne 2120.
+
+
+Package natbib Warning: Citation `alexandrov1939' on page 26 undefined on input
+ line 2120.
+
+
+LaTeX Warning: Reference `thm:coupling' on page 26 undefined on input line 2122
+.
+
+
+Package natbib Warning: Citation `varma1994' on page 26 undefined on input line
+ 2124.
+
+
+Package natbib Warning: Citation `orth2010' on page 26 undefined on input line 
+2124.
+
+
+Package natbib Warning: Citation `lewis2010' on page 26 undefined on input line
+ 2124.
+
+
+Package natbib Warning: Citation `edwards2001' on page 26 undefined on input li
+ne 2128.
+
+
+Package natbib Warning: Citation `ibarra2002' on page 26 undefined on input lin
+e 2128.
+
+
+Package natbib Warning: Citation `borrelli2003' on page 26 undefined on input l
+ine 2129.
+
+
+Package natbib Warning: Citation `gutierrez2001' on page 26 undefined on input 
+line 2130.
+
+
+Package natbib Warning: Citation `regge1961' on page 26 undefined on input line
+ 2130.
+
+
+Package natbib Warning: Citation `cheeger1984' on page 26 undefined on input li
+ne 2130.
+
+
+LaTeX Warning: Reference `prop:lexpwa' on page 26 undefined on input line 2142.
+
+
+
+LaTeX Warning: Reference `sec:techproofs' on page 26 undefined on input line 21
+46.
+
+
+LaTeX Warning: Reference `prop:lexpwa' on page 26 undefined on input line 2154.
+
+
+
+Package natbib Warning: Citation `huangfu2018' on page 26 undefined on input li
+ne 2179.
+
+
+LaTeX Warning: Reference `prop:lexpwa' on page 26 undefined on input line 2182.
+
+
+
+LaTeX Warning: Reference `sec:v6' on page 26 undefined on input line 2188.
+
+
+LaTeX Warning: Reference `ass:lex' on page 26 undefined on input line 2189.
+
+
+LaTeX Warning: Reference `rem:lock' on page 26 undefined on input line 2190.
+
+
+LaTeX Warning: Reference `sec:v8' on page 26 undefined on input line 2190.
+
+
+[26]
+
+Package natbib Warning: Citation `orth2011' on page 27 undefined on input line 
+2196.
+
+
+Package natbib Warning: Citation `monk2017' on page 27 undefined on input line 
+2196.
+
+
+LaTeX Warning: Reference `sec:empirical' on page 27 undefined on input line 219
+8.
+
+
+LaTeX Warning: Reference `sec:computational' on page 27 undefined on input line
+ 2199.
+
+
+Package natbib Warning: Citation `faith2008' on page 27 undefined on input line
+ 2206.
+
+
+Package natbib Warning: Citation `faith2007' on page 27 undefined on input line
+ 2206.
+
+
+Package natbib Warning: Citation `sastry2019' on page 27 undefined on input lin
+e 2221.
+
+
+LaTeX Warning: Reference `sec:v5' on page 27 undefined on input line 2221.
+
+
+Package natbib Warning: Citation `wang2015' on page 27 undefined on input line 
+2224.
+
+
+Package natbib Warning: Citation `schmidt2016' on page 27 undefined on input li
+ne 2226.
+
+
+Package natbib Warning: Citation `zhao2023antisense' on page 27 undefined on in
+put line 2228.
+
+
+LaTeX Warning: Reference `sec:e25' on page 27 undefined on input line 2229.
+
+
+LaTeX Warning: Reference `sec:e26' on page 27 undefined on input line 2229.
+
+
+LaTeX Warning: Reference `sec:anatomy' on page 27 undefined on input line 2267.
+
+
+
+LaTeX Warning: Reference `sec:walls' on page 27 undefined on input line 2274.
+
+
+LaTeX Warning: Reference `sec:order' on page 27 undefined on input line 2274.
+
+
+LaTeX Warning: Reference `sec:example' on page 27 undefined on input line 2279.
+
+
+
+[27]
+
+LaTeX Warning: Reference `sec:measure' on page 28 undefined on input line 2305.
+
+
+
+LaTeX Warning: Reference `def:mu' on page 28 undefined on input line 2319.
+
+
+LaTeX Warning: Reference `rem:tvcounter' on page 28 undefined on input line 234
+0.
+
+
+[28]
+
+LaTeX Warning: Reference `sec:m4' on page 29 undefined on input line 2363.
+
+
+LaTeX Warning: Reference `sec:proofs' on page 29 undefined on input line 2368.
+
+
+LaTeX Warning: Reference `sec:techproofs' on page 29 undefined on input line 23
+69.
+
+
+LaTeX Warning: Reference `prop:seclaw' on page 29 undefined on input line 2419.
+
+
+
+LaTeX Warning: Reference `sec:m4' on page 29 undefined on input line 2420.
+
+
+LaTeX Warning: Reference `prop:seclaw' on page 29 undefined on input line 2422.
+
+
+
+[29]
+
+LaTeX Warning: Reference `thm:Bprime' on page 30 undefined on input line 2442.
+
+
+LaTeX Warning: Reference `prop:alex' on page 30 undefined on input line 2468.
+
+
+LaTeX Warning: Reference `thm:Bprime' on page 30 undefined on input line 2469.
+
+
+LaTeX Warning: Reference `ass:lex' on page 30 undefined on input line 2480.
+
+
+LaTeX Warning: Reference `thm:Bprime' on page 30 undefined on input line 2481.
+
+
+LaTeX Warning: Reference `sec:techproofs' on page 30 undefined on input line 24
+82.
+
+
+LaTeX Warning: Reference `prop:alex' on page 30 undefined on input line 2484.
+
+
+Package natbib Warning: Citation `rockafellar1970' on page 30 undefined on inpu
+t line 2502.
+
+
+Package natbib Warning: Citation `borrelli2003' on page 30 undefined on input l
+ine 2502.
+
+
+LaTeX Warning: Reference `prop:twolayer' on page 30 undefined on input line 250
+7.
+
+
+Package natbib Warning: Citation `alexandrov1939' on page 30 undefined on input
+ line 2514.
+
+
+LaTeX Warning: Reference `sec:m1' on page 30 undefined on input line 2524.
+
+
+[30]
+
+LaTeX Warning: Reference `prop:semiconvex' on page 31 undefined on input line 2
+555.
+
+
+LaTeX Warning: Reference `prop:twolayer' on page 31 undefined on input line 255
+6.
+
+
+LaTeX Warning: Reference `prop:dualface' on page 31 undefined on input line 255
+7.
+
+
+LaTeX Warning: Reference `prop:twolayer' on page 31 undefined on input line 255
+9.
+
+
+Package natbib Warning: Citation `gutierrez2001' on page 31 undefined on input 
+line 2595.
+
+
+Package natbib Warning: Citation `rockafellar1970' on page 31 undefined on inpu
+t line 2600.
+
+
+[31]
+
+LaTeX Warning: Reference `prop:dualface' on page 32 undefined on input line 261
+0.
+
+
+LaTeX Warning: Reference `prop:alex' on page 32 undefined on input line 2613.
+
+
+Package natbib Warning: Citation `rockafellar1970' on page 32 undefined on inpu
+t line 2626.
+
+
+LaTeX Warning: Reference `prop:twolayer' on page 32 undefined on input line 263
+1.
+
+
+Package natbib Warning: Citation `gutierrez2001' on page 32 undefined on input 
+line 2631.
+
+
+LaTeX Warning: Reference `prop:lexpwa' on page 32 undefined on input line 2650.
+
+
+
+LaTeX Warning: Reference `ass:lex' on page 32 undefined on input line 2652.
+
+
+LaTeX Warning: Reference `thm:coupling' on page 32 undefined on input line 2658
+.
+
+
+LaTeX Warning: Reference `ass:lex' on page 32 undefined on input line 2660.
+
+
+LaTeX Warning: Reference `prop:semiconvex' on page 32 undefined on input line 2
+671.
+
+
+[32]
+
+LaTeX Warning: Reference `prop:maatom' on page 33 undefined on input line 2691.
+
+
+
+LaTeX Warning: Reference `thm:Bprime' on page 33 undefined on input line 2709.
+
+
+LaTeX Warning: Reference `prop:twolayer' on page 33 undefined on input line 271
+3.
+
+
+LaTeX Warning: Reference `def:mu' on page 33 undefined on input line 2717.
+
+
+Package natbib Warning: Citation `villani2009' on page 33 undefined on input li
+ne 2744.
+
+
+Package natbib Warning: Citation `billingsley1999' on page 33 undefined on inpu
+t line 2772.
+
+
+LaTeX Warning: Reference `rem:tvcounter' on page 33 undefined on input line 277
+5.
+
+
+[33]
+
+LaTeX Warning: Reference `sec:techproofs' on page 34 undefined on input line 27
+93.
+
+
+LaTeX Warning: Reference `sec:m4' on page 34 undefined on input line 2823.
+
+
+LaTeX Warning: Reference `prop:seclaw' on page 34 undefined on input line 2825.
+
+
+
+Package natbib Warning: Citation `regge1961' on page 34 undefined on input line
+ 2832.
+
+
+Package natbib Warning: Citation `cheeger1984' on page 34 undefined on input li
+ne 2832.
+
+
+Package natbib Warning: Citation `cheeger1984' on page 34 undefined on input li
+ne 2852.
+
+
+LaTeX Warning: Reference `thm:Bprime' on page 34 undefined on input line 2856.
+
+
+[34]
+
+LaTeX Warning: Reference `prop:dichotomy' on page 35 undefined on input line 28
+75.
+
+
+LaTeX Warning: Reference `sec:proofs' on page 35 undefined on input line 2890.
+
+
+LaTeX Warning: Reference `prop:lexpwa' on page 35 undefined on input line 2892.
+
+
+
+LaTeX Warning: Reference `prop:lexpwa' on page 35 undefined on input line 2919.
+
+
+
+LaTeX Warning: Reference `ass:lex' on page 35 undefined on input line 2932.
+
+
+[35]
+
+LaTeX Warning: Reference `thm:Bprime' on page 36 undefined on input line 2936.
+
+
+LaTeX Warning: Reference `rem:tvcounter' on page 36 undefined on input line 295
+5.
+
+
+LaTeX Warning: Reference `thm:Bprime' on page 36 undefined on input line 2965.
+
+
+Package natbib Warning: Citation `cheeger1984' on page 36 undefined on input li
+ne 3002.
+
+
+Package natbib Warning: Citation `zhao2023antisense' on page 36 undefined on in
+put line 3021.
+
+
+[36] (./journal_manuscript_v25_dam_refs.tex
+[37])
+
+Package natbib Warning: There were undefined citations.
+
+
+[38] (v25_build/journal_manuscript_v25_empirical_reconciliation_draft.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `journal_manuscript_v25_empirical_reconcil
+iation_draft.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information) </home/user/.texlive2025/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/tcti1095.600pk> </home/user/.texlive2025/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> </home/user/.texlive2025/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0600.600pk> </home/user/.texlive2025/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0800.600pk></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmbxti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
+msy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pf
+b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on v25_build/journal_manuscript_v25_empirical_reconciliation_dra
+ft.pdf (38 pages, 1382128 bytes).
+Transcript written on v25_build/journal_manuscript_v25_empirical_reconciliation
+_draft.log.

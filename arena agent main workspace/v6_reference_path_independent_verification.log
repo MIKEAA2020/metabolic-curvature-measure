@@ -1,0 +1,33 @@
+{
+  "all_segments_verified": true,
+  "n_segments": 7,
+  "max_reconstructed_LP_bound_error": 0.0,
+  "max_residuals": {
+    "bound": 0.0,
+    "row": 2.935429677108914e-13,
+    "stationarity": 2.8177460364986473e-12,
+    "gap": 9.339942153019365e-10
+  },
+  "max_cross_complementarity": 6.039613253960852e-10,
+  "minimum_stage3_gram_pivot": 1.3908207918493792e-05,
+  "deposited_path_check": {
+    "n_deposited_samples": 57,
+    "n_samples_covered": 57,
+    "max_flux_affine_residual": 5.418721027439233e-12,
+    "max_residual_sample_index": 24,
+    "all_samples_covered": true,
+    "collinear_join_derivative_checks": [
+      {
+        "anchor_index": 1,
+        "parameter_step_ratio": 1.0,
+        "max_one_sided_flux_derivative_mismatch": 2.121858244663599e-12
+      },
+      {
+        "anchor_index": 3,
+        "parameter_step_ratio": 1.0,
+        "max_one_sided_flux_derivative_mismatch": 4.758388127967805e-12
+      }
+    ],
+    "max_collinear_join_derivative_mismatch": 4.758388127967805e-12
+  }
+}

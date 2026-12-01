@@ -1,0 +1,340 @@
+{
+  "title": "M3D primary association covariate/incrementality sensitivity",
+  "method": "OLS on reconstructed M3D stationary max |log2FC|; z-scored continuous predictors; dominant GPR class indicators; operon-cluster sandwich covariance with finite-sample correction; not a held-out prediction test.",
+  "n_genes": 424,
+  "operons": 276,
+  "predictor_agreement": {
+    "pearson_log_scores": [
+      0.9867419771236018,
+      0.0
+    ],
+    "spearman_log_scores": [
+      0.9862942144273763,
+      0.0
+    ]
+  },
+  "models": {
+    "baseline+active/total+GPR": {
+      "n_genes": 424,
+      "n_operons": 276,
+      "r_squared_in_sample": 0.5181881022996503,
+      "coefficients": {
+        "const": {
+          "beta_stdX": 1.2536245906363455,
+          "cluster_se": 0.1005887208019569,
+          "p_nominal_cluster_t": 1.4517286237994992e-28,
+          "ci95_cluster": [
+            1.0556028313727153,
+            1.4516463498999757
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_stdX": 0.6384583636706427,
+          "cluster_se": 0.05655782568289881,
+          "p_nominal_cluster_t": 1.5532316082834352e-24,
+          "ci95_cluster": [
+            0.5271170517167535,
+            0.7497996756245319
+          ]
+        },
+        "z_log_active": {
+          "beta_stdX": 0.15114074229562036,
+          "cluster_se": 0.06193294151609584,
+          "p_nominal_cluster_t": 0.01530282554161752,
+          "ci95_cluster": [
+            0.029217827503465826,
+            0.2730636570877749
+          ]
+        },
+        "z_log_total": {
+          "beta_stdX": -0.14768012994249735,
+          "cluster_se": 0.06598056685190368,
+          "p_nominal_cluster_t": 0.026006079810243405,
+          "ci95_cluster": [
+            -0.2775713127814717,
+            -0.017788947103523023
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_stdX": 0.16783420063196353,
+          "cluster_se": 0.12815145819597346,
+          "p_nominal_cluster_t": 0.19140562160225785,
+          "ci95_cluster": [
+            -0.0844483316623782,
+            0.42011673292630525
+          ]
+        },
+        "gpr_mixed": {
+          "beta_stdX": 0.30994121584922585,
+          "cluster_se": 0.18718074961104927,
+          "p_nominal_cluster_t": 0.09889500421966836,
+          "ci95_cluster": [
+            -0.05854802472121323,
+            0.6784304564196649
+          ]
+        },
+        "gpr_single": {
+          "beta_stdX": -0.03083686729007251,
+          "cluster_se": 0.11066222986169083,
+          "p_nominal_cluster_t": 0.7807170556376742,
+          "ci95_cluster": [
+            -0.24868961724592964,
+            0.18701588266578462
+          ]
+        }
+      }
+    },
+    "controls+locked_kappa_mu": {
+      "n_genes": 424,
+      "n_operons": 276,
+      "r_squared_in_sample": 0.5437447844134802,
+      "coefficients": {
+        "const": {
+          "beta_stdX": 1.251399065963511,
+          "cluster_se": 0.08830579467762621,
+          "p_nominal_cluster_t": 1.3383946132267158e-34,
+          "ci95_cluster": [
+            1.0775578174037992,
+            1.4252403145232229
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_stdX": 0.5841256383151855,
+          "cluster_se": 0.05560376135650797,
+          "p_nominal_cluster_t": 6.330881194304685e-22,
+          "ci95_cluster": [
+            0.4746625239848107,
+            0.6935887526455603
+          ]
+        },
+        "z_log_active": {
+          "beta_stdX": 0.13870884790919294,
+          "cluster_se": 0.059291647250492095,
+          "p_nominal_cluster_t": 0.020028926917487734,
+          "ci95_cluster": [
+            0.021985658623415616,
+            0.25543203719497026
+          ]
+        },
+        "z_log_total": {
+          "beta_stdX": -0.13963724011744352,
+          "cluster_se": 0.06473462169645504,
+          "p_nominal_cluster_t": 0.03186649923675684,
+          "ci95_cluster": [
+            -0.2670756205978542,
+            -0.012198859637032822
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_stdX": 0.09427324061058306,
+          "cluster_se": 0.11549417043113,
+          "p_nominal_cluster_t": 0.41505808770221075,
+          "ci95_cluster": [
+            -0.13309180222055075,
+            0.32163828344171685
+          ]
+        },
+        "gpr_mixed": {
+          "beta_stdX": 0.276472584318749,
+          "cluster_se": 0.16377747068331702,
+          "p_nominal_cluster_t": 0.09252589808780123,
+          "ci95_cluster": [
+            -0.045944309085338364,
+            0.5988894777228364
+          ]
+        },
+        "gpr_single": {
+          "beta_stdX": 0.022987774080187595,
+          "cluster_se": 0.10271358226755471,
+          "p_nominal_cluster_t": 0.8230755090366182,
+          "ci95_cluster": [
+            -0.17921704668630825,
+            0.22519259484668344
+          ]
+        },
+        "z_log10_kappa_mu": {
+          "beta_stdX": 0.15988501633154095,
+          "cluster_se": 0.039294192723344674,
+          "p_nominal_cluster_t": 6.176222455289614e-05,
+          "ci95_cluster": [
+            0.08252937337391157,
+            0.23724065928917032
+          ]
+        }
+      }
+    },
+    "controls+old_kappa_V": {
+      "n_genes": 424,
+      "n_operons": 276,
+      "r_squared_in_sample": 0.5411448380486609,
+      "coefficients": {
+        "const": {
+          "beta_stdX": 1.2521821516146505,
+          "cluster_se": 0.08846837358637756,
+          "p_nominal_cluster_t": 1.5417906975978055e-34,
+          "ci95_cluster": [
+            1.0780208456839588,
+            1.4263434575453422
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_stdX": 0.5881306125870871,
+          "cluster_se": 0.055573116857019114,
+          "p_nominal_cluster_t": 3.5102907392024596e-22,
+          "ci95_cluster": [
+            0.4787278258724942,
+            0.69753339930168
+          ]
+        },
+        "z_log_active": {
+          "beta_stdX": 0.14049741203760713,
+          "cluster_se": 0.05953295444048476,
+          "p_nominal_cluster_t": 0.01897387344735847,
+          "ci95_cluster": [
+            0.02329917869217435,
+            0.2576956453830399
+          ]
+        },
+        "z_log_total": {
+          "beta_stdX": -0.13979725647610491,
+          "cluster_se": 0.06482829741153293,
+          "p_nominal_cluster_t": 0.031917581127305285,
+          "ci95_cluster": [
+            -0.2674200495800395,
+            -0.012174463372170319
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_stdX": 0.09195193562220694,
+          "cluster_se": 0.1157315721653693,
+          "p_nominal_cluster_t": 0.4275734408374352,
+          "ci95_cluster": [
+            -0.13588046287953792,
+            0.3197843341239518
+          ]
+        },
+        "gpr_mixed": {
+          "beta_stdX": 0.2784899649279624,
+          "cluster_se": 0.16422777517500256,
+          "p_nominal_cluster_t": 0.09106416598810209,
+          "ci95_cluster": [
+            -0.04481341044882492,
+            0.6017933403047497
+          ]
+        },
+        "gpr_single": {
+          "beta_stdX": 0.021969459554295412,
+          "cluster_se": 0.1032148324842586,
+          "p_nominal_cluster_t": 0.8316002815675134,
+          "ci95_cluster": [
+            -0.18122213635907203,
+            0.22516105546766285
+          ]
+        },
+        "z_log10_kappa_V_E22": {
+          "beta_stdX": 0.1519029978980709,
+          "cluster_se": 0.039286383832236045,
+          "p_nominal_cluster_t": 0.0001378210528583482,
+          "ci95_cluster": [
+            0.07456272774111838,
+            0.22924326805502343
+          ]
+        }
+      }
+    },
+    "controls+both_metrics": {
+      "n_genes": 424,
+      "n_operons": 276,
+      "r_squared_in_sample": 0.5447599651307865,
+      "coefficients": {
+        "const": {
+          "beta_stdX": 1.250660518026622,
+          "cluster_se": 0.08841602082228685,
+          "p_nominal_cluster_t": 1.6579702953797592e-34,
+          "ci95_cluster": [
+            1.076602275206435,
+            1.4247187608468088
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_stdX": 0.5837454453432305,
+          "cluster_se": 0.055646124073306755,
+          "p_nominal_cluster_t": 7.082057132304295e-22,
+          "ci95_cluster": [
+            0.47419893458788076,
+            0.6932919560985802
+          ]
+        },
+        "z_log_active": {
+          "beta_stdX": 0.13760323092292287,
+          "cluster_se": 0.05916961825660988,
+          "p_nominal_cluster_t": 0.02076891449682097,
+          "ci95_cluster": [
+            0.02112027131555355,
+            0.2540861905302922
+          ]
+        },
+        "z_log_total": {
+          "beta_stdX": -0.14008647571962352,
+          "cluster_se": 0.06466029324254391,
+          "p_nominal_cluster_t": 0.031131978164042062,
+          "ci95_cluster": [
+            -0.26737853113406773,
+            -0.012794420305179272
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_stdX": 0.10280229286656078,
+          "cluster_se": 0.11594972291939386,
+          "p_nominal_cluster_t": 0.376063085936634,
+          "ci95_cluster": [
+            -0.1254595632896032,
+            0.33106414902272474
+          ]
+        },
+        "gpr_mixed": {
+          "beta_stdX": 0.27676354543658255,
+          "cluster_se": 0.16424678274024043,
+          "p_nominal_cluster_t": 0.09311391421735374,
+          "ci95_cluster": [
+            -0.04657724876288899,
+            0.6001043396360541
+          ]
+        },
+        "gpr_single": {
+          "beta_stdX": 0.019920028832747495,
+          "cluster_se": 0.10300778436606307,
+          "p_nominal_cluster_t": 0.8468012159462738,
+          "ci95_cluster": [
+            -0.18286396638453373,
+            0.2227040240500287
+          ]
+        },
+        "z_log10_kappa_mu": {
+          "beta_stdX": 0.33396945279130374,
+          "cluster_se": 0.0941855566435993,
+          "p_nominal_cluster_t": 0.0004598132702223875,
+          "ci95_cluster": [
+            0.1485531409514282,
+            0.5193857646311792
+          ]
+        },
+        "z_log10_kappa_V_E22": {
+          "beta_stdX": -0.17740766833938043,
+          "cluster_se": 0.0947104346102782,
+          "p_nominal_cluster_t": 0.062107184121828474,
+          "ci95_cluster": [
+            -0.3638572695732538,
+            0.009041932894492982
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "E22 reaction counts and GPR class are coarse controls, not graph centrality, active flux, flux-change burden, growth response, or regulon membership.",
+    "Operon cluster-robust SEs do not account for dependence across operons/pathways/regulons.",
+    "In-sample R-squared changes are descriptive, not evidence of out-of-sample predictive incrementality.",
+    "M3D matrix is processed expression data; bootstrap and cluster assumptions remain model-dependent."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "manifest_version": "v26",
+  "scope": {
+    "domain": "([2,5] x [9.25,22]) union ([1,2.5] x [5,22])",
+    "coordinates": [
+      "q_glc",
+      "q_O2"
+    ],
+    "fixed_context": "iJO1366 raw BiGG model; all other bounds fixed to the locked E22 physiology; objective weights from NumPy seed 20240901; three-stage lexicographic selector",
+    "excluded_claims": [
+      "full rectangle [1,5] x [5,22]",
+      "other exchange bounds",
+      "other models or environments",
+      "exact-arithmetic KKT optimality over the continuum"
+    ]
+  },
+  "tier_legend": {
+    "verified (exact)": "Exact rational or modular-arithmetic claim, subject to any explicitly listed conditioning.",
+    "verified (independent)": "Separately implemented raw-input assembly or different LP backend; numerical tolerances remain applicable.",
+    "diagnostic": "Numerical comparison or residual supporting, but not exactly proving, the stated property.",
+    "assumed": "Locked inputs or semantics accepted as the intended scientific specification; not independently established by this audit."
+  },
+  "claims": [
+    {
+      "id": "domain_tiling_and_reference_path_coverage",
+      "tier": "verified (exact)",
+      "result": true,
+      "evidence": "/home/user/v6_glc_o2_exact_geometry_audit_v26.json",
+      "method": "Fraction-based reconstruction of the 16 fixed-diagonal triangles and exact segment subdivision of the eight-anchor path against rational rectangle boundaries."
+    },
+    {
+      "id": "endpoint_witness_kkt_and_triangle_cross_complementarity",
+      "tier": "verified (independent)",
+      "result": "pass at stated float64 residual thresholds",
+      "evidence": "/home/user/v6_glc_o2_raw_model_witness_audit_v26.json",
+      "method": "Separate raw-input assembly from locked BiGG JSON; no COBRApy, LPEngine, or LP solver in the checker. Checks all 54 saved endpoint stage witnesses and all 48 triangle-stage cross-complementarity groups in float64 under explicit residual thresholds."
+    },
+    {
+      "id": "endpoint_objectives_and_final_selected_flux_cross_backend",
+      "tier": "verified (independent)",
+      "result": "GLPK 5.0 independently rebuilt and solved all 54 vertex LPs; stage objectives and final selector agree at the recorded tolerances; stage-1/2 flux representatives differ because those faces are nonunique.",
+      "evidence": "/home/user/v6_glc_o2_lshaped_glpk_crosscheck_v26.json",
+      "method": "A second raw-JSON LP assembler and GLPK 5.0, with no COBRApy/LPEngine imports, independently solves all 54 vertex-stage LPs. Stage-1 growth values differ by at most 6.71e-11; stage-2 pFBA values by at most 5.07e-8; stage-3 objective by at most 2.21e-8; final selected flux by at most 5.74e-9 in max norm. Stage-1/2 flux representatives are not expected to match because those optimal faces are nonunique (observed representative differences up to 1000 and 5, respectively). The two solvers return different stage-1/2 flux representatives and different valid positive-bound dual masks, consistent with degeneracy; those masks are not used as a cross-backend equality criterion."
+    },
+    {
+      "id": "stage3_active_matrix_full_column_rank",
+      "tier": "verified (exact), conditional on numerically selected active sets",
+      "result": "all 112 nonempty triangle faces (16 interiors, 48 edge copies, 48 vertex copies) have exact full-column-rank active matrices; 66 distinct HiGHS-derived active matrices. Separately, all 16 GLPK-derived full-triangle active matrices also have exact full column rank modulo prime 1000003. Positive reduced-cost sets differ between solvers because dual multipliers are nonunique; both sets pass the exact rank test at the level checked.",
+      "evidence": [
+        "/home/user/v6_glc_o2_exact_face_rank_certificate_v26.json",
+        "/home/user/v6_glc_o2_exact_rank_certificate_v26.json"
+      ],
+      "method": "Exact finite-decimal rational LP constraint matrices reconstructed from raw locked model JSON. Each full-size minor is nonzero modulo prime 1000003, proving the corresponding matrix full-column-rank over Q. Face active sets are unions of positive endpoint reduced-cost/row-dual sets; that set-selection/sign condition is numerical, so exactness is conditional on it."
+    },
+    {
+      "id": "single_common_affine_flux_map_over_domain",
+      "tier": "diagnostic",
+      "result": "numerical agreement within stated solver tolerances",
+      "evidence": [
+        "/home/user/v6_glc_o2_lshaped_global_independent_check_v26.json",
+        "/home/user/v6_glc_o2_lshaped_global_certificate.json"
+      ],
+      "method": "Maximum pairwise triangle-Jacobian difference 1.9564e-11 in L1; maximum common-plane vertex component error 5.6048e-12. The endpoint primal-dual optimality and exact conditional active-rank evidence support, but do not convert all floating-point KKT steps into an exact rational proof."
+    },
+    {
+      "id": "fixed_lexicographic_tolerance_branches",
+      "tier": "diagnostic",
+      "result": "stage-1 growth values and stage-2 parsimony values stay in the recorded affine branches on every triangle",
+      "evidence": "/home/user/v6_glc_o2_lshaped_global_independent_check_v26.json",
+      "method": "Endpoint ranges plus the affine value certificates; finite floating-point LP tolerance protocol."
+    },
+    {
+      "id": "globality_outside_declared_domain",
+      "tier": "diagnostic",
+      "result": "No claim. The exploratory (5,5) point differs from the common affine plane; a multi-cell cover of the remainder is unproved.",
+      "evidence": "/home/user/v6_glc_o2_rectangle_grid_probe.json",
+      "method": "The exploratory point (5,5) disproves extension of the single affine map to the whole rectangle, but is not a complete certificate for a multi-cell cover there."
+    }
+  ],
+  "residual_trust_assumptions": [
+    "The locked BiGG JSON is the intended model specification; the raw-input audits remove shared model-builder code, but the same authoritative source-data file is intentionally shared, so source-data errors remain common-mode.",
+    "Exact modular rank treats finite-decimal stoichiometric coefficients in the JSON as exact rationals. The production solver uses floating-point representations.",
+    "Endpoint KKT, dual feasibility/positivity, and triangle cross-complementarity are checked numerically; no exact rational primal-dual LP optimality certificate has been generated.",
+    "The exact rank proof is conditional on active bounds/rows selected from numerical endpoint reduced costs/duals with a 1e-10 threshold. Strict positivity and persistence of those dual prices are not yet proved in exact arithmetic.",
+    "GLPK and HiGHS agree on stage objectives and the final selected flux at all 18 vertices. Stage-1/2 optimizer fluxes are nonunique and their individual representatives may differ.",
+    "The common-affine-map agreement and tolerance-branch arguments remain floating-point certificate conclusions confined to the 16 triangles covering D.",
+    "HiGHS and GLPK may return different valid dual active sets because of dual degeneracy. Exact full-face rank is established for the HiGHS-derived face active sets; the separate GLPK active-set rank cross-check is for the 16 full triangles."
+  ],
+  "rerun_commands": [
+    "python /home/user/raw_model_witness_audit_v26.py",
+    "python /home/user/independent_glpk_lshaped_check_v26.py",
+    "python /home/user/exact_geometry_audit_v26.py",
+    "python /home/user/exact_modular_face_rank_certificate_v26.py",
+    "python /home/user/exact_modular_rank_certificate_v26.py",
+    "python /home/user/verify_v6_glc_o2_lshaped_global_certificate_v26.py"
+  ],
+  "claim_tier_summary": {
+    "verified_exact_geometry": "pass",
+    "verified_independent_raw_witness_audit": "pass within float64 residual thresholds",
+    "verified_independent_glpk_vertex_reproduction": "pass at 1e-6 comparison threshold for objective values/final flux",
+    "verified_exact_conditional_active_rank": "pass for all 112 faces; conditional on numerical dual active-set selection",
+    "diagnostic_common_affine_map": "pass within reported numerical tolerances",
+    "full_box_or_other_bounds": "not claimed"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "claim_tier": "diagnostic numerical consequence of certified K and exact path geometry",
+  "definition": "Per-gene peak=max over associated reactions of max_e |Delta dot v_e|; event-TV=max over associated reactions of sum_e |Delta dot v_e|. Events are the six internal anchors of the seven-segment reference path.",
+  "n_panel_genes": 433,
+  "n_nonzero_event_score_genes": 424,
+  "max_abs_peak_vs_locked_gene_score": 5.231354238688368e-11,
+  "event_TV_over_peak_min": 2.9999999999871014,
+  "event_TV_over_peak_max": 3.000000000000005,
+  "max_abs_ratio_minus_3": 1.2898571100095069e-11,
+  "nonzero_reaction_event_count_min": 4,
+  "nonzero_reaction_event_count_max": 4,
+  "max_K_oxygen_column_L1": 1.713262243844829e-12,
+  "path_glucose_slope_change_nonzero": [
+    -2.6645352591003757e-15,
+    0.7000000000000028,
+    -2.6645352591003757e-15,
+    1.4000000000000012,
+    1.3999999999999995,
+    0.7000000000000008
+  ],
+  "interpretation": "On this locked path, the event-summed curvature statistic is approximately three times the peak statistic for nonzero genes, so it supplies no independent ranking/association robustness check here. This is path-specific; do not generalize to other trajectories."
+}

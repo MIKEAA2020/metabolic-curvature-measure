@@ -1,0 +1,51 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+upper_oxygen tri 1/8 True,True,True
+upper_oxygen tri 2/8 True,True,True
+upper_oxygen tri 3/8 True,True,True
+upper_oxygen tri 4/8 True,True,True
+upper_oxygen tri 5/8 True,True,True
+upper_oxygen tri 6/8 True,True,True
+upper_oxygen tri 7/8 True,True,True
+upper_oxygen tri 8/8 True,True,True
+lower_glucose tri 1/8 True,True,True
+lower_glucose tri 2/8 True,True,True
+lower_glucose tri 3/8 True,True,True
+lower_glucose tri 4/8 True,True,True
+lower_glucose tri 5/8 True,True,True
+lower_glucose tri 6/8 True,True,True
+lower_glucose tri 7/8 True,True,True
+lower_glucose tri 8/8 True,True,True
+{
+  "description": "Finite primal-dual convex-interpolation certificate over the union of two overlapping uptake rectangles. Each rectangle is exactly tiled by the listed triangles. This is a global claim on the explicit 2D L-shaped domain only, not on the full [1,5]x[5,22] bounding box or all exchange bounds.",
+  "n_unique_vertex_solves": 18,
+  "n_triangles": 16,
+  "solver": "HiGHS 1.16.0 simplex, presolve off; primal/dual feasibility 1e-7; hybrid lex bands 1e-9",
+  "all_triangle_stage_certificates_pass": true,
+  "all_stage3_uniqueness_checks_pass": true,
+  "worst_residuals": {
+    "primal_bound_violation": 0.0,
+    "primal_row_violation": 3.852473895449293e-13,
+    "stationarity_inf": 1.716848885280342e-11,
+    "dual_objective_gap": 7.691767223150237e-10
+  },
+  "max_cross_complementarity": 4.547473508864641e-10,
+  "min_stage3_gram_lu_pivot": 1.4344517165554939e-05,
+  "stage1_mu_range": [
+    0.08647858262764395,
+    0.48465335156068257
+  ],
+  "stage2_s2_range": [
+    80.2317257919523,
+    355.2497473991271
+  ],
+  "affine_map_consistency": {
+    "max_pairwise_K_L1_difference": 1.9563494256597535e-11,
+    "all_maps_match_reference_K_within_1e-7": true
+  },
+  "reference_path_coverage": {
+    "dense_probe_points": 7007,
+    "all_in_union": true
+  },
+  "wall_seconds": 74.98814797401428
+}

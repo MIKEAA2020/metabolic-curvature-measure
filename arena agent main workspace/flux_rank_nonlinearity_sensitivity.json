@@ -1,0 +1,52 @@
+{
+  "n_genes": 424,
+  "n_operon_blocks": 276,
+  "spearman_log_kappa_vs_log_maxflux": 0.9999281384363247,
+  "pearson_log_kappa_vs_log_maxflux": 0.6997718888853397,
+  "models": {
+    "base_controls": {
+      "r2_in_sample": 0.5181881022996502,
+      "design_rank": 7,
+      "n_parameters": 7
+    },
+    "base_plus_flux_rank": {
+      "r2_in_sample": 0.5491669114406041,
+      "design_rank": 8,
+      "n_parameters": 8
+    },
+    "base_plus_flux_rank_plus_kappa": {
+      "r2_in_sample": 0.551080415935512,
+      "design_rank": 9,
+      "n_parameters": 9,
+      "kappa_mu": {
+        "beta_std": -0.1780575585125756,
+        "cluster_se": 0.12865420163869534,
+        "ci95": [
+          -0.43132980556014544,
+          0.07521468853499425
+        ],
+        "p_cluster_t_nominal": 0.16748030178594125
+      }
+    },
+    "base_plus_rank_polynomial4": {
+      "r2_in_sample": 0.5608563882303219,
+      "design_rank": 11,
+      "n_parameters": 11
+    },
+    "base_plus_rank_polynomial4_plus_kappa": {
+      "r2_in_sample": 0.5686715499762041,
+      "design_rank": 12,
+      "n_parameters": 12,
+      "kappa_mu": {
+        "beta_std": -0.6020504487003214,
+        "cluster_se": 0.22523367055313492,
+        "ci95": [
+          -1.045451730004507,
+          -0.158649167396136
+        ],
+        "p_cluster_t_nominal": 0.007966802714816722
+      }
+    }
+  },
+  "warning": "All models are in-sample; the rank control is derived from the same LP trajectory and is not an independent biological measurement."
+}

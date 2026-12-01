@@ -1,0 +1,33 @@
+{
+  "lp_solution": [
+    2.0,
+    3.0
+  ],
+  "theta": [
+    2.0,
+    3.0
+  ],
+  "phi": -1.0,
+  "wplus_upper_prices": [
+    1.0,
+    -0.0
+  ],
+  "wminus_lower_prices": [
+    0.0,
+    1.0
+  ],
+  "gradient_g_from_dual_map": [
+    -1.0,
+    1.0
+  ],
+  "gradient_g_finite_difference": [
+    -1.0000000000065512,
+    1.0000000000065512
+  ],
+  "max_abs_error": 6.551204023708124e-12,
+  "expected_gradient": [
+    -1.0,
+    1.0
+  ],
+  "interpretation": "Both parameterized upper and lower bounds are active; the corrected map gives the exact finite-difference gradient. This is a local gradient check, not a 2D Monge-Ampere atom test."
+}

@@ -1,0 +1,1655 @@
+{
+  "title": "Extended flux/topology controls for locked V6 score",
+  "method": "Processed M3D stationary max-|log2FC| response; same E22 active/total counts, GPR classes, baseline expression, and operon-cluster sandwich OLS as primary analysis. Added trajectory absolute-flux, flux-movement and reaction-network degree covariates. All are descriptive in-sample sensitivities, not held-out tests.",
+  "n_genes": 424,
+  "n_operons": 276,
+  "feature_definitions": {
+    "mean_abs_flux": "mean |v_r(t)| over associated reactions and 57 sampled path points, then log1p",
+    "max_abs_flux": "maximum |v_r(t)| over associated reactions and path points, then log1p",
+    "mean_path_TV": "mean over associated reactions of sum_j |v_r(t[j+1])-v_r(t[j])|, then log1p",
+    "max_path_TV": "maximum per-reaction path total variation, then log1p",
+    "mean_step_flux": "mean over associated reactions of maximum adjacent-sample |flux difference|, then log1p",
+    "reaction_degree": "number of other reactions sharing at least one stoichiometric metabolite; gene mean/max, then log1p",
+    "reference_growth_loss": "fractional biomass-growth loss after an in-silico single-gene deletion at glucose uptake 5 and oxygen uptake 22; an essentiality indicator uses retained growth <1e-6"
+  },
+  "new_feature_correlations": {
+    "log_mean_abs_flux": {
+      "pearson_with_log10_kappa_mu": 0.6087753990409365,
+      "spearman_with_log10_kappa_mu": 0.9849968738157951,
+      "pearson_with_response": 0.34715049392238206
+    },
+    "log_max_abs_flux": {
+      "pearson_with_log10_kappa_mu": 0.6997718888853397,
+      "spearman_with_log10_kappa_mu": 0.9999248310343161,
+      "pearson_with_response": 0.3536703173509368
+    },
+    "log_mean_path_TV": {
+      "pearson_with_log10_kappa_mu": 0.6354809652035359,
+      "spearman_with_log10_kappa_mu": 0.983411331131736,
+      "pearson_with_response": 0.3440654278805482
+    },
+    "log_max_path_TV": {
+      "pearson_with_log10_kappa_mu": 0.6912100480080248,
+      "spearman_with_log10_kappa_mu": 0.9999428260228421,
+      "pearson_with_response": 0.3491280529297309
+    },
+    "log_mean_step_flux": {
+      "pearson_with_log10_kappa_mu": 0.4801592439970956,
+      "spearman_with_log10_kappa_mu": 0.9839661625166191,
+      "pearson_with_response": 0.33104287365936746
+    },
+    "log_mean_rxn_degree": {
+      "pearson_with_log10_kappa_mu": -0.10627890315162807,
+      "spearman_with_log10_kappa_mu": -0.09857149273097537,
+      "pearson_with_response": 0.07639167792171397
+    },
+    "log_max_rxn_degree": {
+      "pearson_with_log10_kappa_mu": -0.07197447269408681,
+      "spearman_with_log10_kappa_mu": -0.0949751622313224,
+      "pearson_with_response": 0.10383258218622488
+    },
+    "reference_growth_loss_fraction": {
+      "pearson_with_log10_kappa_mu": -0.4186034616676464,
+      "spearman_with_log10_kappa_mu": -0.3380045809705348,
+      "pearson_with_response": -0.05370697534952257
+    },
+    "reference_essential": {
+      "pearson_with_log10_kappa_mu": -0.4672934292043718,
+      "spearman_with_log10_kappa_mu": -0.47773340292228,
+      "pearson_with_response": -0.11049434884468132
+    }
+  },
+  "models": {
+    "base_controls": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 7,
+      "n_predictors": 7,
+      "r2_in_sample": 0.5181881022996503,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.2536245906363455,
+          "cluster_se": 0.1005887208019569,
+          "p_cluster_t_nominal": 1.4517286237994992e-28,
+          "ci95": [
+            1.0556028313727153,
+            1.4516463498999757
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.6384583636706427,
+          "cluster_se": 0.05655782568289881,
+          "p_cluster_t_nominal": 1.5532316082834352e-24,
+          "ci95": [
+            0.5271170517167535,
+            0.7497996756245319
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.15114074229562036,
+          "cluster_se": 0.06193294151609584,
+          "p_cluster_t_nominal": 0.01530282554161752,
+          "ci95": [
+            0.029217827503465826,
+            0.2730636570877749
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.14768012994249735,
+          "cluster_se": 0.06598056685190368,
+          "p_cluster_t_nominal": 0.026006079810243405,
+          "ci95": [
+            -0.2775713127814717,
+            -0.017788947103523023
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": 0.16783420063196353,
+          "cluster_se": 0.12815145819597346,
+          "p_cluster_t_nominal": 0.19140562160225785,
+          "ci95": [
+            -0.0844483316623782,
+            0.42011673292630525
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.30994121584922585,
+          "cluster_se": 0.18718074961104927,
+          "p_cluster_t_nominal": 0.09889500421966836,
+          "ci95": [
+            -0.05854802472121323,
+            0.6784304564196649
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.03083686729007251,
+          "cluster_se": 0.11066222986169083,
+          "p_cluster_t_nominal": 0.7807170556376742,
+          "ci95": [
+            -0.24868961724592964,
+            0.18701588266578462
+          ]
+        }
+      }
+    },
+    "base_plus_flux_burden": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 9,
+      "n_predictors": 9,
+      "r2_in_sample": 0.5311471785023778,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.2263475127684902,
+          "cluster_se": 0.09566263851553398,
+          "p_cluster_t_nominal": 8.241586645942455e-30,
+          "ci95": [
+            1.0380233763880005,
+            1.41467164914898
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.6015761361278787,
+          "cluster_se": 0.05720545697922082,
+          "p_cluster_t_nominal": 5.829112166070465e-22,
+          "ci95": [
+            0.48895987915401695,
+            0.7141923931017405
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.1564789779706591,
+          "cluster_se": 0.058785656201771466,
+          "p_cluster_t_nominal": 0.00822849381032541,
+          "ci95": [
+            0.040751896765792564,
+            0.27220605917552565
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.14702392011554993,
+          "cluster_se": 0.06878655135468313,
+          "p_cluster_t_nominal": 0.033448014544958736,
+          "ci95": [
+            -0.28243904225186206,
+            -0.011608797979237806
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": 0.16880767554571044,
+          "cluster_se": 0.12371561207252899,
+          "p_cluster_t_nominal": 0.17353155106022652,
+          "ci95": [
+            -0.07474232643922765,
+            0.41235767753064856
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.28359696289181796,
+          "cluster_se": 0.15735428357220918,
+          "p_cluster_t_nominal": 0.07259579454351621,
+          "ci95": [
+            -0.026175065345674042,
+            0.59336899112931
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": 0.03600761593245613,
+          "cluster_se": 0.1096529198561609,
+          "p_cluster_t_nominal": 0.7428757090247441,
+          "ci95": [
+            -0.17985817821618952,
+            0.25187341008110176
+          ]
+        },
+        "z_log_mean_abs_flux": {
+          "beta_std_or_raw": 0.05212632047127245,
+          "cluster_se": 0.1351220158404519,
+          "p_cluster_t_nominal": 0.6999636256706594,
+          "ci95": [
+            -0.2138786458773386,
+            0.3181312868198835
+          ]
+        },
+        "z_log_max_abs_flux": {
+          "beta_std_or_raw": 0.065056280873687,
+          "cluster_se": 0.1302070426314485,
+          "p_cluster_t_nominal": 0.6177300813681239,
+          "ci95": [
+            -0.1912729322312112,
+            0.3213854939785852
+          ]
+        }
+      }
+    },
+    "base_plus_flux_movement": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 10,
+      "n_predictors": 10,
+      "r2_in_sample": 0.5373493056653741,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.2562714241546378,
+          "cluster_se": 0.10073226993627936,
+          "p_cluster_t_nominal": 1.3559445171838131e-28,
+          "ci95": [
+            1.0579670700643444,
+            1.4545757782449311
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.6082166183452944,
+          "cluster_se": 0.05624511002769139,
+          "p_cluster_t_nominal": 6.054960750164616e-23,
+          "ci95": [
+            0.4974909271458969,
+            0.7189423095446918
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.1511556707669693,
+          "cluster_se": 0.060050446799047044,
+          "p_cluster_t_nominal": 0.012399913181533308,
+          "ci95": [
+            0.03293868754152021,
+            0.2693726539924184
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.17521124758066242,
+          "cluster_se": 0.07252221523415003,
+          "p_cluster_t_nominal": 0.016345326864415692,
+          "ci95": [
+            -0.3179805017462114,
+            -0.032441993415113474
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": 0.15288116824959036,
+          "cluster_se": 0.12641000506860875,
+          "p_cluster_t_nominal": 0.2275451409112781,
+          "ci95": [
+            -0.09597309088244665,
+            0.4017354273816274
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.2064858112350918,
+          "cluster_se": 0.1602176419504572,
+          "p_cluster_t_nominal": 0.19855657134622293,
+          "ci95": [
+            -0.10892310411004397,
+            0.5218947265802276
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.0005632266861921864,
+          "cluster_se": 0.11413915287627276,
+          "p_cluster_t_nominal": 0.9960663831175179,
+          "ci95": [
+            -0.2252607441933464,
+            0.22413429082096203
+          ]
+        },
+        "z_log_mean_path_TV": {
+          "beta_std_or_raw": -0.27325360663603604,
+          "cluster_se": 0.19986980867236126,
+          "p_cluster_t_nominal": 0.17269225386261375,
+          "ci95": [
+            -0.6667228825294039,
+            0.12021566925733185
+          ]
+        },
+        "z_log_max_path_TV": {
+          "beta_std_or_raw": 0.17888675297459944,
+          "cluster_se": 0.14376860411310274,
+          "p_cluster_t_nominal": 0.21446019927145157,
+          "ci95": [
+            -0.10414012803529527,
+            0.46191363398449414
+          ]
+        },
+        "z_log_mean_step_flux": {
+          "beta_std_or_raw": 0.2277296348515221,
+          "cluster_se": 0.10071903047779233,
+          "p_cluster_t_nominal": 0.024538397595097437,
+          "ci95": [
+            0.029451344328201234,
+            0.42600792537484294
+          ]
+        }
+      }
+    },
+    "base_plus_network_degree": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 9,
+      "n_predictors": 9,
+      "r2_in_sample": 0.528189797656029,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.2658492169134758,
+          "cluster_se": 0.09917676689692555,
+          "p_cluster_t_nominal": 1.2942135620575053e-29,
+          "ci95": [
+            1.0706070694596423,
+            1.4610913643673094
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.633794402569647,
+          "cluster_se": 0.052968702822038985,
+          "p_cluster_t_nominal": 7.648992130433498e-27,
+          "ci95": [
+            0.5295187379115425,
+            0.7380700672277516
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.11860392522457573,
+          "cluster_se": 0.06547606912872271,
+          "p_cluster_t_nominal": 0.07116852083449825,
+          "ci95": [
+            -0.010294089335765436,
+            0.2475019397849169
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.21291996671378047,
+          "cluster_se": 0.06795857176192527,
+          "p_cluster_t_nominal": 0.001916733616845844,
+          "ci95": [
+            -0.34670510514729647,
+            -0.07913482828026444
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": 0.14362210361387465,
+          "cluster_se": 0.12597557423094402,
+          "p_cluster_t_nominal": 0.2552453802204039,
+          "ci95": [
+            -0.10437692286317996,
+            0.39162113009092925
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.3232665181978747,
+          "cluster_se": 0.1783062080942141,
+          "p_cluster_t_nominal": 0.07092431948424514,
+          "ci95": [
+            -0.02775205260152941,
+            0.6742850889972789
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.04832696715336727,
+          "cluster_se": 0.1102569529320957,
+          "p_cluster_t_nominal": 0.6615040981355839,
+          "ci95": [
+            -0.26538187765021193,
+            0.16872794334347738
+          ]
+        },
+        "z_log_mean_rxn_degree": {
+          "beta_std_or_raw": -0.46289506935462893,
+          "cluster_se": 0.21842730357277002,
+          "p_cluster_t_nominal": 0.03496823572447957,
+          "ci95": [
+            -0.8928971469220519,
+            -0.032892991787206005
+          ]
+        },
+        "z_log_max_rxn_degree": {
+          "beta_std_or_raw": 0.4739576337620985,
+          "cluster_se": 0.21449124287969792,
+          "p_cluster_t_nominal": 0.027951127733568438,
+          "ci95": [
+            0.051704194976404605,
+            0.8962110725477923
+          ]
+        }
+      }
+    },
+    "base_plus_reference_KO_growth": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 9,
+      "n_predictors": 9,
+      "r2_in_sample": 0.5337080036824068,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.9160319676615174,
+          "cluster_se": 0.18663285392390777,
+          "p_cluster_t_nominal": 3.8211114658542036e-21,
+          "ci95": [
+            1.5486213298111022,
+            2.2834426055119326
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.6071613097964104,
+          "cluster_se": 0.05726989905505893,
+          "p_cluster_t_nominal": 3.0448065874823255e-22,
+          "ci95": [
+            0.49441819035599843,
+            0.7199044292368223
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.1543935789871934,
+          "cluster_se": 0.05886686533301165,
+          "p_cluster_t_nominal": 0.00920857548925717,
+          "ci95": [
+            0.03850662722320011,
+            0.27028053075118663
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.13830889753841485,
+          "cluster_se": 0.06156259136602902,
+          "p_cluster_t_nominal": 0.025456633242124847,
+          "ci95": [
+            -0.2595027307031753,
+            -0.017115064373654412
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": 0.1126324733933588,
+          "cluster_se": 0.14007488336830054,
+          "p_cluster_t_nominal": 0.42204093611348137,
+          "ci95": [
+            -0.1631228460111907,
+            0.3883877927979083
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.16079438990154535,
+          "cluster_se": 0.16964040901764302,
+          "p_cluster_t_nominal": 0.34403580513137866,
+          "ci95": [
+            -0.1731644473125564,
+            0.49475322711564707
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": 0.029666293747555705,
+          "cluster_se": 0.10718858518239886,
+          "p_cluster_t_nominal": 0.7821667115431952,
+          "ci95": [
+            -0.18134814247922615,
+            0.24068072997433754
+          ]
+        },
+        "z_reference_growth_loss": {
+          "beta_std_or_raw": 0.5971199909444741,
+          "cluster_se": 0.14552302083690682,
+          "p_cluster_t_nominal": 5.372339810305292e-05,
+          "ci95": [
+            0.31063931627501773,
+            0.8836006656139305
+          ]
+        },
+        "reference_essential": {
+          "beta_std_or_raw": -1.3477329478057984,
+          "cluster_se": 0.32649880554996363,
+          "p_cluster_t_nominal": 4.85960886183263e-05,
+          "ci95": [
+            -1.9904875962098756,
+            -0.7049782994017214
+          ]
+        }
+      }
+    },
+    "base_plus_reference_KO_growth_loss_only": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 8,
+      "n_predictors": 8,
+      "r2_in_sample": 0.5200388850685889,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.2584919000286972,
+          "cluster_se": 0.09810835920796854,
+          "p_cluster_t_nominal": 7.721959269579732e-30,
+          "ci95": [
+            1.0653530497287722,
+            1.451630750328622
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.638282671377421,
+          "cluster_se": 0.056793051603007724,
+          "p_cluster_t_nominal": 2.287638260499923e-24,
+          "ci95": [
+            0.5264782871212597,
+            0.7500870556335824
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.15575619954477893,
+          "cluster_se": 0.06245929147279783,
+          "p_cluster_t_nominal": 0.013228913605329,
+          "ci95": [
+            0.032797097558041485,
+            0.27871530153151636
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.15372671882618968,
+          "cluster_se": 0.06670604798499571,
+          "p_cluster_t_nominal": 0.02193756984240686,
+          "ci95": [
+            -0.285046104043543,
+            -0.02240733360883637
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": 0.11196943433655138,
+          "cluster_se": 0.14425397516456379,
+          "p_cluster_t_nominal": 0.43830000964241367,
+          "ci95": [
+            -0.17201296165295205,
+            0.3959518303260548
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.27255334849429413,
+          "cluster_se": 0.20587444315425582,
+          "p_cluster_t_nominal": 0.1866418281201932,
+          "ci95": [
+            -0.13273681819438332,
+            0.6778435151829716
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.0011995463795426708,
+          "cluster_se": 0.10634885997928914,
+          "p_cluster_t_nominal": 0.9910087471178471,
+          "ci95": [
+            -0.2105608761676296,
+            0.20816178340854427
+          ]
+        },
+        "z_reference_growth_loss": {
+          "beta_std_or_raw": -0.05311130745419976,
+          "cluster_se": 0.05025512803761834,
+          "p_cluster_t_nominal": 0.29151504057782723,
+          "ci95": [
+            -0.1520449531620649,
+            0.04582233825366537
+          ]
+        }
+      }
+    },
+    "base_plus_all_new_controls": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 14,
+      "n_predictors": 14,
+      "r2_in_sample": 0.5564228935748207,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.3050660101209635,
+          "cluster_se": 0.09767977813877889,
+          "p_cluster_t_nominal": 1.0230242120811906e-31,
+          "ci95": [
+            1.112770876458763,
+            1.497361143783164
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.5800846169642069,
+          "cluster_se": 0.0572900659187802,
+          "p_cluster_t_nominal": 1.0945942316404934e-20,
+          "ci95": [
+            0.46730179647380565,
+            0.6928674374546081
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.11462528673428599,
+          "cluster_se": 0.0629733962103557,
+          "p_cluster_t_nominal": 0.06981281244546556,
+          "ci95": [
+            -0.009345896167342632,
+            0.2385964696359146
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.1800610814363498,
+          "cluster_se": 0.07130607477826983,
+          "p_cluster_t_nominal": 0.012126161783663518,
+          "ci95": [
+            -0.3204362076055878,
+            -0.0396859552671118
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": 0.0674944846450359,
+          "cluster_se": 0.12745924707808837,
+          "p_cluster_t_nominal": 0.5968596746111307,
+          "ci95": [
+            -0.18342534155012674,
+            0.3184143108401985
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.12007572715294171,
+          "cluster_se": 0.16451432328703972,
+          "p_cluster_t_nominal": 0.46608475108046366,
+          "ci95": [
+            -0.2037917548235407,
+            0.4439432091294241
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.0386640859704422,
+          "cluster_se": 0.11092355836193851,
+          "p_cluster_t_nominal": 0.727682503669436,
+          "ci95": [
+            -0.2570312944953337,
+            0.1797031225544493
+          ]
+        },
+        "z_log_mean_abs_flux": {
+          "beta_std_or_raw": -1.6585536209829184,
+          "cluster_se": 0.8949135267736337,
+          "p_cluster_t_nominal": 0.06490871046223082,
+          "ci95": [
+            -3.4203053317879246,
+            0.10319808982208789
+          ]
+        },
+        "z_log_max_abs_flux": {
+          "beta_std_or_raw": 5.579749093776732,
+          "cluster_se": 1.800099929364835,
+          "p_cluster_t_nominal": 0.00213822273641335,
+          "ci95": [
+            2.0360222025185,
+            9.123475985034963
+          ]
+        },
+        "z_log_mean_path_TV": {
+          "beta_std_or_raw": 0.838306756290157,
+          "cluster_se": 0.6383398267578705,
+          "p_cluster_t_nominal": 0.19018973401171893,
+          "ci95": [
+            -0.41834681773735205,
+            2.094960330317666
+          ]
+        },
+        "z_log_max_path_TV": {
+          "beta_std_or_raw": -5.350167278019383,
+          "cluster_se": 1.689904212263181,
+          "p_cluster_t_nominal": 0.0017195739208168569,
+          "ci95": [
+            -8.676959809343273,
+            -2.0233747466954943
+          ]
+        },
+        "z_log_mean_step_flux": {
+          "beta_std_or_raw": 0.7643397035631396,
+          "cluster_se": 0.2675767169261379,
+          "p_cluster_t_nominal": 0.004609904819736713,
+          "ci95": [
+            0.2375807210324724,
+            1.291098686093807
+          ]
+        },
+        "z_log_mean_rxn_degree": {
+          "beta_std_or_raw": -0.3246005819781118,
+          "cluster_se": 0.2735125071552431,
+          "p_cluster_t_nominal": 0.23633659144135621,
+          "ci95": [
+            -0.8630449265892999,
+            0.21384376263307625
+          ]
+        },
+        "z_log_max_rxn_degree": {
+          "beta_std_or_raw": 0.346481262134098,
+          "cluster_se": 0.2679221466314579,
+          "p_cluster_t_nominal": 0.19702158175602907,
+          "ci95": [
+            -0.18095774294188083,
+            0.8739202672100769
+          ]
+        }
+      }
+    },
+    "base_plus_all_new_and_growth_loss_only": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 15,
+      "n_predictors": 15,
+      "r2_in_sample": 0.5585142653792756,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.3213979231632653,
+          "cluster_se": 0.10212165865199156,
+          "p_cluster_t_nominal": 3.126479015660319e-30,
+          "ci95": [
+            1.12035837972378,
+            1.5224374666027507
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.5868103829380182,
+          "cluster_se": 0.05712259752200736,
+          "p_cluster_t_nominal": 3.639303421368661e-21,
+          "ci95": [
+            0.47435724540099017,
+            0.6992635204750464
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.11813674483227951,
+          "cluster_se": 0.06395120305917457,
+          "p_cluster_t_nominal": 0.06577839685639265,
+          "ci95": [
+            -0.0077593758842395,
+            0.24403286554879852
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.1912305676777494,
+          "cluster_se": 0.07352499568502502,
+          "p_cluster_t_nominal": 0.009801271574213259,
+          "ci95": [
+            -0.33597392338723187,
+            -0.04648721196826691
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": -0.0039351065912069105,
+          "cluster_se": 0.1473066744140333,
+          "p_cluster_t_nominal": 0.9787074593088807,
+          "ci95": [
+            -0.2939271314045313,
+            0.28605691822211743
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.057262017273096356,
+          "cluster_se": 0.1843690751609287,
+          "p_cluster_t_nominal": 0.7563524370080009,
+          "ci95": [
+            -0.30569208261108555,
+            0.4202161171572783
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.01902731892676815,
+          "cluster_se": 0.10959752141900818,
+          "p_cluster_t_nominal": 0.8622990281267779,
+          "ci95": [
+            -0.23478405416803358,
+            0.19672941631449728
+          ]
+        },
+        "z_log_mean_abs_flux": {
+          "beta_std_or_raw": -1.6200311875705176,
+          "cluster_se": 0.8899115394513272,
+          "p_cluster_t_nominal": 0.0697787615477781,
+          "ci95": [
+            -3.3719358467232055,
+            0.13187347158217033
+          ]
+        },
+        "z_log_max_abs_flux": {
+          "beta_std_or_raw": 5.418964965435791,
+          "cluster_se": 1.8071805970136938,
+          "p_cluster_t_nominal": 0.002960663955244745,
+          "ci95": [
+            1.8612988744998074,
+            8.976631056371774
+          ]
+        },
+        "z_log_mean_path_TV": {
+          "beta_std_or_raw": 0.734410650084847,
+          "cluster_se": 0.6437608709079278,
+          "p_cluster_t_nominal": 0.25494033726886234,
+          "ci95": [
+            -0.5329149425455596,
+            2.0017362427152534
+          ]
+        },
+        "z_log_max_path_TV": {
+          "beta_std_or_raw": -5.1827894114613855,
+          "cluster_se": 1.6975191509373344,
+          "p_cluster_t_nominal": 0.0024863093168962006,
+          "ci95": [
+            -8.524572923294008,
+            -1.841005899628764
+          ]
+        },
+        "z_log_mean_step_flux": {
+          "beta_std_or_raw": 0.8126949072314189,
+          "cluster_se": 0.2707607574177892,
+          "p_cluster_t_nominal": 0.002933041177717664,
+          "ci95": [
+            0.27966773384697996,
+            1.3457220806158579
+          ]
+        },
+        "z_log_mean_rxn_degree": {
+          "beta_std_or_raw": -0.32395188918190465,
+          "cluster_se": 0.27194635407966067,
+          "p_cluster_t_nominal": 0.234588646427962,
+          "ci95": [
+            -0.8593130611984876,
+            0.2114092828346783
+          ]
+        },
+        "z_log_max_rxn_degree": {
+          "beta_std_or_raw": 0.34402512480658065,
+          "cluster_se": 0.26651017138106825,
+          "p_cluster_t_nominal": 0.19783921889954634,
+          "ci95": [
+            -0.18063422643853422,
+            0.8686844760516955
+          ]
+        },
+        "z_reference_growth_loss": {
+          "beta_std_or_raw": -0.06557882346745281,
+          "cluster_se": 0.05409720607061045,
+          "p_cluster_t_nominal": 0.22646078679183054,
+          "ci95": [
+            -0.17207609107303715,
+            0.04091844413813153
+          ]
+        }
+      }
+    },
+    "base_plus_all_new_growth_loss_only_and_score": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 16,
+      "n_predictors": 16,
+      "r2_in_sample": 0.5716242641360814,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.3110487527758696,
+          "cluster_se": 0.09440780640244587,
+          "p_cluster_t_nominal": 1.3822000987420948e-33,
+          "ci95": [
+            1.1251949138664397,
+            1.4969025916852996
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.5753524613173386,
+          "cluster_se": 0.05566811541979651,
+          "p_cluster_t_nominal": 2.2757350538056163e-21,
+          "ci95": [
+            0.4657626577843717,
+            0.6849422648503055
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.09840827312031608,
+          "cluster_se": 0.060137574444929336,
+          "p_cluster_t_nominal": 0.10290276149684631,
+          "ci95": [
+            -0.019980232017138222,
+            0.21679677825777038
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.17865412000446856,
+          "cluster_se": 0.07525419082881228,
+          "p_cluster_t_nominal": 0.018283011432454307,
+          "ci95": [
+            -0.3268016174681448,
+            -0.03050662254079234
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": -0.0070221727932953115,
+          "cluster_se": 0.13912810142457047,
+          "p_cluster_t_nominal": 0.9597823333498828,
+          "ci95": [
+            -0.2809136308758026,
+            0.266869285289212
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.08858636371082973,
+          "cluster_se": 0.1799207732827764,
+          "p_cluster_t_nominal": 0.6228554665056587,
+          "ci95": [
+            -0.2656106851180782,
+            0.4427834125397377
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.00298441728868859,
+          "cluster_se": 0.1027749079472389,
+          "p_cluster_t_nominal": 0.9768550393572415,
+          "ci95": [
+            -0.20530996549740937,
+            0.1993411309200322
+          ]
+        },
+        "z_log_mean_abs_flux": {
+          "beta_std_or_raw": -0.19318987532810183,
+          "cluster_se": 1.017765704716467,
+          "p_cluster_t_nominal": 0.8495920718551228,
+          "ci95": [
+            -2.1967918076256865,
+            1.8104120569694828
+          ]
+        },
+        "z_log_max_abs_flux": {
+          "beta_std_or_raw": 2.8364590255371525,
+          "cluster_se": 1.9551307143958578,
+          "p_cluster_t_nominal": 0.14798159299156427,
+          "ci95": [
+            -1.0124657899725182,
+            6.685383841046823
+          ]
+        },
+        "z_log_mean_path_TV": {
+          "beta_std_or_raw": -0.4145933695074575,
+          "cluster_se": 0.7470737506830737,
+          "p_cluster_t_nominal": 0.5793755725283588,
+          "ci95": [
+            -1.8853035766807333,
+            1.0561168376658183
+          ]
+        },
+        "z_log_max_path_TV": {
+          "beta_std_or_raw": -2.7597809420455803,
+          "cluster_se": 1.816022615642159,
+          "p_cluster_t_nominal": 0.1297392192398433,
+          "ci95": [
+            -6.3348536772881126,
+            0.8152917931969523
+          ]
+        },
+        "z_log_mean_step_flux": {
+          "beta_std_or_raw": 0.5615995273009489,
+          "cluster_se": 0.28174424879491633,
+          "p_cluster_t_nominal": 0.04721696857546839,
+          "ci95": [
+            0.006949946672284213,
+            1.1162491079296135
+          ]
+        },
+        "z_log_mean_rxn_degree": {
+          "beta_std_or_raw": -0.3402711793000339,
+          "cluster_se": 0.25919254650842616,
+          "p_cluster_t_nominal": 0.19034067643862412,
+          "ci95": [
+            -0.8505248502724587,
+            0.16998249167239088
+          ]
+        },
+        "z_log_max_rxn_degree": {
+          "beta_std_or_raw": 0.3527223976925953,
+          "cluster_se": 0.2540014067558895,
+          "p_cluster_t_nominal": 0.1660588799512054,
+          "ci95": [
+            -0.14731185088152143,
+            0.852756646266712
+          ]
+        },
+        "z_reference_growth_loss": {
+          "beta_std_or_raw": -0.05473404549432048,
+          "cluster_se": 0.05317361404474536,
+          "p_cluster_t_nominal": 0.3042216096227749,
+          "ci95": [
+            -0.15941310409649428,
+            0.049945013107853334
+          ]
+        },
+        "z_log10_kappa_mu": {
+          "beta_std_or_raw": 0.1814513001914877,
+          "cluster_se": 0.06236989679749781,
+          "p_cluster_t_nominal": 0.003918610893577008,
+          "ci95": [
+            0.058668183054051234,
+            0.30423441732892414
+          ]
+        }
+      }
+    },
+    "all_new_controls_plus_locked_score": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 15,
+      "n_predictors": 15,
+      "r2_in_sample": 0.5701737278944761,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.2972499793957362,
+          "cluster_se": 0.08943080783250808,
+          "p_cluster_t_nominal": 8.49712550478792e-36,
+          "ci95": [
+            1.1211939985842538,
+            1.4733059602072185
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.5695121334247064,
+          "cluster_se": 0.05587847952201044,
+          "p_cluster_t_nominal": 6.662659952220703e-21,
+          "ci95": [
+            0.45950820125709535,
+            0.6795160655923175
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.09505773902836562,
+          "cluster_se": 0.059255380344388923,
+          "p_cluster_t_nominal": 0.10981682276948054,
+          "ci95": [
+            -0.021594054215267597,
+            0.21170953227199885
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.1690965194719365,
+          "cluster_se": 0.07333573936556403,
+          "p_cluster_t_nominal": 0.021866738120548145,
+          "ci95": [
+            -0.31346729991619404,
+            -0.02472573902767891
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": 0.05226846727289994,
+          "cluster_se": 0.11786632312641843,
+          "p_cluster_t_nominal": 0.6577849938545213,
+          "ci95": [
+            -0.1797664614680847,
+            0.28430339601388455
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.14147154947852594,
+          "cluster_se": 0.15980360319996637,
+          "p_cluster_t_nominal": 0.3767769726754552,
+          "ci95": [
+            -0.17312227764278268,
+            0.4560653765998346
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.018950960588838633,
+          "cluster_se": 0.10462085996490411,
+          "p_cluster_t_nominal": 0.8563915834584689,
+          "ci95": [
+            -0.22491050138778235,
+            0.18700858021010508
+          ]
+        },
+        "z_log_mean_abs_flux": {
+          "beta_std_or_raw": -0.19392233862609665,
+          "cluster_se": 1.0235348122880235,
+          "p_cluster_t_nominal": 0.8498694365459161,
+          "ci95": [
+            -2.2088814968789645,
+            1.8210368196267712
+          ]
+        },
+        "z_log_max_abs_flux": {
+          "beta_std_or_raw": 2.913456517179288,
+          "cluster_se": 1.965260418704556,
+          "p_cluster_t_nominal": 0.13935802151080207,
+          "ci95": [
+            -0.9554099165559298,
+            6.782322950914505
+          ]
+        },
+        "z_log_mean_path_TV": {
+          "beta_std_or_raw": -0.35344421232208134,
+          "cluster_se": 0.7513649320033399,
+          "p_cluster_t_nominal": 0.6384400796506555,
+          "ci95": [
+            -1.8326021586412935,
+            1.1257137339971308
+          ]
+        },
+        "z_log_max_path_TV": {
+          "beta_std_or_raw": -2.8457544352343174,
+          "cluster_se": 1.8264739890258084,
+          "p_cluster_t_nominal": 0.12036929375873064,
+          "ci95": [
+            -6.441402035408536,
+            0.749893164939901
+          ]
+        },
+        "z_log_mean_step_flux": {
+          "beta_std_or_raw": 0.5159115070719364,
+          "cluster_se": 0.27483458350775053,
+          "p_cluster_t_nominal": 0.06155321673372572,
+          "ci95": [
+            -0.025135513894186112,
+            1.056958528038059
+          ]
+        },
+        "z_log_mean_rxn_degree": {
+          "beta_std_or_raw": -0.3411680047626138,
+          "cluster_se": 0.26017619592167573,
+          "p_cluster_t_nominal": 0.19085158439468963,
+          "ci95": [
+            -0.8533581153851044,
+            0.17102210585987687
+          ]
+        },
+        "z_log_max_rxn_degree": {
+          "beta_std_or_raw": 0.3549541245276515,
+          "cluster_se": 0.2549127279602615,
+          "p_cluster_t_nominal": 0.1649099715798286,
+          "ci95": [
+            -0.14687417636868616,
+            0.8567824254239892
+          ]
+        },
+        "z_log10_kappa_mu": {
+          "beta_std_or_raw": 0.18542915689601247,
+          "cluster_se": 0.06145303100469488,
+          "p_cluster_t_nominal": 0.00278828279562296,
+          "ci95": [
+            0.06445100731211453,
+            0.30640730647991044
+          ]
+        }
+      }
+    },
+    "all_new_controls_plus_KO_growth": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 16,
+      "n_predictors": 16,
+      "r2_in_sample": 0.5588515183365619,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.485370071761011,
+          "cluster_se": 0.3563209849273163,
+          "p_cluster_t_nominal": 4.10966893347684e-05,
+          "ci95": [
+            0.7839066498652639,
+            2.186833493656758
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.5847567437475969,
+          "cluster_se": 0.05888819622156337,
+          "p_cluster_t_nominal": 4.6617730549884926e-20,
+          "ci95": [
+            0.4688277994018908,
+            0.700685688093303
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.11748440917891823,
+          "cluster_se": 0.06362950342255776,
+          "p_cluster_t_nominal": 0.06591113779587658,
+          "ci95": [
+            -0.0077784046669154006,
+            0.24274722302475185
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.18965568874010152,
+          "cluster_se": 0.07345338113429557,
+          "p_cluster_t_nominal": 0.010340991423748176,
+          "ci95": [
+            -0.33425806204905983,
+            -0.04505331543114324
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": -0.004943574083629443,
+          "cluster_se": 0.14796265671251413,
+          "p_cluster_t_nominal": 0.973371108518587,
+          "ci95": [
+            -0.2962269839325258,
+            0.2863398357652669
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.0459684428601328,
+          "cluster_se": 0.1880418997101803,
+          "p_cluster_t_nominal": 0.8070580260912562,
+          "ci95": [
+            -0.3242160817964387,
+            0.4161529675167043
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.019709313668534456,
+          "cluster_se": 0.10977402597540019,
+          "p_cluster_t_nominal": 0.8576424624437518,
+          "ci95": [
+            -0.23581352069884476,
+            0.19639489336177585
+          ]
+        },
+        "z_log_mean_abs_flux": {
+          "beta_std_or_raw": -1.6455072890355495,
+          "cluster_se": 0.8867343698875705,
+          "p_cluster_t_nominal": 0.06456703809789402,
+          "ci95": [
+            -3.3911572836346178,
+            0.10014270556351845
+          ]
+        },
+        "z_log_max_abs_flux": {
+          "beta_std_or_raw": 5.344251953475336,
+          "cluster_se": 1.78691053285841,
+          "p_cluster_t_nominal": 0.003034824366737289,
+          "ci95": [
+            1.826490075779311,
+            8.86201383117136
+          ]
+        },
+        "z_log_mean_path_TV": {
+          "beta_std_or_raw": 0.7833706940450327,
+          "cluster_se": 0.6505034918229472,
+          "p_cluster_t_nominal": 0.22952731867554263,
+          "ci95": [
+            -0.4972286100412404,
+            2.0639699981313058
+          ]
+        },
+        "z_log_max_path_TV": {
+          "beta_std_or_raw": -5.121296975682469,
+          "cluster_se": 1.6734493490152285,
+          "p_cluster_t_nominal": 0.002429490286358798,
+          "ci95": [
+            -8.415696004605454,
+            -1.826897946759484
+          ]
+        },
+        "z_log_mean_step_flux": {
+          "beta_std_or_raw": 0.780235677222203,
+          "cluster_se": 0.28635433938646243,
+          "p_cluster_t_nominal": 0.006848111836783715,
+          "ci95": [
+            0.2165105437678888,
+            1.343960810676517
+          ]
+        },
+        "z_log_mean_rxn_degree": {
+          "beta_std_or_raw": -0.33296364110511156,
+          "cluster_se": 0.2701027398418202,
+          "p_cluster_t_nominal": 0.2187294629632113,
+          "ci95": [
+            -0.8646954227499904,
+            0.19876814053976732
+          ]
+        },
+        "z_log_max_rxn_degree": {
+          "beta_std_or_raw": 0.3515820657628774,
+          "cluster_se": 0.26465446506183893,
+          "p_cluster_t_nominal": 0.1851285525493649,
+          "ci95": [
+            -0.16942409030209482,
+            0.8725882218278497
+          ]
+        },
+        "z_reference_growth_loss": {
+          "beta_std_or_raw": 0.09455034830648401,
+          "cluster_se": 0.3472191746588415,
+          "p_cluster_t_nominal": 0.78559001553854,
+          "ci95": [
+            -0.5889949962195776,
+            0.7780956928325456
+          ]
+        },
+        "reference_essential": {
+          "beta_std_or_raw": -0.3318893793543509,
+          "cluster_se": 0.7086370017445358,
+          "p_cluster_t_nominal": 0.6399060866610524,
+          "ci95": [
+            -1.7269319313024531,
+            1.0631531725937513
+          ]
+        }
+      }
+    },
+    "all_new_controls_plus_KO_growth_and_score": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 17,
+      "n_predictors": 17,
+      "r2_in_sample": 0.57185648902111,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.4472023916267363,
+          "cluster_se": 0.33897050737527457,
+          "p_cluster_t_nominal": 2.701244899758447e-05,
+          "ci95": [
+            0.7798956034124525,
+            2.1145091798410203
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.5736894208926796,
+          "cluster_se": 0.05725537300799466,
+          "p_cluster_t_nominal": 2.397805351125789e-20,
+          "ci95": [
+            0.46097489783337164,
+            0.6864039439519876
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.09793859120744332,
+          "cluster_se": 0.059902674902533745,
+          "p_cluster_t_nominal": 0.10320114125545336,
+          "ci95": [
+            -0.0199874841440017,
+            0.21586466655888834
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.1773925789009791,
+          "cluster_se": 0.07522377575744117,
+          "p_cluster_t_nominal": 0.01906402813721323,
+          "ci95": [
+            -0.32548020040746034,
+            -0.029304957394497844
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": -0.00784807792324011,
+          "cluster_se": 0.13978389335194863,
+          "p_cluster_t_nominal": 0.9552675711930968,
+          "ci95": [
+            -0.28303054627146085,
+            0.26733439042498064
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.07909732941596667,
+          "cluster_se": 0.18403623204783393,
+          "p_cluster_t_nominal": 0.6676834105701588,
+          "ci95": [
+            -0.2832015262391572,
+            0.4413961850710906
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.00360896543133967,
+          "cluster_se": 0.10298411783939768,
+          "p_cluster_t_nominal": 0.9720701559131829,
+          "ci95": [
+            -0.20634637006462123,
+            0.19912843920194187
+          ]
+        },
+        "z_log_mean_abs_flux": {
+          "beta_std_or_raw": -0.21953321858892505,
+          "cluster_se": 1.0194886411945607,
+          "p_cluster_t_nominal": 0.8296645115049803,
+          "ci95": [
+            -2.2265269716569844,
+            1.7874605344791346
+          ]
+        },
+        "z_log_max_abs_flux": {
+          "beta_std_or_raw": 2.7838415953423445,
+          "cluster_se": 1.9351858685248475,
+          "p_cluster_t_nominal": 0.15141809715858617,
+          "ci95": [
+            -1.0258192407058973,
+            6.593502431390586
+          ]
+        },
+        "z_log_mean_path_TV": {
+          "beta_std_or_raw": -0.36976724468177335,
+          "cluster_se": 0.7599843013250004,
+          "p_cluster_t_nominal": 0.6269676949730913,
+          "ci95": [
+            -1.865893521676734,
+            1.1263590323131876
+          ]
+        },
+        "z_log_max_path_TV": {
+          "beta_std_or_raw": -2.7175573879761603,
+          "cluster_se": 1.7949953583089324,
+          "p_cluster_t_nominal": 0.1311835526572515,
+          "ci95": [
+            -6.251235278385021,
+            0.8161205024327001
+          ]
+        },
+        "z_log_mean_step_flux": {
+          "beta_std_or_raw": 0.5355688441534605,
+          "cluster_se": 0.2921503219390866,
+          "p_cluster_t_nominal": 0.06785428683154754,
+          "ci95": [
+            -0.039566422092895404,
+            1.1107041103998165
+          ]
+        },
+        "z_log_mean_rxn_degree": {
+          "beta_std_or_raw": -0.34769256213740063,
+          "cluster_se": 0.25853249311198534,
+          "p_cluster_t_nominal": 0.1797753547068331,
+          "ci95": [
+            -0.8566468335973445,
+            0.16126170932254325
+          ]
+        },
+        "z_log_max_rxn_degree": {
+          "beta_std_or_raw": 0.35896387042725253,
+          "cluster_se": 0.253187980139578,
+          "p_cluster_t_nominal": 0.15738822082655218,
+          "ci95": [
+            -0.1394690438391042,
+            0.8573967846936092
+          ]
+        },
+        "z_reference_growth_loss": {
+          "beta_std_or_raw": 0.0781523071211147,
+          "cluster_se": 0.32688504164930854,
+          "p_cluster_t_nominal": 0.811220132485679,
+          "ci95": [
+            -0.5653626964328602,
+            0.7216673106750895
+          ]
+        },
+        "reference_essential": {
+          "beta_std_or_raw": -0.2755067908817919,
+          "cluster_se": 0.6700489796703402,
+          "p_cluster_t_nominal": 0.6812651104732965,
+          "ci95": [
+            -1.5945838870937539,
+            1.0435703053301701
+          ]
+        },
+        "z_log10_kappa_mu": {
+          "beta_std_or_raw": 0.1807906250184496,
+          "cluster_se": 0.06256846693083333,
+          "p_cluster_t_nominal": 0.004166049868094779,
+          "ci95": [
+            0.05761659718221093,
+            0.3039646528546883
+          ]
+        }
+      }
+    },
+    "all_new_controls_plus_both_scores": {
+      "n": 424,
+      "n_operon_blocks": 276,
+      "rank": 18,
+      "n_predictors": 18,
+      "r2_in_sample": 0.5725518292545099,
+      "coefficients": {
+        "const": {
+          "beta_std_or_raw": 1.4541618245682715,
+          "cluster_se": 0.3400426539121725,
+          "p_cluster_t_nominal": 2.622820456875896e-05,
+          "ci95": [
+            0.7847443787998178,
+            2.123579270336725
+          ]
+        },
+        "z_baseline_expr": {
+          "beta_std_or_raw": 0.5735092970431872,
+          "cluster_se": 0.05730492423597496,
+          "p_cluster_t_nominal": 2.6170272325840575e-20,
+          "ci95": [
+            0.4606972260554425,
+            0.6863213680309319
+          ]
+        },
+        "z_log_active": {
+          "beta_std_or_raw": 0.09712122712273576,
+          "cluster_se": 0.059826058134901876,
+          "p_cluster_t_nominal": 0.10565104014558994,
+          "ci95": [
+            -0.02065401832457492,
+            0.21489647257004643
+          ]
+        },
+        "z_log_total": {
+          "beta_std_or_raw": -0.17780322589018366,
+          "cluster_se": 0.07520461809864046,
+          "p_cluster_t_nominal": 0.01876121878917367,
+          "ci95": [
+            -0.32585313309560965,
+            -0.029753318684757668
+          ]
+        },
+        "gpr_isozyme-or": {
+          "beta_std_or_raw": -0.0007276575049819057,
+          "cluster_se": 0.14020851105487797,
+          "p_cluster_t_nominal": 0.9958629008612682,
+          "ci95": [
+            -0.2767460400976446,
+            0.2752907250876808
+          ]
+        },
+        "gpr_mixed": {
+          "beta_std_or_raw": 0.0808882228653589,
+          "cluster_se": 0.18416763126550442,
+          "p_cluster_t_nominal": 0.6608544552833531,
+          "ci95": [
+            -0.28166930895187864,
+            0.44344575468259645
+          ]
+        },
+        "gpr_single": {
+          "beta_std_or_raw": -0.005412035668365442,
+          "cluster_se": 0.10322283323172562,
+          "p_cluster_t_nominal": 0.9582236530884728,
+          "ci95": [
+            -0.20861938207618408,
+            0.19779531073945322
+          ]
+        },
+        "z_log_mean_abs_flux": {
+          "beta_std_or_raw": -0.19048394429633397,
+          "cluster_se": 1.0217857936603216,
+          "p_cluster_t_nominal": 0.8522508324248163,
+          "ci95": [
+            -2.2019999357320765,
+            1.8210320471394086
+          ]
+        },
+        "z_log_max_abs_flux": {
+          "beta_std_or_raw": 2.744895572248856,
+          "cluster_se": 1.9374718983780044,
+          "p_cluster_t_nominal": 0.15769051998189298,
+          "ci95": [
+            -1.0692656058819,
+            6.559056750379612
+          ]
+        },
+        "z_log_mean_path_TV": {
+          "beta_std_or_raw": -0.39103064849599356,
+          "cluster_se": 0.761871597141172,
+          "p_cluster_t_nominal": 0.6081884820650891,
+          "ci95": [
+            -1.890872308635204,
+            1.1088110116432168
+          ]
+        },
+        "z_log_max_path_TV": {
+          "beta_std_or_raw": -2.6790427774872434,
+          "cluster_se": 1.7975611323026897,
+          "p_cluster_t_nominal": 0.1372713447413462,
+          "ci95": [
+            -6.21777172209051,
+            0.8596861671160232
+          ]
+        },
+        "z_log_mean_step_flux": {
+          "beta_std_or_raw": 0.5277974129781404,
+          "cluster_se": 0.2927075402422343,
+          "p_cluster_t_nominal": 0.07245822720029332,
+          "ci95": [
+            -0.04843480874993833,
+            1.1040296347062193
+          ]
+        },
+        "z_log_mean_rxn_degree": {
+          "beta_std_or_raw": -0.3481737024320114,
+          "cluster_se": 0.25891620123965464,
+          "p_cluster_t_nominal": 0.17981883871630933,
+          "ci95": [
+            -0.8578833524063557,
+            0.1615359475423329
+          ]
+        },
+        "z_log_max_rxn_degree": {
+          "beta_std_or_raw": 0.355579542621727,
+          "cluster_se": 0.25363050036170415,
+          "p_cluster_t_nominal": 0.16205522686752663,
+          "ci95": [
+            -0.14372452928732093,
+            0.8548836145307749
+          ]
+        },
+        "z_reference_growth_loss": {
+          "beta_std_or_raw": 0.08620977486137826,
+          "cluster_se": 0.3283098596719567,
+          "p_cluster_t_nominal": 0.793065823405521,
+          "ci95": [
+            -0.5601101651628676,
+            0.7325297148856241
+          ]
+        },
+        "reference_essential": {
+          "beta_std_or_raw": -0.2921167438506773,
+          "cluster_se": 0.6727510840705727,
+          "p_cluster_t_nominal": 0.6644748169486372,
+          "ci95": [
+            -1.6165132780948768,
+            1.0322797903935221
+          ]
+        },
+        "z_log10_kappa_mu": {
+          "beta_std_or_raw": 0.32627715282238334,
+          "cluster_se": 0.08903822460578618,
+          "p_cluster_t_nominal": 0.00029735190489610407,
+          "ci95": [
+            0.15099402229265294,
+            0.5015602833521138
+          ]
+        },
+        "z_log10_kappa_V_E22": {
+          "beta_std_or_raw": -0.14886647812264653,
+          "cluster_se": 0.07791171496698725,
+          "p_cluster_t_nominal": 0.057082001675425514,
+          "ci95": [
+            -0.302245651672184,
+            0.0045126954268909225
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Flux burden, reaction degree, and single-gene growth loss are model-derived controls, not independent biological measurements.",
+    "M3D matrix is processed data; no raw-read rebuild.",
+    "Operon-cluster covariance handles only the selected operon blocks and does not establish independence across pathways or regulons.",
+    "All R2 values are in-sample; no held-out validation.",
+    "Active flux and predicted growth loss depend on the selected model, solver, and gene-reaction rules."
+  ]
+}

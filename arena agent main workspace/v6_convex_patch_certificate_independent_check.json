@@ -1,0 +1,655 @@
+{
+  "verification": "Independent reconstruction/check of the saved wide-patch vertex witnesses. The checker does not call the generator certificate routines. Floating-point thresholds are explicit below.",
+  "n_patches": 8,
+  "all_patches_verified": true,
+  "patch_results": [
+    {
+      "anchor_k": 2,
+      "side": "incoming",
+      "vertex_ids": [
+        0,
+        1,
+        2
+      ],
+      "stage_results": [
+        {
+          "stage": 1,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 1.2926291981241178e-13,
+            "stationarity": 1.3322676295501878e-15,
+            "dual_gap": 1.6653345369377348e-16,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 2.2148252668436395e-15,
+          "cross_components": [
+            0.0,
+            0.0,
+            2.2148252668436395e-15,
+            1.3403446153103366e-16
+          ]
+        },
+        {
+          "stage": 2,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 9.896077013404891e-14,
+            "stationarity": 1.2505552149377763e-12,
+            "dual_gap": 3.511217983032111e-10,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 1.1368683772161603e-10,
+          "cross_components": [
+            0.0,
+            1.1368683772161603e-10,
+            3.4124092440634984e-12,
+            3.1819693781563433e-13
+          ]
+        },
+        {
+          "stage": 3,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 1.0633941643911626e-13,
+            "stationarity": 1.9340085088970227e-12,
+            "dual_gap": 4.121147867408581e-12,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 6.7367785909600306e-12,
+          "cross_components": [
+            0.0,
+            0.0,
+            6.7367785909600306e-12,
+            8.997708150113032e-13
+          ]
+        }
+      ],
+      "mu_range": [
+        0.32476610175882614,
+        0.3280850999498048
+      ],
+      "s2_range": [
+        244.8161424809953,
+        247.1085637678768
+      ],
+      "branches_affine": true,
+      "max_branch_bound_residual": 0.0,
+      "stage3_free_n": 2948,
+      "stage3_constraint_matrix_shape": [
+        4389,
+        2948
+      ],
+      "stage3_structural_rank": 2948,
+      "stage3_full_column_rank": true,
+      "stage3_gram_lu_min_pivot": 1.5135838758160213e-05,
+      "all_stage_witnesses_verified": true
+    },
+    {
+      "anchor_k": 2,
+      "side": "outgoing",
+      "vertex_ids": [
+        0,
+        3,
+        4
+      ],
+      "stage_results": [
+        {
+          "stage": 1,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 7.33441085642994e-14,
+            "stationarity": 3.219646771412954e-15,
+            "dual_gap": 1.6653345369377348e-16,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 2.8310366295686676e-15,
+          "cross_components": [
+            0.0,
+            0.0,
+            2.8310366295686676e-15,
+            7.605149343799374e-17
+          ]
+        },
+        {
+          "stage": 2,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 9.896077013404891e-14,
+            "stationarity": 6.139089236967266e-12,
+            "dual_gap": 1.5966747923812363e-09,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 9.29034627006331e-10,
+          "cross_components": [
+            0.0,
+            9.29034627006331e-10,
+            2.452350822412829e-12,
+            3.1819693781563534e-13
+          ]
+        },
+        {
+          "stage": 3,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 7.673861546209082e-13,
+            "stationarity": 1.7066348334537906e-12,
+            "dual_gap": 4.376943252282217e-12,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 8.957546014271185e-12,
+          "cross_components": [
+            0.0,
+            0.0,
+            8.957546014271185e-12,
+            8.997708150113032e-13
+          ]
+        }
+      ],
+      "mu_range": [
+        0.32266291834712435,
+        0.32597845305461715
+      ],
+      "s2_range": [
+        243.36348051923085,
+        245.65350958930134
+      ],
+      "branches_affine": true,
+      "max_branch_bound_residual": 0.0,
+      "stage3_free_n": 2986,
+      "stage3_constraint_matrix_shape": [
+        4389,
+        2986
+      ],
+      "stage3_structural_rank": 2986,
+      "stage3_full_column_rank": true,
+      "stage3_gram_lu_min_pivot": 1.4416961620020045e-05,
+      "all_stage_witnesses_verified": true
+    },
+    {
+      "anchor_k": 4,
+      "side": "incoming",
+      "vertex_ids": [
+        5,
+        6,
+        7
+      ],
+      "stage_results": [
+        {
+          "stage": 1,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 1.1932295429506468e-14,
+            "stationarity": 1.7763568394002505e-15,
+            "dual_gap": 5.551115123125783e-17,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 8.317313659834618e-16,
+          "cross_components": [
+            0.0,
+            0.0,
+            8.317313659834618e-16,
+            6.394945230003839e-19
+          ]
+        },
+        {
+          "stage": 2,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 3.6397967972945366e-14,
+            "stationarity": 1.8189894035458565e-12,
+            "dual_gap": 9.339942153019365e-10,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 6.039613253960852e-10,
+          "cross_components": [
+            0.0,
+            6.039613253960852e-10,
+            1.5751736453645682e-12,
+            1.039869846213976e-13
+          ]
+        },
+        {
+          "stage": 3,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 1.7053025658242404e-13,
+            "stationarity": 7.537281909719695e-11,
+            "dual_gap": 2.4726887204451486e-12,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 4.432727744321098e-12,
+          "cross_components": [
+            0.0,
+            0.0,
+            4.432727744321098e-12,
+            3.9364973156744514e-13
+          ]
+        }
+      ],
+      "mu_range": [
+        0.18542726579375385,
+        0.18874280050124628
+      ],
+      "s2_range": [
+        148.5752603607,
+        150.86528943076965
+      ],
+      "branches_affine": true,
+      "max_branch_bound_residual": 0.0,
+      "stage3_free_n": 2943,
+      "stage3_constraint_matrix_shape": [
+        4389,
+        2943
+      ],
+      "stage3_structural_rank": 2943,
+      "stage3_full_column_rank": true,
+      "stage3_gram_lu_min_pivot": 1.4648919891822647e-05,
+      "all_stage_witnesses_verified": true
+    },
+    {
+      "anchor_k": 4,
+      "side": "outgoing",
+      "vertex_ids": [
+        5,
+        8,
+        9
+      ],
+      "stage_results": [
+        {
+          "stage": 1,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 8.036626919505352e-14,
+            "stationarity": 1.3322676295501878e-15,
+            "dual_gap": 2.7755575615628914e-17,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 8.220672042140066e-16,
+          "cross_components": [
+            0.0,
+            0.0,
+            8.220672042140066e-16,
+            8.333286631966346e-17
+          ]
+        },
+        {
+          "stage": 2,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 6.567316135352996e-14,
+            "stationarity": 1.8189894035458565e-12,
+            "dual_gap": 9.339942153019365e-10,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 6.039613253960852e-10,
+          "cross_components": [
+            0.0,
+            6.039613253960852e-10,
+            3.517966313767474e-13,
+            2.0595201559127684e-13
+          ]
+        },
+        {
+          "stage": 3,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 2.8421709430404007e-13,
+            "stationarity": 1.7279511155265936e-12,
+            "dual_gap": 2.4726887204451486e-12,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 5.5726839705653085e-12,
+          "cross_components": [
+            0.0,
+            0.0,
+            5.5726839705653085e-12,
+            2.1287576260232172e-13
+          ]
+        }
+      ],
+      "mu_range": [
+        0.18323645895614968,
+        0.18653940105622607
+      ],
+      "s2_range": [
+        147.0620771828319,
+        149.34340857979595
+      ],
+      "branches_affine": true,
+      "max_branch_bound_residual": 0.0,
+      "stage3_free_n": 2910,
+      "stage3_constraint_matrix_shape": [
+        4389,
+        2910
+      ],
+      "stage3_structural_rank": 2910,
+      "stage3_full_column_rank": true,
+      "stage3_gram_lu_min_pivot": 1.3897727487684239e-05,
+      "all_stage_witnesses_verified": true
+    },
+    {
+      "anchor_k": 5,
+      "side": "incoming",
+      "vertex_ids": [
+        10,
+        11,
+        12
+      ],
+      "stage_results": [
+        {
+          "stage": 1,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 4.445749324233361e-14,
+            "stationarity": 4.6629367034256575e-15,
+            "dual_gap": 2.498001805406602e-16,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 1.0051316490350846e-15,
+          "cross_components": [
+            0.0,
+            0.0,
+            1.0051316490350846e-15,
+            4.609857317476124e-17
+          ]
+        },
+        {
+          "stage": 2,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 3.311413643292127e-14,
+            "stationarity": 7.531752999057062e-13,
+            "dual_gap": 5.905462785449345e-10,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 1.3145040611561853e-10,
+          "cross_components": [
+            0.0,
+            1.3145040611561853e-10,
+            8.291799938971916e-13,
+            7.833745671379169e-14
+          ]
+        },
+        {
+          "stage": 3,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 4.831690603168681e-13,
+            "stationarity": 3.752997912442879e-12,
+            "dual_gap": 7.958078640513122e-13,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 4.053442096221108e-12,
+          "cross_components": [
+            0.0,
+            0.0,
+            4.053442096221108e-12,
+            2.0329393972781865e-12
+          ]
+        }
+      ],
+      "mu_range": [
+        0.1357333025489515,
+        0.1390362446490274
+      ],
+      "s2_range": [
+        114.25180110679959,
+        116.53313250376283
+      ],
+      "branches_affine": true,
+      "max_branch_bound_residual": 0.0,
+      "stage3_free_n": 2937,
+      "stage3_constraint_matrix_shape": [
+        4389,
+        2937
+      ],
+      "stage3_structural_rank": 2937,
+      "stage3_full_column_rank": true,
+      "stage3_gram_lu_min_pivot": 1.4759614046647766e-05,
+      "all_stage_witnesses_verified": true
+    },
+    {
+      "anchor_k": 5,
+      "side": "outgoing",
+      "vertex_ids": [
+        10,
+        13,
+        14
+      ],
+      "stage_results": [
+        {
+          "stage": 1,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 3.1927585575353135e-14,
+            "stationarity": 4.6629367034256575e-15,
+            "dual_gap": 8.326672684688674e-17,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 1.4594044154678758e-15,
+          "cross_components": [
+            0.0,
+            0.0,
+            1.4594044154678758e-15,
+            1.6410969734662606e-17
+          ]
+        },
+        {
+          "stage": 2,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 2.916590580159806e-14,
+            "stationarity": 1.5916157281026244e-12,
+            "dual_gap": 5.905462785449345e-10,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 1.4921397450962104e-10,
+          "cross_components": [
+            0.0,
+            1.4921397450962104e-10,
+            1.6637268485963066e-12,
+            4.496403249731884e-15
+          ]
+        },
+        {
+          "stage": 3,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 2.7000623958883807e-13,
+            "stationarity": 2.1664892102535305e-12,
+            "dual_gap": 1.7408297026122455e-12,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 3.1689390328384805e-12,
+          "cross_components": [
+            0.0,
+            0.0,
+            3.1689390328384805e-12,
+            4.062628141021708e-13
+          ]
+        }
+      ],
+      "mu_range": [
+        0.13366394901264955,
+        0.13700242887078962
+      ],
+      "s2_range": [
+        112.82250533026229,
+        115.12838254147012
+      ],
+      "branches_affine": true,
+      "max_branch_bound_residual": 0.0,
+      "stage3_free_n": 3016,
+      "stage3_constraint_matrix_shape": [
+        4389,
+        3016
+      ],
+      "stage3_structural_rank": 3016,
+      "stage3_full_column_rank": true,
+      "stage3_gram_lu_min_pivot": 1.3963085459504074e-05,
+      "all_stage_witnesses_verified": true
+    },
+    {
+      "anchor_k": 6,
+      "side": "incoming",
+      "vertex_ids": [
+        15,
+        16,
+        17
+      ],
+      "stage_results": [
+        {
+          "stage": 1,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 1.995625886763719e-14,
+            "stationarity": 1.9984014443252818e-15,
+            "dual_gap": 1.3877787807814457e-17,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 9.440925908911658e-16,
+          "cross_components": [
+            0.0,
+            0.0,
+            9.440925908911658e-16,
+            1.109743823949156e-17
+          ]
+        },
+        {
+          "stage": 2,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 1.6077417175353048e-14,
+            "stationarity": 9.094947017729282e-13,
+            "dual_gap": 4.242366458129254e-10,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 8.526512829121202e-11,
+          "cross_components": [
+            0.0,
+            8.526512829121202e-11,
+            7.512393485065158e-13,
+            3.193013428446015e-14
+          ]
+        },
+        {
+          "stage": 3,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 2.0778517795250195e-13,
+            "stationarity": 2.3854251907096113e-12,
+            "dual_gap": 5.968558980384842e-13,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 8.195250247509635e-12,
+          "cross_components": [
+            0.0,
+            0.0,
+            8.195250247509635e-12,
+            6.467102732893747e-13
+          ]
+        }
+      ],
+      "mu_range": [
+        0.1056353209477804,
+        0.10897380080592046
+      ],
+      "s2_range": [
+        93.46322282369016,
+        95.76910003489884
+      ],
+      "branches_affine": true,
+      "max_branch_bound_residual": 0.0,
+      "stage3_free_n": 2920,
+      "stage3_constraint_matrix_shape": [
+        4389,
+        2920
+      ],
+      "stage3_structural_rank": 2920,
+      "stage3_full_column_rank": true,
+      "stage3_gram_lu_min_pivot": 1.4532028900734767e-05,
+      "all_stage_witnesses_verified": true
+    },
+    {
+      "anchor_k": 6,
+      "side": "outgoing",
+      "vertex_ids": [
+        15,
+        18,
+        19
+      ],
+      "stage_results": [
+        {
+          "stage": 1,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 4.495275679472499e-14,
+            "stationarity": 2.4424906541753444e-15,
+            "dual_gap": 9.71445146547012e-17,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 1.4258251988287924e-15,
+          "cross_components": [
+            0.0,
+            0.0,
+            1.4258251988287924e-15,
+            8.0046685198750085e-19
+          ]
+        },
+        {
+          "stage": 2,
+          "max_residuals": {
+            "primal_bounds": 6.050715484207103e-15,
+            "primal_rows": 4.0499721631892527e-14,
+            "stationarity": 9.094947017729282e-13,
+            "dual_gap": 4.242366458129254e-10,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 1.1368683772161603e-10,
+          "cross_components": [
+            0.0,
+            1.1368683772161603e-10,
+            2.987999751470951e-12,
+            3.1930134284460185e-14
+          ]
+        },
+        {
+          "stage": 3,
+          "max_residuals": {
+            "primal_bounds": 0.0,
+            "primal_rows": 4.0967229608668276e-13,
+            "stationarity": 2.1293189433890802e-11,
+            "dual_gap": 8.029132914089132e-13,
+            "bad_dual_sign_count": 0
+          },
+          "max_cross_complementarity": 8.195250247509624e-12,
+          "cross_components": [
+            0.0,
+            0.0,
+            8.195250247509624e-12,
+            6.467102732893746e-13
+          ]
+        }
+      ],
+      "mu_range": [
+        0.10306977464539836,
+        0.10638732107429606
+      ],
+      "s2_range": [
+        91.69120831279297,
+        93.98262687231137
+      ],
+      "branches_affine": true,
+      "max_branch_bound_residual": 0.0,
+      "stage3_free_n": 2933,
+      "stage3_constraint_matrix_shape": [
+        4389,
+        2933
+      ],
+      "stage3_structural_rank": 2933,
+      "stage3_full_column_rank": true,
+      "stage3_gram_lu_min_pivot": 1.432998909549159e-05,
+      "all_stage_witnesses_verified": true
+    }
+  ]
+}

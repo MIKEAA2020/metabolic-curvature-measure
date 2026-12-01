@@ -1,0 +1,1001 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+anchor 2 outgoing: True,True,True
+anchor 4 outgoing: True,True,True
+anchor 5 outgoing: True,True,True
+anchor 6 outgoing: True,True,True
+{
+  "description": "Vertex primal-dual convex patch audit for each one-sided triangle. A passing vertex KKT audit plus cross-vertex complementary slackness proves optimal value and an affine optimal solution throughout that triangle (up to solver tolerances), recursively across the lex stages. Stage-3 uniqueness is additionally checked by the full-column-rank active-constraint matrix after fixing variables with positive interpolated dual multipliers.",
+  "solver": "HiGHS 1.16.0 simplex, presolve off; sequential stages use original mu_tol and pin_rel formulas",
+  "n_cached_vertex_solves": 20,
+  "n_patch_triangles": 8,
+  "wall_seconds": 96.59544062614441,
+  "patches": [
+    {
+      "anchor_k": 2,
+      "q_anchor": [
+        3.4,
+        15.0
+      ],
+      "side": "incoming",
+      "vertices": [
+        [
+          3.4,
+          15.0
+        ],
+        [
+          3.4271404033919803,
+          15.041992838719484
+        ],
+        [
+          3.3937982787779846,
+          15.049613895774112
+        ]
+      ],
+      "stage_certificates": [
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 1.2926291981241178e-13,
+            "stationarity_inf": 1.3322676295501878e-15,
+            "dual_objective_gap": 1.6653345369377348e-16,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2836,
+          "common_basic_rows_across_vertices": 1119,
+          "stage": 1
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 9.896077013404891e-14,
+            "stationarity_inf": 1.2505552149377763e-12,
+            "dual_objective_gap": 3.510933765937807e-10,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 1.1368683772161603e-10,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2656,
+          "common_basic_rows_across_vertices": 1308,
+          "stage": 2
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 1.0633941643911626e-13,
+            "stationarity_inf": 1.9340085088970227e-12,
+            "dual_objective_gap": 4.106937012693379e-12,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2948,
+          "common_basic_rows_across_vertices": 1168,
+          "stage3_uniqueness_rank_check": {
+            "n_free_columns_after_positive_dual_bounds": 2948,
+            "n_active_inequality_rows": 1,
+            "constraint_matrix_shape": [
+              4389,
+              2948
+            ],
+            "structural_rank": 2948,
+            "structurally_full_column_rank": true,
+            "gram_sparse_lu_succeeded": true,
+            "gram_lu_min_abs_pivot": 1.5135838758160213e-05,
+            "gram_lu_max_abs_pivot": 28.779544225339336
+          },
+          "stage": 3
+        }
+      ],
+      "stage1_mu_vertex_values": [
+        0.3253834439874667,
+        0.3280850999498048,
+        0.32476610175882614
+      ],
+      "stage2_s2_vertex_values": [
+        245.24253875625655,
+        247.1085637678768,
+        244.8161424809953
+      ],
+      "stage3_no_zero_reduced_cost_nonbasic_at_vertices": true
+    },
+    {
+      "anchor_k": 2,
+      "q_anchor": [
+        3.4,
+        15.0
+      ],
+      "side": "outgoing",
+      "vertices": [
+        [
+          3.4,
+          15.0
+        ],
+        [
+          3.372670034842915,
+          14.958130285354297
+        ],
+        [
+          3.405977365856148,
+          14.950358574784543
+        ]
+      ],
+      "stage_certificates": [
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 7.33441085642994e-14,
+            "stationarity_inf": 3.219646771412954e-15,
+            "dual_objective_gap": 1.6653345369377348e-16,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2866,
+          "common_basic_rows_across_vertices": 1118,
+          "stage": 1
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 9.896077013404891e-14,
+            "stationarity_inf": 6.139089236967266e-12,
+            "dual_objective_gap": 1.5966747923812363e-09,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 9.29034627006331e-10,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2644,
+          "common_basic_rows_across_vertices": 1308,
+          "stage": 2
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 7.673861546209082e-13,
+            "stationarity_inf": 1.7066348334537906e-12,
+            "dual_objective_gap": 4.376943252282217e-12,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2986,
+          "common_basic_rows_across_vertices": 1174,
+          "stage3_uniqueness_rank_check": {
+            "n_free_columns_after_positive_dual_bounds": 2986,
+            "n_active_inequality_rows": 1,
+            "constraint_matrix_shape": [
+              4389,
+              2986
+            ],
+            "structural_rank": 2986,
+            "structurally_full_column_rank": true,
+            "gram_sparse_lu_succeeded": true,
+            "gram_lu_min_abs_pivot": 1.4416961620020045e-05,
+            "gram_lu_max_abs_pivot": 23.613861328164784
+          },
+          "stage": 3
+        }
+      ],
+      "stage1_mu_vertex_values": [
+        0.3253834439874667,
+        0.32266291834712435,
+        0.32597845305461715
+      ],
+      "stage2_s2_vertex_values": [
+        245.24253875625655,
+        243.36348051923085,
+        245.65350958930134
+      ],
+      "stage3_no_zero_reduced_cost_nonbasic_at_vertices": true
+    },
+    {
+      "anchor_k": 4,
+      "q_anchor": [
+        2.0,
+        9.0
+      ],
+      "side": "incoming",
+      "vertices": [
+        [
+          2.0,
+          9.0
+        ],
+        [
+          2.027329965157085,
+          9.041869714645703
+        ],
+        [
+          1.994022634143852,
+          9.049641425215457
+        ]
+      ],
+      "stage_certificates": [
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 1.1932295429506468e-14,
+            "stationarity_inf": 1.7763568394002505e-15,
+            "dual_objective_gap": 5.551115123125783e-17,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2935,
+          "common_basic_rows_across_vertices": 1186,
+          "stage": 1
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 3.6397967972945366e-14,
+            "stationarity_inf": 1.8189894035458565e-12,
+            "dual_objective_gap": 9.33965793592506e-10,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 6.039613253960852e-10,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2643,
+          "common_basic_rows_across_vertices": 1309,
+          "stage": 2
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 1.7053025658242404e-13,
+            "stationarity_inf": 7.537281909719695e-11,
+            "dual_objective_gap": 2.4726887204451486e-12,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2943,
+          "common_basic_rows_across_vertices": 1118,
+          "stage3_uniqueness_rank_check": {
+            "n_free_columns_after_positive_dual_bounds": 2943,
+            "n_active_inequality_rows": 1,
+            "constraint_matrix_shape": [
+              4389,
+              2943
+            ],
+            "structural_rank": 2943,
+            "structurally_full_column_rank": true,
+            "gram_sparse_lu_succeeded": true,
+            "gram_lu_min_abs_pivot": 1.4648919891822647e-05,
+            "gram_lu_max_abs_pivot": 24.364093065448056
+          },
+          "stage": 3
+        }
+      ],
+      "stage1_mu_vertex_values": [
+        0.1860222748609037,
+        0.18874280050124628,
+        0.18542726579375385
+      ],
+      "stage2_s2_vertex_values": [
+        148.98623119374508,
+        150.86528943076965,
+        148.5752603607
+      ],
+      "stage3_no_zero_reduced_cost_nonbasic_at_vertices": true
+    },
+    {
+      "anchor_k": 4,
+      "q_anchor": [
+        2.0,
+        9.0
+      ],
+      "side": "outgoing",
+      "vertices": [
+        [
+          2.0,
+          9.0
+        ],
+        [
+          1.9720141392964816,
+          8.958565816036957
+        ],
+        [
+          2.0051949669910845,
+          8.950270609113307
+        ]
+      ],
+      "stage_certificates": [
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 8.036626919505352e-14,
+            "stationarity_inf": 1.3322676295501878e-15,
+            "dual_objective_gap": 2.7755575615628914e-17,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2940,
+          "common_basic_rows_across_vertices": 1190,
+          "stage": 1
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 6.567316135352996e-14,
+            "stationarity_inf": 1.8189894035458565e-12,
+            "dual_objective_gap": 9.33965793592506e-10,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 6.039613253960852e-10,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2651,
+          "common_basic_rows_across_vertices": 1343,
+          "stage": 2
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 2.8421709430404007e-13,
+            "stationarity_inf": 1.7279511155265936e-12,
+            "dual_objective_gap": 2.4726887204451486e-12,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2910,
+          "common_basic_rows_across_vertices": 1115,
+          "stage3_uniqueness_rank_check": {
+            "n_free_columns_after_positive_dual_bounds": 2910,
+            "n_active_inequality_rows": 1,
+            "constraint_matrix_shape": [
+              4389,
+              2910
+            ],
+            "structural_rank": 2910,
+            "structurally_full_column_rank": true,
+            "gram_sparse_lu_succeeded": true,
+            "gram_lu_min_abs_pivot": 1.3897727487684239e-05,
+            "gram_lu_max_abs_pivot": 25.715798180314312
+          },
+          "stage": 3
+        }
+      ],
+      "stage1_mu_vertex_values": [
+        0.1860222748609037,
+        0.18323645895614968,
+        0.18653940105622607
+      ],
+      "stage2_s2_vertex_values": [
+        148.98623119374508,
+        147.0620771828319,
+        149.34340857979595
+      ],
+      "stage3_no_zero_reduced_cost_nonbasic_at_vertices": true
+    },
+    {
+      "anchor_k": 5,
+      "q_anchor": [
+        1.5,
+        7.0
+      ],
+      "side": "incoming",
+      "vertices": [
+        [
+          1.5,
+          7.0
+        ],
+        [
+          1.5279858607035184,
+          7.041434183963043
+        ],
+        [
+          1.4948050330089155,
+          7.049729390886694
+        ]
+      ],
+      "stage_certificates": [
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 4.445749324233361e-14,
+            "stationarity_inf": 4.6629367034256575e-15,
+            "dual_objective_gap": 2.498001805406602e-16,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2765,
+          "common_basic_rows_across_vertices": 1101,
+          "stage": 1
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 3.311413643292127e-14,
+            "stationarity_inf": 7.531752999057062e-13,
+            "dual_objective_gap": 5.905604893996497e-10,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 1.3145040611561853e-10,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2705,
+          "common_basic_rows_across_vertices": 1363,
+          "stage": 2
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 4.831690603168681e-13,
+            "stationarity_inf": 3.752997912442879e-12,
+            "dual_objective_gap": 7.887024366937112e-13,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2937,
+          "common_basic_rows_across_vertices": 1172,
+          "stage3_uniqueness_rank_check": {
+            "n_free_columns_after_positive_dual_bounds": 2937,
+            "n_active_inequality_rows": 1,
+            "constraint_matrix_shape": [
+              4389,
+              2937
+            ],
+            "structural_rank": 2937,
+            "structurally_full_column_rank": true,
+            "gram_sparse_lu_succeeded": true,
+            "gram_lu_min_abs_pivot": 1.4759614046647766e-05,
+            "gram_lu_max_abs_pivot": 61.3219514120722
+          },
+          "stage": 3
+        }
+      ],
+      "stage1_mu_vertex_values": [
+        0.1362504287442739,
+        0.1390362446490274,
+        0.1357333025489515
+      ],
+      "stage2_s2_vertex_values": [
+        114.60897849284923,
+        116.53313250376283,
+        114.25180110679959
+      ],
+      "stage3_no_zero_reduced_cost_nonbasic_at_vertices": true
+    },
+    {
+      "anchor_k": 5,
+      "q_anchor": [
+        1.5,
+        7.0
+      ],
+      "side": "outgoing",
+      "vertices": [
+        [
+          1.5,
+          7.0
+        ],
+        [
+          1.4740166385875704,
+          6.957281562180821
+        ],
+        [
+          1.5075544729117893,
+          6.9505739953159775
+        ]
+      ],
+      "stage_certificates": [
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 3.1927585575353135e-14,
+            "stationarity_inf": 4.6629367034256575e-15,
+            "dual_objective_gap": 8.326672684688674e-17,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2775,
+          "common_basic_rows_across_vertices": 1174,
+          "stage": 1
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 2.916590580159806e-14,
+            "stationarity_inf": 1.5916157281026244e-12,
+            "dual_objective_gap": 5.905604893996497e-10,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 1.4921397450962104e-10,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2688,
+          "common_basic_rows_across_vertices": 1314,
+          "stage": 2
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 2.7000623958883807e-13,
+            "stationarity_inf": 2.1664892102535305e-12,
+            "dual_objective_gap": 1.7337242752546445e-12,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 3016,
+          "common_basic_rows_across_vertices": 1248,
+          "stage3_uniqueness_rank_check": {
+            "n_free_columns_after_positive_dual_bounds": 3016,
+            "n_active_inequality_rows": 1,
+            "constraint_matrix_shape": [
+              4389,
+              3016
+            ],
+            "structural_rank": 3016,
+            "structurally_full_column_rank": true,
+            "gram_sparse_lu_succeeded": true,
+            "gram_lu_min_abs_pivot": 1.3963085459504074e-05,
+            "gram_lu_max_abs_pivot": 23.626775291253622
+          },
+          "stage": 3
+        }
+      ],
+      "stage1_mu_vertex_values": [
+        0.1362504287442739,
+        0.13366394901264955,
+        0.13700242887078962
+      ],
+      "stage2_s2_vertex_values": [
+        114.60897849284923,
+        112.82250533026229,
+        115.12838254147012
+      ],
+      "stage3_no_zero_reduced_cost_nonbasic_at_vertices": true
+    },
+    {
+      "anchor_k": 6,
+      "q_anchor": [
+        1.2,
+        5.5
+      ],
+      "side": "incoming",
+      "vertices": [
+        [
+          1.2,
+          5.5
+        ],
+        [
+          1.2259833614124296,
+          5.542718437819179
+        ],
+        [
+          1.1924455270882106,
+          5.5494260046840225
+        ]
+      ],
+      "stage_certificates": [
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 1.995625886763719e-14,
+            "stationarity_inf": 1.9984014443252818e-15,
+            "dual_objective_gap": 1.3877787807814457e-17,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2823,
+          "common_basic_rows_across_vertices": 1164,
+          "stage": 1
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 1.6077417175353048e-14,
+            "stationarity_inf": 9.094947017729282e-13,
+            "dual_objective_gap": 4.242366458129254e-10,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 8.526512829121202e-11,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2685,
+          "common_basic_rows_across_vertices": 1345,
+          "stage": 2
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 2.0778517795250195e-13,
+            "stationarity_inf": 2.3854251907096113e-12,
+            "dual_objective_gap": 5.968558980384842e-13,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2920,
+          "common_basic_rows_across_vertices": 1194,
+          "stage3_uniqueness_rank_check": {
+            "n_free_columns_after_positive_dual_bounds": 2920,
+            "n_active_inequality_rows": 1,
+            "constraint_matrix_shape": [
+              4389,
+              2920
+            ],
+            "structural_rank": 2920,
+            "structurally_full_column_rank": true,
+            "gram_sparse_lu_succeeded": true,
+            "gram_lu_min_abs_pivot": 1.4532028900734767e-05,
+            "gram_lu_max_abs_pivot": 30.38205999026242
+          },
+          "stage": 3
+        }
+      ],
+      "stage1_mu_vertex_values": [
+        0.10638732107429606,
+        0.10897380080592046,
+        0.1056353209477804
+      ],
+      "stage2_s2_vertex_values": [
+        93.98262687231137,
+        95.76910003489884,
+        93.46322282369016
+      ],
+      "stage3_no_zero_reduced_cost_nonbasic_at_vertices": true
+    },
+    {
+      "anchor_k": 6,
+      "q_anchor": [
+        1.2,
+        5.5
+      ],
+      "side": "outgoing",
+      "vertices": [
+        [
+          1.2,
+          5.5
+        ],
+        [
+          1.166672459555512,
+          5.462727019867993
+        ],
+        [
+          1.198428232644624,
+          5.450024710632348
+        ]
+      ],
+      "stage_certificates": [
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 4.495275679472499e-14,
+            "stationarity_inf": 2.4424906541753444e-15,
+            "dual_objective_gap": 9.71445146547012e-17,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2806,
+          "common_basic_rows_across_vertices": 1200,
+          "stage": 1
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 6.050715484207103e-15,
+            "primal_row_violation": 4.0499721631892527e-14,
+            "stationarity_inf": 9.094947017729282e-13,
+            "dual_objective_gap": 4.242366458129254e-10,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 1.1368683772161603e-10,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2663,
+          "common_basic_rows_across_vertices": 1312,
+          "stage": 2
+        },
+        {
+          "vertex_max_residuals": {
+            "primal_bound_violation": 0.0,
+            "primal_row_violation": 4.0967229608668276e-13,
+            "stationarity_inf": 2.1293189433890802e-11,
+            "dual_objective_gap": 8.100187187665142e-13,
+            "bad_col_dual_signs": 0,
+            "bad_row_dual_signs": 0
+          },
+          "max_cross_complementarity_products": {
+            "col_lower": 0.0,
+            "col_upper": 0.0,
+            "row_lower": 0.0,
+            "row_upper": 0.0
+          },
+          "all_vertex_duality_ok": true,
+          "convex_patch_complementarity_ok": true,
+          "common_basic_columns_across_vertices": 2933,
+          "common_basic_rows_across_vertices": 1168,
+          "stage3_uniqueness_rank_check": {
+            "n_free_columns_after_positive_dual_bounds": 2933,
+            "n_active_inequality_rows": 1,
+            "constraint_matrix_shape": [
+              4389,
+              2933
+            ],
+            "structural_rank": 2933,
+            "structurally_full_column_rank": true,
+            "gram_sparse_lu_succeeded": true,
+            "gram_lu_min_abs_pivot": 1.432998909549159e-05,
+            "gram_lu_max_abs_pivot": 22.22817425183053
+          },
+          "stage": 3
+        }
+      ],
+      "stage1_mu_vertex_values": [
+        0.10638732107429606,
+        0.10306977464539836,
+        0.10623086154841038
+      ],
+      "stage2_s2_vertex_values": [
+        93.98262687231137,
+        91.69120831279297,
+        93.87456078518616
+      ],
+      "stage3_no_zero_reduced_cost_nonbasic_at_vertices": true
+    }
+  ],
+  "barycenter_selector_checks": [
+    {
+      "anchor_k": 2,
+      "side": "incoming",
+      "q_barycenter": [
+        3.4069795607233218,
+        15.030535578164532
+      ],
+      "mu_abs_affine_error": 1.6653345369377348e-16,
+      "s2_abs_affine_error": 4.831690603168681e-13,
+      "stage3_flux_max_abs_affine_error": 5.542788450441094e-13,
+      "stage3_obj_abs_affine_error": 1.1795009413617663e-12
+    },
+    {
+      "anchor_k": 2,
+      "side": "outgoing",
+      "q_barycenter": [
+        3.3928824668996875,
+        14.969496286712946
+      ],
+      "mu_abs_affine_error": 1.1102230246251565e-16,
+      "s2_abs_affine_error": 3.410605131648481e-13,
+      "stage3_flux_max_abs_affine_error": 1.5129009156567008e-12,
+      "stage3_obj_abs_affine_error": 3.950617610826157e-12
+    },
+    {
+      "anchor_k": 4,
+      "side": "incoming",
+      "q_barycenter": [
+        2.0071175331003124,
+        9.030503713287054
+      ],
+      "mu_abs_affine_error": 8.326672684688674e-17,
+      "s2_abs_affine_error": 6.536993168992922e-13,
+      "stage3_flux_max_abs_affine_error": 6.666611707117909e-13,
+      "stage3_obj_abs_affine_error": 1.4495071809506044e-12
+    },
+    {
+      "anchor_k": 4,
+      "side": "outgoing",
+      "q_barycenter": [
+        1.9924030354291886,
+        8.969612141716755
+      ],
+      "mu_abs_affine_error": 3.3306690738754696e-16,
+      "s2_abs_affine_error": 4.547473508864641e-13,
+      "stage3_flux_max_abs_affine_error": 1.1149969836310447e-12,
+      "stage3_obj_abs_affine_error": 1.9895196601282805e-12
+    },
+    {
+      "anchor_k": 5,
+      "side": "incoming",
+      "q_barycenter": [
+        1.5075969645708114,
+        7.0303878582832455
+      ],
+      "mu_abs_affine_error": 2.7755575615628914e-17,
+      "s2_abs_affine_error": 4.121147867408581e-13,
+      "stage3_flux_max_abs_affine_error": 9.032635750472195e-13,
+      "stage3_obj_abs_affine_error": 2.4300561562995426e-12
+    },
+    {
+      "anchor_k": 5,
+      "side": "outgoing",
+      "q_barycenter": [
+        1.4938570371664532,
+        6.969285185832266
+      ],
+      "mu_abs_affine_error": 2.7755575615628914e-17,
+      "s2_abs_affine_error": 1.9895196601282805e-13,
+      "stage3_flux_max_abs_affine_error": 1.0438039321769566e-12,
+      "stage3_obj_abs_affine_error": 2.5153212845907547e-12
+    },
+    {
+      "anchor_k": 6,
+      "side": "incoming",
+      "q_barycenter": [
+        1.2061429628335467,
+        5.530714814167734
+      ],
+      "mu_abs_affine_error": 1.3877787807814457e-17,
+      "s2_abs_affine_error": 5.258016244624741e-13,
+      "stage3_flux_max_abs_affine_error": 9.024031522031351e-13,
+      "stage3_obj_abs_affine_error": 1.8260948309034575e-12
+    },
+    {
+      "anchor_k": 6,
+      "side": "outgoing",
+      "q_barycenter": [
+        1.1883668974000454,
+        5.470917243500113
+      ],
+      "mu_abs_affine_error": 8.326672684688674e-17,
+      "s2_abs_affine_error": 1.4210854715202004e-13,
+      "stage3_flux_max_abs_affine_error": 3.090860900556436e-13,
+      "stage3_obj_abs_affine_error": 5.115907697472721e-13
+    }
+  ]
+}

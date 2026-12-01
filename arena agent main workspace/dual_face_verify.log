@@ -1,0 +1,51 @@
+== AX-1: analytic LP, Phi = min(0, th1, th2) ==
+  LP value matches min(0,th1,th2): max err = 0.0
+  Danskin duals vs exact chamber gradient: max err = 0.0 over 3540 interior points
+  concavity (Phi) max violation: 0.0
+  crease gradient jumps (expect 1, 1, sqrt2): 1.0000000000000024 1.0000000000000024 1.4142135623745093
+  MA atom: analytic 0.5 vs dual-face polygon area 0.5
+  D^2 ball mass: [2.    1.    0.5   0.25  0.125] slope 1.0
+  MA ball mass: [0.5 0.5 0.5 0.5 0.5] (constant 0.5)
+
+== AX-2: random 2-param LP (m=10, rank-3 S) ==
+  feasible grid fraction: 1.0
+  concavity violation (exact LP midpoints): 7.105427357601002e-15 over 600 triples
+  fraction of grid edges with gradient jump (crease crossing): 0.01015406162464986
+  1D cut: TV = 0.09956317950342018 events = 1 max between-jump residual = 0.0
+  chambers detected (unique gradients): 4
+  candidate codim-2 vertices (>=3 chambers meet): 0
+
+== AX-2b: max-flow LP (min-cut chambers, PhPP in miniature) ==
+  feasible fraction: 1.0
+  chambers (unique gradients): 3
+  candidate vertices (>=3 chambers in 2x2 block): 1
+  vertex theta: [0.765957 0.808511]  Phi(LP): 3.5553191489361677  tie: 3.5553191489361664
+  chamber gradients: [[1.0, 1.1], [1.9, 0.0], [0.9, 0.7]]
+  MA atom: fan area 0.235 vs dual-face area 0.235000068
+
+== AX-3: GPR semantics caveat ==
+  AND/min GPR: Phi concavity violation: 0.0 (expect 0)
+  OR/max GPR: concavity violation: 0.5483696279035014 canonical (1,0),(0,1): 0.5
+
+== AX-4: normal-cone identity (MA atom vs Regge defect) ==
+  MA atom (planar |N|): 0.5
+  Regge defect (corner angles): 0.3398369094541218 rad = 19.471220634490685 deg
+  spherical excess of Gauss image: 0.3398369094541218  diff: 0.0
+  integral of (1+|g|^2)^(-3/2) over fan: 0.3398369094541218  diff: 0.0
+  atom - defect = 0.16016309054587818 (the two layers differ exactly by the projection weighting)
+
+== AX-5: rectangle identity (exact) ==
+  eps = 1/8: mixed difference = -1/8 (exact), mu_12(rect) = -1/8
+  eps = 1/16: mixed difference = -1/16 (exact), mu_12(rect) = -1/16
+  eps = 1/32: mixed difference = -1/32 (exact), mu_12(rect) = -1/32
+
+== AX-6: tie-break-freeness & layer decoupling ==
+  value identical under tie-breaks: 0.0 | affine (no atom): True
+  flux |D2| mass: tie-break A (min|s|): 0.010000000000047748 with 1 events | tie-break B (max s): 1.1191048088221578e-13 with 0 events
+
+== AX-7: strain circulation law (eps^1 vs eps^2) ==
+  PWL H(eps): [2.     1.     0.5    0.25   0.125  0.0625] slope 1.0000000000000002
+  smooth H(eps): [2.40000e+00 6.00000e-01 1.50000e-01 3.75000e-02 9.37500e-03 2.34375e-03] slope 2.0
+
+Saved: /home/user/revision_reproducibility/download/alexandrov_bridge/ax_results.json
+Saved: /home/user/revision_reproducibility/download/alexandrov_bridge/ax_figures.png

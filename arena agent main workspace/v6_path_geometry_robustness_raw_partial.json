@@ -1,0 +1,88 @@
+{
+  "paths": {
+    "polyline_normalized_arclength": {
+      "n_points": 57,
+      "normalized_arclength": true,
+      "n_nonzero_genes": 424,
+      "total_reaction_second_difference_mass": 127.10386436902526,
+      "growth_range": [
+        0.08647858262764979,
+        0.4846533515606863
+      ],
+      "score_transcript_pearson_nonzero": 0.3953508721750254,
+      "score_transcript_p_nominal": 2.582897372659654e-17,
+      "score_transcript_spearman_full_panel": 0.41387754587797904,
+      "score_transcript_partial_pearson_given_reference_level": 0.2692288984642088,
+      "partial_p_nominal": 1.784262447332903e-08,
+      "spearman_vs_locked_gene_score": 0.9999473908092456,
+      "pearson_logscore_vs_locked": 1.0,
+      "spearman_score_vs_gene_max_abs_flux": 0.9999176647746426,
+      "pearson_logscore_vs_log_max_abs_flux": 0.9999608736179396,
+      "max_absolute_score_difference_vs_locked": 2.9257732965648984,
+      "uptake_start": [
+        5.0,
+        22.0
+      ],
+      "uptake_end": [
+        1.0,
+        5.0
+      ]
+    },
+    "endpoint_chord": {
+      "n_points": 57,
+      "normalized_arclength": true,
+      "n_nonzero_genes": 424,
+      "total_reaction_second_difference_mass": 3.6570664284047724e-08,
+      "growth_range": [
+        0.08647858262764979,
+        0.4846533515606863
+      ],
+      "score_transcript_pearson_nonzero": 0.4194751223684108,
+      "score_transcript_p_nominal": 1.6858062955647702e-19,
+      "score_transcript_spearman_full_panel": 0.43156315349913066,
+      "score_transcript_partial_pearson_given_reference_level": 0.30621441923228554,
+      "partial_p_nominal": 1.1781327394607423e-10,
+      "spearman_vs_locked_gene_score": 0.9477947866760108,
+      "pearson_logscore_vs_locked": 0.9401308082475164,
+      "spearman_score_vs_gene_max_abs_flux": 0.9444670750315026,
+      "pearson_logscore_vs_log_max_abs_flux": 0.9405952322896456,
+      "max_absolute_score_difference_vs_locked": 7.560567078841132,
+      "uptake_start": [
+        5.0,
+        22.0
+      ],
+      "uptake_end": [
+        1.0,
+        5.0
+      ]
+    },
+    "rounded_polyline_trim12pct": {
+      "n_points": 57,
+      "normalized_arclength": true,
+      "n_nonzero_genes": 424,
+      "total_reaction_second_difference_mass": 127.08927261372303,
+      "growth_range": [
+        0.08647858262764979,
+        0.4846533515606863
+      ],
+      "score_transcript_pearson_nonzero": 0.39535087217390824,
+      "score_transcript_p_nominal": 2.582897373237316e-17,
+      "score_transcript_spearman_full_panel": 0.41383036193269984,
+      "score_transcript_partial_pearson_given_reference_level": 0.2692288984623507,
+      "partial_p_nominal": 1.7842624477506157e-08,
+      "spearman_vs_locked_gene_score": 0.9999485368075326,
+      "pearson_logscore_vs_locked": 1.0,
+      "spearman_score_vs_gene_max_abs_flux": 0.9999214053479801,
+      "pearson_logscore_vs_log_max_abs_flux": 0.999960873617926,
+      "max_absolute_score_difference_vs_locked": 3.0294037949442867,
+      "uptake_start": [
+        5.0,
+        22.0
+      ],
+      "uptake_end": [
+        1.0000000000000004,
+        5.000000000000001
+      ]
+    }
+  }
+}

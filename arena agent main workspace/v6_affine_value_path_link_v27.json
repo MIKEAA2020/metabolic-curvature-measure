@@ -1,0 +1,178 @@
+{
+  "claim_tier": "diagnostic numerical consequence of global affine certificate",
+  "identity": "On D, Phi(q)=c^T(Kq+b); along each affine path segment dPhi/dt=c^T K tau, and at a path corner Delta(dPhi/dt)=c^T K Delta tau.",
+  "jacobian_source": "First stage-3 triangle Jacobian; all 16 certificate Jacobians differ from it by at most the reported 1.95635e-11 L1.",
+  "path_parameterization": "Seven equal-duration anchor intervals; tau=7*(q_{k+1}-q_k), matching the 57-point locked trajectory.",
+  "max_jacobian_difference_l1": 1.9563494256597535e-11,
+  "max_predicted_vs_observed_segment_slope_error": 3.26405569239796e-14,
+  "max_predicted_vs_observed_corner_jump_error": 5.795364188543317e-14,
+  "n_nonzero_predicted_value_kinks": 4,
+  "segments": [
+    {
+      "segment": 0,
+      "q_start": [
+        5.0,
+        22.0
+      ],
+      "q_end": [
+        4.2,
+        18.5
+      ],
+      "predicted_dPhi_dt": -0.5574446765062532,
+      "observed_anchor_dPhi_dt": -0.5574446765062503,
+      "absolute_error": 2.886579864025407e-15
+    },
+    {
+      "segment": 1,
+      "q_start": [
+        4.2,
+        18.5
+      ],
+      "q_end": [
+        3.4,
+        15.0
+      ],
+      "predicted_dPhi_dt": -0.5574446765062535,
+      "observed_anchor_dPhi_dt": -0.5574446765062545,
+      "absolute_error": 9.992007221626409e-16
+    },
+    {
+      "segment": 2,
+      "q_start": [
+        3.4,
+        15.0
+      ],
+      "q_end": [
+        2.7,
+        12.0
+      ],
+      "predicted_dPhi_dt": -0.48776409194297143,
+      "observed_anchor_dPhi_dt": -0.4877640919430041,
+      "absolute_error": 3.26405569239796e-14
+    },
+    {
+      "segment": 3,
+      "q_start": [
+        2.7,
+        12.0
+      ],
+      "q_end": [
+        2.0,
+        9.0
+      ],
+      "predicted_dPhi_dt": -0.4877640919429717,
+      "observed_anchor_dPhi_dt": -0.4877640919429464,
+      "absolute_error": 2.531308496145357e-14
+    },
+    {
+      "segment": 4,
+      "q_start": [
+        2.0,
+        9.0
+      ],
+      "q_end": [
+        1.5,
+        7.0
+      ],
+      "predicted_dPhi_dt": -0.34840292281640833,
+      "observed_anchor_dPhi_dt": -0.34840292281640023,
+      "absolute_error": 8.104628079763643e-15
+    },
+    {
+      "segment": 5,
+      "q_start": [
+        1.5,
+        7.0
+      ],
+      "q_end": [
+        1.2,
+        5.5
+      ],
+      "predicted_dPhi_dt": -0.209041753689845,
+      "observed_anchor_dPhi_dt": -0.20904175368985078,
+      "absolute_error": 5.773159728050814e-15
+    },
+    {
+      "segment": 6,
+      "q_start": [
+        1.2,
+        5.5
+      ],
+      "q_end": [
+        1.0,
+        5.0
+      ],
+      "predicted_dPhi_dt": -0.13936116912656332,
+      "observed_anchor_dPhi_dt": -0.13936116912654925,
+      "absolute_error": 1.4072076837123859e-14
+    }
+  ],
+  "corners": [
+    {
+      "anchor_index": 1,
+      "q_anchor": [
+        4.2,
+        18.5
+      ],
+      "predicted_slope_jump": -3.3306690738754696e-16,
+      "observed_slope_jump": -4.218847493575595e-15,
+      "absolute_error": 3.885780586188048e-15,
+      "predicted_pathwise_value_kink": false
+    },
+    {
+      "anchor_index": 2,
+      "q_anchor": [
+        3.4,
+        15.0
+      ],
+      "predicted_slope_jump": 0.06968058456328208,
+      "observed_slope_jump": 0.06968058456325044,
+      "absolute_error": 3.164135620181696e-14,
+      "predicted_pathwise_value_kink": true
+    },
+    {
+      "anchor_index": 3,
+      "q_anchor": [
+        2.7,
+        12.0
+      ],
+      "predicted_slope_jump": -2.7755575615628914e-16,
+      "observed_slope_jump": 5.767608612927688e-14,
+      "absolute_error": 5.795364188543317e-14,
+      "predicted_pathwise_value_kink": false
+    },
+    {
+      "anchor_index": 4,
+      "q_anchor": [
+        2.0,
+        9.0
+      ],
+      "predicted_slope_jump": 0.13936116912656338,
+      "observed_slope_jump": 0.13936116912654617,
+      "absolute_error": 1.7208456881689926e-14,
+      "predicted_pathwise_value_kink": true
+    },
+    {
+      "anchor_index": 5,
+      "q_anchor": [
+        1.5,
+        7.0
+      ],
+      "predicted_slope_jump": 0.13936116912656332,
+      "observed_slope_jump": 0.13936116912654944,
+      "absolute_error": 1.3877787807814457e-14,
+      "predicted_pathwise_value_kink": true
+    },
+    {
+      "anchor_index": 6,
+      "q_anchor": [
+        1.2,
+        5.5
+      ],
+      "predicted_slope_jump": 0.06968058456328169,
+      "observed_slope_jump": 0.06968058456330153,
+      "absolute_error": 1.9845236565174673e-14,
+      "predicted_pathwise_value_kink": true
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "rank": {
+    "n_genes": 424,
+    "n_operon_blocks": 276,
+    "spearman_log_kappa_vs_log_maxflux": 0.9999281384363247,
+    "pearson_log_kappa_vs_log_maxflux": 0.6997718888853397,
+    "models": {
+      "base_controls": {
+        "r2_in_sample": 0.5181881022996502,
+        "design_rank": 7,
+        "n_parameters": 7
+      },
+      "base_plus_flux_rank": {
+        "r2_in_sample": 0.5491669114406041,
+        "design_rank": 8,
+        "n_parameters": 8
+      },
+      "base_plus_flux_rank_plus_kappa": {
+        "r2_in_sample": 0.551080415935512,
+        "design_rank": 9,
+        "n_parameters": 9,
+        "kappa_mu": {
+          "beta_std": -0.1780575585125756,
+          "cluster_se": 0.12865420163869534,
+          "ci95": [
+            -0.43132980556014544,
+            0.07521468853499425
+          ],
+          "p_cluster_t_nominal": 0.16748030178594125
+        }
+      },
+      "base_plus_rank_polynomial4": {
+        "r2_in_sample": 0.5608563882303219,
+        "design_rank": 11,
+        "n_parameters": 11
+      },
+      "base_plus_rank_polynomial4_plus_kappa": {
+        "r2_in_sample": 0.5686715499762041,
+        "design_rank": 12,
+        "n_parameters": 12,
+        "kappa_mu": {
+          "beta_std": -0.6020504487003214,
+          "cluster_se": 0.22523367055313492,
+          "ci95": [
+            -1.045451730004507,
+            -0.158649167396136
+          ],
+          "p_cluster_t_nominal": 0.007966802714816722
+        }
+      }
+    },
+    "warning": "All models are in-sample; the rank control is derived from the same LP trajectory and is not an independent biological measurement."
+  },
+  "bins": {
+    "4_quantile_bins": {
+      "r2_in_sample": 0.5571435393591346,
+      "design_rank": 10,
+      "n_parameters": 10
+    },
+    "4_quantile_bins_plus_kappa": {
+      "r2_in_sample": 0.5587262810388443,
+      "design_rank": 11,
+      "n_parameters": 11,
+      "kappa_mu": {
+        "beta_std": 0.12142048291930056,
+        "cluster_se": 0.12015865633062515,
+        "ci95": [
+          -0.11512719685675459,
+          0.3579681626953557
+        ],
+        "p_cluster_t_nominal": 0.3131434291283326
+      }
+    },
+    "5_quantile_bins": {
+      "r2_in_sample": 0.5512826855756543,
+      "design_rank": 11,
+      "n_parameters": 11
+    },
+    "5_quantile_bins_plus_kappa": {
+      "r2_in_sample": 0.5553120381435377,
+      "design_rank": 12,
+      "n_parameters": 12,
+      "kappa_mu": {
+        "beta_std": 0.20962053443859016,
+        "cluster_se": 0.13246870749809972,
+        "ci95": [
+          -0.051161055157314256,
+          0.47040212403449455
+        ],
+        "p_cluster_t_nominal": 0.1147041184681909
+      }
+    },
+    "8_quantile_bins": {
+      "r2_in_sample": 0.5618889749687181,
+      "design_rank": 14,
+      "n_parameters": 14
+    },
+    "8_quantile_bins_plus_kappa": {
+      "r2_in_sample": 0.5626847999139071,
+      "design_rank": 15,
+      "n_parameters": 15,
+      "kappa_mu": {
+        "beta_std": 0.1279543917899656,
+        "cluster_se": 0.16322778032913599,
+        "ci95": [
+          -0.19338036586254492,
+          0.4492891494424761
+        ],
+        "p_cluster_t_nominal": 0.43377296081807837
+      }
+    },
+    "10_quantile_bins": {
+      "r2_in_sample": 0.5646370312229039,
+      "design_rank": 16,
+      "n_parameters": 16
+    },
+    "10_quantile_bins_plus_kappa": {
+      "r2_in_sample": 0.5646378042372202,
+      "design_rank": 17,
+      "n_parameters": 17,
+      "kappa_mu": {
+        "beta_std": -0.004158854414268491,
+        "cluster_se": 0.14430134510406556,
+        "ci95": [
+          -0.2882345041869155,
+          0.2799167953583785
+        ],
+        "p_cluster_t_nominal": 0.977028558472905
+      }
+    }
+  }
+}

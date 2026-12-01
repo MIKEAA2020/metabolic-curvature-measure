@@ -1,0 +1,163 @@
+{
+  "n_nonzero_genes": 424,
+  "fraction_same_first_argmax_identity": 0.9976415094339622,
+  "n_same_first_identity": 423,
+  "fraction_argmax_sets_intersect": 1.0,
+  "n_intersecting_argmax_sets": 424,
+  "genes_with_any_kappa_ties": 34,
+  "genes_with_any_flux_ties": 34,
+  "spearman_log_kappa_vs_log_max_flux": 0.9999807844312476,
+  "pearson_log_kappa_vs_log_max_flux": 0.9999608736179437,
+  "reaction_count_strata": {
+    "1": {
+      "n": 261,
+      "same_first_identity_fraction": 1.0,
+      "argmax_sets_intersect_fraction": 1.0,
+      "spearman": 0.9999290617264767
+    },
+    "2": {
+      "n": 63,
+      "same_first_identity_fraction": 0.9841269841269841,
+      "argmax_sets_intersect_fraction": 1.0,
+      "spearman": 1.0
+    },
+    "3": {
+      "n": 35,
+      "same_first_identity_fraction": 1.0,
+      "argmax_sets_intersect_fraction": 1.0,
+      "spearman": 1.0
+    },
+    "4": {
+      "n": 8,
+      "same_first_identity_fraction": 1.0,
+      "argmax_sets_intersect_fraction": 1.0,
+      "spearman": 1.0
+    },
+    "5": {
+      "n": 13,
+      "same_first_identity_fraction": 1.0,
+      "argmax_sets_intersect_fraction": 1.0,
+      "spearman": 1.0
+    },
+    "6": {
+      "n": 6,
+      "same_first_identity_fraction": 1.0,
+      "argmax_sets_intersect_fraction": 1.0,
+      "spearman": 1.0
+    },
+    "7": {
+      "n": 8,
+      "same_first_identity_fraction": 1.0,
+      "argmax_sets_intersect_fraction": 1.0,
+      "spearman": 1.0
+    },
+    "9": {
+      "n": 6,
+      "same_first_identity_fraction": 1.0,
+      "argmax_sets_intersect_fraction": 1.0,
+      "spearman": 1.0
+    }
+  },
+  "top_argmax_reaction_pairs": [
+    {
+      "kappa_argmax_reaction": "NADH16pp",
+      "flux_argmax_reaction": "NADH16pp",
+      "n_genes": 13
+    },
+    {
+      "kappa_argmax_reaction": "ATPS4rpp",
+      "flux_argmax_reaction": "ATPS4rpp",
+      "n_genes": 9
+    },
+    {
+      "kappa_argmax_reaction": "GLCptspp",
+      "flux_argmax_reaction": "GLCptspp",
+      "n_genes": 8
+    },
+    {
+      "kappa_argmax_reaction": "MOBDabcpp",
+      "flux_argmax_reaction": "MOBDabcpp",
+      "n_genes": 8
+    },
+    {
+      "kappa_argmax_reaction": "H2Otex",
+      "flux_argmax_reaction": "H2Otex",
+      "n_genes": 7
+    },
+    {
+      "kappa_argmax_reaction": "Kt2pp",
+      "flux_argmax_reaction": "Kt2pp",
+      "n_genes": 6
+    },
+    {
+      "kappa_argmax_reaction": "K2L4Aabctex",
+      "flux_argmax_reaction": "K2L4Aabctex",
+      "n_genes": 5
+    },
+    {
+      "kappa_argmax_reaction": "CYTBO3_4pp",
+      "flux_argmax_reaction": "CYTBO3_4pp",
+      "n_genes": 4
+    },
+    {
+      "kappa_argmax_reaction": "ACCOAC",
+      "flux_argmax_reaction": "ACCOAC",
+      "n_genes": 4
+    },
+    {
+      "kappa_argmax_reaction": "ACLS",
+      "flux_argmax_reaction": "ACLS",
+      "n_genes": 4
+    },
+    {
+      "kappa_argmax_reaction": "THZPSN3",
+      "flux_argmax_reaction": "THZPSN3",
+      "n_genes": 4
+    },
+    {
+      "kappa_argmax_reaction": "MCTP1App",
+      "flux_argmax_reaction": "MCTP1App",
+      "n_genes": 4
+    },
+    {
+      "kappa_argmax_reaction": "SUCDi",
+      "flux_argmax_reaction": "SUCDi",
+      "n_genes": 4
+    },
+    {
+      "kappa_argmax_reaction": "FBA",
+      "flux_argmax_reaction": "FBA",
+      "n_genes": 3
+    },
+    {
+      "kappa_argmax_reaction": "FUM",
+      "flux_argmax_reaction": "FUM",
+      "n_genes": 3
+    },
+    {
+      "kappa_argmax_reaction": "ASPK",
+      "flux_argmax_reaction": "ASPK",
+      "n_genes": 3
+    },
+    {
+      "kappa_argmax_reaction": "POR5",
+      "flux_argmax_reaction": "POR5",
+      "n_genes": 3
+    },
+    {
+      "kappa_argmax_reaction": "PDH",
+      "flux_argmax_reaction": "PDH",
+      "n_genes": 3
+    },
+    {
+      "kappa_argmax_reaction": "DDPA",
+      "flux_argmax_reaction": "DDPA",
+      "n_genes": 3
+    },
+    {
+      "kappa_argmax_reaction": "TRDR",
+      "flux_argmax_reaction": "TRDR",
+      "n_genes": 3
+    }
+  ]
+}

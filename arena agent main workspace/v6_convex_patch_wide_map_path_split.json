@@ -1,0 +1,266 @@
+{
+  "interpretation": "K matrices are reconstructed from the stage-3 primal vertices of the eight one-sided triangles whose sequential LP primal-dual certificates pass in v6_convex_patch_certificate_wide.json. With fixed affine right-hand sides on each patch and a full-column-rank active-constraint matrix for stage 3, each triangle has a unique affine selected-flux map up to recorded solver tolerances. The symmetric map/path split is therefore certified locally on these eight wider triangular wedges, not globally around all directions or on other paths.",
+  "patch_certificate_residuals": {
+    "max_stage_primal_row_violation": 7.673861546209082e-13,
+    "max_stationarity_inf": 7.537281909719695e-11,
+    "max_dual_gap": 1.5966747923812363e-09,
+    "max_cross_complementarity": 9.29034627006331e-10,
+    "all_8_triangles_all_3_stages_pass": true,
+    "stage3_full_rank_all_triangles": true
+  },
+  "jacobian_patches": [
+    {
+      "waypoint_k": 2,
+      "side": "incoming",
+      "triangle_vertices": [
+        [
+          3.4,
+          15.0
+        ],
+        [
+          3.4271404033919803,
+          15.041992838719484
+        ],
+        [
+          3.3937982787779846,
+          15.049613895774112
+        ]
+      ],
+      "K_glc_l1": 68.75450547061507,
+      "K_o2_l1": 6.593979816768017e-11,
+      "max_abs_K_glc": 5.40040505635321,
+      "max_abs_K_o2": 6.951700758445706e-12,
+      "stage3_affine_solution_from_vertices": true
+    },
+    {
+      "waypoint_k": 2,
+      "side": "outgoing",
+      "triangle_vertices": [
+        [
+          3.4,
+          15.0
+        ],
+        [
+          3.372670034842915,
+          14.958130285354297
+        ],
+        [
+          3.405977365856148,
+          14.950358574784543
+        ]
+      ],
+      "K_glc_l1": 68.75450547059731,
+      "K_o2_l1": 9.900819119563948e-11,
+      "max_abs_K_glc": 5.400405056351489,
+      "max_abs_K_o2": 2.3933620519813497e-11,
+      "stage3_affine_solution_from_vertices": true
+    },
+    {
+      "waypoint_k": 4,
+      "side": "incoming",
+      "triangle_vertices": [
+        [
+          2.0,
+          9.0
+        ],
+        [
+          2.027329965157085,
+          9.041869714645703
+        ],
+        [
+          1.994022634143852,
+          9.049641425215457
+        ]
+      ],
+      "K_glc_l1": 68.75450547058624,
+      "K_o2_l1": 4.854479766180272e-11,
+      "max_abs_K_glc": 5.4004050563521355,
+      "max_abs_K_o2": 7.022452723276988e-12,
+      "stage3_affine_solution_from_vertices": true
+    },
+    {
+      "waypoint_k": 4,
+      "side": "outgoing",
+      "triangle_vertices": [
+        [
+          2.0,
+          9.0
+        ],
+        [
+          1.9720141392964816,
+          8.958565816036957
+        ],
+        [
+          2.0051949669910845,
+          8.950270609113307
+        ]
+      ],
+      "K_glc_l1": 68.75450547054453,
+      "K_o2_l1": 1.1007261870085889e-10,
+      "max_abs_K_glc": 5.40040505634831,
+      "max_abs_K_o2": 1.802565857429672e-11,
+      "stage3_affine_solution_from_vertices": true
+    },
+    {
+      "waypoint_k": 5,
+      "side": "incoming",
+      "triangle_vertices": [
+        [
+          1.5,
+          7.0
+        ],
+        [
+          1.5279858607035184,
+          7.041434183963043
+        ],
+        [
+          1.4948050330089155,
+          7.049729390886694
+        ]
+      ],
+      "K_glc_l1": 68.7545054705325,
+      "K_o2_l1": 1.0376272954075821e-10,
+      "max_abs_K_glc": 5.400405056347073,
+      "max_abs_K_o2": 1.5516653680971494e-11,
+      "stage3_affine_solution_from_vertices": true
+    },
+    {
+      "waypoint_k": 5,
+      "side": "outgoing",
+      "triangle_vertices": [
+        [
+          1.5,
+          7.0
+        ],
+        [
+          1.4740166385875704,
+          6.957281562180821
+        ],
+        [
+          1.5075544729117893,
+          6.9505739953159775
+        ]
+      ],
+      "K_glc_l1": 68.75450547052128,
+      "K_o2_l1": 4.985908220142234e-11,
+      "max_abs_K_glc": 5.400405056347801,
+      "max_abs_K_o2": 4.418942933044356e-12,
+      "stage3_affine_solution_from_vertices": true
+    },
+    {
+      "waypoint_k": 6,
+      "side": "incoming",
+      "triangle_vertices": [
+        [
+          1.2,
+          5.5
+        ],
+        [
+          1.2259833614124296,
+          5.542718437819179
+        ],
+        [
+          1.1924455270882106,
+          5.5494260046840225
+        ]
+      ],
+      "K_glc_l1": 68.75450547056104,
+      "K_o2_l1": 1.524700200970221e-11,
+      "max_abs_K_glc": 5.400405056350275,
+      "max_abs_K_o2": 3.3597146513254886e-12,
+      "stage3_affine_solution_from_vertices": true
+    },
+    {
+      "waypoint_k": 6,
+      "side": "outgoing",
+      "triangle_vertices": [
+        [
+          1.2,
+          5.5
+        ],
+        [
+          1.166672459555512,
+          5.462727019867993
+        ],
+        [
+          1.198428232644624,
+          5.450024710632348
+        ]
+      ],
+      "K_glc_l1": 68.75450547055276,
+      "K_o2_l1": 7.30616216963871e-11,
+      "max_abs_K_glc": 5.400405056349036,
+      "max_abs_K_o2": 7.694330328048226e-12,
+      "stage3_affine_solution_from_vertices": true
+    }
+  ],
+  "event_split": [
+    {
+      "waypoint_k": 2,
+      "q_anchor": [
+        3.4,
+        15.0
+      ],
+      "Kplus_minus_Kminus_l1": 2.5052166904306574e-10,
+      "map_jump_l1": 2.254768767819593e-09,
+      "path_jump_l1": 48.12815382936104,
+      "observed_jump_l1": 48.12815382934652,
+      "split_reconstruction_l1_error": 2.03823034517733e-09,
+      "max_abs_event_error": 2.680364957763359e-10
+    },
+    {
+      "waypoint_k": 4,
+      "q_anchor": [
+        2.0,
+        9.0
+      ],
+      "Kplus_minus_Kminus_l1": 2.439641846759432e-10,
+      "map_jump_l1": 3.1061575019126115e-09,
+      "path_jump_l1": 96.25630765875314,
+      "observed_jump_l1": 96.25630765876,
+      "split_reconstruction_l1_error": 3.0308611758800875e-09,
+      "max_abs_event_error": 4.420713517472308e-10
+    },
+    {
+      "waypoint_k": 5,
+      "q_anchor": [
+        1.5,
+        7.0
+      ],
+      "Kplus_minus_Kminus_l1": 3.298188787217107e-10,
+      "map_jump_l1": 1.95371270368471e-09,
+      "path_jump_l1": 96.25630765875424,
+      "observed_jump_l1": 96.25630765875624,
+      "split_reconstruction_l1_error": 2.0154843072083363e-09,
+      "max_abs_event_error": 2.8269689367199646e-10
+    },
+    {
+      "waypoint_k": 6,
+      "q_anchor": [
+        1.2,
+        5.5
+      ],
+      "Kplus_minus_Kminus_l1": 2.0403654007518327e-10,
+      "map_jump_l1": 6.382721854511671e-10,
+      "path_jump_l1": 48.12815382936031,
+      "observed_jump_l1": 48.12815382940182,
+      "split_reconstruction_l1_error": 5.023216421798375e-10,
+      "max_abs_event_error": 5.034192507302748e-11
+    }
+  ],
+  "reaction_level": {
+    "observed_event_L1_mass": 288.7689229762646,
+    "map_component_L1_mass": 7.952911158868082e-09,
+    "path_component_L1_mass": 288.76892297622874,
+    "max_abs_event_reconstruction_error": 4.420713517472308e-10,
+    "total_event_L1_reconstruction_error": 7.586897470445592e-09
+  },
+  "gene_peak_score": {
+    "n_genes": 433,
+    "max_abs_observed_grid_peak_vs_locked_score": 3.5364489114897424e-11,
+    "max_abs_certified_total_vs_locked_score": 4.564262578998779e-10,
+    "max_map_only_gene_peak": 4.578465688180842e-10,
+    "n_genes_map_only_peak_gt_1e-6": 0,
+    "max_path_only_gene_peak": 7.5605670788872255
+  }
+}

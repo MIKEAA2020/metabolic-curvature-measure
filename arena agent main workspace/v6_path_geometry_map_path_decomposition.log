@@ -1,0 +1,80 @@
+locked_original_equal_segment_sampling map residual 2.177616420517836e-11 map mass 3.531920126923212e-08 max map peak 4.350488858051449e-10 path score diff 5.88649129440455e-11
+polyline_normalized_arclength map residual 2.0939749934001384e-11 map mass 5.0352092252943834e-08 max map peak 3.372608858942648e-10 path score diff 1.820705808341927e-10
+rounded_polyline_trim12pct map residual 2.091837814077735e-11 map mass 3.972537872199548e-08 max map peak 3.702247397541214e-10 path score diff 1.3995649084108663e-10
+endpoint_chord map residual 2.1327842270046915e-11 map mass 3.656316832225327e-08 max map peak 3.021458638841068e-10 path score diff 3.021396466351689e-10
+{
+  "jacobian_source": "Arithmetic mean of the 8 Jacobians reconstructed from stage-3 triangle vertices; each individual corner triangle is primal-dual certified. The common-plane residual on other paths is diagnostic only, not a certificate.",
+  "K_shape": [
+    2583,
+    2
+  ],
+  "K_glucose_l1": 68.75450547056045,
+  "K_oxygen_l1": 1.3564643138382754e-11,
+  "pairwise_corner_K_max_l1_difference": 4.268399251991726e-10,
+  "paths": {
+    "locked_original_equal_segment_sampling": {
+      "n_points": 57,
+      "max_abs_flux_residual_from_common_affine_map": 2.177616420517836e-11,
+      "max_reaction_l1_residual_from_common_map": 1.654386480632177e-10,
+      "observed_total_reaction_second_difference_L1_mass": 288.768923008912,
+      "path_component_reaction_second_difference_L1_mass": 288.7689229763443,
+      "map_residual_component_reaction_second_difference_L1_mass": 3.531920126923212e-08,
+      "max_abs_additive_split_roundoff": 9.947598300641403e-14,
+      "max_gene_total_score": 7.56056707889843,
+      "max_gene_path_only_peak": 7.560567078888482,
+      "max_gene_map_residual_peak": 4.350488858051449e-10,
+      "n_genes_map_residual_peak_gt_1e-6": 0,
+      "max_abs_gene_total_vs_saved_score": 0.0,
+      "max_path_only_gene_score_difference_vs_observed": 5.88649129440455e-11,
+      "scope": "For the locked original path the affine restriction is supported by the full 1D segment and local corner certificates. For arclength, rounded, and chord paths, this is a finite-sample common-Jacobian projection; the alternate paths are not covered by primal-dual certificates."
+    },
+    "polyline_normalized_arclength": {
+      "n_points": 57,
+      "max_abs_flux_residual_from_common_affine_map": 2.0939749934001384e-11,
+      "max_reaction_l1_residual_from_common_map": 1.6465457295141448e-10,
+      "observed_total_reaction_second_difference_L1_mass": 127.10386436902526,
+      "path_component_reaction_second_difference_L1_mass": 127.1038643236198,
+      "map_residual_component_reaction_second_difference_L1_mass": 5.0352092252943834e-08,
+      "max_abs_additive_split_roundoff": 1.9895196601282805e-13,
+      "max_gene_total_score": 4.6347937823335315,
+      "max_gene_path_only_peak": 4.634793782342882,
+      "max_gene_map_residual_peak": 3.372608858942648e-10,
+      "n_genes_map_residual_peak_gt_1e-6": 0,
+      "max_abs_gene_total_vs_saved_score": 0.0,
+      "max_path_only_gene_score_difference_vs_observed": 1.820705808341927e-10,
+      "scope": "For the locked original path the affine restriction is supported by the full 1D segment and local corner certificates. For arclength, rounded, and chord paths, this is a finite-sample common-Jacobian projection; the alternate paths are not covered by primal-dual certificates."
+    },
+    "rounded_polyline_trim12pct": {
+      "n_points": 57,
+      "max_abs_flux_residual_from_common_affine_map": 2.091837814077735e-11,
+      "max_reaction_l1_residual_from_common_map": 1.6465869074951857e-10,
+      "observed_total_reaction_second_difference_L1_mass": 127.08927261372303,
+      "path_component_reaction_second_difference_L1_mass": 127.08927258208652,
+      "map_residual_component_reaction_second_difference_L1_mass": 3.972537872199548e-08,
+      "max_abs_additive_split_roundoff": 9.947598300641403e-14,
+      "max_gene_total_score": 4.531163283954143,
+      "max_gene_path_only_peak": 4.5311632840087555,
+      "max_gene_map_residual_peak": 3.702247397541214e-10,
+      "n_genes_map_residual_peak_gt_1e-6": 0,
+      "max_abs_gene_total_vs_saved_score": 0.0,
+      "max_path_only_gene_score_difference_vs_observed": 1.3995649084108663e-10,
+      "scope": "For the locked original path the affine restriction is supported by the full 1D segment and local corner certificates. For arclength, rounded, and chord paths, this is a finite-sample common-Jacobian projection; the alternate paths are not covered by primal-dual certificates."
+    },
+    "endpoint_chord": {
+      "n_points": 57,
+      "max_abs_flux_residual_from_common_affine_map": 2.1327842270046915e-11,
+      "max_reaction_l1_residual_from_common_map": 1.6465457295141448e-10,
+      "observed_total_reaction_second_difference_L1_mass": 3.6570664284047724e-08,
+      "path_component_reaction_second_difference_L1_mass": 1.1089400494851116e-10,
+      "map_residual_component_reaction_second_difference_L1_mass": 3.656316832225327e-08,
+      "max_abs_additive_split_roundoff": 1.9895196601282805e-13,
+      "max_gene_total_score": 3.021458638841068e-10,
+      "max_gene_path_only_peak": 3.979039320256561e-13,
+      "max_gene_map_residual_peak": 3.021458638841068e-10,
+      "n_genes_map_residual_peak_gt_1e-6": 0,
+      "max_abs_gene_total_vs_saved_score": 0.0,
+      "max_path_only_gene_score_difference_vs_observed": 3.021396466351689e-10,
+      "scope": "For the locked original path the affine restriction is supported by the full 1D segment and local corner certificates. For arclength, rounded, and chord paths, this is a finite-sample common-Jacobian projection; the alternate paths are not covered by primal-dual certificates."
+    }
+  }
+}

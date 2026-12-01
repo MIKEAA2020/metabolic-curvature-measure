@@ -1,0 +1,391 @@
+{
+  "n_edges_checked": 24,
+  "all_edges_full_rank": true,
+  "min_gram_lu_pivot": 1.3273813070298399e-05,
+  "edges": [
+    {
+      "anchor_k": 2,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        0,
+        1
+      ],
+      "free_columns": 3014,
+      "constraint_matrix_shape": [
+        4389,
+        3014
+      ],
+      "structural_rank": 3014,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4475901684048298e-05
+    },
+    {
+      "anchor_k": 2,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        0,
+        2
+      ],
+      "free_columns": 3006,
+      "constraint_matrix_shape": [
+        4389,
+        3006
+      ],
+      "structural_rank": 3006,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4475870426478681e-05
+    },
+    {
+      "anchor_k": 2,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        1,
+        2
+      ],
+      "free_columns": 2990,
+      "constraint_matrix_shape": [
+        4389,
+        2990
+      ],
+      "structural_rank": 2990,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4957669430548659e-05
+    },
+    {
+      "anchor_k": 2,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        0,
+        1
+      ],
+      "free_columns": 3035,
+      "constraint_matrix_shape": [
+        4389,
+        3035
+      ],
+      "structural_rank": 3035,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3954821523915409e-05
+    },
+    {
+      "anchor_k": 2,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        0,
+        2
+      ],
+      "free_columns": 3025,
+      "constraint_matrix_shape": [
+        4389,
+        3025
+      ],
+      "structural_rank": 3025,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4365884243978391e-05
+    },
+    {
+      "anchor_k": 2,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        1,
+        2
+      ],
+      "free_columns": 3028,
+      "constraint_matrix_shape": [
+        4389,
+        3028
+      ],
+      "structural_rank": 3028,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3800880699889659e-05
+    },
+    {
+      "anchor_k": 4,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        0,
+        1
+      ],
+      "free_columns": 2987,
+      "constraint_matrix_shape": [
+        4389,
+        2987
+      ],
+      "structural_rank": 2987,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4485292938635886e-05
+    },
+    {
+      "anchor_k": 4,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        0,
+        2
+      ],
+      "free_columns": 3036,
+      "constraint_matrix_shape": [
+        4389,
+        3036
+      ],
+      "structural_rank": 3036,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3406867405980755e-05
+    },
+    {
+      "anchor_k": 4,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        1,
+        2
+      ],
+      "free_columns": 3006,
+      "constraint_matrix_shape": [
+        4389,
+        3006
+      ],
+      "structural_rank": 3006,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4065070126688233e-05
+    },
+    {
+      "anchor_k": 4,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        0,
+        1
+      ],
+      "free_columns": 2966,
+      "constraint_matrix_shape": [
+        4389,
+        2966
+      ],
+      "structural_rank": 2966,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.348838898608884e-05
+    },
+    {
+      "anchor_k": 4,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        0,
+        2
+      ],
+      "free_columns": 3010,
+      "constraint_matrix_shape": [
+        4389,
+        3010
+      ],
+      "structural_rank": 3010,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3743118463017077e-05
+    },
+    {
+      "anchor_k": 4,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        1,
+        2
+      ],
+      "free_columns": 2968,
+      "constraint_matrix_shape": [
+        4389,
+        2968
+      ],
+      "structural_rank": 2968,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3273813070298399e-05
+    },
+    {
+      "anchor_k": 5,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        0,
+        1
+      ],
+      "free_columns": 2975,
+      "constraint_matrix_shape": [
+        4389,
+        2975
+      ],
+      "structural_rank": 2975,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.450837014310801e-05
+    },
+    {
+      "anchor_k": 5,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        0,
+        2
+      ],
+      "free_columns": 3009,
+      "constraint_matrix_shape": [
+        4389,
+        3009
+      ],
+      "structural_rank": 3009,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4601573211988137e-05
+    },
+    {
+      "anchor_k": 5,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        1,
+        2
+      ],
+      "free_columns": 2990,
+      "constraint_matrix_shape": [
+        4389,
+        2990
+      ],
+      "structural_rank": 2990,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4541649645938158e-05
+    },
+    {
+      "anchor_k": 5,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        0,
+        1
+      ],
+      "free_columns": 3034,
+      "constraint_matrix_shape": [
+        4389,
+        3034
+      ],
+      "structural_rank": 3034,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3520756625463922e-05
+    },
+    {
+      "anchor_k": 5,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        0,
+        2
+      ],
+      "free_columns": 3070,
+      "constraint_matrix_shape": [
+        4389,
+        3070
+      ],
+      "structural_rank": 3070,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3799261012869185e-05
+    },
+    {
+      "anchor_k": 5,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        1,
+        2
+      ],
+      "free_columns": 3027,
+      "constraint_matrix_shape": [
+        4389,
+        3027
+      ],
+      "structural_rank": 3027,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3873084523368015e-05
+    },
+    {
+      "anchor_k": 6,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        0,
+        1
+      ],
+      "free_columns": 2998,
+      "constraint_matrix_shape": [
+        4389,
+        2998
+      ],
+      "structural_rank": 2998,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3827150306561526e-05
+    },
+    {
+      "anchor_k": 6,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        0,
+        2
+      ],
+      "free_columns": 2981,
+      "constraint_matrix_shape": [
+        4389,
+        2981
+      ],
+      "structural_rank": 2981,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3799624572657408e-05
+    },
+    {
+      "anchor_k": 6,
+      "side": "incoming",
+      "edge_vertex_positions": [
+        1,
+        2
+      ],
+      "free_columns": 2950,
+      "constraint_matrix_shape": [
+        4389,
+        2950
+      ],
+      "structural_rank": 2950,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4432780533257836e-05
+    },
+    {
+      "anchor_k": 6,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        0,
+        1
+      ],
+      "free_columns": 2961,
+      "constraint_matrix_shape": [
+        4389,
+        2961
+      ],
+      "structural_rank": 2961,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4139497430634695e-05
+    },
+    {
+      "anchor_k": 6,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        0,
+        2
+      ],
+      "free_columns": 3037,
+      "constraint_matrix_shape": [
+        4389,
+        3037
+      ],
+      "structural_rank": 3037,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.3576448330888075e-05
+    },
+    {
+      "anchor_k": 6,
+      "side": "outgoing",
+      "edge_vertex_positions": [
+        1,
+        2
+      ],
+      "free_columns": 2980,
+      "constraint_matrix_shape": [
+        4389,
+        2980
+      ],
+      "structural_rank": 2980,
+      "full_column_rank": true,
+      "gram_lu_min_pivot": 1.4107243581104253e-05
+    }
+  ]
+}

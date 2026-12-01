@@ -1,0 +1,15 @@
+[V6] kink t=0.286 anchor=True dPhi'=+6.968e-02 fluxL1=4.813e+01 cT=+6.968e-02 err=0.0e+00 ndual=107
+[V6] kink t=0.571 anchor=True dPhi'=+1.394e-01 fluxL1=9.626e+01 cT=+1.394e-01 err=0.0e+00 ndual=0
+[V6] kink t=0.714 anchor=True dPhi'=+1.394e-01 fluxL1=9.626e+01 cT=+1.394e-01 err=0.0e+00 ndual=37
+[V6] kink t=0.857 anchor=True dPhi'=+6.968e-02 fluxL1=4.813e+01 cT=+6.968e-02 err=0.0e+00 ndual=0
+[V6] value kinks: 4 total (0 interior, 4 anchor corners); value/flux strain ratio = 1.45e-03
+[V6] A kappa_mu (flux layer, all events): n_nonzero=424 r(nz)=0.3954 spearman(full)=+0.4137
+[V6] B1 kappa_vg (value-gated flux strain): n_nonzero=424 r(nz)=0.3954 spearman(full)=+0.4137
+[V6] B1b kappa_vg interior kinks only: n_nonzero=0 r(nz)=None spearman(full)=+nan
+[V6] B2 kappa_c (c-attribution): n_nonzero=0 r(nz)=None spearman(full)=+nan
+[V6] B3 kappa_dual (shadow-price jump): n_nonzero=51 r(nz)=-0.2187 spearman(full)=-0.0965
+[V6] kappa_V_lex (V5 engine control): n_nonzero=424 r(nz)=0.3954 spearman(full)=+0.4135
+[V6] partial r(kappa_mu, maxFC | ref level) = +0.2692 (p=1.8e-08)
+[V6] partial r(kappa_vg_all, maxFC | ref level) = +0.2692 (p=1.8e-08)
+[V6] partial r(kappa_dual, maxFC | ref level) = -0.2467 (p=0.081)
+[V6] wall time 297 s; artifacts in /home/user/revision_reproducibility/download/deepseek_bridge_rebuilt

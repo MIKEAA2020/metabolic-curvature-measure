@@ -1,0 +1,131 @@
+{
+  "domain_rectangle": {
+    "q_glc": [
+      1,
+      5
+    ],
+    "q_o2": [
+      5,
+      22
+    ]
+  },
+  "grid_shape": [
+    5,
+    5
+  ],
+  "grid_q": [
+    [
+      1.0,
+      5.0
+    ],
+    [
+      1.0,
+      9.25
+    ],
+    [
+      1.0,
+      13.5
+    ],
+    [
+      1.0,
+      17.75
+    ],
+    [
+      1.0,
+      22.0
+    ],
+    [
+      2.0,
+      5.0
+    ],
+    [
+      2.0,
+      9.25
+    ],
+    [
+      2.0,
+      13.5
+    ],
+    [
+      2.0,
+      17.75
+    ],
+    [
+      2.0,
+      22.0
+    ],
+    [
+      3.0,
+      5.0
+    ],
+    [
+      3.0,
+      9.25
+    ],
+    [
+      3.0,
+      13.5
+    ],
+    [
+      3.0,
+      17.75
+    ],
+    [
+      3.0,
+      22.0
+    ],
+    [
+      4.0,
+      5.0
+    ],
+    [
+      4.0,
+      9.25
+    ],
+    [
+      4.0,
+      13.5
+    ],
+    [
+      4.0,
+      17.75
+    ],
+    [
+      4.0,
+      22.0
+    ],
+    [
+      5.0,
+      5.0
+    ],
+    [
+      5.0,
+      9.25
+    ],
+    [
+      5.0,
+      13.5
+    ],
+    [
+      5.0,
+      17.75
+    ],
+    [
+      5.0,
+      22.0
+    ]
+  ],
+  "stage1_growth_range": [
+    0.08647858262763966,
+    0.48465335156068634
+  ],
+  "stage2_parsimony_range": [
+    80.2317257919502,
+    355.2497473991289
+  ],
+  "max_flux_deviation_from_reference_affine_plane": 14.258870634315501,
+  "max_flux_l1_deviation_by_grid_point": 183.6673763803533,
+  "max_abs_growth_affine_residual_vs_reference_plane": null,
+  "all_points_successful": true,
+  "classification": "exploratory point grid only; not a certificate of the rectangle"
+}

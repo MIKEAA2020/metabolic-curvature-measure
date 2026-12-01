@@ -1,0 +1,30 @@
+{
+  "scope": "Independent reconstruction of response outcomes from checked-in processed tables; predictor joined from V6 locked-score artifact.",
+  "gene_mapping": "PRECISE gene_info gene names to b-numbers; GSE duplicate names mapped to a b-number use last row, matching E25 source script; Schmidt UniProt to b-number via S6 with gene-name fallback, duplicate b-number rows averaged.",
+  "GSE64021": {
+    "reconstructed_gene_count": 2104,
+    "matched_to_E25_table": 241,
+    "max_abs_difference": 1.7763568394002505e-15,
+    "mean_abs_difference": 5.804485522936503e-17,
+    "locked_kappamu_vs_rebuilt_response": {
+      "n": 239,
+      "r": 0.23090739262844986,
+      "p_nominal": 0.0003184675940968974
+    }
+  },
+  "Schmidt_S8": {
+    "reconstructed_gene_count": 2005,
+    "matched_to_E27_table": 366,
+    "max_abs_difference": 1.7763568394002505e-15,
+    "mean_abs_difference": 3.9351206719391916e-17,
+    "locked_kappamu_vs_rebuilt_response": {
+      "n": 358,
+      "r": -0.09313720146389694,
+      "p_nominal": 0.07842429598503556
+    }
+  },
+  "caveats": [
+    "This rebuild starts from processed TPM/supplementary protein tables, not raw sequencing or mass-spectrometry files.",
+    "Pearson p-values are nominal, gene rows are not independent, and no cluster-aware inference is applied."
+  ]
+}

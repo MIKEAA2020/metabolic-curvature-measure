@@ -1,0 +1,85 @@
+{
+  "claim_tier": "verified (exact combinatorial geometry)",
+  "domain_boxes_rational": [
+    [
+      "2",
+      "5",
+      "37/4",
+      "22"
+    ],
+    [
+      "1",
+      "5/2",
+      "5",
+      "22"
+    ]
+  ],
+  "triangle_tiling_exact": true,
+  "expected_triangle_counts": {
+    "upper_oxygen": 8,
+    "lower_glucose": 8
+  },
+  "actual_triangle_counts": {
+    "upper_oxygen": 8,
+    "lower_glucose": 8
+  },
+  "reference_path_exact_segment_coverage": true,
+  "n_subsegments": 9,
+  "all_path_anchors_inside": true,
+  "segments": [
+    {
+      "path_segment": 0,
+      "t0": "0",
+      "t1": "1",
+      "midpoint_in_union": true
+    },
+    {
+      "path_segment": 1,
+      "t0": "0",
+      "t1": "1",
+      "midpoint_in_union": true
+    },
+    {
+      "path_segment": 2,
+      "t0": "0",
+      "t1": "1",
+      "midpoint_in_union": true
+    },
+    {
+      "path_segment": 3,
+      "t0": "0",
+      "t1": "2/7",
+      "midpoint_in_union": true
+    },
+    {
+      "path_segment": 3,
+      "t0": "2/7",
+      "t1": "11/12",
+      "midpoint_in_union": true
+    },
+    {
+      "path_segment": 3,
+      "t0": "11/12",
+      "t1": "1",
+      "midpoint_in_union": true
+    },
+    {
+      "path_segment": 4,
+      "t0": "0",
+      "t1": "1",
+      "midpoint_in_union": true
+    },
+    {
+      "path_segment": 5,
+      "t0": "0",
+      "t1": "1",
+      "midpoint_in_union": true
+    },
+    {
+      "path_segment": 6,
+      "t0": "0",
+      "t1": "1",
+      "midpoint_in_union": true
+    }
+  ]
+}
