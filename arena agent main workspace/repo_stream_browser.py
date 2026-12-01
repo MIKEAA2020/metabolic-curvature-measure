@@ -22,7 +22,8 @@ def resolve_commit():
 COMMIT = resolve_commit()
 TREE_URL = f"https://api.github.com/repos/{OWNER}/{REPO}/git/trees/{COMMIT}?recursive=1"
 RAW_BASE = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{COMMIT}/"
-MAX_FILE = 10 * 1024 * 1024
+# Stay below GitHub's 100 MB per-blob ceiling; response is streamed in chunks, never cached to disk.
+MAX_FILE = 95_000_000
 _tree = None
 
 def get_tree():
@@ -60,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
 <style>body{{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#182230}}h1{{font-size:1.5rem}}input{{font:inherit;padding:.5rem;width:min(70%,32rem)}}button{{font:inherit;padding:.5rem}}li{{margin:.35rem 0;overflow-wrap:anywhere}}small{{color:#667085}}.note{{background:#eef5ff;padding:.8rem;border-radius:.5rem}}</style>
 <h1>Read-only GitHub stream browser</h1><p class="note">Pinned to {COMMIT}. Files are fetched only when opened; nothing is cloned or cached on disk. Read-only; no token required.</p>
 <form><input name="q" value="{html.escape(query, quote=True)}" placeholder="Filter repository paths"><button>Search</button></form>
-<p>{len(matches):,} matches; showing {len(shown):,}. Individual files over 10 MiB are blocked.</p><ul>{entries}</ul>'''.encode()
+<p>{len(matches):,} matches; showing {len(shown):,}. Files stream in chunks up to 95 MB; no local disk cache.</p><ul>{entries}</ul>'''.encode()
         self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(page))); self.end_headers(); self.wfile.write(page)
 
