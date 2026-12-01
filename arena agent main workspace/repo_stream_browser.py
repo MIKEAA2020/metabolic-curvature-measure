@@ -7,7 +7,19 @@ import json, mimetypes, os, html
 
 OWNER = "MIKEAA2020"
 REPO = "metabolic-curvature-measure"
-COMMIT = "cb7d8cac0da9090d569dc28c7a1e5da4c4360a40"
+
+def resolve_commit():
+    # Pin explicitly with REPO_COMMIT when a reproducible historical view is needed;
+    # otherwise stream the current main branch without cloning it.
+    pinned = os.environ.get("REPO_COMMIT")
+    if pinned:
+        return pinned
+    req = Request(f"https://api.github.com/repos/{OWNER}/{REPO}/branches/main",
+                  headers={"User-Agent": "read-only-repo-stream-browser"})
+    with urlopen(req, timeout=20) as r:
+        return json.loads(r.read())["commit"]["sha"]
+
+COMMIT = resolve_commit()
 TREE_URL = f"https://api.github.com/repos/{OWNER}/{REPO}/git/trees/{COMMIT}?recursive=1"
 RAW_BASE = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{COMMIT}/"
 MAX_FILE = 10 * 1024 * 1024
