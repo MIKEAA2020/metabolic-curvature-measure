@@ -29,7 +29,7 @@ checks = {
     '435-to-433-to-424 sample flow': '435$ genes with at least one active reaction, $433$ with' in s and '$424$ with nonzero' in s,
     'figure/table provenance map': r'Fig.~\ref{fig:m1}, Tab.~\ref{tab:walls}' in s and r'Tab.~\ref{tab:event-regimes}' in s,
     'major v7/v8/e32 result artifacts mapped': all(x in s for x in (r'Fig.~\ref{fig:v7}', r'Fig.~\ref{fig:v8}', r'Fig.~\ref{fig:e32}', 'v7_path_robustness.json', 'v8_tiebreak_robustness.json', 'e32_event_measure_stabilization.json')),
-    'regulon output provenance gap disclosed': 'score-join/output crosswalk remains to be frozen' in s and 'v17_frag_anatomy.tex' in s,
+    'regulon score-join provenance resolved and cited': 'audit_v37_regulon_score_join.py' in s and 'score-join/output crosswalk remains to be frozen' not in s,
     '372-check status qualified': 'has not been run against one' in s and 'does not claim that every manuscript number' in s,
     'conjectures explicitly distinguished': 'Conserved branch localization' in s and 'Metabolite-mediated restoration memory' in s,
     'no unsupported universal v37 check claim': 're-derives every manuscript number from the deposited artifacts' not in s,

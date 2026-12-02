@@ -14,8 +14,10 @@ PASS: Overlapping annotation graph precludes simple block bootstrap
 PASS: Flux/subsystem matching has poor common support
 PASS: Matched CRP comparison retained without inference
 PASS: P0 and M3D gene-score inputs agree at machine precision
+PASS: Regulon score-to-TRN join reproduces archived counts and values
 PASS: Manuscript states Eno threshold sensitivity caveat
 PASS: Manuscript states M3D response construction and post-hoc status
 PASS: Manuscript discloses annotation-overlap influence limits
 PASS: Manuscript characterizes matched enrichment as descriptive
-20/20 incremental audit assertions passed
+PASS: Manuscript provenance table points to score-join reproduction
+22/22 incremental audit assertions passed

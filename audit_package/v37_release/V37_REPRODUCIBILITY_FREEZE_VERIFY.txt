@@ -1,0 +1,37 @@
+PASS: SHA-256 journal_manuscript_v37_audit_implemented.tex
+PASS: SHA-256 journal_manuscript_v37_audit_implemented.pdf
+PASS: SHA-256 V37_NUMBER_CROSSWALK.csv
+PASS: SHA-256 V37_BUILD_INPUTS_SHA256.txt
+PASS: SHA-256 V37_LATEST_VALIDATION_LOG.txt
+PASS: SHA-256 REVISION_v37_IMPLEMENTATION_NOTES.md
+PASS: SHA-256 audit_v37_regulon_score_join.py
+PASS: SHA-256 implement_v37_regulon_score_join_provenance_patch.py
+PASS: SHA-256 regulon_score_join_inputs/kappa_mu_locked_P0.csv
+PASS: SHA-256 regulon_score_join_inputs/TRN.csv
+PASS: SHA-256 regulon_score_join_inputs/v17_insight_substantiation_reference.json
+PASS: SHA-256 V37_REGULON_SCORE_JOIN_INPUTS.md
+PASS: SHA-256 V37_REGULON_SCORE_JOINED_GENES.csv
+PASS: SHA-256 V37_REGULON_SCORE_JOIN_MEMBERSHIPS.csv
+PASS: SHA-256 V37_REGULON_SCORE_JOIN_AUDIT.json
+PASS: SHA-256 V37_REGULON_SCORE_JOIN_RUN.txt
+PASS: SHA-256 V37_REGULON_SCORE_JOIN_INPUTS.md
+PASS: SHA-256 legacy_suite_inputs/audit_v32_numbers.py
+PASS: SHA-256 legacy_suite_inputs/v32_number_audit.json
+PASS: SHA-256 legacy_suite_inputs/v32_number_audit.md
+PASS: SHA-256 build_v37_372_check_port_inventory.py
+PASS: SHA-256 V37_372_CHECK_PORT_INVENTORY.csv
+PASS: SHA-256 V37_372_CHECK_PORT_INVENTORY.json
+PASS: SHA-256 V37_372_CHECK_SUITE_PORT_PLAN.md
+PASS: SHA-256 V37_REPRODUCIBILITY_FREEZE.md
+PASS: SHA-256 verify_v37_incremental_audits.py
+PASS: SHA-256 V37_INCREMENTAL_AUDIT_CHECK_LOG.txt
+PASS: SHA-256 verify_v37_reproducibility_freeze.py
+PASS: SHA-256 verify_v37_structure.py
+PASS: SHA-256 V37_STRUCTURE_CHECK_LOG.txt
+PASS: SHA-256 verify_v37_targeted_claims.py
+PASS: SHA-256 V37_TARGETED_AUDIT_LOG.txt
+PASS: Legacy baseline is historical 372/372
+PASS: No historical record is mislabeled as v37 PASS
+PASS: Score-to-TRN join is reproducible
+PASS: Manuscript table provenance cites the frozen join
+36/36 freeze checks passed

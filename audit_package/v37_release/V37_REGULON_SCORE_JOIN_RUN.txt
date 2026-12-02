@@ -1,0 +1,10 @@
+V37 REGULON SCORE JOIN REPRODUCTION
+
+Positive-score background: 424 genes
+Top quartile including ties: 110 genes; cutoff=0.1218391499721348
+Tested regulons: 31; BH q<0.10: 11
+Archived V17 comparison: 12 rows; all counts exact=True; max abs difference=0
+CRP activation: n=29, median target/rest=0.6398/0.0210, p=0.001585144, BH q=0.003170289
+CRP repression: n=11, median target/rest=0.0345/0.0215, p=0.4336568, BH q=0.4336568
+PASS: original top-12 regulon enrichment values reproduced to <1e-12 and target counts exactly.
+See V37_REGULON_SCORE_JOIN_AUDIT.json and the two row-level CSVs.

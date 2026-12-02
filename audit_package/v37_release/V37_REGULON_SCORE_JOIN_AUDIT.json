@@ -1,0 +1,488 @@
+{
+  "source_data_commit": "9085e1c57ce50915765e42c989642e3331471c5c",
+  "annotation_data_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+  "method": {
+    "score": "kappa_mu from locked P0 score CSV",
+    "background": "all genes with kappa_mu > 0",
+    "top_group": "score >= empirical 75th percentile; ties included",
+    "enrichment": "one-sided Fisher exact (greater), BH over all 31 regulons with >=8 panel targets",
+    "CRP_effect_split": "Mann-Whitney greater tests; BH over activation/repression pair"
+  },
+  "n_score_rows": 433,
+  "n_positive_background": 424,
+  "top_quartile_cutoff": 0.1218391499721348,
+  "n_top_quartile_including_ties": 110,
+  "n_regulons_in_TRN": 237,
+  "n_tested_regulons": 31,
+  "n_BH_q_lt_0_10": 11,
+  "top_regulons": [
+    {
+      "regulon": "crp",
+      "n_panel_targets": 89,
+      "n_top_targets": 56,
+      "expected_top_targets": 23.089622641509433,
+      "fold_enrichment": 2.4253319713993866,
+      "odds_ratio": 8.830527497194163,
+      "p_fisher_greater": 2.7867238273066137e-17,
+      "target_genes": "b0002;b0003;b0004;b0109;b0114;b0115;b0116;b0118;b0429;b0430;b0431;b0432;b0720;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0763;b0764;b0765;b0907;b0908;b0929;b0957;b1101;b1190;b1276;b1319;b1415;b1611;b1612;b1621;b1622;b1761;b1779;b1817;b1818;b1819;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2415;b2416;b2417;b2507;b2508;b2708;b2903;b2904;b2905;b2913;b2925;b2926;b2927;b2942;b2976;b2979;b3041;b3117;b3172;b3236;b3360;b3368;b3608;b3670;b3671;b3708;b3781;b3870;b4014;b4122;b4214;b4383;b4384;b4467",
+      "top_target_genes": "b0002;b0114;b0115;b0116;b0118;b0429;b0430;b0431;b0432;b0720;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0907;b0929;b0957;b1101;b1276;b1319;b1611;b1612;b1621;b1761;b1779;b1817;b1818;b1819;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2415;b2416;b2417;b2913;b2925;b2926;b3236;b3670;b3671;b3870;b4122",
+      "q_BH_31": 8.638843864650502e-16
+    },
+    {
+      "regulon": "cra",
+      "n_panel_targets": 52,
+      "n_top_targets": 39,
+      "expected_top_targets": 13.49056603773585,
+      "fold_enrichment": 2.890909090909091,
+      "odds_ratio": 12.71830985915493,
+      "p_fisher_greater": 1.7894929414724287e-15,
+      "target_genes": "b0114;b0115;b0116;b0118;b0429;b0430;b0431;b0432;b1136;b1276;b1779;b1817;b1818;b1819;b1852;b2019;b2020;b2021;b2022;b2023;b2024;b2025;b2026;b2097;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2415;b2416;b2417;b2779;b2925;b2926;b2927;b3368;b3380;b3612;b3829;b3916;b3919;b3956;b4014",
+      "top_target_genes": "b0114;b0115;b0116;b0118;b0429;b0430;b0431;b0432;b1136;b1276;b1779;b1817;b1818;b1819;b1852;b2097;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2415;b2416;b2417;b2779;b2925;b2926;b3612;b3916;b3919;b3956",
+      "q_BH_31": 2.7737140592822645e-14
+    },
+    {
+      "regulon": "fur",
+      "n_panel_targets": 27,
+      "n_top_targets": 24,
+      "expected_top_targets": 7.004716981132075,
+      "fold_enrichment": 3.426262626262626,
+      "odds_ratio": 28.930232558139537,
+      "p_fisher_greater": 1.629948155501885e-12,
+      "target_genes": "b0116;b0273;b0429;b0430;b0431;b0432;b0451;b0474;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0755;b0928;b0929;b1062;b1276;b1611;b1761;b1852;b2029;b4019;b4122",
+      "top_target_genes": "b0116;b0429;b0430;b0431;b0432;b0451;b0474;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0755;b0928;b0929;b1276;b1611;b1761;b1852;b2029;b4122",
+      "q_BH_31": 1.5497872811731946e-11
+    },
+    {
+      "regulon": "fnr",
+      "n_panel_targets": 77,
+      "n_top_targets": 46,
+      "expected_top_targets": 19.97641509433962,
+      "fold_enrichment": 2.30271546635183,
+      "odds_ratio": 6.561491935483871,
+      "p_fisher_greater": 1.9997255240944447e-12,
+      "target_genes": "b0002;b0003;b0004;b0114;b0115;b0116;b0381;b0429;b0430;b0431;b0432;b0451;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0781;b0783;b0784;b0785;b0826;b0827;b0875;b0928;b1101;b1210;b1276;b1297;b1415;b1611;b1612;b1761;b1779;b1852;b2029;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2499;b2500;b2507;b2508;b2779;b2780;b2903;b2904;b2905;b2942;b3117;b3172;b3187;b3368;b3433;b3493;b3612;b3747;b4039;b4040;b4122;b4177;b4209;b4237;b4238",
+      "top_target_genes": "b0002;b0114;b0115;b0116;b0429;b0430;b0431;b0432;b0451;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0875;b0928;b1101;b1276;b1297;b1611;b1612;b1761;b1779;b1852;b2029;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2779;b3433;b3493;b3612;b4122",
+      "q_BH_31": 1.5497872811731946e-11
+    },
+    {
+      "regulon": "rpoS",
+      "n_panel_targets": 33,
+      "n_top_targets": 26,
+      "expected_top_targets": 8.56132075471698,
+      "fold_enrichment": 3.0369146005509644,
+      "odds_ratio": 13.57482993197279,
+      "p_fisher_greater": 4.4049922047143485e-11,
+      "target_genes": "b0114;b0115;b0116;b0142;b0159;b0726;b0727;b0728;b0729;b0755;b0929;b1276;b1297;b1377;b1378;b1611;b1723;b1748;b1779;b2097;b2417;b2465;b2501;b2687;b2779;b2925;b2926;b2927;b3360;b3612;b3916;b3919;b4025",
+      "top_target_genes": "b0114;b0115;b0116;b0726;b0727;b0728;b0729;b0755;b0929;b1276;b1297;b1377;b1611;b1723;b1779;b2097;b2417;b2465;b2501;b2779;b2925;b2926;b3612;b3916;b3919;b4025",
+      "q_BH_31": 2.731095166922896e-10
+    },
+    {
+      "regulon": "fis",
+      "n_panel_targets": 31,
+      "n_top_targets": 22,
+      "expected_top_targets": 8.04245283018868,
+      "fold_enrichment": 2.7354838709677423,
+      "odds_ratio": 8.472222222222221,
+      "p_fisher_greater": 5.620945685703918e-08,
+      "target_genes": "b0052;b0116;b0118;b0429;b0430;b0431;b0432;b1101;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2400;b2507;b2508;b3368;b3845;b3846;b3870;b4122;b4383;b4384",
+      "top_target_genes": "b0116;b0118;b0429;b0430;b0431;b0432;b1101;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b3870;b4122",
+      "q_BH_31": 2.9041552709470247e-07
+    },
+    {
+      "regulon": "arcA",
+      "n_panel_targets": 89,
+      "n_top_targets": 41,
+      "expected_top_targets": 23.089622641509433,
+      "fold_enrichment": 1.7756894790602655,
+      "odds_ratio": 3.292874396135266,
+      "p_fisher_greater": 2.570159438284433e-06,
+      "target_genes": "b0002;b0003;b0004;b0025;b0029;b0071;b0072;b0073;b0074;b0114;b0115;b0116;b0118;b0221;b0429;b0430;b0431;b0432;b0720;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0781;b0783;b0784;b0785;b0826;b0827;b1091;b1092;b1093;b1094;b1095;b1101;b1136;b1210;b1276;b1297;b1415;b1611;b1612;b1748;b1779;b2153;b2215;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2341;b2342;b2507;b2508;b2518;b2976;b2979;b3172;b3236;b3781;b3845;b3846;b3849;b3850;b3990;b3991;b3992;b3993;b3994;b4014;b4039;b4040;b4122;b4208;b4407;b4467",
+      "top_target_genes": "b0002;b0114;b0115;b0116;b0118;b0429;b0430;b0431;b0432;b0720;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b1101;b1136;b1276;b1297;b1611;b1612;b1779;b2215;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b3236;b4122",
+      "q_BH_31": 1.1382134655259632e-05
+    },
+    {
+      "regulon": "narL",
+      "n_panel_targets": 20,
+      "n_top_targets": 14,
+      "expected_top_targets": 5.188679245283019,
+      "fold_enrichment": 2.698181818181818,
+      "odds_ratio": 7.486111111111111,
+      "p_fisher_greater": 2.8825325189792326e-05,
+      "target_genes": "b0826;b0827;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b3368;b4039;b4040;b4122;b4209",
+      "top_target_genes": "b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b4122",
+      "q_BH_31": 0.00011169813511044527
+    },
+    {
+      "regulon": "ihf",
+      "n_panel_targets": 38,
+      "n_top_targets": 21,
+      "expected_top_targets": 9.858490566037736,
+      "fold_enrichment": 2.130143540669857,
+      "odds_ratio": 4.122273628552545,
+      "p_fisher_greater": 5.1406060175733024e-05,
+      "target_genes": "b0048;b0720;b0726;b0727;b0728;b0729;b0929;b1210;b2215;b2224;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2436;b2762;b2763;b2764;b2976;b2979;b3117;b3368;b3770;b3771;b3772;b4014;b4039;b4040;b4467",
+      "top_target_genes": "b0720;b0726;b0727;b0728;b0729;b0929;b2215;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b3771",
+      "q_BH_31": 0.0001770653183830804
+    },
+    {
+      "regulon": "rpoD",
+      "n_panel_targets": 274,
+      "n_top_targets": 86,
+      "expected_top_targets": 71.08490566037736,
+      "fold_enrichment": 1.2098208360982083,
+      "odds_ratio": 2.401595744680851,
+      "p_fisher_greater": 0.0003137068673035526,
+      "target_genes": "b0002;b0003;b0004;b0025;b0029;b0031;b0048;b0071;b0072;b0073;b0074;b0077;b0078;b0084;b0085;b0086;b0087;b0088;b0090;b0091;b0092;b0096;b0114;b0115;b0116;b0118;b0126;b0131;b0133;b0134;b0142;b0159;b0166;b0171;b0185;b0241;b0273;b0339;b0369;b0388;b0414;b0415;b0417;b0420;b0421;b0429;b0430;b0431;b0432;b0475;b0522;b0523;b0720;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0754;b0755;b0763;b0764;b0765;b0774;b0775;b0776;b0777;b0778;b0826;b0827;b0907;b0908;b0910;b0918;b0929;b0957;b1062;b1091;b1092;b1093;b1094;b1095;b1101;b1131;b1136;b1190;b1207;b1210;b1215;b1260;b1261;b1262;b1263;b1264;b1276;b1277;b1278;b1281;b1377;b1415;b1611;b1612;b1621;b1622;b1704;b1740;b1748;b1761;b1779;b1817;b1818;b1819;b1852;b1865;b2022;b2023;b2024;b2025;b2026;b2029;b2153;b2215;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2311;b2312;b2316;b2323;b2341;b2342;b2379;b2400;b2414;b2415;b2416;b2417;b2421;b2422;b2423;b2424;b2425;b2436;b2472;b2476;b2478;b2499;b2500;b2507;b2508;b2528;b2529;b2530;b2551;b2557;b2564;b2574;b2582;b2599;b2600;b2601;b2708;b2750;b2751;b2752;b2762;b2763;b2764;b2779;b2818;b2827;b2838;b2895;b2903;b2904;b2905;b2913;b2925;b2926;b2927;b2942;b2976;b2979;b2987;b3008;b3172;b3196;b3197;b3198;b3199;b3200;b3201;b3236;b3255;b3256;b3359;b3360;b3368;b3386;b3389;b3390;b3608;b3633;b3634;b3640;b3648;b3670;b3671;b3708;b3729;b3730;b3731;b3732;b3733;b3734;b3735;b3736;b3737;b3738;b3739;b3744;b3770;b3771;b3772;b3774;b3781;b3809;b3816;b3845;b3846;b3870;b3916;b3919;b3924;b3939;b3940;b3941;b3957;b3958;b3959;b3960;b3967;b4005;b4006;b4013;b4014;b4019;b4024;b4025;b4039;b4040;b4054;b4090;b4122;b4177;b4237;b4238;b4254;b4383;b4384;b4467",
+      "top_target_genes": "b0002;b0077;b0078;b0114;b0115;b0116;b0118;b0241;b0429;b0430;b0431;b0432;b0720;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0755;b0907;b0929;b0957;b1101;b1136;b1207;b1276;b1377;b1611;b1612;b1621;b1761;b1779;b1817;b1818;b1819;b1852;b2029;b2215;b2276;b2277;b2278;b2279;b2280;b2281;b2282;b2283;b2284;b2285;b2286;b2287;b2288;b2415;b2416;b2417;b2551;b2779;b2913;b2925;b2926;b2987;b3236;b3386;b3670;b3671;b3731;b3732;b3733;b3734;b3735;b3736;b3737;b3738;b3739;b3771;b3774;b3870;b3916;b3919;b3940;b4024;b4025;b4090;b4122",
+      "q_BH_31": 0.0009724912886410131
+    },
+    {
+      "regulon": "nagC",
+      "n_panel_targets": 8,
+      "n_top_targets": 6,
+      "expected_top_targets": 2.0754716981132075,
+      "fold_enrichment": 2.890909090909091,
+      "odds_ratio": 9.0,
+      "p_fisher_greater": 0.004770968678038502,
+      "target_genes": "b1817;b1818;b1819;b2415;b2416;b2417;b3729;b3730",
+      "top_target_genes": "b1817;b1818;b1819;b2415;b2416;b2417",
+      "q_BH_31": 0.01344545718356305
+    },
+    {
+      "regulon": "gadE",
+      "n_panel_targets": 9,
+      "n_top_targets": 5,
+      "expected_top_targets": 2.3349056603773586,
+      "fold_enrichment": 2.1414141414141414,
+      "odds_ratio": 3.6904761904761907,
+      "p_fisher_greater": 0.05468704292550997,
+      "target_genes": "b0179;b0180;b0181;b0429;b0430;b0431;b0432;b2029;b4177",
+      "top_target_genes": "b0429;b0430;b0431;b0432;b2029",
+      "q_BH_31": 0.14127486089090077
+    },
+    {
+      "regulon": "soxS",
+      "n_panel_targets": 15,
+      "n_top_targets": 6,
+      "expected_top_targets": 3.891509433962264,
+      "fold_enrichment": 1.5418181818181818,
+      "odds_ratio": 1.955128205128205,
+      "p_fisher_greater": 0.1660089355510932,
+      "target_genes": "b0096;b0684;b1101;b1276;b1277;b1377;b1378;b1415;b1611;b1852;b2600;b2601;b2895;b3924;b4025",
+      "top_target_genes": "b1101;b1276;b1377;b1611;b1852;b4025",
+      "q_BH_31": 0.3958674616987607
+    },
+    {
+      "regulon": "pdhR",
+      "n_panel_targets": 20,
+      "n_top_targets": 7,
+      "expected_top_targets": 5.188679245283019,
+      "fold_enrichment": 1.349090909090909,
+      "odds_ratio": 1.573562359970127,
+      "p_fisher_greater": 0.24044390557108486,
+      "target_genes": "b0084;b0085;b0086;b0087;b0088;b0090;b0091;b0092;b0096;b0114;b0115;b0116;b0154;b0429;b0430;b0431;b0432;b2976;b2979;b4467",
+      "top_target_genes": "b0114;b0115;b0116;b0429;b0430;b0431;b0432",
+      "q_BH_31": 0.5319164310468876
+    },
+    {
+      "regulon": "lrp",
+      "n_panel_targets": 38,
+      "n_top_targets": 12,
+      "expected_top_targets": 9.858490566037736,
+      "fold_enrichment": 1.2172248803827752,
+      "odds_ratio": 1.3563579277864992,
+      "p_fisher_greater": 0.257378918248494,
+      "target_genes": "b0002;b0003;b0004;b0071;b0072;b0073;b0074;b0077;b0078;b0415;b0754;b0907;b0908;b0928;b1190;b1606;b1748;b2215;b2290;b2341;b2342;b2499;b2500;b2903;b2904;b2905;b2913;b2942;b3117;b3670;b3671;b3770;b3771;b3772;b4014;b4122;b4208;b4388",
+      "top_target_genes": "b0002;b0077;b0078;b0907;b0928;b2215;b2913;b3670;b3671;b3771;b4122;b4388",
+      "q_BH_31": 0.5319164310468876
+    },
+    {
+      "regulon": "rpoH",
+      "n_panel_targets": 11,
+      "n_top_targets": 4,
+      "expected_top_targets": 2.8537735849056602,
+      "fold_enrichment": 1.4016528925619833,
+      "odds_ratio": 1.6549865229110512,
+      "p_fisher_greater": 0.31159460672962486,
+      "target_genes": "b0029;b0126;b0415;b0417;b1281;b1779;b2290;b2415;b2416;b2417;b4013",
+      "top_target_genes": "b1779;b2415;b2416;b2417",
+      "q_BH_31": 0.6037145505386482
+    },
+    {
+      "regulon": "yeiE",
+      "n_panel_targets": 15,
+      "n_top_targets": 5,
+      "expected_top_targets": 3.891509433962264,
+      "fold_enrichment": 1.284848484848485,
+      "odds_ratio": 1.4476190476190476,
+      "p_fisher_greater": 0.3435162599489997,
+      "target_genes": "b0072;b0077;b0475;b0635;b0888;b0907;b0914;b1704;b1761;b2103;b2764;b3670;b3735;b3849;b4039",
+      "top_target_genes": "b0077;b0907;b1761;b3670;b3735",
+      "q_BH_31": 0.6264120034364112
+    },
+    {
+      "regulon": "nac",
+      "n_panel_targets": 68,
+      "n_top_targets": 19,
+      "expected_top_targets": 17.641509433962263,
+      "fold_enrichment": 1.077005347593583,
+      "odds_ratio": 1.1291769455034761,
+      "p_fisher_greater": 0.39189946327550945,
+      "target_genes": "b0071;b0072;b0073;b0074;b0154;b0166;b0339;b0381;b0414;b0415;b0417;b0524;b0639;b0720;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0781;b0783;b0784;b0785;b0888;b0929;b0957;b1096;b1098;b1621;b1622;b1692;b1693;b1723;b1761;b2320;b2329;b2600;b2601;b2708;b2838;b2903;b2904;b2905;b2913;b2925;b2926;b2927;b2976;b2979;b3117;b3172;b3176;b3177;b3187;b3648;b3744;b3829;b3916;b3956;b4039;b4040;b4214;b4244;b4245;b4467",
+      "top_target_genes": "b0720;b0721;b0722;b0723;b0724;b0726;b0727;b0728;b0729;b0929;b0957;b1621;b1723;b1761;b2913;b2925;b2926;b3916;b3956",
+      "q_BH_31": 0.6697545297571241
+    },
+    {
+      "regulon": "leu-tRNA",
+      "n_panel_targets": 9,
+      "n_top_targets": 3,
+      "expected_top_targets": 2.3349056603773586,
+      "fold_enrichment": 1.284848484848485,
+      "odds_ratio": 1.439252336448598,
+      "p_fisher_greater": 0.4259988269016197,
+      "target_genes": "b0071;b0072;b0073;b0074;b3670;b3671;b3770;b3771;b3772",
+      "top_target_genes": "b3670;b3671;b3771",
+      "q_BH_31": 0.6697545297571241
+    },
+    {
+      "regulon": "argR",
+      "n_panel_targets": 39,
+      "n_top_targets": 11,
+      "expected_top_targets": 10.117924528301886,
+      "fold_enrichment": 1.0871794871794873,
+      "odds_ratio": 1.1349206349206349,
+      "p_fisher_greater": 0.4320996966174994,
+      "target_genes": "b0273;b1606;b1723;b1748;b2019;b2020;b2021;b2022;b2023;b2024;b2025;b2026;b2311;b2312;b2472;b2818;b3018;b3172;b3176;b3359;b3386;b3389;b3390;b3731;b3732;b3733;b3734;b3735;b3736;b3737;b3738;b3739;b3957;b3958;b3959;b3960;b4244;b4245;b4254",
+      "top_target_genes": "b1723;b3386;b3731;b3732;b3733;b3734;b3735;b3736;b3737;b3738;b3739",
+      "q_BH_31": 0.6697545297571241
+    },
+    {
+      "regulon": "cpxR",
+      "n_panel_targets": 8,
+      "n_top_targets": 2,
+      "expected_top_targets": 2.0754716981132075,
+      "fold_enrichment": 0.9636363636363636,
+      "odds_ratio": 0.9506172839506173,
+      "p_fisher_greater": 0.658308514805578,
+      "target_genes": "b0179;b0180;b0181;b0754;b0929;b2215;b3057;b4160",
+      "top_target_genes": "b0929;b2215",
+      "q_BH_31": 0.9717887599510912
+    },
+    {
+      "regulon": "h-NS",
+      "n_panel_targets": 11,
+      "n_top_targets": 2,
+      "expected_top_targets": 2.8537735849056602,
+      "fold_enrichment": 0.7008264462809917,
+      "odds_ratio": 0.6275720164609053,
+      "p_fisher_greater": 0.825286209696929,
+      "target_genes": "b0077;b0078;b2421;b2422;b2423;b2424;b2425;b2708;b3368;b4237;b4238",
+      "top_target_genes": "b0077;b0078",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "metJ",
+      "n_panel_targets": 8,
+      "n_top_targets": 1,
+      "expected_top_targets": 2.0754716981132075,
+      "fold_enrichment": 0.4818181818181818,
+      "odds_ratio": 0.40235910878112713,
+      "p_fisher_greater": 0.9116265493220829,
+      "target_genes": "b2153;b2942;b3008;b3829;b3939;b3940;b3941;b4013",
+      "top_target_genes": "b3940",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "purR",
+      "n_panel_targets": 23,
+      "n_top_targets": 2,
+      "expected_top_targets": 5.966981132075472,
+      "fold_enrichment": 0.3351778656126482,
+      "odds_ratio": 0.2583774250440917,
+      "p_fisher_greater": 0.9922304215351748,
+      "target_genes": "b0522;b0523;b1062;b1131;b1207;b1849;b2311;b2312;b2476;b2499;b2500;b2507;b2508;b2551;b2557;b2903;b2904;b2905;b4005;b4006;b4177;b4244;b4245",
+      "top_target_genes": "b1207;b2551",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "cysB",
+      "n_panel_targets": 12,
+      "n_top_targets": 0,
+      "expected_top_targets": 3.1132075471698113,
+      "fold_enrichment": 0.0,
+      "odds_ratio": 0.0,
+      "p_fisher_greater": 1.0,
+      "target_genes": "b2414;b2421;b2422;b2423;b2424;b2425;b2750;b2751;b2752;b2762;b2763;b2764",
+      "top_target_genes": "",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "fadR",
+      "n_panel_targets": 14,
+      "n_top_targets": 0,
+      "expected_top_targets": 3.6320754716981134,
+      "fold_enrichment": 0.0,
+      "odds_ratio": 0.0,
+      "p_fisher_greater": 1.0,
+      "target_genes": "b0185;b0221;b1091;b1092;b1093;b1288;b2316;b2323;b2341;b2342;b3255;b3256;b3845;b3846",
+      "top_target_genes": "",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "his-tRNA",
+      "n_panel_targets": 8,
+      "n_top_targets": 0,
+      "expected_top_targets": 2.0754716981132075,
+      "fold_enrichment": 0.0,
+      "odds_ratio": 0.0,
+      "p_fisher_greater": 1.0,
+      "target_genes": "b2019;b2020;b2021;b2022;b2023;b2024;b2025;b2026",
+      "top_target_genes": "",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "lexA",
+      "n_panel_targets": 9,
+      "n_top_targets": 0,
+      "expected_top_targets": 2.3349056603773586,
+      "fold_enrichment": 0.0,
+      "odds_ratio": 0.0,
+      "p_fisher_greater": 1.0,
+      "target_genes": "b0084;b0085;b0086;b0087;b0088;b0090;b0091;b0092;b0096",
+      "top_target_genes": "",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "modE",
+      "n_panel_targets": 9,
+      "n_top_targets": 0,
+      "expected_top_targets": 2.3349056603773586,
+      "fold_enrichment": 0.0,
+      "odds_ratio": 0.0,
+      "p_fisher_greater": 1.0,
+      "target_genes": "b0763;b0764;b0765;b0781;b0783;b0784;b0785;b4383;b4384",
+      "top_target_genes": "",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "mraZ",
+      "n_panel_targets": 9,
+      "n_top_targets": 0,
+      "expected_top_targets": 2.3349056603773586,
+      "fold_enrichment": 0.0,
+      "odds_ratio": 0.0,
+      "p_fisher_greater": 1.0,
+      "target_genes": "b0084;b0085;b0086;b0087;b0088;b0090;b0091;b0092;b0096",
+      "top_target_genes": "",
+      "q_BH_31": 1.0
+    },
+    {
+      "regulon": "rpoE",
+      "n_panel_targets": 10,
+      "n_top_targets": 0,
+      "expected_top_targets": 2.5943396226415096,
+      "fold_enrichment": 0.0,
+      "odds_ratio": 0.0,
+      "p_fisher_greater": 1.0,
+      "target_genes": "b0052;b0179;b0180;b0181;b0182;b3057;b3200;b3201;b4041;b4160",
+      "top_target_genes": "",
+      "q_BH_31": 1.0
+    }
+  ],
+  "CRP_activation_repression": {
+    "activation": {
+      "target_n": 29,
+      "median_target_kappa_mu": 0.6398056746482865,
+      "median_rest_kappa_mu": 0.0209638219495462,
+      "mann_whitney_greater_p": 0.0015851444472936562,
+      "target_genes": "b0109;b0114;b0115;b0118;b0429;b0430;b0431;b0432;b0763;b0764;b0765;b0929;b0957;b1276;b1621;b1622;b1779;b2508;b2708;b2903;b2904;b2905;b2913;b2925;b3117;b3236;b3608;b4122;b4214",
+      "q_BH_two_contrasts": 0.0031702888945873125
+    },
+    "repression": {
+      "target_n": 11,
+      "median_target_kappa_mu": 0.0345437317140295,
+      "median_rest_kappa_mu": 0.0215116507053871,
+      "mann_whitney_greater_p": 0.4336568063418958,
+      "target_genes": "b0907;b0908;b1761;b2287;b2288;b2942;b2976;b3041;b3368;b3781;b4014",
+      "q_BH_two_contrasts": 0.4336568063418958
+    }
+  },
+  "archived_reference_comparison": {
+    "reference": "v17_insight_substantiation.json",
+    "rows_compared": 12,
+    "all_counts_exact": true,
+    "max_abs_numeric_difference": 0.0,
+    "checks": [
+      {
+        "regulon": "crp",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "cra",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "fur",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "fnr",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "rpoS",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "fis",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "arcA",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "narL",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "ihf",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "rpoD",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "nagC",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "regulon": "gadE",
+        "count_exact": true,
+        "max_numeric_abs_difference": 0.0
+      }
+    ]
+  },
+  "input_sha256": {
+    "kappa_mu_locked_P0.csv": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55",
+    "TRN.csv": "5442befe3771ea39ddc25b4f1f998a9eeaf5f40cbe1076e764465c975adedf3c",
+    "v17_insight_substantiation_reference.json": "24ea203afa7ef44a8f038105c28f04db54143419951cfb1a2a7895acf7ce7456"
+  },
+  "output_sha256": {
+    "V37_REGULON_SCORE_JOINED_GENES.csv": "3d52ca85e9630517e8e31054ddcb4a4d1649821be19f5efcab6a230b40de7df2",
+    "V37_REGULON_SCORE_JOIN_MEMBERSHIPS.csv": "7d2b117778e625aa5935435cc245aefd072dcbce4920b7671dc6dbe45fd2c9bc"
+  },
+  "interpretation": "The score-to-TRN join and reported enrichment values reproduce from frozen score and annotation files. This closes that specific numerical join/provenance gap. It does not establish causal regulation, flux-independent enrichment, or annotation-overlap-robust uncertainty."
+}
