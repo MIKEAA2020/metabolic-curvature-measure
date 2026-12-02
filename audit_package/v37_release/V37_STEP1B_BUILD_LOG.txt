@@ -1,0 +1,12 @@
+Step 1B continuity-proof manuscript build
+
+Source: journal_manuscript_v37_audit_implemented.tex
+Pinned pre-Step-1B source SHA-256: 74f18ddfc12c4aec18be192ce601317ececb0cab700d0beafb2018e3762cce06
+Reproduction patch: implement_v37_fixed_matrix_continuity_patch.py
+Build wrapper: temporary copy adds \\microtypesetup{expansion=false} after \\usepackage{microtype}; source itself is not modified by this workaround.
+Build: 3 passes of pdflatex -interaction=nonstopmode -halt-on-error -file-line-error.
+Result: 47 pages, A4. Final log has no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
+Current source SHA-256: 25a99e8c7026ff08fa7fdda33f6e3f5d2af47307c8441994c4112b867dcff674
+PDF SHA-256: 8b14407f597fb1781b9147bd333363c900b933b4e113873490b139b87e673b21
+
+Validation: the pinned patch was tested on its pre-Step-1B source and reproduced the current manuscript byte-for-byte. Structural checks passed (71 labels; all internal references resolved; balanced braces); the targeted claim suite passed 20/20, explicitly not the 372-check suite. The exact LP selector continuity proof does not certify that the finite-tolerance solver output equals the exact selector globally.

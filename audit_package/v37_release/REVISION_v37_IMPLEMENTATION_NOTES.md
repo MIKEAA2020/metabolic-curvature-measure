@@ -32,9 +32,11 @@
 - `audit_v37_value_selected_biomass.py` independently re-solved stage 1 at all 57 V6 path points and compared stage 1/3 witnesses at all 18 vertices of the 16-triangle domain certificate. The selected biomass is lower by the `1e-9` band at each point/vertex; the residual varies by at most `2.73e-17` across domain vertices, supporting zero residual Hessian on that certified domain conditional on the numerical affine-map checks. Full output and input hashes are in `V37_VALUE_SELECTED_BIOMASS_AUDIT.txt`.
 - The coupling statement was revised to include the residual term; the V6 Results/Methods now disclose that pointwise value preservation fails while derivative coupling remains supported on the audited domain. The correction is recorded in `implement_v37_value_residual_patch.py` and `V37_PASS_LOG.txt`.
 - Three LaTeX passes succeeded using the temporary microtype-expansion workaround (`\microtypesetup{expansion=false}`). Final PDF: 46 pages; final pass has no warnings, errors, overfull boxes, or underfull boxes. Supplementary Table S3 was previously visually inspected and legible.
-- After clarifying that selector continuity is conditional on the witness formulas representing and matching the actual selector, three LaTeX passes again succeeded using the temporary microtype-expansion workaround. Final PDF: 46 pages; no warnings, errors, overfull boxes, or underfull boxes.
-- PDF SHA-256: `acf666bb23453cda3b98bb7fde9d1d963d03cc7aa64a7d35b2a8c1faad753252`.
-- Source SHA-256: `74f18ddfc12c4aec18be192ce601317ececb0cab700d0beafb2018e3762cce06`.
+- Step 1B proof added: Hoffman’s bound yields Hausdorff continuity of fixed-matrix feasible fibers under continuous right-hand sides; induction covers exact optimal-face equalities and continuous piecewise-affine tolerance bands; uniqueness of the final exact optimizer gives selector continuity. The parameter-dependent-objective discontinuity example is now explicitly outside the proposition. Finite solver tolerances remain a separate numerical-equivalence caveat. A guarded patch script reproduces this manuscript edit from the pinned pre-Step-1B source.
+- Current source passed `verify_v37_structure.py`, `verify_v37_build_inputs.py` (8 inputs resolved), `verify_v37_targeted_claims.py` (20/20; not the 372-check suite), and Python byte-compilation.
+- Three LaTeX passes succeeded using the temporary microtype-expansion workaround. Current PDF: 47 pages, A4; final log has no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
+- Current PDF SHA-256: `8b14407f597fb1781b9147bd333363c900b933b4e113873490b139b87e673b21`.
+- Current source SHA-256: `25a99e8c7026ff08fa7fdda33f6e3f5d2af47307c8441994c4112b867dcff674`.
 
 ## Still open before release
 
