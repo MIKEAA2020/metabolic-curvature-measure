@@ -10,4 +10,4 @@ Structural verification: PASS; 71 labels, references resolved, braces balanced, 
 Targeted verification: 20/20 passed. See V37_TARGETED_AUDIT_LOG.txt. This is not the full v37-specific 372-check suite.
 Build-input verification: 8 local input files resolved; citation keys covered. See V37_BUILD_INPUTS_SHA256.txt.
 Statistical clarification: 66 eligible asymmetric pairs belong to the P-vs-A order-rule test; the separate overlap/order Spearman test uses all 160 genotype pairs. Pinned source data reproduce rho=0.070529508914651, p=0.3754855917147633; see V37_66_PAIR_COUNT_ADJUDICATION.txt.
-Release status: no push performed; no v37-specific 372-check suite yet.
+Release status: pushed as a non-final staged working package to `audit/v37-working-package-2026-12-02`; no publication/tag or final release is claimed. The v37-specific 372-check suite has not yet run.

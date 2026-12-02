@@ -1,6 +1,6 @@
 # v37 audit working package (not a final release)
 
-This directory contains the current staged v37 manuscript and audit artifacts. It is a **working package**, not a publication, tagged release, or claim that all analyses have been independently reproduced.
+This directory contains the current staged v37 manuscript and audit artifacts. It is maintained on branch `audit/v37-working-package-2026-12-02`. This is a **working package**, not a publication, tagged release, or claim that all analyses have been independently reproduced.
 
 The included manuscript TeX/PDF are byte-pinned in `PACKAGE_SHA256.txt`. The PDF is 47 pages and was rebuilt after the BT6 scope and lineality-safe dual-proof changes and the n=160 statistical clarification. Build details and current hashes are in `V37_LATEST_VALIDATION_LOG.txt`.
 

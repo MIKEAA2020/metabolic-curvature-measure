@@ -43,7 +43,7 @@
 - **Current as of the 66-pair-count clarification:** source SHA-256 `2983df920d7707bacf8f02a6f64c80bdeb87f530cd65bc6785933ae475c7df67`; PDF SHA-256 `4b851209609d6b722a04d76fd6460adb547eafd8a8e89874fbf3627cc18ff685`. Details are in `V37_LATEST_VALIDATION_LOG.txt`.
 - The 66-pair concern was adjudicated from pinned raw M3 rows: 66 refers to the order-rule test; footprint-overlap/order uses 160 pairs and reproduces the reported rho/p. See `V37_66_PAIR_COUNT_ADJUDICATION.txt` and the added inputs in the multiplicity snapshot.
 - The 16-triangle witness and raw-BiGG/GLPK cross-backend checks were freshly rerun. Selected outputs agree within 1e-6, but stage-3 active-bound masks differ, so numerical solver/operational active-set equivalence is not established.
-- Ordered patch replay from the pinned upstream manuscript plus the n=160 clarification patch reproduces the current source byte-for-byte. No push was performed after these local updates; the v37-specific 372-check suite, full empirical re-adjudication, and frozen-release gate remain open.
+- Ordered patch replay from the pinned upstream manuscript plus the n=160 clarification patch reproduces the current source byte-for-byte. These updates have been pushed to the non-final staged branch `audit/v37-working-package-2026-12-02`; no publication/tag or final release is claimed. The v37-specific 372-check suite, remaining empirical re-adjudication, and frozen-release gate remain open.
 
 ## Still open before release
 
