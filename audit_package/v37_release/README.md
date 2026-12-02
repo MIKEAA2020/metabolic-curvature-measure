@@ -4,6 +4,8 @@ This directory preserves the v37 manuscript deliverables and the audit artifacts
 
 A joint adjudication of three independent v37 audits, including disputed-point resolutions and a gated implementation plan, is in `V37_THREE_AUDIT_ADJUDICATION_AND_PLAN.md`.
 
+The residual-corrected value--flux result and independent V6 stage-1-versus-selected-biomass audit are included in `V37_VALUE_SELECTED_BIOMASS_AUDIT.txt`, with rerunnable code in `audit_v37_value_selected_biomass.py` and the five pinned inputs in `value_audit_inputs/`. The pointwise biomass gap is the declared `1e-9` tolerance; the residual is constant to numerical precision on the certified 16-triangle domain.
+
 ## Verification boundary
 
 - Structural, build-input, and 20 targeted checks passed; see `V37_PASS_LOG.txt` and `V37_TARGETED_AUDIT_LOG.txt`.

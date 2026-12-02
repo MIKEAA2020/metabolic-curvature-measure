@@ -1,6 +1,6 @@
 # Joint adjudication of the three v37 audits
 
-**Status:** adjudication and staged implementation plan; no manuscript edits are made by this document.  
+**Status:** adjudication plus staged implementation plan. The first high-priority correction—residual-aware value–flux coupling with a V6 residual audit—has now been implemented in the current working manuscript and independently checked against retained artifacts. The report itself records the adjudication; later open issues are not represented as resolved.  
 **Purpose:** resolve agreement and disagreement across the three supplied audits without treating a text-only critique, an unlocated script, or a reported numerical check as if it were independently reproduced here.
 
 ## 1. Source/version control and evidence boundary
@@ -21,7 +21,7 @@ The audits jointly support a credible, narrower paper: a mathematical treatment 
 
 The highest-priority risks are not all equally severe:
 
-1. **Confirmed formulation/applicability issue:** the exact first-stage value and tolerance-selected final biomass are different mathematical objects unless equality is established. Continuity alone does not repair this.
+1. **Confirmed pointwise distinction, now directly tested on V6:** exact first-stage value and tolerance-selected biomass differ by the declared `1e-9` band at all 57 path points and all 18 vertices in the 16-triangle certificate. Their residual is constant to numerical precision across those triangles, so the pointwise identity is false but the distributional Hessian coupling is supported on that audited domain, conditional on its numerical affine-map certificate. Continuity alone does not repair the pointwise identity.
 2. **Likely repairable theorem-scope issue:** the fixed-matrix, fixed-objective lexicographic selector’s boundary-matching assumption and discontinuity example need re-adjudication; the example violates the proposition’s hypotheses, and a Hoffman-bound argument appears to imply continuity under the stated compact/nonempty-fiber conditions.
 3. **Confirmed scope gap:** the raw cell-reconstruction proof establishes a particular right-triangle lattice/assignment, not every translation-invariant or “structured” complex.
 4. **Unproved as written:** signed weak convergence of the polyhedral angle-defect measure needs orientation/multiplicity and precise geometric hypotheses. The smooth graph density formula itself is correct in dimension two.
@@ -36,15 +36,17 @@ The highest-priority risks are not all equally severe:
 
 **Competing claims.** One audit correctly notes that the theorem assumes `Phi(theta)=c^T v*(theta)`, while the Methods engine permits a positive first-stage loss and a further tie-break tolerance. Another audit incorrectly suggests that continuity of `v*` makes this identity hold. It does not: continuity is unrelated to attainment of the exact first-stage optimum by the later-stage selected point.
 
-**Adjudication.** The criticism is structurally valid for the declared optimization protocol. The theorem can remain as a conditional abstract identity, but the actual-engine application needs either an exact optimality proof for the final selected flux or an explicit residual. Define `Phi_tilde(theta)=c^T v*(theta)` and `e(theta)=Phi(theta)-Phi_tilde(theta)`. Then
+**Adjudication.** The pointwise distinction is now verified for the retained V6 analysis. I added `audit_v37_value_selected_biomass.py`, which independently re-solves the stage-1 flux LP at all 57 stored path points from the pinned iJO1366 model. The independent optima agree with the stored stage-1 values within `2.57e-14`; the selected biomass is lower by `9.99974e-10` to `1.00001e-9`, i.e. the declared absolute hybrid band (all `mu*<1`). The same check on all 18 unique vertices covering the 16-triangle global certificate finds a gap of `1e-9` within `2.73e-17`; each triangle’s vertex gap spread is at most `2.78e-17`. The sampled path residual’s largest second difference is `4.46e-14`.
+
+Thus `Phi(theta)=c^T v*(theta)` is **false pointwise** for this engine output. Define `Phi_tilde(theta)=c^T v*(theta)` and `e(theta)=Phi(theta)-Phi_tilde(theta)`. Then
 
 `D^2 Phi = sum_r c_r D^2 v*_r + D^2 e`.
 
-The exact identity holds for the selected-biomass function `Phi_tilde` by linearity; it holds for the exact value only when `e=0` (or when the claimed residual Hessian is separately handled). Small pointwise solver/value discrepancies alone do **not** bound `D^2 e`.
+The current numerical certificate supports `e≈1e-9` constant on the audited 16-triangle domain: both stage-1 value and selected stage-3 map are certified affine per triangle, and their residual agrees at every triangle vertex. Conditional on the certificate’s floating-point premises, this gives `D^2e=0` in the domain, so the Hessian/path-slope coupling survives there even though the pointwise identity does not. This is stronger and more precise than either claiming exact equality or retracting all coupling results. It is still numerical, not an exact-rational proof over the full model.
 
-**Steelman / consequence.** The reported endpoint and random-solve identity checks can be strong evidence that the residual is tiny on tested instances. They do not turn the tolerance-relaxed feasible set into the exact optimal face. This correction need not invalidate the pathwise flux-score results, which do not require the value–flux theorem; it narrows the theorem’s empirical application and any “exact identity” wording.
+**Steelman / consequence.** The `1e-9` discrepancy is exactly the declared slack, not an uncontrolled modeling error; for the examined iJO1366 domain it shifts biomass by a constant and does not alter the reported value kinks or Hessian coupling to numerical tolerance. The pathwise flux-score results also do not depend on the value–flux theorem. General claims and other model/protocol applications remain conditional until their residual behavior is checked.
 
-**Required work.** Re-run exact and tolerance-relaxed stage objectives on the certified domain; report maximum growth loss and stage-3 biomass residual by triangle/vertex/path point; test whether residual slope jumps exist. If exact attainment is not proved, rewrite the theorem application around `Phi_tilde` and report the residual separately.
+**Next work.** Preserve the distinction in the theorem and Methods; state that the V6 pointwise gap equals the band while its residual Hessian is numerically zero on the certified domain. Check any other claimed applications separately. Do not use the V6 result to imply exact equality outside this domain or under other solver/tolerance protocols.
 
 ### B. Continuity, boundary matching, and the discontinuity example — **reopen proposition; likely replace current condition**
 
@@ -139,7 +141,7 @@ The v37-specific 372-check suite, a complete exact claim-to-artifact crosswalk, 
 
 ### Step 1 — Resolve mathematical statement/proof blockers
 
-1. Implement the exact-value/selected-biomass distinction; inspect stage-1 objective gaps at all available certificate witnesses and along the reference grid.
+1. **Completed for the retained iJO1366 V6 domain:** `audit_v37_value_selected_biomass.py` independently re-solves stage 1 at 57 reference-path points and checks all 18 vertices of the 16-triangle certificate. It confirms a `1e-9` pointwise gap and a constant residual to numerical precision per triangle. The current source now states the residual-corrected theorem and V6-specific qualification; the 46-page PDF rebuilt cleanly. Check other model/protocol applications separately.
 2. Prove or refute the fixed-matrix Hoffman continuity induction for the exact multi-stage/tolerance formulation. Remove the invalid example as evidence for the fixed-objective proposition.
 3. Replace the dual-vertex argument with a lineality-safe value-function proof.
 4. Narrow the raw reconstruction theorem to the proven right-triangle pattern or add a verified quadratic-consistency hypothesis; fix the localized TV estimate.
@@ -187,4 +189,4 @@ Apply only accepted changes from Steps 1–3, with a change log separate from sc
 
 ## 6. Immediate next action
 
-Start with **Step 0 and Step 1A (value-versus-selected-biomass)**, because that issue determines whether the central coupling theorem is merely conditional or actually describes the implemented engine. In parallel, derive the fixed-matrix continuity lemma and exact-value audit from retained certificate inputs. Do not begin broad prose cleanup before those two logical foundations are resolved; otherwise later edits risk preserving an invalid application or adding contradictory caveats.
+**Step 0 is complete**, and **Step 1A is now numerically closed for the V6 iJO1366 certificate domain**. The key evidence is in `V37_VALUE_SELECTED_BIOMASS_AUDIT.txt`; the reusable independent stage-1 check is `audit_v37_value_selected_biomass.py`. Next, continue with **Step 1B: prove the fixed-matrix Hoffman continuity induction for the exact multi-stage/tolerance formulation**, then Step 1C on the reconstruction/angle-defect claims. In parallel, retrieve the exact 66-loop records for the rho/p mismatch. Avoid broad prose polishing until these proof and data disputes have a disposition.

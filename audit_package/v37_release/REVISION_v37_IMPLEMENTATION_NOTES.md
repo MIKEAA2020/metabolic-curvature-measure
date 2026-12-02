@@ -29,9 +29,11 @@
 - `verify_v37_structure.py` passed all 16 structural/content assertions (71 unique labels, resolved internal references, paired environments, balanced braces).
 - `verify_v37_build_inputs.py` passed: 8 local build inputs resolved and citation keys covered; hashes are in `V37_BUILD_INPUTS_SHA256.txt`.
 - `verify_v37_targeted_claims.py` passed all 20 targeted assertions, including the M1 control summaries, E22→V6 panel join, V1/V6 ratios, named BH-family result, source-commit pin, and manuscript text checks. Full output is retained in `V37_TARGETED_AUDIT_LOG.txt`; this is explicitly not the requested 372-check v37 suite.
-- Three `pdflatex -interaction=nonstopmode -halt-on-error -file-line-error` passes succeeded. Final PDF: 46 pages; final pass has no warnings, errors, overfull boxes, or underfull boxes. Supplementary Table S3 was rendered and visually inspected; it is legible.
-- PDF SHA-256: `389ccaba8dbfda37d8f618fc34b4ace70effd8092fa0aa6c2c9326d8073ee493`.
-- Source SHA-256: `63c39d426b54f10f13c6868912405a1ac05ba5d3f1eddd0fbf5fa6c9d6959d95`.
+- `audit_v37_value_selected_biomass.py` independently re-solved stage 1 at all 57 V6 path points and compared stage 1/3 witnesses at all 18 vertices of the 16-triangle domain certificate. The selected biomass is lower by the `1e-9` band at each point/vertex; the residual varies by at most `2.73e-17` across domain vertices, supporting zero residual Hessian on that certified domain conditional on the numerical affine-map checks. Full output and input hashes are in `V37_VALUE_SELECTED_BIOMASS_AUDIT.txt`.
+- The coupling statement was revised to include the residual term; the V6 Results/Methods now disclose that pointwise value preservation fails while derivative coupling remains supported on the audited domain. The correction is recorded in `implement_v37_value_residual_patch.py` and `V37_PASS_LOG.txt`.
+- Three LaTeX passes succeeded using the temporary microtype-expansion workaround (`\microtypesetup{expansion=false}`). Final PDF: 46 pages; final pass has no warnings, errors, overfull boxes, or underfull boxes. Supplementary Table S3 was previously visually inspected and legible.
+- PDF SHA-256: `e80c6f44ee43ce9a1faf446953ed41bcb2b76c51764cf02bfe7beb7ca7e4f7d0`.
+- Source SHA-256: `418c76b47a71fb2956ecb29e4e6fe8faa6539d04df954f4c34e7b5c5dd0b252a`.
 
 ## Still open before release
 
@@ -41,4 +43,4 @@
 4. Resolve the regulon score-join/output provenance gap and retain the M3D probe-to-locus map or a reproducible mapping extract if the exclusion explanation is to be strengthened.
 5. Publish/archive the intended version-specific package and inspect the frozen-source build.
 
-The manuscript, PDF, crosswalks, and multiplicity audit remain working materials, not a publication or tagged final release. A curated 36-file copy of the v37 audit package has been pushed to branch `audit/v37-working-package-2026-12-02` in `audit_package/v37_release/`; the release gate remains open.
+The manuscript, PDF, crosswalks, and multiplicity audit remain working materials, not a publication or tagged final release. A curated v37 working package has been pushed to branch `audit/v37-working-package-2026-12-02` in `audit_package/v37_release/`; it now includes the residual-audit code, output, and pinned source inputs. The branch is not a publication or tagged final release; the release gate remains open.

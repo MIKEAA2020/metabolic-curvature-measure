@@ -1,0 +1,24 @@
+model_sha256=2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f
+path_sha256=27acc2c6614896f08d21560a696b9deca9fcc7f5c812f01cfe86d6b425da4132
+witness_sha256=d46b8c9174efe5b483271f79c61c88f042e13f79e4d48eb982f212b10df5931f
+domain_witness_sha256=77dadc69a19873b0486af07984ecf3c4390144030faac3b6a89dd92ec7c4aa3d
+domain_certificate_sha256=8607ae7900f7bf40475e1361b39f48225766f2e2389a65bac797c57fe6e0259e
+objective_reaction=BIOMASS_Ec_iJO1366_core_53p95M; coefficient=1
+path_points=57; independent_stage1_max_abs_gap_vs_stored_mu=2.56739074445e-14
+independent_stage1_mu_range=0.0864785826276..0.484653351561
+selected_biomass_range=0.0864785816276..0.484653350561
+max_primal_stoichiometric_residual=8.60777464931e-12
+growth_loss_abs_min_median_max=9.99974325566e-10, 9.99991839334e-10, 1.00000990821e-09
+hybrid_tolerance_abs_range=1e-09..1e-09
+max_abs_loss_over_hybrid_tolerance=1.00000990821
+max_abs_residual_from_1e-9=2.56744338004e-14
+sampled_residual_first_difference_max_abs=2.32452945781e-14
+sampled_residual_second_difference_max_abs=4.45615766509e-14
+reference_path_certificate_anchors=8; stage3_biomass_gap_abs_min_median_max=9.99999999474e-10, 1.00000001335e-09, 1.00000002723e-09
+anchor_hybrid_tolerance_ratio_max=1.00000002723
+domain_certificate_triangles=16; unique_vertices=18
+domain_stage3_biomass_gap_abs_min_median_max=9.99999999474e-10, 9.99999999474e-10, 1.00000002723e-09
+domain_max_abs_deviation_from_1e-9=2.72292197056e-17
+max_within_triangle_gap_spread=2.77555756156e-17
+certificate_flags: triangle_stages=True, stage3_uniqueness=True
+RESULT: final selected biomass is below the independently recomputed exact stage-1 value by the declared 1e-9 band at all 57 path points and all 18 vertices used by the 16-triangle certificate. Since stage-1 value and stage-3 map are certified affine per triangle, equal vertex residuals imply a constant residual on each triangle, conditional on the certificate's numerical premises. The pointwise equality Phi=c^T v* is false; the observed residual Hessian is zero to numerical tolerance on this audited domain, so the distributional coupling identity is supported there only after stating this residual/affinity qualification.

@@ -1,0 +1,10 @@
+Residual-corrected v37 build
+
+Input source: journal_manuscript_v37_audit_implemented.tex
+Build wrapper: temporary copy added \microtypesetup{expansion=false} after \usepackage{microtype}; this preserves the project microtype workaround without modifying the source.
+Command: pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=v37_build_check journal_manuscript_v37_residual_build.tex
+Passes: 3
+Result: 46 pages, A4. Final log had no warnings, errors, overfull boxes, or underfull boxes.
+PDF SHA-256: e80c6f44ee43ce9a1faf446953ed41bcb2b76c51764cf02bfe7beb7ca7e4f7d0
+
+The source, PDF, residual audit script, and value-gap audit log are retained in the v37 working package. The build directory and temporary wrapper are intermediate files, not release inputs.
