@@ -1,0 +1,25 @@
+# v37 audit implementation — pass log and verification boundary
+
+**New working manuscript:** `journal_manuscript_v37_audit_implemented.tex`  
+**Base:** `journal_manuscript_v36_adjudicated.tex` (kept unchanged)  
+**Generator:** `make_v37.py`  
+**Structural QA:** `verify_v37_structure.py`
+
+## Dedicated implementation passes
+
+1. **Mathematical repair/elevation.** Replaced the misleading codimension-two-only wording with the dimension-correct statement for convex piecewise-affine functions on a `p`-dimensional parameter domain: the distributional Hessian is facet-supported; the Alexandrov Monge–Ampère measure has vertex atoms given by `p`-dimensional subdifferential volume; degenerate lower-dimensional gradient hulls yield zero atoms. Generalized the dual-optimal-face identity using `p`-dimensional Lebesgue measure, and rewrote both proofs to match the generalized statements. Kept the numerical checks explicitly identified as planar/two-parameter examples. Corrected the higher-dimensional simplex-volume argument rather than implying the planar shoelace proof alone establishes it.
+2. **Results/methods audit carried forward.** Retained the M1 inventory (12 iML1515 runs plus the iJO1366 replication), aceA control attribution, eno event/off-event accounting, explicit M3 `κ`, `ε`, `J_support`, and `J_Δv` definitions, the `n=433` rank set, tie-inclusive top-quartile count, all nine FBA conditions, and distinction between 440 distinct reactions and 1,760 reaction-by-event entries.
+3. **Interpretability/provenance.** Added the `435 → 433 → 424` gene flow, a reading hierarchy for the focal M3D correlation and its adjusted companion versus secondary/exploratory analyses, explicit nominal-p-value language outside specified correction families, and a principal figure/table-to-artifact map. The map is explicitly not claimed to be the complete release crosswalk.
+4. **Ambition without overclaim.** Turned plausible cross-species conservation and metabolite-mediated memory predictions into named, falsifiable conjectures, distinct from established propositions and results. The measured single-species claims remain unchanged; no new causal or equivalence conclusion is introduced.
+5. **Release gate.** Corrected the previous blanket reproducibility wording: the v37 source does not claim that the historical 372 checks have been run on one frozen v37 package. Data Availability continues to distinguish the repository working snapshot from a curated/versioned archival release.
+
+## Checks run
+
+- `make_v37.py` runs from the unchanged v36 source and applies 21 exact transformations.
+- Both Python files pass `py_compile`.
+- `verify_v37_structure.py`: all 14 structural/content assertions pass; 71 labels are unique, all internal references resolve, all environments are paired, and brace balance is zero.
+- The audit-carried-forward quantitative statements were checked for presence, not re-derived in this pass. No new empirical analyses or simulations were run.
+
+## Still a pre-submission gate
+
+No LaTeX engine (`pdflatex`, `xelatex`, `lualatex`, or `tectonic`) is installed in the workspace, so v37 has **not** been compiled or visually inspected. The complete number-to-artifact crosswalk, full frozen-source/input checksum inventory, run log for all 372 checks on that exact frozen source, independent audit of the expanded general-dimensional proofs, and a version-specific archival release are also outstanding. The figure/table map is navigation, not a substitute for those gates.
