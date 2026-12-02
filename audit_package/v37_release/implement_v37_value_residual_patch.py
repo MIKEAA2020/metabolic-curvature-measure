@@ -161,6 +161,22 @@ is asserted for other models or outside $\mathcal D$.
 Stage 3 exists for a reason:''',
  "disclose actual selected-biomass loss in Methods")
 
+replace_once(
+ r'''The
+independent 16-triangle audit verifies uniqueness and boundary matching
+on $\mathcal D$ to the stated solver tolerances. It does not establish
+these properties outside $\mathcal D$ or for the genome-scale selector
+on its full parameter domain.''',
+ r'''The
+independent 16-triangle audit verifies uniqueness and matching of the
+computed primal--dual witness formulas on $\mathcal D$ to the stated
+solver tolerances. The continuity conclusion for the actual selected
+map is conditional on these affine witness formulas representing the
+selector throughout each cell and agreeing on shared faces. The audit
+does not establish these properties outside $\mathcal D$ or for the
+genome-scale selector on its full parameter domain.''',
+ "scope the numerical selector-continuity inference")
+
 TEX.write_text(text)
 log = ROOT / "V37_PASS_LOG.txt"
 with log.open("a") as f:
