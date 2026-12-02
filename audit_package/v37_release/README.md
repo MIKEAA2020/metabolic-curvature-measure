@@ -1,6 +1,6 @@
 # v37 audit working package (not a final release)
 
-This directory preserves the v37 manuscript deliverables and the audit artifacts created during the December 2026 revision. The PDF corresponds to the included TeX source (46 pages). Source assets and their hashes are included in `V37_BUILD_INPUTS_SHA256.txt`; multiplicity-analysis inputs and their pinned source provenance are documented in `MULTIPLICITY_INPUTS_README.md` and `MULTIPLICITY_INPUTS_SHA256.txt`.
+This directory preserves the v37 manuscript deliverables and the audit artifacts created during the December 2026 revision. A copy is pushed on branch `audit/v37-working-package-2026-12-02` at `audit_package/v37_release/`. The PDF corresponds to the included TeX source (46 pages). Source assets and their hashes are included in `V37_BUILD_INPUTS_SHA256.txt`; multiplicity-analysis inputs and their pinned source provenance are documented in `MULTIPLICITY_INPUTS_README.md` and `MULTIPLICITY_INPUTS_SHA256.txt`.
 
 ## Verification boundary
 

@@ -41,4 +41,4 @@
 4. Resolve the regulon score-join/output provenance gap and retain the M3D probe-to-locus map or a reproducible mapping extract if the exclusion explanation is to be strengthened.
 5. Publish/archive the intended version-specific package and inspect the frozen-source build.
 
-The manuscript, PDF, crosswalks, and multiplicity audit are local working files; no v37 package has been published or archived.
+The manuscript, PDF, crosswalks, and multiplicity audit remain working materials, not a publication or tagged final release. A curated 36-file copy of the v37 audit package has been pushed to branch `audit/v37-working-package-2026-12-02` in `audit_package/v37_release/`; the release gate remains open.
