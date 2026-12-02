@@ -26,7 +26,7 @@ The highest-priority risks are not all equally severe:
 3. **Confirmed scope gap:** the raw cell-reconstruction proof establishes a particular right-triangle lattice/assignment, not every translation-invariant or “structured” complex.
 4. **Unproved as written:** signed weak convergence of the polyhedral angle-defect measure needs orientation/multiplicity and precise geometric hypotheses. The smooth graph density formula itself is correct in dimension two.
 5. **Direct proof correction needed:** the localized total-variation estimate is global as proved; the current “on unions of cells” wording overstates the local bound.
-6. **Unresolved numerical report:** the overlap/order triple `rho=0.07, p=0.3755, q=0.3755` is internally inconsistent for the reported 66-pair analysis unless one of the reported inputs/test conventions differs.
+6. **Resolved denominator conflation:** the `rho=0.07, p=0.3755, q=0.3755` overlap/order test uses all 160 genotype pairs and reproduces from pinned raw data. The 66-pair denominator belongs to a distinct order-rule test; see Section H and `V37_66_PAIR_COUNT_ADJUDICATION.txt`.
 7. **Unverified supplemental claim:** the generic-smooth-map TV ratio range `3.6–4.4` lacks the probe specification and executable source in this workspace. It is suspect under the stated per-cell convention, but should not be declared mathematically impossible at an unspecified finite mesh without the experiment definition.
 8. **Release blocker:** the number-to-artifact crosswalk and full frozen-source suite remain incomplete.
 
@@ -56,9 +56,9 @@ The current numerical certificate supports `e≈1e-9` constant on the audited 16
 
 **Remaining qualification.** This proves continuity for the ideal exact parametric LP selector under the stated hypotheses. It does not prove that a finite-tolerance floating-point solver returns that exact selector at every parameter. The local V6 primal-dual evidence supports that correspondence only conditionally on its numerical certificate premises; full-domain numerical equivalence and uniqueness remain open.
 
-### C. Piecewise-affine value function and dual-vertex proof — **accept proof gap; easy repair**
+### C. Piecewise-affine value function and dual-vertex proof — **resolved by a lineality-safe projection**
 
-The pointwise minimum of affine dual objectives over a parameter-independent feasible polyhedron is the correct route to concavity and polyhedral value-function structure. The current proof’s assertion that the dual optimum is attained at one of finitely many vertices is not justified when free equality multipliers create lineality or the polyhedron has no vertices. Use a precise polyhedral value-function theorem, reduce/quotient the lineality, or remove redundant equalities before invoking a finite-basis representation. Keep the objective vector `c` among the LP data determining `Phi`.
+The opposing audit was correct that the full dual feasible set includes a free equality multiplier `y` and may contain lineality; it cannot simply be said to have vertices. The manuscript now projects the dual polyhedron onto the nonnegative bound multipliers `(w+,w-)`. This projection is a polyhedron, is contained in the nonnegative orthant, and is therefore pointed. It is independent of `theta`, while its defining equality retains the objective vector `c`. For a finite dual optimum, a pointed polyhedron has an optimal vertex, and the projected polyhedron has only finitely many vertices. Thus the value is the pointwise minimum of finitely many affine functions, giving concavity, continuity, and piecewise affinity. This repairs the proof without assuming the full dual has vertices.
 
 ### D. Cell reconstruction — **scope narrowed; localized TV bound corrected**
 
@@ -72,25 +72,21 @@ The formula `K sqrt(1+|grad u|^2) = det(D^2u)/(1+|grad u|^2)^(3/2)` is dimension
 
 **Adjudication and repair.** Cheeger–Müller–Schrader, Theorem 5.1, proves measure convergence for uniformly fat piecewise-flat approximations of smooth Riemannian manifolds, and its text expressly allows Euclidean secant approximations. A lifted triangulation of a smooth graph with uniformly positive fatness and mesh tending to zero falls under that setup. The proposition now states C3 regularity, secant construction, uniform fatness, mesh refinement, and interior test-function/boundary scope; its proof invokes the signed curvature-measure theorem and derives the graph-area/sec factor from the metric. It no longer uses the unsupported absolute-Jacobian/unsigned-normal-fan argument. The claimed 13-probe “machine-verified to 0.0%” illustration was removed from the theorem/proof because its inputs were not located; it is not needed for the analytic identity.
 
-### F. TV counterexample and “generic smooth maps 3.6–4.4” — **quadratic bound confirmed; range unresolved/suspect**
+### F. TV counterexample and “generic smooth maps 3.6–4.4” — **quadratic bound confirmed; numerical range reproduced and narrowed**
 
-For the stated quadratic per-cell formula, direct triangle inequalities give
+For the stated quadratic per-cell formula, direct triangle inequalities give `|a-b|+|c-b|+4|b| <= 3(|a|+|c|+2|b|)`, with equality for the pure cross term `a=c=0, b!=0`. Thus the quadratic ratio is at most 3, while the exact `xy` limit 3 and convex example 1.4 are coherent.
 
-`|a-b|+|c-b|+4|b| <= 3(|a|+|c|+2|b|)`.
+**Adjudication.** The pinned repository source and data were located at commit `c796b8907a00f36f4e951e5ce749a48ad583b92a`: `scripts/theoremB_stress_test.py` and `download/theoremB_stress/bt_results.json`. Rerunning BT6 (redirecting only its hard-coded output path) reproduced all 10 aligned/jittered entrywise-TV ratios. For the single test function `u=sin(pi x)sin(pi y)+0.3(x^2+y^2)` on `[0,1]^2`, the five aligned meshes `n=16..256` give ratios `3.6222..3.7338`; the `0.22h`-jittered family gives `4.1913..4.3914`. The denominator is a `1201x1201` grid-quadrature estimate of the smooth entrywise norm. Thus the earlier 3.6–4.4 envelope is numerically accurate for this finite battery, but the phrase “generic smooth maps” overstated its scope. The manuscript now reports it only as this finite single-function/two-mesh-family observation, not as a generic or asymptotic interval. Code, input JSON, rerun script, and output log are retained in the audit package.
 
-Equality is attained by the pure cross term `a=c=0, b!=0`. Thus the per-cell quadratic ratio is at most 3, while the `xy` limit 3 and the convex example’s 1.4 are coherent. The quoted `3.6–4.4` range cannot be inferred from these quadratic examples. At finite mesh size, nonquadratic variation and a different domain/normalization may affect a ratio, so the range is not disproved until the probe maps, mesh sizes, norm, and denominator are specified. The audit scripts said to test it are not in this workspace.
+### G. Flat/KR norm proof and finite-difference endpoints — **repaired with local scope and endpoint-complete hypotheses**
 
-**Required repair.** Retrieve and checksum the exact probes and command. Recompute over mesh refinements with the stated norm and domain. If that is impossible, remove the range and the genericity claim; retain only reproducible exact examples and the theorem’s valid asymptotic statement.
+The manuscript now defines a local bounded-Lipschitz/KR seminorm on tests supported in each compact `K` strictly inside `Omega`. The proof uses Arzelà–Ascoli to obtain a finite uniform net, mollifies each net function to a smooth compactly supported test in a slightly larger interior set, and uses the uniform total-mass bound to control approximation and net errors. Thus it proves local KR convergence without assuming boundary tightness; no global closure claim is made. It states no `W_1` equivalence.
 
-### G. Flat/KR norm proof and finite-difference endpoints — **small but real precision fixes**
+The sum-form finite-difference identity now counts only events in `[t_1,t_{N-1}]`, so both neighboring stencils occur in the sum. Events in the endpoint cells require one ghost sample beyond each endpoint. The path-affine-between-events and nonoverlapping-stencil hypotheses are stated. The proof still distinguishes total event variation, the peak statistic, and the ambient Hessian norm.
 
-The flat-norm proof passes from convergence on smooth compactly supported tests to convergence on a finite net of Lipschitz tests without explicitly establishing that extension. The result is plausibly repairable by smooth approximation/mollification plus the uniform mass bound, but the manuscript should specify whether the conclusion is global on the compact closure or local on interior compact subsets. A local version is safer absent boundary tightness. The manuscript uses a KR norm; any `W_1` equivalence elsewhere requires probability/equal-mass normalization and the exact test-function convention.
+### H. Numeric/statistical inconsistency D1 — **resolved; the audit conflated two pair sets**
 
-The finite-difference identity is correct when all affected interior stencils are included, the path is affine between listed events, and stencils do not overlap. State explicitly that no contribution is truncated by the path endpoints; an off-grid event near an endpoint can lose one of its two stencil contributions. This is separate from the maximum score, total event variation, and ambient Hessian norm, which must remain distinct quantities.
-
-### H. Numeric/statistical inconsistency D1 — **confirmed internally; correction pending raw data**
-
-The current source reports overlap/order `rho=0.07`, `p=0.3755`, `q=0.3755` for 66 loops, with the BH family having three members. The reported q is arithmetically consistent with the p if this is the third-ranked member, but the raw p is not consistent with a conventional two-sided Spearman test at `rho=0.07, n=66` (the approximation is around 0.58, not 0.3755). Do not choose whether rho, p, or n is wrong from prose alone. Recover the exact 66 pairs/ranks, test alternative, missing/tie handling, and source output; then correct all downstream q values if needed. Until verified, remove or mark the triple pending.
+The source has two distinct construction-order analyses. The order-rule association uses the 66 eligible asymmetric pairs and yields `rho=0.4416836`, `p=0.0002051823`; its sign test is 59/66. The footprint-overlap versus order-asymmetry test instead uses all 160 genotype pairs. From the pinned raw `m3_path.csv` and `m3_pairs.csv` (source commit `c796b8907a00f36f4e951e5ce749a48ad583b92a`), the original script's merge, zero-fill convention (there are no missing J_dR values), and SciPy average-rank Spearman calculation reproduce `rho=0.070529508914651`, `p=0.3754855917147633` for both `chi` and `|h_loop_asym|` versus `J_dR`. Thus the reported `p=0.3755` is compatible with `n=160`; the apparent mismatch came from attributing the 66-pair count from the separate order-rule test to this test. The three-test BH family retains `q=0.3754856` for this comparison. The manuscript now explicitly says “all 160 genotype pairs.” Raw inputs and hashes are in `multiplicity_inputs/m1_m3/`; the source script and output JSON are retained under `multiplicity_inputs/`.
 
 ### I. Empirical interpretation and statistics — **partly implemented; strengthen, do not erase the reported association**
 
@@ -123,7 +119,7 @@ The v37-specific 372-check suite, a complete exact claim-to-artifact crosswalk, 
 
 - Do not adopt the composite audit’s overstatements that continuity proves exact value attainment, that a text-only review certifies the full algorithm, or that near-zero protein-change correlations demonstrate a regulatory mechanism. Its own closing comparison flags these as errors/overclaims.
 - Do not accept “the main mathematical core is error-free” as a reason to leave theorem-application and appendix-scope gaps untouched. A correct conditional theorem can still be misapplied to the tolerance-relaxed implementation.
-- Do not present an unverified counter-audit range or revised p-value as fact. For the generic TV range, D1 overlap triple, eno detector explanation, and response-bias sensitivities, retrieve the actual rows/scripts or downgrade the claim.
+- Do not present unverified counter-audit ranges or revised p-values as fact. The BT6 finite range and D1 overlap/order statistic are now reproduced within their exact finite scopes. For the eno detector explanation and response-bias sensitivities, retrieve the actual rows/scripts or downgrade the claim.
 - Do not equate operational active-set transitions, selected-map Jacobian creases, value/dual events, path corners, sampled second differences, event total variation, or gene-level maxima.
 
 ## 5. Staged implementation plan and gates
@@ -140,18 +136,18 @@ The v37-specific 372-check suite, a complete exact claim-to-artifact crosswalk, 
 ### Step 1 — Resolve mathematical statement/proof blockers
 
 1. **Completed for the retained iJO1366 V6 domain:** `audit_v37_value_selected_biomass.py` independently re-solves stage 1 at 57 reference-path points and checks all 18 vertices of the 16-triangle certificate. It confirms a `1e-9` pointwise gap and a constant residual to numerical precision per triangle. The current source now states the residual-corrected theorem and V6-specific qualification; the 46-page PDF rebuilt cleanly. Check other model/protocol applications separately.
-2. **Completed for the ideal exact selector:** Hoffman continuity induction covers the fixed-matrix, fixed-objective multi-stage formulation with the declared piecewise-affine tolerance bands. The parameter-dependent-objective example is explicitly scoped outside the proposition. Numerical-solver equivalence remains conditional and requires domain-specific evidence.
-3. Replace the dual-vertex argument with a lineality-safe value-function proof.
+2. **Completed for the ideal exact selector:** Hoffman continuity induction covers the fixed-matrix, fixed-objective multi-stage formulation with the declared piecewise-affine tolerance bands. The parameter-dependent-objective example is explicitly scoped outside the proposition. Numerical-solver equivalence remains conditional: the fresh 18-vertex independent GLPK/HiGHS cross-check reproduces growth/pFBA values and the stage-3 tie-break objective/flux to the stated 1e-6 criterion, but stage-3 active-bound masks differ substantially under degeneracy. This supports output agreement for the selected summary quantities on those witnesses, not pointwise equivalence of operational active sets or a domain-wide solver-equivalence theorem.
+3. **Completed:** project out free equality multipliers; the nonnegative multiplier projection is pointed and yields a finite affine-minimum representation of the value.
 4. **Completed with scope narrowed:** raw strong-$L^1$ reconstruction is limited to the verified right-triangle assignment/interior regime; other patterns require quadratic consistency. The localized TV bound now uses assignment preimages.
-5. Repair the KR proof’s smooth-to-Lipschitz extension and local/global boundary scope; add endpoint-complete assumptions to the finite-difference identity.
+5. **Completed with local scope:** KR convergence now has an explicit finite-net/mollification proof on interior compacts, and the finite-difference identity has endpoint-complete event/stencil conditions.
 6. **Completed conditionally:** angle-defect convergence now invokes the signed Cheeger–Müller–Schrader measure theorem for uniformly fat secant approximations, with interior scope and graph-area correction explicit; the unsupported 13-probe claim was removed.
-7. Reproduce or remove the `3.6–4.4` smooth-map range.
+7. **Completed with scope narrowed:** the pinned BT6 experiment was rerun and its finite `3.62–4.39` range is retained only for its one named function, norm, grid denominator, and two mesh families.
 
 **Gate 1:** no theorem states more than its proof; unresolved results are explicitly conditional or marked exploratory, not silently retained as general theorems.
 
 ### Step 2 — Verify computational definitions and certificates
 
-1. Re-run the 16-triangle primal/dual and cross-backend checks on the frozen inputs; separate exact modular-rank results from floating checks.
+1. **Fresh local reruns passed:** the independent 16-triangle primal/dual witness audit verified exact tiling, path coverage, all 8 corner triangles, global affine-map agreement and all regions (worst primal row residual `3.85e-13`, stationarity `1.72e-11`, gap `7.69e-10`, cross-complementarity `4.55e-10`). The separately assembled raw-BiGG/GLPK cross-backend check passed its stated 1e-6 selected-output criterion at all 18 vertices. Stage-3 active-bound masks do not match; do not promote this to an active-set or global numerical-solver equivalence claim. These are witness-based floating checks, not exact proofs.
 2. Audit all three sequential stages, tolerance branches, uniqueness variables (full split variables versus net flux), and boundary witnesses.
 3. Recompute M1 event labels from the stated independent operational detector; publish threshold/grid rule and reaction-level/event-point ledger.
 4. Explain eno off-event mass with threshold sweeps and missed-event checks; report iJO totals and fractions together, including denominator/noise scale.
@@ -161,7 +157,7 @@ The v37-specific 372-check suite, a complete exact claim-to-artifact crosswalk, 
 
 ### Step 3 — Re-adjudicate empirical and statistical claims
 
-1. Recover the 66-loop overlap/order records and recompute rho, p, and BH q from the exact alternative/tie/missingness convention.
+1. **Completed:** recover the M3 path/pair records, distinguish the 66-pair order-rule test from the 160-pair footprint-overlap/order test, and reproduce both raw Spearman results plus the retained three-test BH value.
 2. Reproduce the maximum-response construction, replicate aggregation, available-contrast counts, missingness, and per-gene variability.
 3. Run prespecified robust-response and dependence sensitivities (mean/median or moderated contrasts; operon plus regulon/iModulon clusters if feasible).
 4. Test flux-/subsystem-matched enrichment and flux-coupling controls where data allow; if not, narrow descriptive claims.
@@ -187,6 +183,6 @@ Apply only accepted changes from Steps 1–3, with a change log separate from sc
 
 ## 6. Immediate next action
 
-**Step 0, Step 1A, and the ideal-selector proof in Step 1B are complete.** The residual audit is in `V37_VALUE_SELECTED_BIOMASS_AUDIT.txt`; the continuity result and Hoffman induction are in Proposition `prop:lexpwa` and its appendix proof. The remaining Step 1B boundary is numerical: the V6 witness evidence is tolerance-based and does not establish that the solver output equals the ideal selector throughout the domain or over the full parameter space. Step 1C’s signed angle-defect convergence claim is now repaired under the stated fat-secant hypotheses; its missing 13-probe evidence is no longer claimed. The raw reconstruction/TV dispute is now adjudicated and patched. Next, resolve the KR smooth-to-Lipschitz and boundary-scope proof, then reproduce or remove the reported `3.6–4.4` smooth-map range, preserving each distinct scope condition. In parallel, retrieve the exact 66-loop records for the rho/p mismatch; avoid broad prose polishing until those proof and data disputes have a disposition.
+**Step 0 and the currently accepted Step 1 proof/scope repairs are complete.** The value-function proof now uses a lineality-safe projected-dual argument; the BT6 result is rerun and restricted to its finite setup; and the reconstruction, KR, finite-difference, and signed-curvature claims carry their adjudicated hypotheses. The independent 16-triangle witness check and separate GLPK cross-backend rerun have been refreshed and logged, with the active-mask disagreement preserved as a numerical caveat. The 66-pair rho/p concern is resolved as a sample-count conflation: the order-rule test has 66 pairs, while the overlap/order test has 160 and reproduces the reported p-value. A manuscript clarification and raw-data provenance are recorded. Next continue the remaining empirical-response and detector disputes and build the explicit v37-specific 372-check suite against frozen inputs; do not claim global solver equivalence or a completed release gate.
 
 **External theorem checked for Step 1C:** Cheeger, Müller & Schrader (1984), *On the Curvature of Piecewise Flat Spaces*, especially Theorem 5.1 on signed curvature-measure convergence for uniformly fat approximations and the explicit extension to Euclidean secant approximations: https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-92/issue-3/On-the-curvature-of-piecewise-flat-spaces/cmp/1103940867.pdf

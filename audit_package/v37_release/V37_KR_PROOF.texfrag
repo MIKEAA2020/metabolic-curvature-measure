@@ -1,0 +1,30 @@
+\emph{(ii).} For $\varphi \in C_c^\infty(\operatorname{int}\Omega)$,
+$\langle D^{2}u_h, \varphi\rangle = \int_\Omega u_h\, D^{2}\varphi
+\dvol$ by the definition of distributional derivatives; no boundary
+terms arise because $\varphi$ is compactly supported. The
+interpolation bound $\|u - u_h\|_\infty \le \tfrac12 h^{2}
+|u|_{C^{2}}$ holds on shape-regular families by a barycentric
+argument: for $x \in \tau$ with vertices $z_i$ and barycentric
+coordinates $\lambda_i(x)$, $u_h(x) - u(x) = \sum_i
+\lambda_i(x)\bigl(u(z_i) - u(x)\bigr)$, and Taylor's formula at $x$
+gives $u(z_i) - u(x) = \nabla u(x)^{\top}(z_i - x) + R_i$ with
+$|R_i| \le \tfrac12 |u|_{C^{2}} |z_i - x|^{2}$; the linear terms sum
+to $\nabla u(x)^{\top}\bigl(\sum_i \lambda_i(x) z_i - x\bigr) = 0$
+(the barycenter identity), leaving $\|u_h - u\|_\infty \le
+\tfrac12 h^{2}|u|_{C^{2}}$. Hence $\int (u_h - u)\,D^{2}\varphi \to
+0$ and $\langle D^{2}u_h,\varphi\rangle \to \int u\,D^{2}\varphi =
+\langle \mu, \varphi\rangle$. For the local KR statement, fix $K\Subset\operatorname{int}\Omega$
+and let $\mathcal F_K$ be the bounded 1-Lipschitz test class with
+support in $K$. It is compact in the uniform norm by
+Arzel\`a--Ascoli. For any $\epsilon>0$, choose a finite uniform
+$\epsilon$-net $\{\phi_i\}$. Each $\phi_i$ can be uniformly
+approximated, to error $\epsilon$, by a smooth compactly supported
+function in a fixed neighborhood $K'\Subset\operatorname{int}\Omega$
+(by extension and mollification). Distributional convergence already
+proved applies to each of these finitely many smooth tests. The uniform
+mass bound in part (iii) controls both approximation errors and the
+replacement of an arbitrary $\phi\in\mathcal F_K$ by its net point.
+Taking first $h\to0$ and then $\epsilon\to0$ proves convergence in
+$\KR(K)$, componentwise. This argument is local; it makes no claim
+about mass that may approach the boundary of $\Omega$.
+

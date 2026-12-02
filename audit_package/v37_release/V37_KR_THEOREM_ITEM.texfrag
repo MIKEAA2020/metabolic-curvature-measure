@@ -1,0 +1,11 @@
+\item \textbf{(Weak convergence; local KR form.)} For every
+      $\varphi\in C_c^\infty(\operatorname{int}\Omega)$,
+      $\langle\mu_h,\varphi\rangle\to\langle\mu,\varphi\rangle$.
+      For each compact $K\Subset\operatorname{int}\Omega$, define the
+      local bounded-Lipschitz/Kantorovich--Rubinstein seminorm
+      $\|\nu\|_{\KR(K)}=\sup\{|\langle\nu,\phi\rangle|:
+      \operatorname{Lip}(\phi)\le1,\ \|\phi\|_\infty\le1,
+      \operatorname{supp}\phi\subset K\}$. Then
+      $\|\mu_h-\mu\|_{\KR(K)}\to0$, componentwise. No convergence
+      up to $\partial\Omega$ is asserted without an additional boundary
+      tightness hypothesis.

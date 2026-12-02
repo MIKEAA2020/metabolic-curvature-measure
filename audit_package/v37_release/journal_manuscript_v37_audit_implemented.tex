@@ -561,9 +561,12 @@ it is not the full entrywise ambient norm, and subsequent per-gene
 max aggregation is an additional operation.
 
 For a scalar reaction trajectory $f(t)=v_r^*(\theta(t))$ sampled on
-a uniform mesh of step $h$, if every interior slope-change event is
-resolved and the affected second-difference stencils do not overlap,
-then
+a uniform mesh $t_0,\ldots,t_N$ of step $h$, count only slope-change
+events lying in $[t_1,t_{N-1}]$, so each counted event has both
+neighboring stencils present. Events in the endpoint cells are excluded
+unless one ghost sample is added beyond each endpoint. If each counted
+event is resolved, the path is affine between listed events, and the
+affected second-difference stencils do not overlap, then
 \[
 \frac1h\sum_{j=1}^{N-1}|f(t_{j+1})-2f(t_j)+f(t_{j-1})|
 =\sum_e |\Delta\dot f_e|.
@@ -602,7 +605,8 @@ second differences divided by $h$ are $\alpha J$ and
 $(1-\alpha)J$; their absolute values sum to $|J|$. If the event lies
 on a mesh point, one second difference equals $J$ and the others are
 zero. Non-overlap lets these contributions sum event by event. This
-proves the formula under the stated resolution condition. \qed
+proves the formula under the stated resolution and endpoint-completeness
+conditions. \qed
 \end{proof}
 
 \begin{remark}[Interpretation and resolution]
@@ -1293,10 +1297,10 @@ the larger single-knockout curvature later tends to reduce terminal
 drift. It is not a validated strain-construction rule and requires
 independent testing.
 
-Active-set footprint overlap did not show the same association with
-order asymmetry ($\rho = 0.07$, $p = 0.3755$, BH $q = 0.3755$),
-although footprint overlap
-was associated with epistasis magnitude ($\rho_S = 0.865$). In these
+Across all 160 genotype pairs, active-set footprint overlap did not show
+the same association with order asymmetry ($\rho = 0.07$,
+$p = 0.3755$, BH $q = 0.3755$), although footprint overlap was
+associated with epistasis magnitude ($\rho_S = 0.865$). In these
 analyses, overlap and curvature mass relate to different outcomes; this
 is an exploratory distinction specific to the simulated panels.
 \subsection{Crossover between discrete and smoothed regimes}
@@ -2659,8 +2663,8 @@ behave as the sampling mesh becomes arbitrarily fine ($h \to 0$).
 The answer splits cleanly --- weakly and cell-wise yes,
 in total variation no --- and a resolution parameter $\sigma$ separates
 the two regimes. Throughout this appendix $\Omega \subset \RR^p$ is compact, $p \ge 1$,
-$u \in C^2(\Omega; \RR^m)$, $\{\mathcal{T}_h\}$ is a shape-regular family
-of conforming triangulations with mesh size
+$u \in C^2(\Omega; \RR^m)$, $\{\mathcal{T}_h\}$ is a shape-regular,
+quasi-uniform family of conforming triangulations with mesh size
 $h = \max_\tau \operatorname{diam}(\tau) \to 0$, and $u_h$ is the
 continuous piecewise-affine interpolant of $u$ on $\mathcal{T}_h$.
 
@@ -2672,18 +2676,21 @@ Let $\mu_h = D^2 u_h$ and $\mu = D^2u \dvol$. Then:
       measure concentrated on the $(p-1)$-skeleton of $\mathcal{T}_h$ with
       atoms $A_F = [\nabla u_h]_F \otimes n_F |F|$; there are no atoms on
       lower-dimensional strata.
-\item \textbf{(Weak convergence.)} As the mesh is refined ($h \to 0$),
-      $\mu_h$ converges weakly to the smooth measure: for every
-      smooth test window $\varphi \in C_c^\infty(\Omega)$, the average
-      behavior matches, $\langle \mu_h, \varphi \rangle \to
-      \langle \mu, \varphi \rangle$. Furthermore, this convergence
-      holds in the flat Kantorovich--Rubinstein transport norm
-      ($\|\mu_h - \mu\|_{\KR} \to 0$).
+\item \textbf{(Weak convergence; local KR form.)} For every
+      $\varphi\in C_c^\infty(\operatorname{int}\Omega)$,
+      $\langle\mu_h,\varphi\rangle\to\langle\mu,\varphi\rangle$.
+      For each compact $K\Subset\operatorname{int}\Omega$, define the
+      local bounded-Lipschitz/Kantorovich--Rubinstein seminorm
+      $\|\nu\|_{\KR(K)}=\sup\{|\langle\nu,\phi\rangle|:
+      \operatorname{Lip}(\phi)\le1,\ \|\phi\|_\infty\le1,
+      \operatorname{supp}\phi\subset K\}$. Then
+      $\|\mu_h-\mu\|_{\KR(K)}\to0$, componentwise. No convergence
+      up to $\partial\Omega$ is asserted without an additional boundary
+      tightness hypothesis.
 \item \textbf{(Total variation: the exact statement.)} Despite weak
       convergence, the total variation norm of $\mu_h$ does
       \emph{not} converge to the smooth total variation:
-      $\sup_h \|\mu_h\|_{\TV} \le C\,|u|_{C^2}|\Omega|$ (under
-      quasi-uniformity) and
+      $\sup_h \|\mu_h\|_{\TV} \le C\,|u|_{C^2}|\Omega|$ and
       $\liminf_h \|\mu_h\|_{\TV} \ge \|\mu\|_{\TV}$; but
       $\|\mu_h\|_{\TV} \to \|\mu\|_{\TV}$ is false in general ---
       see Remark~\ref{rem:tvcounter}. It holds in the one-signed regime for scalar convex or concave data
@@ -2755,9 +2762,16 @@ overhead --- exactly like navigating a grid-based city street layout
 instead of walking as the crow flies. Hence for $u = xy$ the ratio of
 discrete to continuous total variation is exactly $3 - 1/n$, for
 the strictly convex $u = 2x^2 - xy + 2y^2$ it is $1.4 - 1/n$ (measured:
-$2.9922$ and $1.3922$ at $n=128$), and for generic smooth maps $3.6$--$4.4$.
-Total-variation convergence fails generically --- including under
-convexity --- while weak convergence holds at rate $O(h^2)$ throughout.
+$2.9922$ and $1.3922$ at $n=128$), and for one additional smooth test function
+$u(x,y)=\sin(\pi x)\sin(\pi y)+0.3(x^2+y^2)$, the finite BT6
+battery reports entrywise TV ratios $3.62$--$4.39$ over
+$n=16,32,64,128,256$ on aligned and $0.22h$-jittered meshes. The
+script and archived data use a $1201\times1201$ grid-quadrature
+denominator for the smooth entrywise norm. This is a finite-mesh
+observation for that function and those two mesh families, not a
+generic or asymptotic range. These examples show that TV convergence
+can fail, including under convexity; weak convergence remains the
+separately stated result under its mesh hypotheses.
 \end{remark}
 
 \begin{proposition}[Two-layer separation and the sec law]
@@ -3066,16 +3080,23 @@ Write the primal as $\max\{c^\top v : Sv = 0,\ \ell(\theta) \le v
 \min\ \bigl\{u(\theta)^\top w^{+} - \ell(\theta)^\top w^{-}
 \;:\; S^\top y + w^{+} - w^{-} = c,\; w^{\pm} \ge 0\bigr\},
 \]
-with $y$ free. The constraint set $\mathcal{D}$ of the dual does not
-involve $\theta$, so by weak duality every dual-feasible triple
-furnishes an affine upper bound on $\Phi$, and by strong duality
-(feasibility and boundedness are hypotheses) the value equals the
-dual optimum. The dual objective is linear in $(w^{+}, w^{-})$ for
-each fixed $\theta$, so the optimum over the polyhedron
-$\mathcal{D}$ is attained at one of its finitely many vertices.
-Hence $\Phi$ is the pointwise minimum of finitely many affine
-functions of $\theta$ and is therefore concave and piecewise affine
-(the polyhedral value-function structure is classical
+with $y$ free. Because $y$ may have lineality, it is not valid to
+assert that the full dual feasible polyhedron has vertices. Project
+onto the nonnegative bound multipliers:
+\[
+P_c=\{(w^+,w^-)\in\mathbb R_+^{2n}:\exists y\in\mathbb R^m,
+S^\top y+w^+-w^-=c\}.
+\]
+This projection of a polyhedron is a polyhedron and is pointed because
+it lies in the nonnegative orthant. It is independent of $\theta$;
+its defining equality retains the objective vector $c$. Under the
+stated primal feasibility and boundedness hypotheses, strong duality
+identifies $\Phi(\theta)$ with the minimum of
+$u(\theta)^\top w^+-\ell(\theta)^\top w^-$ over $P_c$. A finite
+linear program with a finite optimum on a nonempty pointed polyhedron
+attains an optimum at a vertex. Since $P_c$ has finitely many vertices,
+$\Phi$ is the pointwise minimum of finitely many affine functions of
+$\theta$, hence is concave, continuous, and piecewise affine (see also
 \citep{rockafellar1970, borrelli2003}).
 
 Since $\Phi$ is concave piecewise affine, $-\Phi$ is convex piecewise
@@ -3271,7 +3292,7 @@ B_\varepsilon(v)) = O(\varepsilon^{p-1}) \to 0$, each facet being a
 $(p-1)$-polytope whose intersection with the ball is contained in a
 $(p-1)$-ball of radius $\varepsilon$.
 
-\emph{(ii).} For $\varphi \in C_c^\infty(\Omega)$,
+\emph{(ii).} For $\varphi \in C_c^\infty(\operatorname{int}\Omega)$,
 $\langle D^{2}u_h, \varphi\rangle = \int_\Omega u_h\, D^{2}\varphi
 \dvol$ by the definition of distributional derivatives; no boundary
 terms arise because $\varphi$ is compactly supported. The
@@ -3286,18 +3307,20 @@ to $\nabla u(x)^{\top}\bigl(\sum_i \lambda_i(x) z_i - x\bigr) = 0$
 (the barycenter identity), leaving $\|u_h - u\|_\infty \le
 \tfrac12 h^{2}|u|_{C^{2}}$. Hence $\int (u_h - u)\,D^{2}\varphi \to
 0$ and $\langle D^{2}u_h,\varphi\rangle \to \int u\,D^{2}\varphi =
-\langle \mu, \varphi\rangle$. For the flat-norm statement, the
-Kantorovich--Rubinstein norm is the dual norm over the class
-$\{\phi : \Lip(\phi) \le 1,\ \|\phi\|_\infty \le 1\}$
-\citep{villani2009}; on the compact $\Omega$ this class is uniformly
-equicontinuous and uniformly bounded, hence totally bounded in the
-uniform norm (Arzel\`a--Ascoli). Weak convergence holds against each
-element of a uniform $\varepsilon$-net of the class by the first
-part of this item, and the uniform mass bound of part (iii)
-controls the remainder of the class, so the supremum over the whole
-class converges: $\|\mu_h - \mu\|_{\KR} \to 0$, componentwise and
-hence entrywise. No convergence of total variation is used or
-needed, consistent with part (iii).
+\langle \mu, \varphi\rangle$. For the local KR statement, fix $K\Subset\operatorname{int}\Omega$
+and let $\mathcal F_K$ be the bounded 1-Lipschitz test class with
+support in $K$. It is compact in the uniform norm by
+Arzel\`a--Ascoli. For any $\epsilon>0$, choose a finite uniform
+$\epsilon$-net $\{\phi_i\}$. Each $\phi_i$ can be uniformly
+approximated, to error $\epsilon$, by a smooth compactly supported
+function in a fixed neighborhood $K'\Subset\operatorname{int}\Omega$
+(by extension and mollification). Distributional convergence already
+proved applies to each of these finitely many smooth tests. The uniform
+mass bound in part (iii) controls both approximation errors and the
+replacement of an arbitrary $\phi\in\mathcal F_K$ by its net point.
+Taking first $h\to0$ and then $\epsilon\to0$ proves convergence in
+$\KR(K)$, componentwise. This argument is local; it makes no claim
+about mass that may approach the boundary of $\Omega$.
 
 \emph{(iii).} For the upper bound, the gradient of the linear
 interpolant satisfies, on each simplex $\tau$ and for every
@@ -3321,7 +3344,8 @@ under weak convergence \citep{billingsley1999}, so
 $\liminf_h \|\mu_h\|_{\TV} \ge \|\mu\|_{\TV}$. That convergence of
 the total variation itself fails in general is the content of
 Remark~\ref{rem:tvcounter} (exact ratios $3 - 1/n$ and $1.4 - 1/n$;
-generic smooth maps $3.6$--$4.4$, including convex data). In the
+the finite BT6 single-function aligned/jittered range is recorded
+there). In the
 one-signed regime along a one-dimensional family the telescoping
 identity restores it: for convex $u \in C^{2}$ on $[a,b]$ with mesh
 $a = t_0 < \dots < t_N = b$, the interpolant $u_h$ is convex, its

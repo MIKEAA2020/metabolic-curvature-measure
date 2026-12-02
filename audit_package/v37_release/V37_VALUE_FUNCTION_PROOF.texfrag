@@ -1,0 +1,82 @@
+\subsection{Proof of Proposition~\ref{prop:alex}}
+
+Write the primal as $\max\{c^\top v : Sv = 0,\ \ell(\theta) \le v
+\le u(\theta)\}$ with $\ell, u$ affine in $\theta$. Its dual is
+\[
+\min\ \bigl\{u(\theta)^\top w^{+} - \ell(\theta)^\top w^{-}
+\;:\; S^\top y + w^{+} - w^{-} = c,\; w^{\pm} \ge 0\bigr\},
+\]
+with $y$ free. Because $y$ may have lineality, it is not valid to
+assert that the full dual feasible polyhedron has vertices. Project
+onto the nonnegative bound multipliers:
+\[
+P_c=\{(w^+,w^-)\in\mathbb R_+^{2n}:\exists y\in\mathbb R^m,
+S^\top y+w^+-w^-=c\}.
+\]
+This projection of a polyhedron is a polyhedron and is pointed because
+it lies in the nonnegative orthant. It is independent of $\theta$;
+its defining equality retains the objective vector $c$. Under the
+stated primal feasibility and boundedness hypotheses, strong duality
+identifies $\Phi(\theta)$ with the minimum of
+$u(\theta)^\top w^+-\ell(\theta)^\top w^-$ over $P_c$. A finite
+linear program with a finite optimum on a nonempty pointed polyhedron
+attains an optimum at a vertex. Since $P_c$ has finitely many vertices,
+$\Phi$ is the pointwise minimum of finitely many affine functions of
+$\theta$, hence is concave, continuous, and piecewise affine (see also
+\citep{rockafellar1970, borrelli2003}).
+
+Since $\Phi$ is concave piecewise affine, $-\Phi$ is convex piecewise
+affine, and for every continuous piecewise-affine function the
+distributional second derivative is the finite signed facet measure
+computed in the proof of Proposition~\ref{prop:twolayer} below; each
+facet density of $D^{2}(-\Phi)$ is positive semidefinite because
+$-\Phi$ is convex --- the jump of the gradient across a facet of a
+continuous convex piecewise-affine function is purely normal,
+$[\nabla(-\Phi)]_{F} = \alpha_F\, n_F$ with $\alpha_F \ge 0$ by
+monotonicity of the subdifferential. This is the piecewise-affine
+instance of the Alexandrov Hessian measure of a convex function
+\citep{alexandrov1939}; in particular $D^{2}(-\Phi)$ is a finite
+symmetric positive-semidefinite matrix-valued Radon measure. As a
+measure it is a function of $\Phi$ alone, and $\Phi$ is a function
+of the LP data $(c, S, \ell, u)$ alone: no optimal-flux selection
+rule enters either object. Every measurable selection $v^{*}$ of
+optima reproduces the same $\Phi = c^{\top}v^{*}$, so
+$D^{2}(-\Phi)$ is selection-invariant; the selection acts only on
+the flux layer $D^{2}v^{*}$, whose mass moves by ten orders of
+magnitude between two lexicographic tie-breaks while the value
+layer stays exactly invariant (the controlled follower-variable
+experiment, \S\ref{sec:m1}).
+
+For the GPR structure, recall that under multiplicative activity
+scaling the capacity of a GPR-constrained reaction is built from
+gene activities by $\min$ (AND) and $\max$ (OR) nodes.
+\emph{AND-only rules:} the capacity $\min_{k} a_{k}(\theta)\,u_{j}$
+is the conjunction of the affine inequalities
+$v_{j} \le a_{k}(\theta)\,u_{j}$, one per participating gene, so the
+feasible set remains a polyhedron with $\theta$ entering only
+through affine right-hand sides, and the concavity argument above
+applies verbatim (AND-only subnetworks retain concavity).
+\emph{Exchange-bound families:} the bounds are affine in $\theta$ by
+assumption; the same argument applies. \emph{Single-gene axes:}
+hold all activities at the reference level and vary one gene. AND
+gates fall under the previous case. For an OR gate with further
+genes held at reference activity, the branch
+$\max(a_{g}(t),1)\,u_{j}$ is dominated by the constant reference
+branch for $a_{g}(t) \le 1$ --- the knockdown direction of the
+empirical trajectories --- so the bound is constant; if the varying
+gene is the gate's only member, the bound is affine. Either way the
+axis restriction is a parametric LP with affine or constant bounds,
+hence concave. \emph{Failure under OR:} an OR gate with two genes,
+capacity $\max(\theta_{1}, \theta_{2})$, all else unbounded, gives
+$\Phi(\theta_{1},\theta_{2}) = \max(\theta_{1},\theta_{2})$, which
+is convex and concave only if affine: at $\theta_{A} = (1,0)$ and
+$\theta_{B} = (0,1)$ the midpoint $(\tfrac12,\tfrac12)$ violates
+concavity by exactly $\tfrac12$ (the canonical measured violation;
+the random off-diagonal two-gene probe violates by $0.548$).
+\emph{OR-containing rules:} the value function is the maximum of
+finitely many concave piecewise-affine functions, one per branch
+selection, hence continuous piecewise affine, and it carries the
+signed crease measure of Proposition~\ref{prop:semiconvex}; only the
+Monge--Amp\`ere layer (Propositions~\ref{prop:twolayer}
+and~\ref{prop:dualface}) requires the concave class. \qed
+

@@ -36,10 +36,14 @@
 - Current source passed `verify_v37_structure.py`, `verify_v37_build_inputs.py` (8 inputs resolved), `verify_v37_targeted_claims.py` (20/20; not the 372-check suite), and Python byte-compilation.
 - Three LaTeX passes succeeded using the temporary microtype-expansion workaround. Current PDF: 47 pages, A4; final log has no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
 - Step 1C strengthens the angle-defect result to the signed Cheeger–Müller–Schrader convergence theorem for uniformly fat secant approximations, with interior/boundary scope explicit; the unsupported 13-probe machine-verification statement was removed. The pinned patch reproduces the intermediate source byte-for-byte.
-- Step 1D narrows raw strong-L1 reconstruction to the verified uniform right-triangle/facet assignment on compact interior sets, requires quadratic consistency for other periodic patterns, and corrects the localized TV bound to use assignment preimages. A pinned patch reproduces the current source byte-for-byte.
-- Latest build: three passes, 46 pages A4; no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
-- Current PDF SHA-256: `c7559f6f45cd62a42478f6b1868084757516cab300f82d86839595e840fb1c62`.
-- Current source SHA-256: `1d9ec3bc4e93fa3e341c9c0d47479fcd48c9cffe8036866b26a6bb225728b84a`.
+- Step 1D narrows raw strong-L1 reconstruction to the verified uniform right-triangle/facet assignment on compact interior sets, requires quadratic consistency for other periodic patterns, and corrects the localized TV bound to use assignment preimages. A pinned patch reproduces the intermediate source byte-for-byte.
+- The KR conclusion is now local to compact interior supports, with the finite-net/mollification extension proof and no unstated boundary tightness. The discrete finite-difference identity specifies endpoint-complete events or ghost samples, resolved events, affine intervals, and nonoverlapping stencils.
+- Latest build: three passes, 47 pages A4; no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
+- Earlier Step G PDF/source hashes above were superseded by later BT6/value-proof edits and are not current.
+- **Current as of the 66-pair-count clarification:** source SHA-256 `2983df920d7707bacf8f02a6f64c80bdeb87f530cd65bc6785933ae475c7df67`; PDF SHA-256 `4b851209609d6b722a04d76fd6460adb547eafd8a8e89874fbf3627cc18ff685`. Details are in `V37_LATEST_VALIDATION_LOG.txt`.
+- The 66-pair concern was adjudicated from pinned raw M3 rows: 66 refers to the order-rule test; footprint-overlap/order uses 160 pairs and reproduces the reported rho/p. See `V37_66_PAIR_COUNT_ADJUDICATION.txt` and the added inputs in the multiplicity snapshot.
+- The 16-triangle witness and raw-BiGG/GLPK cross-backend checks were freshly rerun. Selected outputs agree within 1e-6, but stage-3 active-bound masks differ, so numerical solver/operational active-set equivalence is not established.
+- Ordered patch replay from the pinned upstream manuscript plus the n=160 clarification patch reproduces the current source byte-for-byte. No push was performed after these local updates; the v37-specific 372-check suite, full empirical re-adjudication, and frozen-release gate remain open.
 
 ## Still open before release
 

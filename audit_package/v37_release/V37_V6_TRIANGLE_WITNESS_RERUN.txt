@@ -1,0 +1,13 @@
+Independent V6 16-triangle witness rerun
+
+Command: python /home/user/verify_v6_glc_o2_lshaped_global_certificate_v26.py
+Outcome: PASS on 16 triangles / 18 unique vertices.
+
+Verified: fixed domain definition; exact rectangle tiling; path-segment coverage; all eight corner triangles; reconstructed LP bounds (maximum error 0); global affine-map agreement; all regions. Worst residuals: bound 0; row 3.852473895449293e-13; stationarity 1.716848885280342e-11; primal-dual gap 7.692051440244541e-10; maximum cross-complementarity 4.547473508864641e-10. Minimum stage-3 Gram/LU pivot 1.4344517165554939e-05. Maximum pairwise triangle K L1 difference 1.9563494256597535e-11; common affine-plane vertex-flux error 5.604766650790793e-12.
+
+This is an independent witness audit using the locked LPEngine/model assembly, not an independently reimplemented model builder. Floating numerical checks only; not exact global verification.
+
+Verifier SHA-256: 8cfb6a0c03b9d8c0a33f51b8f639d3bbc3397971f42083dcccb8cb08b42773f7
+Certificate SHA-256: 8607ae7900f7bf40475e1361b39f48225766f2e2389a65bac797c57fe6e0259e
+Witness archive SHA-256: 77dadc69a19873b0486af07984ecf3c4390144030faac3b6a89dd92ec7c4aa3d
+Full raw output: /home/user/v37_glc_o2_lshaped_independent_rerun.log

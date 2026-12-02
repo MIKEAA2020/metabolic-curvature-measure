@@ -1,0 +1,6 @@
+[BT-6 aligned] TV ratio 3.734; weak 1.52e-04 (rate 2.00); L1rec 8.42e-03 (rate 0.99); KR 5.38e-03
+[BT-6 jittered_0.22h] TV ratio 4.391; weak 1.73e-04 (rate 1.99); L1rec 2.91e-01 (rate 0.06); KR 5.08e-03
+PASS: rerun matches archived BT6 entrywise-TV ratios (10/10 rows)
+aligned: n=16..256, ratios=3.622230..3.733814; n=256=3.733814
+jittered_0.22h: n=16..256, ratios=4.191345..4.391414; n=256=4.391414
+norm=entrywise matrix-atom L1; denominator=1201x1201 grid quadrature for integral of entrywise |D2u|

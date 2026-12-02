@@ -1,0 +1,19 @@
+V37 D1 / PAIR-COUNT ADJUDICATION
+
+Question: Is rho=0.07, p=0.3755 inconsistent with n=66?
+
+Finding: No. The n=66 count refers to a different statistic: the order-rule Spearman test between P and A among eligible asymmetric genotype pairs. It gives rho=0.44168358149723885, p=0.00020518226027803533, and the sign comparison is 59/66 (binomial p=2.3834933267526115e-11).
+
+The disputed footprint-overlap versus order-asymmetry test is computed from all rows of m3_path.csv merged to m3_pairs.csv on (g1,g2), with J_dR missing values filled by zero in the pinned script. The join has 160 rows and all 160 J_dR values are nonmissing, so zero-fill has no effect. scipy.stats.spearmanr (average ranks for ties) gives:
+  chi versus J_dR: rho=0.070529508914651, p=0.37548559171476326
+  abs(h_loop_asym) versus J_dR: same rho and p
+The pinned v17 output JSON reports the rounded p=0.3754855917147635. Small final-digit differences are attributable to floating/library execution; rounded reported value 0.3755 is reproduced. The three-member BH family retains q=0.375485591715 for this third-ranked comparison.
+
+Pinned repository source commit: c796b8907a00f36f4e951e5ce749a48ad583b92a
+Files and SHA-256:
+  multiplicity_inputs/m1_m3/m3_path.csv  d95025c700ca0bbc9b922f2f733e717d074f7c16e3f12cc2b1eee9acaa26c3aa
+  multiplicity_inputs/m1_m3/m3_pairs.csv  498b9df30619023961a1136ddc8391f0f97e82d96d8a5511b522841fa7cc984f
+  multiplicity_inputs/v17_insight_substantiation.py  b1ec20d219f24baf2c50ceac411276ecd70df1c807d16fbc1b87c10c1e47c166
+  multiplicity_inputs/v17_insight_substantiation.json  24ea203afa7ef44a8f038105c28f04db54143419951cfb1a2a7895acf7ce7456
+
+Manuscript now identifies the 160-pair denominator explicitly. This resolves the apparent mismatch; it does not add a new inferential result. The comparison remains exploratory and its 3-test BH family remains as reported.

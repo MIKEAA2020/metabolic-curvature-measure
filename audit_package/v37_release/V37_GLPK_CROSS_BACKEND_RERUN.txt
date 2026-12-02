@@ -1,0 +1,12 @@
+Independent GLPK/HiGHS V6 cross-backend rerun
+
+Command: python /home/user/independent_glpk_lshaped_check_v26.py
+Outcome: cross_backend_match_at_1e-6 = true at all 18 vertices; 54 stage solves.
+
+Raw BiGG assembly with GLPK 5.0 (no COBRApy/LPEngine imports) was compared to the existing HiGHS results. Stage-1 growth values, stage-2 pFBA values, stage-3 tie-break objectives and selected stage-3 fluxes meet the stated 1e-6 criterion. Stage-1/2 flux representatives are not treated as matching criteria because their optimal faces can be nonunique. Maximum differences: stage-1 flux representative 1000.0000000000002; stage-2 flux representative 5.0; stage-3 flux 5.73265346304197e-09; stage-1 mu 6.704950483715777e-11; stage-2 s2 5.063040475761227e-08; stage-3 objective 2.2095250074016803e-08.
+
+Important caveat: stage-3 active-bound masks differ across backends for every reported triangle; the aggregated flag is all_triangle_active_bound_masks_match = false. Thus the witness checks support selected-output agreement for these quantities/points only. They do not establish operational active-set equivalence, exact solver-output equivalence, or a domain-wide numerical-solver equivalence theorem. Degeneracy/alternate optimal bases remain a plausible explanation; the active-set disagreement is not papered over.
+
+Verifier SHA-256: 5376081a224a380dee044fda0c0e02834db301a288c37637f62fc385c8da1ce9
+Cross-check JSON SHA-256: 41cd2db0bd0c18e528f1c7691851a3cf092e305c79bc00b4a42e4eef50c3d5dc
+Full raw output: /home/user/v37_glpk_lshaped_crosscheck.log
