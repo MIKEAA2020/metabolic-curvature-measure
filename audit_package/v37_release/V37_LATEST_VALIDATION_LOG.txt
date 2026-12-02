@@ -23,3 +23,6 @@ Status: manuscript remains a draft and no final archival deposit is claimed. Out
 
 Proof-completeness/content-preservation pass (2026-12-01 local): all 15 theorem-like environments are mapped to full in-article/appendix proofs or citations for standard textbook results; proof audit and source-level pre-pruning comparison are documented in the two V37 audit markdown files.
 Build: three pdflatex passes; final PDF is 47 A4 pages. The temporary build copy used \microtypesetup{expansion=false}; the manuscript source is unchanged by that workaround. Final pass had no warnings, unresolved references/citations, box warnings, or errors. This is not a v37-wide numerical-suite pass and does not change the working-package/not-final-release status.
+
+
+Additional V37 support files staged (2026-12-01 local): reaction_D2_event_ledger_8x.csv and its README are now included in the working package; they distinguish 440 distinct reactions from 1,760 reaction-by-event entries. The ledger inputs/witness files are already retained in the repository workspace tree. The GLPK/HiGHS caveat patch script is also retained. These additions are not a final archival release.
