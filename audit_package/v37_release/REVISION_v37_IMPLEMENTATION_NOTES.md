@@ -35,10 +35,11 @@
 - Step 1B proof added: Hoffman’s bound yields Hausdorff continuity of fixed-matrix feasible fibers under continuous right-hand sides; induction covers exact optimal-face equalities and continuous piecewise-affine tolerance bands; uniqueness of the final exact optimizer gives selector continuity. The parameter-dependent-objective discontinuity example is now explicitly outside the proposition. Finite solver tolerances remain a separate numerical-equivalence caveat. A guarded patch script reproduces this manuscript edit from the pinned pre-Step-1B source.
 - Current source passed `verify_v37_structure.py`, `verify_v37_build_inputs.py` (8 inputs resolved), `verify_v37_targeted_claims.py` (20/20; not the 372-check suite), and Python byte-compilation.
 - Three LaTeX passes succeeded using the temporary microtype-expansion workaround. Current PDF: 47 pages, A4; final log has no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
-- Step 1C strengthens the angle-defect result to the signed Cheeger–Müller–Schrader convergence theorem for uniformly fat secant approximations, with interior/boundary scope explicit; the unsupported 13-probe machine-verification statement was removed. The patch is pinned and reproduces the source byte-for-byte.
+- Step 1C strengthens the angle-defect result to the signed Cheeger–Müller–Schrader convergence theorem for uniformly fat secant approximations, with interior/boundary scope explicit; the unsupported 13-probe machine-verification statement was removed. The pinned patch reproduces the intermediate source byte-for-byte.
+- Step 1D narrows raw strong-L1 reconstruction to the verified uniform right-triangle/facet assignment on compact interior sets, requires quadratic consistency for other periodic patterns, and corrects the localized TV bound to use assignment preimages. A pinned patch reproduces the current source byte-for-byte.
 - Latest build: three passes, 46 pages A4; no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
-- Current PDF SHA-256: `e13a3f001485a9ecba16c5edcefeeb60e6d6f47079a540ee70f765d2b081df0f`.
-- Current source SHA-256: `61480c2909de70695c001a87f9d4f9eaa9e37e0e4f28d0a6d0c24c7e6200e5d3`.
+- Current PDF SHA-256: `c7559f6f45cd62a42478f6b1868084757516cab300f82d86839595e840fb1c62`.
+- Current source SHA-256: `1d9ec3bc4e93fa3e341c9c0d47479fcd48c9cffe8036866b26a6bb225728b84a`.
 
 ## Still open before release
 

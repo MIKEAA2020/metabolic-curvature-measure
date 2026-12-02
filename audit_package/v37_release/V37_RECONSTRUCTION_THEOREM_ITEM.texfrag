@@ -1,0 +1,14 @@
+\item \textbf{(No-mass-loss on the verified pattern: local $L^1$ reconstruction.)}
+      On the uniform right-triangle lattice in $p=2$, with the exact
+      facet-to-cell assignment specified in the proof, average the
+      discrete jump atoms over the square cells to form
+      $\rho_h(C)=|C|^{-1}\sum_{F\to C}A_F$. For every
+      $K\Subset\Omega$ and $u\in C^3$, this reconstruction converges
+      strongly to $D^2u$ in $L^1(K)$ at rate $O(h)$; in particular
+      $\|\rho_h\|_{L^1(K)}\to\|D^2u\|_{L^1(K)}$. No raw $L^1$
+      reconstruction claim is made for other periodic patterns unless
+      they satisfy the quadratic-consistency identity
+      $S_C(q_H)=|C|H$ for every symmetric $H$ and the stated
+      shape/remainder conditions. On unstructured complexes the
+      unweighted three-facet patch is not generally the dual cell; a
+      separate discrete-duality (dual-diamond) reconstruction is needed.

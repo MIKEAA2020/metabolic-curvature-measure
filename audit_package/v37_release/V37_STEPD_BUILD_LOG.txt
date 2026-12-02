@@ -1,0 +1,9 @@
+Step 1D reconstruction-scope and local-TV build
+
+Pinned pre-Step-D source SHA-256: 61480c2909de70695c001a87f9d4f9eaa9e37e0e4f28d0a6d0c24c7e6200e5d3
+Reproduction script: implement_v37_reconstruction_scope_patch.py; input fragments: V37_RECONSTRUCTION_THEOREM_ITEM.texfrag, V37_LOCALIZED_RECONSTRUCTION.texfrag, V37_RECONSTRUCTION_PROOF.texfrag. The script was tested against the pinned pre-Step-D source and reproduced the current manuscript byte-for-byte.
+Current source SHA-256: 1d9ec3bc4e93fa3e341c9c0d47479fcd48c9cffe8036866b26a6bb225728b84a
+PDF SHA-256: c7559f6f45cd62a42478f6b1868084757516cab300f82d86839595e840fb1c62
+Build: 3 pdflatex passes, using a temporary copy with microtype expansion disabled. Result: 46 pages, A4. Final log has no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
+
+Content disposition: the strong-L1 raw reconstruction result is restricted to the proved uniform right-triangle lattice, exact facet assignment, and compact interior regime. Other periodic patterns require quadratic consistency; general meshes require corrected dual-diamond reconstruction. Local TV contraction uses assignment preimages; global TV contraction and total mass preservation remain. The 372-check suite has not been run.

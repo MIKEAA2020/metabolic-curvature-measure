@@ -2692,16 +2692,20 @@ Let $\mu_h = D^2 u_h$ and $\mu = D^2u \dvol$. Then:
       This covers one-dimensional restrictions of the parametric-LP value
       function. No corresponding total-variation claim is made for the
       vector-valued selected flux map or the aggregated score $\kmu$.
-\item \textbf{(No-mass-loss, correct form: $L^1$ reconstruction.)}
-      If the discrete jump atoms are averaged over local dual grid
-      cells, the resulting reconstructed piecewise-constant density
-      $\rho_h(\mathrm{cell}) = |\mathrm{cell}|^{-1} \sum_{F \to
-      \mathrm{cell}} A_F$ converges to $D^2 u$ \emph{strongly in $L^1$}
-      with rate $O(h)$ for $u \in C^3$; consequently
-      $\|\rho_h\|_{L^1} \to \|\mu\|_{\TV}$. This holds on structured
-      complexes; on unstructured complexes the
-      unweighted three-facet patch is not the dual cell, and the general
-      statement requires the discrete-duality (dual-diamond) pairing.
+\item \textbf{(No-mass-loss on the verified pattern: local $L^1$ reconstruction.)}
+      On the uniform right-triangle lattice in $p=2$, with the exact
+      facet-to-cell assignment specified in the proof, average the
+      discrete jump atoms over the square cells to form
+      $\rho_h(C)=|C|^{-1}\sum_{F\to C}A_F$. For every
+      $K\Subset\Omega$ and $u\in C^3$, this reconstruction converges
+      strongly to $D^2u$ in $L^1(K)$ at rate $O(h)$; in particular
+      $\|\rho_h\|_{L^1(K)}\to\|D^2u\|_{L^1(K)}$. No raw $L^1$
+      reconstruction claim is made for other periodic patterns unless
+      they satisfy the quadratic-consistency identity
+      $S_C(q_H)=|C|H$ for every symmetric $H$ and the stated
+      shape/remainder conditions. On unstructured complexes the
+      unweighted three-facet patch is not generally the dual cell; a
+      separate discrete-duality (dual-diamond) reconstruction is needed.
 \item \textbf{(Resolution window; quantitative interior estimate.)}
       Let $\varphi$ be a nonnegative, compactly supported, unit-mass
       mollifier and $\varphi_\sigma(x)=\sigma^{-p}\varphi(x/\sigma)$.
@@ -2743,7 +2747,7 @@ $H = \left(\begin{smallmatrix} a & b\\ b & c\end{smallmatrix}\right)$, the
 per-cell atoms are $A_{\mathrm{diag}} = b h^2 \mathbf{1}\mathbf{1}^\top$,
 $A_{\mathrm{vert}} = (a-b) h^2\, e_x \otimes e_x$,
 $A_{\mathrm{horiz}} = (c-b) h^2\, e_y \otimes e_y$; their \emph{sum} is
-exactly $h^2 H$ (machine-verified to $0.0$), while the entrywise total
+exactly $h^2 H$ by direct algebra, while the entrywise total
 variation per cell is $|a-b| + |c-b| + 4|b|$ against the target
 $|a| + |c| + 2|b|$. These jumps sum algebraically to the correct net
 curvature, but their absolute magnitudes add up with extra geometric
@@ -2915,13 +2919,15 @@ support lies in $K\Subset\Omega$,
 \[
 \bigl|\langle\widehat\mu_h-\mu_h,\psi\rangle\bigr|
 \le (c_0+c_1)h\,\operatorname{Lip}(\psi)
-\,\|\mu_h\|_{\mathrm{TV}}(K_{(2c_0+c_1)h}),
+\,\|\mu_h\|_{\mathrm{TV}}(K_{(2c_0+c_1)h}).
 \]
 The constant depends only on the fixed matrix norm. Let
 $K_r=\{x:\operatorname{dist}(x,K)\le r\}.$
 
-Moreover, $\|\widehat\mu_h\|_{\mathrm{TV}}\le
-\|\mu_h\|_{\mathrm{TV}}$ on unions of cells. In particular, if
+Moreover, for any union $E$ of reconstruction cells,
+$\|\widehat\mu_h\|_{\mathrm{TV}}(E)\le
+\|\mu_h\|_{\mathrm{TV}}(\pi_h^{-1}(E))$. In particular, the global
+total variation is nonincreasing under the reconstruction. If
 $\|\mu_h\|_{\mathrm{TV}}$ is locally uniformly bounded, then
 $\widehat\mu_h-\mu_h\to0$ locally in the bounded-Lipschitz (flat-dual)
 metric at rate $O(h)$. Each reconstructed cell has mass $A_C$ by
@@ -2941,10 +2947,11 @@ $\operatorname{dist}(x,C)+\operatorname{diam}(C)\le(c_0+c_1)h$
 of $x$. The Lipschitz bound therefore controls the integrand by
 $(c_0+c_1)h\operatorname{Lip}(\psi)$. Only points within an additional
 cell diameter of $\operatorname{supp}\psi$ contribute, giving the
-stated local total-variation bound. Also,
-$\|\widehat\mu_h\|_{\mathrm{TV}}=\sum_C\|A_C\|
-\le\sum_C|\mu_h|(\pi_h^{-1}(C))=\|\mu_h\|_{\mathrm{TV}}$
-on any union of assigned cells. By construction,
+stated local total-variation bound. Also, for a union $E$ of cells,
+$\|\widehat\mu_h\|_{\mathrm{TV}}(E)=\sum_{C\subset E}\|A_C\|
+\le\sum_{C\subset E}|\mu_h|(\pi_h^{-1}(C))
+=\|\mu_h\|_{\mathrm{TV}}(\pi_h^{-1}(E))$. Taking all cells gives
+global total-variation contraction. By construction,
 $\widehat\mu_h(C)=A_C$; summing over all cells gives exact global mass
 preservation whenever the total measure is finite. \qedhere
 \end{proof}
@@ -3478,10 +3485,12 @@ Assumption~\ref{ass:lex} beyond $\mathcal D$ remain conditional.
 
 \subsection{Proof of Theorem~\ref{thm:Bprime}(iv)}
 
-\emph{Structured complexes.} Fix a translation-invariant complex
-with period $h$: each cell $C$ carries a fixed simplex pattern, and
-the assignment $F \to C$ of skeleton facets to cells is
-translation-equivariant. Write $S_C(u) = \sum_{F \to C} A_F$ for the
+\emph{Verified right-triangle pattern.} Fix the uniform square-grid
+triangulation of an interior region, split every square by the same
+diagonal, and assign each diagonal facet to its square, each vertical
+facet to the square on its left, and each horizontal facet to the
+square below. Restrict to cells whose assigned stencil lies inside
+$\Omega$. Write $S_C(u) = \sum_{F \to C} A_F$ for the
 per-cell signed facet sum and $\rho_h(C) = |C|^{-1}S_C(u)$ for the
 reconstructed density. Two properties drive the argument.
 
@@ -3492,8 +3501,8 @@ exact and no jumps arise. For the quadratic $q_H(x) = \tfrac12
 x^{\top}Hx$, scaling homogeneity of the construction (atoms have the
 form $[\nabla q]\,|F| \sim h \cdot h^{p-1}$) gives $S_C(q_H) = c(P)\,
 h^{p} H$ with a dimensionless constant $c(P)$ depending only on the
-cell pattern. For the structured right-triangle lattice,
-$c(P)\,h^{p} = |C|$: the per-cell atoms
+cell pattern. For this exact right-triangle lattice,
+$c(P)\,h^{2} = |C|$: the per-cell atoms
 $A_{\mathrm{diag}}, A_{\mathrm{vert}}, A_{\mathrm{horiz}}$ of
 Remark~\ref{rem:tvcounter} sum \emph{exactly} to $h^{2}H$ for the
 interpolant of $u = \tfrac12 x^{\top}Hx$ (machine-verified to
@@ -3517,24 +3526,12 @@ Ch^{p+1}|u|_{C^{3}}$.
 \rho_h(C) = |C|^{-1}\bigl(S_C(q) + S_C(u-q)\bigr) = D^{2}u(x_C) +
 O(h|u|_{C^{3}}),
 \]
-using $D^{2}q = D^{2}u(x_C)$ and $|C| \sim h^{p}$. Summing over
-cells,
-\[
-\begin{split}
-\|\rho_h - D^{2}u\|_{L^{1}}
-&= \sum_{C} \int_{C} \bigl|\rho_h(C) - D^{2}u(x)\bigr| \dvol\\
-&\le \sum_{C} |C| \Bigl(Ch|u|_{C^{3}} + \sup_{x \in C}
-\bigl|D^{2}u(x) - D^{2}u(x_C)\bigr|\Bigr)
-\le 2Ch|\Omega|\,|u|_{C^{3}},
-\end{split}
-\]
-the second term using $\sup_{x \in C}|D^{2}u(x) - D^{2}u(x_C)| \le
-h\,|u|_{C^{3}}$. This is strong $L^{1}$ convergence at rate $O(h)$
-for $u \in C^{3}$, and consequently
-$\bigl|\|\rho_h\|_{L^{1}} - \|D^{2}u\|_{L^{1}}\bigr| \le
-\|\rho_h - D^{2}u\|_{L^{1}} \to 0$ with $\|D^{2}u\|_{L^{1}} =
-\|\mu\|_{\TV}$: the no-mass-loss statement in its correct,
-cell-averaged form.
+using $D^{2}q = D^{2}u(x_C)$ and $|C| \sim h^{p}$. For any compact $K\Subset\Omega$, sum over cells intersecting $K$;
+for small $h$ their assigned stencils lie inside $\Omega$. The same
+estimate, with the sum of cell volumes bounded by $|K_{c h}|$, for a fixed geometric constant $c$, gives
+$\|\rho_h-D^{2}u\|_{L^{1}(K)}\le C_K h\|u\|_{C^{3}}$.
+Thus the asserted local $L^{1}$ convergence and local convergence of
+total variation follow. No global boundary-cell estimate is claimed.
 
 \emph{Unstructured complexes.} The unweighted three-facet patch of an
 arbitrary cell is not the discrete-duality cell: the correct pairing
@@ -3542,9 +3539,11 @@ weights each skeleton facet by its covolume (dual cell) in the
 normal direction, which is the framework in which the
 translation-covariance argument above is replaced by the
 discrete-duality (dual-diamond) identities
-\citep{cheeger1984}. The theorem therefore asserts the structured
-case, proved above, and records the pairing required for the general
-statement. \qed
+\citep{cheeger1984}. The theorem therefore asserts only the stated uniform right-triangle
+pattern. A different periodic pattern can be covered by the same Taylor
+argument only after verifying quadratic consistency
+$S_C(q_H)=|C|H$ for every symmetric $H$; for general meshes a corrected
+dual-diamond reconstruction is required. \qed
 
 \section*{Data, Software, and Code Availability}
 The inherited scripts and result artifacts are available in the

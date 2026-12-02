@@ -10,6 +10,8 @@ The revised manuscript now proves continuity of the ideal exact fixed-matrix lex
 
 The signed angle-defect result now invokes Cheeger–Müller–Schrader's curvature-measure convergence theorem for uniformly fat Euclidean secant approximations, with interior-test/boundary scope stated. The unsupported 13-probe numerical illustration has been removed. Reproduction patch, proof fragments, and build record are in `implement_v37_signed_seclaw_patch.py`, `V37_SECLAW_*.texfrag`, and `V37_STEP1C_BUILD_LOG.txt`.
 
+The reconstruction result is now deliberately narrower: raw strong-L1 convergence is asserted only for the proved uniform right-triangle lattice, exact facet assignment, and compact interior subsets. The localized total-variation inequality compares each union of cells with its assignment preimage. Other meshes require verified quadratic consistency or a corrected dual-diamond construction. Reproduction script and log: `implement_v37_reconstruction_scope_patch.py` and `V37_STEPD_BUILD_LOG.txt`.
+
 ## Verification boundary
 
 - Structural, build-input, and 20 targeted checks passed; see `V37_PASS_LOG.txt` and `V37_TARGETED_AUDIT_LOG.txt`.

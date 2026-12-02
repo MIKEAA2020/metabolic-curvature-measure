@@ -71,3 +71,5 @@ Output: journal_manuscript_v37_audit_implemented.tex
 65. prove fixed-matrix Hoffman continuity induction for exact three-stage LP with fixed objectives, continuous PWA right-hand sides, and declared tolerance bands; mark parameter-dependent-objective discontinuity example out of scope
 66. replace separate continuity/boundary-matching hypothesis for the ideal selector; preserve conditional caveat for finite-tolerance solver output; pinned patch script reproduces manuscript source byte-for-byte
 67. state signed angle-defect convergence with the CMS theorem's uniformly fat secant-approximation hypotheses and explicit interior scope; remove unsupported 13-probe machine-verification claim; reproduce source byte-for-byte from pinned input
+68. narrow raw strong-L1 reconstruction to the exact uniform right-triangle/three-facet assignment on compact interior subsets; require quadratic consistency for other periodic patterns
+69. correct localized reconstruction TV contraction to the assignment preimage of cell unions; verify patch reproduction from pinned pre-Step-D source

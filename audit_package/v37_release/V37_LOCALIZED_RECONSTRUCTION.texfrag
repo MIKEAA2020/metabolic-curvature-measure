@@ -1,0 +1,56 @@
+\begin{proposition}[Localized cell reconstruction is weakly consistent]
+\label{prop:localized-reconstruction}
+Let $\mu_h$ be a locally finite matrix-valued Radon measure on
+$\Omega\subset\RR^p$. Let $\mathcal P_h$ be a measurable partition
+into cells $C$ of positive volume with $\operatorname{diam}(C)\le c_0h$.
+Suppose a measurable assignment $\pi_h$ sends $|\mu_h|$-almost every
+point $x$ to a cell $C=\pi_h(x)$ with
+$\operatorname{dist}(x,C)\le c_1h$. Define the cell mass, density, and
+reconstructed measure by
+\[
+A_C=\mu_h(\pi_h^{-1}(C)),\qquad
+\rho_h|_C=\frac{A_C}{|C|},\qquad
+\widehat\mu_h=\rho_h\,d\theta.
+\]
+For every compactly supported Lipschitz test function $\psi$ whose
+support lies in $K\Subset\Omega$,
+\[
+\bigl|\langle\widehat\mu_h-\mu_h,\psi\rangle\bigr|
+\le (c_0+c_1)h\,\operatorname{Lip}(\psi)
+\,\|\mu_h\|_{\mathrm{TV}}(K_{(2c_0+c_1)h}).
+\]
+The constant depends only on the fixed matrix norm. Let
+$K_r=\{x:\operatorname{dist}(x,K)\le r\}.$
+
+Moreover, for any union $E$ of reconstruction cells,
+$\|\widehat\mu_h\|_{\mathrm{TV}}(E)\le
+\|\mu_h\|_{\mathrm{TV}}(\pi_h^{-1}(E))$. In particular, the global
+total variation is nonincreasing under the reconstruction. If
+$\|\mu_h\|_{\mathrm{TV}}$ is locally uniformly bounded, then
+$\widehat\mu_h-\mu_h\to0$ locally in the bounded-Lipschitz (flat-dual)
+metric at rate $O(h)$. Each reconstructed cell has mass $A_C$ by
+construction; if $\mu_h$ has finite total mass, summing over all cells
+preserves its global total matrix mass.
+\end{proposition}
+
+\begin{proof}[Proof]
+For each cell let $\bar\psi_C=|C|^{-1}\int_C\psi(y)\,dy$. By the
+definition of $A_C$,
+\[
+\langle\widehat\mu_h-\mu_h,\psi\rangle
+=\int\bigl(\bar\psi_{\pi_h(x)}-\psi(x)\bigr)\,d\mu_h(x).
+\]
+If $\pi_h(x)=C$, then every $y\in C$ is within
+$\operatorname{dist}(x,C)+\operatorname{diam}(C)\le(c_0+c_1)h$
+of $x$. The Lipschitz bound therefore controls the integrand by
+$(c_0+c_1)h\operatorname{Lip}(\psi)$. Only points within an additional
+cell diameter of $\operatorname{supp}\psi$ contribute, giving the
+stated local total-variation bound. Also, for a union $E$ of cells,
+$\|\widehat\mu_h\|_{\mathrm{TV}}(E)=\sum_{C\subset E}\|A_C\|
+\le\sum_{C\subset E}|\mu_h|(\pi_h^{-1}(C))
+=\|\mu_h\|_{\mathrm{TV}}(\pi_h^{-1}(E))$. Taking all cells gives
+global total-variation contraction. By construction,
+$\widehat\mu_h(C)=A_C$; summing over all cells gives exact global mass
+preservation whenever the total measure is finite. \qedhere
+\end{proof}
+

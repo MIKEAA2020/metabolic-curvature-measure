@@ -1,0 +1,62 @@
+\subsection{Proof of Theorem~\ref{thm:Bprime}(iv)}
+
+\emph{Verified right-triangle pattern.} Fix the uniform square-grid
+triangulation of an interior region, split every square by the same
+diagonal, and assign each diagonal facet to its square, each vertical
+facet to the square on its left, and each horizontal facet to the
+square below. Restrict to cells whose assigned stencil lies inside
+$\Omega$. Write $S_C(u) = \sum_{F \to C} A_F$ for the
+per-cell signed facet sum and $\rho_h(C) = |C|^{-1}S_C(u)$ for the
+reconstructed density. Two properties drive the argument.
+
+\emph{(a) Quadratic exactness.} The map $u \mapsto S_C(u)$ is
+linear, since interpolation is linear in the data; and $S_C$ kills
+affine functions, since the interpolant of an affine function is
+exact and no jumps arise. For the quadratic $q_H(x) = \tfrac12
+x^{\top}Hx$, scaling homogeneity of the construction (atoms have the
+form $[\nabla q]\,|F| \sim h \cdot h^{p-1}$) gives $S_C(q_H) = c(P)\,
+h^{p} H$ with a dimensionless constant $c(P)$ depending only on the
+cell pattern. For this exact right-triangle lattice,
+$c(P)\,h^{2} = |C|$: the per-cell atoms
+$A_{\mathrm{diag}}, A_{\mathrm{vert}}, A_{\mathrm{horiz}}$ of
+Remark~\ref{rem:tvcounter} sum \emph{exactly} to $h^{2}H$ for the
+interpolant of $u = \tfrac12 x^{\top}Hx$ (machine-verified to
+$0.0$). Hence $S_C(q) = |C|\,D^{2}q$ exactly for every quadratic
+$q$: for quadratic data the reconstruction is exact,
+$\rho_h(C) = D^{2}q$.
+
+\emph{(b) Third-order remainder.} Let $u \in C^{3}$ and $q$ its
+second-order Taylor polynomial at the cell center $x_C$. On $C$,
+$|u - q| \le Ch^{3}|u|_{C^{3}}$ and $|u - q|_{C^{2}} \le
+Ch|u|_{C^{3}}$. On each simplex of the pattern, the barycentric
+gradient bound of the proof of Theorem~\ref{thm:Bprime}(iii) gives
+$\|\nabla (u - q)_h\|_{L^\infty} \le \|\nabla(u-q)\|_{L^\infty} +
+Ch\,|u - q|_{C^{2}} \le Ch^{2}|u|_{C^{3}}$, so each facet atom of
+the remainder is bounded by $Ch^{2} \cdot h^{p-1} = Ch^{p+1}$, and
+each cell carries a fixed number of facets: $|S_C(u - q)| \le
+Ch^{p+1}|u|_{C^{3}}$.
+
+\emph{(c) $L^{1}$ summation.} By (a) and (b),
+\[
+\rho_h(C) = |C|^{-1}\bigl(S_C(q) + S_C(u-q)\bigr) = D^{2}u(x_C) +
+O(h|u|_{C^{3}}),
+\]
+using $D^{2}q = D^{2}u(x_C)$ and $|C| \sim h^{p}$. For any compact $K\Subset\Omega$, sum over cells intersecting $K$;
+for small $h$ their assigned stencils lie inside $\Omega$. The same
+estimate, with the sum of cell volumes bounded by $|K_{c h}|$, for a fixed geometric constant $c$, gives
+$\|\rho_h-D^{2}u\|_{L^{1}(K)}\le C_K h\|u\|_{C^{3}}$.
+Thus the asserted local $L^{1}$ convergence and local convergence of
+total variation follow. No global boundary-cell estimate is claimed.
+
+\emph{Unstructured complexes.} The unweighted three-facet patch of an
+arbitrary cell is not the discrete-duality cell: the correct pairing
+weights each skeleton facet by its covolume (dual cell) in the
+normal direction, which is the framework in which the
+translation-covariance argument above is replaced by the
+discrete-duality (dual-diamond) identities
+\citep{cheeger1984}. The theorem therefore asserts only the stated uniform right-triangle
+pattern. A different periodic pattern can be covered by the same Taylor
+argument only after verifying quadratic consistency
+$S_C(q_H)=|C|H$ for every symmetric $H$; for general meshes a corrected
+dual-diamond reconstruction is required. \qed
+
