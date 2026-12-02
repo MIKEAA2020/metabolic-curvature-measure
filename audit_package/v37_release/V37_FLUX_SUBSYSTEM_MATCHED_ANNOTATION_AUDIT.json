@@ -1,0 +1,561 @@
+{
+  "source_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+  "matched_design": "Two within-panel max-flux bins, exact modal subsystem; 19 top-quartile vs lower-score matched pairs, no replacement; only 19/110 high-score genes had common support.",
+  "n_regulons_tested": 31,
+  "n_imodulons_tested": 8,
+  "CRP_result": {
+    "annotation": "crp",
+    "panel_targets": 89,
+    "topquartile_targets": 56,
+    "matched_pairs": 19,
+    "high_match_target_n": 4,
+    "low_match_target_n": 2,
+    "discordant_high_only": 4,
+    "discordant_low_only": 2,
+    "paired_prevalence_difference": 0.10526315789473684
+  },
+  "top_regulon_paired_differences": [
+    {
+      "annotation": "fnr",
+      "panel_targets": 77,
+      "topquartile_targets": 46,
+      "matched_pairs": 19,
+      "high_match_target_n": 5,
+      "low_match_target_n": 2,
+      "discordant_high_only": 4,
+      "discordant_low_only": 1,
+      "paired_prevalence_difference": 0.15789473684210525
+    },
+    {
+      "annotation": "fur",
+      "panel_targets": 27,
+      "topquartile_targets": 24,
+      "matched_pairs": 19,
+      "high_match_target_n": 3,
+      "low_match_target_n": 0,
+      "discordant_high_only": 3,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.15789473684210525
+    },
+    {
+      "annotation": "crp",
+      "panel_targets": 89,
+      "topquartile_targets": 56,
+      "matched_pairs": 19,
+      "high_match_target_n": 4,
+      "low_match_target_n": 2,
+      "discordant_high_only": 4,
+      "discordant_low_only": 2,
+      "paired_prevalence_difference": 0.10526315789473684
+    },
+    {
+      "annotation": "h-NS",
+      "panel_targets": 11,
+      "topquartile_targets": 2,
+      "matched_pairs": 19,
+      "high_match_target_n": 2,
+      "low_match_target_n": 0,
+      "discordant_high_only": 2,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.10526315789473684
+    },
+    {
+      "annotation": "rpoS",
+      "panel_targets": 33,
+      "topquartile_targets": 26,
+      "matched_pairs": 19,
+      "high_match_target_n": 1,
+      "low_match_target_n": 0,
+      "discordant_high_only": 1,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.05263157894736842
+    },
+    {
+      "annotation": "purR",
+      "panel_targets": 23,
+      "topquartile_targets": 2,
+      "matched_pairs": 19,
+      "high_match_target_n": 1,
+      "low_match_target_n": 0,
+      "discordant_high_only": 1,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.05263157894736842
+    },
+    {
+      "annotation": "metJ",
+      "panel_targets": 8,
+      "topquartile_targets": 1,
+      "matched_pairs": 19,
+      "high_match_target_n": 1,
+      "low_match_target_n": 0,
+      "discordant_high_only": 1,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.05263157894736842
+    },
+    {
+      "annotation": "gadE",
+      "panel_targets": 9,
+      "topquartile_targets": 5,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "his-tRNA",
+      "panel_targets": 8,
+      "topquartile_targets": 0,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "fis",
+      "panel_targets": 31,
+      "topquartile_targets": 22,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    }
+  ],
+  "all_regulon_paired_differences": [
+    {
+      "annotation": "fnr",
+      "panel_targets": 77,
+      "topquartile_targets": 46,
+      "matched_pairs": 19,
+      "high_match_target_n": 5,
+      "low_match_target_n": 2,
+      "discordant_high_only": 4,
+      "discordant_low_only": 1,
+      "paired_prevalence_difference": 0.15789473684210525
+    },
+    {
+      "annotation": "fur",
+      "panel_targets": 27,
+      "topquartile_targets": 24,
+      "matched_pairs": 19,
+      "high_match_target_n": 3,
+      "low_match_target_n": 0,
+      "discordant_high_only": 3,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.15789473684210525
+    },
+    {
+      "annotation": "crp",
+      "panel_targets": 89,
+      "topquartile_targets": 56,
+      "matched_pairs": 19,
+      "high_match_target_n": 4,
+      "low_match_target_n": 2,
+      "discordant_high_only": 4,
+      "discordant_low_only": 2,
+      "paired_prevalence_difference": 0.10526315789473684
+    },
+    {
+      "annotation": "h-NS",
+      "panel_targets": 11,
+      "topquartile_targets": 2,
+      "matched_pairs": 19,
+      "high_match_target_n": 2,
+      "low_match_target_n": 0,
+      "discordant_high_only": 2,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.10526315789473684
+    },
+    {
+      "annotation": "rpoS",
+      "panel_targets": 33,
+      "topquartile_targets": 26,
+      "matched_pairs": 19,
+      "high_match_target_n": 1,
+      "low_match_target_n": 0,
+      "discordant_high_only": 1,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.05263157894736842
+    },
+    {
+      "annotation": "purR",
+      "panel_targets": 23,
+      "topquartile_targets": 2,
+      "matched_pairs": 19,
+      "high_match_target_n": 1,
+      "low_match_target_n": 0,
+      "discordant_high_only": 1,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.05263157894736842
+    },
+    {
+      "annotation": "metJ",
+      "panel_targets": 8,
+      "topquartile_targets": 1,
+      "matched_pairs": 19,
+      "high_match_target_n": 1,
+      "low_match_target_n": 0,
+      "discordant_high_only": 1,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.05263157894736842
+    },
+    {
+      "annotation": "gadE",
+      "panel_targets": 9,
+      "topquartile_targets": 5,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "his-tRNA",
+      "panel_targets": 8,
+      "topquartile_targets": 0,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "fis",
+      "panel_targets": 31,
+      "topquartile_targets": 22,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "mraZ",
+      "panel_targets": 9,
+      "topquartile_targets": 0,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "lexA",
+      "panel_targets": 9,
+      "topquartile_targets": 0,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "fadR",
+      "panel_targets": 14,
+      "topquartile_targets": 0,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "cra",
+      "panel_targets": 52,
+      "topquartile_targets": 39,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "cpxR",
+      "panel_targets": 8,
+      "topquartile_targets": 2,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "soxS",
+      "panel_targets": 15,
+      "topquartile_targets": 6,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "narL",
+      "panel_targets": 20,
+      "topquartile_targets": 14,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "rpoE",
+      "panel_targets": 10,
+      "topquartile_targets": 0,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "pdhR",
+      "panel_targets": 20,
+      "topquartile_targets": 7,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "rpoH",
+      "panel_targets": 11,
+      "topquartile_targets": 4,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "nagC",
+      "panel_targets": 8,
+      "topquartile_targets": 6,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "lrp",
+      "panel_targets": 38,
+      "topquartile_targets": 12,
+      "matched_pairs": 19,
+      "high_match_target_n": 8,
+      "low_match_target_n": 8,
+      "discordant_high_only": 3,
+      "discordant_low_only": 3,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "modE",
+      "panel_targets": 9,
+      "topquartile_targets": 0,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "argR",
+      "panel_targets": 39,
+      "topquartile_targets": 11,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 1,
+      "discordant_high_only": 0,
+      "discordant_low_only": 1,
+      "paired_prevalence_difference": -0.05263157894736842
+    },
+    {
+      "annotation": "yeiE",
+      "panel_targets": 15,
+      "topquartile_targets": 5,
+      "matched_pairs": 19,
+      "high_match_target_n": 3,
+      "low_match_target_n": 4,
+      "discordant_high_only": 1,
+      "discordant_low_only": 2,
+      "paired_prevalence_difference": -0.05263157894736842
+    },
+    {
+      "annotation": "rpoD",
+      "panel_targets": 274,
+      "topquartile_targets": 86,
+      "matched_pairs": 19,
+      "high_match_target_n": 12,
+      "low_match_target_n": 14,
+      "discordant_high_only": 1,
+      "discordant_low_only": 3,
+      "paired_prevalence_difference": -0.10526315789473684
+    },
+    {
+      "annotation": "cysB",
+      "panel_targets": 12,
+      "topquartile_targets": 0,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 2,
+      "discordant_high_only": 0,
+      "discordant_low_only": 2,
+      "paired_prevalence_difference": -0.10526315789473684
+    },
+    {
+      "annotation": "ihf",
+      "panel_targets": 38,
+      "topquartile_targets": 21,
+      "matched_pairs": 19,
+      "high_match_target_n": 1,
+      "low_match_target_n": 4,
+      "discordant_high_only": 0,
+      "discordant_low_only": 3,
+      "paired_prevalence_difference": -0.15789473684210525
+    },
+    {
+      "annotation": "leu-tRNA",
+      "panel_targets": 9,
+      "topquartile_targets": 3,
+      "matched_pairs": 19,
+      "high_match_target_n": 3,
+      "low_match_target_n": 6,
+      "discordant_high_only": 0,
+      "discordant_low_only": 3,
+      "paired_prevalence_difference": -0.15789473684210525
+    },
+    {
+      "annotation": "nac",
+      "panel_targets": 68,
+      "topquartile_targets": 19,
+      "matched_pairs": 19,
+      "high_match_target_n": 0,
+      "low_match_target_n": 5,
+      "discordant_high_only": 0,
+      "discordant_low_only": 5,
+      "paired_prevalence_difference": -0.2631578947368421
+    },
+    {
+      "annotation": "arcA",
+      "panel_targets": 89,
+      "topquartile_targets": 41,
+      "matched_pairs": 19,
+      "high_match_target_n": 1,
+      "low_match_target_n": 8,
+      "discordant_high_only": 1,
+      "discordant_low_only": 8,
+      "paired_prevalence_difference": -0.3684210526315789
+    }
+  ],
+  "iModulon_paired_differences": [
+    {
+      "annotation": "ArgR",
+      "panel_targets": 9,
+      "matched_pairs": 19,
+      "high_match_member_n": 0,
+      "low_match_member_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "His-tRNA",
+      "panel_targets": 9,
+      "matched_pairs": 19,
+      "high_match_member_n": 0,
+      "low_match_member_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "SoxS",
+      "panel_targets": 8,
+      "matched_pairs": 19,
+      "high_match_member_n": 0,
+      "low_match_member_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "PurR-1",
+      "panel_targets": 11,
+      "matched_pairs": 19,
+      "high_match_member_n": 0,
+      "low_match_member_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "Tryptophan",
+      "panel_targets": 9,
+      "matched_pairs": 19,
+      "high_match_member_n": 0,
+      "low_match_member_n": 0,
+      "discordant_high_only": 0,
+      "discordant_low_only": 0,
+      "paired_prevalence_difference": 0.0
+    },
+    {
+      "annotation": "ArcA-1",
+      "panel_targets": 13,
+      "matched_pairs": 19,
+      "high_match_member_n": 0,
+      "low_match_member_n": 1,
+      "discordant_high_only": 0,
+      "discordant_low_only": 1,
+      "paired_prevalence_difference": -0.05263157894736842
+    },
+    {
+      "annotation": "CysB",
+      "panel_targets": 13,
+      "matched_pairs": 19,
+      "high_match_member_n": 0,
+      "low_match_member_n": 2,
+      "discordant_high_only": 0,
+      "discordant_low_only": 2,
+      "paired_prevalence_difference": -0.10526315789473684
+    },
+    {
+      "annotation": "Leu/Ile",
+      "panel_targets": 10,
+      "matched_pairs": 19,
+      "high_match_member_n": 2,
+      "low_match_member_n": 8,
+      "discordant_high_only": 0,
+      "discordant_low_only": 6,
+      "paired_prevalence_difference": -0.3157894736842105
+    }
+  ],
+  "input_sha256": {
+    "V37_FLUX_SUBSYSTEM_MATCHED_PAIRS.csv": "7f730b625383e47af4b0a7133fb00b1997f427dd808d2780609838797840522f",
+    "V37_FLUX_SUBSYSTEM_GENE_FEATURES.csv": "2078cb9ac1c604fba07c949af40dfedf915efaeb9b499e36e76cab84aafd0f61",
+    "TRN.csv": "5442befe3771ea39ddc25b4f1f998a9eeaf5f40cbe1076e764465c975adedf3c",
+    "imodulon_gene_bnumbers.txt": "5a0a18076e38d97cda1f3bbd07333c15c49b1ae39f6ee40ddefcd40be1ed773a"
+  },
+  "interpretation": "These matched target-prevalence contrasts are descriptive and have very low common-support coverage. No p-values or confidence intervals are reported because the matched sample is small and genes share overlapping regulator/iModulon membership. They do not constitute a multiplicity-controlled matched enrichment test; enrichment claims remain descriptive and the result is insufficient to assert flux/subsystem independence."
+}

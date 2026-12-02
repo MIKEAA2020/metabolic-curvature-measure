@@ -1,0 +1,205 @@
+{
+  "source_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+  "method": "Use retained P0 gene flux features; assign one modal subsystem by number of GPR-associated reactions (alphabetical tie-break), then Hungarian-match top-quartile score genes to lower-score genes without replacement within exact (modal subsystem, flux-bin) strata, minimizing log-flux gap. Also report subsystem-only nearest matches with a 0.5 log10-flux caliper. Outcomes are reconstructed M3D response endpoints.",
+  "n_genes": 424,
+  "top_score_threshold": 0.1218391499721348,
+  "n_top_score": 110,
+  "n_modal_subsystems": 30,
+  "max_flux_feature_score_file_difference": 2.220446049250313e-16,
+  "max_M3D_vs_P0_score_difference": 8.881784197001252e-16,
+  "raw_group_differences": {
+    "max_abs_4time": {
+      "unmatched_mean_difference": 0.6337130017371169,
+      "high_mean": 1.7881455909090913,
+      "low_mean": 1.1544325891719744
+    },
+    "mean_abs_4time": {
+      "unmatched_mean_difference": 0.3885920182976258,
+      "high_mean": 1.1789197659090906,
+      "low_mean": 0.7903277476114648
+    },
+    "median_abs_4time": {
+      "unmatched_mean_difference": 0.4596596693688474,
+      "high_mean": 1.2838021136363633,
+      "low_mean": 0.8241424442675159
+    },
+    "signed_t720": {
+      "unmatched_mean_difference": -0.6101335627099012,
+      "high_mean": -1.3650725818181815,
+      "low_mean": -0.7549390191082803
+    }
+  },
+  "binned_matching_sensitivity": [
+    {
+      "flux_bins": 2,
+      "eligible_strata": 7,
+      "matched_pairs": 19,
+      "matched_high_genes": 19,
+      "matched_low_genes": 19,
+      "unmatched_top_score_genes": 91,
+      "median_abs_log10_flux_gap": 0.4596943753994477,
+      "same_operon_pairs": 1,
+      "outcome_differences": {
+        "max_abs_4time": {
+          "matched_mean_difference": 0.23594752631579,
+          "matched_median_difference": -0.04551600000000011
+        },
+        "mean_abs_4time": {
+          "matched_mean_difference": 0.18846943421052667,
+          "matched_median_difference": -0.03229249999999695
+        },
+        "median_abs_4time": {
+          "matched_mean_difference": 0.22952273684210586,
+          "matched_median_difference": 0.02833900000000078
+        },
+        "signed_t720": {
+          "matched_mean_difference": -0.4397060526315792,
+          "matched_median_difference": -0.35143000000000413
+        }
+      }
+    },
+    {
+      "flux_bins": 3,
+      "eligible_strata": 5,
+      "matched_pairs": 9,
+      "matched_high_genes": 9,
+      "matched_low_genes": 9,
+      "unmatched_top_score_genes": 101,
+      "median_abs_log10_flux_gap": 0.28792040021750054,
+      "same_operon_pairs": 0,
+      "outcome_differences": {
+        "max_abs_4time": {
+          "matched_mean_difference": 0.481158666666667,
+          "matched_median_difference": 0.02052000000000298
+        },
+        "mean_abs_4time": {
+          "matched_mean_difference": 0.2745503888888891,
+          "matched_median_difference": -0.027521000000001683
+        },
+        "median_abs_4time": {
+          "matched_mean_difference": 0.32126950000000065,
+          "matched_median_difference": 0.0525850000000041
+        },
+        "signed_t720": {
+          "matched_mean_difference": -0.5344603333333338,
+          "matched_median_difference": -0.35143000000000413
+        }
+      }
+    },
+    {
+      "flux_bins": 4,
+      "eligible_strata": 1,
+      "matched_pairs": 6,
+      "matched_high_genes": 6,
+      "matched_low_genes": 6,
+      "unmatched_top_score_genes": 104,
+      "median_abs_log10_flux_gap": 0.28792040021750054,
+      "same_operon_pairs": 1,
+      "outcome_differences": {
+        "max_abs_4time": {
+          "matched_mean_difference": 0.24073816666666684,
+          "matched_median_difference": -0.04353549999999995
+        },
+        "mean_abs_4time": {
+          "matched_mean_difference": 0.19364783333333324,
+          "matched_median_difference": -0.07691775000000034
+        },
+        "median_abs_4time": {
+          "matched_mean_difference": 0.21868733333333334,
+          "matched_median_difference": -0.16602925000000116
+        },
+        "signed_t720": {
+          "matched_mean_difference": -0.3103939999999999,
+          "matched_median_difference": 0.03443550000000073
+        }
+      }
+    },
+    {
+      "flux_bins": 5,
+      "eligible_strata": 3,
+      "matched_pairs": 10,
+      "matched_high_genes": 10,
+      "matched_low_genes": 10,
+      "unmatched_top_score_genes": 100,
+      "median_abs_log10_flux_gap": 0.2905788371703523,
+      "same_operon_pairs": 0,
+      "outcome_differences": {
+        "max_abs_4time": {
+          "matched_mean_difference": 0.45898010000000067,
+          "matched_median_difference": 0.26788150000000066
+        },
+        "mean_abs_4time": {
+          "matched_mean_difference": 0.3582364000000004,
+          "matched_median_difference": 0.1339831249999982
+        },
+        "median_abs_4time": {
+          "matched_mean_difference": 0.43318485000000073,
+          "matched_median_difference": 0.09272825000000134
+        },
+        "signed_t720": {
+          "matched_mean_difference": -0.7244778000000007,
+          "matched_median_difference": -0.43970650000000167
+        }
+      }
+    },
+    {
+      "flux_bins": 10,
+      "eligible_strata": 2,
+      "matched_pairs": 2,
+      "matched_high_genes": 2,
+      "matched_low_genes": 2,
+      "unmatched_top_score_genes": 108,
+      "median_abs_log10_flux_gap": 0.3024639754338426,
+      "same_operon_pairs": 0,
+      "outcome_differences": {
+        "max_abs_4time": {
+          "matched_mean_difference": 0.639017500000002,
+          "matched_median_difference": 0.639017500000002
+        },
+        "mean_abs_4time": {
+          "matched_mean_difference": 0.3736018750000021,
+          "matched_median_difference": 0.3736018750000021
+        },
+        "median_abs_4time": {
+          "matched_mean_difference": 0.4304000000000029,
+          "matched_median_difference": 0.4304000000000029
+        },
+        "signed_t720": {
+          "matched_mean_difference": -0.8044725000000026,
+          "matched_median_difference": -0.8044725000000026
+        }
+      }
+    }
+  ],
+  "subsystem_only_flux_caliper": {
+    "log10_flux_caliper": 0.5,
+    "eligible_subsystems": 2,
+    "matched_pairs": 10,
+    "matched_high_genes": 10,
+    "outcome_differences": {
+      "max_abs_4time": {
+        "matched_mean_difference": 0.2718412000000006,
+        "matched_median_difference": 0.006170500000002299
+      },
+      "mean_abs_4time": {
+        "matched_mean_difference": 0.25268475000000035,
+        "matched_median_difference": -0.029906749999999316
+      },
+      "median_abs_4time": {
+        "matched_mean_difference": 0.31691770000000064,
+        "matched_median_difference": 0.03749150000000068
+      },
+      "signed_t720": {
+        "matched_mean_difference": -0.5642519000000006,
+        "matched_median_difference": -0.18838050000000273
+      }
+    }
+  },
+  "input_sha256": {
+    "prediction_test/gse4706/model_source/iJO1366.json": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+    "prediction_test/gse4706/model_features.csv": "ca267dda03682b42d703e211cf08d966eaa464f4f162707b4dad839590b1de55",
+    "prediction_test/gse4706/kappa_mu_locked_P0.csv": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55",
+    "V37_M3D_RESPONSE_PER_GENE.csv": "c078a9b2578803cf551a1fdc31ce59ee043170e8371d311608a222747ca748a7"
+  },
+  "interpretation": "The intersection of score, modal subsystem and P0 flux strata has poor common support: only a small subset of the 110 top-quartile genes can be matched, even under coarse bins. Matched differences vary with the coarsening choice and involve few pairs, so they do not identify a stable conditional association. The modal-subsystem assignment collapses multi-reaction GPRs; P0 flux is model-derived, not a biological measurement. Matching does not adjust for operon/TRN/iModulon dependence; no inferential p-values or CIs are claimed. This is a diagnostic of limited overlap, not evidence for or against causality or active-set-specific biology."
+}

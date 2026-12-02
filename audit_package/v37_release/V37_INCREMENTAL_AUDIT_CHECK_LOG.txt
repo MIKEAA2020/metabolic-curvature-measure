@@ -11,7 +11,11 @@ PASS: Signed T720 alternative negative in exploratory audit
 PASS: TRN leave-one-out range and broad RpoD exclusion recorded
 PASS: iModulon leave-one-out range recorded
 PASS: Overlapping annotation graph precludes simple block bootstrap
+PASS: Flux/subsystem matching has poor common support
+PASS: Matched CRP comparison retained without inference
+PASS: P0 and M3D gene-score inputs agree at machine precision
 PASS: Manuscript states Eno threshold sensitivity caveat
 PASS: Manuscript states M3D response construction and post-hoc status
 PASS: Manuscript discloses annotation-overlap influence limits
-16/16 incremental audit assertions passed
+PASS: Manuscript characterizes matched enrichment as descriptive
+20/20 incremental audit assertions passed
