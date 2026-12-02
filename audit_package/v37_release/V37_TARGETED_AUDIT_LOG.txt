@@ -1,0 +1,21 @@
+PASS: M1 summary has 13 runs — 13
+PASS: M1 crossing family has 11 runs — 11
+PASS: M1 crossing event-mass range — 0.93448765362–0.999999999996
+PASS: M1 iJO glucose control summary — {'n_points': 250, 'n_valid': 250, 'n_events_material': 0, 'n_events': 2, 'event_fraction': 0.008064516129032258, 'event_S_only': 2, 'event_B_only': 0, 'D2_total': 6.480722854284728e-09, 'D2_mass_on_events': 0.009954170040594986, 'D2_median_nonevent': 2.3208945983878523e-11, 'D2_median_event': 3.225510863876013e-11, 'D2_q05_nonevent': 5.109277031201936e-12, 'D2_max': 8.415355164059803e-11, 'D2_fold_enrichment': 1.3897705075088411, 'affine_fraction_nonevent': 0.0, 'MWU_p': 0.30090113621522757, 'AUC': 0.6138211382113821, 'theta_median_event': 1.2074182697257333e-06, 'theta_median_nonevent': 0.0, 'theta_max': 1.2074182697257333e-06, 'n_segments_ge5': 2, 'top_segments': [{'i0': 115, 'i1': 249, 'length': 135, 'max_abs_residual': 3.134568348021197e-11, 'max_rel_residual': 8.019474358213685e-14}, {'i0': 0, 'i1': 112, 'length': 113, 'max_abs_residual': 1.9744939058723325e-11, 'max_rel_residual': 1.2180997392924398e-13}], 'robust_1e5': {'n_events': 6, 'D2_mass_on_events': 0.011559091813912133, 'D2_fold_enrichment': 0.40242579552107, 'AUC': 0.25, 'MWU_p': 0.9830896044268082}, 'top_event_reactions': [{'reaction': 'DM_amob_c', 'event_points': 2}, {'reaction': 'EX_meoh_e', 'event_points': 2}, {'reaction': 'AMAOTr', 'event_points': 2}, {'reaction': 'AOXSr2', 'event_points': 2}, {'reaction': 'BTS5', 'event_points': 2}, {'reaction': 'DBTS', 'event_points': 2}, {'reaction': 'EGMEACPR', 'event_points': 2}, {'reaction': 'EPMEACPR', 'event_points': 2}, {'reaction': 'I2FE2SR', 'event_points': 2}, {'reaction': 'MALCOAMT', 'event_points': 2}, {'reaction': 'MEOHtex', 'event_points': 2}, {'reaction': 'MEOHtrpp', 'event_points': 2}, {'reaction': 'OGMEACPD', 'event_points': 2}, {'reaction': 'OGMEACPR', 'event_points': 2}, {'reaction': 'OGMEACPS', 'event_points': 2}]}
+PASS: M1 aceA no-event control summary — {'n_events': 0, 'D2_total': 5.191305176806777e-11, 'D2_mass_on_events': None}
+PASS: E22 panel has 435 genes — 435
+PASS: All E22 sample variances positive — 435
+PASS: V6 score join has 433 genes — 433
+PASS: 435→433 exact unmatched IDs — b4468,s0001
+PASS: 433→424 exact zero-score IDs — b0007,b0008,b1676,b1854,b2464,b2889,b3572,b4069,b4094
+PASS: V1 single atom, 12-event cut — 0.006438679323, t=0.0358285522
+PASS: V1 ratio reproduced from atom and report-script denominator — 0.006438679323/3807.6=1.6910073e-06
+PASS: V6 path ratio from stored totals — 0.00144781336918
+PASS: M1 BH family covers all 11 tests and all q<0.05 — n=11, max q=0.0016744587
+PASS: Multiplicity audit pinned to inspected source commit — c796b8907a00f36f4e951e5ce749a48ad583b92a
+PASS: Manuscript contains Supplementary Table S1.
+PASS: Manuscript contains Supplementary Table S2.
+PASS: Manuscript contains Supplementary Table S3.
+PASS: Manuscript contains four tested branch-degree cutoffs
+PASS: Manuscript contains rather than pooled into a single paper-wide family
+20/20 targeted checks passed; this is not a 372-check v37 suite.

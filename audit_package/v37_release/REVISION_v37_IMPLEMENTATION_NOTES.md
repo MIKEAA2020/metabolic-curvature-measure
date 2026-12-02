@@ -1,0 +1,44 @@
+# v37 working revision — implementation and verification boundary
+
+**Source:** `journal_manuscript_v37_audit_implemented.tex`  
+**Base:** `journal_manuscript_v36_adjudicated.tex` (unchanged)  
+**Generator:** `make_v37.py`  
+**Build:** `v37_build_ragged/` (microtype-expansion workaround)
+
+## Implemented
+
+- Preserved the earlier v37 mathematical restoration: empirical-selector regularity caveat, value–flux coupling theorem proof, and semiconvex-collapse proof; retained the general-dimensional Hessian and dual-face statements/proofs and the audited distinctions among 440 reactions, 1,760 reaction-by-event entries, and other near-colliding counts.
+- Added three supplementary tables: all 13 M1 runs; the 435→433→424 panel flow with nine zero-score IDs; and a post-hoc multiple-testing summary.
+- Clarified the GPR class counts as classes represented in the active panel and covered by the case analysis; defined b2097 as an *E. coli* locus identifier and “κV variation” as sample variance over T1–T8.
+- Defined the two value/flux ratios separately by numerator, denominator, measure, path/cut, and normalization; distinguished value kinks, flux-map events, and path corners.
+- Restored a bounded inventory of working v36 materials in Data Availability. The inspected GitHub snapshot is pinned to commit `c796b8907a00f36f4e951e5ce749a48ad583b92a`; the current v37 source/PDF remain local, unpublished working files.
+- Replaced the blanket nominal-p statement with explicitly declared, post-hoc BH families. No single paper-wide family was imposed because the tests concern different outcomes, units, and designs. Families include the 11 M1 sweep tests, all four M1 branch-degree cutoffs, three M1 reaction classes, three M3 order diagnostics, three M3D primary-response diagnostics, two matched-path partial associations, two CRP contrasts, and two operon score-gap permutations. Existing separate BH enrichment families (31 regulons, 31 operons, 18 iModulons) remain intact. Tests outside these named families remain nominal and exploratory; family definitions are not preregistered.
+- The 11 M1 sweep-level MWU tests all remain below BH q=0.05 (maximum q=0.001675; seven q≤1e-4). Other adjusted values are reported in the manuscript’s Supplementary Table S3 and member-level `V37_MULTIPLICITY_AUDIT.csv`. Three small JSON inputs used for artifact-based calculations are retained under `multiplicity_inputs/`; hashes and provenance are recorded in `MULTIPLICITY_INPUTS_SHA256.txt` and `MULTIPLICITY_INPUTS_README.md`.
+- Created `V37_NUMBER_CROSSWALK.csv` (34 claim-group rows, commit-pinned). It remains incomplete: appendix proof-battery values and some derived-data joins still need exact source mappings. That limitation remains explicit in the manuscript.
+
+## Multiplicity caveats
+
+- The M1 sweep, M1 cutoff, M1 class-share, M3 order, and M3D primary-response families were recomputed from the retained source JSONs.
+- V7 P1/P2 and CRP activation/repression adjustments use rounded p-values printed in the manuscript because a retained test-level output was not identified; q values are therefore approximate. Within-operon permutation tests are reported only as `<2e-4`, so q is given only as an upper bound. The CSV marks these limits.
+- This is not a global correction across every number or every exploratory test in the article; it is a declared set of analysis-specific FDR families. Unlisted exploratory p-values remain nominal rather than being presented as multiplicity-controlled discoveries.
+
+## Checks run
+
+- Python byte-compilation passed for the generator, verifiers, and multiplicity script.
+- `correct_v37_multiplicity.py` regenerated the 33-row `V37_MULTIPLICITY_AUDIT.csv`.
+- `verify_v37_structure.py` passed all 16 structural/content assertions (71 unique labels, resolved internal references, paired environments, balanced braces).
+- `verify_v37_build_inputs.py` passed: 8 local build inputs resolved and citation keys covered; hashes are in `V37_BUILD_INPUTS_SHA256.txt`.
+- `verify_v37_targeted_claims.py` passed all 20 targeted assertions, including the M1 control summaries, E22→V6 panel join, V1/V6 ratios, named BH-family result, source-commit pin, and manuscript text checks. Full output is retained in `V37_TARGETED_AUDIT_LOG.txt`; this is explicitly not the requested 372-check v37 suite.
+- Three `pdflatex -interaction=nonstopmode -halt-on-error -file-line-error` passes succeeded. Final PDF: 46 pages; final pass has no warnings, errors, overfull boxes, or underfull boxes. Supplementary Table S3 was rendered and visually inspected; it is legible.
+- PDF SHA-256: `389ccaba8dbfda37d8f618fc34b4ace70effd8092fa0aa6c2c9326d8073ee493`.
+- Source SHA-256: `63c39d426b54f10f13c6868912405a1ac05ba5d3f1eddd0fbf5fa6c9d6959d95`.
+
+## Still open before release
+
+1. Complete the manuscript-number-to-artifact crosswalk, including appendix proof-battery values and exact data joins.
+2. Freeze/checksum one complete v37 source/input package; current path/commit pinning does not prove byte identity of every input.
+3. Define or port a v37-specific 372-check suite and run it on that package. The historical V22/V15 script is not a substitute. Its expected local V6 paths were absent from the reconstructed workspace; I restored the pinned V6 JSON/CSV under `download/deepseek_bridge/` with hashes matching the retained archive, but have not rerun the historical script and have not established that its other required inputs are present.
+4. Resolve the regulon score-join/output provenance gap and retain the M3D probe-to-locus map or a reproducible mapping extract if the exclusion explanation is to be strengthened.
+5. Publish/archive the intended version-specific package and inspect the frozen-source build.
+
+The manuscript, PDF, crosswalks, and multiplicity audit are local working files; no v37 package has been published or archived.

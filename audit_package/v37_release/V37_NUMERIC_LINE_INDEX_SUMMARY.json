@@ -1,0 +1,32 @@
+{
+  "manuscript": "journal_manuscript_v37_audit_implemented.tex",
+  "sha256": "63c39d426b54f10f13c6868912405a1ac05ba5d3f1eddd0fbf5fa6c9d6959d95",
+  "commit_reference": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+  "numeric_bearing_noncomment_lines": 959,
+  "routes": {
+    "Abstract claims": 5,
+    "Introduction claims": 4,
+    "Definitions / score construction": 30,
+    "Value-function and measure theory": 60,
+    "Worked example and V1 cut": 25,
+    "M1 sweeps and reaction localization": 73,
+    "M3 double-knockout and order analysis": 27,
+    "V1/V6 value-flux and event diagnostics": 21,
+    "E22 panel and GPR census": 9,
+    "E23 multicondition panel": 5,
+    "Primary E24/V5 association and covariate sensitivities": 37,
+    "Regulon and operon analyses": 39,
+    "V6 layer/path diagnostics and certificates": 98,
+    "V7 trajectory robustness": 20,
+    "V8 tie-break robustness": 32,
+    "E32 event-measure stabilization": 50,
+    "E25/E26/E27 cross-study and protein results": 27,
+    "Discussion restatements and literature identifiers": 19,
+    "Methods / protocol and provenance": 82,
+    "Supplementary Tables S1\u2013S3": 33,
+    "Appendix refinement-resolution examples": 98,
+    "Proofs and technical verification values": 141,
+    "Availability and declarations": 19
+  },
+  "limitations": "Inventory is exhaustive by numeric-bearing source line, but range-level artifact routing is not a completed exact number/key verification. Rows marked pending remain release-gate gaps."
+}

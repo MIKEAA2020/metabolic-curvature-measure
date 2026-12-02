@@ -1,0 +1,15 @@
+# v37 audit working package (not a final release)
+
+This directory preserves the v37 manuscript deliverables and the audit artifacts created during the December 2026 revision. The PDF corresponds to the included TeX source (46 pages). Source assets and their hashes are included in `V37_BUILD_INPUTS_SHA256.txt`; multiplicity-analysis inputs and their pinned source provenance are documented in `MULTIPLICITY_INPUTS_README.md` and `MULTIPLICITY_INPUTS_SHA256.txt`.
+
+## Verification boundary
+
+- Structural, build-input, and 20 targeted checks passed; see `V37_PASS_LOG.txt` and `V37_TARGETED_AUDIT_LOG.txt`.
+- This is **not** a completed 372-check v37 suite.
+- `V37_NUMBER_CROSSWALK.csv` and the numeric line index are incomplete/section-routed aids, not exact verification of every numeric claim.
+- Post-hoc BH families and rounded/bound-only p-value limitations are disclosed in the manuscript and implementation notes.
+- This working package does not claim publication, peer review, or final release status.
+
+## Included
+
+Manuscript TeX/PDF, source/build scripts, required figure/reference assets, multiplicity source inputs and hashes, crosswalk/index, and audit notes/logs. Build intermediates and unrelated historical datasets are intentionally excluded.
