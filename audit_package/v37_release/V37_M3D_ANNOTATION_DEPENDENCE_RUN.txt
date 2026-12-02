@@ -1,0 +1,67 @@
+{
+  "source_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+  "n_genes": 424,
+  "full_max_abs_response_pearson_r": 0.3953508721724237,
+  "regulon_annotation": {
+    "n_regulators": 237,
+    "n_genes_with_any_target_annotation": 359,
+    "n_groups_tested_n_ge_8": 31,
+    "leave_one_regulator_out_r_min_max": [
+      0.1688628516496203,
+      0.41375121614226357
+    ],
+    "lowest_r_group": {
+      "group": "rpoD",
+      "n_targets_in_panel": 274,
+      "n_remaining": 150,
+      "pearson_r": 0.1688628516496203,
+      "delta_r_vs_full": -0.2264880205228034
+    },
+    "highest_r_group": {
+      "group": "metJ",
+      "n_targets_in_panel": 8,
+      "n_remaining": 416,
+      "pearson_r": 0.41375121614226357,
+      "delta_r_vs_full": 0.01840034396983986
+    }
+  },
+  "imodulon_annotation": {
+    "n_imodulons": 92,
+    "n_genes_with_any_membership": 166,
+    "n_groups_tested_n_ge_8": 8,
+    "leave_one_imodulon_out_r_min_max": [
+      0.36987416273000623,
+      0.4030047859585338
+    ],
+    "lowest_r_group": {
+      "group": "ArcA-1",
+      "n_targets_in_panel": 13,
+      "n_remaining": 411,
+      "pearson_r": 0.36987416273000623,
+      "delta_r_vs_full": -0.025476709442417478
+    },
+    "highest_r_group": {
+      "group": "CysB",
+      "n_targets_in_panel": 13,
+      "n_remaining": 411,
+      "pearson_r": 0.4030047859585338,
+      "delta_r_vs_full": 0.007653913786110078
+    }
+  },
+  "overlapping_membership_component_diagnostic": {
+    "n_connected_components": 64,
+    "largest_component_n": 361,
+    "largest_component_fraction": 0.8514150943396226,
+    "component_size_counts": {
+      "1": 63,
+      "361": 1
+    }
+  },
+  "threshold_for_leave_one_group_out": "groups with at least 8 genes in the 424-gene panel; descriptive sensitivity threshold, not prespecified",
+  "input_sha256": {
+    "V37_M3D_RESPONSE_PER_GENE.csv": "c078a9b2578803cf551a1fdc31ce59ee043170e8371d311608a222747ca748a7",
+    "TRN.csv": "5442befe3771ea39ddc25b4f1f998a9eeaf5f40cbe1076e764465c975adedf3c",
+    "imodulon_gene_bnumbers.txt": "5a0a18076e38d97cda1f3bbd07333c15c49b1ae39f6ee40ddefcd40be1ed773a"
+  },
+  "interpretation": "Leave-one-regulator and leave-one-iModulon-out correlations are influence diagnostics, not independent-cluster inference: memberships overlap, the graph has a giant connected component, and selecting groups by size is descriptive. The range does not replace an appropriate multiway/overlap-aware uncertainty analysis. Operon-cluster CIs may remain optimistic."
+}

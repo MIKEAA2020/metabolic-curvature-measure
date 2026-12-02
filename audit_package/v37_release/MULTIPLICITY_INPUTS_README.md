@@ -14,5 +14,3 @@ build. Their SHA-256 hashes are in `MULTIPLICITY_INPUTS_SHA256.txt`.
 The CRP activation/repression pair and P1/P2 path-specific partial-correlation p-values are adjusted from rounded values printed in the v36/v37 manuscript because a retained row-level p-value artifact was not identified in this pass. The two within-operon permutation p-values are only reported as `<2e-4`, so only an upper bound on adjusted q is available. These three cases are labeled accordingly in `V37_MULTIPLICITY_AUDIT.csv`.
 
 This is a narrow multiplicity-evidence snapshot, not the full frozen v37 release package or a replacement for the unrun 372-check suite.
-
-The v17 M3 path and pair tables plus their pinned script are now included. The n=66 order-rule statistic and n=160 footprint-overlap/order statistic are separate tests; the latter reproduces the reported rho/p. See `V37_66_PAIR_COUNT_ADJUDICATION.txt` and the package-relative hash manifest.

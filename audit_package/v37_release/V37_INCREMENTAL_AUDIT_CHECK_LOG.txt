@@ -1,0 +1,17 @@
+PASS: Eno archived 1e-6 masks and CSV labels reproduce — {'stored_S_1e-6_exact': True, 'stored_B_1e-6_exact': True, 'stored_S_1e-5_exact': True, 'stored_B_1e-5_exact': True, 'csv_main_event_labels_match': True, 'n_points_121_all_valid': True}
+PASS: Eno main threshold event fraction
+PASS: Eno 1e-5 robustness threshold captures large off-event centers
+PASS: Eno 1e-7 threshold remains non-nested
+PASS: Eno main-threshold dominant centers are reclassified at 1e-5
+PASS: M3D primary max endpoint reproduced on 433 genes
+PASS: M3D score-positive panel has 424 genes and 4 complete contrasts
+PASS: M3D replicate counts explicit
+PASS: Mean/median absolute alternatives positive, cluster CIs exclude zero
+PASS: Signed T720 alternative negative in exploratory audit
+PASS: TRN leave-one-out range and broad RpoD exclusion recorded
+PASS: iModulon leave-one-out range recorded
+PASS: Overlapping annotation graph precludes simple block bootstrap
+PASS: Manuscript states Eno threshold sensitivity caveat
+PASS: Manuscript states M3D response construction and post-hoc status
+PASS: Manuscript discloses annotation-overlap influence limits
+16/16 incremental audit assertions passed
