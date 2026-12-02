@@ -15,9 +15,12 @@
 
 ## Checks run
 
-- `make_v37.py` runs from the unchanged v36 source and applies 21 exact transformations.
+- `make_v37.py` runs from the unchanged v36 source and applies 22 exact transformations.
 - Both Python files pass `py_compile`.
 - `verify_v37_structure.py`: all 14 structural/content assertions pass; 71 labels are unique, all internal references resolve, all environments are paired, and brace balance is zero.
+- Restored the missing local bibliography input `journal_manuscript_v25_dam_refs.tex` from the exact Git blob already present on `main`; its Git blob SHA-1 and SHA-256 were checked. It covers all 28 citation keys used in v37 (29 bibitems; one unused).
+- Fixed `\graphicspath` to use `../../download/` for the repository checkout layout (`arena agent main workspace/audit_package/`); this resolves the six shared figures from the existing root-level `download/` tree while the unique conceptual PDF remains local to the workspace package.
+- `verify_v37_build_inputs.py`: all seven graphics and the bibliography input resolve locally; SHA-256 values for the manuscript and eight direct build inputs are recorded in `V37_BUILD_INPUTS_SHA256.txt`. The six shared figures, conceptual PDF, and bibliography input were byte-verified against their existing `main` Git blobs; the updated v37 source itself is to be re-verified after its path fix is pushed. This is dependency verification—not a LaTeX build.
 - The audit-carried-forward quantitative statements were checked for presence, not re-derived in this pass. No new empirical analyses or simulations were run.
 
 ## Still a pre-submission gate

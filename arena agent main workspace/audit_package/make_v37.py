@@ -17,7 +17,8 @@ def once(old,new,label):
     s=s.replace(old,new)
     changes.append(label)
 
-# Pass 1 — repair the dimension-dependent mathematical statements without shrinking scope.
+# Pass 1 — repair dimension scope and make the source compile from the repository workspace tree.
+once(r'\graphicspath{{./}{../download/}}',r'\graphicspath{{./}{../../download/}}','remote graphics-path resolution')
 span(r'\begin{proposition}[Two-layer structure of $D^2(-\Phi)$]',r'\end{proposition}',r'''\begin{proposition}[Two-layer structure of $D^2(-\Phi)$]\label{prop:twolayer}
 Let $f$ be convex piecewise affine on a $p$-dimensional parameter
 domain. (i) Its distributional Hessian is a finite matrix-valued
