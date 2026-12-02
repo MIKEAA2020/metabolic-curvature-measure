@@ -31,3 +31,5 @@ Additional V37 support files staged (2026-12-01 local): reaction_D2_event_ledger
 Candidate external-transfer materials (2026-12-01 local): staged the GSE4706 pre-outcome feasibility/provenance kit and V37 response-audit inputs under the working package. No predictor/outcome join, correlation, or predictive model was run; the kit is neither blinded nor a matched replication. Its README, provenance audits, and SHA256SUMS record its status.
 
 Historical Step G build log retained for audit chronology. Its source/PDF hashes predate the proof-audited build; use V37_PROOF_AUDIT_BUILD_LOG.txt and the current PACKAGE_SHA256.txt entries for the current manuscript.
+
+Raw three-pass proof-audit build stdout and final LaTeX transcript are retained under proof_audit_build_logs/. The concise build summary and SHA-256 values are in V37_PROOF_AUDIT_BUILD_LOG.txt.
