@@ -1,0 +1,24 @@
+{
+  "purpose": "predictor feature only; no GSE4706 response/outcome columns read",
+  "source_archive": "http://m3d.mssm.edu/norm/E_coli_v4_Build_6.tar.gz",
+  "source_archive_sha256": "e73088f7b9318dd592a9790683fa1255c0dfc38f7813ff2a744ee2dd73fa976e",
+  "bundled_reference_matrix": "m3d_baseline_probe_expression.tsv.gz",
+  "bundled_reference_matrix_sha256": "14d244ded5cf24ed853e8bcb4d46bce39da874a63dcbefcfc442c2989d2923b5",
+  "public_repository_commit_for_probe_map": "9085e1c57ce50915765e42c989642e3331471c5c",
+  "probe_map_sha256": "ae8f459529059b723fd9d158907c1c312c7bc9dc271ee782aaf9f0c806662e70",
+  "reference_experiment_metadata_file": "m3d_baseline_reference_metadata.csv",
+  "metadata_summary": "WT_MOPS_glucose: aerobic, MG1655, log phase, 37 C, approximately 5.55 mM glucose; five replicate chips.",
+  "reference_columns": [
+    "WT_MOPS_glucose_r1",
+    "WT_MOPS_glucose_r2",
+    "WT_MOPS_glucose_r3",
+    "WT_MOPS_glucose_r4",
+    "WT_MOPS_glucose_r5"
+  ],
+  "matrix_probe_rows": 4297,
+  "panel_genes": 433,
+  "panel_genes_with_baseline": 433,
+  "panel_genes_missing_baseline": [],
+  "feature_file": "m3d_baseline_expression.csv",
+  "feature_file_sha256": "2a13f7dd3388c9dfd4ef885958319298943ff6d088c1fccf3e790d0b7c5c49d6"
+}

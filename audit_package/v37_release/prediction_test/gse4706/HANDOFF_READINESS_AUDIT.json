@@ -1,0 +1,32 @@
+{
+  "review_date": "2026-12-01",
+  "score_identity": {
+    "candidate_equals_public_repository_v7_p0_byte_for_byte": true,
+    "direct_comparison_to_separate_v35_score_file": "not possible; no distinct standalone v35 score CSV was recovered",
+    "interpretation": "Public source artifact identity is certified; do not overstate this as direct comparison to a separate v35 file."
+  },
+  "m3d_nonoverlap": {
+    "same_assay_or_dataset_overlap": "strongly ruled out: M3D Build 6 is a single-channel Affymetrix compendium; GSE4706 uses the two-channel spotted-oligonucleotide GPL534 platform",
+    "study_provenance": "GSE4706 is Franchini/Egli (2006); M3D WT_MOPS_glucose reference chips are curated with experimenter Allen TE and differ in growth conditions. Metadata scan found no GSM or source-study string matches.",
+    "accession_level_biological_aliquot_proof": false,
+    "residual_limit": "M3D chip labels have no GEO crosswalk; cannot categorically exclude the same biological aliquot being hybridized on both technologies. No evidence for such reuse was found; see provenance_nonoverlap_audit.json."
+  },
+  "static_predictor_inputs": {
+    "self_contained_after_package_updates": true,
+    "includes_compact_five_column_m3d_reference_matrix": true,
+    "includes_gpl534_probe_gene_map_and_sample_metadata": true,
+    "rebuild_environment_recorded": true
+  },
+  "end_to_end_analysis_kit": {
+    "complete": false,
+    "gse4706_target_ratios_included": false,
+    "target_omission_is_intentional_for_blinding": true,
+    "executable_evaluation_runner_included": false,
+    "pre_outcome_decision_rules_still_to_operationalize": [
+      "cluster bootstrap replicate count and whether to refit grouped CV",
+      "operon influence diagnostic and threshold",
+      "calibration non-inferiority margin or removal of that gate"
+    ]
+  },
+  "analysis_status": "No GSE4706 outcomes were joined to predictors; no association or prediction was run."
+}

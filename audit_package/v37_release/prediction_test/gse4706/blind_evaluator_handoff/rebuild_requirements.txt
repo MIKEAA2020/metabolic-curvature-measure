@@ -1,0 +1,6 @@
+# Environment used for the outcome-free predictor reconstruction run (2026-12-01)
+# Use Python 3.13.18; numerical reproducibility depends especially on SciPy/HiGHS.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.1
+cobra==0.30.0

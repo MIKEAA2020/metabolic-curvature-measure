@@ -26,3 +26,6 @@ Build: three pdflatex passes; final PDF is 47 A4 pages. The temporary build copy
 
 
 Additional V37 support files staged (2026-12-01 local): reaction_D2_event_ledger_8x.csv and its README are now included in the working package; they distinguish 440 distinct reactions from 1,760 reaction-by-event entries. The ledger inputs/witness files are already retained in the repository workspace tree. The GLPK/HiGHS caveat patch script is also retained. These additions are not a final archival release.
+
+
+Candidate external-transfer materials (2026-12-01 local): staged the GSE4706 pre-outcome feasibility/provenance kit and V37 response-audit inputs under the working package. No predictor/outcome join, correlation, or predictive model was run; the kit is neither blinded nor a matched replication. Its README, provenance audits, and SHA256SUMS record its status.

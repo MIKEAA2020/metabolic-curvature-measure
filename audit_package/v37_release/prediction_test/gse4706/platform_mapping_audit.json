@@ -1,0 +1,24 @@
+{
+  "source": "GEO GPL534 family SOFT platform table; complete table compressed input is retained outside the blind package for this derivation",
+  "platform": "GPL534 (MWG E. coli K12 Array)",
+  "source_file_sha256": "9aa247fba23586b7ba2d9de4c6840a9146d737305c585315264dcce5ae556ef7",
+  "mapping_file": "platform_GPL534_probe_gene_map.tsv",
+  "mapping_sha256": "12b61f62483f3136783fc9316cbc3fb9d12c19081dd1208141d97f25aa972c12",
+  "probe_rows": 4608,
+  "probes_with_nonempty_gene": 4286,
+  "unique_mapped_orfs": 4237,
+  "panel_genes": 433,
+  "panel_genes_with_probe": 431,
+  "panel_genes_without_probe": [
+    "b4407",
+    "b4467"
+  ],
+  "panel_genes_mapping_to_multiple_probes": {
+    "b0723": 2,
+    "b0755": 2,
+    "b0826": 2,
+    "b1262": 2,
+    "b1779": 2,
+    "b3236": 2
+  }
+}

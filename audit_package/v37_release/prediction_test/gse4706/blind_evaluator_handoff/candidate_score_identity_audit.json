@@ -1,0 +1,28 @@
+{
+  "status": "certified rowwise against the public repository P0 artifact; direct file-to-file comparison with a distinct v35 score CSV was not possible because none was recovered", 
+  "candidate_file": "kappa_mu_locked_P0.csv",
+  "reference_repository_commit": "9085e1c57ce50915765e42c989642e3331471c5c",
+  "reference_repository_path": "download/deepseek_bridge/v7_P0_glucose_decline.csv",
+  "candidate_sha256": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55",
+  "reference_sha256": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55",
+  "same_sha256": true,
+  "candidate_rows": 433,
+  "reference_rows": 433,
+  "genes_unique_in_both": true,
+  "row_order_identical": true,
+  "unmatched_genes": 0,
+  "columns_compared_exactly": [
+    "gene",
+    "kappa_mu",
+    "kappa_vg_all",
+    "kappa_vg_int",
+    "kappa_dual_int",
+    "kappa_dual_all",
+    "kappa_c",
+    "kappa_v_lex",
+    "n_rxns"
+  ],
+  "all_values_exact": true,
+  "manuscript_crosscheck": "The v35 manuscript states that the independent rerun matched all 433 per-gene kappa_mu and kappa_v_lex deposited reference values within 9.1e-11, and its V7 section refers to the P0 glucose-decline trajectory. The public V7 P0 CSV is byte-identical to this candidate input. No separate standalone v35 score file was recovered for direct comparison.",
+  "interpretation": "This certifies provenance and identity to the public deposited P0 vector, not an independent biological validation and not outcome analysis."
+}

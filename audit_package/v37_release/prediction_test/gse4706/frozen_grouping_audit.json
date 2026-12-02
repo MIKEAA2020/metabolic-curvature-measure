@@ -1,0 +1,48 @@
+{
+  "status": "frozen before score-outcome join; no GSE4706 outcome read",
+  "panel_n": 433,
+  "annotation_source": "public repository data/precise/data/{gene_info.csv,TRN.csv}",
+  "repository_commit": "9085e1c57ce50915765e42c989642e3331471c5c",
+  "gene_info_sha256": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d",
+  "trn_sha256": "5442befe3771ea39ddc25b4f1f998a9eeaf5f40cbe1076e764465c975adedf3c",
+  "operon_annotation": "gene_info.csv operon field; all 433 panel genes mapped; missing/blank values would become gene-specific singleton groups",
+  "fold_assignment": "int(first 8 hex digits of SHA256(UTF-8 operon_group), 16) modulo 5; groups remain intact",
+  "fold_sizes": [
+    {
+      "outer_fold": 0,
+      "genes": 74,
+      "operon_groups": 47
+    },
+    {
+      "outer_fold": 1,
+      "genes": 66,
+      "operon_groups": 43
+    },
+    {
+      "outer_fold": 2,
+      "genes": 102,
+      "operon_groups": 64
+    },
+    {
+      "outer_fold": 3,
+      "genes": 91,
+      "operon_groups": 60
+    },
+    {
+      "outer_fold": 4,
+      "genes": 100,
+      "operon_groups": 70
+    }
+  ],
+  "unique_operon_groups": 284,
+  "singleton_groups": 215,
+  "max_operon_group_size": 13,
+  "regulon_sensitivity": "TRN.csv regulator-to-gene edges retained as overlapping memberships; not forced into a partition",
+  "panel_genes_with_regulator_edge": 365,
+  "regulator_edge_count_panel": 1304,
+  "regulator_count_panel": 104,
+  "files": [
+    "frozen_gene_groups_folds.csv",
+    "frozen_regulon_edges.csv"
+  ]
+}

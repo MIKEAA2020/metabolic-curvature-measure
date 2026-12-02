@@ -1,0 +1,38 @@
+{
+  "purpose": "model feature rebuild only; no expression outcomes loaded",
+  "solver_engine_source": "public repository scripts/lp_engine.py",
+  "public_repository_commit": "9085e1c57ce50915765e42c989642e3331471c5c",
+  "model": "iJO1366.json",
+  "seed": 20240901,
+  "trajectory_anchors_glucose": [
+    5.0,
+    4.2,
+    3.4,
+    2.7,
+    2.0,
+    1.5,
+    1.2,
+    1.0
+  ],
+  "trajectory_anchors_oxygen": [
+    22.0,
+    18.5,
+    15.0,
+    12.0,
+    9.0,
+    7.0,
+    5.5,
+    5.0
+  ],
+  "refinement_per_segment": 8,
+  "n_flux_samples": 57,
+  "dt": 0.017857142857142856,
+  "n_panel_genes": 433,
+  "n_nonzero_deposited_scores": 424,
+  "max_abs_score_difference": 9.0821572484856e-11,
+  "max_abs_score_difference_nonzero": 9.0821572484856e-11,
+  "n_scores_within_1e-8": 433,
+  "n_scores_within_1e-7": 433,
+  "n_reaction_map_missing": 0,
+  "features_file": "model_features.csv"
+}
