@@ -3,7 +3,7 @@
 **Source:** `journal_manuscript_v37_audit_implemented.tex`  
 **Base:** `journal_manuscript_v36_adjudicated.tex` (unchanged)  
 **Generator:** `make_v37.py`  
-**Build:** `v37_build_ragged/` (microtype-expansion workaround)
+**Build:** three-pass build used `v37_build_ragged/` as a microtype-expansion workaround; temporary build directories were removed after the final PDF, source, and pass records were archived in the v37 branch package.
 
 ## Implemented
 
@@ -11,7 +11,7 @@
 - Added three supplementary tables: all 13 M1 runs; the 435→433→424 panel flow with nine zero-score IDs; and a post-hoc multiple-testing summary.
 - Clarified the GPR class counts as classes represented in the active panel and covered by the case analysis; defined b2097 as an *E. coli* locus identifier and “κV variation” as sample variance over T1–T8.
 - Defined the two value/flux ratios separately by numerator, denominator, measure, path/cut, and normalization; distinguished value kinks, flux-map events, and path corners.
-- Restored a bounded inventory of working v36 materials in Data Availability. The inspected GitHub snapshot is pinned to commit `c796b8907a00f36f4e951e5ce749a48ad583b92a`; the current v37 source/PDF remain local, unpublished working files.
+- Restored a bounded inventory of working v36 materials in Data Availability. The inspected GitHub snapshot is pinned to commit `c796b8907a00f36f4e951e5ce749a48ad583b92a`; the current v37 source/PDF are preserved as unpublished working files in the repository branch `audit/v37-working-package-2026-12-02`.
 - Replaced the blanket nominal-p statement with explicitly declared, post-hoc BH families. No single paper-wide family was imposed because the tests concern different outcomes, units, and designs. Families include the 11 M1 sweep tests, all four M1 branch-degree cutoffs, three M1 reaction classes, three M3 order diagnostics, three M3D primary-response diagnostics, two matched-path partial associations, two CRP contrasts, and two operon score-gap permutations. Existing separate BH enrichment families (31 regulons, 31 operons, 18 iModulons) remain intact. Tests outside these named families remain nominal and exploratory; family definitions are not preregistered.
 - The 11 M1 sweep-level MWU tests all remain below BH q=0.05 (maximum q=0.001675; seven q≤1e-4). Other adjusted values are reported in the manuscript’s Supplementary Table S3 and member-level `V37_MULTIPLICITY_AUDIT.csv`. Three small JSON inputs used for artifact-based calculations are retained under `multiplicity_inputs/`; hashes and provenance are recorded in `MULTIPLICITY_INPUTS_SHA256.txt` and `MULTIPLICITY_INPUTS_README.md`.
 - Created `V37_NUMBER_CROSSWALK.csv` (34 claim-group rows, commit-pinned). It remains incomplete: appendix proof-battery values and some derived-data joins still need exact source mappings. That limitation remains explicit in the manuscript.
