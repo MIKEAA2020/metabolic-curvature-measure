@@ -1,0 +1,11 @@
+v37 proof-audit build record
+Date: 2026-12-01
+Source: journal_manuscript_v37_audit_implemented.tex
+References: journal_manuscript_v25_dam_refs.tex
+Build: three pdflatex passes, A4, 47 pages. For the build only, a temporary source copy applied \\microtypesetup{expansion=false} after microtype to avoid the environment's font-expansion failure; the manuscript source is unchanged by that workaround.
+Final pass: no LaTeX warnings, unresolved citations/references, overfull/underfull boxes, or errors.
+PDF: journal_manuscript_v37_audit_implemented.pdf
+SHA-256 source: 92cca910350c0de74225de676fdbe4d1d380bd74d269c674943d2b53cbcbae3f
+SHA-256 references: 250f4e0a757067e09a36e107a30a9fa9e0572ba11197d46f77464646332768d9
+SHA-256 PDF: f77b0ad086e882bd3243301b1870322d459c28e3d28b3e45e99532a7a86ab1e8
+Proof coverage is documented separately in V37_PROOF_COMPLETENESS_AUDIT.md. Scientific-content comparison is documented in V37_CONTENT_PRESERVATION_AUDIT.md.

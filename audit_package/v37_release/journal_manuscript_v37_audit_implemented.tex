@@ -388,15 +388,45 @@ maximum over $R(g)$ further prevents an additive decomposition.
 \end{proposition}
 
 \begin{proof}
-The vector identity follows by expanding the two terms on the right.
+On each open path segment on which both the path and the selected map
+remain in fixed affine pieces, the chain rule gives
+$\dot v^*=K\tau$. Taking its two one-sided limits at $t_e$ gives
+$\Delta\dot v_e=K_+\tau_+-K_-\tau_-$. Expanding the two terms in
+the proposed split yields
+\[
+\tfrac12(K_+-K_-)(\tau_++\tau_-)
++\tfrac12(K_++K_-)(\tau_+-\tau_-)
+=K_+\tau_+-K_-\tau_-,
+\]
+which proves the exact decomposition and its pure-crossing and
+pure-corner special cases.
+
+For the isolated transverse facet crossing, continuity of $v^*$
+means that its two affine formulas agree at every point of the common
+facet. Their difference is an affine map that vanishes on that facet.
+Its linear part $K_+-K_-$ therefore annihilates every tangent vector
+to the facet. The row of this matrix for reaction $r$ must consequently
+be parallel to the facet normal, so
+$(K_+-K_-)_{r,:}=a_r n^\top$ for some scalar $a_r$. The distributional
+Hessian of a continuous piecewise-affine scalar function has facet
+density equal to its gradient jump tensored with the unit normal;
+therefore reaction $r$ has density
+$a_r n\otimes n$, while contraction along the common path tangent
+$\tau$ gives the slope jump $a_r(n^\top\tau)$. This establishes the
+claimed distinction between the ambient tensor and its pathwise
+contraction.
+
 For the scalar mesh identity, write the sampled first differences as
 secant slopes. If a single slope jump $J$ lies between adjacent mesh
 points at relative location $\alpha\in[0,1]$, the two affected
 second differences divided by $h$ are $\alpha J$ and
 $(1-\alpha)J$; their absolute values sum to $|J|$. If the event lies
 on a mesh point, one second difference equals $J$ and the others are
-zero. Non-overlap lets these contributions sum event by event. This
-proves the formula under the stated resolution and endpoint-completeness
+zero. Non-overlap lets these contributions sum event by event. The
+endpoint convention ensures that every included event has both
+stencils; excluding endpoint-cell events (or adding the stated ghost
+samples) removes any uncounted boundary contribution. This proves the
+formula under the stated resolution and endpoint-completeness
 conditions. \qed
 \end{proof}
 
@@ -461,8 +491,8 @@ curvature depends solely on the network bounds and stoichiometry, and
 is completely invariant to how ties are broken between alternative
 optimal flux solutions. Concavity fails in general under OR
 (isoenzyme) GPR rules for simultaneous multi-gene capacity vectors;
-single-gene axes, exchange-bound families, and AND-only subnetworks
-retain it. For OR-containing rules the value function remains
+single-gene knockdown axes, exchange-bound families, and AND-only
+subnetworks retain it. For OR-containing rules the value function remains
 continuous piecewise affine and carries the signed crease measure of
 Proposition~\ref{prop:semiconvex}; only the Monge--Amp\`ere layer
 requires the concave class.
@@ -595,10 +625,10 @@ hypotheses, continuity is a conclusion of the proposition, not an
 independent boundary-matching assumption. The floating-point solver's
 tolerance-based output is not automatically identical to this exact
 selector. On the fixed reference-physiology domain
-$\mathcal D=([2,5]\times[9.25,22])\cup([1,2.5]\times[5,22])$, the
-A 16-triangle primal--dual certificate supports uniqueness and an
-affine representation of the computed selector to the stated
-numerical tolerances. Applying the exact-selector continuity result to
+$\mathcal D=([2,5]\times[9.25,22])\cup([1,2.5]\times[5,22])$, a
+16-triangle primal--dual certificate supports uniqueness and an affine
+representation of the computed selector to the stated numerical
+tolerances. Applying the exact-selector continuity result to
 the computed map is conditional on those witnesses representing the
 actual selector throughout each cell. Neither global uniqueness of the
 fixed-seed selector nor equivalence of the numerical solver output to
@@ -2849,12 +2879,11 @@ bridge keeps the quantitative rate.
 
 \section{Proofs}\label{sec:proofs}
 
-This appendix proves the results of the manuscript in full. Where an
-argument would repeat textbook material, the standard source is cited
-in lieu of reproduction; the two long technical arguments
-(Assumption~\ref{ass:lex} and the reconstruction part (iv) of
-Theorem~\ref{thm:Bprime}) are delegated to
-Appendix~\ref{sec:techproofs} and cited there.
+This appendix gives the complete proofs of the manuscript-specific
+results. Standard textbook results are invoked with citations rather
+than reproved. The full proofs of Proposition~\ref{prop:lexpwa} and
+part (iv) of Theorem~\ref{thm:Bprime} are given in
+Appendix~\ref{sec:techproofs}.
 
 \subsection{Proof of Proposition~\ref{prop:alex}}
 
@@ -3028,7 +3057,8 @@ the inequality on skeleton sets forces the singular part itself
 PSD, so $D^2 f \succeq 0$. Mollifying, $D^2(f * \rho_\varepsilon)
 = (D^2 f) * \rho_\varepsilon \succeq 0$, and $f * \rho_\varepsilon
 \to f$ uniformly, so $f$ is convex as a uniform limit of convex
-functions. The converse is trivial. The numerical form: the
+functions. Conversely, if $f$ is convex, then $D^2f\succeq0$ as a
+distribution, so $f$ is $0$-semiconvex. The numerical form: the
 smallest violating scale $h_{\max}(\lambda)$ of the OR-plus-cap
 value function satisfies $h_{\max} = 1/(2\lambda)$ --- i.e.\
 $\lambda\,h_{\max} = 1/2$, the measured $0.500$ identity of the
@@ -3061,20 +3091,38 @@ exactly $2$. \qed
 
 \subsection{Proof of Theorem~\ref{thm:Bprime}}
 
-\emph{(i).} The interpolant $u_h$ is continuous piecewise affine, so
-the facet computation of the proof of
-Proposition~\ref{prop:twolayer}(i) applies verbatim: $D^{2}u_h$ is
-the finite signed measure $\sum_{F} [\nabla u_h]_F \otimes n_F\,
-\HH^{p-1}|_F$ over the interior facets of $\mathcal{T}_h$, with
-the jump constant on each facet (hence the atom $A_F = [\nabla
-u_h]_F \otimes n_F\,|F|$ of Definition~\ref{def:mu}, and $[\nabla
-u_h]_F = [\partial_{n}u_h]_F\,n_F$ by continuity of $u_h$). No atoms
-sit on lower-dimensional strata: the mass in $B_\varepsilon(v)$
-around a point $v$ of a codimension-two stratum is at most
-$\sum_{F \ni v} |[\partial_n u_h]_F|\,\HH^{p-1}(F \cap
-B_\varepsilon(v)) = O(\varepsilon^{p-1}) \to 0$, each facet being a
-$(p-1)$-polytope whose intersection with the ball is contained in a
-$(p-1)$-ball of radius $\varepsilon$.
+\emph{(i).} Let $\mathcal T_h$ be the finite polyhedral cell complex on
+which $u_h$ is affine, with constant gradient $g_\tau$ on each cell
+$\tau$. For $\varphi\in C_c^\infty(\operatorname{int}\Omega)$, integrate
+by parts on each cell. For coordinate indices $i,j$,
+\[
+\langle \partial_j\partial_i u_h,\varphi\rangle
+=-\sum_{\tau\in\mathcal T_h}\int_\tau (g_\tau)_i\,\partial_j\varphi\,dx
+=-\sum_{\tau\in\mathcal T_h}\int_{\partial\tau}(g_\tau)_i\varphi\,n_{\tau,j}\,d\mathcal H^{p-1}.
+\]
+Contributions on boundary facets cancel because $\varphi$ is compactly
+supported in the interior. On an interior facet $F$, orient $n_F$ from
+the minus cell to the plus cell. The two boundary terms sum to
+$([g_F])_i(n_F)_j\int_F\varphi\,d\mathcal H^{p-1}$, so, as a
+matrix-valued distribution,
+\[
+D^2u_h=\sum_{F\in\mathcal F_h^{\rm int}}[\nabla u_h]_F\otimes n_F\,\mathcal H^{p-1}|_F.
+\]
+The gradients on the two sides are constant, hence each jump is constant
+on $F$. Continuity of $u_h$ means its restrictions to $F$ agree;
+differentiating that equality in every tangent direction $t$ gives
+$t^\top[\nabla u_h]_F=0$. Thus the jump is normal,
+$[\nabla u_h]_F=[\partial_nu_h]_F n_F$, and the density is the
+symmetric tensor $[\partial_nu_h]_F n_F\otimes n_F$. Integrating over
+$F$ gives the atom $A_F=[\nabla u_h]_F\otimes n_F\,|F|$ of
+Definition~\ref{def:mu}. There is no additional measure on
+lower-dimensional strata: the integration-by-parts formula contains
+only facet integrals. More explicitly, near a point $v$ on a
+codimension-two stratum, only finitely many incident facets contribute,
+and each satisfies
+$\mathcal H^{p-1}(F\cap B_\varepsilon(v))\le C_F\varepsilon^{p-1}$;
+with constant facet density, their total variation is
+$O(\varepsilon^{p-1})\to0$ for $p\ge2$.
 
 \emph{(ii).} For $\varphi \in C_c^\infty(\operatorname{int}\Omega)$,
 $\langle D^{2}u_h, \varphi\rangle = \int_\Omega u_h\, D^{2}\varphi
@@ -3138,17 +3186,18 @@ slope process $u_h'$ is nondecreasing piecewise constant, and
 \|\mu_h\|_{\TV} = \mu_h([a,b]) = \sum_{k} \Delta u_h'(t_k)
 = u_h'(b) - u_h'(a) \to u'(b) - u'(a) = \mu([a,b]) = \|\mu\|_{\TV},
 \]
-the endpoint slopes being one-sided secant slopes of $u$; the
-concave case is identical up to sign. The parametric-LP value
-function is concave, so its one-dimensional restrictions satisfy this
-scalar one-signed result. The argument does not extend to the
+the endpoint slopes being one-sided secant slopes of $u$. If $u$ is
+concave, apply the convex calculation to $-u$: its interpolant is
+$-u_h$, its nondecreasing slope jumps have the same absolute values,
+and the same endpoint convergence gives $\|\mu_h\|_{\TV}\to
+\|\mu\|_{\TV}$. The parametric-LP value function is concave, so its
+one-dimensional restrictions satisfy this scalar one-signed result. The argument does not extend to the
 vector-valued selected flux map or to $\kmu$ along a $C^{1}$ trajectory;
 no total-variation convergence theorem for $\kmu$ is asserted here.
 
-\emph{(iv).} The reconstruction statement is proved in
-Appendix~\ref{sec:techproofs} (quadratic exactness of the per-cell
-facet sum on structured complexes, a third-order Taylor remainder
-bound, and the $L^{1}$ summation over cells).
+\emph{(iv).} The complete proof is given in
+Appendix~\ref{sec:techproofs}, under the proof heading for
+Theorem~\ref{thm:Bprime}(iv).
 
 \emph{(v).} We give an explicit estimate, which also states the
 regularity and boundary scope of the resolution claim. Fix
@@ -3228,16 +3277,16 @@ this static measure-scaling statement. \qed
 
 \section{Technical proofs}\label{sec:techproofs}
 
-The two long arguments deferred from Appendix~\ref{sec:proofs}.
+Complete proofs of Proposition~\ref{prop:lexpwa} and part (iv) of Theorem~\ref{thm:Bprime} follow.
 
 \subsection{Proof of Proposition~\ref{prop:lexpwa}}
 
 We prove continuity by induction over the stages and piecewise
-affinity by the finite chamber decomposition for parametric linear programs. Fix a
-cell on which the stage-$k$ matrix $A_k$ is fixed and the right-hand
-side $b_k(\theta)$ is continuous piecewise affine. For any two
-parameters $\theta,\theta'$ in this cell, the Hoffman error bound
-for the fixed matrix gives, for every $x\in Q_k(\theta)$,
+affinity by the finite chamber decomposition for parametric linear
+programs \citep{borrelli2003}. Fix a cell on which the stage-$k$
+matrix $A_k$ is fixed and the right-hand side $b_k(\theta)$ is
+continuous piecewise affine. By Hoffman's error bound for a fixed
+matrix \citep{hoffman1952}, for every $x\in Q_k(\theta)$,
 \[
 \operatorname{dist}(x,Q_k(\theta'))
 \le H_k\,\|(A_kx-b_k(\theta'))_+\|
@@ -3266,18 +3315,27 @@ Hoffman argument applies at the next stage, proving continuity of its
 value and feasible-set correspondence inductively.
 
 A finite common refinement and the multiparametric-LP chamber theorem
-give finitely many polyhedral cells on which every stage value and
-optimal-face graph are polyhedral and every value is affine. At the
-last stage, a singleton optimal face is a unique basic solution on
-each chamber and hence is affine there. The Hoffman/Berge continuity
-argument already proved that the selector itself is continuous, so
-these affine formulas necessarily agree on shared cell boundaries;
-matching is a consequence, not an additional hypothesis. A fixed
-objective avoiding the finitely many edge-direction orthogonality
-hyperplanes is sufficient for final-stage uniqueness. This proves the
-claim. The argument is for the exact parametric LP selector. Finite
-solver feasibility tolerances are numerical approximations and require
-separate certification before being identified with that exact map.
+\citep{borrelli2003} give finitely many polyhedral cells on which every
+stage value and optimal-face graph are polyhedral and every value is
+affine. At the last stage, the objective is continuous and the feasible
+sets are nonempty compact and vary continuously in Hausdorff distance,
+as proved above. Berge's maximum theorem \citep{berge1963} therefore
+makes the final argmax correspondence upper hemicontinuous with
+nonempty compact values. Under the assumed singleton condition it is a
+continuous single-valued map: if $\theta_n\to\theta$, local Hausdorff
+continuity bounds the sequence of optimizers; every convergent
+subsequence has a limit in the argmax set at $\theta$ by upper
+hemicontinuity, and that set contains only $x^*(\theta)$. Thus the
+whole sequence converges to $x^*(\theta)$. The optimizer is affine on
+each chamber because there it is the unique basic solution of a
+parametric linear program. Continuity forces adjacent affine formulas
+to agree on shared boundaries; matching is a consequence, not an
+additional hypothesis. A fixed objective avoiding the finitely many
+edge-direction orthogonality hyperplanes is sufficient for
+final-stage uniqueness. This proves the claim. The argument is for the
+exact parametric LP selector. Finite solver feasibility tolerances are
+numerical approximations and require separate certification before
+being identified with that exact map.
 \qed
 
 The earlier parameter-dependent-objective example is deliberately kept

@@ -19,3 +19,7 @@ Historical 372-check inventory: historical v32 report is 372/372 for v22/v15 onl
 Other adjudications preserved: Eno threshold sensitivity is operational, not a biological-event claim; M3D max-over-four response construction is reproduced and alternative endpoints remain post hoc; overlapping TRN/iModulon memberships do not support simple cluster-robust intervals; subsystem/flux matching has poor common support (19/110) and remains descriptive. No global solver-equivalence claim is made.
 
 Status: manuscript remains a draft and no final archival deposit is claimed. Outstanding manuscript/release work includes author review of scientific content, complete claim-to-artifact mapping, full applicable numerical verification on one frozen package, M3D probe-to-locus mapping documentation, overlap-aware dependence uncertainty, and a version-specific archival deposit/DOI.
+
+
+Proof-completeness/content-preservation pass (2026-12-01 local): all 15 theorem-like environments are mapped to full in-article/appendix proofs or citations for standard textbook results; proof audit and source-level pre-pruning comparison are documented in the two V37 audit markdown files.
+Build: three pdflatex passes; final PDF is 47 A4 pages. The temporary build copy used \microtypesetup{expansion=false}; the manuscript source is unchanged by that workaround. Final pass had no warnings, unresolved references/citations, box warnings, or errors. This is not a v37-wide numerical-suite pass and does not change the working-package/not-final-release status.
