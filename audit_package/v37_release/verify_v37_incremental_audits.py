@@ -37,7 +37,7 @@ check('Manuscript states Eno threshold sensitivity caveat','event labels are non
 check('Manuscript states M3D response construction and post-hoc status','Response-construction sensitivity' in tex and 'post-hoc construction' in tex and 'five-chip glucose-reference mean' in tex)
 check('Manuscript discloses annotation-overlap influence limits','leave-one-group-out' in tex and '361 of 424 genes' in tex and 'intervals may therefore remain optimistic' in tex)
 check('Manuscript characterizes matched enrichment as descriptive','only 19 of the 110' in tex and 'does not establish flux- or subsystem-independent' in tex and 'no inferential test or' in tex)
-check('Manuscript provenance table points to score-join reproduction','audit_v37_regulon_score_join.py' in tex and 'score-join/output crosswalk remains to be frozen' not in tex)
+check('Manuscript has concise data availability statement','Data and Code Availability' in tex and 'a16968bd3b7818e7f864707bbab2de8e09237434' in tex and '372-check numerical suite' not in tex)
 for n,ok,d in checks: print(('PASS' if ok else 'FAIL')+': '+n+((' — '+d) if d else ''))
 print(f'{sum(ok for _,ok,_ in checks)}/{len(checks)} incremental audit assertions passed')
 if not all(ok for _,ok,_ in checks):raise SystemExit(1)

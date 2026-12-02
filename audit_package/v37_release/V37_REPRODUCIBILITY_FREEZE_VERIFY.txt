@@ -6,6 +6,7 @@ PASS: SHA-256 V37_LATEST_VALIDATION_LOG.txt
 PASS: SHA-256 REVISION_v37_IMPLEMENTATION_NOTES.md
 PASS: SHA-256 audit_v37_regulon_score_join.py
 PASS: SHA-256 implement_v37_regulon_score_join_provenance_patch.py
+PASS: SHA-256 implement_v37_manuscript_content_not_audit_diary.py
 PASS: SHA-256 regulon_score_join_inputs/kappa_mu_locked_P0.csv
 PASS: SHA-256 regulon_score_join_inputs/TRN.csv
 PASS: SHA-256 regulon_score_join_inputs/v17_insight_substantiation_reference.json
@@ -33,5 +34,5 @@ PASS: SHA-256 V37_TARGETED_AUDIT_LOG.txt
 PASS: Legacy baseline is historical 372/372
 PASS: No historical record is mislabeled as v37 PASS
 PASS: Score-to-TRN join is reproducible
-PASS: Manuscript table provenance cites the frozen join
-36/36 freeze checks passed
+PASS: Manuscript gives concise data/code location
+37/37 freeze checks passed

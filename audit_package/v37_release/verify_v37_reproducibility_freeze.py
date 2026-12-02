@@ -14,7 +14,7 @@ ck('No historical record is mislabeled as v37 PASS',J['v22_round_only']==6 and J
 RGL=json.loads((R/'V37_REGULON_SCORE_JOIN_AUDIT.json').read_text())
 ck('Score-to-TRN join is reproducible',RGL['n_positive_background']==424 and RGL['n_top_quartile_including_ties']==110 and RGL['n_tested_regulons']==31 and RGL['n_BH_q_lt_0_10']==11 and RGL['archived_reference_comparison']['all_counts_exact'])
 tex=(R/'journal_manuscript_v37_audit_implemented.tex').read_text()
-ck('Manuscript table provenance cites the frozen join','audit_v37_regulon_score_join.py' in tex and 'score-join/output crosswalk remains to be frozen' not in tex)
+ck('Manuscript gives concise data/code location','Data and Code Availability' in tex and 'versioned public repository snapshot' in tex and '372-check numerical suite' not in tex)
 for n,ok,d in checks:print(('PASS' if ok else 'FAIL')+': '+n+((' — '+d) if d else ''))
 print(f'{sum(ok for _,ok,_ in checks)}/{len(checks)} freeze checks passed')
 if not all(ok for _,ok,_ in checks):raise SystemExit(1)

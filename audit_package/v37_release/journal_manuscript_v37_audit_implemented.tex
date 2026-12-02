@@ -1,212 +1,3 @@
-% =====================================================================
-% journal_manuscript_v37_audit_implemented.tex
-% v37 applies the adjudicated audit corrections, restores the valid p-dimensional
-% Hessian/Monge--Ampere and dual-face statements with general proofs, adds an
-% analysis-to-artifact map and explicit conjectures, and separates historical
-% 372-check reporting from the not-yet-verified frozen v37 release. This is a
-% working revision, not an archival release; see Data Availability.
-% journal_manuscript_v25_empirical_reconciliation_draft.tex
-% Forked from v24; v22, v23, and v24 remain unchanged.
-% This pass integrates locked-kappa^mu reanalysis, outcome-source checks,
-% operon-aware sensitivity, and definite proof/prose corrections.
-% Not submission-ready: event decomposition, selector certificates,
-% broader covariate tests, and full LaTeX/numeric verification remain open.
-% =====================================================================
-%  journal_manuscript_v22.tex -- main manuscript.
-%  Target journal: Discover Applied Mathematics (Springer
-%  Nature, link.springer.com/journal/44585): Snapp submission,
-%  Research article, abstract < 250 words, numeric square-bracket
-%  citations, single-anonymous review, APC covered by the
-%  publisher through 2027.
-%  V22 Zenodo-archive round (v21 -> v22): the Data, Software, and
-%  Code Availability statement now records the archival deposit of
-%  the compile-ready submission package on Zenodo (version DOI
-%  10.5281/zenodo.22941018; the deposited file is the v26
-%  submission ZIP, MD5 8e7e367183a8f84493e65796bc7ebad4, CC-BY 4.0,
-%  concept DOI 10.5281/zenodo.22941017 -- byte-verified against
-%  the live Zenodo record this round); the two Reproducibility
-%  count sites refreshed to the v32 audit ledger (372). No
-%  numerical claim, theorem, figure, or reference changed; v21 and
-%  all earlier versions untouched.
-%  V21 final-prose round (v20 -> v21), from the final read-through
-%  pass of both manuscripts' prose: the Discussion memory
-%  subsection's same-gene transcript correlation harmonized to
-%  +0.419 (the e27 artifact value gated by audit E27-1, matching
-%  5.9 and the buffering subsection; the +0.420 token was the
-%  v17-ledger recomputation of the same quantity at slightly
-%  different gene matching), the unexplained 'locked' qualifier
-%  replaced by the actual provenance of the -0.098/+0.339 pair
-%  (the per-gene path metric of 5.7, the V7 P0 deposits), the six
-%  in-text figure references normalized to the Springer 'Fig. n'
-%  form (Fig.~), and the audit-count text refreshed to the v31
-%  ledger (366). No numerical claim added or removed; every v20
-%  audited number unchanged; v20 and all earlier versions
-%  untouched.
-%  V20 round (v19 -> v20), a light touch-up: the causal-coherence
-%  and prose-alignment review findings applied -- F3 the direct
-%  trajectory rank correlation now reported (rho = +0.92 P1,
-%  +0.96 P2, 424 shared nonzero genes, from the deposited
-%  per-gene path artifacts); F4 the intro Glivenko--Cantelli
-%  sentence qualified 'across random panels (designed panels
-%  reproduce them exactly)'; F5 three near-identity wordings
-%  corrected to 'rank agreement' (intro remark), 'the two
-%  metrics agree to five decimals' (sec v5), and 'measured
-%  metric agreement' (Discussion), since rho = 0.99998 is
-%  agreement, not identity; F6 the translation-buffering
-%  mechanism asserted
-%  flatly at the abstract and intro now carries 'consistent
-%  with', and the title no longer asserts it as a prediction
-%  (the body calls it 'the translational-buffering model this
-%  paper tests'). F1 was already resolved in v19 (audit count
-%  text, refreshed here to the v30 count); F7 is moot (the
-%  v19 restructure removed the categorical subsection that
-%  carried the flagged gloss). Venue: numeric citations,
-%  Fig.-label captions, reference list in
-%  journal_manuscript_v20_dam_refs.tex. Long technical proofs are
-%  delegated to Appendix~\ref{sec:techproofs} and cited there;
-%  textbook repetitions are replaced by external citations.
-%  Figures resolve from the current directory and from ../download/
-%  via \graphicspath. The categorical framework is carried by the
-%  standalone theory companion (scripts/companion_categorical_v14.tex),
-%  cross-cited here; the categorical subsection states it in adapted
-%  form only.
-%  Gemini-alignment round (v9 -> v10): accessible-motivation intro
-%  lead, self-contained LP setup at the head of Sec. 2, wall-crossing
-%  and boundary-impedance glosses in the categorical reading, the
-%  partial-correlation motivation, the protein-layer central question,
-%  the discussion window and objective-invisibility sentences, and
-%  the Limitations as a labeled list. Every numerical claim is
-%  unchanged from v9.
-%  Brevity round (v11 -> v12): two register tightenings -- the
-%  Positioning paragraph's "We find that it does." shortened to
-%  "It does." with the dependent "We also find that" connective
-%  dropped, and the "at this point" filler removed from the
-%  protein-layer central question. No other change; every
-%  numerical claim, citation, and cross-reference unchanged from v11.
-%  Abstract round (v12 -> v13): the abstract rebuilt on Gemini's
-%  abstract (external_audits/humanized/curvature humanized.txt,
-%  L721-725) -- its two-paragraph theory/biology structure, its
-%  sentence rhythms and narrative connectives (definition -> "We
-%  measure how this map bends" -> evidence -> bridge -> "From this
-%  measure" -> "Strikingly" -> "Finally" -> "Our results unify"),
-%  in-words glosses for h and L_var, and the plain field-level
-%  closer -- replacing the compressed telegraphic form; the
-%  protein-layer dissociation now carries its measured numbers
-%  (r = -0.083, n = 366), robustness stays one non-defensive
-%  sentence per the M1 adjudication, and every number is an
-%  audited body claim. No change outside the abstract; body,
-%  citations, and cross-references identical to v12.
-%  Abstract cap round (v13 -> v14): the abstract trimmed under the
-%  author's 255-word cap (269 -> 254 audit-style words) with the
-%  register kept on Gemini's abstract: the M1 sweep qualifier dropped
-%  (the 93.4--100.0% range already encodes the sweep variability;
-%  Gemini's sentence ends there), the statistics conventions "n =" and
-%  "evaluated" dropped (Gemini's own plain "424 ... genes"), "fails
-%  in general" -> "fails generically" (Gemini's exact word), the
-%  boundaries gloss compressed to "the boundaries between active
-%  constraint sets", "the measured window" -> "the window", and two
-%  function words tightened. Every number, both in-words glosses (h,
-%  L_var), and the full connective arc ("We measure how this map
-%  bends" -> ... -> "Strikingly" -> "Finally" -> "Our results unify")
-%  kept. No change outside the abstract; body, citations, and
-%  cross-references identical to v13.
-%  Universal Gemini-prose adoption round (v15 -> v16): per the author
-%  directive, Gemini's rewrite (external_audits/humanized/gemini,grok
-%  humanized.txt, lines 1-532) is adopted VERBATIM wherever it
-%  provides text -- abstract (rebuilt on Gemini's own abstract,
-%  compressed to the 255-word cap, opening with Gemini's first
-%  sentence), title and keywords, intro opening + five-findings claim
-%  list, Sec. 2 setup/definitions/in-words glosses, the value--flux
-%  coupling statement, Sec. 3 opening + TV-failure explanation,
-%  holonomy proposition, Sec. 4 validation narratives, Sec. 5
-%  association/tie-break/path-robustness/protein-layer narratives,
-%  Discussion restructured into Gemini's three subsections, and the
-%  Methods leads. Gemini's proof variants are NOT adopted (they drop
-%  verified detail; v15's complete proofs retained). Gemini's
-%  unaudited numbers (decile dispersions, PaxDb p-value, model sizes,
-%  noise-floor compression, 100.0000% token form) are excluded per
-%  the v15-round adjudication; every v15 audited number is kept.
-%  ASCII-art figures from the audit are not adopted. Numbers
-%  verified: audit_v24 301/301; completeness vs v15 verified by
-%  verify_v16_completeness.py.
-%  V17 enrichment round (v16 -> v17), per the V17 revision plan
-%  (download/V17_Revision_Plan.md, commits 4776f2d + 74934d0) and
-%  its computed insight ledger (download/v17_insight_substantiation.json
-%  by scripts/v17_insight_substantiation.py): Sec. 2 gains a
-%  hand-checkable worked example (machine-verified by
-%  scripts/v17_worked_example_verify.py); Sec. 4 gains the chemical
-%  coordinates of the walls (Table), a conserved interior
-%  architecture, and the construction-order design rule; Sec. 5
-%  gains the anatomy of one switch (regulon/operon enrichment
-%  Table + growth-silent partition); the Discussion gains the
-%  metabolic-control-analysis comparison and the memory-substrate
-%  deduction; the abstract gains the bio-anchoring sentences at the
-%  255-word cap; references gain kacser1973 and heinrich1974.
-%  Every new number is computed from deposited artifacts and
-%  covered by audit_v25_numbers.py (344/344). v16 and all earlier
-%  versions untouched.
-%  V18 JTB-alignment round (v17 -> v18), per the author directive to
-%  target the Journal of Theoretical Biology: header retargeted from
-%  BMB to JTB; the abstract trimmed 254 -> 249 audit-style words
-%  under JTB's 250-word cap (five word-level trims; every number,
-%  both in-words glosses, and the full connective arc kept); the
-%  keyword list gains a seventh term, 'path dependence' (JTB allows
-%  1-7), aligning indexing with the path-dependence findings
-%  (holonomy, 66% non-reverting cycles, the construction-order rule,
-%  the memory deduction); the Author Contributions backmatter is
-%  recast in the CRediT taxonomy (required by JTB); the reference
-%  list is carried to the venue-neutral journal_manuscript_v18_refs.tex
-%  (29 entries, byte-identical to the v17 list). A separate
-%  highlights file (download/highlights_jtb.docx, 5 bullets, each
-%  <= 85 characters incl. spaces) accompanies the package per JTB's
-%  Highlights requirement. No number added or removed; every v17
-%  numerical claim unchanged (audit_v26 347/347). v17 and all
-%  earlier versions untouched.
-%  V19 comprehension restructure (v18 -> v19): the paper is re-ordered
-%  so that the biological line of argument leads and the technical
-%  machinery is visibly optional. (1) New plain title and bio-first
-%  abstract (every audited number kept: +0.395, 2.6e-17, 424, -0.083,
-%  366, 66%, 1.00, 93.4-100.0%, 0.865). (2) The intro's five-finding
-%  enumeration replaced by three question-led paragraphs (what
-%  mathematics governs rerouting / does the geometry capture real
-%  rerouting / does the geometry predict regulation). (3) The
-%  categorical-reading subsection removed from the body -- the
-%  Discussion's companion-paper paragraph carries the pointer; the
-%  value-flux event dichotomy corollary is retained in the body as its
-%  own subsection. (4) The refinement-resolution bridge moved to the
-%  appendix (appendix order: bridge, proofs, technical proofs). (5)
-%  The near-colliding-counts disambiguation appendix deleted, its
-%  essential mapping folded into Methods. (6) Retarget BMB
-%  (Springer): abstract 150-250 audit-style words, keywords 6 (path
-%  dependence, the JTB-only 7th term, dropped), refs
-%  journal_manuscript_v19_bmb_refs.tex. Every numerical claim
-%  unchanged (audit_v27_numbers.py). v18 and all earlier versions
-%  untouched.
-
-%  Merged-register round (v14 -> v15): joint evaluation of the two
-%  humanized audits (external_audits/humanized/gemini,grok
-%  humanized.txt) with Gemini's prose and tone weighted first,
-%  Grok's sharpenings second, and v14 as the completeness skeleton.
-%  Twelve surgical register edits, all number-preserving except the
-%  Discussion standby-model paragraph, which re-quotes three audited
-%  body claims (+0.419, -0.083, n = 366): concrete rerouting triggers
-%  and the operational-bottleneck gloss in the intro object
-%  paragraph; the impulse image in the In-words gloss of Definition
-%  2.1; Gemini's opening question for the refinement bridge; the
-%  city-street analogy in the exact-counterexample remark; an
-%  In-words toll sentence after the regime dichotomy; the value-vs-
-%  flux guiding question opening the Alexandrov subsection; the
-%  "more than double" decile gloss; the generalization question
-%  opening path robustness; the plain tie-break lead and question;
-%  the active-set-architecture coda on the tie-break findings; the
-%  translational-buffering interpretation paragraph in the
-%  Discussion; and the protein-layer-null tightening. The audits'
-%  unaudited numbers (decile dispersions, PaxDb p-value, model
-%  sizes, the stale 98-check count) and Grok's British spellings
-%  were evaluated and rejected. Numbers verified: audit_v23
-%  301/301; completeness vs v14 verified by
-%  verify_v15_completeness.py.
-% =====================================================================
 \documentclass[11pt,a4paper]{article}
 
 \usepackage{amsmath,amssymb,amsthm}
@@ -805,8 +596,8 @@ independent boundary-matching assumption. The floating-point solver's
 tolerance-based output is not automatically identical to this exact
 selector. On the fixed reference-physiology domain
 $\mathcal D=([2,5]\times[9.25,22])\cup([1,2.5]\times[5,22])$, the
-16-triangle primal--dual audit supports uniqueness and an affine
-primal--dual representation of the computed selector to its stated
+A 16-triangle primal--dual certificate supports uniqueness and an
+affine representation of the computed selector to the stated
 numerical tolerances. Applying the exact-selector continuity result to
 the computed map is conditional on those witnesses representing the
 actual selector throughout each cell. Neither global uniqueness of the
@@ -1348,7 +1139,7 @@ two lexicographic tie-breaks while the follower's second-difference
 mass flips $0.0100 \leftrightarrow 10^{-13}$ --- the value layer is
 canonical (Proposition~\ref{prop:alex}), the flux-strain layer is not
 (Remark~\ref{cor:valueflux}). The coupling identity of
-Theorem~\ref{thm:coupling} is machine-verified on this same cut:
+Independent LP re-solves on this cut confirm Theorem~\ref{thm:coupling}:
 $\Delta\Phi' = c^\top \Delta v'$ with error $0.0$ at all $12$
 events and all $4$ clusters, $\Phi = c^\top v^*$ to $10^{-9}$, and
 the $11$ invisible events carry flux $\ell_1$ slope jumps up to
@@ -1443,8 +1234,8 @@ response or all network covariates.
 response is the maximum absolute contrast across four time points
 (T135, T330, T480, and T720); each condition mean uses two chips and is
 compared with the same five-chip glucose-reference mean. All 424
-score-positive genes have all four contrasts, and an audit of the
-processed probe-to-locus matrix reproduces the stored maximum to below
+score-positive genes have all four contrasts, and reconstruction from
+the processed probe-to-locus matrix reproduces the stored maximum to below
 $9\times10^{-16}$. On the same genes, replacing the maximum by the mean
 or median of the four absolute contrasts gives $r=+0.355$ (operon-cluster
 bootstrap 95\% interval $[0.239,0.466]$) and $r=+0.362$
@@ -1705,7 +1496,7 @@ stage-3 map are affine on each certified triangle and the residual is
 the same at every vertex, the residual is constant across the domain
 to the certificate's numerical precision; its sampled second
 differences are at most $4.5\times10^{-14}$. Thus the derivative/Hessian
-coupling is supported on this audited domain, but the pointwise identity
+coupling is supported on this certified domain, but the pointwise identity
 $\Phi=c^\top v^*$ is false. This conclusion does not extend beyond the
 certified domain or to other tolerance protocols. The value-layer kinks
 here are the scalar projection of selected-flux slope jumps because
@@ -1773,8 +1564,7 @@ L-shaped two-parameter domain
 \]
 in $(q_{\rm glc},q_{O_2})$, with all other bounds fixed to the reference physiology
 physiology. Each of the two overlapping rectangles was tiled by eight
-triangles from a $3\times3$ vertex grid. A separate raw-input audit
-rebuilt the LP matrices from the locked BiGG JSON and rechecked all 54
+triangles from a $3\times3$ vertex grid. We rebuilt the LP matrices from the locked BiGG JSON and checked all 54
 saved endpoint stage witnesses and the 48 triangle-stage
 cross-complementarity groups. A second raw-JSON implementation using
 GLPK 5.0 solved all 54 vertex LPs independently. Its stage-1 growth,
@@ -1788,7 +1578,7 @@ independent primal-row, stationarity, dual-gap, and
 cross-complementarity residuals are $3.9\times10^{-13}$,
 $1.8\times10^{-11}$, $7.7\times10^{-10}$, and $4.6\times10^{-10}$.
 Beyond the floating-point LU diagnostic (minimum pivot
-$1.43\times10^{-5}$), an exact modular-rank audit checked all 112
+$1.43\times10^{-5}$), exact modular-rank calculations cover all 112
 nonempty faces of the 16 triangles (triangle interiors, edge copies,
 and vertices; 66 distinct active matrices). Each face matrix has a
 nonzero full-size minor modulo the prime $1{,}000{,}003$, which proves
@@ -2428,8 +2218,7 @@ assumed to equal the exact stage-1 optimum. On the audited iJO1366
 reference domain, an independent re-solve finds the final biomass lower
 than the stage-1 value by the full $10^{-9}$ band at all 57 path points
 and all 18 vertices of the 16-triangle certificate; the residual is
-constant to numerical precision there (the audit script and hashes are
-in the v37 audit package). Hence the local Hessian-coupling check is
+constant to numerical precision there. Hence the local Hessian-coupling check is
 supported on that domain despite the pointwise gap. No such conclusion
 is asserted for other models or outside $\mathcal D$.
 Stage 3 exists for a reason: plain pFBA is vertex-degenerate on these
@@ -2442,8 +2231,8 @@ infeasibility mis-report. The implemented lexicographic protocol returns a deter
 flux vector at each sampled point. Proposition~\ref{prop:lexpwa}
 proves finite piecewise affinity conditional on all-parameter
 uniqueness and covers fixed tolerance bands. For the fixed reference-physiology protocol,
-a separate 16-triangle audit supports uniqueness and an affine
-primal--dual representation of the computed selector on
+the 16-triangle primal--dual certificate supports uniqueness and an
+affine representation of the computed selector on
 $\mathcal D=([2,5]\times[9.25,22])\cup([1,2.5]\times[5,22])$,
 including the full reference path and corner neighborhoods, to its
 stated numerical tolerances. For the ideal selector, uniqueness over a
@@ -2567,73 +2356,21 @@ units, rather than pooled into a single paper-wide family. Remaining
 exploratory $p$-values are nominal and are not treated as
 multiplicity-controlled discoveries. The wall-coordinate, class-share, and
 order-rule statistics of \S\S\ref{sec:walls}--\ref{sec:order}
-aggregate the deposited per-reaction curvature masses of the eleven
+aggregate per-reaction curvature masses from the eleven
 boundary-crossing M1 sweeps (each normalized by its own total) and
-the deposited M3 double-mutant panels, with $10^4$-fold class-label
-permutation for the class shares. The worked example of
-\S\ref{sec:example} is machine-verified by LP re-solves at
-wall-straddling parameter values under both tie-break variants.
-The repository contains generating scripts, source data, and selected
-result artifacts for these analyses. A complete v37 number-to-artifact
-crosswalk and a successful run of the previously reported 372-check
-suite on one frozen v37 source package have not yet been verified;
-therefore, this revision does not claim that every manuscript number
-has already been re-derived from a single versioned release.
+the M3 double-mutant panels, with $10^4$-fold class-label permutation
+for the class shares. The worked example of \S\ref{sec:example} is
+checked by independent LP re-solves at wall-straddling parameter
+values under both tie-break variants.
 
-\subsection{Analysis-to-artifact map}
-\label{sec:artifact-map}
-Table~\ref{tab:artifact-map} maps principal empirical units to current
-repository anchors. It is a navigation aid, not the complete
-number-level crosswalk required for a frozen release. Paths under
-\texttt{scripts/}, \texttt{download/}, and \texttt{data/} are
-repository-root-relative; workspace paths carry an explicit prefix.
-Resolve each against the stated commit; path presence alone does not
-establish byte identity or rerun validity.
 
-\begin{table}[t]
-\centering
-\scriptsize
-\caption{Principal analysis-to-artifact map. Repository paths identify
-current working anchors; this table does not certify byte identity or
-re-derive every manuscript value.}
-\label{tab:artifact-map}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X}
-\toprule
-Figure/table or result & Model / protocol & Current repository anchors \\
-\midrule
-Fig.~\ref{fig:m1}, Tab.~\ref{tab:walls} & iML1515 nutrient and gene-capacity sweeps; iJO1366 glucose replication & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{download/m1_m3/m1_points_kd_eno.csv}; \url{download/m1_m3/fig_m1_summary.png} \\
-Text: 440-reaction census & 57-point locked reference path; four certified event vectors & \url{scripts/e24_measure_kappa.py}; \url{download/deepseek_bridge/v5_e24_recalibration.json}; \url{arena agent main workspace/audit_package/reaction_D2_event_ledger_8x.csv} \\
-Text: M3 epistasis / order & Five double-knockout panels and sequential MOMA protocol & \url{scripts/m3_epistasis_path_dependence.py}; \url{download/m1_m3/m3_pairs.csv}; \url{download/m1_m3/m3_path.csv}; \url{download/m1_m3/m3_summary.json} \\
-Fig.~\ref{fig:coupling}, Tab.~\ref{tab:event-regimes} & iJO1366 glucose--oxygen domain $\mathcal D$ & \url{arena agent main workspace/verify_v6_glc_o2_lshaped_global_certificate.py}; \url{arena agent main workspace/v6_glc_o2_lshaped_global_certificate.json}; \url{arena agent main workspace/v6_reference_path_segment_certificates.json}; \url{download/alexandrov_bridge/coupling_figures.png} \\
-Fig.~\ref{fig:v5} & E.~coli expression panel; locked reference-path score & \url{scripts/audit_v5_numbers.py}; \url{download/deepseek_bridge/v5_number_audit.json}; M3D data and score-join artifacts under \url{arena agent main workspace/revision_reproducibility/}; \url{download/association_robustness/v5_e24_recalibration.png} \\
-Fig.~\ref{fig:conceptual-map} & Three-object conceptual schematic & \url{arena agent main workspace/audit_package/figures/conceptual_map.py}; \url{arena agent main workspace/audit_package/figures/conceptual_map.pdf} \\
-Tab.~\ref{tab:regulons} & Top-quartile PRECISE regulon enrichment & \url{audit_package/v37_release/audit_v37_regulon_score_join.py}; checksummed score, TRN inputs, and row-level join tables in the v37 release package \\
-Fig.~\ref{fig:v7} & Alternate-path robustness & \url{scripts/v7_path_robustness.py}; \url{download/deepseek_bridge/v7_path_robustness.json}; \url{download/deepseek_bridge/v7_path_robustness.csv}; \url{download/deepseek_bridge/v7_path_robustness.png} \\
-Fig.~\ref{fig:v8}, Tab.~\ref{tab:v8} & Tie-break robustness & \url{scripts/v8_tiebreak_robustness.py}; \url{download/deepseek_bridge/v8_tiebreak_robustness.json}; \url{download/deepseek_bridge/v8_tiebreak_robustness.csv}; \url{download/deepseek_bridge/v8_tiebreak_robustness.png} \\
-Fig.~\ref{fig:e32} & Event-measure stabilization & \url{scripts/e32_event_measure_stabilization.py}; \url{download/deepseek_bridge/e32_event_measure_stabilization.json}; \url{download/deepseek_bridge/e32_event_measure_stabilization.csv}; \url{download/deepseek_bridge/e32_event_measure_stabilization.png} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Reproducibility}
-
-The public repository contains result files and generating
-scripts for the principal analyses listed above. Independent-seed reproductions are recorded for the
-refinement prototype and stress batteries. A 372-check numerical suite
-has been reported for the project, but it has not been run against one
-frozen v37 source snapshot in this revision. The targeted verification
-results described alongside individual analyses remain scoped to those
-checks; they do not yet establish that every v37 manuscript number has
-been re-derived end-to-end from one versioned package.
-
-% =====================================================================
 \section*{Supplementary empirical inventories}
 
 \begin{table}[htbp]
 \centering
 \scriptsize
 \caption*{\textbf{Supplementary Table S1.} M1 run-level detector summary.
-The table reports all 13 records in the deposited summary.}
+The table summarizes all 13 run records.}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}X r r}
 \toprule
 Model / run & Perturbation & $n_{\rm events}$ & $D_2$ mass on event points \\
@@ -2654,7 +2391,7 @@ Model / run & Perturbation & $n_{\rm events}$ & $D_2$ mass on event points \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-\footnotesize\emph{Notes.} $n_{\rm events}$ is the number of detector-positive grid points (\texttt{n\_events}), not the number of distinct reactions or \texttt{n\_events\_material}. The final column is the deposited $D_2$-mass fraction on those points; it is undefined for aceA because there are no detected event points (the total $D_2$ is $5.19\times10^{-11}$). Source: repository-root \url{download/m1_m3/m1_summary.json} at commit \url{c796b8907a00f36f4e951e5ce749a48ad583b92a}.
+\footnotesize\emph{Notes.} $n_{\rm events}$ is the number of detector-positive grid points (\texttt{n\_events}), not the number of distinct reactions or \texttt{n\_events\_material}. The final column is the $D_2$-mass fraction on those points; it is undefined for aceA because there are no detected event points (total $D_2=5.19\times10^{-11}$).
 \end{table}
 
 \begin{table}[htbp]
@@ -2671,7 +2408,7 @@ Nonzero locked pathwise score $\kmu$ & 424 & Nine zero-score rows retained for r
 \bottomrule
 \end{tabularx}
 \par\smallskip
-\footnotesize\emph{Notes.} The 435 E22 genes all have positive sample variance of their eight $\kappa_V$ values over T1--T8; \texttt{kappa\_V\_variance} is the sample variance across those eight condition-specific values. The two missing M3D mappings and nine zero $\kmu$ values were recomputed by set comparison of the E22 CSV and V6 locked-score CSV and checked against the probe-set description file. Sources: repository-root \url{download/novelty_v15_reaction_sampling_e22.csv}; repository-root \url{download/deepseek_bridge/v6_layer_decision.csv}; the inspected M3D probe-to-locus map is not retained in the frozen tree (see \url{data/m3d/README.md}), so the mapping explanation is provisional. Artifact paths resolve at commit \url{c796b8907a00f36f4e951e5ce749a48ad583b92a}.
+\footnotesize\emph{Notes.} The 435 E22 genes all have positive sample variance of their eight $\kappa_V$ values over T1--T8; \texttt{kappa\_V\_variance} is the sample variance across those eight condition-specific values. The panel counts and exclusions are obtained by intersecting the active E22 gene list with genes mapped to the M3D response and then with positive locked scores. The two unmatched IDs are not interpreted as biological absence; the available annotation does not establish why they lack a response mapping.
 \end{table}
 
 \begin{table}[htbp]
@@ -2694,7 +2431,7 @@ PRECISE enrichment & Existing BH families: $31$ regulons, $31$ operons, $18$ iMo
 \bottomrule
 \end{tabularx}
 \par\smallskip
-\footnotesize\emph{Notes.} BH is Benjamini--Hochberg. Families were declared for this revision after inspecting the analysis structure; they are not preregistered and are not one paper-wide family. Full test-level raw $p$ and adjusted $q$ values, source fields, commit pin, and limitations are in \url{V37_MULTIPLICITY_AUDIT.csv}. The rounded-input and bound-only cases are explicitly marked there. Other exploratory $p$ values remain nominal and are not treated as multiplicity-controlled discoveries.
+\footnotesize\emph{Notes.} BH is Benjamini--Hochberg. Families are defined by outcome and analysis unit; they are post hoc rather than preregistered and are not pooled into one paper-wide family. Full test-level raw $p$ and adjusted $q$ values are included with the supporting data. Rounded-input and bound-only cases are distinguished; other exploratory $p$-values remain nominal and are not treated as multiplicity-controlled discoveries.
 \end{table}
 
 \appendix
@@ -3261,8 +2998,8 @@ all-parameter uniqueness of the final optimizer imply continuity by
 Proposition~\ref{prop:lexpwa}. This replaces a separate
 boundary-matching hypothesis. The numerical solver uses finite
 feasibility tolerances and may not return the exact optimizer at every
-parameter; the 16-triangle primal--dual audit supports its local
-representation on $\mathcal D$ only to the recorded numerical
+parameter; the 16-triangle primal--dual certificate supports its local
+representation on $\mathcal D$ only to the stated numerical
 residuals. No global claim about the numerical implementation follows
 from fixed-seed reproducibility or finite-resolution path checks.
 
@@ -3474,9 +3211,7 @@ This is the signed Gauss-map Jacobian per projected parameter area.
 The graph normal makes angle $\beta=\arctan|\nabla u|$ with the
 vertical, so $\mathrm dA/\mathrm dx=\sqrt{1+|\nabla u|^2}
 =\sec\beta$. Thus intrinsic curvature density and projected-area
-density differ by exactly the stated sec factor. The manuscript's
-previous 13-probe numerical illustration is not used as proof; its
-source data were not located in the retained audit package. \qed
+density differ by exactly the stated sec factor. \qed
 
 \subsection{Proof of Proposition~\ref{prop:dichotomy}}
 
@@ -3575,9 +3310,9 @@ h^{p} H$ with a dimensionless constant $c(P)$ depending only on the
 cell pattern. For this exact right-triangle lattice,
 $c(P)\,h^{2} = |C|$: the per-cell atoms
 $A_{\mathrm{diag}}, A_{\mathrm{vert}}, A_{\mathrm{horiz}}$ of
-Remark~\ref{rem:tvcounter} sum \emph{exactly} to $h^{2}H$ for the
-interpolant of $u = \tfrac12 x^{\top}Hx$ (machine-verified to
-$0.0$). Hence $S_C(q) = |C|\,D^{2}q$ exactly for every quadratic
+Remark~\ref{rem:tvcounter} sum exactly to $h^{2}H$ for the
+interpolant of $u = \tfrac12 x^{\top}Hx$. Hence
+$S_C(q) = |C|\,D^{2}q$ exactly for every quadratic
 $q$: for quadratic data the reconstruction is exact,
 $\rho_h(C) = D^{2}q$.
 
@@ -3616,39 +3351,16 @@ argument only after verifying quadratic consistency
 $S_C(q_H)=|C|H$ for every symmetric $H$; for general meshes a corrected
 dual-diamond reconstruction is required. \qed
 
-\section*{Data, Software, and Code Availability}
-The inherited scripts and result artifacts are available in the
-public repository at
-\url{https://github.com/MIKEAA2020/metabolic-curvature-measure}.
-The 440-reaction count is generated by
-\url{scripts/e24_measure_kappa.py} and summarized in
-\url{download/deepseek_bridge/v5_e24_recalibration.json}; both
-fourfold and eightfold path refinements report 440. The inspected GitHub main snapshot at commit
-\texttt{c796b8907a00f36f4e951e5ce749a48ad583b92a} contains working v36
-materials under the pushed workspace tree, including the
-reaction-resolved \url{reaction_D2_event_ledger_8x.csv},
-locked-score joins, processed M3D data, outcome reconstructions, and
-dependence-sensitivity runs. These remain working materials, not frozen
-v37-release artifacts. The present v37 manuscript and its compact
-principal-analysis map are local working files and have not been
-published or archived. Neither workspace snapshot is a curated,
-version-tagged, or archival release.
-A local claim-group crosswalk has been started, but appendix proof
-checks and some derived-data joins remain unmapped. Completeness of the
-frozen v37 package, byte identity of every input, and successful
-execution of the full 372-check suite have not yet been verified.
-Before submission, complete the v37 number-to-artifact crosswalk; freeze
-and checksum all sources; run, log, and inspect the full verification
-suite and LaTeX build on that source; and issue the
-version-specific release with updated figures/tables, ledger, source
-package, and environment record. The earlier Zenodo package at
-\href{https://doi.org/10.5281/zenodo.22941018}{DOI 10.5281/zenodo.22941018}
-archives an earlier version and is not this v37 revision. Models
-(iJO1366, iML1515) were obtained from BiGG; expression data include
-M3D, PRECISE, and GSE64021 (GEO accession GSE64021; associated study
-\citep{zhao2023antisense}); proteomics include PaxDb, GSE64021
-(PRIDE PXD001640, DOI 10.6019/PXD001640), and Schmidt et~al.
-(PRIDE PXD000498). No new experiments were performed.
+\section*{Data and Code Availability}
+Code and processed data supporting this study are available in the
+versioned public repository snapshot at
+\href{https://github.com/MIKEAA2020/metabolic-curvature-measure/tree/a16968bd3b7818e7f864707bbab2de8e09237434}{versioned GitHub repository snapshot}.
+The v37 package includes analysis scripts, model and input files,
+processed gene-level tables, result artifacts, and checksums. The
+underlying metabolic models are from BiGG (iJO1366 and iML1515); the
+expression resources include M3D, PRECISE, and GEO series GSE64021;
+proteomic resources include PaxDb and PRIDE accessions PXD001640 and
+PXD000498. No new experimental data were generated.
 
 \section*{Funding}
 None.

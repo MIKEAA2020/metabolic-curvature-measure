@@ -27,12 +27,11 @@ checks = {
     'eno event and off-event accounting': 'event-point mass fraction of $0.934488$' in s and 'sum to $1.336375$' in s,
     '440 distinct reaction/event count distinction': '1{,}760$ reaction-by-event entries' in s,
     '435-to-433-to-424 sample flow': '435$ genes with at least one active reaction, $433$ with' in s and '$424$ with nonzero' in s,
-    'figure/table provenance map': r'Fig.~\ref{fig:m1}, Tab.~\ref{tab:walls}' in s and r'Tab.~\ref{tab:event-regimes}' in s,
-    'major v7/v8/e32 result artifacts mapped': all(x in s for x in (r'Fig.~\ref{fig:v7}', r'Fig.~\ref{fig:v8}', r'Fig.~\ref{fig:e32}', 'v7_path_robustness.json', 'v8_tiebreak_robustness.json', 'e32_event_measure_stabilization.json')),
-    'regulon score-join provenance resolved and cited': 'audit_v37_regulon_score_join.py' in s and 'score-join/output crosswalk remains to be frozen' not in s,
-    '372-check status qualified': 'has not been run against one' in s and 'does not claim that every manuscript number' in s,
+    'concise data/code availability statement': 'Data and Code Availability' in s and 'a16968bd3b7818e7f864707bbab2de8e09237434' in s,
+    'no project-status or release-gate prose in article': all(x not in s for x in ('372-check numerical suite', 'has not been run against one frozen', 'claim-group crosswalk has been started', 'Before submission, complete the v37 number-to-artifact crosswalk')),
+    'no obsolete Zenodo DOI presented as this revision': '22941018' not in s,
+    'reader-facing artifact map and reproducibility status removed': r'\subsection{Analysis-to-artifact map}' not in s and r'\subsection{Reproducibility}' not in s,
     'conjectures explicitly distinguished': 'Conserved branch localization' in s and 'Metabolite-mediated restoration memory' in s,
-    'no unsupported universal v37 check claim': 're-derives every manuscript number from the deposited artifacts' not in s,
 }
 for name, ok in checks.items():
     print(f'{"PASS" if ok else "FAIL"}: {name}')

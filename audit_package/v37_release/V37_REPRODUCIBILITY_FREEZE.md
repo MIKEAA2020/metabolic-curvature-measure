@@ -7,7 +7,7 @@ This checksum set freezes the **current manuscript files plus the PRECISE regulo
 - PRECISE annotation and M3D source package: `c796b8907a00f36f4e951e5ce749a48ad583b92a`.
 - Historical 372-check report/script snapshot: working branch base `7feed5a139bff7a5ed2faf7a18337e0ed1bb729c`; the report is for v22/v15 and is retained as a legacy comparison only.
 
-`V37_REPRODUCIBILITY_FREEZE.sha256` lists hashes for 32 files: manuscript source/PDF, its build inputs, the score and TRN inputs, score-join script and row-level outputs, historical 372-check script/result, first-pass 372-row port inventory, and relevant verifiers/logs. Verify them from this directory with:
+`V37_REPRODUCIBILITY_FREEZE.sha256` lists hashes for 33 files: manuscript source/PDF, its build inputs, the score and TRN inputs, score-join script and row-level outputs, historical 372-check script/result, first-pass 372-row port inventory, and relevant verifiers/logs. Verify them from this directory with:
 
 ```bash
 sha256sum -c V37_REPRODUCIBILITY_FREEZE.sha256
