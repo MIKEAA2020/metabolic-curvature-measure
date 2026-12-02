@@ -1,0 +1,1816 @@
+terra:
+Content and proof audit
+Overall assessment:
+
+The manuscript’s most important result is the certified interpretation of the reference-path score: on the stated iJO1366 domain and to the reported numerical tolerances, the selected flux map is essentially affine, and the observed score peaks arise from changes in the prescribed path tangent, not changes in the selected map’s Jacobian. The paper also appropriately reports that the score is almost rank-equivalent to maximum flux and that cross-study and protein findings are heterogeneous.
+
+Those qualifications are strong, but several mathematical statements and parts of the surrounding narrative still conflict with them. The most consequential issue is that the Methods engine allows a loss of first-stage objective value, whereas the value–flux theorem and several numerical interpretations assume that the selected flux is an exact first-stage optimizer. The refinement appendix also makes a reconstruction claim broader than its proof supports.
+
+This audit is based on the supplied text only. I have not inspected the referenced code, data, figures, certificates, or cited sources, and therefore cannot verify numerical results or artifact provenance independently.
+
+1. Highest-priority issues
+
+1.1 The tolerance-based selector does not necessarily satisfy the value–flux identity
+
+The central theorem assumes
+
+Φ(θ)=c 
+⊤
+ v 
+∗
+ (θ),
+where the value function is the exact first-stage optimum. But the Methods engine permits later stages to choose a flux with biomass below that optimum:
+
+v 
+bio
+​
+ ≥μ 
+∗
+ −δ 
+μ
+​
+ max{1,∣μ 
+∗
+ ∣}.
+Stage 2 minimizes total split flux under that relaxed constraint, and stage 3 optimizes over a further tolerance band. Therefore, even in exact arithmetic, the final selected biomass need not equal the exact LP optimum.
+
+A simple example demonstrates the issue. Maximize
+
+v
+subject to
+
+0≤v≤θ.
+For positive weights and a positive growth tolerance, the later stages can select the lower permitted value rather than the exact optimum. If the exact optimum changes affine regime, the selected biomass crease can be correspondingly rescaled or otherwise changed by the tolerance formula. The discrepancy is a property of the declared optimization problem, not merely floating-point error.
+
+Required correction: distinguish at least three objects:
+
+The exact first-stage value function.
+The final selected flux vector produced by the tolerance-based engine.
+The biomass value of that selected vector.
+The distributional identity applies exactly to the third object:
+
+D 
+2
+ (c 
+⊤
+ v 
+∗
+ )= 
+r
+∑
+​
+ c 
+r
+​
+ D 
+2
+ v 
+r
+∗
+​
+ .
+It applies to the exact first-stage value only if exact objective preservation is proved or enforced. Otherwise, report the residual function
+
+e(θ)=Φ(θ)−c 
+⊤
+ v 
+∗
+ (θ)
+and write the corresponding identity with its distributional Hessian. A small pointwise residual does not, by itself, establish a small Hessian residual: small-amplitude functions can have appreciable slope changes.
+
+This affects the theorem’s application to the actual engine, the value-kink reconstruction, numerical “identity” checks, and statements that tested stage-3 variants establish exact invariance of the selected biomass.
+
+1.2 The strong cell-reconstruction theorem is broader than the proof
+
+The refinement theorem asserts strong reconstruction on “structured complexes,” but the proof establishes quadratic exactness only for the particular right-triangle lattice and facet assignment explicitly calculated.
+
+The assertion that translation invariance and homogeneity imply
+
+S 
+C
+​
+ (q 
+H
+​
+ )=c(P)h 
+p
+ H
+is not justified. A linear operator on Hessian matrices need not be a scalar multiple of the identity; mesh anisotropy can produce a more general linear transformation. Nor does translation-equivariant assignment alone ensure that each cell receives the correct aggregate facet mass.
+
+The claim can fail even in one dimension. Consider a repeating nonuniform mesh with alternating interval lengths and assign each nodal slope jump to the interval on its right. For a quadratic, each nodal jump is proportional to the average of its adjacent interval lengths. Dividing by the length of the assigned interval produces alternating reconstructed densities rather than a density converging pointwise to the constant Hessian. The mesh can be periodic, shape regular, and quasi-uniform.
+
+Required correction: state and prove part (iv) for the specific lattice and assignment actually verified, including how boundary cells are handled. For a general structured family, make quadratic exactness or an equivalent consistency condition an explicit hypothesis. The later localized weak-reconstruction and matched-smoothing results are useful precisely because they do not need the same raw-density claim.
+
+1.3 The angle-defect proposition needs a narrower statement and a stronger proof
+
+The angle-defect result is presented in the general appendix, but its graph formula is for a scalar function of two parameters. The statement should specify that setting, interior vertices or compactly supported interior tests, and the precise signed angle-defect convention.
+
+The proof also treats the spherical normal image as an ordinary union of areas. That is inadequate at saddle points, where the Gaussian curvature and angle defect can be negative. A signed, oriented image with multiplicity is needed; a statement that the union of normal fans covers the smooth Gauss image does not establish signed convergence.
+
+Further, gradient convergence alone is not a complete proof that discrete curvature measures converge. The cited polyhedral-curvature theorem must be stated with its exact geometric hypotheses and shown to apply to the graph approximations used here.
+
+There are two sign/normalization errors in the exposition:
+
+An absolute Jacobian cannot equal a potentially negative determinant. The signed Jacobian and its absolute value must be distinguished.
+To recover the intrinsic Gaussian curvature from the projected-area density, one divides by the graph-area factor, rather than multiplying by it.
+Required correction: either supply a rigorous signed-measure proof under verified hypotheses or recast the result as a conjectural or numerical observation. State the dimensional and boundary scope explicitly.
+
+1.4 The discontinuity example does not establish discontinuity for the stated fixed-objective selector
+
+The boundary-matching remark uses a first-stage objective
+
+θx.
+That objective depends on the parameter. Proposition lexpwa, by contrast, assumes fixed stage objectives and parameter dependence in the right-hand side. The example therefore demonstrates discontinuity in a broader parametric-optimization setting, but it is not a counterexample within the proposition’s declared setting.
+
+This matters because the paper repeatedly uses the example to motivate a separate boundary-matching hypothesis for the fixed-objective, affine-right-hand-side engine.
+
+Required correction: either provide a valid discontinuous example satisfying all hypotheses of the proposition, or label the current example as illustrating a broader setting and investigate whether the stronger fixed-objective assumptions yield additional continuity. The manuscript should not claim that this particular example resolves that question.
+
+There is a related definitional issue: if a selected map is discontinuous, affine formulas cannot simply be assigned on overlapping closed cells and disagree on their intersection. A piecewise-affine description allowing discontinuity should specify relatively open cells or an equivalent boundary convention.
+
+1.5 The primary empirical predictor is not an active-set-curvature predictor on the certified reference path
+
+The paper eventually states this clearly, but some headings and introductory claims still frame the empirical analysis as a test of “active-set curvature.” The reported certificate gives the opposite interpretation for the primary path: the selected map has a common affine Jacobian on the audited domain, and the score is generated by the trajectory’s corners.
+
+In the idealized one-coordinate case,
+
+v 
+r
+​
+ (t)=a 
+r
+​
+ +b 
+r
+​
+ q(t),
+so the sampled peak score factors as
+
+M 
+r
+peak
+​
+ =∣b 
+r
+​
+ ∣ 
+Δt
+1
+​
+  
+j
+max
+​
+ ∣q 
+j+1
+​
+ −2q 
+j
+​
+ +q 
+j−1
+​
+ ∣.
+Thus, for a fixed path, reaction rankings are rankings of the magnitude of an affine flux sensitivity, multiplied by a common path-design factor. Gene-level maxima then rank the largest such sensitivity among associated reactions. This explains why a positive transcript association can coexist with no detected selected-map crease on the reference path.
+
+Required correction: make this factorization a central explanatory result. Describe the focal empirical finding as an association with a path-corner-weighted affine flux sensitivity, subject to the reported approximations, rather than as evidence that transcription tracks active-set switches.
+
+2. Mathematical definitions and claims
+
+2.1 “Atomic curvature measure” is misleading in dimensions greater than one
+
+For a parameter domain of dimension greater than one, the Hessian is concentrated on facets and is absolutely continuous with respect to the appropriate Hausdorff measure on each facet. It is not an atomic measure in the usual measure-theoretic sense: individual points generally have zero mass.
+
+The notation using a normalized facet measure is usable, but the terms “atom” and “atomic measure” obscure the distinction between:
+
+a point mass in one dimension; and
+a facet-supported measure in higher dimensions.
+A clearer name would be facet-supported Hessian measure or crease measure. Also distinguish the unnormalized density
+
+[∇f] 
+F
+​
+ ⊗n 
+F
+​
+ 
+from the integrated facet weight, which additionally contains facet area.
+
+2.2 Boundary and finiteness assumptions need to be consistent
+
+Several propositions say “finite Radon measure” without specifying a bounded domain or finite total facet area. On an unbounded domain, local finiteness need not imply finite global mass. The manuscript should consistently distinguish:
+
+locally finite Radon measures on open domains; and
+finite total mass on compact domains under an explicit finite-complex or finite-area assumption.
+Distributional Hessians taken on the interior do not automatically include boundary contributions. Claims about weak convergence and total variation should specify whether they are local in the interior or global on the closure.
+
+2.3 The value-function proof’s dual-vertex argument has a gap
+
+The proof says that the dual optimum is attained at a vertex of the dual feasible polyhedron. Equality multipliers are free, and redundant stoichiometric equations can create lineality. A polyhedron with lineality may have no vertices even when the LP optimum is finite and attained.
+
+The conclusion that the value function is piecewise affine is standard, but the proof should use a valid finite-basis representation after removing redundant equalities, quotienting lineality, or invoking a precisely stated polyhedral value-function theorem.
+
+The value function also depends on the objective vector, not solely on bounds and stoichiometry. Include the objective in descriptions of the LP data determining the value layer.
+
+2.4 GPR concavity claims need domain restrictions
+
+The statement that single-gene axes retain concavity is too broad as written. For example,
+
+Φ(t)=max{t,1}
+is not concave across an interval containing values on both sides of one. The proof itself implicitly restricts the varying gene to a knockdown range in which another OR branch remains at reference activity.
+
+Revise the statement to specify the activity range, reference activities of the other genes, scaling semantics, and feasible domain. For mixed AND/OR trees, establish the claim for the exact rule semantics rather than extrapolating from a single gate.
+
+Likewise, continuity and piecewise affinity for arbitrary GPR structures require assumptions about feasibility, boundedness, parameter domain, and the capacity construction. They should not be stated unconditionally.
+
+2.5 Semiconvexity needs a convex-domain and local-finiteness formulation
+
+The claim that a continuous piecewise-affine function is semiconvex if and only if it is convex needs a suitable convex domain and an appropriate finite or locally finite polyhedral decomposition. On disconnected or nonconvex domains, “convex” and semiconvexity require additional conventions.
+
+The proof’s singular-Hessian argument is persuasive under suitable local hypotheses on a convex domain, but those hypotheses must appear in the proposition. The numerical smoothing-scale result should be stated separately from the general theorem, with the exact definition of the scale and constant.
+
+2.6 Monge–Ampère terminology and domain conditions require care
+
+The convex Alexandrov Monge–Ampère construction is being used correctly in spirit as the volume of a subdifferential image, but several descriptions call that image a “normal fan.” A fan is ordinarily a collection of cones, while the subdifferential here is a convex set in gradient space. Use “subdifferential polytope” or “gradient-image polytope” unless the terminology is defined.
+
+The dual-face identity also needs an interior-domain qualification or a precise convention for relative subgradients. At a parameter-domain boundary, extending a convex function by infinity introduces normal-cone contributions that are not necessarily represented by active dual gradients alone.
+
+Finally, statements that concavity is “required” for any Monge–Ampère layer are too broad. It is required for the particular convex Alexandrov construction used here; other generalized nonconvex constructions exist.
+
+2.7 The lexicographic genericity argument needs careful formulation
+
+The sufficient genericity condition depends on a genuinely finite set containing all possible relevant fiber-edge directions. The proof should explain why such a finite set exists for the parameterized family under the stated fixed constraint matrices, including all refinements and tolerance branches.
+
+It should also distinguish:
+
+uniqueness of the full split-variable optimizer; and
+uniqueness of the resulting net flux vector.
+The latter may hold even when forward/reverse split variables are nonunique, and conclusions about a “full column rank” certificate depend on which variables are included.
+
+2.8 Exact certificates versus numerical evidence
+
+The manuscript often says that uniqueness, continuity, or affinity are “certified” and then qualifies the statement by solver tolerances. That qualification is important: exact modular rank proves a conditional algebraic rank fact, but the active-set selection and dual-sign premises remain numerical.
+
+Use language such as numerically certified under the stated residual and active-set thresholds, and reserve an unqualified exact certificate for a proof in which all required inequalities, optimality conditions, and signs have been established exactly.
+
+Endpoint interpolation and KKT checks can provide strong evidence over triangles, but the manuscript should state the precise logical conditions under which endpoint witnesses imply validity throughout each triangle, especially for all sequential tolerance-dependent stages.
+
+3. Path-event decomposition and finite differences
+
+3.1 The symmetric decomposition is correct
+
+The algebraic identity separating Jacobian changes and tangent changes is correct. It also appropriately acknowledges that the split at a simultaneous corner and map event is a convention rather than a unique causal attribution.
+
+The one-facet formula is likewise correct under the stated continuity and transverse-crossing assumptions.
+
+3.2 The finite-difference recovery statement needs explicit boundary conditions
+
+The sum-form recovery argument is correct for isolated slope jumps whose affected stencils are represented and do not overlap. It should explicitly require that events are interior and sufficiently separated from the path endpoints for both affected contributions to be included. Otherwise, an off-grid event adjacent to a boundary can lose part of its mass from the sum over interior stencils.
+
+The proof should also state that the trajectory is affine between the listed events. Smooth curvature between events would introduce additional second differences.
+
+3.3 Peak scores and total variation must remain separate throughout
+
+The definition distinguishes the peak score from event total variation, but later passages occasionally revert to phrases such as “trajectory sums for the gene score.” The reported ratio of event-sum to peak is specific to the reference design and does not change the definition of the empirical predictor.
+
+Use separate labels consistently for:
+
+sampled reaction peak;
+sampled reaction sum;
+exact event total variation;
+gene maximum over reactions; and
+ambient facet-measure norm.
+3.4 The reference-path explanation should be quantified directly
+
+The manuscript reports negligible oxygen-column sensitivity, four glucose-tangent changes with fixed relative magnitudes, and exact proportionality between event-sum and peak aggregation. These are more informative than a generic “layer decision.”
+
+For transparency, report the path’s eight anchor coordinates, sampling parameterization, one-sided tangent vectors, nonzero tangent jumps, and the resulting common scalar multiplier. That table would let readers reconstruct why the primary gene ranking behaves as it does.
+
+4. Computational and biological interpretation
+
+4.1 Active-set detection is not equivalent to selected-map or value-function curvature
+
+The paper uses several related but different notions:
+
+a constraint becoming binding or nonbinding;
+a change in the selected flux Jacobian;
+a jump in the value-function gradient or shadow prices; and
+a path-slope jump caused by a design corner.
+These do not coincide automatically. Degenerate LPs can change active-constraint representations without changing the selected affine map, and a selected-flux change can be invisible to the value gradient.
+
+In particular, the trajectory-sensitivity section defines a chamber crossing through shadow-price changes. That identifies a value-layer event under the chosen dual protocol, not necessarily every selected-flux chamber crossing. Dual solutions can also be nonunique, so the selected shadow-price convention matters.
+
+Required correction: define the detector’s estimand and avoid using a value-layer detector as a general test for selected-map chamber crossings.
+
+4.2 M1 results are operational tests, not independent verification of geometric support
+
+The strong event-point concentration in eleven iML1515 sweeps is worth reporting, but it depends on the detector, threshold, grid, and possibly a shared use of flux changes in both event detection and response measurement. If detector construction uses information closely related to the measured second differences, enrichment can be partly mechanical.
+
+The iJO1366 replication has a very different event-mass fraction and near-noise total mass. It should remain visible in the main interpretation, not merely be described as completing the same picture.
+
+The eno off-event segment also deserves a clear explanation: determine whether it represents a detector threshold issue, multiple unresolved events, path curvature, a tolerance branch, or another implementation feature. The present description identifies where the mass is, but not its mechanism.
+
+4.3 Several claims overgeneralize from the tested sweeps
+
+Statements such as “the exchange interface is flat” and “the walls sit at conserved internal chemistry” exceed the evidence. The reported percentages describe selected model reactions, perturbations, normalizations, and event definitions. Exchange and transport reactions still carry nonzero mass.
+
+A supported formulation is that the tested sweeps place a majority of normalized response mass on internal reactions, with concentration in central subsystems. Cross-species conservation and regulatory divergence remain conjectures, as the paper later acknowledges.
+
+4.4 The epistasis association is partly a shared-construction analysis
+
+The knockout displacement scores, interaction magnitude, and footprint overlaps are all derived from the same modeled flux differences. Consequently, correlations between them can arise partly from common support size and shared algebraic construction.
+
+The result is a useful descriptive relationship within the simulations, but it does not by itself establish that active-set geometry explains biological genetic interactions. Useful controls would include support-size adjustment, matched random displacement vectors, alternative interaction definitions, and held-out panels.
+
+The paper reports a correlation of approximately 0.865 in one later passage as “active-set footprint overlap,” although the earlier definitions assign that value to material flux-displacement overlap and approximately 0.800 to active/inactive support overlap. Correct the label.
+
+4.5 Sequential MOMA results are protocol properties
+
+The manuscript appropriately rejects static holonomy. It should maintain that discipline in the “design variable” discussion: simulated order effects depend on the particular history-dependent update objective, constraints, tie-breaks, and restoration protocol. They do not demonstrate experimental path dependence or establish a strain-construction rule.
+
+The proposed direction of the ordering hypothesis also requires the exact definitions and sign conventions for the normalized curvature difference and terminal-drift asymmetry. A correlation and sign concordance are not interpretable without them.
+
+5. Statistical audit
+
+5.1 The focal association is real as a reported within-panel association, but its construct is narrow
+
+The manuscript’s strongest defensible empirical claim is a positive association between the locked score and a maximum absolute transcriptional response in the selected gene panel. It is not evidence that the score isolates active-set events, and the flexible maximum-flux-rank control provides little evidence for incremental information beyond a flux-level ranking.
+
+The primary paragraph should place these findings together, rather than allowing the positive correlation to be read in isolation from the near-equivalence result.
+
+5.2 The outcome and panel selection limit interpretation
+
+The outcome is a maximum over multiple contrasts or time points. Such maxima depend on measurement noise, number of opportunities, and baseline abundance. Similar maximum-selected outcomes are used across several secondary comparisons.
+
+Clarify how replicate-level expression and uncertainty enter each contrast, how missingness is handled, and whether the number of available contrasts varies by gene. A useful sensitivity would model the individual contrasts or prespecified time-course summaries instead of only their maximum.
+
+The panel is selected from model-active reactions. Conclusions therefore apply to the modeled, matched panel rather than all genes. The relationship between the plain-FBA census and the lexicographic trajectory should be described unambiguously, including whether “active at any grid point” refers to a trajectory or a single reference physiology.
+
+5.3 Dependence and multiplicity remain substantial
+
+Operon-block resampling is a valuable sensitivity, but genes can also share regulators, pathways, GPR reactions, and model-derived scores. The paper correctly acknowledges that these dependencies remain.
+
+Post-hoc Benjamini–Hochberg families are transparently disclosed, but adjusted values do not convert exploratory analyses into confirmatory discoveries. Some tests also use gene-label permutation under exchangeability assumptions that are unlikely to hold across expression level, operon structure, and reaction membership.
+
+The enrichment analyses should be interpreted as descriptive unless a permutation or regression design preserves relevant gene dependence and panel-selection features.
+
+5.4 The flexible flux control is particularly important
+
+The contrast between a significant linear adjusted coefficient and a negligible increment after flexible max-flux-rank control demonstrates that conclusions depend on adjustment form. Given rank correlations near one, coefficient instability and extrapolation within highly collinear predictors are expected.
+
+The paper should avoid presenting the linear incremental association as strong evidence of distinct signal. A clearer hierarchy is:
+
+The score and transcript response are positively associated in the focal panel.
+The score is nearly rank-equivalent to maximum associated flux.
+Flexible flux-rank adjustment leaves essentially no detectable incremental association in this analysis.
+Out-of-sample incremental prediction has not been established.
+5.5 Cross-study and protein conclusions are appropriately cautious but need harmonization
+
+PRECISE near-zero transfer, positive GSE associations, and weak protein-change associations involve different conditions and outcome constructions. They do not form a clean platform comparison or a matched transcript–protein test.
+
+Keep those results as context-specific secondary analyses. Avoid a “transcript–protein difference” narrative that implies a direct matched comparison unless samples, contrasts, and timing are actually matched.
+
+6. Refinement and convergence claims
+
+6.1 Weak Hessian convergence is broadly sound under local hypotheses
+
+The distributional argument based on interpolation error is sound for compactly supported smooth tests. With local uniform total-variation bounds, it can be extended to local weak-* convergence and bounded-Lipschitz convergence.
+
+The proof should be explicit about local versus global convergence. Compactly supported tests on an open domain alone do not control mass that may move toward the boundary.
+
+6.2 Do not conflate total-variation mass convergence with convergence in total-variation distance
+
+The theorem correctly distinguishes weak convergence from convergence of total-variation masses. It should make the further distinction explicit: even where the total masses converge in one dimension, discrete atomic measures and a nonzero smooth Hessian density are mutually singular. Their difference need not converge to zero in total-variation norm.
+
+This distinction is especially important because the section uses “total variation convergence” in more than one sense.
+
+6.3 The bounded-Lipschitz distance is not automatically Wasserstein distance
+
+The event-stabilization section says bounded-Lipschitz distance equals the first Wasserstein distance when the domain is normalized to unit diameter. Such an identification requires suitable normalization and, in the usual transport formulation, measures of equal total mass—typically probability measures.
+
+It is not an unrestricted identity for arbitrary signed, matrix-valued, or unequal-mass measures. Specify exactly which normalized nonnegative measures are compared, the test-function convention, and the transport problem solved.
+
+6.4 The Glivenko–Cantelli interpretation is overstated
+
+Observed decay rates for a finite pool of cuts, a finite collection of sweeps, and a gene panel are useful diagnostics, but they do not establish a general convergence theorem for a growing model family. Events from the same cut or sweep can be dependent, and genes are not independent draws.
+
+Describe the result as empirical stabilization under the stated resampling schemes, with an iid reference curve where appropriate. Avoid treating the observed Fisher standard error as a general uncertainty formula for dependent genes.
+
+6.5 The refinement theorem is not automatically a trajectory-resolution theorem
+
+The appendix studies piecewise-affine interpolants of a smooth function on triangulations. The empirical statistic samples a selected LP map along a prescribed polyline and then takes maxima. These are different constructions.
+
+The theorem can motivate scale considerations, but it does not directly establish what the empirical score resolves without a separate theorem relating path restriction, event separation, sampling, and peak aggregation. The manuscript says this in some places and should remove contrary wording elsewhere.
+
+7. Worked example and internal consistency
+
+7.1 State positivity and feasibility assumptions
+
+The worked example needs explicit assumptions such as nonnegative uptake and capacities, positive yields, and the relevant parameter range. Without positivity of the lower-yield pathway, the claimed filling order and saturation behavior need not hold.
+
+7.2 Distinguish ambient event mass from the empirical peak
+
+The example correctly says that one reaction has two units of integrated absolute event mass while another has one. Under the paper’s peak definition, however, two equal, separately resolved unit jumps give a peak of one, not two.
+
+The final sentence says machine verification includes the gene-score values, but the example never clearly computes those peak values. Add them explicitly and separate them from integrated event mass.
+
+7.3 The equal-yield discussion overstates what an optimizer must do
+
+When yields are equal, the optimal face can contain interior points as well as vertices. A linear tie-break may select a vertex when uniquely optimized, but the flux layer does not inherently “have to choose a vertex” under every possible selection rule.
+
+The claim that the wall structure is determined by the value function is also misleading immediately after explaining an objective-invisible flux wall. Value-function walls and selected-flux walls should be named separately.
+
+7.4 Correct smaller inconsistencies
+
+Replace the duplicated “reference physiology physiology.”
+Align the statement that aceA has “zero curvature mass” with the reported nonzero numerical-noise total.
+Verify that the “independent 16-triangle audit” and the figure cited for the coupling result are mapped to the correct artifacts.
+Reconcile references to ten versus eleven orders of magnitude in the follower example.
+Check the stated number of genes and reactions against the exact census protocol everywhere.
+Define all quantities used in the order-asymmetry analysis and the crossover section before interpreting them.
+Replace claims that all four reference event vectors have identical reaction counts with a reference to a frozen reaction-level ledger, rather than a future-release promise.
+8. Reproducibility and release readiness
+
+The manuscript is commendably explicit that a complete version-specific rerun and number-to-artifact crosswalk have not been verified. That limitation is material: readers cannot yet independently establish that every reported value corresponds to one frozen manuscript and source package.
+
+Before a release suitable for independent verification, the authors should:
+
+Freeze a repository commit, model files, dependencies, solver versions, seeds, and input hashes.
+Include all certificate witnesses and the independent checker in the frozen tree.
+Provide the reaction-level event ledger and gene-level score/response joins.
+Map every principal numerical claim, figure, and table to a generating command and output field.
+Run the stated verification suite against that frozen package and report failures as well as passes.
+Distinguish data that are redistributed from data that must be downloaded, with stable source and checksum instructions.
+Until then, descriptions such as “machine-verified” should identify the exact checked claim and artifact, rather than imply end-to-end verification of the manuscript.
+
+Recommended revision priorities:
+
+Repair the exact-value versus tolerance-selected-flux distinction throughout the theorem, numerical checks, and Methods.
+Narrow or reprove the raw reconstruction and angle-defect results.
+Remove the inapplicable discontinuity example as evidence for the fixed-objective proposition, or replace it with a valid one.
+Reframe the primary biological result around path-corner-weighted affine flux sensitivity, with the near-equivalence to maximum flux stated alongside the correlation.
+Separate value events, selected-map events, operational active-set changes, and path corners in every computational claim.
+Moderate general biological and conservation language to the tested models and protocols.
+Freeze and audit the computational release before claiming comprehensive reproducibility.
+The paper can retain a meaningful contribution after these changes: it gives a useful separation of ambient and pathwise objects, an exact event decomposition, a detailed numerical analysis of a path-design effect, and a qualified transcriptional association. Its strongest version is the one that treats the path-corner finding and flux-rank equivalence as central results rather than limitations attached to an active-set-curvature claim.
+
+
+Gemini 3.8 Flash:
+Comprehensive Technical and Scientific Audit
+This audit evaluates the manuscript's mathematical foundations, computational verification pipelines, biological and empirical interpretations, and statistical rigor. The manuscript establishes the distributional curvature properties of parametric linear programming (mpLP) within flux balance analysis (FBA), introduces a discrete pathwise score κ 
+μ
+ , and analyzes its association with transcriptional and proteomic responses in Escherichia coli.
+
+1. Mathematical Structure and Proof Verification
+1.1 The Ambient Curvature Measure and Proposition 1 (Properties of the Value Function)
+The optimal value function of a parametric LP with right-hand-side affine dependence is defined by:
+
+Φ(θ)= 
+v
+max
+​
+ {c 
+⊤
+ v:Sv=0,ℓ 
+0
+​
+ +Lθ≤v≤u 
+0
+​
+ +Uθ}
+By classical duality theory, its dual problem is:
+
+Φ(θ)= 
+y,w 
++
+ ,w 
+−
+ 
+min
+​
+ {(u 
+0
+​
+ +Uθ) 
+⊤
+ w 
++
+ −(ℓ 
+0
+​
+ +Lθ) 
+⊤
+ w 
+−
+ :S 
+⊤
+ y+w 
++
+ −w 
+−
+ =c,w 
++
+ ,w 
+−
+ ≥0}
+Because the dual feasible region D={(y,w 
++
+ ,w 
+−
+ ):S 
+⊤
+ y+w 
++
+ −w 
+−
+ =c,w 
+±
+ ≥0} is completely independent of the parameter vector θ, Φ(θ) is the pointwise infimum of a family of affine functions in θ. Since the primal LP is assumed feasible and bounded over Θ, the optimum is attained at extreme points (vertices) and extreme rays of D. This proves that Φ(θ) is a concave, continuous, piecewise-affine (PWA) functional on Θ.
+
+Proof Correctness
+By Alexandrov’s Theorem (1939), every continuous concave function on an open convex set Ω⊂R 
+p
+  possesses a non-positive distributional second derivative. Therefore, −Φ(θ) is convex and its distributional Hessian:
+
+D 
+2
+ (−Φ)= 
+F
+∑
+​
+ [∇(−Φ)] 
+F
+​
+ ⊗n 
+F
+​
+ ∣F∣δ 
+F
+​
+ 
+is a positive semidefinite, matrix-valued Radon measure concentrated entirely on the codimension-one boundary facets F separating adjacent chambers.
+
+Critical Boundary Cases: Gene-Protein-Reaction (GPR) Boolean Structures
+AND-complexes (min-trees): Evaluated via v 
+j
+​
+ ≤a 
+k
+​
+ (θ)u 
+j
+​
+ , preserving affine parameter dependence on the right-hand side. Dual feasibility remains parameter-independent, preserving concavity of Φ(θ).
+
+OR-isozymes (max-trees): The capacity boundary max(θ 
+1
+​
+ ,θ 
+2
+​
+ ) induces a non-concave value function. Let Φ(θ 
+1
+​
+ ,θ 
+2
+​
+ )=max(θ 
+1
+​
+ ,θ 
+2
+​
+ ) with θ 
+A
+​
+ =(1,0) and θ 
+B
+​
+ =(0,1). Here:
+
+Φ( 
+2
+1
+​
+ θ 
+A
+​
+ + 
+2
+1
+​
+ θ 
+B
+​
+ )=Φ( 
+2
+1
+​
+ , 
+2
+1
+​
+ )= 
+2
+1
+​
+ <1= 
+2
+1
+​
+ Φ(θ 
+A
+​
+ )+ 
+2
+1
+​
+ Φ(θ 
+B
+​
+ )
+This violates concavity by exactly 0.5. The manuscript handles this via Proposition 5: Φ remains continuous piecewise affine, admitting a signed distributional Hessian measure with mixed signature, rather than an Alexandrov positive semidefinite measure.
+
+1.2 Proposition 2 and Proposition 3 (Monge–Ampère Layer and Dual Face Formula)
+The Alexandrov Monge–Ampère measure of a convex function g=−Φ assigns to a Borel set E⊂R 
+p
+  the Lebesgue measure of its subdifferential:
+
+detD 
+2
+ g(E)=L 
+p
+ (∂g(E))
+For piecewise-affine functions, ∇g is constant on the interior of each chamber τ. Thus, ∂g(x) is a singleton almost everywhere, implying L 
+p
+ (∂g(E))=0 for any set E that does not contain a 0-dimensional cell (vertex θ 
+v
+​
+ ).
+
+Dual Face Identity
+Let D 
+∗
+ (θ 
+v
+​
+ ) denote the set of dual optimal solutions at θ 
+v
+​
+ . The subdifferential of g(θ)=−Φ(θ) is given by:
+
+∂g(θ 
+v
+​
+ )=conv{T(y,w 
++
+ ,w 
+−
+ ):(y,w 
++
+ ,w 
+−
+ )∈D 
+∗
+ (θ 
+v
+​
+ )}
+where the dual-to-gradient mapping is:
+
+T(y,w 
++
+ ,w 
+−
+ )=−U 
+⊤
+ w 
++
+ +L 
+⊤
+ w 
+−
+ 
+The p-dimensional volume is:
+
+detD 
+2
+ (−Φ)({θ 
+v
+​
+ })=L 
+p
+ (T(D 
+∗
+ (θ 
+v
+​
+ )))
+If the rank of T(D 
+∗
+ (θ 
+v
+​
+ )) is less than p, the image is lower-dimensional and the Monge–Ampère mass vanishes. This derivation correctly closes the relationship between dual degeneracy and scalar curvature concentration.
+
+1.3 Proposition 4, Assumption 1, and Theorem 1 (Value–Flux Coupling)
+The value–flux identity relates the scalar value layer Φ(θ) to the vector-valued flux map v 
+∗
+ (θ).
+
+Lexicographic mpLP Polyhedral Structure (Proposition 4)
+Consider the sequential LP hierarchy:
+
+Stage 1: Φ(θ)=max 
+v∈F 
+0
+​
+ (θ)
+​
+ c 
+bio
+⊤
+​
+ v
+Stage 2: s 
+2
+∗
+​
+ (θ)=min 
+v∈F 
+1
+​
+ (θ)
+​
+ ∥v∥ 
+1
+​
+ 
+Stage 3: v 
+∗
+ (θ)=argmin 
+v∈F 
+2
+​
+ (θ)
+​
+ w 
+⊤
+ v
+Each stage imposes affine inequalities with right-hand sides governed by affine combinations of parameters and optimal values from previous stages. By multiparametric LP theory, if the final optimizer v 
+∗
+ (θ) is unique on every parameter fiber θ∈Θ, v 
+∗
+ (θ) is piecewise affine on a finite polyhedral subdivision of Θ.
+
+Boundary Matching and Continuity (Assumption 1)
+Piecewise affinity does not imply continuity. A jump discontinuity can occur at a chamber interface if the affine selectors on adjacent chambers fail to agree. The manuscript correctly notes:
+
+[∇v 
+∗
+ ] 
+F
+​
+ =K 
++
+​
+ −K 
+−
+​
+ =a⊗n 
+F
+​
+ ⟺v 
+∗
+ ∈C 
+0
+ (Ω)
+Continuity across a shared facet implies that all tangential derivatives match:
+
+(K 
++
+​
+ −K 
+−
+​
+ )τ=0∀τ⊥n 
+F
+​
+ 
+This rank-one condition confirms that:
+
+K 
++
+​
+ −K 
+−
+​
+ =an 
+F
+⊤
+​
+ 
+for some vector a∈R 
+m
+ .
+
+Theorem 1 Coupling Identity
+Under Assumption 1 (v 
+∗
+  is continuous PWA), the relationship Φ(θ)=c 
+⊤
+ v 
+∗
+ (θ) holds globally. Taking the distributional second derivative on both sides yields:
+
+D 
+2
+ Φ= 
+r=1
+∑
+m
+​
+ c 
+r
+​
+ D 
+2
+ v 
+r
+∗
+​
+ =c 
+⊤
+ D 
+2
+ v 
+∗
+ 
+For an isolated facet crossing with unit normal n and path tangent τ:
+
+[∇Φ] 
+F
+​
+ =c 
+⊤
+ (K 
++
+​
+ −K 
+−
+​
+ )=(c 
+⊤
+ a)n 
+⊤
+ 
+ΔΦ 
+′
+ =[∇Φ] 
+F
+​
+ τ=(c 
+⊤
+ a)(n 
+⊤
+ τ)=c 
+⊤
+ Δ 
+v
+˙
+ 
+Visibility Criterion
+A flux-layer slope jump Δ 
+v
+˙
+  satisfies:
+
+ΔΦ 
+′
+ =0⟺c 
+⊤
+ Δ 
+v
+˙
+ =0
+When c=γe 
+bio
+​
+ , the value layer records only slope changes in the biomass reaction:
+
+D 
+2
+ Φ=γD 
+2
+ v 
+bio
+∗
+​
+ 
+All internal flux reroutings orthogonal to e 
+bio
+​
+  vanish under the projection c 
+⊤
+ , demonstrating why the value layer alone cannot identify internal network reconfigurations.
+
+1.4 Proposition 1 (Exact Path-Event Decomposition)
+For a piecewise-linear path θ(t) crossing a facet with left/right tangents τ 
+−
+​
+ ,τ 
++
+​
+  and one-sided flux Jacobians K 
+−
+​
+ ,K 
++
+​
+ :
+
+Δ 
+v
+˙
+  
+e
+​
+ =K 
++
+​
+ τ 
++
+​
+ −K 
+−
+​
+ τ 
+−
+​
+ 
+The manuscript defines the symmetric decomposition:
+
+Δ 
+v
+˙
+  
+e
+map
+​
+ = 
+2
+1
+​
+ (K 
++
+​
+ −K 
+−
+​
+ )(τ 
++
+​
+ +τ 
+−
+​
+ )
+Δ 
+v
+˙
+  
+e
+path
+​
+ = 
+2
+1
+​
+ (K 
++
+​
+ +K 
+−
+​
+ )(τ 
++
+​
+ −τ 
+−
+​
+ )
+Summing these gives:
+
+Δ 
+v
+˙
+  
+e
+map
+​
+ +Δ 
+v
+˙
+  
+e
+path
+​
+ = 
+2
+1
+​
+ K 
++
+​
+ τ 
++
+​
+ + 
+2
+1
+​
+ K 
++
+​
+ τ 
+−
+​
+ − 
+2
+1
+​
+ K 
+−
+​
+ τ 
++
+​
+ − 
+2
+1
+​
+ K 
+−
+​
+ τ 
+−
+​
+ + 
+2
+1
+​
+ K 
++
+​
+ τ 
++
+​
+ − 
+2
+1
+​
+ K 
++
+​
+ τ 
+−
+​
+ + 
+2
+1
+​
+ K 
+−
+​
+ τ 
++
+​
+ − 
+2
+1
+​
+ K 
+−
+​
+ τ 
+−
+​
+ =K 
++
+​
+ τ 
++
+​
+ −K 
+−
+​
+ τ 
+−
+​
+ =Δ 
+v
+˙
+  
+e
+​
+ 
+The algebraic identity holds unconditionally.
+
+1.5 Theorem B' (Refinement–Resolution Bridge)
+Theorem B' examines the behavior of interpolants u 
+h
+​
+  on a shape-regular triangulation T 
+h
+​
+  of a C 
+2
+  function u:
+
+Weak Convergence: Follows from the uniform approximation ∥u−u 
+h
+​
+ ∥ 
+∞
+​
+ ≤Ch 
+2
+ ∣u∣ 
+C 
+2
+ 
+​
+  integrated against smooth test functions φ∈C 
+c
+∞
+​
+ (Ω):
+
+​
+ ∫ 
+Ω
+​
+ (u 
+h
+​
+ −u)D 
+2
+ φdθ 
+​
+ ≤Ch 
+2
+ ∣u∣ 
+C 
+2
+ 
+​
+ ∥D 
+2
+ φ∥ 
+L 
+1
+ 
+​
+ →0
+Failure of Total Variation Convergence (Remark 2): On a standard right-triangular grid for u(x,y)=xy:
+
+D 
+2
+ u=( 
+0
+1
+​
+  
+1
+0
+​
+ )
+The continuous total variation is ∥D 
+2
+ u∥ 
+L 
+1
+ 
+​
+ =2. For the piecewise-affine interpolant u 
+h
+​
+ , the gradient jump across the diagonal edge (x+y=kh) has magnitude  
+2
+​
+ h, while jumps across horizontal and vertical edges contribute additional variation. As shown in the manuscript, the discrete total variation converges to 3−1/n, yielding an asymptotic ratio of 3.0 instead of 1.0. This establishes that total variation of PWA interpolants does not converge to the continuous total variation on anisotropic meshes.
+
+L 
+1
+  Recovery via Cell Averaging: For structured translation-invariant meshes, the facet sum on each primal cell satisfies S 
+C
+​
+ (q)=∣C∣D 
+2
+ q for any quadratic form q. Applying Taylor's theorem for u∈C 
+3
+  yields:
+
+ρ 
+h
+​
+ (C)= 
+∣C∣
+1
+​
+  
+F⊂C
+∑
+​
+ A 
+F
+​
+ =D 
+2
+ u(x 
+C
+​
+ )+O(h∣u∣ 
+C 
+3
+ 
+​
+ )
+Summing across all cells yields an O(h) rate in L 
+1
+ (Ω), proving that spatial coarse-graining restores consistency.
+
+2. Computational Implementation and Algorithmic Correctness
+Copy+-------------------------------------------------------------+
+|               Multi-Stage Lexicographic pFBA                |
++-------------------------------------------------------------+
+                              |
+                              v
+        +---------------------------------------------+
+        | Stage 1: Maximize Biological Growth         |
+        |   mu* = max c_bio^T v                       |
+        |   s.t. Sv = 0, l(theta) <= v <= u(theta)    |
+        +---------------------------------------------+
+                              |
+                              v
+        +---------------------------------------------+
+        | Stage 2: Parsimonious Flux Minimization     |
+        |   s_2* = min sum (f_r + r_r)                |
+        |   s.t. v_bio >= mu* - delta_mu * max(1,|mu*|)
+        +---------------------------------------------+
+                              |
+                              v
+        +---------------------------------------------+
+        | Stage 3: Unique Tie-Breaking Selection      |
+        |   v* = argmin w^T v                         |
+        |   s.t. sum (f_r + r_r) <= s_2* + delta_s    |
+        +---------------------------------------------+
+2.1 Solver Setup and Degeneracy Elimination
+Standard parsimonious FBA (pFBA) leaves unconstrained degrees of freedom on degenerate optimal faces. The manuscript's 3-stage engine resolves this using:
+
+Explicit split variables: v=f−r, where f,r≥0.
+Split-variable upper bounds: f≤max(u(θ),0) and r≤max(−ℓ(θ),0).
+Fixed seeded tie-breaking weights w∼U(0.5,1.5) drawn once with seed 20240901.
+Tolerance bands δ 
+μ
+​
+ =δ 
+s
+​
+ =10 
+−9
+  paired with HiGHS stopping tolerances of 10 
+−7
+ .
+2.2 Domain Certification on D
+The L-shaped parameter domain is defined by:
+
+D=([2,5]×[9.25,22])∪([1,2.5]×[5,22])⊂R 
+(q 
+glc
+​
+ ,q 
+O 
+2
+​
+ 
+​
+ )
+2
+​
+ 
+Across 16 triangles partitioned from a 3×3 grid:
+
+Endpoint Karush-Kuhn-Tucker (KKT) stationarity residuals were verified below 7.6×10 
+−11
+ .
+Active-constraint matrices were validated via exact modular arithmetic modulo p=1,000,003. Full column rank over Z 
+p
+​
+  guarantees full column rank over Q, certifying uniqueness on each open simplex.
+Jacobians matched across triangle interfaces with an L 
+1
+​
+  discrepancy ≤1.96×10 
+−11
+ .
+2.3 The Primary Pathwise Score Deconstruction
+Along the specified 57-point reference path through D, the Jacobians satisfy:
+
+∥K 
++
+​
+ −K 
+−
+​
+ ∥ 
+1
+​
+ ≤3.30×10 
+−10
+ 
+The symmetric decomposition yields:
+
+TV 
+path
+ =288.768923,TV 
+map
+ ≤8.0×10 
+−9
+ 
+This confirms that on the certified domain D, the reference trajectory does not cross active-set boundaries. Instead, the observed second-difference peaks originate entirely from the prescribed trajectory bends (Δ 
+θ
+˙
+ 
+
+=0) propagated through the invariant sensitivity matrix K.
+
+3. Empirical Analyses, Biology, and Confounding
+3.1 Primary Association vs. Maximum Flux Collinearity
+Primary Metric: The sampled peak pathwise slope-change score is:
+
+κ 
+μ
+ (g;θ)= 
+r∈R(g)
+max
+​
+  
+Δt
+1
+​
+  
+1≤j≤N−1
+max
+​
+ ∣v 
+r,j+1
+​
+ −2v 
+r,j
+​
+ +v 
+r,j−1
+​
+ ∣
+Copy   Log-Score vs. Response:  r = +0.395 (p = 2.58e-17)
+   Residualized (Partial):  r = +0.269 (p = 1.78e-08)
+   Spearman (All Genes):   rho_S = +0.414
+Collinearity with Flux Burden
+A central empirical finding is the near-perfect rank correlation between the log-score and maximum absolute flux:
+
+ρ 
+S
+​
+ (log 
+10
+​
+ κ 
+μ
+ ,max∣v∣)=0.99993
+Even among the 261 single-reaction genes, ρ 
+S
+​
+ =0.99993.
+
+Because the reference trajectory operates within a single chamber where v 
+∗
+ (θ)=Kθ+d, the second difference simplifies to:
+
+v 
+j+1
+​
+ −2v 
+j
+​
+ +v 
+j−1
+​
+ =K(θ 
+j+1
+​
+ −2θ 
+j
+​
+ +θ 
+j−1
+​
+ )
+For a piecewise-linear path with fixed corners, Δ 
+v
+˙
+ ∝KΔτ. For metabolic systems undergoing scaling along a ray:
+
+K≈ 
+θ
+v 
+∗
+ 
+​
+ 
+Consequently, the curvature peak M 
+r
+peak
+​
+  scales directly with the magnitude of ∣v 
+r
+∗
+​
+ ∣.
+
+Copy+----------------------------------------------------------------------------+
+|                   Hierarchical Regression Breakdown                        |
++----------------------------------------------------------------------------+
+| Predictor Set                                                   |  R^2     |
++-----------------------------------------------------------------+----------+
+| Baseline Expression + Reaction Counts + GPR Class               |  0.518   |
+| + Continuous Flux/Topology Controls (Mean/Max Flux, Degree)    |  0.556   |
+| + Log10(kappa^mu)                                               |  0.570   |
+|                                                                 |          |
+| Baseline Controls + Reference pFBA Score                        |  0.541   |
+| + Log10(kappa^mu) (Collinear; VIF ~ 38)                         |  0.545   |
+|                                                                 |          |
+| Full Model with 10 Quantile Bins of Max-Flux Rank              | 0.564637 |
+| + Log10(kappa^mu) (Delta R^2 = +0.000001, p = 0.98)             | 0.564638 |
++-----------------------------------------------------------------+----------+
+Controlling for flux burden using flexible rank bins eliminates the statistical signal of κ 
+μ
+  (p=0.98). This demonstrates that κ 
+μ
+  operates primarily as a proxy for pathway flux throughput, rather than isolating independent active-set geometric transitions.
+
+3.2 Cross-Platform Discrepancies and Proteomic Attenuation
+Copy                  Cross-Platform Transfer Matrix
+                  
+  Platform / Dataset    | Contrast                      | Correlation (r)
+  ----------------------+-------------------------------+-----------------
+  M3D Microarray        | Carbon Depletion (Stationary) | +0.395 (Primary)
+  M3D Microarray        | Carbon-Switch MAX             | +0.206
+  M3D Microarray        | Non-Carbon Stress MAX         | +0.311
+  GSE64021 RNA-seq      | Carbon Starvation MAX         | +0.231
+  GSE64021 RNA-seq      | Heat Shock MAX                | +0.362
+  GSE64021 RNA-seq      | Phosphorus Starvation MAX     | +0.054
+  PRECISE RNA-seq       | Carbon-Switch MAX             | -0.044
+  
+  Proteomics Dataset    | Target Measurement            | Correlation (r)
+  ----------------------+-------------------------------+-----------------
+  PaxDb                 | Baseline Protein Abundance    | +0.339
+  GSE64021              | Protein MAX |log2 FC|         | +0.017
+  Schmidt et al. 2016   | Stationary Exhaustion MAX FC  | -0.093
+Transcriptional Platform Discordance
+The discrepancy between the M3D microarray results (r=+0.206 to +0.395) and PRECISE RNA-seq (r=−0.044) highlights differences across measurement platforms. Microarrays exhibit probe-affinity bounds and variable dynamic ranges. In contrast, RNA-seq estimates absolute transcript concentrations (TPM), which can be obscured when evaluating fold changes for low-expression enzymes.
+
+Proteomic Attenuation
+The pathwise score correlates with baseline protein abundance in PaxDb (r=+0.339), but its correlation with condition-dependent protein fold changes is essentially zero in GSE64021 (r=+0.017) and Schmidt et al. (r=−0.093).
+
+This pattern is consistent with post-transcriptional buffering. In steady-state E. coli, high-flux central metabolic enzymes are maintained in abundance to absorb metabolic shifts without requiring immediate de novo translation. Consequently, transcriptional responses reflect regulatory signaling rather than proportional changes in active enzyme pools.
+
+4. Synthesis and Audit Summary
+Mathematical Integrity
+The proofs for Proposition 1 through Proposition 5, Theorem 1, and Theorem B' are rigorous and complete.
+The separation between the scalar Alexandrov Monge–Ampère layer (supported on 0-strata vertices) and the distributional Hessian measure (supported on (p−1)-strata facets) is mathematically sound.
+The exact symmetric decomposition of Proposition 1 correctly differentiates between path-induced and map-induced slope discontinuities.
+Computational Validation
+Cold-started, deterministic, 3-stage lexicographic linear programming successfully resolves solution degeneracy in standard pFBA.
+Primal-dual KKT conditions and exact rank determinations over Z 
+p
+​
+  formally certify that the reference path through domain D is confined to a single linear chamber.
+Consequently, the empirical score κ 
+μ
+  on domain D captures prescribed trajectory tangent changes rather than mpLP active-set transitions.
+Biological and Empirical Scope
+While κ 
+μ
+  strongly correlates with transcriptional responses under carbon depletion (r=+0.395), this association is largely driven by its collinearity with maximum flux throughput (ρ 
+S
+​
+ =0.99993).
+When maximum flux is flexibly controlled, the independent contribution of κ 
+μ
+  falls to zero (ΔR 
+2
+ <10 
+−5
+ , p=0.98).
+The lack of correlation with condition-dependent protein fold changes (r≈0) demonstrates that the score reflects transcriptional regulatory architecture rather than active changes in the proteome.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sonnet:
+Comprehensive Audit of the Manuscript
+This audit covers the mathematical content, the proofs, the empirical claims, and the internal consistency of the manuscript. I note up front that I cannot rerun the authors' code or data. The audit is therefore a close reading: I re-derive what can be re-derived, test claims against each other, and flag where evidence does not support the stated conclusion. Severity labels are Critical (a claim as written is false or unsupported), Major (a significant gap or ambiguity), and Minor (presentation, precision, or housekeeping).
+
+1. Overall Assessment
+
+The manuscript's mathematical core is classical and mostly correct. It applies the distributional Hessian of piecewise-affine maps, parametric-LP chamber structure, and the Alexandrov Hessian measure to flux balance analysis. Its principal strength is unusual honesty about scope. It separates the value function Φ, the selected flux v*, and the empirical path score κ_μ; it states that κ_μ is not an estimator of the ambient Hessian; and it reports negative results (near-identity with max-flux rank, null PRECISE and protein associations). The weakness is that the biological framing, the extensive terminology around "curvature measure," "walls," and "memory," and some theorem statements promise more than the proofs and data deliver. The audit identifies a small number of genuinely problematic technical items and a larger set of overreaching or underspecified claims.
+
+The most important finding is internal to the paper. By the authors' own analysis, the headline predictor is nearly rank-identical to maximum absolute flux (ρ_S = 0.99993), and the resolved peaks on the reference path are attributed entirely to designed path-tangent changes rather than LP active-set changes. Together, these results mean the primary transcriptional association cannot be interpreted as evidence about active-set geometry. The manuscript says this, but the title-level and section-level framing still leads with "curvature measure" language that readers will take as the explanatory object.
+
+2. Mathematical Audit
+
+2.1 Definition 1 (atomic curvature measure) and the facet formula
+
+The definition is standard and correct for continuous piecewise-affine maps. Two points need tightening.
+
+First, the atom is written A_F = [∇f]_F ⊗ n_F |F|. Continuity of f across F forces [∇f]_F = a ⊗ n_F for some a ∈ ℝ^m (the tangential components agree), so A_F = a ⊗ n_F ⊗ n_F |F|. The paper states this later (Proposition 2 proof, Prop. 3 discussion) but Definition 1 would be cleaner if it recorded that the tensor is symmetric in its last two indices for continuous f. Minor.
+
+Second, "δ_F is the normalized Hausdorff measure on F (a Dirac mass when p=1)" combined with "|F| the area" double-counts if δ_F is normalized and |F| is multiplied in; this is consistent (normalized measure times area equals unnormalized Hausdorff measure) but should be said explicitly. Minor.
+
+2.2 Proposition 1 (path-event decomposition)
+
+The symmetric decomposition is an algebraic identity and is correct: ½(K₊−K₋)(τ₊+τ₋) + ½(K₊+K₋)(τ₊−τ₋) = K₊τ₊ − K₋τ₋. Verified by expansion.
+
+The resolved-event total variation identity (the sum of absolute second differences divided by h equals the sum of absolute slope jumps) is correct under the stated non-overlap condition. The proof sketch with α J and (1−α) J is right: for a kink of jump J between nodes t_j and t_{j+1} at relative position α, the second differences at t_j and t_{j+1}, divided by h, are (1−α)J and αJ respectively (or the reverse assignment); their absolute values sum to |J| when both have the same sign, which holds since both are scalar multiples of J with nonnegative coefficients. The manuscript's proof is correct.
+
+Issue (Minor): the statement "if all relevant events are grid-aligned and stencils do not overlap, the reaction-level peak equals max_e|Δv̇_e|" is correct but the manuscript then relies heavily on this for the claim that the reference path peak scores come from designed anchors. On a grid-aligned path this is fine; the paper's own equal-arclength reparametrization test shows the magnitude changes (288.77 → ~127.1), which is the expected non-alignment effect. This is consistent.
+
+Issue (Major, clarity): the gene-level peak κ_μ(g) = max over reactions of max over stencils is not a total variation and not additive in map/path components. The manuscript says this repeatedly, but the Section 3 narrative ("accounted for by path-tangent changes") relies on a numerical statement (path-only scores reproduce all 433 gene scores within 4.6×10⁻¹⁰; map-only peaks below 4.6×10⁻¹⁰). That is a legitimate peak-level split for this path, since K₊ ≈ K₋ to 3.3×10⁻¹⁰. The logical step is valid, but note it follows almost trivially: the common-affine-map certificate says the selected flux is one affine function of θ on all of 𝒟, so any second difference along a piecewise-linear path in 𝒟 arises solely from path corners. The "decomposition" is therefore a consequence of the global-affine certificate, not an independent finding. The paper should say this plainly. It partially does ("all 18 vertex fluxes lie within 5.7×10⁻¹² of one common affine map") but frames the split as a result.
+
+2.3 Proposition 2 (value function properties)
+
+The proof is correct: dual feasible set independent of θ, objective linear in (w⁺, w⁻) with θ-affine coefficients, so Φ is a minimum over finitely many affine functions, hence concave PWA. The proof that the Hessian of −Φ is PSD per facet is correct (gradient jump of a convex PWA function across a facet is nonnegative-normal).
+
+Issue (Minor): the claim that Φ's Hessian is "invariant to tie-breaking" is trivially true since Φ does not involve v*. The more informative claim, "the gene-level pathwise score is not invariant to tie-breaks," is addressed empirically in the tie-break section.
+
+Issue (Major): the OR-gate counterexample, Φ = max(θ₁, θ₂), is described as "the canonical measured violation." This is a trivially convex function and the example is an LP value function only if the LP has a capacity constraint of the form v ≤ max(θ₁, θ₂), which is not an LP constraint at all (it is a disjunction). The paper handles this by saying GPR OR gates enter as max of affine bounds, so the model is a union of LPs over branch selections, and the value function is the max of concave functions. That is correct but the phrase "parametric LP" is no longer accurate for these cases. The manuscript states the OR caveat, so this is acceptable, but the abstract-level framing as "parametric LP" should flag it.
+
+2.4 Proposition 3 (two-layer structure)
+
+Part (i) is correct. Part (ii) states det D²f({v}) = 𝓛^p(∂f(v)). This is the Alexandrov/Monge–Ampère measure of a convex function and is standard (Gutiérrez). Correct.
+
+Issue (Minor): the tube-mass scaling "O(ε) around a codimension-two face; O(ε^{p−1}) around a vertex" is correct for total variation; the manuscript reports "log–log slope 1.000" for a p=2 vertex, consistent with ε^{p−1} = ε¹.
+
+2.5 Proposition 4 (dual optimal face identity)
+
+The derivation via the max-of-affines subdifferential is correct: ∂g(θ) = conv{∇C_d : d optimal}, and since the dual optimal set is a polyhedral face and the map 𝒯 is linear, the image is the convex hull of the vertex images. The Monge–Ampère atom equals the volume of that hull. Correct.
+
+Issue (Minor): the sentence "the corrected general formula is the one displayed above" implies an earlier erroneous version; remove revision-history language from a final manuscript.
+
+2.6 Proposition 5 and the boundary-matching remark (lexicographic selector)
+
+The proof sketch via induction on stages is the right strategy. Three gaps:
+
+(a) Critical-adjacent (Major): the statement "On a cell where each preceding value φ_j(θ) is affine..." assumes the stage values are piecewise affine on a common finite refinement. That is true for each stage's LP value function individually, but the constraints of stage k+1 are the argmax set of stage k, which is a polyhedron whose description varies with θ in a piecewise way. The induction works, but the proof as written gestures at it. The deferred proof in the appendix is correct in outline and the Proposition 5 hypotheses (compact fibers, final-face singleton) are the right ones.
+
+(b) The edge-direction genericity condition: "w^T d ≠ 0 for every nonzero d ∈ 𝒟 makes the final optimizer unique." This is correct for a fixed polyhedron: a linear objective is uniquely minimized at a vertex iff it is non-constant along every edge of the optimal face. But the finite set 𝒟 must be the set of edge directions of all cell-wise feasible polyhedra, and the claim that this family is finite requires the finite refinement to be fixed in advance. It is, so this is fine. The paper correctly notes that random weights avoid finitely many hyperplanes almost surely but that this does not certify a specific seed.
+
+(c) The withdrawn proof note ("The previous coordinate-pinning proof was withdrawn...") should be removed.
+
+The one-dimensional counterexample (x ∈ [0,1], maximize θx then minimize x) is correct: for θ > 0 the first-stage optimum is x = 1, for θ < 0 it is x = 0, for θ = 0 the whole interval is optimal and the second stage selects 0. So x*(θ) = 1 for θ > 0, 0 for θ ≤ 0. The paper writes "x*(θ) = 0 for θ ≤ 0, 1 for θ > 0": correct.
+
+2.7 Theorem 1 (value–flux coupling)
+
+D²Φ = Σ c_r D²v*_r follows by linearity of distributional differentiation from Φ = cᵀv*. This is trivial given continuity of v* (needed for D²v* to exist as a measure). The theorem is correct but elementary; the manuscript says so in "Scope of the contribution." The statement of the "visibility criterion" Δ Φ' = 0 iff cᵀΔv' = 0 is also immediate.
+
+Issue (Major, honesty about novelty): Calling this "Theorem" overstates it. It is an identity following from one line. This is a labeling issue, not an error.
+
+2.8 Proposition 6 (semiconvexity)
+
+The collapse argument is correct in outline: a PWA continuous function has Hessian measure supported on creases (singular w.r.t. Lebesgue), so λ-semiconvexity (D²f + λI ≥ 0) forces D²f ≥ 0 on the singular part, hence convexity. The proof in the appendix is acceptable.
+
+Issue (Major): the numerical statement "λ h_max = 0.500 for λ ∈ [1, 10⁶], matching h_max = 1/(2λ)" is presented as a measurement. The relation h_max = 1/(2λ) follows analytically from scaling of the OR-plus-cap function; "measured" is a verification, fine.
+
+Issue (Minor): the statement "AND-only (min-tree) GPRs retain concavity" under multiplicative activity scaling with ℓ ≤ 0 ≤ u deserves care. Capacity min_k a_k(θ) u_j with a_k affine: v_j ≤ a_k(θ)u_j for each k is a set of affine constraints, so concavity holds. But a_k(θ) multiplied by u_j where the GPR scaling also scales the lower bound (for reversible reactions) requires ℓ ≤ 0 ≤ u, which the paper states. OK.
+
+2.9 Proposition 7 (Monge–Ampère atoms are determinants)
+
+The 2D formula atom = ½|det(j₁, j₂)| for three gradients with cyclic differences j_i = n_{i+1} − n_i: the triangle with vertices n₁, n₂, n₃ has area ½|det(n₂−n₁, n₃−n₁)|, and n₃ − n₁ = −(j₃) = j₁ + j₂. So det(j₁, j₁+j₂) = det(j₁, j₂). Correct. The ratio |j₁||j₂| / atom = 2/sin(angle) ≥ 2. Correct.
+
+2.10 Theorem 2 (refinement–resolution bridge)
+
+Part (i): correct. Part (ii): weak convergence via ∫(u_h − u)D²φ → 0 with ‖u_h − u‖_∞ = O(h²) is correct; the flat-norm convergence via Arzelà–Ascoli plus uniform mass bound is correct. Part (iii): the claim ‖μ_h‖TV ≤ C|u|{C²}|Ω| is correct on quasi-uniform meshes. The liminf statement is correct. The claim of non-convergence of TV is shown by the xy example with ratio 3 − 1/n; let me verify this independently. For u = xy on a right-triangle mesh with diagonal direction (1,1) and unit square cells of side h: H = [[0,1],[1,0]], so a = c = 0, b = 1. The paper's atoms: A_diag = b h² 𝟏𝟏ᵀ (entrywise ℓ¹ norm 4h²), A_vert = (a−b)h² e_x⊗e_x (norm h²), A_horiz = (c−b)h² e_y⊗e_y (norm h²). Sum of ℓ¹ norms per cell: 6h² against the continuous |a|+|c|+2|b| = 2 times h², giving ratio 3. The paper's ratio "3 − 1/n" includes boundary effects. Plausible and consistent.
+
+Check that the atoms sum to h²H: A_diag = h²[[1,1],[1,1]], A_vert = −h² [[1,0],[0,0]], A_horiz = −h²[[0,0],[0,1]]. Sum = h²[[0,1],[1,0]] = h²H. Verified.
+
+Part (iii) one-dimensional statement: for convex u on an interval, TV of the Hessian measure equals the net slope change; correct.
+
+Part (iv): the structured-mesh L¹ reconstruction rate O(h). The argument via quadratic exactness (facet sum per cell equals |C| D²q exactly for quadratics) plus third-order remainder is sound. One subtlety: the remainder bound "each facet atom of the remainder is bounded by C h² · h^{p−1}" requires ‖∇(u−q)h‖ ≲ h² |u|{C³}, which follows from |u−q|{C²} ≲ h|u|{C³} on a cell and the gradient interpolation estimate; fine. But the "[∇u_h − ∇u] ≤ C h |u|{C²}" estimate used for interior facets pairs with a jump across a facet, which is a difference of two gradients each within C h |u|{C²} of ∇u(x); the jump of the remainder u−q interpolant is bounded by the gradient interpolation error of u−q, which is ≲ h|u−q|{C²} ≲ h²|u|{C³}. Correct.
+
+Part (v), the quantitative interior estimate: the decomposition ((μ_h − μ)∗φ_σ) = (u_h − u)∗D²φ_σ on interior is correct, giving the h²/σ² term, plus the mollification error σ‖D³u‖. Correct.
+
+2.11 Proposition 8 (sec law)
+
+The Gauss map Jacobian relative to parameter area: |Jac n| per unit surface area is K, and surface area element is √(1+|∇u|²) dx, so density per parameter area is K√(1+|∇u|²) = det D²u/(1+|∇u|²)^{3/2}. Check: K = det D²u/(1+|∇u|²)², times √(1+|∇u|²) gives det D²u/(1+|∇u|²)^{3/2}. Correct. The manuscript's statement is right.
+
+Issue (Minor): this proposition is peripheral to the paper's biological claims; it is included as a note on Regge calculus. Its relevance to FBA is not explained. Consider moving to supplement.
+
+2.12 Proposition 9 (local scaling)
+
+Correct and elementary.
+
+2.13 Proposition 10 and Corollaries (concave Hessian stability)
+
+Proposition 10 (weak stability) is correct: finite concave functions on an open convex domain have locally uniformly bounded Hessian total variation via the cutoff-function argument; I verified the step ∫χ d tr(−D²Φ_n) = −∫Φ_n Δχ. The bound uses sup‖Φ_n‖ locally, which local uniform convergence provides. Correct. Corollary 1 (quantitative coarse-graining) is correct. Proposition 11 (localized reconstruction) is correct. Corollary 2 combines them correctly.
+
+Issue (Major, scope): these results apply to concave value functions Φ_n → f, i.e., to the value layer. They do not touch the selected-flux map or κ_μ. The manuscript says this. But the title of Appendix A ("refinement–resolution bridge") and the Theorem 2 framing around "u ∈ C²" suggest a bridge between discrete LP structure and smooth models; in FBA the object that is PWA is already the exact object, and there is no obvious smooth limit u it approximates. The "bridge to parametric FBA" subsection recovers relevance only through sequences Φ_n of concave PWA functions converging to a smooth concave f, which is a hypothetical family (e.g., LP approximations to a smooth model). No FBA sequence with this property is exhibited. This should be stated as a limitation: the bridge is a general mathematical statement, not a result about metabolic networks.
+
+3. Errors and Inconsistencies in Statements and Numbers
+
+3.1 Critical: M1 event-mass claim vs. Supplementary Table S1. The text says "ten runs at 1.000000" among eleven iML1515 runs that crossed boundaries, with eno at 0.934488. Table S1 lists iml_glucose, iml_o2, and ten kd runs minus aceA... count: glucose, o2, eno, gltA, gnd, pfkA, pgi, ppc, rpe, tktA, zwf = 11 runs with events (aceA has none). Ten at 1.000000 plus eno at 0.934488 = 11. Consistent. The range "93.4–100.0%" matches. But the abstract-level text says "twelve on iML1515 ... two nutrient sweeps and ten gene-capacity titrations" — ten titrations including aceA means nine titrations with events plus two nutrient sweeps = 11. Consistent.
+
+3.2 Major: the iJO1366 replication is inconsistent with the headline claim. The text reports 0.00995 of D₂ mass on event points for iJO1366 glucose. This directly contradicts the narrative that curvature mass concentrates at detected active-set boundaries. The manuscript explains it as "a single chamber, every kink an anchor corner of the trajectory design." That is, in iJO1366 the event detector fires only at designed path corners, which is the same finding as the certified-domain analysis. The M1 "active-set verification" is therefore two different phenomena: in iML1515 straight sweeps, kinks are genuine chamber crossings; in iJO1366 on the reference path, kinks are path corners. The discussion table (event regimes) separates these properly, but the M1 section presents "93.4–100% on event points" as verification of active-set curvature while the replication on a second model fails the same test at 1%. Say so in the M1 section text, not only in the table.
+
+3.3 Major: "Active-set events" detector is operational and circular. Events are detected "from solved LPs" via active-set change between adjacent grid points; then the paper reports that second-difference mass concentrates at those points. This is nearly tautological: a change in active set between grid points j and j+1 is exactly when the flux slope can change. The informative content is the off-event mass being at the 10⁻¹¹ noise floor (piecewise-affinity between events). That is a valid numerical check, but the AUC and Mann–Whitney statistics (event vs. non-event) are largely a restatement. The p-values (≤ 2×10⁻³) are for a test whose null (events are exchangeable with non-events) is not scientifically meaningful.
+
+3.4 Major: eno event-mass explanation. The paper says 19 consecutive off-event rows account for essentially all off-event mass in eno and calls it a "sub-threshold segment." If the detector misses an active-set change, the detector's threshold is not capturing real events; that is a detector sensitivity issue, and the "93.4% on events" is a detector-dependent statistic. Fine as a disclosure but "accounts for the remaining off-event curvature mass" does not explain why the detector missed it.
+
+3.5 Major: Branch-point enrichment statistics. Text: "46.3% of reactions are branch-adjacent and carry 60.9% of the mass (permutation p = 0.017; BH q = 0.0232)... while the rank AUC is ∼0.5." So the enrichment is a concentration effect with no rank separation. Then "98.6% of the mass is branch- and currency-adjacent." With currency metabolites (ATP, NAD(P)H, protons, quinones) included, nearly every reaction in a metabolic network touches one; this is a near-vacuous statistic. The paper correctly cautions, but the "walls sit at forks of central carbon" narrative is stronger than the evidence. The top-reaction list is dominated by high-flux central enzymes, which is exactly what one expects if mass correlates with max |flux| — consistent with the later finding that κ_μ ≈ max-flux rank. The "wall coordinates" section may be restating "high-flux central reactions have large second differences along sweeps."
+
+3.6 Major: internal reaction share. "Internal 54.9% of the network carries 75.4% of the mass (74.3% flat; permutation p = 0.0012)" — "74.3% flat" for internal reactions versus 92.6% flat for exchange. A reaction that is "flat" carries zero mass; so 25.7% of internal reactions carry 75.4% of mass. Fine. But the claim "the interface with the environment is flat" ignores that exchange reactions are the parameters: in a nutrient sweep where uptake bound is the swept parameter, the exchange flux is near-linear in θ until it saturates at the bound, and the kink location may fall below the sampling resolution or be recorded in the downstream reactions. This is a structural artifact of sweeping an exchange bound, not a biological finding.
+
+3.7 Minor: numerical-precision language. "288.7689230 to the reported precision" for total mass at both refinements is suspiciously identical; as the paper explains, mass concentrates at anchor corners, so refinement does not change it. Plausible.
+
+3.8 Minor: the 440 vs 438 vs 435 counts. The manuscript spends considerable text distinguishing 435 genes, 438 active reactions (plain FBA census), and 440 reactions with D₂ > 10⁻⁸. These are different objects, and the explanation is adequate, but the repeated "440" appearing both as reaction count above threshold and as the iJO1366 glucose sweep's "maximum active-reaction support" is confusing; the paper acknowledges it.
+
+4. Empirical Audit
+
+4.1 The primary association (r = +0.395)
+
+The association is a within-panel gene-level correlation between log₁₀κ_μ and max |log₂FC| over four stationary contrasts, n = 424. Positives:
+
+Large n, small p-values, partial correlation after log-phase baseline +0.269.
+Operon-block resampling interval [0.281, 0.503], operon-equal-weight r = 0.344.
+Honest statement that the predictor is rank-identical to max |flux|.
+Concerns:
+
+(Critical) The predictor is a max-flux proxy. ρ_S(κ_μ, max|flux|) = 0.99993 overall and 0.99993 among single-reaction genes. Since κ_μ in this design equals (up to constant) the glucose-tangent scaling times the largest absolute flux Jacobian entry times anchor-corner factors, it is essentially |K_glc| × constant at the maximum-slope reaction. The association with transcript response is therefore an association between flux sensitivity to glucose uptake (or high flux) and expression change. That is plausible biology (central carbon genes change expression under carbon depletion) but it is not evidence for any active-set or curvature mechanism. The residualization against 10 rank bins of max-flux shows zero incremental information. The manuscript says this ("data do not establish information beyond a flexible flux-level ranking") but still frames sections around the curvature measure. The Discussion and Abstract-level framing should be rewritten so the reader's first impression matches the finding: a flux-sensitivity ranking correlates with expression response.
+
+(Major) Response variable is a MAX over contrasts. max|log₂FC| over four stationary time points has upward bias that scales with noise and is correlated with gene baseline expression and variability. Genes with high expression variability will have larger max. Baseline-log-phase-expression adjustment helps but does not capture variance. A fair comparison would use a variance-stabilized or moderated statistic (e.g., limma-style moderated t or the mean across contrasts), or a permutation null that preserves per-gene variance. The authors acknowledge no growth-rate adjustment but not the MAX-statistic bias.
+
+(Major) Panel selection. The panel is the set of genes with ≥1 active reaction under the model, i.e., it is conditioned on model-predicted metabolic relevance. Genes in the panel are enriched for metabolic enzymes with high expression. Within-panel correlation can differ from genome-wide. Fine as a scope statement; the paper says "within panel."
+
+(Major) Dependence structure. Genes in operons and regulons share responses. The operon-block bootstrap is a partial fix; the regulon enrichment results (CRP, Cra, Fnr, ArcA, etc.) show strong clustering, so the effective sample size is much smaller than 424. The authors note operon-level but not regulon-level dependence. A cluster bootstrap by regulon (or by iModulon) would likely widen intervals substantially, since 110 top-quartile genes concentrate in ~11 regulons.
+
+(Major) Post-hoc multiplicity. BH families were defined after inspection ("not preregistered"). Acceptable if disclosed, which it is. But the headline positive result is one of several outcome definitions tried (carbon depletion, glycerol, acetate, proline, oxygen, acetate-switch, GSE64021 conditions, PRECISE). Positive results are highlighted; the PRECISE carbon-switch null (r = −0.044) is reported. The "heterogeneous" language is fair.
+
+(Major) Cross-study evidence. GSE64021 carbon starvation r = +0.231 (n = 239), heat shock +0.362 (n = 239), phosphorus starvation +0.054. A flux-sensitivity score correlating more strongly with heat shock than with carbon starvation indicates the association is not specific to carbon-related perturbation; it is a generic "metabolically central genes change more under stress" signal. The manuscript reports this (non-carbon stress MAX r = +0.311 in M3D) but does not draw the obvious conclusion: the score tracks general responsiveness of central metabolic genes, not carbon-specific rerouting. This undercuts the framing that the score reflects rerouting under nutrient transitions.
+
+(Minor) The regulon enrichment. CRP targets 56/89 in top quartile, fold 2.43, q ≈ 10⁻¹⁵. Central metabolic genes are heavily CRP/Cra/Fnr/ArcA regulated; the top-κ_μ set is enriched for them because it is enriched for high-flux central enzymes. No control for flux magnitude or gene function category is applied. A fair test: enrichment after matching on max|flux| (or on subsystem). Without it, the regulon result is another consequence of the max-flux proxy.
+
+(Minor) Operon-level within-versus-across gaps. The reported within-operon |Δκ_μ| = 0.044 versus 1.045 across operons is partly structural: genes co-transcribed in an operon often encode subunits of one enzyme complex or consecutive enzymes with the same flux; same flux means same κ_μ. The paper tests disjoint-reaction pairs (0.082 vs 1.045), a good control, but consecutive pathway enzymes carry the same flux at steady state by mass balance, so their κ_μ would be similar by construction. The control addresses GPR sharing but not flux-coupling (enzymes in a linear pathway have proportional fluxes). A flux-coupling control (FCA) is needed.
+
+4.2 Statements about protein layer
+
+PaxDb abundance vs log₁₀κ_μ: r = +0.339 (cross-sectional). Highly expressed enzymes carry high flux; again max-flux proxy. GSE64021 and Schmidt protein change associations are near zero or weakly negative with wide intervals. The text correctly says these do not establish a null or buffering. The Discussion hypothesis of "standby capacity / translational buffering" is flagged as hypothesis. Acceptable, but the section titles ("Possible explanations") and the "memory" Conjecture risk being read as findings; the authors label them.
+
+4.3 Epistasis and path dependence
+
+(Major) Definition of κ_i and ε_ij. The M3 "curvature" for knockouts is a squared flux-displacement score, not a curvature at all (not a second difference or Hessian). Calling it κ and the associated geometry "curvature" is misleading. The correlation between |ε_ij| and Jaccard overlap (ρ = 0.80–0.87) is expected for any displacement-based interaction measure: pairs whose knockout footprints overlap interact more (non-additive). It does not test active-set geometry. Moreover, ε is computed on 2,779 pairs from five panels, with non-independent pairs sharing genes; reported p-values treat pairs as independent.
+
+(Major) "40 synthetic lethal pairs correspond to redundant isoenzyme pairs exhibiting pure emergence epistasis." This is a standard FBA result (isozyme redundancy), not a consequence of the paper's framework.
+
+(Major) Sequential MOMA history dependence. The 25% non-commuting and 66% non-returning figures concern a protocol (sequential L1-MOMA with history-dependent reference states). MOMA minimizes distance to the previous state; sequential application is path-dependent by construction (the reference changes). The authors correctly note this is not holonomy of the static FBA map. But then Section "Sequential-cycle history dependence" builds a Conjecture on "metabolite-mediated restoration memory" from a solver-protocol artifact. The observation that restoration ≠ identity under MOMA says nothing about cells. The Conjecture is presented as falsifiable, and flagged as not a result; however, motivating a biological conjecture from a numerical protocol artifact is weak. I recommend removing the conjecture or reframing explicitly as speculative.
+
+(Minor) Construction order rule. ρ = 0.442 among 66 pairs, sign concordance 59/66. This is a protocol-specific simulation association; the paper correctly labels it a hypothesis, not a rule. Fine.
+
+4.4 Tie-break and path robustness
+
+The tie-break test shows r varies only from 0.386 to 0.396 and ranks stay at ρ_S ≥ 0.9990 across five rules. This is consistent with κ_μ being dominated by max-flux slope at anchors, which is robust to the choice of vertex on the optimal face unless the optimal face includes reactions with large flux variability. The robustness is real but also expected given the max-flux finding. The path tests (P1, P2) show matched-response correlations of +0.318 and +0.223, with predictor rank correlations 0.92 and 0.96 with the reference path. Again consistent with a stable flux-magnitude ranking.
+
+(Major) The "path/map attribution" framing. The explicit statement that the straight chord path yields κ_μ < 10⁻⁹ for every gene (since the selected map is globally affine on the certified domain) means that on this domain, κ_μ is entirely a property of the path design (where corners are placed) multiplied by the Jacobian. In other words, with this selected map, κ_μ(g) ≈ (corner tangent changes) × |K_{r(g),glc}|. The "pathwise flux-response score" is a designed-path-weighted Jacobian magnitude. That is an informative, honest description, and I recommend the paper state it as its definition of what the score measures on 𝒟. The equal-arclength test (total mass 288.77 → 127.1) confirms parameterization dependence.
+
+4.5 Event-measure stabilization (Glivenko–Cantelli) section
+
+The claim that random panels stabilize at the GC rate (tail slope −0.492 vs null −0.506) is a statement about empirical distribution convergence of event locations drawn from a fixed population: that is the classical Glivenko–Cantelli/Dudley rate (n^{−1/2} in d = 1). It confirms that finite panels estimate the population measure; it is not evidence about biology or about the LP structure. The "two regimes" interpretation is fine but modest. The comparison to "iid prediction C/√n matches to 2.5%" is a check on the arithmetic. The Gene-panel "effective constant ≈ 1.6–2.1 versus population C = 2.49" is not a match; stated as a "dip at m = 128." Fine.
+
+5. Proof Audit: Specific Technical Concerns
+
+5.1 Proof of Proposition 2 (Alexandrov layer)
+
+The final paragraph on GPR cases includes the statement "for an OR gate with further genes held at reference activity, the branch max(a_g(t),1)u_j is dominated by the constant reference branch for a_g(t) ≤ 1." Correct for knockdown (a ≤ 1). This explains why single-gene knockdown axes retain concavity. Fine.
+
+5.2 Proof of Theorem 2(iii) upper bound
+
+"‖∇u_h − ∇u‖∞ ≤ C h |u|{C²}": standard. "Number of facets ≤ C|Ω|h^{−p}" requires quasi-uniformity, stated. OK.
+
+5.3 Proof of Theorem 2(ii) flat-norm convergence
+
+The argument: the class of 1-Lipschitz bounded functions is totally bounded in sup norm (Arzelà–Ascoli on compact Ω); weak convergence holds for each element of a finite net; uniform mass bound handles the rest. Correct. One detail: bounded-Lipschitz convergence of matrix-valued signed measures requires applying it entrywise, as stated.
+
+5.4 Proof of the Appendix reconstruction (iv)
+
+The "quadratic exactness" claim S_C(q_H) = |C| H for the right-triangle lattice is verified by the xy example above and by the general atom sum. But note the assignment F → C of facets to cells (diagonal facet to its own cell, vertical to the left cell, horizontal to the cell below) matters for the per-cell exactness: each cell receives one diagonal, one vertical, one horizontal facet, so per-cell sums are h²H as computed. The proof is correct on this lattice. The paper rightly restricts to structured meshes. The jittered-mesh experiment shows O(1) relative bias (0.344 → 0.291), consistent with the failure of this assignment on unstructured meshes.
+
+5.5 Proof of Proposition 11 (localized reconstruction)
+
+The identity ⟨μ̂ − μ, ψ⟩ = ∫(ψ̄_{π(x)} − ψ(x))dμ(x) holds. The bound requires only |ψ̄_C − ψ(x)| ≤ Lip(ψ)·(diam C + dist(x,C)). Correct. Total variation non-increase on unions of cells: ‖A_C‖ ≤ |μ|(π⁻¹(C)). Correct.
+
+5.6 Proof of Proposition 5, deferred
+
+Acceptable; see 2.6.
+
+5.7 Gap: the Assumption on continuity of v*
+
+Theorem 1 (coupling) and the ambient measure D²v* require continuity of the selected flux map. This is verified numerically only on 𝒟 for the reference-physiology protocol, via a 16-triangle certificate in which the independent solver agreement is quoted as 5.8×10⁻⁹ in flux. A global statement for genome-scale models is not proved or even attempted. The paper handles this correctly as an assumption. However, note a subtle issue: with an exact lexicographic selector involving absolute tolerances (δ_μ = δ_s = 10⁻⁹) the selected map is defined with tolerance bands, and the induced map is the lexicographic optimizer of a relaxed problem. Continuity depends on the tolerance formula h_j; the paper's Proposition 5 addresses this via piecewise-affine h_j. OK.
+
+5.8 Verification claims
+
+The manuscript reports a "372-check numerical suite" and then states it "has not been run against one frozen v37 source package in this revision." The authors are candid that number-to-artifact traceability is incomplete. For a submission, this is a significant gap: reviewers cannot check claims against a frozen artifact. Recommendation: freeze a release, tag it, and include the crosswalk.
+
+6. Conceptual and Framing Issues
+
+6.1 Terminology. "Curvature," "walls," "chamber," "strain," "memory," "holonomy," "fan area," "Regge defects," and "categorical" are used in a way that suggests geometric depth beyond what the experiments test. The actually computed object on the headline experiment is second differences of the flux along a polyline path. Recommend adding a short "plain-language summary" paragraph in Section 2 stating: on the certified domain the selected flux is affine; hence κ_μ measures where the experimenter bends the path times the local Jacobian.
+
+6.2 Overreach in the Discussion. Statements such as "the walls of the flux geometry sit at the conserved, internal, branch-point chemistry of central carbon metabolism; the exchange interface is flat. This offers a mechanism for a familiar observation, the deep conservation of central branch chemistry alongside divergence of its transcriptional wiring" are speculative and rest on the weak branch-point enrichment discussed above. The Conjecture (conserved branch localization) is testable but the "mechanism" phrasing should be softened.
+
+6.3 The MCA comparison. The comparison to metabolic control analysis is reasonable and appropriately hedged: no identification with control coefficients is claimed. One could add that on the affine domain the Jacobian K is the LP analogue of a flux response coefficient, which makes the max-flux/κ_μ identity unsurprising.
+
+6.4 Novelty claim. "No new measure-theoretic theorem is claimed" is accurate and commendable. The contribution is application plus the empirical study; the empirical study's central claim is, per the authors' own controls, not distinguishable from flux magnitude.
+
+7. Specific Corrections and Requests
+
+Remove revision-history language ("withdrawn," "corrected general formula," "previous coordinate-pinning proof was withdrawn," "now quantified") from a final manuscript. Keep a changelog separately.
+State in the Abstract/Introduction that the primary association is rank-equivalent to maximum absolute flux and provides no demonstrated information beyond flux magnitude, and that on the certified domain κ_μ reflects path-corner design times Jacobian.
+Rename or qualify the M3 "κ" (squared flux displacement) to avoid conflation with curvature.
+Add control for flux magnitude/subsystem in the regulon enrichment and for flux coupling in the operon-homogeneity test.
+Use a variance-aware response statistic (or a permutation null preserving per-gene variance) for max|log₂FC|; report results for mean or median across contrasts as well.
+Cluster-bootstrap by regulon/iModulon to give dependence-robust intervals.
+Explain the iJO1366 event-mass discrepancy (0.00995 vs ≥0.934) in the M1 section body, not only in the discussion table.
+Clarify that the M1 AUC/Mann–Whitney tests are near-tautological given how events are detected; emphasize the off-event noise-floor finding as the informative result.
+Qualify the Appendix A bridge as a statement about hypothetical sequences of concave PWA functions converging to smooth ones, with no FBA example exhibited.
+Move peripheral material (sec law, Regge, categorical companion, Monge–Ampère atoms) to a supplement unless connected to a result.
+Remove or clearly demote the "metabolite-mediated restoration memory" conjecture, which is motivated by a MOMA-protocol artifact.
+Freeze a release and complete the number-to-artifact crosswalk before submission.
+Report the exchange-reaction flatness as expected from sweeping the exchange bound, and test with sweeps over internal capacities only to see whether the "interior architecture" persists (the knockdown sweeps partly do this: 75.7%).
+Clarify "Theorem" status of the value–flux coupling; label it Proposition or Lemma.
+Specify the detector (threshold, definition of active-set change) in the main text, since all of Section 3's verification depends on it.
+8. Summary of Strengths
+
+The paper is careful in several ways that are uncommon: it separates three mathematical objects explicitly; it provides exact counterexamples (the discontinuous lexicographic selector, the TV non-convergence ratio 3 − 1/n); it provides an exact event decomposition and verifies it numerically with independent solvers (HiGHS and GLPK) and exact modular rank checks; it reports negative and heterogeneous cross-study results; and it explicitly refuses to claim causal or mechanistic conclusions. The proofs of the main mathematical statements are correct, standard, and appropriately cited. The quantitative claims I could re-derive (xy atom sums, sec law, 2D Monge–Ampère atom formula, one-dimensional counterexample, mollification estimates) check out.
+
+9. Bottom Line
+
+Mathematics: Sound but largely classical; one result (Theorem 1) is an elementary identity labeled as a theorem; Appendix A's "bridge" is a general statement with no FBA instance.
+Verification: Careful numerical certificates on a restricted domain; global claims correctly withheld.
+Biology: The central association is a flux-magnitude/sensitivity correlate of expression response; evidence for any active-set or rerouting-specific mechanism is absent, and by the authors' own tests incremental information beyond max-flux is zero.
+Framing: The geometric vocabulary and several Discussion passages (walls, memory, conservation mechanism) exceed what the data support and should be tempered to match the candid limitations section.
+Reproducibility: Incomplete as stated; the number-to-artifact crosswalk and a frozen release are needed.
+With the framing corrected and the controls above added, this would be a rigorous, honest methods-and-negative-results paper; as currently written, the narrative and the evidence point in somewhat different directions.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Comparison of the draft audits:
+
+All three drafts identify the manuscript’s most consequential empirical finding: on the reported reference path, the score peaks are explained by changes in the prescribed path direction, while the score ranking is almost identical to maximum associated flux. They also agree that the transcription result is a within-panel association, not evidence of an active-set-specific or causal biological mechanism.
+
+The first draft provides the strongest technical audit. In particular, it identifies the mismatch between the exact first-stage value and the tolerance-relaxed final flux, the overly broad reconstruction theorem, the inadequate signed angle-defect argument, and the fact that the discontinuity example does not satisfy the fixed-objective hypotheses of the selector proposition. These issues require prominence in the final answer.
+
+The second draft usefully summarizes the principal definitions, calculations, and reported statistics, but it accepts several disputed proofs without sufficient scrutiny. Its claim that continuity makes the value–flux identity hold is incorrect: continuity does not ensure that a tolerance-relaxed selected flux attains the exact first-stage optimum. It also overstates the numerical certificate as an exact proof, treats a rank-one Jacobian jump as equivalent to continuity, and presents a speculative biological explanation for the protein results as if established. Its assertion that the score’s collinearity demonstrates a flux-mediated biological mechanism goes beyond the evidence.
+
+The third draft contributes useful discussion of the MAX response, selection and dependence, epistasis, the limitations of the event detector, and the distinction between simulated MOMA history dependence and biological memory. However, it approves the reconstruction and angle-defect proofs too readily and misses the exact-value/tolerance mismatch. Its criticism of the OR example needs a nuance: the optimization remains an LP at each fixed parameter value, even though its bound is a nonlinear piecewise-affine function of the parameters. Its characterization of the iJO1366 sweep as definitively having only design-corner kinks is also stronger than can be established from the reported near-noise signal alone.
+
+Checks used in the synthesis:
+
+The path/map decomposition is correct by direct expansion. The finite-difference total-variation identity is also correct for isolated piecewise-affine slope jumps when all affected interior stencils are included and do not overlap. It can fail near an endpoint because one of the two off-grid contributions is omitted.
+
+The tolerance issue can be verified with a one-variable LP. If the first-stage optimum is the parameter itself and the later stages permit a fixed absolute loss, the selected value can be a shifted positive-part function. It then has a crease at a different location from the exact value function, despite the objective discrepancy being uniformly small.
+
+The reconstruction objection is also substantive. On a one-dimensional periodic mesh with alternating cell lengths, a quadratic produces slope jumps proportional to the average of neighboring lengths. Assigning each jump to one adjacent cell and dividing by that cell’s length yields alternating densities, not the constant Hessian. Periodicity, shape regularity, and translation-equivariant assignment alone therefore do not establish raw cellwise consistency.
+
+The original discontinuity example uses a parameter-dependent objective, whereas the proposition assumes fixed objectives and parameter dependence in the right-hand side. Moreover, under the proposition’s fixed-matrix, nonempty compact-fiber hypotheses, a Hoffman error-bound argument appears to give continuity—and in fact Lipschitz continuity—of the unique final selector. This should be checked carefully against the exact treatment of tolerance branches and split variables, but the manuscript should not rely on its current example as evidence against continuity in the stated setting.
+
+Finally, the smooth graph formula for Gaussian curvature is correct in two dimensions when interpreted with signed Jacobians. The supplied proof does not adequately establish signed convergence of polyhedral angle-defect measures, especially at saddles, and it reverses the area correction at one point.
