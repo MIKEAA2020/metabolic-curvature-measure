@@ -1,0 +1,9 @@
+Step G local KR and endpoint-completeness build
+
+Pinned pre-Step-G source SHA-256: 1d9ec3bc4e93fa3e341c9c0d47479fcd48c9cffe8036866b26a6bb225728b84a
+Reproduction patch: implement_v37_local_kr_endpoint_patch.py; fragments: V37_KR_THEOREM_ITEM.texfrag and V37_KR_PROOF.texfrag. Tested on the pinned pre-Step-G source and reproduced current source byte-for-byte.
+Current source SHA-256: 81d714bfa4efa5e1bd993b9a2373a233841aa9e986bc8b8e81d05a34d122ef4a
+PDF SHA-256: a2912d30a8dd85b15e1e505968102c5c01befe072d765c6b1905c0b4b9a423d7
+Build: 3 passes, A4, 47 pages, with temporary microtype expansion disabled. Final log has no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
+
+The KR seminorm is local to interior compact sets; the finite-net/mollification argument uses the uniform mass bound and makes no boundary-tightness claim. The finite-difference identity now excludes endpoint-cell events unless ghost samples are supplied, and requires resolved, nonoverlapping stencils.
