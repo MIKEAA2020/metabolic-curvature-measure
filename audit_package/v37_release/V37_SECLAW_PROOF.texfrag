@@ -1,0 +1,29 @@
+\subsection{Proof of Proposition~\ref{prop:seclaw}}
+
+For a two-dimensional piecewise-flat metric, the Lipschitz--Killing
+curvature measure is the signed angle-defect measure at vertices; the
+sign is essential at saddle vertices. The lifted triangulations in the
+proposition are secant approximations to the smooth embedded graph.
+Uniform positive fatness and mesh tending to zero are the nondegeneracy
+hypotheses in the piecewise-flat curvature convergence theorem of
+Cheeger, M\"uller, and Schrader~\citep{cheeger1984}; their theorem
+explicitly permits secant approximations in Euclidean space. Applying
+its interior measure-convergence result to compactly supported test
+functions gives $K_h\rightharpoonup K\,\mathrm dA$. No unsigned
+spherical-image argument is used to infer convergence.
+
+For the graph metric, $g_{ij}=\delta_{ij}+u_i u_j$, so
+$\sqrt{\det g}=\sqrt{1+|\nabla u|^2}$ and the signed Gaussian
+curvature is $K=\det D^2u/(1+|\nabla u|^2)^2$. Consequently
+\[
+K\,\mathrm dA
+=\frac{\det D^2u}{(1+|\nabla u|^2)^{3/2}}\,\mathrm dx.
+\]
+This is the signed Gauss-map Jacobian per projected parameter area.
+The graph normal makes angle $\beta=\arctan|\nabla u|$ with the
+vertical, so $\mathrm dA/\mathrm dx=\sqrt{1+|\nabla u|^2}
+=\sec\beta$. Thus intrinsic curvature density and projected-area
+density differ by exactly the stated sec factor. The manuscript's
+previous 13-probe numerical illustration is not used as proof; its
+source data were not located in the retained audit package. \qed
+

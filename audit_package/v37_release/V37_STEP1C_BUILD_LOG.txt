@@ -1,0 +1,13 @@
+Step 1C signed angle-defect theorem build
+
+Source: journal_manuscript_v37_audit_implemented.tex
+Pinned pre-Step-1C source SHA-256: 25a99e8c7026ff08fa7fdda33f6e3f5d2af47307c8441994c4112b867dcff674
+Reproduction patch: implement_v37_signed_seclaw_patch.py; text fragments: V37_SECLAW_PROPOSITION.texfrag and V37_SECLAW_PROOF.texfrag
+Patch was tested on the pinned pre-Step-1C source and reproduced the current source byte-for-byte.
+Build wrapper: temporary copy adds \\microtypesetup{expansion=false} after \\usepackage{microtype}.
+Build: 3 passes of pdflatex -interaction=nonstopmode -halt-on-error -file-line-error.
+Result: 46 pages, A4. Final log has no LaTeX/package warnings, errors, overfull boxes, or underfull boxes.
+Current source SHA-256: 61480c2909de70695c001a87f9d4f9eaa9e37e0e4f28d0a6d0c24c7e6200e5d3
+PDF SHA-256: e13a3f001485a9ecba16c5edcefeeb60e6d6f47079a540ee70f765d2b081df0f
+
+The proposition invokes Cheeger–Müller–Schrader's signed curvature-measure convergence theorem for uniformly fat secant approximations and restricts the result to interior tests/boundary-aware scope. The unsupported 13-probe machine-verification claim is removed. Structure and targeted checks are reported separately; the 372-check suite remains unrun.

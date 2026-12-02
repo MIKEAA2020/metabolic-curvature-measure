@@ -2758,22 +2758,28 @@ convexity --- while weak convergence holds at rate $O(h^2)$ throughout.
 
 \begin{proposition}[Two-layer separation and the sec law]
 \label{prop:seclaw}
-Let $K_h = \sum_v \operatorname{defect}(v)\,\delta_v$ be the vertex
-angle-defect measure of the polyhedral graph
-$\{(x, u_h(x))\}$. Then $K_h$ converges weakly to the \emph{Gauss-map area
-density}
+Let $U\subset\mathbb R^2$ be a bounded smooth domain and
+$u\in C^3(\overline U)$. Let $\mathcal T_h$ be a sequence of
+triangulations of the smooth graph $S_u=\{(x,u(x)):x\in\overline U\}$
+whose lifted simplices have uniformly positive fatness and mesh
+$h\to0$. Form the secant polyhedral graph from the sampled vertices.
+Let $K_h$ be its \emph{signed} angle-defect measure on interior
+vertices. Then, weakly on the interior of $U$,
 \[
-\frac{\det D^2 u}{\left(1 + |\nabla u|^2\right)^{3/2}} \dvol
-\;=\; K\,\sqrt{1+|\nabla u|^2}\,\dvol,
+K_h\;\rightharpoonup\;K\,\mathrm dA
+=\frac{\det D^2u}{\left(1+|\nabla u|^2\right)^{3/2}}\,\mathrm dx,
 \qquad
-K = \frac{\det D^2 u}{(1+|\nabla u|^2)^2},
+K=\frac{\det D^2u}{(1+|\nabla u|^2)^2},
+\quad
+\mathrm dA=\sqrt{1+|\nabla u|^2}\,\mathrm dx.
 \]
-i.e.\ curvature per projected parameter area, \emph{not} the intrinsic
-Gaussian curvature. The bias factor is exactly
-$\sqrt{1+|\nabla u|^2}$ (the sec law): machine-verified to $0.0\%$ excess
-across $13$ probes spanning tilts $0.11$--$2.83$ and three tilt
-directions. Recovering intrinsic curvature requires the graph area
-correction.
+Equivalently, the limiting measure per projected parameter area is
+$K\sqrt{1+|\nabla u|^2}$, not the intrinsic curvature density $K$.
+Writing $\beta=\arctan|\nabla u|$ for the angle between the graph
+normal and the vertical, the exact density factor is
+$\sqrt{1+|\nabla u|^2}=\sec\beta$. This is the sec law. Boundary
+curvature is not included; the convergence is asserted on interior
+test functions (or with the boundary terms treated separately).
 \end{proposition}
 
 \begin{remark}[Consequences]
@@ -3367,53 +3373,32 @@ facet-supported measure, not the smooth density. \qed
 
 \subsection{Proof of Proposition~\ref{prop:seclaw}}
 
-The proof combines three facts. \emph{(a) Exact polyhedral identity.}
-For a polyhedral surface, the angle defect at a vertex equals the
-area of the spherical image of its normal fan: transporting the
-incident facet normals to the unit sphere, the spherical polygon
-they span has area $2\pi$ minus the sum of the exterior angles at
-the vertex, which is the defect \citep{regge1961, cheeger1984}; the
-identity is machine-verified to $0.0$ on the canonical fan (defect,
-spherical excess, and fan integral all equal). \emph{(b) Smooth
-graph identity.} For the graph $S_u = \{(x, u(x))\}$, the Gauss map
-$n(x) = (-\nabla u(x), 1)/\sqrt{1 + |\nabla u|^{2}}$ has spherical
-Jacobian per unit \emph{projected} (parameter) area
+For a two-dimensional piecewise-flat metric, the Lipschitz--Killing
+curvature measure is the signed angle-defect measure at vertices; the
+sign is essential at saddle vertices. The lifted triangulations in the
+proposition are secant approximations to the smooth embedded graph.
+Uniform positive fatness and mesh tending to zero are the nondegeneracy
+hypotheses in the piecewise-flat curvature convergence theorem of
+Cheeger, M\"uller, and Schrader~\citep{cheeger1984}; their theorem
+explicitly permits secant approximations in Euclidean space. Applying
+its interior measure-convergence result to compactly supported test
+functions gives $K_h\rightharpoonup K\,\mathrm dA$. No unsigned
+spherical-image argument is used to infer convergence.
+
+For the graph metric, $g_{ij}=\delta_{ij}+u_i u_j$, so
+$\sqrt{\det g}=\sqrt{1+|\nabla u|^2}$ and the signed Gaussian
+curvature is $K=\det D^2u/(1+|\nabla u|^2)^2$. Consequently
 \[
-\bigl|\operatorname{Jac} n\bigr| \;=\; K\,
-\frac{\mathrm{d}A}{\dvol} \;=\;
-\frac{\det D^{2}u}{\bigl(1 + |\nabla u|^{2}\bigr)^{3/2}},
+K\,\mathrm dA
+=\frac{\det D^2u}{(1+|\nabla u|^2)^{3/2}}\,\mathrm dx.
 \]
-because the Jacobian with respect to \emph{surface} area is the
-Gaussian curvature $K = \det D^{2}u/(1 + |\nabla u|^{2})^{2}$ (the
-determinant of the shape operator, the classical Gauss-map identity)
-and the surface element is $\mathrm{d}A = \sqrt{1+|\nabla
-u|^{2}}\dvol$. \emph{(c) Convergence.} The vertex defect measure of
-the interpolant's graph assigns to each parameter-domain vertex the
-spherical area of its normal fan; by (a) this is the polyhedral
-Gauss-map image, and the curvature measures of piecewise-flat
-approximations converge weakly to the smooth curvature measures
-\citep{cheeger1984}. On the graph of $u_h$ over the triangulated
-parameter domain, the facet normals track the smooth Gauss map at
-scale $h$ (the gradient interpolation bound
-$\|\nabla u_h - \nabla u\|_\infty \le Ch|u|_{C^{2}}$ of the proof of
-Theorem~\ref{thm:Bprime}(iii)), so the union of the vertex normal
-fans over a parameter region $R$ covers the spherical image
-$n(R)$ up to a vanishing boundary discrepancy. Combining (a)--(c),
-against a test $\psi$ on the parameter domain,
-\[
-\int \psi \,\mathrm{d}K_h \;\to\; \int \psi(x)\,
-\frac{\det D^{2}u(x)}{\bigl(1+|\nabla u(x)|^{2}\bigr)^{3/2}}
-\dvol,
-\]
-the Gauss-map area density per projected parameter area. The
-\emph{intrinsic} Gaussian curvature is the same integrand divided
-by $\sqrt{1+|\nabla u|^{2}}$; the discrepancy factor is exactly
-$\sqrt{1+|\nabla u|^{2}} = \sec(\mathrm{tilt})$, the tilt being the
-angle between the graph normal and the vertical: the sec law.
-Recovering intrinsic curvature therefore requires multiplying by the
-graph area correction, as stated. The $0.0\%$ excess across the
-$13$ probes spanning tilts $0.11$--$2.83$ and three tilt directions
-is the numerical form of the exact factor. \qed
+This is the signed Gauss-map Jacobian per projected parameter area.
+The graph normal makes angle $\beta=\arctan|\nabla u|$ with the
+vertical, so $\mathrm dA/\mathrm dx=\sqrt{1+|\nabla u|^2}
+=\sec\beta$. Thus intrinsic curvature density and projected-area
+density differ by exactly the stated sec factor. The manuscript's
+previous 13-probe numerical illustration is not used as proof; its
+source data were not located in the retained audit package. \qed
 
 \subsection{Proof of Proposition~\ref{prop:dichotomy}}
 

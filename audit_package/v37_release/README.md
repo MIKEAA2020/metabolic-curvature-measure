@@ -8,6 +8,8 @@ The residual-corrected value--flux result and independent V6 stage-1-versus-sele
 
 The revised manuscript now proves continuity of the ideal exact fixed-matrix lexicographic selector by a Hoffman-bound induction, including the stated piecewise-affine tolerance bands. The parameter-dependent-objective discontinuity example is explicitly outside those hypotheses. The proof does not establish global equivalence of the finite-tolerance solver output; that remains conditional on local numerical certificates. Reproduction patch and build record: `implement_v37_fixed_matrix_continuity_patch.py` and `V37_STEP1B_BUILD_LOG.txt`.
 
+The signed angle-defect result now invokes Cheeger–Müller–Schrader's curvature-measure convergence theorem for uniformly fat Euclidean secant approximations, with interior-test/boundary scope stated. The unsupported 13-probe numerical illustration has been removed. Reproduction patch, proof fragments, and build record are in `implement_v37_signed_seclaw_patch.py`, `V37_SECLAW_*.texfrag`, and `V37_STEP1C_BUILD_LOG.txt`.
+
 ## Verification boundary
 
 - Structural, build-input, and 20 targeted checks passed; see `V37_PASS_LOG.txt` and `V37_TARGETED_AUDIT_LOG.txt`.

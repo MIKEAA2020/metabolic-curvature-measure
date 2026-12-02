@@ -1,0 +1,26 @@
+\begin{proposition}[Two-layer separation and the sec law]
+\label{prop:seclaw}
+Let $U\subset\mathbb R^2$ be a bounded smooth domain and
+$u\in C^3(\overline U)$. Let $\mathcal T_h$ be a sequence of
+triangulations of the smooth graph $S_u=\{(x,u(x)):x\in\overline U\}$
+whose lifted simplices have uniformly positive fatness and mesh
+$h\to0$. Form the secant polyhedral graph from the sampled vertices.
+Let $K_h$ be its \emph{signed} angle-defect measure on interior
+vertices. Then, weakly on the interior of $U$,
+\[
+K_h\;\rightharpoonup\;K\,\mathrm dA
+=\frac{\det D^2u}{\left(1+|\nabla u|^2\right)^{3/2}}\,\mathrm dx,
+\qquad
+K=\frac{\det D^2u}{(1+|\nabla u|^2)^2},
+\quad
+\mathrm dA=\sqrt{1+|\nabla u|^2}\,\mathrm dx.
+\]
+Equivalently, the limiting measure per projected parameter area is
+$K\sqrt{1+|\nabla u|^2}$, not the intrinsic curvature density $K$.
+Writing $\beta=\arctan|\nabla u|$ for the angle between the graph
+normal and the vertical, the exact density factor is
+$\sqrt{1+|\nabla u|^2}=\sec\beta$. This is the sec law. Boundary
+curvature is not included; the convergence is asserted on interior
+test functions (or with the boundary terms treated separately).
+\end{proposition}
+
