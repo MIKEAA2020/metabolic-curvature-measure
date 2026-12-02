@@ -1,0 +1,190 @@
+# Joint adjudication of the three v37 audits
+
+**Status:** adjudication and staged implementation plan; no manuscript edits are made by this document.  
+**Purpose:** resolve agreement and disagreement across the three supplied audits without treating a text-only critique, an unlocated script, or a reported numerical check as if it were independently reproduced here.
+
+## 1. Source/version control and evidence boundary
+
+The three linked audit files are present on repository `main` at commit `235f9b26994c0e89a1b1547b4e8173b58906cf42`:
+
+- [Main mathematical/statistical audit](https://github.com/MIKEAA2020/metabolic-curvature-measure/blob/235f9b26994c0e89a1b1547b4e8173b58906cf42/external_audits/4th%20wave/audit_report_main_v37.md)
+- [Text-only v37 audit](https://github.com/MIKEAA2020/metabolic-curvature-measure/blob/235f9b26994c0e89a1b1547b4e8173b58906/external_audits/4th%20wave/v37%20audit.txt)
+- [Composite v37 audit 2](https://github.com/MIKEAA2020/metabolic-curvature-measure/blob/235f9b26994c0e89a1b1547b4e8173b58906/external_audits/4th%20wave/v37%20audit%202.txt)
+
+The audits appear to target the older main-tree manuscript `arena agent main workspace/audit_package/journal_manuscript_v37_audit_implemented.tex` (Git blob `9bc7d487d97291c82249904f1a26b075e1436cce`, 189,644 bytes). The current working manuscript is **not byte-identical**: `/home/user/audit_package/journal_manuscript_v37_audit_implemented.tex` is 200,978 bytes, SHA-256 `63c39d426b54f10f13c6868912405a1ac05ba5d3f1eddd0fbf5fa6c9d6959d95`; it contains later multiplicity and scope clarifications. The external critiques still apply to many passages, but their line numbers and a few claims must be checked against this current source before editing.
+
+The positive audit reports extensive independent calculations, but its auxiliary scripts (`audit_v37_stats*.py`, `audit_v37_mesh2.py`, `audit_v37_seclaw*.py`, `audit_v37_tv_*.py`, etc.) are not present in this workspace. I therefore treat its reported recomputations as **valuable corroborating evidence, not locally reproduced results**. The two other audits explicitly describe themselves as text-only. Current local validation remains limited: the structural/build-input checks passed and the targeted v37 verifier passed 20/20; the requested v37-specific 372-check suite has not been run.
+
+## 2. Executive adjudication
+
+The audits jointly support a credible, narrower paper: a mathematical treatment of distinct value, selected-flux, and pathwise objects; a correct symmetric path/map event identity; a documented path-design effect on a particular selected-flux trajectory; and a positive within-panel association that the current controls do not distinguish from a maximum-flux/sensitivity ranking. They do **not** justify presenting the reference-path association as evidence of active-set curvature, causal rerouting, or an established biological mechanism.
+
+The highest-priority risks are not all equally severe:
+
+1. **Confirmed formulation/applicability issue:** the exact first-stage value and tolerance-selected final biomass are different mathematical objects unless equality is established. Continuity alone does not repair this.
+2. **Likely repairable theorem-scope issue:** the fixed-matrix, fixed-objective lexicographic selector’s boundary-matching assumption and discontinuity example need re-adjudication; the example violates the proposition’s hypotheses, and a Hoffman-bound argument appears to imply continuity under the stated compact/nonempty-fiber conditions.
+3. **Confirmed scope gap:** the raw cell-reconstruction proof establishes a particular right-triangle lattice/assignment, not every translation-invariant or “structured” complex.
+4. **Unproved as written:** signed weak convergence of the polyhedral angle-defect measure needs orientation/multiplicity and precise geometric hypotheses. The smooth graph density formula itself is correct in dimension two.
+5. **Direct proof correction needed:** the localized total-variation estimate is global as proved; the current “on unions of cells” wording overstates the local bound.
+6. **Unresolved numerical report:** the overlap/order triple `rho=0.07, p=0.3755, q=0.3755` is internally inconsistent for the reported 66-pair analysis unless one of the reported inputs/test conventions differs.
+7. **Unverified supplemental claim:** the generic-smooth-map TV ratio range `3.6–4.4` lacks the probe specification and executable source in this workspace. It is suspect under the stated per-cell convention, but should not be declared mathematically impossible at an unspecified finite mesh without the experiment definition.
+8. **Release blocker:** the number-to-artifact crosswalk and full frozen-source suite remain incomplete.
+
+## 3. Adjudication matrix
+
+### A. Exact value versus tolerance-selected biomass — **accept; highest priority**
+
+**Competing claims.** One audit correctly notes that the theorem assumes `Phi(theta)=c^T v*(theta)`, while the Methods engine permits a positive first-stage loss and a further tie-break tolerance. Another audit incorrectly suggests that continuity of `v*` makes this identity hold. It does not: continuity is unrelated to attainment of the exact first-stage optimum by the later-stage selected point.
+
+**Adjudication.** The criticism is structurally valid for the declared optimization protocol. The theorem can remain as a conditional abstract identity, but the actual-engine application needs either an exact optimality proof for the final selected flux or an explicit residual. Define `Phi_tilde(theta)=c^T v*(theta)` and `e(theta)=Phi(theta)-Phi_tilde(theta)`. Then
+
+`D^2 Phi = sum_r c_r D^2 v*_r + D^2 e`.
+
+The exact identity holds for the selected-biomass function `Phi_tilde` by linearity; it holds for the exact value only when `e=0` (or when the claimed residual Hessian is separately handled). Small pointwise solver/value discrepancies alone do **not** bound `D^2 e`.
+
+**Steelman / consequence.** The reported endpoint and random-solve identity checks can be strong evidence that the residual is tiny on tested instances. They do not turn the tolerance-relaxed feasible set into the exact optimal face. This correction need not invalidate the pathwise flux-score results, which do not require the value–flux theorem; it narrows the theorem’s empirical application and any “exact identity” wording.
+
+**Required work.** Re-run exact and tolerance-relaxed stage objectives on the certified domain; report maximum growth loss and stage-3 biomass residual by triangle/vertex/path point; test whether residual slope jumps exist. If exact attainment is not proved, rewrite the theorem application around `Phi_tilde` and report the residual separately.
+
+### B. Continuity, boundary matching, and the discontinuity example — **reopen proposition; likely replace current condition**
+
+**Competing claims.** The manuscript says unique, piecewise-affine selection need not be continuous and uses a selector maximizing `theta*x`; the two critical audits correctly observe that the objective itself depends on `theta`, while the proposition assumes fixed objectives and parameter dependence in the right-hand side. A further audit suggests that fixed constraint matrices plus continuous right-hand sides, compact nonempty fibers, and all-stage uniqueness may imply continuity by Hoffman error bounds.
+
+**Adjudication.** The example is not a counterexample to the proposition as stated. Under a fixed matrix `A`, a Hoffman bound gives a uniform Hausdorff bound for nonempty compact fibers `{x: A x <= b(theta)}` as `b(theta)` varies. A fixed linear objective then has a continuous (indeed, under these assumptions, plausibly Lipschitz) optimal value. Appending the optimal-value equality as fixed rows with this continuous right-hand side and iterating the argument over finitely many stages gives a route to continuity of the final singleton. Fixed piecewise-affine tolerance bands and split-variable caps appear compatible if they remain continuous, piecewise-affine right-hand sides on a finite refinement. This is a strong proof route, not yet a completed proof for the exact engine formulation.
+
+**Required work.** Prove the result carefully with the exact stage constraints, compactness/nonemptiness, possible redundant rows, and tolerance branches. If it holds, remove boundary matching as an independent hypothesis where redundant and replace the example with a clearly labeled broader parameter-dependent-objective illustration—or remove it. If a step fails, identify the exact failed hypothesis and find a counterexample satisfying the proposition’s actual hypotheses before retaining a discontinuity claim.
+
+### C. Piecewise-affine value function and dual-vertex proof — **accept proof gap; easy repair**
+
+The pointwise minimum of affine dual objectives over a parameter-independent feasible polyhedron is the correct route to concavity and polyhedral value-function structure. The current proof’s assertion that the dual optimum is attained at one of finitely many vertices is not justified when free equality multipliers create lineality or the polyhedron has no vertices. Use a precise polyhedral value-function theorem, reduce/quotient the lineality, or remove redundant equalities before invoking a finite-basis representation. Keep the objective vector `c` among the LP data determining `Phi`.
+
+### D. Cell reconstruction — **accept scope objection; narrow or add consistency hypothesis**
+
+The exact right-triangle-lattice calculation and per-cell atom sum are supported by the positive audit. But translation invariance, homogeneity, and linearity only imply a linear operator on Hessian matrices; they do not imply that operator is the identity (or a scalar multiple of it). The alternating-interval one-dimensional example is a valid warning against the broad assertion.
+
+**Required repair.** State the raw `L^1` reconstruction theorem for the exact periodic right-triangle pattern and exact facet-to-cell assignment actually proved, with boundary handling. For a general periodic pattern, explicitly assume and prove quadratic consistency `S_C(q_H)=|C|H` for every symmetric `H`, plus the remainder/shape hypotheses. Preserve the separate weak localized reconstruction and matched-smoothing results, which have a broader but different conclusion.
+
+The localized reconstruction proof also needs a local-bound correction. For a union `E` of assigned cells, the direct estimate is `|widehat_mu_h|(E) <= |mu_h|(pi_h^{-1}(E))`; it is not generally bounded by `|mu_h|(E)` if mass can be assigned across cell boundaries. The global total-variation nonincrease follows by summing over all cells. Fix the proposition and proof accordingly.
+
+### E. Signed angle-defect convergence — **formula accepted; convergence claim not accepted without proof**
+
+For a scalar graph over two parameters, the formula `K sqrt(1+|grad u|^2) = det(D^2u)/(1+|grad u|^2)^(3/2)` is dimensionally and algebraically correct, with signed Gaussian curvature. The opposing audit’s point about saddles is also correct: an ordinary unsigned union of spherical normal images cannot establish convergence of a signed measure, and a signed Jacobian/orientation with multiplicity is needed. Intrinsic curvature recovery divides by the graph-area factor.
+
+**Required repair.** State domain dimension, interior/boundary scope, mesh assumptions, orientation, and signed angle-defect convention. Either invoke a precise polyhedral-surface convergence theorem and verify its hypotheses for these graph interpolants, or demote the statement to a numerical observation with exact meshes/probes and remove the unproved general weak-convergence proposition. The 13-probe check is not locally reproducible from the named artifacts presently available.
+
+### F. TV counterexample and “generic smooth maps 3.6–4.4” — **quadratic bound confirmed; range unresolved/suspect**
+
+For the stated quadratic per-cell formula, direct triangle inequalities give
+
+`|a-b|+|c-b|+4|b| <= 3(|a|+|c|+2|b|)`.
+
+Equality is attained by the pure cross term `a=c=0, b!=0`. Thus the per-cell quadratic ratio is at most 3, while the `xy` limit 3 and the convex example’s 1.4 are coherent. The quoted `3.6–4.4` range cannot be inferred from these quadratic examples. At finite mesh size, nonquadratic variation and a different domain/normalization may affect a ratio, so the range is not disproved until the probe maps, mesh sizes, norm, and denominator are specified. The audit scripts said to test it are not in this workspace.
+
+**Required repair.** Retrieve and checksum the exact probes and command. Recompute over mesh refinements with the stated norm and domain. If that is impossible, remove the range and the genericity claim; retain only reproducible exact examples and the theorem’s valid asymptotic statement.
+
+### G. Flat/KR norm proof and finite-difference endpoints — **small but real precision fixes**
+
+The flat-norm proof passes from convergence on smooth compactly supported tests to convergence on a finite net of Lipschitz tests without explicitly establishing that extension. The result is plausibly repairable by smooth approximation/mollification plus the uniform mass bound, but the manuscript should specify whether the conclusion is global on the compact closure or local on interior compact subsets. A local version is safer absent boundary tightness. The manuscript uses a KR norm; any `W_1` equivalence elsewhere requires probability/equal-mass normalization and the exact test-function convention.
+
+The finite-difference identity is correct when all affected interior stencils are included, the path is affine between listed events, and stencils do not overlap. State explicitly that no contribution is truncated by the path endpoints; an off-grid event near an endpoint can lose one of its two stencil contributions. This is separate from the maximum score, total event variation, and ambient Hessian norm, which must remain distinct quantities.
+
+### H. Numeric/statistical inconsistency D1 — **confirmed internally; correction pending raw data**
+
+The current source reports overlap/order `rho=0.07`, `p=0.3755`, `q=0.3755` for 66 loops, with the BH family having three members. The reported q is arithmetically consistent with the p if this is the third-ranked member, but the raw p is not consistent with a conventional two-sided Spearman test at `rho=0.07, n=66` (the approximation is around 0.58, not 0.3755). Do not choose whether rho, p, or n is wrong from prose alone. Recover the exact 66 pairs/ranks, test alternative, missing/tie handling, and source output; then correct all downstream q values if needed. Until verified, remove or mark the triple pending.
+
+### I. Empirical interpretation and statistics — **partly implemented; strengthen, do not erase the reported association**
+
+The current source already reports the high `rho_S=0.99993` score/max-flux concordance, weak flexible-rank increment, within-panel scope, operon resampling, cross-platform heterogeneity, and iJO1366 low event-mass fraction. These are strengths. Several conclusions still need to be moved next to the headline result and softened:
+
+- On the audited domain, a common affine flux map implies path second differences come from the chosen path tangents. If oxygen sensitivity is merely negligible rather than exactly zero, describe the one-coordinate factorization as approximate. Define the score there as a **path-corner-weighted affine flux sensitivity**, with the path multiplier, eight anchors, parameterization, tangent jumps, and Jacobian available for reproduction.
+- The near-rank-equivalence to maximum associated flux is empirical; it does not prove a biological flux-mediated mechanism, and a nonsignificant flexible-control increment is not proof of exactly zero independent effect. Preserve the paper’s “does not establish incremental information” language; put it beside the primary correlation in the Abstract/Introduction/Discussion.
+- The response is a maximum over several absolute fold changes. Specify replicate aggregation, number of available contrasts, missingness, and per-gene variability. Add prespecified mean/median or variance-aware outcomes if source data permit; do not select a new favorable outcome post hoc.
+- Operon bootstrap does not absorb regulon/iModulon/pathway dependence. Add cluster-aware sensitivity if feasible; otherwise state that uncertainty intervals may remain optimistic.
+- Enrichment and branch-point localization may track flux and subsystem composition. Try flux-/subsystem-matched analyses; absent those, call the results descriptive and avoid mechanistic “walls”/“conserved chemistry” claims.
+- The M1 event detector is operational. Concentration of second differences at its event markers is a useful implementation diagnostic, but AUC/Mann–Whitney p-values are not independent evidence of biological curvature when event status and response are structurally linked and points within a sweep are dependent. Emphasize off-event residuals/noise-floor behavior and disclose the detector threshold, grid, and event rule.
+- Keep the iJO1366 result distinct: its `0.00995` event-mass fraction sits on a near-noise total. The fraction alone is unstable and neither confirms nor cleanly falsifies the iML1515 event-concentration pattern. The eno off-event block is localized, but “sub-threshold” is a proposed explanation until threshold sensitivity or missed-event checks verify it.
+- The exchange/internal split repeats in knockdown sweeps, which is evidence against a purely uptake-bound artifact; it still does not prove a conserved biological mechanism. Replace “the interface is flat” with scope-limited counts/shares and distinguish model structure from cross-species conservation.
+- Rename displacement-based M3 quantities so they are not mistaken for Hessian/path curvature. Treat sequential MOMA non-return as a protocol property; keep biological memory only as explicitly speculative or remove it.
+- Do not turn heterogeneous M3D/GSE/PRECISE results into a platform effect. Baseline protein abundance and protein-change analyses are different; weak change correlations are not equivalence tests and do not establish buffering.
+
+### J. GPR, semiconvexity, Monge–Ampère, and terminology — **mostly scope/wording, with one nuance**
+
+The fixed-parameter optimization with an OR-derived capacity is still an LP at each fixed parameter value. The nuance is that `max`-type GPR bounds are not affine in the parameter vector, so the standard affine-RHS concavity theorem does not apply globally. Do not say “not an LP”; say “not an affine-RHS parametric LP family.” State the single-gene concavity result only on its specified knockdown interval/reference-activity assumptions; `max(t,1)` is not concave on an interval crossing one. For arbitrary mixed GPR trees, state finite-piecewise-affine/continuity assumptions and do not claim concavity without proof.
+
+Add the convex-domain and finite/locally-finite-complex hypotheses to the semiconvexity-collapse proposition. Use “subdifferential polytope/gradient-image polytope” rather than “normal fan” when referring to a gradient image, and state the interior or relative-subgradient convention at domain boundaries. “Atomic curvature measure” is point-mass terminology in one dimension; for `p>1` the Hessian is facet-supported. Prefer “facet-supported Hessian/crease measure,” reserving atoms for 1D breakpoints or vertex-supported Alexandrov mass. Distinguish local Radon finiteness from finite global mass.
+
+### K. Numerical certificate language and release — **accept both audits’ cautions**
+
+The modular-rank calculation is exact only for the specified finite-decimal matrix and conditional on correct active-set selection; floating primal/dual residuals, threshold-selected constraints, objective gaps, and solver agreement remain numerical evidence. Use “numerically certified under the stated residuals/thresholds” for the whole domain result unless every premise is verified exactly. State why endpoint witnesses/interpolation certify each triangle for each tolerance stage and which branches remain fixed. A common affine selected map does not imply an invariant operational active set under degeneracy.
+
+The v37-specific 372-check suite, a complete exact claim-to-artifact crosswalk, all relevant score joins/event ledgers, and a single frozen-input rerun are still absent. The 20 targeted checks are not a substitute. “Machine-verified” must name the checked artifact and property, not imply all manuscript values were rebuilt from one release.
+
+## 4. What the audits do **not** justify
+
+- Do not adopt the composite audit’s overstatements that continuity proves exact value attainment, that a text-only review certifies the full algorithm, or that near-zero protein-change correlations demonstrate a regulatory mechanism. Its own closing comparison flags these as errors/overclaims.
+- Do not accept “the main mathematical core is error-free” as a reason to leave theorem-application and appendix-scope gaps untouched. A correct conditional theorem can still be misapplied to the tolerance-relaxed implementation.
+- Do not present an unverified counter-audit range or revised p-value as fact. For the generic TV range, D1 overlap triple, eno detector explanation, and response-bias sensitivities, retrieve the actual rows/scripts or downgrade the claim.
+- Do not equate operational active-set transitions, selected-map Jacobian creases, value/dual events, path corners, sampled second differences, event total variation, or gene-level maxima.
+
+## 5. Staged implementation plan and gates
+
+### Step 0 — Freeze the review target and evidence map
+
+1. Pin the exact manuscript/source tree and all three audit blobs; record SHA-256/Git blob hashes.
+2. Choose the current working source (`63c39d…` SHA-256) as the revision base, not silently the older main manuscript.
+3. Build an issue ledger with fields: claim, manuscript locations, each audit’s position, adjudicated status, source artifact/script, required change, severity, owner, and pass criterion.
+4. Inventory unavailable external audit scripts and source inputs; do not label their reported runs locally reproduced.
+
+**Gate 0:** all work references one byte-pinned source and all disagreements are captured in the ledger.
+
+### Step 1 — Resolve mathematical statement/proof blockers
+
+1. Implement the exact-value/selected-biomass distinction; inspect stage-1 objective gaps at all available certificate witnesses and along the reference grid.
+2. Prove or refute the fixed-matrix Hoffman continuity induction for the exact multi-stage/tolerance formulation. Remove the invalid example as evidence for the fixed-objective proposition.
+3. Replace the dual-vertex argument with a lineality-safe value-function proof.
+4. Narrow the raw reconstruction theorem to the proven right-triangle pattern or add a verified quadratic-consistency hypothesis; fix the localized TV estimate.
+5. Repair the KR proof’s smooth-to-Lipschitz extension and local/global boundary scope; add endpoint-complete assumptions to the finite-difference identity.
+6. For angle defect, either supply a signed convergence theorem with all hypotheses or demote the general claim to a reproducible numerical observation.
+7. Reproduce or remove the `3.6–4.4` smooth-map range.
+
+**Gate 1:** no theorem states more than its proof; unresolved results are explicitly conditional or marked exploratory, not silently retained as general theorems.
+
+### Step 2 — Verify computational definitions and certificates
+
+1. Re-run the 16-triangle primal/dual and cross-backend checks on the frozen inputs; separate exact modular-rank results from floating checks.
+2. Audit all three sequential stages, tolerance branches, uniqueness variables (full split variables versus net flux), and boundary witnesses.
+3. Recompute M1 event labels from the stated independent operational detector; publish threshold/grid rule and reaction-level/event-point ledger.
+4. Explain eno off-event mass with threshold sweeps and missed-event checks; report iJO totals and fractions together, including denominator/noise scale.
+5. Produce path anchors, one-sided tangents, sampling parameterization, common Jacobian, and path/map peak reconstruction to the reported tolerance.
+
+**Gate 2:** every “certified” or “machine-verified” phrase points to a frozen command, input, output, and numerical/exact status.
+
+### Step 3 — Re-adjudicate empirical and statistical claims
+
+1. Recover the 66-loop overlap/order records and recompute rho, p, and BH q from the exact alternative/tie/missingness convention.
+2. Reproduce the maximum-response construction, replicate aggregation, available-contrast counts, missingness, and per-gene variability.
+3. Run prespecified robust-response and dependence sensitivities (mean/median or moderated contrasts; operon plus regulon/iModulon clusters if feasible).
+4. Test flux-/subsystem-matched enrichment and flux-coupling controls where data allow; if not, narrow descriptive claims.
+5. Keep BH families explicitly post hoc and preserve approximations for rounded/bound-only p-values; do not upgrade q-values to confirmatory evidence.
+6. Rename displacement/MOMA results, moderate the biology, and keep the flux-rank equivalence directly beside the primary association.
+
+**Gate 3:** no causal, active-set-specific, cross-species, buffering, or independent-prediction interpretation exceeds the rerun evidence.
+
+### Step 4 — Implement a clean manuscript revision
+
+Apply only accepted changes from Steps 1–3, with a change log separate from scientific prose. Keep the positive and negative findings; do not erase the primary association or the mathematically correct path decomposition. Remove obsolete revision-history language. Update Abstract, Introduction, Results, Discussion, Methods, theorem statements, supplements, tables, and captions consistently. Recompute any affected p/q values and cross-references rather than editing numbers by hand.
+
+**Gate 4:** independent read-through confirms every disputed claim has a disposition and terminology is consistent across main text/supplement.
+
+### Step 5 — Frozen release and verification
+
+1. Complete the manuscript-number-to-artifact-to-command crosswalk, including appendices, exact joins, certificate inputs, and reaction-level ledgers.
+2. Freeze model/data/input hashes, solver/library versions, seeds, environment, and nonredistributable-data retrieval/checksum instructions.
+3. Port/define and run the v37-specific 372 checks against that exact frozen package; log all failures, exclusions, and intentional nominal tests.
+4. Build from the frozen tree, compare source/PDF hashes, inspect all supplementary tables/figures, and publish/tag only after the release gate passes.
+
+**Gate 5:** a third party can identify which exact claims are reproduced, which remain conditional, and which remain exploratory without relying on the current workspace or unstated external scripts.
+
+## 6. Immediate next action
+
+Start with **Step 0 and Step 1A (value-versus-selected-biomass)**, because that issue determines whether the central coupling theorem is merely conditional or actually describes the implemented engine. In parallel, derive the fixed-matrix continuity lemma and exact-value audit from retained certificate inputs. Do not begin broad prose cleanup before those two logical foundations are resolved; otherwise later edits risk preserving an invalid application or adding contradictory caveats.
