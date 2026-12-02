@@ -803,10 +803,13 @@ codimension-one crease complex. Endpoint primal--dual certificates
 establish the computed selector along the locked reference path and
 on the explicit L-shaped domain $\mathcal D=([2,5]\times[9.25,22])\cup
 ([1,2.5]\times[5,22])$, with all other bounds fixed to the reference physiology. The
-independent 16-triangle audit verifies uniqueness and boundary matching
-on $\mathcal D$ to the stated solver tolerances. It does not establish
-these properties outside $\mathcal D$ or for the genome-scale selector
-on its full parameter domain.
+independent 16-triangle audit verifies uniqueness and matching of the
+computed primal--dual witness formulas on $\mathcal D$ to the stated
+solver tolerances. The continuity conclusion for the actual selected
+map is conditional on these affine witness formulas representing the
+selector throughout each cell and agreeing on shared faces. The audit
+does not establish these properties outside $\mathcal D$ or for the
+genome-scale selector on its full parameter domain.
 \end{assumption}
 
 \begin{theorem}[Residual-corrected value--flux Hessian coupling]

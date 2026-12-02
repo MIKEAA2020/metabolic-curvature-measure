@@ -32,8 +32,9 @@
 - `audit_v37_value_selected_biomass.py` independently re-solved stage 1 at all 57 V6 path points and compared stage 1/3 witnesses at all 18 vertices of the 16-triangle domain certificate. The selected biomass is lower by the `1e-9` band at each point/vertex; the residual varies by at most `2.73e-17` across domain vertices, supporting zero residual Hessian on that certified domain conditional on the numerical affine-map checks. Full output and input hashes are in `V37_VALUE_SELECTED_BIOMASS_AUDIT.txt`.
 - The coupling statement was revised to include the residual term; the V6 Results/Methods now disclose that pointwise value preservation fails while derivative coupling remains supported on the audited domain. The correction is recorded in `implement_v37_value_residual_patch.py` and `V37_PASS_LOG.txt`.
 - Three LaTeX passes succeeded using the temporary microtype-expansion workaround (`\microtypesetup{expansion=false}`). Final PDF: 46 pages; final pass has no warnings, errors, overfull boxes, or underfull boxes. Supplementary Table S3 was previously visually inspected and legible.
-- PDF SHA-256: `e80c6f44ee43ce9a1faf446953ed41bcb2b76c51764cf02bfe7beb7ca7e4f7d0`.
-- Source SHA-256: `418c76b47a71fb2956ecb29e4e6fe8faa6539d04df954f4c34e7b5c5dd0b252a`.
+- After clarifying that selector continuity is conditional on the witness formulas representing and matching the actual selector, three LaTeX passes again succeeded using the temporary microtype-expansion workaround. Final PDF: 46 pages; no warnings, errors, overfull boxes, or underfull boxes.
+- PDF SHA-256: `acf666bb23453cda3b98bb7fde9d1d963d03cc7aa64a7d35b2a8c1faad753252`.
+- Source SHA-256: `74f18ddfc12c4aec18be192ce601317ececb0cab700d0beafb2018e3762cce06`.
 
 ## Still open before release
 
