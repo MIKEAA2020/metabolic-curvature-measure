@@ -225,6 +225,19 @@ once('Reaction-level $D_2$ census & 57-point', 'Text: 440-reaction census & 57-p
 once('M3 epistasis / order & Five', 'Text: M3 epistasis / order & Five', 'label M3 provenance')
 once('Reference-path certificate & iJO1366', 'Fig.~\\ref{fig:coupling}, Tab.~\\ref{tab:event-regimes} & iJO1366', 'label certificate provenance targets')
 once('M3D association & E.~coli', 'Fig.~\\ref{fig:v5} & E.~coli', 'label association provenance target')
+anchor = next(line for line in s.splitlines(True) if 'M3D data and score-join artifacts under' in line)
+rows = [
+    r'Fig.~\ref{fig:conceptual-map} & Three-object conceptual schematic & \url{audit_package/figures/conceptual_map.py}; \url{audit_package/figures/conceptual_map.pdf} \\',
+    r'Tab.~\ref{tab:regulons} & Top-quartile PRECISE regulon enrichment & \url{scripts/v17_frag_anatomy.tex}; \url{data/precise/data/TRN.csv}; score-join/output crosswalk remains to be frozen \\',
+    r'Fig.~\ref{fig:v7} & Alternate-path robustness & \url{scripts/v7_path_robustness.py}; \url{download/deepseek_bridge/v7_path_robustness.json}; \url{download/deepseek_bridge/v7_path_robustness.csv}; \url{download/deepseek_bridge/v7_path_robustness.png} \\',
+    r'Fig.~\ref{fig:v8}, Tab.~\ref{tab:v8} & Tie-break robustness & \url{scripts/v8_tiebreak_robustness.py}; \url{download/deepseek_bridge/v8_tiebreak_robustness.json}; \url{download/deepseek_bridge/v8_tiebreak_robustness.csv}; \url{download/deepseek_bridge/v8_tiebreak_robustness.png} \\',
+    r'Fig.~\ref{fig:e32} & Event-measure stabilization & \url{scripts/e32_event_measure_stabilization.py}; \url{download/deepseek_bridge/e32_event_measure_stabilization.json}; \url{download/deepseek_bridge/e32_event_measure_stabilization.csv}; \url{download/deepseek_bridge/e32_event_measure_stabilization.png} \\',
+]
+s=s.replace(anchor, anchor + '\n'.join(rows) + '\n', 1)
+changes.append('expand provenance map to major figures and regulon table')
+once(r'\url{download/m1_m3/m1_points_kd_eno.csv}',r'\url{download/m1_m3/m1_points_kd_eno.csv}; \url{download/m1_m3/fig_m1_summary.png}','map M1 figure asset')
+once(r'\url{v6_reference_path_segment_certificates.json}',r'\url{v6_reference_path_segment_certificates.json}; \url{download/alexandrov_bridge/coupling_figures.png}','map coupling figure asset')
+once(r'\url{revision_reproducibility/}',r'\url{revision_reproducibility/}; \url{download/association_robustness/v5_e24_recalibration.png}','map primary association figure asset')
 once(r'''Independent-seed reproductions are recorded for the
 refinement prototype and the stress batteries. The layer-decision,
 path-robustness, and tie-break-robustness analyses, the cross-platform
