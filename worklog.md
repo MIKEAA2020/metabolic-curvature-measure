@@ -8173,3 +8173,143 @@ Stage Summary:
   citing the version DOIs is accurate as the archival record. If the
   deposits are refreshed with the v27 packages, the concept DOIs
   resolve to the latest version.
+
+---
+Task ID: companion-v21-scientific-audit
+Agent: main agent (Super Z)
+Task: User asked for a line-level scientific audit of
+companion_categorical_v21.txt on main -- "ignore latex, focus solely on
+scientific content; read thoroughly at line-level for flaws, internal
+inconsistencies, gaps, and independent proof audit. give detailed
+response, avoid generic glossing". Audit only: no new manuscript version
+was requested.
+
+Work Log:
+- Audited companion_categorical_v21.txt as it stands on main at cc5805f
+  (10,167 lines, MD5 1489da1c29091cfe609e79e3bb2f0371; byte-identical to
+  the copy at 74dd496). Full line-level read; indexed all 174 statement
+  environments (45 theorems, 85 propositions, 12 corollaries, 3 lemmas,
+  22 definitions, 4 constructions, 3 conjectures) and 132 proofs;
+  cross-reference sweep of 387 labels and 224 referenced keys (no
+  duplicate label, no undefined reference, every environment name in the
+  text matches the environment it points to).
+- Independent proof audit, verdict for every statement: 101 independently
+  re-derived (V), 41 checked (C), 26 definitions or constructions (D),
+  2 statements carrying archived-run values (H), 4 open or conditional
+  (O). No theorem is false as stated. No proof needs a change.
+- Nine internal inconsistencies or gaps (A1-A9): A1 the prototype's
+  policy fiber is the simplex in Definition struct and the remark, but
+  SO(3) or S1 at L596-600, L972, L4337, L4393; A2 the RAF closure
+  recurrence L433-437 adds sets as elements (big union intended); A3
+  Definition 2.1 asserts D_V(a) = kappa(a) = a^2 while the remark at
+  L2684-2698 says it is not derived; A4 "exactly eight corrupted calls"
+  (L9326) cannot be reconstructed (the rows give 6 or 11; the phosphate
+  proposition says four) and fabI is listed as a trace-quota gene; A5 the
+  network battery's regressions (four of six steps create a new endpoint
+  failure) are never explained; A6 the iron remark (L8996) says phosphate
+  does not collapse both media onto one dose response, but the phosphate
+  proposition gives 0.259 / 0.104 on both; A7 Claim E's table test
+  differs from its definition; A8 Definition ard lacks d(x,x) <= D and
+  computability of d; A9 the nested-channel counterexample needs q0 and
+  q1 read as relabeling maps.
+- Seven under-specified items: inflation factors 63.2 / 63.2 / 11.8
+  (L1796) not reproducible; P@K not monotone (7/10, 68/100, 161/200);
+  ACKr cycle not specified; ATPM endpoints (0.099, 0.080) inside the
+  false-viability band with 10 or 11 gains unnamed; "degrades only
+  gracefully" describes a rise; Future directions item 9 and the battery
+  caption cite def:autopoiesis-phase3 for the three-phase test, which is
+  def:autopoiesis; optic typing attributed to Riley not verifiable here.
+- Interpretation: the strong agreement (E12, MCC 0.72 / 0.88) is with
+  model essentiality at the canonical vertex; against the Keio
+  collection itself (E15) r = +0.085, held-out MCC 0.085, accuracy 0.26
+  against a 0.89 majority baseline; the maintenance-axis bracket on
+  iML1515 runs from r = 0.475 to 0.943 with the tie rule.
+- Recomputation from data stated in the text: all confusion-matrix
+  statistics, kappa flips, Pearson and Spearman p-values (all nine lie
+  inside the interval left by rounding r and rho to three decimals;
+  Spearman needs the t approximation), quota arithmetic, growth
+  reductions, 24,282 and 7,133 comparisons, E14 counts, RAF enumeration
+  (6 RAFs / 7 covers and 16 / 21), constants, Brownian variances (Monte
+  Carlo 1.2555, 0.2433, 2.0078), commutator formula (3e-15). Checks
+  against the deposited iJO1366 and iML1515 JSON files (gene counts,
+  ATPM bounds, GPRs, kernel vector of Proposition e14).
+- Three suspicions from the first pass withdrawn after checking: the
+  clipped-Euler constants (reproduced exactly), the E14 kernel vector
+  (in the cytosolic kernel of the deposited model), the identifier at
+  L9400 (fabI, correctly named).
+- Cross-checked the external audits of external_audits/4th wave/
+  companion paper audit/ (three drafts in two files; they saw only the
+  first two thirds of the manuscript): their closure, rate-distortion
+  and D_V = kappa points are confirmed (A2, A8, A3); the Fisher-lift and
+  matched-wall points are not confirmed; the contraction-conservation
+  point is the manuscript's own theorem.
+- Deliverables, all new files: download/
+  companion_categorical_v21_scientific_audit.md (533 lines, verdict
+  table for all 174 statements) and download/
+  companion_categorical_v21_statement_index.tsv; scripts/
+  audit_companion_v21/ with the eleven scripts that reproduce the
+  checks (index, xref, check1 to check6, table, region_count, mdcheck);
+  every command in Section 9 of the report was rerun from the
+  repository root with python -I and reproduces the deposited outputs.
+- Repository fast-forwarded b851ffe -> cc5805f (109 commits, ff-only)
+  before adding the new files; audit files committed locally (the hash is
+  given in the next entry). No existing file was overwritten and no
+  manuscript file was modified.
+- Push NOT done in this round: the PAT was not available in the session,
+  no credential helper is configured and gh is not installed. The local
+  commits were lost when the repository folder was reset before the next
+  round; see the next entry.
+
+Stage Summary:
+- The mathematics of companion v21 is correct as written (142 proved
+  statements checked; 101 re-derived; none false). The changes the text
+  needs are definitional and reporting: findings A1-A9, the seven
+  missing numbers or objects, and a statement of the solver and vertex
+  dependence beside the headline benchmark numbers.
+- New artifacts: download/companion_categorical_v21_scientific_audit.md,
+  download/companion_categorical_v21_statement_index.tsv,
+  scripts/audit_companion_v21/ (11 scripts). Manuscript v21 unchanged.
+
+---
+Task ID: companion-v21-audit-push-and-visibility
+Agent: main agent (Super Z)
+Task: User reported that the audit report and the statement index did
+not open in the viewer or download and were missing from the chat
+workspace, that scripts/audit_companion_v21/ could not be found in the
+workspace or the repository, and supplied a PAT for the push.
+
+Work Log:
+- Cause of the visibility problem: the deliverables had been saved under
+  the repository's own download/ folder, which the chat does not show,
+  and the scripts had been left loose in the workspace scripts/ folder.
+  The push had also not been made.
+- Found the repository folder reset to b851ffe (origin/main at b2048c5):
+  the previous round's fast-forward and its two local commits no longer
+  existed. The report, the index, the scripts and the notes kept in the
+  workspace were intact.
+- Fetched: origin/main had moved to 716c0dd, one commit after the
+  audited version. That commit only adds external_audits/4th wave/
+  companion paper audit/glm v21 companion audit.txt, a saved copy of the
+  previous round's summary. companion_categorical_v21.txt is unchanged
+  (MD5 1489da1c29091cfe609e79e3bb2f0371), so the report's line numbers
+  hold; the report's header and Section 7 now say so.
+- Fast-forwarded the repository to 716c0dd; re-added the report, the
+  index and scripts/audit_companion_v21/ (eleven scripts). Every command
+  in Section 9 of the report was rerun from the repository root and
+  reproduces the deposited outputs (index and verdict table identical;
+  RAF counts 6/7 and 16/21; commutator error 3e-15; exponents 1.9997 and
+  0.9695; MCC 0.7185, 0.8817, 0.0850, 0.2828). Committed as c06acd4.
+- Chat workspace: download/companion_categorical_v21_scientific_audit.md
+  and download/companion_categorical_v21_statement_index.tsv placed in
+  the chat-visible download/ folder, byte-identical to the repository
+  copies (report MD5 67274de321b6b5a3ad5489c493b7b9d6); the eleven
+  scripts gathered into scripts/audit_companion_v21/ in the workspace.
+- Push: the PAT the user supplied in the chat was used once, in the push
+  URL on the command line. It was not written to any file, script, log or
+  git setting and is not repeated in the logs.
+
+Stage Summary:
+- The audit deliverables now exist in two places: the chat workspace
+  (download/ and scripts/audit_companion_v21/) and the repository
+  (committed as c06acd4 and pushed to origin/main together with this
+  worklog entry). Manuscript v21 unchanged.
