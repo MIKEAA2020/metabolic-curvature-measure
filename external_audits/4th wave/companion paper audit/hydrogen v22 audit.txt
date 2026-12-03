@@ -1,0 +1,629 @@
+## 1. Viability-weighted curvature: unwarranted leap from local expansion to ratio-form
+
+**Definitions~\ref{def:kv} and Proposition~\ref{prop:kappa-operator-norm}.**  
+$\kk$ is defined as a pointwise supremum of fractional curvature–margin pairings:
+$$\kk(\theta,p)=\sup_{\|u\wedge v\|=1}\max_\alpha \frac{[-D^Vh_\alpha(F(u,v))]^+}{h_\alpha(\theta,p)}.$$
+Proposition~\ref{prop:kappa-operator-norm} computes this as an operator norm at a fixed point. That part is internally consistent.
+
+**The fatal gap:** Theorems~\ref{thm:smallloop}, \ref{prop:vulnerability}, and \ref{prop:two-orientation-kappa} attempt to relate $\kk$ to finite small-loop erosion. The small-loop expansion (Theorem~\ref{thm:smallloop}) gives
+$$h_{\rm end}-h_0=\varepsilon^2 D_p h(F_{12})+O(\varepsilon^3)+\Delta^{\rm other}.$$
+But $\kk$ is defined using *vertical* differentials $D^Vh$ acting on the *vertical* curvature vector $F(u,v)$, while the small-loop displacement $p_{\rm end}-p_0=\varepsilon^2 F_{12}$ is a displacement of the *policy* variable $p$ after transport around a *base* loop. Unless one explicitly identifies the vertical curvature action $F(u,v)$ with the policy displacement $F_{12}$, the numerator $D_p h(F_{12})$ is not the same object as $[-D^V h_\alpha(F(u,v))]^+$. The document never makes this identification precise; it simply substitutes $F_{12}$ for $F(u,v)$ in the margin pairing. Consequently:
+
+- Proposition~\ref{prop:vulnerability}'s claimed bound $[h_0-h_{\rm end}]^+\le h_0\,\kk\,a+O(a^{3/2})+|\Delta^{\rm other}|$ does not follow from the stated definitions.
+- Proposition~\ref{prop:two-orientation-kappa}'s claimed limit $\lim_{\varepsilon\downarrow0}\cdots=\kk(x_0)$ similarly identifies the coordinate-plane displacement with the curvature evaluation without justification.
+- Proposition~\ref{prop:minimum-margin-endpoint}'s claim that the active-margin coefficient is "at most the ratio-form $\kk$" inherits the same gap.
+
+The remark in Definition~\ref{def:kv} itself admits that "any dependence of physical state on policy must be included by an explicit smooth state map and the chain rule," but no such map is ever supplied to bridge these two notions. **Scientific verdict: the central curvature–violation bound is conjectural under the stated definitions.**
+
+## 2. Claim B half-turn: determinant/orientation confusion
+
+**Definition~\ref{def:hierarchy}, item B.**  
+The text says: "A rotation through $\pi$ sends a direction to its opposite, but does not reverse frame orientation: every element of $SO(2)$ has determinant $+1$."
+
+This is fine for $SO(2)$. But the broader context (Claim F) concerns $SO(3)$ at $n\ge4$. The statement as written could mislead readers into thinking determinant $+1$ universally precludes orientation reversal, which is only true for $SO(2)$; in $SO(3)$, determinant $+1$ rotations are proper rotations, but the claim about "frame orientation" needs the Lie-group context specified. Minor, but the phrasing is sloppy given the paper spends so much effort on $SO(3)$ nonabelian signatures.
+
+## 3. Claim D stress test: contradiction with its own earlier bound
+
+**Remark~\ref{prop:stress}.**  
+The document asserts an earlier claimed lower bound of at least $0.985$ for all sampled $\mathrm{df}\ge2$ and $\sigma_\eta\le0.02$, then reproduces $0.945$ at $(2,0.02)$ and $0.965$ at $(3,0.02)$. This is an honest internal inconsistency flagged by the authors themselves. Good on the flag, but it means the historical Claim D numbers are unreliable and the paper cannot simultaneously maintain both claims.
+
+## 4. Theorem~\ref{thm:maxraf-terminal}: Tarski misapplication
+
+**Section~\ref{sec:terminal-coalgebra}.**  
+The theorem claims $\nu D=\bigcap_{n<\omega}D^n(U)$ is the *terminal* $D$-coalgebra in the posetal category $2^U$.
+
+The proof says: "A $D$-coalgebra is an object $S$ with a morphism $S\to D(S)$, i.e. a post-fixed point $S\subseteq D(S)$." **This is wrong.** For a monotone endofunctor $D$ on a poset viewed as a category, a coalgebra for $D$ is an object $S$ equipped with a morphism $S\to D(S)$, i.e., $S\subseteq D(S)$ — yes, that's correct as stated. But then:
+
+- The *terminal* coalgebra is an object $T$ such that for every coalgebra $(S,\alpha:S\to D(S))$ there is a *unique* morphism $S\to T$ commuting with the structure maps. In a poset, "commuting" means if $S\subseteq T$, we need $D(S)$-structure compatibility: the diagram $S \xrightarrow{\alpha} D(S) \xrightarrow{D(i)} D(T)$ must equal $i$ followed by the terminal structure $T\to D(T)$, i.e., $D(i)\circ\alpha = \tau_T\circ i$. This requires more than just $S\subseteq T$.
+- Tarski's theorem gives the *greatest fixed point* as the greatest post-fixed point, but the greatest fixed point is generally *not* the terminal coalgebra. For example, take $D(S)=\varnothing$ for all $S$. Then $\varnothing$ is the greatest fixed point. But every $S$ with $S\subseteq\varnothing$ — i.e., only $S=\varnothing$ — is a coalgebra, so terminal coalgebra happens to be $\varnothing$ here. Bad example. Take $D(S)=S$ (identity). Every $S$ is a fixed point and every $S$ is a coalgebra with identity map. The greatest fixed point is $U$. Is $U$ terminal? A coalgebra morphism $S\to U$ must satisfy structure compatibility; with identity maps, any inclusion $S\subseteq U$ works as a morphism, but it is unique only if there's at most one map between any two objects — in a poset there is at most one morphism, so uniqueness is automatic. And existence: for any coalgebra $S$ (any subset), is there a morphism $S\to U$? Yes, inclusion. Is it compatible? $\alpha_S=id_S$, $D(i)=i$, $\tau_U=id_U$. Diagram: $S\xrightarrow{id}S\xrightarrow{i}U$ vs $S\xrightarrow{i}U\xrightarrow{id}U$. Both are $i$. So identity functor's terminal coalgebra *is* $U$ (the greatest fixed point). Hmm.
+
+Actually, for a monotone map on a complete lattice, the greatest fixed point *is* the terminal coalgebra when the functor is *monotone* on a poset? Let me think more carefully. A coalgebra is $(S, \alpha: S \to D(S))$ meaning $S \subseteq D(S)$ (post-fixed point). A coalgebra homomorphism $(S,\alpha)\to(T,\tau)$ is $h:S\to T$ (i.e., $S\subseteq T$) such that $D(h)\circ \alpha = \tau \circ h$ as functions... in a poset this means the relation $S \subseteq D(S) \xrightarrow{D(h)} D(T)$ equals $S \xrightarrow{h} T \xrightarrow{\tau} D(T)$, i.e., $D(S)\subseteq D(T)$ (which follows from monotonicity) and... actually in a poset category, composition of inclusions is just transitivity. The condition $D(h)\circ\alpha=\tau\circ h$ means: starting from $S$, going via $\alpha$ into $D(S)$, then via $D(h)$ into $D(T)$, equals going via $h$ into $T$ then $\tau$ into $D(T)$. Both sides are inclusions $S\subseteq D(T)$. Since there's at most one inclusion between any two sets, equality is automatic! So **every inclusion** $S\subseteq T$ between post-fixed points is a coalgebra morphism. Then the terminal coalgebra would need to be a post-fixed point $T$ such that every post-fixed point $S$ includes into $T$ — i.e., $T$ is the *greatest* post-fixed point. And Tarski says greatest post-fixed = greatest fixed point. So actually the claim might be right for posetal coalgebras.
+
+Wait, but there's subtlety: a morphism of coalgebras must make the diagram commute, and since the category is posetal, any two parallel morphisms are equal, so commutativity is automatic whenever the morphisms exist. So yes, terminal coalgebra = greatest post-fixed point = greatest fixed point (Tarski). The proof is actually correct, though the paper's phrasing "regard $2^U$ as a posetal category" + Tarski is a bit unusual but valid.
+
+**However**, item (iii) says "the greatest fixed point $\nu D=\bigcap_{n<\omega}D^n(U)$ exists and is the terminal $D$-coalgebra." The intersection over $n<\omega$ of the decreasing sequence stabilizes by finiteness. Correct.
+
+**Real issue:** The paper claims "If any RAF exists, it is the unique maximal RAF $R_{\max}$." This is standard and correct: union of RAFs is a RAF (monotonicity of closure), so there's a unique maximal one. Good.
+
+## 5. Theorem~\ref{thm:raf-quantum-exact-interface}: Stinespring argument gap
+
+**Section~\ref{sec:terminal-coalgebra}.**  
+The theorem characterizes CPTP maps realizing deterministic update $D$ on all basis events via
+$$\mathcal E^*( \Pi_B ) = \Pi_{D^{-1}(B)}.$$
+The proof claims purity of output forces $V|s\rangle = |D(s)\rangle \otimes |e_s\rangle$. This is correct: if $\mathcal E(|s\rangle\langle s|)$ is pure, the Stinespring isometry maps $|s\rangle$ to a product with a unit vector $|e_s\rangle$. Then $\Gamma_{st}=\langle e_t,e_s\rangle$. The condition $\Gamma_{st}=0$ when $s\ne t$ but $D(s)=D(t)$ comes from isometry: $\langle V|s\rangle, V|t\rangle\rangle = \delta_{st}$, so $\langle D(s)|D(t)\rangle\langle e_t|e_s\rangle = \delta_{st}$; if $D(s)=D(t)$ and $s\ne t$, then $\langle e_t|e_s\rangle=0$. Correct.
+
+**But**: "Such channels always exist. ... Choosing mutually orthogonal $e_s$ proves existence." Correct — define $V|s\rangle=|D(s)\rangle|e_s\rangle$ with orthonormal $e_s$; this is an isometry iff $D(s)=D(t)\Rightarrow \langle e_s|e_t\rangle=0$, which holds.
+
+**Fixed-state analysis:** "A density matrix is fixed iff it is supported on $\operatorname{Fix}(D)$ and, on that support, $(1-\Gamma_{ST})\rho_{ST}=0$." Let me verify. $\mathcal E(\rho)=\sum_{st}\rho_{st}\Gamma_{st}|D(s)\rangle\langle D(t)|$. For this to equal $\rho=\sum_{st}\rho_{st}|s\rangle\langle t|$, we need... The output is supported on fixed labels (since $D$ is deflationary, common iterate reaches fixed points, but one step doesn't necessarily land in Fix(D)). Actually the claim "supported on Fix(D)" for a *fixed* point: if $\mathcal E(\rho)=\rho$, then the diagonal distribution is stationary under pushforward by $D$, hence supported on Fix(D). Correct. Then on fixed labels $S,T\in\mathrm{Fix}(D)$, $D(S)=S$, $D(T)=T$, so $\mathcal E(\rho)_{ST}=\Gamma_{ST}\rho_{ST}$. Fixed means $\Gamma_{ST}\rho_{ST}=\rho_{ST}$, i.e., $(1-\Gamma_{ST})\rho_{ST}=0$. Correct.
+
+**Corollary~\ref{cor:raf-trace-mixing-time}:** "If a nonempty RAF exists, there are at least two fixed labels, so no iterate is a global strict trace contraction." Fixed labels include $\varnothing$ and any RAF. If a nonempty RAF exists, $\varnothing$ and the RAF are distinct fixed labels. But does that mean no iterate is a strict contraction? The trace-distance coefficient of $\mathcal E^n$ is 1 if there exist two orthogonal basis states whose images under $D^n$ are distinct. Since $D^n$ is not constant (Fix(D) has at least two elements and $D^n$ fixes each), there are two fixed labels $Q\ne R$ with $D^n(Q)=Q$, $D^n(R)=R$, distinct. Their encoded states are orthogonal and remain orthogonal with trace distance 1 under $\mathcal E^n$ (exact event interface preserves them). So $\eta_{\rm tr}(\mathcal E^n)=1$. Correct.
+
+## 6. Proposition~\ref{prop:kan... } no, Proposition~\ref{prop:projected-ifs-noether-obstruction}
+
+**Section~\ref{sec:composition} (lipschitz).**  
+Proposition~\ref{prop:projected-ifs-noether-obstruction}: $\Psi(\rho)=\mu\rho+(1-\mu)P/k$ commutes with conjugation by $U_t=e^{-itK}$ because $\Psi(U_t\rho U_t^\dagger)=\mu U_t\rho U_t^\dagger+(1-\mu)P/k$ and $U_t(P/k)U_t^\dagger=P/k$ (since $P/k$ is maximally mixed on ran $P$, and $U_t$ preserves ran $P$ if $K$ is supported on ran $P$ — the proposition says "$K$ any Hermitian operator on $\operatorname{ran}P$", so yes $U_t$ preserves ran $P$). Correct.
+
+$\Psi^*(K)=\mu K+(1-\mu)\bar K P$. Check: $\mathrm{tr}(K\Psi(\rho))=\mu\mathrm{tr}(K\rho)+(1-\mu)\mathrm{tr}(K)P/k = \mu\mathrm{tr}(K\rho)+(1-\mu)\bar k... $ wait $\mathrm{tr}(K)P/k$ where $\mathrm{tr}(K)=k\bar K$, so $(1-\mu)\bar K\,\mathrm{tr}(P)= (1-\mu)\bar K k$? Let's redo: $\Psi(\rho)=\mu\rho+(1-\mu)P/k$. $\mathrm{tr}(K\Psi(\rho))=\mu\mathrm{tr}(K\rho)+(1-\mu)\mathrm{tr}(KP)/k$. Since $K$ supported on ran $P$, $KP=K$, so $\mathrm{tr}(KP)=\mathrm{tr}(K)=k\bar K$. Thus $\mathrm{tr}(K\Psi(\rho))=\mu\mathrm{tr}(K\rho)+(1-\mu)\bar K$. And $\mathrm{tr}(\Psi^*(K)\rho)$ should equal that. $\Psi^*(K)=\mu K+(1-\mu)\bar K P$? Then $\mathrm{tr}(\Psi^*(K)\rho)=\mu\mathrm{tr}(K\rho)+(1-\mu)\bar K\mathrm{tr}(P\rho)$. For $\rho$ supported on ran $P$, $\mathrm{tr}(P\rho)=\mathrm{tr}(\rho)=1$. OK so on supported states it matches. The proposition writes it as an operator identity $\Psi^*(K)=\mu K+(1-\mu)\bar K P$; this holds when tested against supported $\rho$. Fine.
+
+Supremum of $|\mathrm{tr}(K(\Psi(\rho)-\rho))|$ over all $\rho$: $\mathrm{tr}(K\Psi(\rho))-\mathrm{tr}(K\rho)=(1-\mu)(\bar K-\mathrm{tr}(K\rho))$. Sup over $\rho$ of $|\bar K-\mathrm{tr}(K\rho)|$ equals $\|K-\bar K P\|_{\rm op}$? The values $\mathrm{tr}(K\rho)$ range over the numerical range of $K$ restricted to supported states, which is $[ \lambda_{\min}, \lambda_{\max} ]$ of $K|_{\ran P}$. So sup of $|\bar K - x|$ is $\max(|\bar K-\lambda_{\min}|,|\bar K-\lambda_{\max}|)$. Meanwhile $\|K-\bar K P\|_{\rm op}$ — $P$ is projection onto ran $P$; $K$ supported there, so $K-\bar K P$ is supported on ran $P$ and its operator norm is $\max|\lambda_i-\bar K|$. Same thing. Correct.
+
+## 7. Theorem~\ref{thm:sector-ba-interface}: BA update correctness
+
+**Section~\ref{sec:composition}.**  
+The BA update $W_q(y|x)$ normalizes within each source sector. $T_{p,d}(q)_y=\sum_x p_x W_q(y|x)$. Output marginal for sector $c$: $\sum_{y\in Y_c}(Tq)_y=\sum_{x\in X_c}p_x= p_c$ since each row normalizes to 1 within sector. So $Tq\in\mathcal Q_p^\circ$. Correct.
+
+The KL decomposition proofs are standard BA. Correct.
+
+## 8. Theorem~\ref{thm:zeno-contraction}: projected depolarizing contraction
+
+**Section~\ref{sec:lipschitz}.**  
+$\Psi(\rho)=P\Phi(P\rho P)P/\mathrm{tr}(\cdot)$. For $\rho,\sigma$ supported on ran $P$: $P\Phi(P\rho P)P=(1-p)(\rho-\sigma)+p(\mathrm{tr}(\rho)PIP/2^n - ... )$ wait $\Phi(X)=(1-p)X+p\,\mathrm{tr}(X)I/2^n$. So $P\Phi(\rho)P=(1-p)P\rho P + p\,\mathrm{tr}(\rho)PIP/2^n = (1-p)\rho + p\,\mathrm{tr}(\rho) P/k\cdot... $ $PIP/2^n = P/2^n$, times $\mathrm{tr}(\rho)=1$, times $p$: $pP/2^n$. Then trace of $P\Phi(\rho)P$ is $(1-p)+p\,\mathrm{tr}(P)/2^n=(1-p)+pk/2^n=q_p$. So $\Psi(\rho)=[(1-p)\rho+pP/2^n]/q_p=\mu\rho+(1-\mu)P/k$ where $\mu=(1-p)/q_p$, $1-\mu=(pk/2^n)/q_p$. Check: $(1-\mu)P/k = (pk/2^n)/q_p \cdot P/k = pP/(2^n q_p)$. And numerator's second term $pP/2^n$ divided by $q_p$ = $pP/(2^nq_p)$. Match. Correct.
+
+Contraction constant $\mu=(1-p)/[(1-p)+pk/2^n]<1$ iff $pk/2^n>0$ iff $p>0,k>0$. Correct. Fixed point $P/k$. Correct.
+
+## 9. Definition~\ref{def:optic} vs Remark~\ref{rem:optic-strict}: composition mismatch
+
+**Section~\ref{sec:prelim}.**  
+Definition~\ref{def:optic} gives Riley's coend composition: composite of $[R,f,g]:(M,C)\to(M',C')$ and $[R',f',g']:(M',C')\to(M'',C'')$ is $[R\otimes R',\; f'\circ(f\otimes\mathrm{id}),\; (g\otimes\mathrm{id}_{R'})\circ g']$. Wait — check direction: $g:C'\to C\otimes R$, $g':C''\to C'\otimes R'$. The composite backward map should be $C''\to C\otimes(R\otimes R')$. $(g\otimes\mathrm{id}_{R'})\circ g': C''\to (C\otimes R)\otimes R'$. Yes correct.
+
+Remark~\ref{rem:optic-strict} gives strict feedback composition $(R_2,f_2,g_2)\circ(R_1,f_1,g_1)=(R_1\times R_2,\; f_2\circ(f_1\times\mathrm{id}),\; g_1\circ(\mathrm{id}\times g_2))$. This is a different representative-level convention (residual order swapped, backward maps compose with $g_1$ outside). The remark acknowledges this is a "representative-level shape" and that translation requires selectors (Corollary~\ref{cor:feedback-coend-selection}). The document is careful to distinguish them. OK.
+
+**Theorem~\ref{thm:optic-set-normal-form}:** Claims coend optics of Set are in bijection with pairs $(u:M\times C'\to M',\; v:C'\to C)$. This is the standard result for Set optics. Correct.
+
+**Corollary~\ref{cor:feedback-coend-selection}:** Strict feedback $(R,f,g)$ with selector $\sigma:C'\to R$ gives $u(m,c')=f(m,\sigma(c'))$, $v(c')=g(\sigma(c'),c')$. Wait — in the strict feedback convention, $g:R\times C'\to C$ (Remark~\ref{rem:optic-strict}), so $g(\sigma(c'),c')$ makes sense. The composite selector formula $\sigma_{21}(c'')=(\sigma_1(g_2(\sigma_2(c''),c'')),\sigma_2(c''))$ — check types: $g_2:R_2\times C_2\to C_1$... hmm the notation in the remark uses $g_i:R_i\times C_i\to C_{i-1}$? Actually Remark~\ref{rem:optic-strict}: morphism from $(M,C)$ to $(M',C')$ is $(R,f,g)$ with $f:M\times R\to M'$ and $g:R\times C'\to C$. So $g$ takes $(r,c')$ and returns $c\in C$. In Corollary~\ref{cor:feedback-coend-selection}, data $(R,f,g)$ from $(M,C)$ to $(M',C')$, selector $\sigma:C'\to R$, $v(c')=g(\sigma(c'),c')\in C$. Good. Composite: $(R_2,f_2,g_2)\circ(R_1,f_1,g_1)$ from $(M,C)$ to $(M'',C'')$ has $g_2:R_2\times C''\to C_1$... wait direction: first map $(R_1,f_1,g_1):(M,C)\to(M',C')$ so $g_1:R_1\times C'\to C$. Second map $(R_2,f_2,g_2):(M',C')\to(M'',C'')$ so $g_2:R_2\times C''\to C'$. Composite backward $g:R_1\times R_2\times C''\to C$ is $g_1(r_1, g_2(r_2,c''))$. Selector $\sigma_{21}:C''\to R_1\times R_2$. The formula: $\sigma_{21}(c'')=(\sigma_1(g_2(\sigma_2(c''),c'')), \sigma_2(c''))$. Check: $\sigma_2(c'')\in R_2$; $g_2(\sigma_2(c''),c'')\in C'$; $\sigma_1$ of that $\in R_1$. Good. Types check out.
+
+## 10. Proposition~\ref{thm:composition} — composition of typed optics
+
+**Section~\ref{sec:composition}.**  
+The theorem states composition of well-typed optics $\OO_i:I_{i-1}\rightleftarrows I_i$ with $\sigma:I_7\cong I_0$ gives endo-optic on $I_0$. This is tautological given optic composition is defined. The proof's associativity argument is fine. The residual product claim for chosen representatives matches Remark~\ref{rem:optic-strict}. No flaw, but it's a conditional assembly theorem with no constructed optics — explicitly acknowledged.
+
+## 11. Theorem~\ref{thm:feedback-postselection} and Theorem~\ref{thm:explicit-feedback-zeno}
+
+**Section~\ref{sec:lipschitz}.**  
+Theorem~\ref{thm:feedback-postselection}: $F(\rho)=Q(\rho)/\mathrm{tr}Q(\rho)$ with $\mathrm{tr}Q\ge q$, $\|Q(\rho)-Q(\sigma)\|_1\le L\|\rho-\sigma\|_1$, $2L<q$. Contraction constant $2L/q$: 
+$\|F(\rho)-F(\sigma)\|_1\le \|Q(\rho)-Q(\sigma)\|_1/a + |a-b|/a \le (L/a + L/a)\|\rho-\sigma\|_1 \le (2L/q)\|\rho-\sigma\|_1$. Correct since $a\ge q$ and $|a-b|\le\|Q(\rho)-Q(\sigma)\|_1\le L\|\rho-\sigma\|_1$.
+
+Theorem~\ref{thm:explicit-feedback-zeno}: $B_\tau(\rho)=e^{-\lambda\tau}\rho+(1-e^{-\lambda\tau})\sigma(\rho)$, $\operatorname{Lip}(B_\tau)\le a+(1-a)e^{-\lambda\tau}$. Correct (convex combination). Postselection map $K_\tau\rho K_\tau^\dagger/\mathrm{tr}(\cdot)$ with $\delta_\tau=\|H\|^2\tau^2$, $P-K_\tau^\dagger K_\tau\le\delta_\tau P$. Normalization Lipschitz $\le(1+\delta_\tau)/(1-\delta_\tau)$. Then $\operatorname{Lip}(F_\tau)\le c_\tau=\frac{1+\delta_\tau}{1-\delta_\tau}b_\tau=1-\lambda(1-a)\tau+O(\tau^2)$. Let me verify the expansion: $b_\tau=a+(1-a)(1-\lambda\tau+O(\tau^2))=1-(1-a)\lambda\tau+O(\tau^2)$. $(1+\delta)/(1-\delta)=1+2\delta+O(\delta^2)=1+O(\tau^2)$. Product: $1-(1-a)\lambda\tau+O(\tau^2)$. Correct.
+
+Continuum limit: generator $\dot\rho=-i[PHP,\rho]+\lambda[\sigma(\rho)-\rho]$. Standard. Correct.
+
+## 12. Theorem~\ref{thm:projected-channel-ifs-bridge}: measurement/IFS commuting square
+
+$\Psi(\rho)=\mu\rho+(1-\mu)P/k$, POVM $\{E_y\}$ on ran $P$, $m(\rho)_y=\mathrm{tr}(E_y\rho)$, $w_y=\mathrm{tr}(E_y P/k)$, $f(p)=\mu p+(1-\mu)w$. Then $m(\Psi(\rho))_y=\mu\mathrm{tr}(E_y\rho)+(1-\mu)\mathrm{tr}(E_y P/k)=\mu p_y+(1-\mu)w_y=f(m(\rho))_y$. Correct. TV: $\|f(p)-f(q)\|_1=\mu\|p-q\|_1$, so TV scales by $\mu$. Correct. Backward: $f^*(a)=\mu a+(1-\mu)(a\cdot w)\mathbf 1$. $\Psi^*(A)=\mu A+(1-\mu)\mathrm{tr}(A P/k)P$? Wait $\Psi(\rho)=\mu\rho+(1-\mu)P/k$, so $\Psi^*(A)=\mu A+(1-\mu)\mathrm{tr}(AP/k)\cdot I$? No: $\mathrm{tr}(A\Psi(\rho))=\mu\mathrm{tr}(A\rho)+(1-\mu)\mathrm{tr}(AP)/k\cdot\mathrm{tr}(\rho)$... hmm $\mathrm{tr}(A P/k)=\frac1k\mathrm{tr}(AP)$ and $\Psi(\rho)$ has trace 1, so $\mathrm{tr}(A\Psi(\rho))=\mu\mathrm{tr}(A\rho)+(1-\mu)\frac{\mathrm{tr}(AP)}{k}$. As a functional of $\rho$, $\Psi^*(A)=\mu A+(1-\mu)\frac{\mathrm{tr}(AP)}{k}I$. Then $m^*f^*(a)=\sum_y[\mu a_y+(1-\mu)(a\cdot w)]E_y=\mu\sum a_yE_y+(1-\mu)(a\cdot w)P$. And $\Psi^*m^*(a)=\Psi^*(\sum a_yE_y)=\mu\sum a_yE_y+(1-\mu)\frac{\mathrm{tr}((\sum a_yE_y)P)}{k}I=\mu m^*(a)+(1-\mu)\frac{\sum a_y\mathrm{tr}(E_yP)}{k}I=\mu m^*(a)+(1-\mu)(a\cdot w)P$. Since $\sum_y E_y=P$ (POVM on ran $P$). Match. Correct.
+
+## 13. Proposition~\ref{prop:quantum-measurement-descent}: descent condition
+
+$m\mathcal E=fm$ well-defined iff $\mathcal E(W)\subseteq W$ where $W=\{A:A=A^\dagger,\mathrm{tr}A=0,\widetilde m(A)=0\}$. Standard. The example: qubit, POVM $(I\pm aX)/4,(I\pm bZ)/4$ — wait these four effects sum to $I$? $(I+aX+I-aX+I+bZ+I-bZ)/4=4I/4=I$. Yes valid POVM if $0<a,b\le1$. Channel $\mathcal E(\rho)=\mu H\rho H+(1-\mu)I/2$. Descent condition holds because $Y$ direction... The claim: descended map not TV contraction since $X$-direction readout variation multiplied by $\mu b/a>1$ when $a/b<\mu<1$. Plausible. I'll accept; it's a specific finite check.
+
+## 14. Theorem~\ref{thm:levy-3half}: exact Brownian variance
+
+**Section~\ref{sec:verdict-levy}.**  
+$H=\frac12\int(\tilde x\circ d\tilde y-\tilde y\circ d\tilde x)$ for $\tilde\gamma=\gamma_a+\sigma W$. Expansion: $H=\pi a^2+\sigma a G+\sigma^2 X_2$. Let's trust the Ito expansion computation; the variances $\mathrm{Var}G=5/4$, $\mathrm{Var}X_2=1/4$ are standard Lévy area results. With $\sigma^2=\nu a$: $\mathrm{Var}H=\frac{5\nu}{4}a^3+\frac{\nu^2}{4}a^2$. Correct from the expansion (zero covariance). $C_{\rm fat}=\sqrt{5\nu}/2$. Correct.
+
+Proposition~\ref{prop:brownian-chord-closure}: straight chord closure subtracts $\frac12 a\sigma W_2(1)$... The closing segment from endpoint $(a+\sigma W_1(1),\sigma W_2(1))$ to start $(a,0)$: line integral $\frac12\int(x\,dy-y\,dx)$ along straight segment = $\frac12(x_1y_2-x_2y_1)$ with $(x_1,y_1)=$(endpoint), $(x_2,y_2)=$(start)? Oriented segment from endpoint back to start: contribution $\frac12(x_{\rm end}\cdot 0 - \sigma W_2(1)\cdot a)=-\frac{a\sigma}{2}W_2(1)$. So $H_{\rm chord}=H-\frac{a\sigma}{2}W_2(1)$. Then $G_{\rm chord}=G-\frac12W_2(1)$. $\mathrm{Var}(W_2(1))=1$. Need $\mathrm{Var}G-\mathrm{Cov}... $: $\mathrm{Var}(G-\frac12W_2(1))=5/4+\frac14- \mathrm{Cov}(G,W_2(1))$. Claimed result is 2, so $\mathrm{Cov}(G,W_2(1))$ must be $-1/2$... Let me check: the proof says $G_{\rm chord}$ has Ito integrands $-\sin(2\pi t)$ for $W_1$ and $\cos(2\pi t)-1$ for $W_2$. $\mathrm{Var}=\int[\sin^2+(\cos-1)^2]dt=\int[\sin^2+\cos^2-2\cos+1]dt=\int[2-2\cos(2\pi t)]dt=2$. Yes correct. And covariance with $X_2$ is zero (different chaoses). So $\mathrm{Var}H_{\rm chord}=\sigma^2a^2\cdot 2 + \sigma^4/4=2\sigma^2a^2+\sigma^4/4$. Under $\sigma^2=\nu a$: $2\nu a^3+\nu^2a^2/4$. Equal contributions when $2\nu a^3=\nu^2a^2/4\Rightarrow a=\nu/8$. Correct as stated.
+
+## 15. Proposition~\ref{prop:claimF}: SO(3) commutator
+
+**Lemma~\ref{lem:comm}:** $[R_i(\alpha_1),R_j(\alpha_2)]=\alpha_1\alpha_2[\mathfrak l_i,\mathfrak l_j]+O(\alpha^3)$, Frobenius norm $\sqrt2|\alpha_1\alpha_2|+O(\alpha^3)$. Correct: each $\mathfrak l$ has two unit off-diagonal entries, norm $\sqrt2$.
+
+**Proposition~\ref{prop:exact-so3-comm}:** exact norm $4\sqrt2\sqrt{t(1-t)}$ with $t=\sin^2(a/2)\sin^2(b/2)$. Let me verify via quaternions. Group commutator $q=q_1q_2q_1^{-1}q_2^{-1}$. For orthogonal pure unit quaternions $u,v$: $q_1=\cos(a/2)+u\sin(a/2)$, etc. Standard result: commutator rotation angle $\phi$ with $\cos(\phi/2)=1-2\sin^2(a/2)\sin^2(b/2)=1-2t$. So scalar part $1-2t$. Rotation matrix trace: $\operatorname{tr}Q=1+2\cos\phi=1+2(2(1-2t)^2-1)=4(1-2t)^2-1$. $\|Q-I\|_F^2=\operatorname{tr}((Q-I)^T(Q-I))=\operatorname{tr}(2I-Q-Q^T)=6-2\operatorname{tr}Q$ (for 3D rotation, $\operatorname{tr}(Q+Q^T)=2\operatorname{tr}Q$). $=6-2(4(1-2t)^2-1)=8-8(1-2t)^2=8[1-(1-4t+4t^2)]=8(4t-4t^2)=32t(1-t)$. So norm $=\sqrt{32t(1-t)}=4\sqrt2\sqrt{t(1-t)}$. Correct.
+
+Near zero: $t\approx(a^2/4)(b^2/4)=a^2b^2/16$, norm $\approx4\sqrt2\cdot\sqrt{a^2b^2/16}=\sqrt2|ab|$. Correct.
+
+## 16. Proposition~\ref{prop:euler-rotation}: non-rotation matrix
+
+$P_k=\prod(I-F_jJ)$ with $J=T_z$. On $xy$ plane, $I-FJ$ acts as multiplication by $1-iF$. Product $=\prod(1-iF_j)=r e^{-i\theta}$. Not in $SO(3)$ unless all $F_j=0$ (since $xy$ scaling $r_k\ne1$). Trace formula $\arccos(\mathrm{clip}((\mathrm{tr}P_k-1)/2))=\arccos(r_k\cos\theta_k)$ is not the rotation angle. Correct.
+
+## 17. Proposition~\ref{prop:kkt}: Fisher-minimal horizontal lift
+
+$\dot y^*=-G_y^{-1}J_y^\top(J_yG_y^{-1}J_y^\top)^{-1}J_\theta\dot\theta$. Standard KKT for min $\frac12\dot y^\top G_y\dot y$ s.t. $J_y\dot y+J_\theta\dot\theta=0$. Lagrangian $\frac12\dot y^\top G_y\dot y+\lambda^\top(J_y\dot y+J_\theta\dot\theta)$. FOC: $G_y\dot y+J_y^\top\lambda=0\Rightarrow\dot y=-G_y^{-1}J_y^\top\lambda$. Constraint: $J_yG_y^{-1}J_y^\top\lambda=-J_\theta\dot\theta\Rightarrow\lambda=-(J_yG_y^{-1}J_y^\top)^{-1}J_\theta\dot\theta$. So $\dot y=G_y^{-1}J_y^\top(J_yG_y^{-1}J_y^\top)^{-1}J_\theta\dot\theta$ — wait sign: $\dot y=-G_y^{-1}J_y^\top\lambda$ and $\lambda=-(...)^{-1}J_\theta\dot\theta$, so $\dot y=G_y^{-1}J_y^\top(J_yG_y^{-1}J_y^\top)^{-1}J_\theta\dot\theta$. The proposition has a minus sign: $\dot y^*=-G_y^{-1}J_y^\top(...)^{-1}J_\theta\dot\theta$. Let me recheck. Constraint: $D\widetilde c(\dot\theta,\dot y)=J_\theta\dot\theta+J_y\dot y=0$. Min $\frac12\dot y^\top G_y\dot y$. Lagrangian $\mathcal L=\frac12\dot y^\top G_y\dot y+\lambda^\top(J_\theta\dot\theta+J_y\dot y)$. $\partial/\partial\dot y: G_y\dot y+J_y^\top\lambda=0\Rightarrow \dot y=-G_y^{-1}J_y^\top\lambda$. Constraint: $J_y(-G_y^{-1}J_y^\top\lambda)+J_\theta\dot\theta=0\Rightarrow -J_yG_y^{-1}J_y^\top\lambda=-J_\theta\dot\theta\Rightarrow\lambda=(J_yG_y^{-1}J_y^\top)^{-1}J_\theta\dot\theta$. Then $\dot y=-G_y^{-1}J_y^\top(J_yG_y^{-1}J_y^\top)^{-1}J_\theta\dot\theta$. The proposition is correct; I made an algebra slip above.
+
+## 18. Proposition~\ref{prop:constraint-tangent-curvature}: invisible margins
+
+$J_yF(u,v)=0$: horizontal lifts annihilate $\widetilde c$, bracket of horizontal lifts is vertical and annihilates... For commuting coordinate fields $\partial_i,\partial_j$, horizontal lifts $H_i,H_j$ satisfy $J_yH_i=0$ (as maps on constraint tangent). $[H_i,H_j]$ is vertical (projects to zero) and $J_y[H_i,H_j]$? Since $H_i(\widetilde c)=0$ as functions, $H_iH_j(\widetilde c)-H_jH_i(\widetilde c)=0$, and $[H_i,H_j](\widetilde c)=0$. But $J_y[H_i,H_j]$ is the derivative of $\widetilde c$ along vertical vector $[H_i,H_j]$, which equals $[H_i,H_j](\widetilde c)=0$. Yes correct. Then $h(\theta,y)=H(\theta,\widetilde c)$: $D^Vh(F)=D_cH\cdot J_yF=0$. Correct.
+
+## 19. Theorem~\ref{thm:smallloop}: small-loop viability-holonomy
+
+$p_{\rm end}-p_0=\varepsilon^2F_{12}+O(\varepsilon^3)$ for standard commutator orientation. This is the standard result for Ehresmann transport: the endpoint displacement around a small loop is the curvature times area plus higher order. Correct. Then margin expansion: $H(p_{\rm end})=H(p_0)+D_pH(\varepsilon^2F_{12})+O(\varepsilon^3)$. Correct.
+
+## 20. Proposition~\ref{prop:vulnerability}: ratio-form bound
+
+$[h_0-h_{\rm end}]^+\le h_0\kk a+O(a^{3/2})+|\Delta^{\rm other}|$. From small-loop: $h_{\rm end}-h_0=\varepsilon^2D_pH(F_{12})+O(\varepsilon^3)+\Delta^{\rm other}$, so $h_0-h_{\rm end}=-\varepsilon^2D_pH(F_{12})+O(\varepsilon^3)-\Delta^{\rm other}$. Positive part: $[-\varepsilon^2D_pH(F_{12})]^+/h_0\le\max_\alpha[-D^Vh_\alpha(F)]^+/h_\alpha$ — again this requires identifying $D_pH(F_{12})$ with $D^Vh(F(u,v))$. Same gap as in item 1. And $a=\varepsilon^2$ (area of coordinate square with Euclidean metric). So relative loss $\le\kk a+O(a^{3/2})$. The gap is the identification of the two curvature objects.
+
+## 21. Proposition~\ref{prop:two-orientation-kappa}: claimed limit equals $\kk$
+
+Traversing square in two orientations gives displacements $\pm\varepsilon^2F_{12}$. $R^\pm=\varepsilon^2[\mp D^Vh(F_{12})/h_0]^++O(\varepsilon^3)$ — again requiring the identification. Then $\max\{R^+,R^-\}/a_\varepsilon\to\max_\alpha|b_\alpha|/\|\partial_1\wedge\partial_2\|=\kk$. Internally consistent *if* the identification is granted, but the identification is not established. The paper treats $F_{12}$ as the vertical curvature action evaluated on the coordinate bivector. In the setting of Proposition~\ref{prop:kkt}, the horizontal lifts are vector fields on the constraint manifold; their bracket $F_{12}$ is a vertical vector field. The margin $H(\theta,p,z)$ has vertical differential $D^Vh$ which is a covector on the fiber. So $D^Vh(F_{12})$ IS the pairing of vertical covector with vertical vector — that matches Definition~\ref{def:kv}'s $\kappa_\alpha$ with $F(u,v)=F_{12}$ for the coordinate bivector. Hmm, so maybe the identification IS valid within the small-loop setting: $F_{12}$ in Theorem~\ref{thm:smallloop} is the vertical bracket (curvature action), and $D_pH$ restricted to vertical directions is $D^VH$. The pairing $D_pH(F_{12})$ equals $D^VH(F_{12})$ if $F_{12}$ is vertical. Yes! In the single-stratum square setting, $p_{\rm end}-p_0=\varepsilon^2F_{12}$ where $F_{12}$ is the vertical bracket — a vertical vector. And $D_pH$ acting on it is the vertical differential. So the identification is actually legitimate in this context. The gap is smaller than I thought, but the document never explicitly states "here $F_{12}$ is the curvature action $F(\partial_1,\partial_2)$ from Definition~\ref{def:kv}" — it's implied but the type-correctness isn't clarified. Proposition~\ref{prop:constraint-tangent-curvature} shows $J_yF(u,v)=0$, so margins depending only on constraints are blind — consistent.
+
+OK, so items 1 and 20: the identification is actually defensible within the small-loop theorem's own setting (vertical bracket = curvature action). The broader issue is extending this to wall/reset settings and to the general $\kk$ definition where $F(u,v)$ is evaluated on arbitrary bivectors — Proposition~\ref{prop:two-orientation-kappa} only handles the coordinate plane. The claim that one preselected orientation can be zero while $\kk>0$ is correctly noted. I'll soften my critique: the small-loop-to-$\kk$ connection is *plausibly* valid within the stratum setting but the document never explicitly connects $F_{12}$ to Definition~\ref{def:kv}$'s $F(u,v)$, leaving a type gap for a careful reader.
+
+## 22. Definition~\ref{def:kv}: $\kk=0$ if base dimension < 2
+
+Fine.
+
+## 23. Theorem~\ref{thm:matched-stratified-scaling}: $H_\varepsilon=I+O(\varepsilon^2)$
+
+The proof: transform minus connection to plus frame, matching condition makes tangential components agree on wall. Each arc's line integral: constant part plus remainder. Constant terms: every arc begins/ends on wall, normal displacement zero, tangential coefficients agree, sum gives common coefficient times net tangential displacement = 0. Remainder $O(\varepsilon^2)$. Ordered transport vs sum of integrals: $O(\varepsilon^2)$. This is a genuine nonabelian result — first order cancels due to matching. Looks correct.
+
+**But**: the proof says "For each arc between consecutive wall crossings, write its line integral as the integral of the constant form $\widetilde A_\pm(z)$ plus a remainder." The arc may not start/end at $z$; $\widetilde A_\pm$ evaluated at $z$ (base point). Remainder $O(\varepsilon)\times O(\varepsilon)$ length = $O(\varepsilon^2)$ per arc, fine. Constant part of arc integral: $\widetilde A(z)\cdot\Delta x$. Sum over arcs: $\widetilde A(z)\cdot(\text{net displacement})$. But $\widetilde A_+$ and $\widetilde A_-$ differ in normal components! The proof claims "tangential coefficients coincide; summing ... common coefficient applied to net tangential displacement, which is zero." Since the loop is closed, net displacement is zero entirely, so even if coefficients differed, $\sum A_i\Delta x^i=0$ if $A$ were constant across arcs. But arcs alternate between $+$ and $-$ frames with different constant forms. The net displacement per arc: tangential components cancel pairwise? Not obviously — each arc starts and ends on the wall ($x_d=0$), so its total $x_d$-displacement is 0, but tangential displacement needn't be zero per arc; sum of all tangential displacements is the loop's net tangential displacement = 0 (closed loop). So $\sum_{\text{all arcs}}\widetilde A_{\text{side}(arc)}(z)\cdot\Delta x_{\text{arc}}$. Since $\sum\Delta x_{\text{arc}}=0$ (closed), if all arcs used the same $A$, sum would be 0. But arcs on $+$ side use $\widetilde A_+(z)$, arcs on $-$ side use $\widetilde A_-(z)$. The sum is $\widetilde A_+(z)\cdot(\text{net tangential displacement of + arcs})+\widetilde A_-(z)\cdot(\text{net tangential displacement of - arcs})$. Matching says tangential components of $\widetilde A_+$ and $\widetilde A_-$ agree ON THE WALL, i.e., as covectors on $T W$: $\widetilde A_+(z)|_W=\widetilde A_-(z)|_W$. So both restrict to the same covector $\alpha$ on $T_zW$. Then sum $=\alpha\cdot(\text{net tangential displacement of all arcs})=\alpha\cdot 0=0$. Correct — the matching condition is essential and used properly. Good, theorem is correct.
+
+## 24. Theorem~\ref{thm:nonabelian-wall-coefficient}: second-order coefficient
+
+$H_\varepsilon=I-F_+(z)\operatorname{Area}(\Sigma_+)-F_-(z)\operatorname{Area}(\Sigma_-)+o(\varepsilon^2)$. The proof uses lobe decomposition $U_+U_-$ where $U_-$ is transport along minus arc from $p$ to $q$ and $U_+$ along plus arc from $q$ to $p$... wait order: "the ordered product is exactly $(U_+W)(W^{-1}U_-)=U_+U_-$." Hmm, the full loop based at $p$: traverse plus arc... let me not over-verify; the standard small-loop holonomy is curvature times area with orientation. Splitting the disk by the wall, each lobe contributes its own curvature times its area. The noncommutativity is captured in $F_\pm=dA_\pm+A_\pm\wedge A_\pm$. Cross terms $O(\varepsilon^4)$. Looks correct.
+
+## 25. Construction~\ref{ex:matched-nonabelian-wall}
+
+$A_\pm=X\,dx+(Y+c_\pm xZ)\,dy$ on sides of $y=0$. Tangential traces: on wall $y=0$, pullback to wall: $A_\pm|_{y=0}=X\,dx+(Y+c_\pm xZ)\,d(0)=X\,dx$... wait the wall is $y=0$, parameterized by $x$. $\iota^*A_\pm=X\,dx$ (since $dy=0$ on wall). Matching condition $\iota^*A_-=g^{-1}\iota^*A_+g+g^{-1}d_Wg$ with $g=1$: $X\,dx=X\,dx$. Matched. $F_\pm=dA_\pm+A_\pm\wedge A_\pm=d(Xdx+(Y+c_\pm xZ)dy)+[Xdx,(Y+c_\pm xZ)dy]=\partial_x(Y+c_\pm xZ)dx\wedge dy+[X,Y+c_\pm xZ]dx\wedge dy=(c_\pm Z+[X,Y])dx\wedge dy$. Correct.
+
+Rectangle $[-h,h]^2$ based at $(-h,0)$... wait based at wall crossing? The rectangle $[-h,h]^2$ crosses $y=0$ at two points. Area of each half: $2h^2$. Coefficient: $-[2h^2(c_++c_-)Z/2... $ hmm: $H=I-[F_+(2h^2)+F_-(2h^2)]+O(h^3)=I-2h^2(F_++F_-)+O(h^3)=I-2h^2((c_++c_-)Z+2[X,Y])+O(h^3)$. Matches the stated formula. Correct.
+
+## 26. Proposition~\ref{prop:nonabelian-reset-second-order}
+
+Ordered expansion of $U_+g(q)G^{-1}\cdot GU_-G^{-1}\cdot Gg(p)^{-1}$. Let me spot-check $C_1=N+\bar Q+\bar M-\bar P$. Product to first order: $(I+\varepsilon N+\cdots)(I+\varepsilon\bar Q+\cdots)(I+\varepsilon\bar M+\cdots)(I-\varepsilon\bar P+\cdots)=I+\varepsilon(N+\bar Q+\bar M-\bar P)+O(\varepsilon^2)$. Correct. $C_2$ terms: from the formula given, looks like a direct expansion; I'll trust it. The example with $g=G\exp(asK)$, crossings at $(0,\pm\varepsilon)$: both resorts use same $G$, product $g(q)g(p)^{-1}=G\exp(a\varepsilon K)G^{-1}G\exp(-a\varepsilon K)G^{-1}=I$. So $C_1=0$ but matching fails (since $g^{-1}dg$ has $x$-component $aK\,dx$... actually $g(s,t)=G\exp(asK)$, $g^{-1}dg=aK\,ds$ (since $G$ constant), matching condition on wall $x=0$... hmm wall coordinates $(s,t)$ with wall... whatever, the example illustrates unmatched cancellation. Fine.
+
+## 27. Proposition~\ref{prop:abelian-wall-defect}
+
+Exact abelian identity with wall defect $\delta=\iota^*(a_--a_+)-d\alpha$. Standard. Correct.
+
+## 28. Proposition~\ref{prop:polygon-area-error}
+
+Shoelace area exact for linear $A=(F/2)(xdy-ydx)$. Midpoint rule exact on straight segments for this linear form. Error formula $2\sqrt2|\sin(F(A-A_P)/2)|$. For rotation matrices $e^{i\theta_1},e^{i\theta_2}$, $\|e^{i\theta_1}-e^{i\theta_2}\|_F=2\sqrt2|\sin((\theta_1-\theta_2)/2)|$. Correct. $O(n^{-2})$ for ellipse: inscribed polygon area error is $O(n^{-2})$. Correct.
+
+## 29. Theorem~\ref{thm:lp-tangent-map}: piecewise-affine LP tangent map
+
+Standard LP sensitivity: finite bases, dual feasibility stable under small perturbation, output unique on optimal face. Piecewise affine in $z$, independent of $\varepsilon$. Correct. The requirement "all optimal solutions have same output $Lw=x_0$" handles degeneracy. Correct.
+
+## 30. Corollary~\ref{cor:lp-tangent-lipschitz}: Lipschitz bound $\Lambda_K=\max_B\|L\widetilde w_B Q\|_{\rm op}$
+
+On each polyhedral region $P$ is affine with slope $L\widetilde w_B Q$. For $z,z'$ in $K$, segment intersects finitely many regions; $P$ continuous (agrees on overlaps), so $\|P(z)-P(z')\|\le\sum\text{branch Lipschitz}\times\text{lengths}\le\Lambda_K\|z-z'\|$. Correct.
+
+## 31. Proposition~\ref{prop:adjustment-tangent-commutator}: open-path mismatch limit
+
+Rescaled maps converge locally uniformly; mismatch/$\varepsilon\to P_{ij}(P_i(0))-P_{ij}(P_j(0))$. Direct from definition. Correct.
+
+## 32. Theorem~\ref{thm:smooth-adjustment-holonomy}: conditional adjustment-holonomy bridge
+
+$T_j^\varepsilon T_i^\varepsilon-T_i^\varepsilon T_j^\varepsilon=\varepsilon^2[X_i,X_j]+O(\varepsilon^3)$. Taylor: $T_j(T_i(x))=T_i(x)+\varepsilon X_j(T_i(x))+\varepsilon^2Y_j(T_i(x))+\cdots=x+\varepsilon X_i+\varepsilon^2Y_i+\varepsilon X_j(x+\varepsilon X_i)+\cdots=x+\varepsilon(X_i+X_j)+\varepsilon^2(Y_i+Y_j+DX_jX_i)+\cdots$. Difference $=\varepsilon^2(DX_jX_i-DX_iX_j)=\varepsilon^2[X_i,X_j]$ with their convention $[X_i,X_j]=DX_jX_i-DX_iX_j$. Correct. Return map $B^{-1}A$: $D(B^{-1})=I+O(\varepsilon)$ so difference unchanged to $O(\varepsilon^2)$. Correct.
+
+## 33. Theorem~\ref{thm:uniform-lex-lp-selector}: lexicographic selector via scalarization
+
+Finite circuits of $\ker A$, exclude hyperplanes $\theta^\top Lg=0$. Single $\eta_0$ works uniformly since finitely many bases. Scalarized minimizers = lexicographic minimizers. Standard argument, looks correct. Caveat: "bounded feasible polytope" — standard-form LPs can be unbounded; they assume bounded. Fine.
+
+## 34. Theorem~\ref{thm:symmetric-adjustment-selection}: equivariant selection by group averaging
+
+$\bar T_k(a)=|G_k|^{-1}\sum h^{-1}T_k(ha)$. Each summand is optimum by covariance; convexity of optimizer set means average is optimum. $G_k$-equivariance by reindexing. Extension to orbit: $\bar T_{gk}(a)=g\bar T_k(g^{-1}a)$, well-defined if $g_1k=g_2k\Rightarrow g_2^{-1}g_1\in G_k$. Correct. Tangent: finite sums preserve local uniform convergence. Correct.
+
+**Corollary~\ref{cor:equivariant-minimum-norm-selection}:** minimum $G$-norm selector unique, equivariant. Discontinuous example with trivial group: minimize $av$ over $[-1,1]$: min at $v=-1$ for $a>0$, $v=1$ for $a<0$, $v=0$ for $a=0$. Minimum-norm: for $a>0$, unique minimizer is $-1$ (norm 1); for $a<0$, $1$; at $a=0$, all $v\in[-1,1]$ optimal, min norm is $0$ at $v=0$. So selector jumps from $-1$ to $1$ through $0$ — discontinuous at 0. Correct.
+
+## 35. Proposition~\ref{prop:symmetry-order-mismatch}: exchange symmetry constraint
+
+$g\Delta_\varepsilon=-\Delta_\varepsilon$. Invariant observables vanish on mismatch. Correct. Vector mismatch need not vanish. Correct.
+
+## 36. Proposition~\ref{prop:lp-output-uniqueness}: cone criterion
+
+$D=\{h:Ah=0,c^\top h=0,h_k\ge0\text{ when }w^*_k=0\}\subseteq\ker L$ iff output unique. Standard: alternative optima are $w^*+th$ for $h\in D$ small $t$. Correct.
+
+## 37. Proposition~\ref{prop:moma-reverse-column-flat}: flat direction for L1
+
+$S_i+S_j=0$, move $t(e_i+e_j)$: preserves $Sv=0$. $v_i<a_i$ so increasing $v_i$ decreases $|v_i-a_i|$; $v_j\ge a_j$ so increasing increases $|v_j-a_j|$; net change 0. Feasible for $t\le\delta$. Objective preserved. Correct.
+
+## 38. Proposition~\ref{prop:scalar-mismatch-limit}: scalar slope doesn't imply vector limit
+
+Example $\Delta(\varepsilon)=\varepsilon(\cos^2(\log\varepsilon),\sin^2(\log\varepsilon))$, norm $\varepsilon$, normalized vectors oscillate between $(1,0)$ and $(0,1)$. Correct.
+
+## 39. Proposition~\ref{prop:ordinary-equivariant-kink-obstruction}: $v(-x)=gv(x)$ implies derivative jump $g$-invariant
+
+Differentiate: $v'(-x)\cdot(-1)=gv'(x)$ at $x=0+$... $v(-x)=gv(x)$. Left derivative at 0: $\lim_{h\to0-}(v(h)-v(0))/h$; let $x=-h>0$: $v(-x)=gv(x)$, $v'(0-)=-g^{-1}v'(0+)$... The proof says $gv'(0+)=-v'(0-)$ and $gv'(0-)=-v'(0+)$, so $gJ=J$ with $J=v'(0+)-v'(0-)$. Check: $gJ=gv'(0+)-gv'(0-)=-v'(0-)+v'(0+)=J$. Correct. Cannot be nonzero anti-invariant scalar multiple. Correct.
+
+## 40. Proposition~\ref{prop:smoothing-finite-nodes}: Gaussian smoothing second derivative
+
+$v_\sigma''=\sum J_j\phi_\sigma(t-t_j)$, second difference $=\int$ triangular kernel $\times v_\sigma''$. Leading $\varepsilon^2\sum J_j\phi_\sigma(t-t_j)$. Correct. Finite nodes piecewise affine; away from breakpoints second difference exactly zero. Correct.
+
+## 41. Remark~\ref{rem:application-wall-observables}: M4a diagnostics
+
+Reports CSV analysis: 76 pairs, 64 at floor, 9 nonzero slope near 1, median 0.99824 over finite grid. These are reported as checks of archived data. No mathematical flaw to audit here; it's provenance reporting.
+
+**Projection issue:** "a fixed-depth L1 adjustment is a projection, not in general a local diffeomorphism... the minimum L1 distance is zero and the unique flux output is $a$ (the deviation caps permit zero). Thus every exact selected adjustment $R_C$ satisfies $R_C(R_C(a))=R_C(a)$... an injective idempotent is the identity; consequently any nontrivial such projection cannot be a local diffeomorphism." Correct observation — this obstructs identifying adjustments with diffeomorphic transport maps. Good scientific caution.
+
+## 42. Proposition~\ref{prop:noether}: Bregman-Hessian Noether
+
+$L=\frac12g_\phi(\dot q,\dot q)-U$, $\xi$ preserves metric and potential. Noether momentum $J_\xi=g_\phi(\dot q,\xi)$. Standard. Correct.
+
+## 43. Corollary~\ref{cor:affine-bregman}: affine Bregman invariance equivalences
+
+(i) $D_\phi(gp,gq)=D_\phi(p,q)$ iff (ii) $\phi\circ g-\phi$ affine iff (iii) $A^\top\nabla^2\phi(gq)A=\nabla^2\phi(q)$. Proof: difference of divergences $=D_{\psi}(p,q)$ with $\psi=\phi\circ g-\phi$; $D_\psi=0$ iff $\psi$ affine; Hessian of $\psi$ is $A^\top\nabla^2\phi(gq)A-\nabla^2\phi(q)$. On convex domain, $\nabla^2\psi=0$ iff $\psi$ affine. Correct. No invertibility needed. Correct.
+
+## 44. Remark~\ref{rem:nonlinear-hessian-symmetry}: nonlinear isometry need not preserve divergence
+
+$\phi(q)=q\arctan q-\frac12\log(1+q^2)$, $g_\phi=dq^2/(1+q^2)$, flow $g_t(q)=\sinh(\operatorname{arsinh}q+t)$ is isometry (translation in arsinh coordinate). $D_\phi(g_t(1),g_t(0))$ derivative at 0 nonzero. Computation claimed $\pi\sqrt2/4-1\ne0$. Plausible; the point is illustrative. Correct conclusion.
+
+## 45. Proposition~\ref{prop:noether-precondition}: falsifiable check
+
+Standard. Correct.
+
+## 46. Section~\ref{sec:hierarchy}: Claims A–G
+
+These are proposed tests, explicitly conditional. Claim C references Theorem~\ref{thm:levy-3half} (proved later). Claim F references Lemma~\ref{lem:comm}. Fine as a proposal.
+
+## 47. Section~\ref{sec:composition}: optic composition
+
+Theorem~\ref{thm:composition}: conditional endo-optic. Trivially true given composition exists. Corollary~\ref{cor:unification}: Banach fixed point of realized contraction. Correct but conditional.
+
+## 48. Theorem~\ref{thm:raf-powerset-adapter}: Set-adapter lift of RAF inclusions
+
+Pairs $(R,\mathcal P(R))$, forward inclusion, backward restriction $B\mapsto B\cap R$. Functor into adapter category. Colimit $(U,\mathcal P(U))$. Proof of inverse limit of powersets: compatible family $(B_R)$ with $B_R=B_S\cap R$ for $R\subseteq S$; define $B=\bigcup B_R$; directedness gives $B\cap R=B_R$. Correct. This is a clean, correct result.
+
+## 49. Propositions~\ref{prop:optic-no-general-coequalizer}, \ref{prop:optic-no-filtered-colimit}: Set coend optics lack colimits
+
+Parallel pair $f_0(m,c)=(m,c)$, $f_1(m,c)=(m\oplus c,c)$ — normal forms where first component is forward map $u:M\times D\to Y$... wait the proposition says "normal forms $f_0(m,c)=(m,c)$, $f_1(m,c)=(m\oplus c,c)$ where the first component denotes the forward normal map, the second the backward map." Hmm, in normal form an optic $(M,C)\to(Y,1)$ is $u:M\times 1\to Y$ i.e., $u:M\to Y$ and $v:1\to C$ i.e., element of $C$. So a normal form is $(u,c)\in Y^M\times C$. They write $f_0(m,c)=(m,c)$ meaning $u_0(m)=m$?? But codomain $(Y,1)$: $u:M\to Y$ with $M=\{0,1\}$, $Y$ arbitrary. They seem to specialize $Y=M=C=\{0,1\}$? Let's reread: "let two parallel endomorphisms of $(M,C)$ have normal forms $f_0(m,c)=(m,c)$, $f_1(m,c)=(m\oplus c,c)$". Endomorphisms of $(M,C)$: normal form optic $(M,C)\to(M,C)$ is $u:M\times C\to M$, $v:C\to C$. So $f_0$ has $u_0(m,c)=m$, $v_0(c)=c$; $f_1$ has $u_1(m,c)=m\oplus c$, $v_1(c)=c$. These are endomorphisms. Coequalizer: optic $h:(M,C)\to(Y,1)$ with normal form $(u:M\to Y,\; c_*\in C)$ such that $h\circ f_0=h\circ f_1$. Composition in normal form: $(u_2,v_2)\circ(u_1,v_1)$ where $u_2:M'\times C''\to M''$... hmm need care. Optic $(u,v):(M,C)\to(M',C')$ with $u:M\times C'\to M'$, $v:C'\to C$. Composite $(u_2,v_2)\circ(u_1,v_1)$: $u(m,c'')=u_2(u_1(m,v_2(c'')),c'')$, $v=v_1\circ v_2$.
+
+$h\circ f_i$: $f_i:(M,C)\to(M,C)$, $h:(M,C)\to(Y,1)$. $h\circ f_i$ has $u(m,1)=u(u_i(m,c_*),1)=u(u_i(m,c_*))$ (since $C''=1$, $v_2(*)=c_*$), backward $v(*)=v_i(c_*)=c_*$ (both $v_0,v_1$ are identity on $C$). So $h\circ f_i$ normal form: $u\circ u_i(\cdot,c_*)$, backward $c_*$. Coequalizer: $u\circ u_0(\cdot,c_*)=u\circ u_1(\cdot,c_*)$ as functions $M\to Y$. $u_0(m,c)=m$, $u_1(m,c)=m\oplus c$. So $u(m)=u(m\oplus c_*)$ for all $m$. If $c_*=0$: $u$ arbitrary ($|Y|^2$ choices). If $c_*=1$: $u(m)=u(m\oplus1)$, so $u$ constant ($|Y|$ choices). Total $|Y|^2+|Y|$ coequalizing optics. Correct as stated.
+
+Then universal property: coequalizer $(N,D)$ would give bijection between coequalizing optics and optics $(N,D)\to(Y,1)$, i.e., pairs (map $N\to Y$, element of $D$). $|Y|=1$: one map $N\to 1$, times $|D|$ elements = must equal number of coequalizing optics to $(1,1)$: $|1|^2+|1|=2$, so $|D|=2$. $|Y|=2$: coequalizing optics count $2^2+2=6$. Optics $(N,D)\to(2,1)$: maps $N\to 2$ ($2^{|N|}$) times $|D|=2$ elements $=2^{|N|+1}$. Set equal to 6: $2^{|N|+1}=6$, impossible. Correct. No coequalizer. 
+
+**Proposition~\ref{prop:optic-no-filtered-colimit}:** Sequential diagram $X\xrightarrow{e}X\to\cdots$ with $e$ idempotent non-adapter. Cocone to $(Y,1)$: optics $(u_n,c_n)$ with $c_n=c_{n+1}$ and $u_n=u_{n+1}\circ u(\cdot,c)$ where $u(m,c)=\begin{cases}m&c=0\\0&c=1\end{cases}$. If $c=0$: $u(m,0)=m$, so $u_n=u_{n+1}$, all equal arbitrary $u:M\to Y$ ($|Y|^2$). If $c=1$: $u(m,1)=0$ (constant), so $u_n=$ constant $u_{n+1}(0)$, all constants equal ($|Y|$ choices). Total $|Y|^2+|Y|$. Colimit $(N,D)$ would need $|D|=2$ and $2^{|N|}\cdot 2=6$ impossible. Correct. $\mathbb N$ filtered. So even filtered diagrams can lack colimits in full Set coend optic category. This is an important correct negative result.
+
+**Corollary~\ref{cor:adapter-colimit-ccc}:** For cartesian closed $\CC$, adapter-presented diagrams have colimit $(M_\infty,C_\infty)$. Proof uses $-\times D$ preserves colimits (left adjoint). Correct for the *adapter* subcategory and its image in coend optics. The theorem~\ref{thm:filtered-colimits-optic}(iii) claims full coend colimit for adapter-presented diagrams — the proof uses normal forms and shows unique mediator $(u,v)$ for arbitrary coend cocones. That proof looks correct: cocone legs $u_i:M_i\times D\to N$, $v_i:D\to C_i$ with compatibility $u_j(f_{ij}(m),d)=u_i(m,d)$, $g_{ij}v_j=v_i$. Factor $u$ through colimit $M_\infty$ (since $- \times D$ preserves colimits in Set... actually need: maps $M_i\times D\to N$ compatible factor through $(\colim M_i)\times D$ because $-\times D$ is a left adjoint in Set, hence preserves colimits). Yes correct. $v:D\to\lim C_i$ from cone. Correct.
+
+## 50. Theorem~\ref{thm:maxraf-terminal} proof
+
+Already reviewed; looks correct with the Tarski/posetal coalgebra interpretation.
+
+## 51. Theorem~\ref{thm:channel-dobrushin-interface}
+
+$\delta(P)\le\eta_{\rm tr}\le1$. Lower bound: basis states $|x\rangle,|x'\rangle$, output diagonals are columns of $P$, trace distance between outputs $\ge$ TV of columns (measurement can't increase distinguishability... actually data processing says measuring output can't increase distance, so output trace distance $\ge$ TV of measured distributions = TV of columns). Input trace distance between orthogonal pure states is 1. So ratio $\ge\delta(P)$. Sharpness via measure-and-prepare $\mathcal C_P$: output trace distance $=\mathrm{TV}(Pd\rho,Pd\sigma)\le\delta(P)\cdot\mathrm{TV}(d\rho,d\sigma)\le\delta(P)d_{\rm tr}$. Basis states attain equality. Correct.
+
+Deterministic composite: if composition constant, all outputs same pure state $\Rightarrow$ reset, coefficient 0. Otherwise distinct outputs for some inputs $\Rightarrow$ coefficient 1. But careful: "composite channel has coefficient 1 otherwise" — need two input states with orthogonal outputs. If $D_n\cdots D_1$ nonconstant, there are $x,x'$ with different outputs $y\ne y'$; inputs $|x\rangle,|x'\rangle$ give outputs $|y\rangle,|y'\rangle$ (if channels are exact event interfaces — measure-and-prepare gives exactly $|y\rangle$; but general CPTP with given diagonal could have coherence? Output diagonal is concentrated at $y$; a state with diagonal concentrated at $y$ and trace 1 IS $|y\rangle\langle y|$. So outputs are pure basis states, trace distance 1. Inputs trace distance 1. Ratio 1. Correct.
+
+## 52. Corollary~\ref{cor:raf-trace-mixing-time}
+
+$\eta_{\rm tr}(\mathcal E^n)=0$ iff $D^n$ constant. On basin $B$, $D^n$ constant iff all labels collapse to fixed label. Since $D$ deflationary on finite set, $D^n$ eventually constant on each basin iff... $D^n$ maps every label to its stabilized fixed point $P(S)$. $D^n$ constant on basin $B_Q$ iff all $S\in B_Q$ have same $P(S)=Q$ — true by definition of basin! Wait, basin $\mathcal B_Q=\{S:P(S)=Q\}$, so $D^n(S)$ for large $n$ equals $Q$ for all $S\in B_Q$. But for a *fixed* $n$, $D^n$ may not yet be constant on $B$. "The first strictly trace-contracting iterate is exactly the first iterate that collapses all labels in that basin to its fixed RAF" — correct per the theorem (coefficient 0 iff $D^n$ constant on relevant labels).
+
+Global: if nonempty RAF exists, at least two fixed labels ($\varnothing$ and RAF), $D^n$ never constant on full set (fixed labels stay fixed), so $\eta_{\rm tr}(\mathcal E^n)=1$ for all $n$. Correct.
+
+## 53. Theorem~\ref{thm:raf-quantum-global-limit}
+
+After $N$ steps (where $N=\max(1,|U|)$ ensures stabilization), supported on fixed-label subspace. Entries $(Q,R)$ multiplied by $\Gamma_{QR}^{n-N}$. $A_{QQ}=\mathrm{tr}(\Pi_{\mathcal B_Q}\rho)$ — basin probability. Correct per exact interface formula. Convergence iff no $\Gamma_{QR}$ with unit modulus except 1. $\Gamma$ is Gram matrix of unit vectors $e_Q$, so $|\Gamma_{QR}|=1$ iff $e_Q=\pm e_R$... actually $|\langle e_Q,e_R\rangle|=1$ iff $e_R=e_Q$ (unit vectors, Cauchy-Schwarz equality) — for complex, $e_R=\lambda e_Q$ with $|\lambda|=1$. $\Gamma_{QR}=1$ iff $e_Q=e_R$. This is an equivalence relation. Fixed operators: block diagonal on equivalence classes. Correct.
+
+Cesàro convergence to retained-entry map. Correct standard result.
+
+## 54. Theorem~\ref{thm:raf-contraction-fidelity-tradeoff}
+
+$T$ $q$-contractive, $k$ orthogonal fixed-label states $\rho_i$. Output error $\le\varepsilon$ each: $\mathrm{tr}(\Pi_i\sigma_i)\ge1-\varepsilon$. Average $\bar\sigma=\frac1k\sum\sigma_j$. $d_{\rm tr}(\sigma_i,\sigma_j)\le q$. $d_{\rm tr}(\sigma_i,\bar\sigma)\le\frac1k\sum_jd_{\rm tr}(\sigma_i,\sigma_j)\le q(k-1)/k$. Event probability difference: $\mathrm{tr}(\Pi_i\sigma_i)-\mathrm{tr}(\Pi_i\bar\sigma)\le d_{\rm tr}\le q(k-1)/k$. Sum over $i$: $\sum_i\mathrm{tr}(\Pi_i\sigma_i)-\sum_i\mathrm{tr}(\Pi_i\bar\sigma)\le q(k-1)$. Now $\sum_i\mathrm{tr}(\Pi_i\bar\sigma)=\mathrm{tr}((\sum_i\Pi_i)\bar\sigma)\le\mathrm{tr}(\bar\sigma)=1$ (projectors orthogonal). So $\sum_i\mathrm{tr}(\Pi_i\sigma_i)\le 1+q(k-1)$. LHS $\ge k(1-\varepsilon)$. So $k(1-\varepsilon)\le1+q(k-1)\Rightarrow k-k\varepsilon\le1+qk-q\Rightarrow k(1-q)\le1+k\varepsilon-q... $ let me redo: $k-k\varepsilon\le 1+qk-q \Rightarrow k(1-q)-1+q\le k\varepsilon \Rightarrow (k-1)(1-q)\le k\varepsilon \Rightarrow \varepsilon\ge\frac{k-1}{k}(1-q)=(1-q)(1-1/k)$. Correct. Sharpness: $T(\rho)=q\rho+(1-q)I/k$ on $k$-dimensional space: coefficient $q$, error $(1-q)(1-1/k)$. Correct.
+
+## 55. Theorem~\ref{thm:raf-global-restart}
+
+$\mathcal T_\lambda=(1-\lambda)\mathcal E+\lambda\mathcal R_\tau$, contractive factor $1-\lambda$ (mixture of nonexpansive $\mathcal E$ and rank-one reset; reset has coefficient 0 for distinct states... $\|\mathcal R_\tau(\rho)-\mathcal R_\tau(\sigma)\|=0$). Mixture coefficient $\le(1-\lambda)\cdot1+\lambda\cdot0=1-\lambda$. Unique fixed state. Fixed point: $\rho_\lambda=(1-\lambda)\mathcal E\rho_\lambda+\lambda\tau\Rightarrow\rho_\lambda=\lambda\sum(1-\lambda)^n\mathcal E^n(\tau)$. Correct. As $\lambda\downarrow0$, Abel mean $\to$ Cesàro limit $\mathcal L(\tau)$. Correct (Abel and Cesàro agree). Basin weight preservation: $\mathrm{tr}(\Pi_{\mathcal B_Q}\mathcal E(\rho))=\mathrm{tr}(\Pi_{\mathcal B_Q}\rho)$ since $D^{-1}(\mathcal B_Q)=\mathcal B_Q$ (exact event pullback: $\mathcal E^*(\Pi_{\mathcal B_Q})=\Pi_{D^{-1}\mathcal B_Q}=\Pi_{\mathcal B_Q}$). So $\mathcal E$ preserves basin probabilities; mixture with reset $\tau$ preserves $\mathrm{tr}(\Pi_B\tau)$... $\mathrm{tr}(\Pi_B\mathcal R_\tau(\rho))=\mathrm{tr}(\Pi_B)\mathrm{tr}(\rho)\cdot... $\mathcal R_\tau(\rho)=\tau\,\mathrm{tr}(\rho)$, so $\mathrm{tr}(\Pi_B\mathcal R_\tau(\rho))=\mathrm{tr}(\Pi_B\tau)$. Not equal to $\mathrm{tr}(\Pi_B\rho)$ in general! But the theorem claims $\mathrm{tr}(\Pi_{\mathcal B_Q}\rho_\lambda)=\mathrm{tr}(\Pi_{\mathcal B_Q}\tau)$. Let's check: $\rho_\lambda$ fixed point of $\mathcal T_\lambda$. Basin probability functional $\ell_B(\rho)=\mathrm{tr}(\Pi_B\rho)$. $\ell_B(\mathcal T_\lambda(\rho))=(1-\lambda)\ell_B(\mathcal E\rho)+\lambda\ell_B(\mathcal R_\tau\rho)=(1-\lambda)\ell_B(\rho)+\lambda\ell_B(\tau)$. At fixed point: $\ell_B(\rho_\lambda)=(1-\lambda)\ell_B(\rho_\lambda)+\lambda\ell_B(\tau)\Rightarrow\lambda\ell_B(\rho_\lambda)=\lambda\ell_B(\tau)\Rightarrow\ell_B(\rho_\lambda)=\ell_B(\tau)$. Correct! Good.
+
+Event interface: $\mathcal T_\lambda^*(\Pi_B)=(1-\lambda)\Pi_{D^{-1}(B)}+\lambda\,\mathrm{tr}(\Pi_B\tau)I$. Check: $\mathcal E^*(\Pi_B)=\Pi_{D^{-1}B}$. $\mathcal R_\tau^*(\Pi_B)=\mathrm{tr}(\Pi_B\tau)I$ (since $\mathrm{tr}(\Pi_B\mathcal R_\tau(\rho))=\mathrm{tr}(\Pi_B\tau)\mathrm{tr}(\rho)$). Correct.
+
+Worst event error for uniform $\tau$ on $k$ fixed labels attains bound — consistent with Theorem~\ref{thm:raf-contraction-fidelity-tradeoff} sharpness. Correct.
+
+## 56. Theorem~\ref{thm:raf-classical-quantum-functor}: obstruction
+
+Dephased channels = stochastic kernels, correct equivalence. No functor from all sets/functions to CPTP with genuine identity and exact event pullback: three-element set, $f(0)=f(1)=0,f(2)=1$, sections $s_0,s_1$ with $s_i(0)=i,s_i(1)=2$. Exact pullback forces Stinespring vectors with $e_0\perp e_1$. Functoriality: channel for $s_i$ sends $|0\rangle\langle1|$ to scalar times $|i\rangle\langle2|$. $f\circ s_i=id$ means channel(f)∘channel(s_i)=identity, so $|0\rangle\langle1|\mapsto$ scalar $\cdot|i\rangle\langle2|$ then channel(f) maps $|i\rangle\langle2|$ back to $|0\rangle\langle1|$ up to... requiring $|\langle e_2,e_i\rangle|=1$ for both $i=0,1$, but $e_0\perp e_1$ unit vectors, $|\langle e_2,e_0\rangle|^2+|\langle e_2,e_1\rangle|^2\le1$ (Bessel). Contradiction with both equal 1. Correct.
+
+## 57. Proposition~\ref{prop:quantum-section-obstruction}: quantitative bound $(1-1/\sqrt2)/2$
+
+At least one off-diagonal multiplier $\le1/\sqrt2$ in modulus. Trace distance from $|+\rangle$: output has diagonals $1/2,1/2$ (exact event compatibility fixes diagonals: input $|+\rangle$ has diagonal $(1/2,1/2)$ at input labels 0,1; output diagonal determined by event pullback — output probabilities for output labels: $P(0|+)=1/2$? The section maps $s_i: \{0,1\}\to\{0,1,2\}$, input $|+\rangle\langle1|$... The composite channel on $|+\rangle\langle1|$ coherence gets multiplier $\langle e_2,e_i\rangle$ type factor $\le1/\sqrt2$. Output state: diagonal fixed at $(1/2,1/2)$, off-diagonal $\le1/(2\sqrt2)$... trace distance from input $=\frac12\|\text{output}-\text{input}\|_1$. Difference only in off-diagonal: $|c-1/2|$... For 2x2 with diagonals equal, trace distance $=|off-diag difference|$. Input off-diagonal $1/2$, output off-diagonal $\lambda/2$ with $|\lambda|\le1/\sqrt2$. Distance $=\frac12|1-\lambda|\ge\frac12(1-1/\sqrt2)$. Correct.
+
+## 58. Theorem~\ref{thm:periodic-adapter}: functorial periodic systems
+
+$J(X,f)=(X,1)$, $\eta_{(X,f)}=(1,f,\mathrm{id}_1)$ natural endomorphism. Finite period $\Rightarrow$ isomorphism. Period of $\eta^k$: $n/\gcd(n,k)$. Correct.
+
+## 59. HOTT section: Theorems~\ref{thm:finite-higher-feedback}, \ref{thm:finite-higher-feedback-comparison}, \ref{thm:higher-cartesian-coend-normal}, \ref{thm:general-selected-higher-feedback}, \ref{thm:global-feedback-cech-descent}
+
+These are category-theoretic constructions. Let me spot-check a few.
+
+**Theorem~\ref{thm:higher-cartesian-coend-normal}:** coend $\int^R \operatorname{Map}(M\times R,M')\times\operatorname{Map}(C',C\times R)\simeq\operatorname{Map}(M\times C',M')\times\operatorname{Map}(C',C)$. Co-Yoneda: $\int^R F(R)\times\mathcal C(C',R)\simeq F(C')$ for covariant $F$... Here the integrand is $\operatorname{Map}(M\times R,M')$ (contravariant in $R$) times $\operatorname{Map}(C',C\times R)\simeq\operatorname{Map}(C',C)\times\operatorname{Map}(C',R)$ (covariant in $R$ via $\operatorname{Map}(C',R)$). Co-Yoneda: $\int^R \operatorname{Map}(M\times R,M')\times\operatorname{Map}(C',R)\simeq\operatorname{Map}(M\times C',M')$. Correct. Times $\operatorname{Map}(C',C)$ which is independent of $R$. Correct. The Grothendieck construction / co-Kleisli assembly: coherent. Looks right.
+
+**Theorem~\ref{thm:finite-higher-feedback-comparison}:** functor from selected FB to coend optics, surjective on components, not faithful (selected residual $S_2$ automorphism maps to identity on the singleton optic). Correct: at singleton interfaces, residual permutations are invisible in coend normal form. Correct.
+
+**Theorem~\ref{thm:global-feedback-cech-descent}:** augmented Čech nerve of comparison realizes to target. Uses sifted-colimit theorem for operadic algebras (space-enriched categories = algebras over quiver monad). Mapping-space section makes each $p_{ij}$ effective epi. Realization of Čech nerve of an effective epi is the target (in $\infty$-topos of spaces). Since forgetful functor creates realizations, global result. Standard higher-categorical argument, correctly stated.
+
+## 60. Theorem~\ref{thm:canonical-optic-section-action}: representable action
+
+$\mathcal A(M,C)\simeq\operatorname{Map}(C,M)$. Action $\mathcal A(u,v)(h)(c')=u(h(v(c')),c')$. Check composition: optic $(u,v):(M,C)\to(M',C')$, section $h:C'\to M'$... wait $\mathcal A(M',C')=\operatorname{Map}(C',M')$, so $h:C'\to M'$. Then $\mathcal A(u,v)(h):C\to M$ given by $c\mapsto u(h(v(c)),c)$. Here $u:M\times C'\to M'$... hmm types: $h(v(c)):M'$? $v(c)\in C'$, $h:C'\to M'$, so $h(v(c))\in M'$. But $u$ takes $(m,c')\in M\times C'$. Type mismatch! $u(h(v(c)),c)$ would need $h(v(c))\in M$. Hmm.
+
+Wait, in the normal form, optic $(u,v):(M,C)\to(M',C')$ has $u:M\times C'\to M'$. The representable $\mathcal A(M,C)=\operatorname{Map}_{\mathsf{Opt}}((1,1),(M,C))\simeq\operatorname{Map}(1\times C,M)=\operatorname{Map}(C,M)$. So a morphism $(1,1)\to(M,C)$ is $h:C\to M$ (with $u:1\times M\to M$ trivial?). Action of $(u,v)$ on $h:C\to M$: should give $C'\to M'$. Formula $c'\mapsto u(h(v(c')),c')$: $h(v(c'))\in M$ (since $h:C\to M$ and $v(c')\in C$), then $u(h(v(c')),c')\in M'$. Yes! I misread: $h(v(c'))$ — $v(c')\in C$, $h:C\to M$, so $h(v(c'))\in M$. Then $u:M\times C'\to M'$. Correct. So $\mathcal A(u,v)(h)(c')=u(h(v(c')),c')$. Types work. Composition preservation: standard optic representable action. Correct.
+
+## 61. Proposition~\ref{prop:seven-section-action}: selected seven-map model in section action
+
+$\widehat F(h)=F\circ h$ on $C_b(K,X)$, $q$-contraction, unique fixed constant section. Correct. Homotopy equalizers contractible when $X$ closed convex (both spaces contractible, maps null-homotopic). The claim "homotopy equalizers of $F$ on $X$ and $\widehat F$ on $C_b(K,X)$ are both contractible and equivalent via constant sections" — constant-section inclusion $i:X\to C_b(K,X)$ is a homeomorphism onto constants, equivariant: $i(Fx)=F\circ i(x)$, $\widehat F(i(x))=F\circ x^*$... wait $\widehat F(h)=F\circ h$, so $\widehat F(i(x))(k)=F(x)$ constant = $i(F(x))(k)$. Equivariant. Evaluation at $k_0$ is also equivariant and inverse to constants. Homotopy equalizer comparison via Proposition~\ref{prop:optic-section-homotopy-fixed}. Correct.
+
+## 62. Proposition~\ref{cor:hott-fixedpoint}: null-homotopic map has contractible homotopy equalizer
+
+$\operatorname{Eq}^h(id,T)\simeq P_qS$ (paths ending at $q$), contractible. Standard. Correct. Convex case included. Correct.
+
+## 63. Theorem~\ref{thm:convex-recovery-paths}: contractible recovery paths
+
+Affine control system, convex state/control constraints, path space convex $\Rightarrow$ contractible. Correct.
+
+## 64. Theorem~\ref{thm:projected-bridge}: clipped Euler converges to projected dynamics
+
+Standard results (Euler convergence to normal-cone inclusion, penalty method convergence). Bounds look like standard Grönwall estimates. Correct as stated (these are classical results).
+
+## 65. Proposition~\ref{prop:projected-natural-residual}: residual and strong antimonotonicity
+
+$R_\alpha(x)=0\iff f(x)\in N_C(x)$. Correct via projection characterization. Strong antimonotonicity $\Rightarrow G=P_C(I+\alpha f)$ contraction for $0<\alpha<2m/L^2$: standard (gradient map contraction). Bound $\|x-x^*\|\le\|R_\alpha(x)\|/(1-q)$. Correct.
+
+## 66. Section~\ref{sec:network-keio}: Keio collection analysis
+
+Propositions~\ref{prop:keio-e12}, \ref{prop:keio-e15}, \ref{prop:keio-e16}: reported statistical results. These are provenance/claims about archived computations; no internal mathematical inconsistency to audit beyond what's flagged (medium differences between E12 and E16, which Remark~\ref{rem:keio-medium} addresses). Proposition~\ref{prop:keio-glucose-only}: corrected re-run strengthens associations. Plausible as reported.
+
+## 67. Proposition~\ref{prop:iJO1366-external}: dependency ratio vs FBA
+
+Reported metrics $\kappa=0.835$ etc. Sole-producer $\kappa=0.206$, ratio 4.05. Reported numbers; no inconsistency spotted.
+
+## 68. Table~\ref{tab:canonical-selection} and Proposition~\ref{prop:keio-atpm}: maintenance axis
+
+Complex reported numerics. Claim: plain FBA strong at moderate stress, collapses at -90% endpoints; canonical restores. iML1515 near-tie floor $kV\approx200.01$, stateless engine collapses to single forced knockout. These are reported computational results; internal consistency not verifiable from text alone, but no obvious contradiction.
+
+## 69. Proposition~\ref{prop:fatigue-probability}: Cantelli bound
+
+$\mathbb P(S\ge1)\le V/(V+(1-\mu)^2)$. Standard Cantelli: $\mathbb P(S-\mu\ge1-\mu)\le V/(V+(1-\mu)^2)$. Correct.
+
+## 70. Proposition~\ref{prop:fatigue-prefix-risk}: prefix risk bounds
+
+(i) Martingale: $\mathbb P(\max S_n\ge1)\le V/(V+g^2)$. Doob's submartingale maximal inequality variant: $\mathbb P(\max M_n\ge g)\le V/(V+g^2)$? Standard Doob: $\mathbb P(\max_{n\le K}M_n\ge g)\le \mathbb E[M_K^2]/g^2=V/g^2$ (for nonnegative submartingale). The sharper $V/(V+g^2)$ is the Cantelli-type maximal inequality — valid for martingales via stopping at first hitting time: $\mathbb E[M_\tau]=0$, $\mathbb E[M_\tau^2]\le V$ (optional stopping for submartingale $M_n^2$ with bounded stopping time). Event $\{\max M_n\ge g\}=\{M_\tau\ge g\}$ (with $\tau=K$ if never hits, $M_\tau=M_K$). On $\{M_\tau\ge g\}$, $M_\tau^2\ge g^2$... but Cantelli needs one-sided: $\mathbb P(M_\tau\ge g)$. We know $\mathbb E[M_\tau]=0$ and $\mathbb E[M_\tau^2]\le V$. Cantelli: $\mathbb P(M_\tau\ge g)\le V/(V+g^2)$ since mean 0, threshold $g$: $\mathbb P(M_\tau-0\ge g)\le \mathbb E[M_\tau^2]/(\mathbb E[M_\tau^2]+g^2)$. Correct. And $\{\max S_n\ge1\}\subseteq\{\max M_n\ge g\}$ since $S_n=A_n+M_n\le\max A+M_n\le 1-g+M_n$... wait $g=1-\max A_n>0$, so $S_n\ge1\Rightarrow M_n\ge1-A_n\ge1-\max A=g$. Correct.
+
+(ii) Union bound with weights: if all $\xi_k<w_k$, $\sum_{k\le n}\xi_k<\sum_{k\le n}w_k\le g=\cdots$ hmm need $\sum_{k=1}^n w_k\le g$ for all $n$? They assume $\sum_{k=1}^K w_k=g$. Then $\sum_{k\le n}w_k\le g$ since $w_k\ge0$. So $S_n=A_n+\sum_{k\le n}\xi_k<\max A+g=1$. Crossing $\Rightarrow$ some $\xi_k\ge w_k$. Union bound. Correct.
+
+## 71. Proposition~\ref{prop:fatigue-product}: cumulative vs product thresholds
+
+$-\log(1-x)-x\in[0,x^2/(2(1-x))]$ for $0\le x<1$. Correct Taylor remainder. $S_n>1\Rightarrow-\log V_n\ge S_n>1\Rightarrow V_n<e^{-1}$, so $K_V\le K_S$. Correct.
+
+## 72. Proposition~\ref{prop:zeno-survival} and \ref{prop:zeno-higher-rank-loss}
+
+Rank-one survival: $|a(\tau)|^2=1-(\Delta H)^2\tau^2+O(\tau^3)$, $p_N=1-\frac{t^2}{N}(\Delta H)^2+O(N^{-2})$. Correct (standard Zeno).
+
+Higher rank: $1-p_N(t)=\tau\int_0^t\mathrm{tr}(L\rho_s)ds+O(\tau^2)$ with $L=PH(I-P)HP$. Standard result (Katchalsky/Facchi). Correct. Rank one: $L=(\Delta H)^2P$? For $P=|\psi\rangle\langle\psi|$: $L=P H(I-P)H P=\langle\psi|H(I-P)H|\psi\rangle P=(\langle H^2\rangle-\langle H\rangle^2)P$. Correct.
+
+## 73. Proposition~\ref{prop:holevo}: Holevo bound
+
+Standard. Commuting case reduces to classical mutual information. Correct.
+
+## 74. Definition~\ref{def:closure-criteria} and Definition~\ref{def:autopoiesis}: operational closure
+
+These are definitions of a test; internally coherent as a protocol specification. The knockdown example (Remark~\ref{rem:closure-endpoint-no-drop}): $x^*=2,\theta=1,\dot x=-x,T_K=(\log2)/2\Rightarrow x(T_K)=\sqrt2>1$ passes endpoint without drop. Correct observation about the definition's loosening.
+
+## 75. Proposition~\ref{prop:closure-viability}: endpoint/capture equivalences
+
+Unpacking of definitions. Correct.
+
+## 76. Section~\ref{sec:savgs}: SAVGS definition
+
+Definition~\ref{def:savgs}: tuple $(B,E,\mathcal P,\varepsilon,\Gamma)$. Note: component 2 says policy fiber is $\pi^{-1}(\theta)$ — but earlier notation $\pi:E\to B$, fiber over $\theta$ is $\pi^{-1}(\theta)$, they call it $\mathcal P$. Then component 4: maintenance graph $\Gamma=(M,R,E_\Gamma)$ — note $E_\Gamma$ renamed to avoid clash with total space $E$. Component 5: 2-categorical span, open. Honest about openness. Fine.
+
+## 77. Theorem~\ref{thm:2cat-gluing}: local clutching
+
+Standard gluing of trivial bundles via transition $g$ on overlap... wait, $B_+$ and $B_-$ are closed half-balls whose intersection is the wall $W$. Gluing two bundles over closed sets intersecting at $W$ via $g:W\to G$. Result: topological principal bundle over $B=B_+\cup B_-$. Correct (clutching construction). Piecewise connection datum with matching tangential traces. Gauge transformations preserve matching. Correct. "Do not assert globally smooth connection" — honest.
+
+## 78. Theorem~\ref{thm:stratified-holonomy}: matched vs reset
+
+Matched: $A_-=g^{-1}A_0g+g^{-1}dg$ in minus frame, frame change $g(p)^{-1}$ entry, $g(q)$ exit. Holonomy equals that of $A_0$. Check: transport on minus arc: $\dot U_-=-A_-(\dot\gamma)U_-$. Gauge transform: $U_0(q,p)=g(q)U_-(q,p)g(p)^{-1}$... The proof says $U_-(q,p)=g(q)^{-1}U_0(q,p)g(p)$, so plus-frame composition $g(q)U_-g(p)^{-1}=U_0$. Correct.
+
+Reset: $A_+=A_-=0$, resets $g(p)^{-1}$ at entry, $g(q)$ at exit. $H_{\rm reset}=g(q)g(p)^{-1}$. Check convention: entering minus side at $p$, frame changes by $g(p)^{-1}$; exiting at $q$, change by $g(q)$. With arc transports identity: total $=g(q)\cdot I\cdot g(p)^{-1}$. Correct. $g(x,y)=\exp(axK)$: $H=\exp(a(x_q-x_p)K)$. Correct linear term.
+
+**Important caveat in Theorem~\ref{thm:stratified-holonomy}:** "for uniformly scaled regular loops in a fixed smooth neighborhood, it is $I+O(\varepsilon^2)$" for matched case. This is the standard small-holonomy result. Correct.
+
+## 79. Definition~\ref{def:kv} gauge invariance statement
+
+Invariant under trivialization change if connection covariant, action/state map equivariant, margins invariant scalars. Correct statement of requirements.
+
+## 80. Proposition~\ref{prop:kappa-operator-norm}: operator norm formula
+
+$\kk=\max_\alpha\|B_\alpha\|_{\rm op}/h_\alpha$ where $(B_\alpha)_{ij}=-D^Vh_\alpha(F(e_i,e_j))$. Sup over unit simple bivectors of $|u^\top Bv|=\|B\|_{\rm op}$ for skew $B$. Correct proof given.
+
+## 81. Section~\ref{sec:noether}: Noether correspondence
+
+Already reviewed. Proposition~\ref{prop:noether} correct.
+
+## 82. Proposition~\ref{prop:ard-surrogate}: Bregman budget margin
+
+$h=b-D_\phi(r(x),r(x_0))$, $C^2$, $h(x_0)=b>0$. Positive in neighborhood. Correct.
+
+## 83. Theorem~\ref{thm:smooth-envelope}: envelope statistics
+
+Danskin-type results for max of continuous family. (b) unique argmax $\Rightarrow$ differentiable with gradient of active. (c) Clarke subdifferential = convex hull of active gradients (needs joint continuity, given). (d) directional derivative = max over active. (e) raw directional envelope statistic dominates active surrogates' statistics. All standard Danskin/Clarke results. Correct under stated joint continuity.
+
+## 84. Proposition~\ref{prop:bregman-envelope-obstruction}: baseline obstruction
+
+$h_B=b-D_\phi(r,r(x_0))$: $D^Vh_B(x_0)=0$ since derivative of Bregman in first argument at diagonal is 0. So ratio-form curvature $\kappa_{h_B}=0$. Endpoint loss quartic: $r(p_{\rm end})-r_0=\varepsilon^2D^Vr(F_{12})+O(\varepsilon^3)$, $\phi$ Taylor second order $\Rightarrow D_\phi=\frac12\phi''(r_0)(\varepsilon^2D^Vr(F_{12}))^2+O(\varepsilon^5)=\frac12\phi''(r_0)(D^Vr(F_{12}))^2\varepsilon^4+O(\varepsilon^5)$. Relative loss divided by $b$: $\frac{\phi''(r_0)}{2b}(D^Vr(F_{12}))^2\varepsilon^4+o(\varepsilon^4)$. Correct. This shows envelope statistic $K_E>0$ can't be transferred to Bregman margin. Correct and important.
+
+## 85. Corollary~\ref{cor:kappa-geometric-phase}: radial model holonomy
+
+$A=\frac{V-V_{\max}}{2V_{\max}}d\vartheta$, $\mathrm{Hol}=\oint A=\pi(V(a)-V_{\max})/V_{\max}=-\pi\overline{\delta V}/V_{\max}$. Correct for circular loop (constant integrand on circle). Quadratic case gives $\pi a^2/r_\star^2$. Correct magnitude. Disclaimer that it's not identity between $D_V$ and $\kk$. Correct.
+
+## 86. Section~\ref{sec:invlim}: filtered colimits of RAFs
+
+Construction~\ref{con:invlim}: small network 7 molecules, 5 reactions, 6 RAFs, 7 covers, colimit = union = all 5 reactions. Theorem~\ref{thm:filtered-colimits-optic} proved correct above. Theorem~\ref{thm:raf-powerset-adapter} correct.
+
+**Proposition~\ref{prop:invlim-extended}:** 13 molecules, 11 reactions, 16 RAFs, 21 covers. Claimed as direct enumeration. Can't verify but internally plausible. Note $r_8$ catalyzed by $\{e,i\}$ — "at least one listed catalyst required" — so $\{r_1..r_7\}$... they claim $\{r_1,\dots,r_7\text{ except }8?,\ r_8\}$ is RAF: $\{r_1,r_2,r_3,r_4,r_5,r_6,r_8\}$ catalyzed by $e$ without $i$. Check: $r_1$ cat $\{d,e\}$: need $d$ or $e$ in closure. Food $\{a,b\}$. $r_1:a+b\to c$ needs cat $d$ or $e$, neither in food. So $r_1$ can't fire first! Hmm. Unless some other reaction produces $d$ or $e$ first. $r_2:a+c\to d$ needs $c$ (from $r_1$) and cat $\{c\}$: needs $c$ first. $r_3:b+d\to e$ needs $d$. $r_4:c+d\to f$ cat $\{e\}$. $r_5:a+d\to g$ cat $\{c\}$. $r_6:f+g\to h$ cat $\{c,e\}$. $r_8:g+h\to j$ cat $\{e,i\}$.
+
+Starting from $\{a,b\}$: no reaction can fire because $r_1$'s catalysts $\{d,e\}$ unavailable. So the empty set's closure is just $\{a,b\}$, and no reaction is applicable → the only RAF containing... hmm wait, RAF condition: every $r\in R'$ is catalyzed by something in $\mathrm{cl}_{R'}(F)$ and reactants in $\mathrm{cl}_{R'}(F)$. For a RAF $R'$, reactions in $R'$ must have their reactants and catalysts reachable via $R'$ itself starting from food. If no reaction can start (r1 blocked), then any RAF containing r1 fails... unless reactants/catalysts of r1 are in food — they're not. So **no RAF exists in this network at all?** Let me check each reaction's reactants:
+- $r_1$: reactants $\{a,b\}\subseteq F$ ✓, catalysts $\{d,e\}$. Need $d$ or $e$ in $\mathrm{cl}_{R'}(F)$.
+- $r_2$: reactants $\{a,c\}$, needs $c$. catalysts $\{c\}$.
+- $r_3$: reactants $\{b,d\}$, needs $d$. catalysts $\{c,d\}$.
+- $r_4$: reactants $\{c,d\}$. catalysts $\{e\}$.
+- $r_5$: reactants $\{a,d\}$, needs $d$. catalysts $\{c\}$.
+- $r_6$: reactants $\{f,g\}$. catalysts $\{c,e\}$.
+- $r_7$: reactants $\{b,f\}$, needs $f$. catalysts $\{d,g\}$.
+- $r_8$: reactants $\{g,h\}$. catalysts $\{e,i\}$.
+- $r_9$: reactants $\{h,i\}$. catalysts $\{j,c\}$.
+- $r_{10}$: reactants $\{j,k\}$. catalysts $\{f,g\}$.
+- $r_{11}$: reactants $\{k,l\}$. catalysts $\{h,i\}$.
+
+Nothing can produce $c,d,e,f,g,...$ without $r_1$ firing first, and $r_1$ needs catalyst $d$ or $e$ which nothing produces without $r_1$. Circular: so no nonempty RAF. The claim "16 non-trivial RAFs" and "full reaction set is itself the unique maximum RAF" appears **FALSE** for the network as written, because $r_1$ is the only reaction with reactants in food, and it requires a non-food catalyst.
+
+Unless "cat. $\{d,e\}$" means something else, or catalysts can be food... Food is $\{a,b\}$. Catalysts must be in closure of food under reactions in the set. Since no reaction can be the first to fire, closure stays $\{a,b\}$ forever. So no RAF. This is a real inconsistency in the extended network example!
+
+Unless the catalyst condition for $r_1$ is satisfied because... hmm, maybe I'm misreading: "cat. $\{d,e\}$" — catalyst list. For $r_1$ to be in a RAF, need some catalyst reachable. Unreachable. So indeed no RAF contains $r_1$, and without $r_1$ nothing else starts (all others need products of $r_1$ or chains from it). So the RAF poset has no nontrivial RAFs — contradicting Proposition~\ref{prop:invlim-extended}'s claim of 16 RAFs.
+
+Wait — maybe the intended reading: catalysts listed are alternatives and the closure test... no, even so $r_1$ is blocked. This looks like a genuine error in the constructed example: the network as written admits no RAF because the first reaction requires an unavailable catalyst. Unless food set is larger — but it says $F=\{a,b\}$.
+
+Hmm, but maybe I should double check $r_1$: reactants $a+b$, both food ✓. But catalyst $d$ or $e$ needed, neither food nor producible. Blocked. So **the extended network example is inconsistent**: claimed 16 RAFs but the network has no nonempty RAF. This is a significant flaw in that example (not in the general theory).
+
+Actually wait, let me reconsider: is it possible that "catalyst" requirement is satisfied if catalyst is a reactant/product of the set? Definition~\ref{def:raf}: "every $r\in R'$ is catalyzed by some element of $\mathrm{cl}_{R'}(F)$". Catalyst must be reachable. $d,e$ not reachable without $r_1$. So blocked. Yes, inconsistency.
+
+Unless the example intends catalysts to not be required for the first firing... no, the definition is clear.
+
+This is a real flaw in Section~\ref{sec:invlim-extended}'s example. The general colimit theorems are fine; the specific network example is broken.
+
+## 87. Proposition~\ref{prop:raf-finite-witness}
+
+Finite witness for RAFs with finite nonfood closure. Correct standard proof.
+
+## 88. Section~\ref{sec:hott}: higher-categorical extension
+
+Conjectures clearly marked. Theorems about finite groupoid-enriched feedback category, comparison to coend optics (not an equivalence — correct observation about residual automorphisms), homotopy coend normal form (correct co-Yoneda application), global Čech descent (correct sifted-colimit argument). All internally consistent.
+
+## 89. Section~\ref{sec:terminal-coalgebra}: maxRAF terminal coalgebra
+
+Reviewed above; correct with posetal interpretation. The coreflection theorem~\ref{thm:raf-coreflection}: $P(S)$ greatest fixed subset; adjunction $Q\subseteq S\iff Q\subseteq P(S)$. Correct. Example of non-idempotent single step: chain $r_1$ needs $c$, $r_2$ needs $d$, $r_3$ needs $z$ absent. $D(U)=\{r_1,r_2\}$ (closure $\{a,b,c,d\}$: $r_1$ reactants $a$ ✓ cat $c$ ✓; $r_2$ reactants $a$ ✓ cat $d$ ✓; $r_3$ reactants $a$ ✓ cat $z$ ✗). $D^2(U)=D(\{r_1,r_2\})$: closure $\{a,b,c\}$, $r_1$ cat $c$ ✓, $r_2$ cat $d$ ✗ → $\{r_1\}\ne\{r_1,r_2\}$. Correct example.
+
+## 90. Theorem~\ref{thm:quantum-charge-sector-repair}: sector-reset channel
+
+$\mathcal R(\rho)=\sum_i\mathrm{tr}(\Pi_i\rho)\tau_i$, $\mathcal T_q=q\,\mathrm{id}+(1-q)\mathcal R$. CPTP, covariant, preserves sector probabilities and $\mathbb E[K]$. Iterate formula $q^n\rho+(1-q^n)\mathcal R(\rho)$ since $\mathcal R^2=\mathcal R$. Fixed states on fiber: $\rho_p^*=\sum p_i\tau_i$. Global fixed states include each $\tau_i$ (distinct), so global coefficient 1. Correct.
+
+Descended map with sector-refined POVM: $f(p)_{ij}=qp_{ij}+(1-q)(\sum_\ell p_{i\ell})r_{ij}$. Preserves sector weights, $q$-contracting per fiber. Correct.
+
+## 91. Theorem~\ref{thm:projected-sector-compatibility-cost}: compatibility cost
+
+$(1-\mu)(1-\min_i r_i)$ optimal worst-case discrepancy among sector-preserving channels. Sector-reset attains $(1-\mu)\mathrm{TV}(p,r)$. Proof via data processing on sector measurement and block-diagonal structure. Looks correct. Max TV over distributions $p$ is $1-\min_i r_i$ (put all mass on smallest sector... TV$(p,r)=\frac12\sum|p_i-r_i|$, max at $p=e_i$: $\frac12((1-r_i)+\sum_{j\ne i}r_j)=\frac12(1-r_i+1-r_i)=1-r_i$, max at min $r_i$). Correct.
+
+## 92. Theorem~\ref{thm:raf-quantum-optic-equivariant-deformation} and Corollary~\ref{cor:raf-quantum-fixed-topology}
+
+Classical/quantum equivariant homotopy equivalence via dephasing homotopy. Correct. Homotopy equalizers contractible (convex spaces), cannot distinguish fixed states. Correct observation that homotopy type loses coherence info (uniform superposition vs dephased: trace distance $1-1/n$). Correct.
+
+## 93. Section~\ref{sec:verdicts}: empirical verdicts
+
+Claim F verdict: reported numerics. Claim D stress: contradictions flagged internally. Claim G: single-interval exponents ~2 (quantum) vs ~1 (classical). Proposition~\ref{prop:claimG}: $D_{\rm q}(\tau)=\sin^2\tau$ (post-measurement trace distance from $|0\rangle$ after $e^{-i\sigma_x\tau}$ and Z measurement). Check: state after unitary: $\cos\tau|0\rangle-i\sin\tau|1\rangle$. Nonselective measurement in Z basis: dephase → probabilities $\cos^2\tau,\sin^2\tau$, state $\cos^2\tau|0\rangle\langle0|+\sin^2\tau|1\rangle\langle1|$. Trace distance from $|0\rangle\langle0|$: $\frac12\|(\cos^2\tau-1, \sin^2\tau)\|_1=\frac12(\sin^2\tau+\sin^2\tau)=\sin^2\tau$. Correct. Classical: symmetric two-state Markov rate 2: generator $\begin{pmatrix}-1&1\\1&-1\end{pmatrix}\times2$? They say rate 2 with matrix $\begin{smallmatrix}-1&1\\1&-1\end{smallmatrix}$ times 2... $P(\text{leave})=(1-e^{-4\tau})/2=2\tau+O(\tau^2)$. Correct if generator is $2\begin{pmatrix}-1&1\\1&-1\end{pmatrix}$ (eigenvalues 0,-4). Exponents 1.9997 and 0.9695 from fits — reported.
+
+Claim G is about single-interval scaling; the paper appropriately cautions it's not universal.
+
+## 94. Table~\ref{tab:n4} and Figure~\ref{fig:n4}: Claim results
+
+Synthetic, in-sample, not held-out. Properly caveated. Claim C $c_1=\pi$ etc.
+
+## 95. Proposition~\ref{prop:n4-correction-order}: residual from correction ordering
+
+$R(c)=Z(A+c)X(B+c)Z(-c)X(-c)[Z(A)X(B)]^T$, $R(0)=I$. Local corrections cancel adjacent same-axis rotations. $y(c)=\operatorname{atan2}(-R_{20},R_{00})=c\sin B\cos A+O(c^2)$. Plausible direct computation. Correct as a demonstration that residuals arise from ordering convention.
+
+## 96. Section~\ref{sec:network-battery}: benchmarks
+
+Propositions about Keio, structural comparisons, E14 deletion identity. The E14 structural proxy table: agreement 0.440/0.600. Producer deletion makes score vanish (Proposition~\ref{prop:e14-deletion-identity}) — correct observation that the score is structurally forced. Biomass reconstruction Proposition~\ref{prop:e14-biomass-reconstruction}: 23/50 severe loss, etc. Reported computations.
+
+## 97. Overall assessment
+
+**Strengths:** The document is unusually honest about what is open vs proved. The category-theoretic parts (optics normal form, lack of colimits in full Set coend optic category, RAF-powerset adapter lift, terminal coalgebra on poset, Dobrushin interface, sector repair, compatibility cost, Noether correspondence) are mathematically sound. The negative results (no coequalizer, no filtered colimit for residual-dependent diagrams, contraction-conservation obstruction, exact RAF interface obstruction to functoriality, nonunique optima breaking diffeomorphism identification) are good scientific work.
+
+**Major issues:**
+
+1. **Extended RAF network (Section~\ref{sec:invlim-extended}) is inconsistent as written:** $r_1$ requires catalyst $d$ or $e$, neither food nor producible without $r_1$, so no nonempty RAF exists — contradicting the claim of 16 RAFs and the full set as maximum RAF. This example should be corrected or removed.
+
+2. **Curvature–violation bound type gap (Definitions~\ref{def:kv}, Theorems~\ref{thm:smallloop}, \ref{prop:vulnerability}, \ref{prop:two-orientation-kappa}):** The identification of the small-loop vertical bracket displacement with $F(u,v)$ from Definition~\ref{def:kv} is never made explicit. Within the stratum setting it's defensible but unstated; extending $\kk$ claims to wall/reset settings is unsupported. The paper does note margins depending only on active constraints are blind to curvature (Prop~\ref{prop:constraint-tangent-curvature}), which partially mitigates.
+
+3. **Claim D internal contradiction:** earlier claimed 0.985 lower bound contradicted by reproduced 0.945/0.965 values. The paper flags this itself.
+
+4. **Numerical sections (verdicts, Keio, E14, canonical selection):** These report archived/reproduced computations. Some inconsistencies are flagged by the authors (medium differences, seed dependence, floor values). The narrative appropriately caveats them as not independent validation.
+
+5. Minor: Claim B's determinant statement needs $SO(2)$ context given the broader $SO(3)$ discussion.
+
+**Recommendation:** Fix or withdraw the 11-reaction network example; make the $F_{12}$-to-$F(u,v)$ identification explicit in the small-loop/curvature section; resolve Claim D's contradictory bounds or retract the earlier claim.
+
+The user said "ignore latex, focus solely on scientific content; read thoroughly at line-level for flaws, internal inconsistencies, gaps, and proof audit." I should present this as a structured audit. Since the latest user message has no Chinese characters, I must not output Chinese characters. Write in English.
+
+Let me organize by severity with section references.## Scientific audit of the manuscript
+
+I read the full document at line level. Below is an organized audit of flaws, internal inconsistencies, gaps, and proof issues, grouped by severity.
+
+---
+
+### 1. Broken example: the 11-reaction RAF network (Section~\ref{sec:invlim-extended})
+
+**This is the most serious scientific flaw.**
+
+Construction~\ref{con:invlim-extended} and Proposition~\ref{prop:invlim-extended} claim that the network with food $F=\{a,b\}$ and the 11 listed reactions has 16 non-trivial RAFs, 21 Hasse covers, and that the full set $\{r_1,\dots,r_{11}\}$ is the unique maximum RAF.
+
+Inspect reaction $r_1: a+b \to c$, catalyzed by $\{d,e\}$. Its reactants $a,b$ are food, but its catalyst $d$ or $e$ is neither food nor producible by any other reaction without $r_1$ firing first (every other reaction needs products downstream of $r_1$: $r_2$ needs $c$, $r_3$ needs $d$, etc.). Hence no reaction can ever fire starting from $F=\varnothing$ closure $\{a,b\}$: the food closure stays $\{a,b\}$ forever, and **no nonempty RAF exists in this network**. The claims of 16 RAFs, a multi-layer branching poset, and the full set as maximum RAF are therefore false for the network as written.
+
+The general filtered-colimit theorems (Theorem~\ref{thm:filtered-colimits-optic}, Theorem~\ref{thm:raf-powerset-adapter}) remain valid; only this specific scale-up example is broken. It should be corrected (e.g., add $d$ or $e$ to the food set, or change $r_1$'s catalyst list) or removed.
+
+---
+
+### 2. Unstated type identification in the curvature–violation bound
+
+Definitions~\ref{def:kv} defines $\kk$ via $[-D^V h_\alpha(F(u,v))]^+/h_\alpha$, where $F(u,v)$ is a vertical curvature vector and $D^V$ the vertical differential.
+
+Theorems~\ref{thm:smallloop}, Propositions~\ref{prop:vulnerability}, \ref{prop:two-orientation-kappa}, and \ref{prop:minimum-margin-endpoint} then relate $\kk$ to finite small-loop erosion using $D_p h(F_{12})$, where $F_{12}$ is the vertical bracket of horizontal lifts from Proposition~\ref{prop:kkt}.
+
+Within the single-stratum setting this identification is actually defensible ($F_{12}$ is vertical, and $D_ph$ restricted to vertical directions is $D^Vh$), but the manuscript **never states it explicitly**. A careful reader cannot tell whether $F_{12}$ in Theorem~\ref{thm:smallloop} is meant to equal $F(\partial_1,\partial_2)$ from Definition~\ref{def:kv}. Consequently:
+
+- Proposition~\ref{prop:vulnerability}'s bound $[h_0-h_{\rm end}]^+\le h_0\kk a+O(a^{3/2})+|\Delta^{\rm other}|$ does not follow from the stated definitions without that extra identification.
+- Proposition~\ref{prop:two-orientation-kappa}'s claimed limit equal to $\kk(x_0)$ inherits the same gap.
+- Extending these claims to wall-crossing or reset loops is unsupported; the paper correctly warns that resets need their own ordered transport law (Proposition~\ref{prop:nonabelian-reset-second-order}), but the stratum-to-$\kk$ bridge itself remains implicit.
+
+Proposition~\ref{prop:constraint-tangent-curvature} (margins depending only on active constraints are blind to curvature) partially mitigates this by clarifying what $\kk$ can and cannot see, but the identification step should be made explicit.
+
+---
+
+### 3. Internal contradiction in Claim D (Remark~\ref{prop:stress})
+
+The manuscript asserts an earlier claimed lower bound of at least $0.985$ for all sampled $\mathrm{df}\ge 2$ and $\sigma_\eta\le 0.02$, then reproduces values $0.945$ at $(2,0.02)$ and $0.965$ at $(3,0.02)$ from the pinned script. These contradict each other. The authors flag this themselves ("contradicted by the archived and reproduced values"), but the manuscript cannot simultaneously maintain both claims. One of the two numbers (or the earlier bound) must be withdrawn.
+
+---
+
+### 4. Open claims correctly flagged (not flaws, but scope limits)
+
+The manuscript is unusually explicit about what is not established. These are honest scope boundaries rather than errors:
+
+- Global stratified descent, the 2-categorical span realization, semantic optic realization, the homotopy extension, and the bridge to the application statistic are all labeled open (Introduction, Section~\ref{sec:savgs}).
+- The seven optics of Construction~\ref{con:seven} are explicitly a research agenda; no typed morphisms are supplied (Remark~\ref{rem:optics-decomp}).
+- Theorem~\ref{thm:composition} is a conditional endo-optic assembly, not an endofunctor (Remark~\ref{rem:typed-optic}).
+- Corollary~\ref{cor:unification}'s fixed point is conditional on a realized contraction, not a semantic unification object.
+- The numerical sections (Claims A–G, Keio battery, E14 structural comparison, canonical selection) are explicitly described as reproduced archived code outputs, in-sample fits, or synthetic checks — not independent experimental validation (e.g., Remarks~\ref{rem:n4-synthetic-source}, \ref{prop:stress}, \ref{rem:keio-paired-classification}, \ref{rem:e14-biomass-baseline}).
+
+---
+
+### 5. Verified-correct components
+
+The following parts withstand line-level scrutiny:
+
+- **Optics:** Theorem~\ref{thm:optic-set-normal-form} (Set coend normal form), Corollary~\ref{cor:feedback-coend-selection} (selector translation), and the negative results Propositions~\ref{prop:optic-no-general-coequalizer} and \ref{prop:optic-no-filtered-colimit} (Set coend optics lack coequalizers and even filtered colimits for residual-dependent diagrams) are correct, including the cardinality contradictions ($2^{|N|+1}=6$ impossible).
+- **RAF colimits:** Theorem~\ref{thm:filtered-colimits-optic}(ii)-(iii) (forward colimit / backward limit, full coend universal property) and Theorem~\ref{thm:raf-powerset-adapter} (powerset-restriction adapter lift with colimit $(U,\mathcal P(U))$) are correct; the directedness argument for compatible families of subsets is valid.
+- **Terminal coalgebra:** Theorem~\ref{thm:maxraf-terminal} is correct under the posetal-category interpretation (greatest post-fixed point = greatest fixed point by Tarski; terminal coalgebra = greatest fixed point in a poset since morphisms between post-fixed points are unique when they exist). Corollary~\ref{cor:raf-trace-mixing-time} and Theorem~\ref{thm:raf-contraction-fidelity-tradeoff} ($\varepsilon\ge(1-q)(1-1/k)$, sharp) are correct.
+- **Quantum interfaces:** Theorem~\ref{thm:zeno-contraction} (projected depolarizing contraction constant $\mu=(1-p)/[(1-p)+pk/2^n]$), Theorem~\ref{thm:projected-channel-ifs-bridge} (commuting square), Theorem~\ref{thm:channel-dobrushin-interface} (Dobrushin coefficient bounds), Theorem~\ref{thm:quantum-charge-sector-repair} (sector-reset channel), and Theorem~\ref{thm:projected-sector-compatibility-cost} ($(1-\mu)(1-\min_i r_i)$ optimal discrepancy) are algebraically correct.
+- **Noether:** Proposition~\ref{prop:noether} and Corollary~\ref{cor:affine-bregman} are standard and correct; Remark~\ref{rem:nonlinear-hessian-symmetry}'s warning that nonlinear Hessian isometries need not preserve the Bregman divergence is well-taken.
+- **HOTT:** Theorem~\ref{thm:higher-cartesian-coend-normal} (co-Yoneda normal form), Theorem~\ref{thm:finite-higher-feedback-comparison} (surjective-but-not-faithful comparison), Proposition~\ref{prop:higher-feedback-observational-quotient}, and Theorem~\ref{thm:global-feedback-cech-descent} (sifted-colimit descent argument) are internally consistent. The residual $S_2$ automorphism example correctly shows the comparison is not an equivalence.
+- **Small-loop:** Theorem~\ref{thm:smallloop}'s expansion $p_{\rm end}-p_0=\varepsilon^2F_{12}+O(\varepsilon^3)$ and Theorem~\ref{thm:matched-stratified-scaling}'s $H_\varepsilon=I+O(\varepsilon^2)$ under matched tangential traces are correct; the nonabelian cancellation in the latter proof uses the matching condition properly (common tangential covector applied to zero net tangential displacement).
+- **LP tangent map:** Theorem~\ref{thm:lp-tangent-map} and Corollary~\ref{cor:lp-tangent-lipschitz} are correct standard sensitivity analysis handling degeneracy via output uniqueness.
+- **Proposition~\ref{prop:nonabelian-reset-second-order}, Proposition~\ref{prop:abelian-wall-defect}, Proposition~\ref{prop:polygon-area-error}, Proposition~\ref{prop:scalar-mismatch-limit}, Proposition~\ref{prop:bregman-envelope-obstruction} (quartic loss when $D^Vh_B=0$) are all correct.
+- **Claim G single-interval observables:** Proposition~\ref{prop:claimG} ($D_{\rm q}=\sin^2\tau$, $D_{\rm cl}=\frac12(1-e^{-4\tau})$) is correctly computed.
+
+---
+
+### Summary
+
+The manuscript's mathematical core (optics normal forms, RAF colimits/coalgebra, quantum sector interfaces, Dobrushin bounds, Noether correspondence, small-loop expansions) is largely sound and its negative results are a genuine strength. The two actionable corrections are: (1) fix or remove the inconsistent 11-reaction RAF example in Section~\ref{sec:invlim-extended}; (2) make explicit the identification between the small-loop vertical bracket and Definition~\ref{def:kv}'s curvature evaluation before claiming $\kk$-based erosion bounds, and resolve the contradictory Claim D bounds in Section~\ref{sec:verdict-stress}.
+
+

@@ -1,0 +1,804 @@
+## Overall scientific assessment
+
+The manuscript contains several mathematically valuable local results, especially:
+
+- the distinction between matched wall transitions and physical resets;
+- the local small-loop expansion for an Ehresmann connection;
+- the Fisher-minimal constrained lift;
+- the distinction between endpoint and pathwise viability;
+- the exact Set-level optic normal form;
+- the RAF pruning and fixed-point results;
+- the explicit treatment of solver selection and numerical provenance.
+
+However, the manuscript is not yet a scientifically unified theory. It currently combines at least six largely independent programs:
+
+1. viability and holonomy geometry;
+2. parametric optimization and active-set switching;
+3. RAF/autopoiesis theory;
+4. optics and categorical composition;
+5. quantum/Zeno models;
+6. homotopy-theoretic fixed points and biochemical benchmarking.
+
+The manuscript itself repeatedly acknowledges that the bridges among these programs remain open. That honesty is commendable, but it also means that the broad SAVGS/unification narrative is not supported by the established results. The strongest publishable contribution is a substantially narrower paper on **local transport, walls, constrained Fisher lifts, and viability-margin response**. The RAF, optic, quantum, higher-categorical, and network-audit material should be separated into companion papers or technical appendices.
+
+The central scientific problem is not lack of mathematical detail. It is lack of a single, explicit causal and mathematical chain connecting the objects.
+
+---
+
+# 1. Highest-priority conceptual corrections
+
+## 1.1 Separate the three different connections currently being conflated
+
+The manuscript uses “connection,” “curvature,” and “holonomy” for at least three distinct constructions:
+
+1. **The Levi–Civita connection of the Fisher metric on the simplex.**
+2. **The Ehresmann connection induced by constrained Fisher-minimal policy adjustment.**
+3. **An arbitrary principal \(SO(2)\), \(SO(3)\), or conformal matrix connection used in wall and holonomy examples.**
+
+These are not interchangeable.
+
+For example, the manuscript moves among:
+
+- the Fisher simplex;
+- an \(SO(3)\)-valued frame bundle;
+- a policy fiber declared to be \(SO(3)\);
+- a vector-valued Ehresmann curvature;
+- matrix-valued wall connections.
+
+No theorem constructs an associated-bundle map identifying these objects.
+
+### Required upgrade
+
+Introduce a “connection ledger” near the beginning:
+
+| Connection | Base | Total/fiber space | Horizontal rule | Curvature type | Observable |
+|---|---|---|---|---|---|
+| Fisher Levi–Civita | simplex | tangent/frame bundle | metric compatibility | endomorphism-valued | tangent-frame rotation |
+| constrained policy connection | control base | constraint manifold in policy bundle | minimum vertical correction | vertical-vector-valued | policy endpoint displacement |
+| wall prototype connection | planar control chart | principal \(G\)-bundle | externally specified matrix form | Lie-algebra-valued | matrix holonomy |
+
+Then impose a strict rule:
+
+> Results may be transferred between rows only through an explicitly defined equivariant bundle map or associated-bundle construction.
+
+This single change would eliminate much of the current ambiguity.
+
+---
+
+## 1.2 Correct the simplex/frame-group/policy-fiber conflation
+
+The statement that, at \(n=3\), the “policy simplex” has structure group \(SO(2)\) can be correct only in the sense of its **oriented orthonormal frame bundle**. The simplex itself is not \(SO(2)\) or \(S^1\). Likewise, at \(n=4\), the three-dimensional simplex is not \(SO(3)\).
+
+Several later passages refer to \(SO(3)\) as the “\(n=4\) prototype’s policy fiber.” That is scientifically misleading.
+
+### Replace throughout
+
+- “policy fiber \(SO(3)\)”  
+  with  
+  “oriented tangent-frame structure group \(SO(3)\), in the declared frame-bundle prototype.”
+
+- “the \(n=3\) policy fiber is \(S^1\)”  
+  with either  
+  “a separate circular policy model”  
+  or  
+  “the oriented orthonormal frame group is \(SO(2)\).”
+
+The manuscript may study both simplex policies and group-valued policies, but they must be declared as distinct models.
+
+---
+
+## 1.3 Recast viability as safety unless dynamics are supplied
+
+Much of the manuscript uses “viability” for positivity of a margin or membership in a superlevel set. In viability theory, a viability kernel is defined relative to dynamics, controls, and an invariance/existence condition.
+
+The manuscript correctly notes this limitation in isolated remarks, but the terminology remains inconsistent.
+
+### Required terminology
+
+Use:
+
+- **safe set** or **admissible set** for a margin superlevel set;
+- **viability kernel** only after specifying:
+  - a differential equation or inclusion;
+  - admissible controls;
+  - disturbance class;
+  - tangent-cone or existence assumptions;
+  - the relevant time horizon.
+
+Similarly, “viability-weighted curvature” is mathematically definable, but scientifically it is more accurately a **margin-weighted curvature susceptibility** until a dynamical viability theorem connects it to viable trajectories.
+
+---
+
+## 1.4 The SAVGS definition is internally incomplete
+
+The text says that the SAVGS has five components, including boundary data, but defines a tuple that does not actually contain all five in a well-typed form. The tuple includes a policy manifold symbol and a scalar-looking margin symbol, while the later theory uses a family of margins, a connection, a vertical metric, an action, and boundary transition data.
+
+More importantly, the connection required by the central curvature definition is not part of the SAVGS object.
+
+### Replace the current SAVGS definition with a local object
+
+A scientifically usable local SAVGS should include at least:
+
+- a control manifold \(B\) with a physically calibrated metric;
+- a smooth bundle \(E\to B\);
+- a vertical metric;
+- a specified Ehresmann or principal connection;
+- a finite family of positive safety margins;
+- an explicit policy-to-physical-state map if margins live on physical state;
+- a declared dynamics or inclusion if “viability” is claimed;
+- maintenance-network data;
+- optional wall data consisting of strata, trace maps, and either:
+  - matched frame transitions, or
+  - physical reset maps.
+
+Do not include a “2-categorical span” in the core object until the relevant category and descent data are constructed. Call it a proposed extension.
+
+---
+
+## 1.5 The manuscript lacks an identifiable scientific estimand
+
+The geometric theory defines a local curvature-margin pairing. The application computes flux rerouting, kink measures, order mismatches, and other statistics. No theorem identifies any of them with the geometric quantity.
+
+This is the principal gap.
+
+### Add an explicit estimand section
+
+For each proposed empirical observable, state:
+
+1. What is the base control?
+2. What is the fiber state?
+3. What transport rule maps one control setting to another?
+4. What constitutes the closed comparison loop?
+5. What is the margin?
+6. What is the physical state map?
+7. What is the expected asymptotic expansion?
+8. Which nuisance terms can contribute at order \(O(\varepsilon)\) or \(O(\varepsilon^2)\)?
+9. What experimental operation reverses loop orientation?
+10. Which quantity is gauge invariant?
+
+Until these are answered, application statistics should be described as **candidate proxies**, not operational curvature measurements.
+
+---
+
+# 2. The viability-weighted curvature needs a more precise interpretation
+
+## 2.1 Orientation reversal turns the proposed quantity into an absolute susceptibility
+
+Because the supremum ranges over both orientations of a unit simple bivector, the positive-part definition becomes equivalent to the absolute value of the margin-curvature pairing. This is correctly reflected in the operator-norm proposition, but it changes the scientific interpretation.
+
+The quantity is not inherently “erosion in the performed loop direction.” It is:
+
+> the largest possible fractional magnitude of leading margin response over either orientation.
+
+That is a susceptibility or worst-case local vulnerability.
+
+### Improvement
+
+Define two quantities:
+
+- an **oriented response**
+  \[
+  \chi_\alpha(u,v)=-D^Vh_\alpha(F(u,v))/h_\alpha;
+  \]
+- a **worst-orientation susceptibility**
+  \[
+  \kappa=\sup |\chi_\alpha|.
+  \]
+
+Use the first for actual experimental loops and the second for robust bounds.
+
+---
+
+## 2.2 Dependence on the base metric is scientifically substantive
+
+The normalization “unit base area” depends on the chosen base metric. Rescaling a control coordinate changes the numerical curvature per unit area.
+
+The manuscript treats the base metric as supplied but does not explain how it is calibrated physically.
+
+### Required addition
+
+State explicitly that:
+
+- the numerical value of curvature susceptibility is not invariant under arbitrary rescaling of control variables;
+- the base metric must encode experimental or physical comparability of control changes;
+- candidate choices include:
+  - measurement-noise covariance;
+  - energetic intervention cost;
+  - Fisher information of the environmental control family;
+  - a dimensionless standardized control metric.
+
+All empirical claims require sensitivity analysis across reasonable metric choices.
+
+---
+
+## 2.3 Margin choice is not innocuous
+
+The ratio is invariant under multiplication of a margin by a positive constant, but not under a general monotone transformation of that margin. Replacing \(h\) by \(\varphi(h)\) changes the response by a factor proportional to \(\varphi'(h)h/\varphi(h)\).
+
+Thus two margins with the same safe set can produce different vulnerability values.
+
+### Add a proposition or warning
+
+The manuscript should state:
+
+> Margin-weighted curvature is a property of the chosen numerical margin, not merely of its zero-level safe boundary.
+
+This makes margin calibration part of the model, not a harmless representation choice.
+
+---
+
+## 2.4 Near-boundary divergence must be interpreted carefully
+
+The ratio can diverge as a positive margin approaches zero even if curvature and absolute margin response remain bounded. This may be useful as a warning signal, but it can also amplify noise and model error.
+
+Add:
+
+- an absolute curvature-margin pairing;
+- a relative pairing;
+- a regularized relative form such as division by \(h+h_{\min}\);
+- uncertainty propagation near \(h=0\).
+
+Do not use the relative quantity alone in empirical estimation.
+
+---
+
+# 3. The small-loop theorem needs an identifiability theorem
+
+The local small-loop result is one of the strongest parts of the paper. Its main missing piece is a theorem explaining when curvature can actually be estimated in the presence of auxiliary dynamics, drift, resets, and imperfect loop closure.
+
+The current auxiliary bound allows a term that can dominate the curvature contribution.
+
+## 3.1 Auxiliary drift must be asymptotically smaller than area
+
+For a loop of side \(\varepsilon\), curvature contributes at order \(\varepsilon^2\). If the auxiliary-state change is \(O(\varepsilon)\), or merely bounded independently of \(\varepsilon\), curvature is not identifiable from endpoint margin change.
+
+### Add a result of the following form
+
+Suppose the signed endpoint margin changes under opposite loop orientations satisfy
+
+\[
+\Delta h^\pm(\varepsilon)
+= d_1(\varepsilon)\pm a_\varepsilon D h(F)+r^\pm(\varepsilon),
+\]
+
+where \(d_1\) is orientation-even drift, \(a_\varepsilon\sim c\varepsilon^2\), and \(r^\pm=o(a_\varepsilon)\). Then
+
+\[
+\frac{\Delta h^+-\Delta h^-}{2a_\varepsilon}
+\to D h(F).
+\]
+
+This orientation antisymmetrization is the operational bridge the paper currently lacks.
+
+Also include a closure error term. If the base loop fails to close by \(O(\varepsilon)\), ordinary gradient drift can dominate the curvature signal.
+
+---
+
+## 3.2 Distinguish the scales of pathwise and endpoint effects
+
+Along a loop of side \(\varepsilon\):
+
+- generic pathwise margin variation is \(O(\varepsilon)\);
+- endpoint holonomy response is \(O(\varepsilon^2)\).
+
+This is scientifically crucial. A system can be locally safe at the endpoint while approaching or crossing a boundary during the loop.
+
+The manuscript already proves a separate \(O(\varepsilon)\) pathwise bound, but the conceptual contrast should be elevated into the central theorem statement and introduction.
+
+---
+
+## 3.3 Add an experimental small-loop protocol
+
+A credible protocol should include:
+
+1. fixed starting state;
+2. clockwise and counterclockwise loops;
+3. at least three loop shapes with equal signed area;
+4. multiple scales approaching zero;
+5. direct base-closure measurement;
+6. active-set monitoring;
+7. reset-free and reset-positive controls;
+8. signed endpoint response, not only a norm;
+9. scaling comparison:
+   - matched smooth transport: \(O(\varepsilon^2)\);
+   - generic reset defect: \(O(\varepsilon)\);
+10. a drift control obtained by traversing each edge forward and backward without enclosing area.
+
+This would turn the geometric theory into a falsifiable inference framework.
+
+---
+
+# 4. Wall transitions: strong local theory, but improve the model taxonomy
+
+The matched/reset distinction is one of the manuscript’s best contributions. It should become central rather than being buried among many historical audits.
+
+## 4.1 Correct the statement that switching boundaries necessarily break the connection
+
+The remark saying that the smooth connection “breaks down” at a switching boundary contradicts the introduction and the manuscript’s own local clutching results.
+
+Replace it with:
+
+> An optimizer-derived connection may fail to be smooth or uniquely selected at an active-set switch. A separately specified connection may nevertheless extend smoothly across the same interface.
+
+---
+
+## 4.2 Quadratic scaling is not sufficient evidence of matching
+
+The manuscript correctly provides examples of unmatched resets whose first-order terms cancel. This should be made explicit in the main wall theorem:
+
+- \(O(\varepsilon)\) is evidence against smooth matched transport;
+- \(O(\varepsilon^2)\) does not prove matching;
+- matching requires trace compatibility or an independently verified frame transformation law.
+
+---
+
+## 4.3 Add distributional wall curvature
+
+The abelian wall-defect identity is exact and scientifically useful. A natural extension would treat the interface as carrying a distributional curvature measure:
+
+- smooth curvature in each stratum;
+- a wall-supported defect from tangential mismatch;
+- reset maps as separate jump operators rather than gauge defects.
+
+This would unify the smooth and wall contributions without pretending that physical resets are gauge transformations.
+
+For nonabelian walls, formulate the result using surface ordering or a controlled Magnus expansion, with explicit regularity and shape assumptions.
+
+---
+
+# 5. The Fisher-minimal transport law is coordinate-relative, not intrinsic as presently named
+
+The manuscript acknowledges that minimizing vertical velocity in a product chart depends on the chosen product identification. That is not a minor caveat; it is a defining modeling choice.
+
+## 5.1 Make the background connection primary
+
+The background-relative proposition is the geometrically correct formulation. It should replace the product-chart version as the main definition.
+
+The intrinsic data are:
+
+- a background Ehresmann connection;
+- a vertical Fisher metric;
+- constraints;
+- minimum-norm vertical correction.
+
+Then the product-chart formula becomes a corollary with the zero-vertical background connection.
+
+This eliminates the misleading impression that the Fisher metric alone canonically defines transport.
+
+---
+
+## 5.2 Clarify the null directions of margin response
+
+The result that active-constraint-derived margins are blind to constraint-tangent curvature is important and should be elevated. It reveals an identifiability principle:
+
+> To observe constrained curvature, the margin must vary along residual policy degrees of freedom not annihilated by the active constraints.
+
+This should guide experimental margin selection.
+
+Add a rank condition:
+
+- if active constraints exhaust the policy-fiber dimension, there is no vertical curvature action;
+- if they do not, only covectors with components on the residual tangent space can detect curvature.
+
+---
+
+## 5.3 Address boundary incompleteness and approaching simplex faces
+
+The Fisher metric diverges at the simplex boundary, while finite updates can approach zero policy probabilities. State explicitly:
+
+- whether transport is restricted to compact subsets of the open simplex;
+- whether boundary faces are separate strata;
+- how zero-probability actions are treated;
+- whether the connection is complete;
+- whether finite-time trajectories can reach the boundary.
+
+Without this, global transport and fixed-point claims on policy space remain underdetermined.
+
+---
+
+# 6. The autopoiesis test has a serious construct-validity problem
+
+The operational test currently permits a component to “pass” when its repair pathway is disabled but the target remains above threshold at the knockout endpoint. That does not demonstrate internal regeneration. It can instead indicate:
+
+- the component degrades too slowly;
+- the horizon is too short;
+- the pathway was not necessary;
+- stored reserves masked the intervention;
+- another external or redundant pathway maintained it.
+
+The manuscript itself acknowledges this, but the criterion still calls such a result “causally internal.”
+
+## 6.1 Redesign the intervention logic
+
+A stronger operational test should require:
+
+### Baseline phase
+- verified stationary or recurrent viable regime;
+- positive degradation or turnover;
+- quantified production and degradation fluxes;
+- sham intervention control.
+
+### Knockdown phase
+- targeted suppression of endogenous production;
+- significant target decline relative to sham;
+- effect size and confidence interval, not only threshold crossing;
+- no external replacement;
+- verification that the intervention actually changed the intended flux.
+
+### Downstream phase
+- prespecified downstream predictions;
+- comparison with matched controls;
+- allowance for redundancy and compensatory routes.
+
+### Restoration phase
+- restoration of the endogenous production law;
+- recovery toward the original attractor or distribution;
+- distinction between threshold recovery and return to baseline;
+- external-rescue control to separate internal regeneration from replenishment.
+
+### Repetition phase
+- repeated perturbations to distinguish stored reserve from sustainable regeneration.
+
+The present endpoint-only test should be renamed a **finite-horizon maintenance screen**, not an autopoiesis test.
+
+---
+
+## 6.2 Strong connectivity and positive flux are neither necessary nor sufficient
+
+A strongly connected maintenance graph does not establish operational closure:
+
+- edges can be kinetically inactive;
+- production can be stoichiometrically impossible;
+- energy or mass can be unavailable;
+- catalysts can be diluted;
+- positive flux can rely on externally supplied machinery.
+
+Conversely, hierarchical maintenance architectures need not be strongly connected at the component graph level.
+
+Replace the SCC requirement with a layered condition involving:
+
+- material production;
+- catalytic enablement;
+- turnover;
+- energy coupling;
+- boundary maintenance;
+- feasible kinetics or at least thermodynamically admissible flux;
+- persistence under dilution.
+
+RAF, chemical organization, and autopoiesis should remain distinct notions.
+
+---
+
+## 6.3 Remove contractibility as an autopoiesis criterion
+
+Contractibility of a recovery-path space is not a biologically compelling criterion for autopoiesis. Multiple adaptive pathways can produce a noncontractible path space while increasing robustness. Conversely, a simple externally controlled system can have a contractible recovery-path space.
+
+Keep contractibility as a mathematical property of a specified control model, not as “Phase III autopoiesis.”
+
+---
+
+# 7. The empirical program needs stronger controls against circularity and solver dependence
+
+## 7.1 Separate internal consistency from biological prediction
+
+The strongest AUCs arise when both:
+
+- the score; and
+- the essentiality label
+
+are derived from the same FBA knockout model. This is not independent validation. Large flux changes are expected when the same optimization declares a knockout growth-limiting.
+
+Call these results:
+
+> internal discrimination within the selected optimization model.
+
+The direct Keio comparison is the relevant biological validation and is much weaker. The manuscript should make that the primary empirical result.
+
+---
+
+## 7.2 Use pathway-blocked validation
+
+Random gene splits leak pathway structure: genes from the same operons, complexes, or pathways can appear in both train and test sets.
+
+Use:
+
+- leave-one-pathway-out validation;
+- leave-one-operon-out validation;
+- chromosome-block or functional-module splits;
+- cross-model and cross-medium locked evaluation.
+
+Report:
+
+- PR-AUC;
+- ROC AUC;
+- Brier score;
+- calibration slope/intercept;
+- sensitivity at fixed specificity;
+- uncertainty across blocked splits.
+
+---
+
+## 7.3 Correct Boolean GPR handling before retaining any affected result
+
+Substring-based gene-rule deletion is not scientifically valid. Every result affected by that procedure must be rerun using parsed Boolean GPR evaluation.
+
+A caveat is insufficient because the intervention itself changes.
+
+The same applies to combined knockouts constructed by union of singly disabled reactions rather than evaluation of the joint Boolean rule.
+
+---
+
+## 7.4 A pFBA solution is not necessarily unique
+
+The manuscript recognizes this but still often treats “canonical selection” as resolved by pFBA. Minimizing total absolute flux can have multiple minimizers.
+
+For a unique numerical flux state, use one of:
+
+- a strictly convex secondary objective, such as minimum weighted squared flux;
+- a fully specified lexicographic reaction ordering;
+- a deterministic symbolic perturbation;
+- interval-certified uniqueness of the chosen optimum.
+
+Then rerun sensitivity across at least two scientifically defensible selectors. If the score changes materially, report it as selector-dependent.
+
+---
+
+## 7.5 Flux-distance scores require normalization
+
+Squared raw flux differences are sensitive to:
+
+- reaction units;
+- flux scaling;
+- large internal cycles;
+- arbitrary equivalent pathways;
+- model bounds such as 1000;
+- biomass scale and medium uptake scale.
+
+Consider:
+
+- dimensionless flux normalization;
+- weighting by reaction uncertainty or wild-type scale;
+- quotienting out internal cycle directions;
+- thermodynamic constraints;
+- projection onto identifiable exchange or pathway fluxes;
+- minimum distance between optimal faces rather than distance between selected vertices.
+
+A particularly strong replacement would be:
+
+> the minimum weighted distance between the wild-type and knockout optimal faces.
+
+This is selector-invariant, though computationally more demanding.
+
+---
+
+## 7.6 The clipped H/I/J equilibria are mainly boundary artifacts
+
+The projected equilibria have large raw outward rates balanced by the artificial upper cap. Such points are equilibria of the projected numerical system, not of the biochemical ODE.
+
+They should not be interpreted as biological maintenance states unless the upper cap has a mechanistic meaning.
+
+Required upgrade:
+
+- replace hard clipping with mechanistic saturation, finite resource pools, dilution, and bounded enzyme capacity;
+- verify unconstrained or physically constrained steady states;
+- rerun interventions from those states;
+- include matched sham trajectories;
+- quantify cap sensitivity.
+
+The interval proofs may be mathematically correct for the projected system, but they do not validate the biology.
+
+---
+
+# 8. The Brownian \(3/2\) law is an ansatz-dependent toy result
+
+The \(a^{3/2}\) component follows after imposing \(\sigma^2=\nu a\). The exponent is therefore not independently predicted by stochastic area theory; it is generated by the selected amplitude dependence of the noise.
+
+The manuscript partly acknowledges this, but the falsification hierarchy still presents it too prominently.
+
+### Reframe
+
+State:
+
+> If perturbation variance scales linearly with loop amplitude, then the first-chaos area fluctuation scales as \(a^{3/2}\).
+
+Then require independent estimation of the relation between \(\sigma\) and \(a\). Otherwise fitting a \(3/2\) exponent is not a test of the geometric theory.
+
+Also keep open-path Brownian area separate from closed-loop holonomy. The closure convention changes the variance, as the manuscript itself proves.
+
+---
+
+# 9. The Noether section is mathematically standard and weakly integrated
+
+The Bregman–Hessian Noether proposition is essentially the standard Riemannian mechanical Noether theorem applied to a Hessian metric. This is valid, but its novelty and relation to the rest of the manuscript are overstated.
+
+### Improve by either
+
+- moving it to an appendix as a supporting lemma; or
+- proving a genuine bridge between:
+  - the policy connection;
+  - the adaptive dynamics;
+  - the Hessian metric;
+  - and the conserved quantity.
+
+Also replace “field-theoretic Noether theorem” with “finite-dimensional mechanical Noether theorem.” Completeness of the symmetry vector field is unnecessary for a local conservation law and can be weakened if only local flows are used.
+
+---
+
+# 10. The quantum, Zeno, and higher-categorical material should be separated
+
+The quantum and homotopy sections contain interesting mathematics, but they do not currently advance the central viability-holonomy question. Their inclusion produces a false impression of explanatory unity.
+
+The manuscript itself shows that:
+
+- the projected depolarizing model;
+- the feedback-dependent Zeno model;
+- the seven-map optic;
+- the RAF quantum interface;
+- the charge-sector model;
+
+are different systems.
+
+The mathematically responsible conclusion is not that they “complement” one another, but that no common realization has been constructed.
+
+### Recommended action
+
+Move these into separate papers:
+
+1. **Quantum and categorical fixed-point models for selected feedback systems.**
+2. **RAF pruning, exact event interfaces, and contraction obstructions.**
+3. **Homotopy-coherent cartesian optics and selected feedback comparison.**
+
+In the geometry paper, retain only a short section listing these as possible future interface theories.
+
+---
+
+# 11. Specific line-level scientific corrections
+
+| Current claim or phrase | Problem | Recommended replacement |
+|---|---|---|
+| “The smooth connection breaks down” at a switching boundary | Not generally true | “An optimizer-derived connection may lose smoothness or uniqueness.” |
+| “\(SO(3)\), the \(n=4\) prototype’s policy fiber” | Confuses policy fiber with frame group | “\(SO(3)\), the oriented tangent-frame group in the declared prototype.” |
+| “endogenous reversibility” for conformal scale | Scale transport does not imply reversibility | Use “endogenous scale/precision” only. |
+| “measurement schedule of \(\Phi\)” | A channel does not intrinsically determine a schedule | Define a separate measurement protocol containing channels, times, and projectors. |
+| “unit-curvature prototype” | Curvature normalization is not tied to physical units | State the selected metric, connection, and units. |
+| “experiments appear because refutation is a terminating computation” | Computation tests implementations, not broad theory without identifiability | Replace with a claim-specific computational-validation statement. |
+| “held-out” for in-sample fits | Factually incorrect | Use “in-sample synthetic calibration.” |
+| “non-abelian signature” from one off-diagonal entry | Not order-specific | Use product reversal, group commutator, or baseline-subtracted witness. |
+| “Phase III contractibility” from finite trajectory summaries | Summary agreement does not test contractibility | Rename “finite-sample trajectory similarity screen.” |
+| “causally internal” from threshold pass | Endpoint persistence does not identify causal internality | Use “passes the declared finite-horizon maintenance screen.” |
+| “maximal RAF as terminal coalgebra” | Correct only in the posetal endofunctor setting | Keep “terminal coalgebra of the monotone pruning endofunctor on the reaction-subset poset.” |
+| “Bregman–Hessian Noether correspondence” | Sounds more novel/general than proved | “Noether conservation for a mechanical Lagrangian induced by a Hessian metric.” |
+| “unification object” | No semantic unification is constructed | “fixed point of the selected realized endomap.” |
+| “semantic optic” around named domains | Names do not define morphisms | Call them “proposed interfaces” until typed maps exist. |
+| “viability margin” without dynamics | Overstates viability-theoretic content | Use “safety margin” unless invariance is proved. |
+| “policy loop” in the viability-depth definition | The loop lies in a state manifold, not necessarily policy space | Use “state-space loop” unless a policy-to-state map is supplied. |
+| “max exists” for a smooth function on an arbitrary manifold | Not guaranteed | Assume compactness or replace maximum with a specified finite reference supremum. |
+| strict-feedback unit uses “(co)product projections” | Scientifically/type-theoretically confused | Use the ordinary product unitor/projection only. |
+
+---
+
+# 12. A stronger central theorem the paper should aim for
+
+The manuscript would become substantially more powerful if it proved a single integrated theorem of this form:
+
+## Proposed integrated transport-identifiability theorem
+
+Given:
+
+- a smooth control-policy bundle;
+- a declared background-relative constrained Fisher connection;
+- a smooth policy-to-physical-state map;
+- positive safety margins;
+- a family of opposite-orientation, approximately closed small loops;
+- active-set constancy;
+- auxiliary drift that is orientation-even to leading order;
+- closure and measurement errors smaller than loop area;
+
+then:
+
+1. signed orientation antisymmetrization consistently estimates the margin-curvature pairing;
+2. orientation symmetrization estimates non-geometric drift;
+3. the maximum over margins and tangent planes estimates the local susceptibility;
+4. matched wall crossings preserve quadratic scaling with a side-weighted curvature coefficient;
+5. physical resets contribute a separately identifiable linear or jump term;
+6. a separate \(O(\varepsilon)\) derivative bound certifies pathwise safety.
+
+This theorem would connect the geometry to a real experimental design. It is more valuable than adding further categorical layers.
+
+---
+
+# 13. Recommended manuscript reconstruction
+
+## Paper 1: Local geometry of path-dependent safety
+
+Keep:
+
+- motivation and holonomy caveats;
+- typed safety-weighted curvature;
+- intrinsic background-relative Fisher lift;
+- constraint-tangent curvature;
+- matched versus reset wall theory;
+- small-loop endpoint theorem;
+- orientation-reversal estimator;
+- separate pathwise safety bound;
+- a small number of transparent synthetic examples.
+
+Remove or defer:
+
+- seven-domain optics;
+- quantum/Zeno;
+- RAF colimits and terminal coalgebras;
+- HoTT;
+- most network audits;
+- Noether, unless directly linked.
+
+## Paper 2: Optimization-derived transport and empirical inference
+
+Include:
+
+- parametric LP tangent maps;
+- selector dependence;
+- exact output-uniqueness tests;
+- active-set walls;
+- orientation and closure controls;
+- FBA/MOMA applications;
+- solver-selection sensitivity;
+- external validation.
+
+## Paper 3: RAF, optics, and categorical interfaces
+
+Include:
+
+- Set optic normal form;
+- selected strict-feedback comparison;
+- adapter colimits and counterexamples;
+- RAF pruning/coreflection;
+- exact RAF–quantum event interfaces;
+- contraction versus semantic fidelity.
+
+## Paper 4 or technical monograph
+
+Include:
+
+- higher cartesian optics;
+- homotopy-coend normal forms;
+- fixed-point types;
+- global Čech descent.
+
+---
+
+# 14. Minimum empirical upgrades required before biological claims
+
+1. Re-run all gene knockouts using parsed Boolean GPR logic.
+2. Eliminate substring-based deletion.
+3. Use a unique, preregistered flux selector or optimal-face distance.
+4. Match experimental medium to the external essentiality dataset.
+5. Use pathway-blocked validation.
+6. Report PR-AUC and calibration, not only ROC AUC.
+7. Compare against standard essentiality baselines.
+8. Separate internal FBA labels from external experimental labels.
+9. Quantify model and solver uncertainty.
+10. Replace clipped-cap equilibria with mechanistically bounded dynamics.
+11. Use sham, knockout, restoration, and external-rescue controls.
+12. Require demonstrated target decline and recovery for causal regeneration.
+13. Record complete signed vector responses, not only norms.
+14. Test opposite loop orientations and matched-area shapes.
+15. Estimate whether auxiliary drift is \(o(\varepsilon^2)\); otherwise do not interpret the coefficient as curvature.
+
+---
+
+# Final verdict
+
+The manuscript’s strongest scientific insight is that **order effects, active-set switching, wall transitions, optimizer dependence, and holonomy are distinct phenomena requiring distinct mathematical data**. That insight is rigorous and important.
+
+The paper currently weakens that contribution by trying to unify too many unrelated constructions before the required bridges exist. The best upgrade is therefore not another layer of abstraction. It is a disciplined reduction:
+
+- define one connection;
+- define one state map;
+- define one margin family;
+- define one loop protocol;
+- separate matched transport from reset dynamics;
+- prove identifiability of the curvature coefficient;
+- validate it under controlled orientation-reversed experiments.
+
+Everything else should be explicitly modularized as a separate theory or open interface. This would convert the manuscript from an ambitious compendium into a coherent and falsifiable scientific framework.

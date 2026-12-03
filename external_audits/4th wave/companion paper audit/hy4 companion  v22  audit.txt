@@ -1,0 +1,24 @@
+## Automated checks — clean
+- 393 `\label`s, 486 references: **0 duplicates, 0 undefined refs**
+- Environments balanced; 35 unique citation keys all used
+
+## Findings, by severity
+
+**A. Errors (2, both localized)**
+- **L883–884, Construction 879:** the stated curvature $F_\pm=(c_\pm Z+[X,Y])\,dx\wedge dy$ for $A_\pm=X\,dx+(Y+c_\pm xZ)\,dy$ is wrong — it omits $c_\pm x[X,Z]$, which is generically nonzero for $\mathfrak{so}(3)$ generators. The quoted leading holonomy term survives (the missing piece enters only at $O(h^3)$), but the intermediate identity must be corrected.
+- **L7136–7142, proof of Theorem 7100:** the counterexample to "idempotence alone doesn't ensure intertwining" leaves $D(1)$ undefined and uses "probability" vectors $q_0=(0,0,2)$, $q_1=(0,1,1)$ that don't sum to 1; the stated effect computations don't follow. The theorem itself is correct — the illustration needs repair.
+
+**B. Internal contradiction**
+- **L652–653 (Remark 649)** claims the smooth connection "breaks down in the manner described in §\ref{sec:role}". The Introduction's "The obstruction" (L9–12) explicitly says an active-set switch *does not* remove horizontal subspaces or prevent an independently specified connection from extending. The remark misattributes a claim the Introduction disclaims.
+
+**C. Proof gaps**
+- **L3207, L3218:** corollary/proposition stated with no proof (both trivial via Banach, but the announced "all theorem-level claims labeled by proof status" convention isn't met).
+- Nine numerical propositions (Claim F, RAF enumeration, Keio arms) have no proof and depend on deposited `checks/`/`evidence/` artifacts not included in the companion — the paper is candid about this, but they are unauditable from the file alone.
+
+**D. Editorial**
+- 10 label prefixes don't match environment types (e.g. a conjecture labeled `thm:`, a proposition labeled `cor:`, remarks labeled `prop:`); two environments carry two labels. Cosmetic, references still resolve.
+
+## Verified correct
+Symbolic/numeric recomputation confirmed: the $\so(3)$ commutator norms, the quaternion commutator formula, the explicit coordinate-plane curvature, the $[H_1,H_2]=\tfrac34\partial_y$ Fisher bracket, Brownian variances ($5/4$, $1/4$, chord $2$) and crossovers, the $0.1362$ Lipschitz product, the colimit compatibility equation, the terminal-coalgebra proof, and the Keio/E14 confusion-matrix arithmetic.
+
+**Bottom line:** no flaw invalidates a main theorem's stated conclusion. The document is unusually careful about separating proved local results from conditional/open global ones; the fixes needed are the two localized computations, the framing contradiction, the two missing one-line proofs, and label cleanup.
