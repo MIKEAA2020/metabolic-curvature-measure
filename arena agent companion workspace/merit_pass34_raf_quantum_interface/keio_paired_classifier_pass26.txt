@@ -1,0 +1,10 @@
+historical n test 362 confusion tn fp fn tp [58, 265, 3, 36]
+coefficient 0.26365908254217374 accuracy 0.2596685082872928 all-negative accuracy 0.8922651933701657 balanced accuracy 0.5513217432722077
+full raw-score AUC 0.7126000857878182 test raw-score AUC 0.7578391680558862 test fitted-score AUC 0.7572437882035405
+glucose-only n test 362 confusion tn fp fn tp [196, 127, 6, 33]
+coefficient 0.535757897410617 accuracy 0.6325966850828729 all-negative accuracy 0.8922651933701657 balanced accuracy 0.726482495832341
+full raw-score AUC 0.7374714040606234 test raw-score AUC 0.763157894736842 test fitted-score AUC 0.7632769707073113
+same test identities True
+label 0 old prediction rows -> corrected prediction columns [[26, 32], [170, 95]]
+label 1 old prediction rows -> corrected prediction columns [[1, 2], [5, 31]]
+Comparison is descriptive for this selected fixed split; no uncertainty or independent replication claimed.
