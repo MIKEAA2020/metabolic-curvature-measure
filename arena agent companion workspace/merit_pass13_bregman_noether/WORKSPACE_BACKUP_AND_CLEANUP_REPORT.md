@@ -1,0 +1,17 @@
+# Workspace backup and cleanup report
+
+## What could be established about earlier missing files
+
+The visible workspace retained companion versions 15–21, audits, scripts, evidence, PDFs, and uploads before this cleanup. The old `contraction_source_repo` checkout had 2,070 tracked paths absent from its local working tree. Comparing its tracked tree with GitHub's main branch before this backup showed that all 2,070 paths were still present on that remote branch. That does not establish why the local working-tree files were absent, nor whether any untracked or transient files from earlier sessions were lost. There is no complete prior workspace manifest from which to identify all previously erased files. Snapshot-excluded caches, generated build directories, and credential/configuration files cannot be assumed to have persisted.
+
+## Verified backup
+
+GitHub repository `MIKEAA2020/metabolic-curvature-measure`, main branch, directory `arena agent companion workspace/workspace_backup_2026-12-01`, commit `c981050fbe06032f3082b6b2bac6634fadedb728`. The backup holds all 798 regular files found in manuscript directories v15–v21, external audits, uploads, the original archive and the scratch extract, plus its SHA-256 manifest and a scope note: 800 files total. It excludes secrets, Git metadata, system caches and transient configuration. There were no working-tree source files in the old partial `contraction_source_repo`; its 2,070 tracked paths were already present remotely before the backup. The archive does not claim to recreate unknown files absent before this session.
+
+Verification: the 798 source files matched the copied SHA-256 manifest before cleanup. After push, a fresh bare clone from GitHub independently reported the backup commit as remote main, and the remote tree's Git blob identities matched all 800 backed-up local files, with no missing, extra, or mismatched paths. GitHub accepting the push and advertising the new commit is the basis for treating those objects as remotely stored; this was a tree/blob-identity check, not a fresh byte-by-byte download of each blob.
+
+## Local cleanup after verification
+
+Removed `companion_v15`, `companion_v16`, `companion_v18`, the mostly empty partial Git checkout `contraction_source_repo`, the original v15 ZIP, the scratch `raf_extract.txt`, and all of `companion_v19` except its main and supplement TeX sources. Those removed regular workspace files are available in the verified backup; tracked source from the partial Git checkout is in the repository's preexisting tree. About 71 MB of affected paths were present before cleanup; the remaining two v19 sources occupy about 0.4 MB. Preserved locally: full v17 evidence and checks, v20 (needed by v21's structural checker), v21, external audits, uploads, and v19 TeX sources (needed by v20's checker). Earlier-version checks or scripts that refer to deleted v15/v16/v18 paths may require restoring those directories from the backup.
+
+The token was stored separately in `/home/user/.github_pat` with owner-only permissions and not committed; a Git credential-store copy resides in `/home/user/.git-credentials`, also owner-only and not committed. Workspace snapshot persistence is best effort and the `.git-credentials` path is expressly excluded from snapshots, so reuse across future sandbox resets is not guaranteed. A token shared in a conversation should be considered exposed; revoke it when no longer needed and prefer a GitHub connection or a fresh narrowly scoped token.
