@@ -1,0 +1,1235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\kk}{\kappa_{\!V}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\begin{document}
+\begin{center}
+{\Large Illustrative supplement: selected models and calculations}\\[0.5em]
+{\large Accompanying the v21 companion manuscript}
+\end{center}
+\noindent These deliberately chosen examples and synthetic models illustrate mathematical possibilities and obstructions; they are not derived from the deposited M4a optimization, an application-specific physical connection, or a biological system. Their coincidences are not used as evidence for those identifications. The main manuscript contains the general conditional results and states what remains unproved. All numbered statements below are local to this supplement.
+
+\section{A chosen kink--wall transport}
+\begin{theorem}[A constructed kink--wall transport bridge]
+\label{thm:kink-wall-bridge}
+Let $v:(-r,r)\to\mathbb R^m$ be continuous, $C^2$ on each side of
+$0$ with bounded one-sided second derivatives and finite one-sided
+first derivatives $a_-=v'(0-)$ and $a_+=v'(0+)$. Write
+$J=a_+-a_-$. On the two half-planes $x<0$ and $x>0$ choose the
+trivial affine fiber $p\in\mathbb R^m$ with translation transport
+\[
+ dp=-A,\qquad A=v'(x)\,dy.
+\]
+For $0<\varepsilon<r$, transport around the counterclockwise
+rectangle with vertices $(-\varepsilon,-\varepsilon/2)$,
+$(\varepsilon,-\varepsilon/2)$, $(\varepsilon,\varepsilon/2)$,
+$(-\varepsilon,\varepsilon/2)$, with no additional reset at either
+crossing. Let $\Delta p$ be the final minus initial fiber coordinate.
+Then
+\begin{align*}
+ \Delta p&=-\varepsilon\bigl(v'(\varepsilon)-v'(-\varepsilon)\bigr)
+             =-\varepsilon J+O(\varepsilon^2),\\
+ v(\varepsilon)-2v(0)+v(-\varepsilon)
+          &=\varepsilon J+O(\varepsilon^2).
+\end{align*}
+If $v$ is affine on each side, both remainders vanish: the negative
+wall-transport displacement equals the vector centered second
+\emph{difference}, and the $L^1$ norm of either is
+$\varepsilon\|J\|_1$. For a chosen linear margin
+$h(p)=h_0+\ell(p-p_0)$, with $h_0>0$, the leading relative positive
+endpoint loss is
+\[
+ \frac{[h(p_0)-h(p_{\rm end})]^+}{h_0}
+ =\frac{\varepsilon[\ell(J)]^+}{h_0}+O(\varepsilon^2).
+\]
+The latter is a margin readout of this constructed transport, not an
+identification with the smooth-stratum $\kk$ of
+the main manuscript's smooth-stratum curvature definition.
+\end{theorem}
+\begin{proof}
+The horizontal rectangle edges contribute zero to $\int A$. The right
+vertical edge contributes $\varepsilon v'(\varepsilon)$ and the left
+one contributes $-\varepsilon v'(-\varepsilon)$; integrating the
+translation equation gives the first identity. Bounded one-sided
+second derivatives give $v'(\pm\varepsilon)=a_\pm+O(\varepsilon)$.
+Integrating the one-sided derivative expansions from zero gives the
+second identity. In the affine case the equalities are exact.
+The linear margin formula follows from the 1-Lipschitz positive-part
+function. For fixed $h_0>0$, the margin stays positive along the
+entire loop for all sufficiently small $\varepsilon$, since the
+one-sided derivatives are bounded and each vertical segment has
+length $\varepsilon$.
+
+Distributionally, $dA=v''(x)\,dx\wedge dy$ includes the atomic wall
+term $J\delta_0(dx)\wedge dy$; in the piecewise-affine case the
+one-sided smooth curvatures vanish and this defect alone gives the
+linear transport. The tangential forms jump by $J\,dy$, so the
+matched-tangential hypotheses of
+the main manuscript's matched-tangential wall theorem do not hold when
+$J\ne0$. This example is an additive translation connection, not a
+matrix $SO(n)$ holonomy or a physical reset model.
+\end{proof}
+
+\begin{remark}[What the constructed bridge does and does not identify]
+\label{rem:kink-wall-bridge-scope}
+Theorem~\ref{thm:kink-wall-bridge} gives an explicit connection from a
+flux-map kink to a closed-loop transport observable and a selected
+margin readout. It is a construction, not a canonical consequence of
+$v$: replacing $A$ by $c\,v'(x)dy$ leaves $v$ unchanged but multiplies
+the transport by the arbitrary scalar $c$, including $c=0$. Thus the
+flux kink or its scalar norm alone cannot identify a unique physical
+connection, a seven-optic realization, or the M4a sequential L1-MOMA
+order-mismatch vector. Verifying those identifications requires the
+actual state bundle, transport law, wall transitions and optimization
+map limits. Nor is the singular wall coefficient the finite smooth
+$\kk$ in the main manuscript's smooth-stratum curvature definition: a separate regularization or
+measure-valued definition is needed.
+
+For a smooth $v_\sigma$, the same rectangle and constructed connection
+instead give
+\[ -\Delta p=2\varepsilon^2v_\sigma''(0)+o(\varepsilon^2), \]
+whereas the centered difference is
+$\varepsilon^2v_\sigma''(0)+o(\varepsilon^2)$. The factor two is the
+rectangle's width-to-height convention, and a norm-based ratio requires
+$v_\sigma''(0)\ne0$. Thus even this selected bridge does not equate
+finite-scale smoothed observables without their geometric conventions.
+\end{remark}
+
+\section{Finite-dimensional L1 adjustments}
+\begin{proposition}[Explicit sequential L1 order dependence]
+\label{ex:l1-order-kink-bridge}
+In $\mathbb R_{\ge0}^2$, let the first adjustment minimize
+$\|x-a\|_1$ subject to $x_1\ge\varepsilon$, the second minimize it
+subject to $x_1+2x_2\ge2\varepsilon$, and the combined adjustment
+impose both inequalities. Starting at $a=(0,0)$, the unique single
+outputs are $(\varepsilon,0)$ and $(0,\varepsilon)$. The corresponding
+unique combined outputs are $(\varepsilon,\varepsilon/2)$ and
+$(\varepsilon,\varepsilon)$, respectively. Hence their open-path
+vector mismatch is $(0,-\varepsilon/2)$ and its L1 norm is
+$\varepsilon/2$ exactly for $\varepsilon>0$.
+
+To connect this \emph{specific} optimization example to the wall
+model below, choose $v(x)=(0,\tfrac12 x_+)$ in
+Theorem~\ref{thm:kink-wall-bridge}. Its selected translation connection
+has displacement $(0,-\varepsilon/2)$ around the stated rectangle,
+exactly the same vector as the optimization mismatch. This is a
+constructed mathematical identification, not an identification of the
+archived M4a optimization or any physical connection.
+\end{proposition}
+\begin{proof}
+For the second single adjustment, $x_1+2x_2\ge2\varepsilon$ and
+$x\ge0$ imply $x_1+x_2\ge\varepsilon$, with equality only at
+$(0,\varepsilon)$. The first single solution is immediate. Starting
+from $(\varepsilon,0)$, the combined inequality requires
+$(x_1-\varepsilon)+2x_2\ge\varepsilon$, so the L1 distance is at
+least $\varepsilon/2$, uniquely attained by
+$(\varepsilon,\varepsilon/2)$. Starting from $(0,\varepsilon)$,
+$x_1\ge\varepsilon$ forces L1 distance at least $\varepsilon$,
+uniquely attained at $(\varepsilon,\varepsilon)$. The wall equality
+then follows by substituting its jump $J=(0,1/2)$ into
+Theorem~\ref{thm:kink-wall-bridge}.
+\end{proof}
+
+\begin{proposition}[Symmetric L1 mismatch need not vanish]
+\label{prop:symmetric-l1-mismatch}
+In $\mathbb R_{\ge0}^2$, use unweighted L1 adjustment from an anchor,
+with the first constraint $2x_1+x_2\ge2\varepsilon$, the second
+$x_1+2x_2\ge2\varepsilon$, and the combined constraint imposing both.
+From $x_0=(0,0)$ the unique single optima are $(\varepsilon,0)$ and
+$(0,\varepsilon)$, and their unique combined optima are
+$(\varepsilon,\varepsilon/2)$ and $(\varepsilon/2,\varepsilon)$.
+Coordinate exchange swaps the labels and gives
+$\Delta_\varepsilon=(\varepsilon/2,-\varepsilon/2)$: its invariant
+sum is zero, but $\|\Delta_\varepsilon\|_1=\varepsilon$.
+\end{proposition}
+\begin{proof}
+For the first single problem, $2x_1+x_2\ge2\varepsilon$ and
+$x\ge0$ force $x_1+x_2\ge\varepsilon$, with equality uniquely at
+$(\varepsilon,0)$; the second follows by exchange. From
+$(\varepsilon,0)$, writing $a=x_1-\varepsilon$ and $b=x_2\ge0$,
+the second constraint gives $a+2b\ge\varepsilon$. Therefore
+$|a|+b\ge\varepsilon/2$, with equality only at
+$a=0$, $b=\varepsilon/2$; that point satisfies both constraints.
+Exchange gives the other combined solution. The mismatch and norm
+follow directly.
+\end{proof}
+
+\begin{remark}[Invariant tie-breaks can fail to choose uniquely]
+On the primary-optimal segment $x_1+x_2=\varepsilon$ in the
+nonnegative quadrant, every coordinate-exchange-invariant linear
+weight has equal coefficients and is constant. A generic asymmetric
+linear tie-break chooses an endpoint; averaging it with its exchanged
+selector gives $(\varepsilon/2,\varepsilon/2)$, an equivariant
+primary optimum. Thus requiring the tie-break weight itself to be
+invariant can destroy uniqueness, while averaging selected optima
+preserves both the primary objective and equivariance. This does not
+make the averaged selector canonical in a general problem. The main
+manuscript also gives a distinct general construction: for closed convex
+optimal sets, select the unique minimum of a chosen group-invariant
+squared norm. Its uniqueness is relative to that norm, and neither
+construction automatically supplies parameter continuity or a tangent
+map.
+\end{remark}
+
+\section{A symmetry-compatible choice and an obstruction}
+\begin{theorem}[Exchange-antisymmetric mismatch and an equivariant wall]
+\label{thm:symmetry-kink-wall}
+Let $V$ be a finite-dimensional real vector space and let $g:V\to V$
+be a linear involution. Suppose $d\in V$ obeys $gd=-d$. On a trivial
+fiber over the $(x,y)$ plane define the piecewise-affine kink and
+translation connection
+\[
+ v(x)=-\tfrac12d|x|,\qquad
+ A=v'(x)\,dy=-\tfrac12d\,\operatorname{sgn}(x)\,dy,
+ \quad dp=-A\qquad(x\ne0),
+\]
+with no reset at crossings. Let $r(x,y)=(-x,y)$ and let $g$ act on
+the fiber. Then the connection is equivariant in the explicit sense
+$r^*A=gA$ on both strata; its distributional wall curvature is
+$dA=-d\,\delta_0(dx)\wedge dy$ and obeys the same covariance.
+The kink $v$ itself satisfies the \emph{twisted} condition
+$v(-x)=-gv(x)$, not in general $v(-x)=gv(x)$.
+
+For the counterclockwise rectangle of
+Theorem~\ref{thm:kink-wall-bridge}, the transport displacement and
+centered kink difference obey exactly
+\[
+ \Delta p_\varepsilon=\varepsilon d,\qquad
+ v(\varepsilon)-2v(0)+v(-\varepsilon)=-\varepsilon d.
+\]
+Thus any selected sequential mismatch
+$\Delta_\varepsilon=\varepsilon d+o(\varepsilon)$ is matched by the
+wall transport to $o(\varepsilon)$, and exact linear mismatches are
+matched exactly. Every $g$-invariant linear readout $\ell$ is blind to
+this constructed transport at \emph{every point of every lifted path},
+since $\ell(d)=0$; this does not make the vector transport zero.
+\end{theorem}
+\begin{proof}
+Since $gd=-d$, the derivative satisfies $v'(-x)=gv'(x)$ and so
+$r^*A=A(-x)\,dy=gA(x)$. Also $v(-x)=v(x)=-gv(x)$.
+The derivative jump is $J=v'(0+)-v'(0-)=-d$, so distributionally
+$dA=-d\,\delta_0(dx)\wedge dy$. Reflection reverses the $dx$
+orientation and $gd=-d$, giving covariance of this wall measure. The exact
+piecewise-affine formula in Theorem~\ref{thm:kink-wall-bridge} gives
+the displayed transport and second difference. The approximation
+statement follows by subtraction. If $\ell g=\ell$, then
+$\ell(d)=\ell(gd)=-\ell(d)$, hence $\ell(d)=0$. As $A$ is everywhere
+a scalar multiple of $d$ away from the wall, integrating $dp=-A$
+leaves $\ell(p)$ constant along each piece; continuity and the
+no-reset rule preserve it across the wall.
+\end{proof}
+
+\begin{proposition}[Obstruction for an ordinarily equivariant flux kink]
+\label{prop:ordinary-equivariant-kink-obstruction}
+Let $g^2=I$ and let $v$ be continuous and piecewise $C^1$ with finite
+one-sided derivatives at zero. If it is \emph{ordinarily} equivariant
+under normal reflection, $v(-x)=gv(x)$, then its derivative jump
+$J=v'(0+)-v'(0-)$ is $g$-invariant. Consequently, in the
+piecewise-affine kink--wall construction of
+Theorem~\ref{thm:kink-wall-bridge}, a nonzero anti-invariant vector
+$d$ cannot satisfy $\Delta p_\varepsilon=\varepsilon d$ for all
+$\varepsilon>0$ while $v$ has this ordinary equivariance.
+\end{proposition}
+\begin{proof}
+Differentiating the equivariance identity on the two sides gives
+$g v'(0+)=-v'(0-)$ and $g v'(0-)=-v'(0+)$. Hence $gJ=J$.
+Exact wall transport is $-\varepsilon J$; matching $\varepsilon d$
+requires $J=-d$, which would be both invariant and anti-invariant.
+Over the reals this forces $J=d=0$. The twisted equivariance in
+Theorem~\ref{thm:symmetry-kink-wall} avoids this obstruction; it is
+extra modeling data, not a derivation from a physical flux symmetry.
+\end{proof}
+
+\begin{remark}[A complete symmetry-compatible toy chain]
+\label{rem:symmetry-wall-l1-example}
+For Proposition~\ref{prop:symmetric-l1-mismatch}, take $g$ to exchange
+the two coordinates and $d=(1/2,-1/2)$. The L1 mismatch is exactly
+$\varepsilon d$. The preceding theorem therefore supplies a
+reflection-equivariant wall connection with exactly the same vector
+transport and with kink difference $-\varepsilon d$; the invariant sum
+readout vanishes on all three. This is a complete constructed
+optimization--kink--transport connection with a symmetry test, not an
+identification of the archived M4a flux map or of a physical connection.
+\end{remark}
+
+
+\noindent The following is a chosen synthetic map family, not the actual seven semantic maps or the historical moving-cloud algorithm.
+
+\section{Selected seven-map contraction illustration}
+
+For each $i\in\{1,3,4,5,6,7\}$ (six contracting maps given domain labels for illustration only), instantiate the
+forward map on $X=[-1.5,1.5]^{d}$ as
+\begin{equation}\label{eq:fi-contracting}
+  f_{i}(x) \;=\; (1-\alpha_{i})\,x \;+\; \alpha_{i}\,s_{i}\,\sigma(W_{i}\,x+b_{i}),
+\end{equation}
+where $\sigma=\tanh$ (componentwise, $1$-Lipschitz), $W_{i}\in\RR^{d\times
+d}$ is a linear operator with operator norm $\|W_{i}\|_{\mathrm{op}}=\rho_{i}$,
+$b_{i}\in\RR^{d}$ is a bias, and $\alpha_{i}\in[0,1]$, $s_{i}\in[0,1]$
+are mixing and saturation parameters. For the expansion map
+($i=2$, historically labelled RPSI), instantiate
+\begin{equation}\label{eq:f2-expansion}
+  f_{2}(x) \;=\; M_{2}\,x,\qquad M_{2}=\lambda_{2}\,I_{d},\quad \lambda_{2}>1.
+\end{equation}
+The mixing parameters $\alpha_{i}=0.40$, saturation scalings
+$s_{i}=1.00$, and operator norms $\rho_{i}=0.80$ for $i\in
+\{1,3,4,5,6,7\}$, together with $\lambda_{2}=1.15$, are chosen so
+that the per-optic analytic bounds below are uniform across the
+dimensional range and the product bound is comfortably below $1$.
+
+\emph{Box invariance (the hypothesis $T:X\to X$).} The maps
+$W_{i}, b_{i}$ are not pinned to single values; the bounds below are
+uniform over \emph{all} pairs $(W_{i}, b_{i})$ with the declared
+operator norm $\|W_{i}\|_{\mathrm{op}}=\rho_{i}$ --- the
+box-invariance computation never uses $b_{i}$ (the range of
+$\tanh$ absorbs any bias) and uses $W_{i}$ only through its operator
+norm. Each contracting $f_{i}$ maps the closed box of half-width
+$B$, $[-B,B]^{d}$, into
+$(1-\alpha)[-B,B]+\alpha\,s\,(-1,1)^{d}\subseteq
+[-(0.6B+0.4),\,0.6B+0.4]^{d}$ (with $\alpha=0.40$, $s=1.00$); the
+chain's widest box bound occurs immediately after the expansion
+$f_{2}=1.15\,\mathrm{Id}$, giving half-width
+$C=1.15\,(0.6B+0.4)$; every subsequent contracting map shrinks any
+box of half-width $\geq 1$ (since $0.6C+0.4\leq C$ iff $C\geq 1$).
+This particular one-step box estimate ensures invariance if
+$C\leq B$, i.e.\
+$1.15\,(0.6B+0.4)\leq B$, i.e.\ $0.69B+0.46\leq B$, i.e.\
+$B\geq 0.46/0.31\approx 1.484$; $B=1.5$ satisfies it with margin
+($C=1.15\cdot 1.3=1.495\leq 1.5$). Hence $T:X\to X$ and
+$\Lip(T)\leq 0.92^{6}\cdot 1.15<0.698<1$: Banach's theorem applies
+on the enlarged box. The intermediate expansion need not preserve
+$[0,1]^d$; this calculation alone does not decide whether the full
+composite preserves that smaller set for a particular choice of maps.
+
+\begin{lemma}[Per-optic analytic Lipschitz bounds]
+\label{lem:lip-per-optic}
+The Lipschitz constants of the seven forward maps admit the analytic
+upper bounds
+\begin{equation}\label{eq:lip-per-optic}
+  \Lip(f_{i}) \;\leq\;
+  \begin{cases}
+  (1-\alpha_{i})+\alpha_{i}\,s_{i}\,\rho_{i}\,\Lip(\sigma)
+   \;=\; (1-\alpha_{i})+\alpha_{i}\,s_{i}\,\rho_{i},
+   & i\in\{1,3,4,5,6,7\},\\[4pt]
+  \lambda_{2}, & i=2,
+  \end{cases}
+\end{equation}
+where $\Lip(\sigma)=\Lip(\tanh)=1$. Substituting the parameters of
+\eqref{eq:fi-contracting}--\eqref{eq:f2-expansion}:
+$\Lip(f_{i})\leq (1-0.40)+0.40\cdot 1.00\cdot 0.80 = 0.60+0.32=0.92$
+for $i\in\{1,3,4,5,6,7\}$, and $\Lip(f_{2})=1.15$.
+\end{lemma}
+
+\begin{proof}
+The Lipschitz chain rule gives $\Lip(f+g)\leq \Lip(f)+\Lip(g)$ for the
+sum, $\Lip(\alpha f)\leq \alpha\,\Lip(f)$ for scalar multiplication,
+$\Lip(\sigma\circ W)\leq \Lip(\sigma)\cdot\|W\|_{\mathrm{op}}$ for
+composition with a linear map, and $\Lip(\tanh)=1$ since
+$|\tanh'(x)|=1-\tanh^{2}(x)\leq 1$. Combining:
+$\Lip(f_{i})\leq (1-\alpha_{i})+\alpha_{i}\,s_{i}\,\rho_{i}$ for the
+contracting form~\eqref{eq:fi-contracting}; and $\Lip(f_{2})=
+\|M_{2}\|_{\mathrm{op}}=\lambda_{2}$ for the linear expansion
+form~\eqref{eq:f2-expansion}.
+\end{proof}
+
+\begin{definition}[A selected strict-feedback realization]
+\label{def:realization}
+Let strict feedback representatives $O_i=(R_i,f_i,g_i)$ have
+$f_i:M_{i-1}\times R_i\to M_i$ and
+$g_i:R_i\times C_i\to C_{i-1}$. Choose elements $r_i\in R_i$,
+a complete metric space $S$, and maps $a:S\to M_0$ and
+$b:M_n\to C_n$. Form the forward composite $F_r:M_0\to M_n$ by
+feeding $r_i$ to $f_i$, and the reverse composite
+$G_r:C_n\to C_0$ by feeding $r_i$ to $g_i$ in reverse order. If $S$ is a subset of $C_0$ and $G_r b F_r a$ maps $S$ into itself, define
+\begin{equation}\label{eq:realization}
+ R_r(O)=G_r\circ b\circ F_r\circ a:S\to S.
+\end{equation}
+This is additional representative-level data, not a canonical
+realization of a coend class or a functor. Different residual choices
+or closures can give different maps. All contraction and fixed-point
+conclusions require a bound for this \emph{entire} map, not only the
+forward chain, unless the backward closure is the identity as in
+Proposition~\ref{prop:adapter-realization}.
+\end{definition}
+
+\begin{proposition}[A concrete seven-adapter realization]
+\label{prop:adapter-realization}
+Let $f_i:\mathbb R^d\to\mathbb R^d$ be the seven selected maps
+\eqref{eq:fi-contracting}--\eqref{eq:f2-expansion}, and use the
+Set adapter $O_i=(1,f_i,\mathrm{id}_{\mathbb R^d})$ from
+$(\mathbb R^d,\mathbb R^d)$ to itself. With singleton residuals,
+$a:X\hookrightarrow\mathbb R^d$, $b=\mathrm{id}_{\mathbb R^d}$ and
+$X=[-1.5,1.5]^d$, the forward composite restricts to $X\to X$;
+restricting the backward output to this invariant subset yields
+$R(O)|_X=f_7\circ\cdots\circ f_1$. It has a unique fixed point in
+$X$ under the stated numerical parameters. Intermediate stages use
+$\mathbb R^d$, because $f_2$ need not map $X$ into itself.
+This constructs a true typed adapter composite and an actual state
+fixed point, but it supplies no semantic identification of the seven
+maps with the proposed domain arcs.
+\end{proposition}
+\begin{proof}
+Each adapter has a well-typed forward and backward map; singleton
+residuals compose to a singleton. All backward maps are identities,
+so the selected closure is precisely the forward chain. The explicit
+box calculation below shows $F(X)\subseteq X$, while the analytic
+Lipschitz product is at most $0.92^6\cdot1.15<1$. Banach's theorem
+on the complete closed box gives a unique fixed point. The closure is
+understood as an invariant restriction of a map initially valued in
+$\mathbb R^d$; no individual invariance of the expanding map is used.
+\end{proof}
+
+\begin{proposition}[Lipschitz bound for the
+Krasnoselskii--Mann-averaged update]
+\label{prop:treg-lip}
+Let $T : X \to X$ be $\rho$-Lipschitz on the closed convex set
+$X \subseteq \RR^d$, and let $\Pi_{\mathcal K}$ be the Euclidean
+projection onto a nonempty closed convex subset $\mathcal K \subseteq X$. The
+Krasnoselskii--Mann-averaged (Euclidean-projection) update
+\begin{equation}\label{eq:treg-def}
+  T_{\mathrm{reg}}(x) \;=\; (1-\lambda)\,T(x) +
+  \lambda\,\Pi_{\mathcal K}(T(x)), \qquad \lambda \in [0,1),
+\end{equation}
+is Lipschitz with
+\begin{equation}\label{eq:treg-lip}
+  \Lip(T_{\mathrm{reg}}) \;\leq\; \rho.
+\end{equation}
+In particular, if $\rho<1$, then $T_{\mathrm{reg}}$ is a
+contraction for every $\lambda\in[0,1)$.
+\end{proposition}
+
+\begin{proof}
+For $x, y \in X$,
+$\|T_{\mathrm{reg}}(x) - T_{\mathrm{reg}}(y)\| \leq
+(1-\lambda)\|T(x)-T(y)\| + \lambda\|\Pi_{\mathcal K}(T(x)) -
+\Pi_{\mathcal K}(T(y))\| \leq (1-\lambda)\rho\|x-y\| +
+\lambda\rho\|x-y\| = \rho\|x-y\|$
+by the triangle inequality, the $\rho$-Lipschitz property of $T$,
+and the $1$-Lipschitz property of the Euclidean projection onto a
+closed convex set (Moreau decomposition).
+\end{proof}
+
+\begin{remark}[Instantiation of the regularization set]
+\label{rem:km-instantiation}
+For the seven-map instantiation the regularization set is instantiated
+as $\mathcal K:=[-1,1]^{d}\subseteq X=[-1.5,1.5]^{d}$. Then
+$T_{\mathrm{reg}}(X)\subseteq (1-\lambda)\,T(X)+\lambda\,
+\Pi_{\mathcal K}(X)\subseteq (1-\lambda)\,[-1.495,1.495]^{d}
++\lambda\,[-1,1]^{d}\subseteq X$, so $T_{\mathrm{reg}}:X\to X$ and
+Proposition~\ref{prop:treg-lip} applies with
+$\rho=\Lip(T)\leq 0.698$.
+\end{remark}
+
+\begin{theorem}[Banach contraction of $T_{\mathrm{reg}}$ for the chosen
+seven-map instantiation]
+\label{thm:unconditional-banach}
+With the seven forward maps $f_{1},\ldots,f_{7}$ instantiated as in
+\eqref{eq:fi-contracting}--\eqref{eq:f2-expansion} with the
+parameters of Lemma~\ref{lem:lip-per-optic}
+($\alpha_{i}=0.40$, $s_{i}=1.00$, $\rho_{i}=0.80$ for the six
+contracting optics and $\lambda_{2}=1.15$ for the expansion optic),
+the product Lipschitz bound is
+\begin{equation}\label{eq:product-lip}
+  \prod_{i=1}^{7}\Lip(f_{i}) \;\leq\; 0.92^{6}\cdot 1.15
+  \;=\; 0.6973082515456 \;<\; 0.698 \;<\; 1.
+\end{equation}
+The bound is uniform in the dimension $d$ (it uses only operator
+norms and the $1$-Lipschitz property of $\tanh$) and holds analytically in every finite dimension. Random-pair checks at
+five dimensions provide only numerical consistency checks
+(Remark~\ref{rem:lip-numerical}). Consequently, by
+Proposition~\ref{prop:treg-lip}, the Krasnoselskii--Mann-averaged
+update~\eqref{eq:treg-def}
+is Lipschitz with
+\begin{equation}\label{eq:treg-uncond}
+  \Lip(T_{\mathrm{reg}}) \;\leq\; 0.698 <\; 1
+\end{equation}
+for every $\lambda\in[0,1)$. The Banach fixed-point theorem then
+applies: $T_{\mathrm{reg}}:X\to X$ on the complete metric space
+$X=[-1.5,1.5]^{d}$ (the box-invariance hypothesis verified above)
+has a unique fixed point $x^{*}_{\mathrm{reg}}$. Identification with
+the fixed point of an optic realization requires a separate proof
+that the two maps agree and that their fixed points coincide.
+\end{theorem}
+
+\begin{proof}
+Substitute the bounds of Lemma~\ref{lem:lip-per-optic} into the product
+to obtain~\eqref{eq:product-lip}. The averaged-update bound
+follows from Proposition~\ref{prop:treg-lip}, using the $1$-Lipschitz
+property of the Euclidean projection $\Pi_{\mathcal K}$ onto a closed
+convex set (Moreau decomposition theorem). The Banach fixed-point
+theorem~ applies on the complete metric space
+$X=[-1.5,1.5]^{d}$ (compact subset of $\RR^{d}$, hence complete; the
+Euclidean metric is complete), where the box-invariance paragraph establishes $T:X\to X$, and
+Remark~\ref{rem:km-instantiation} separately verifies
+$T_{\mathrm{reg}}:X\to X$. The strict Lipschitz bound then gives
+contraction on that invariant complete space.
+\end{proof}
+
+\begin{remark}[Numerical verification of the per-optic bounds]
+\label{rem:lip-numerical}
+The historical numerical comparison samples pairwise quotients to
+check consistency with Lemma~\ref{lem:lip-per-optic}; it does not
+prove a global upper bound. It estimates $\max_{x,y}\|f_{i}(x)-f_{i}(y)\|/
+\|x-y\|$ over $2{,}000$ random pairs $(x,y)\in[-1,1]^d\times[-1,1]^d$ for each of
+the five dimensions $d\in\{2,3,5,10,20\}$ and each of the seven optics
+(deposited verification artifacts). The numerical
+estimates stay below the analytic bound to the source tolerance; the
+reported $0.674155$ is the product of the seven per-optic maxima
+over the five dimensions, which can come from different models. It is
+a product of sampled lower estimates of the individual
+Lipschitz constants,
+not a certification of the global product bound. The analytic proof
+of Theorem~\ref{thm:unconditional-banach} supplies that bound for
+its specified model. Fig.~\ref{fig:lip-per-optic} shows the bar chart of analytic
+vs numerical estimates at $d=10$.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{lipschitz_constants_per_optic.png}
+\caption{Per-optic Lipschitz constants at $d=10$: analytic bound
+(blue) vs numerical Monte-Carlo estimate (rust). The six contracting
+optics $f_{1},f_{3},f_{4},f_{5},f_{6},f_{7}$ have analytic bound $0.92$;
+the expansion optic $f_{2}$ has Lipschitz constant $1.15$. The product
+bound is $\prod_{i=1}^{7}\Lip(f_{i})\leq 0.92^{6}\cdot 1.15 < 0.698<1$,
+giving the Banach contraction of
+Theorem~\ref{thm:unconditional-banach} for the chosen instantiation
+(the optic-side bound of the contraction agenda).}
+\label{fig:lip-per-optic}
+\end{figure}
+
+\section{Finite simplicial illustration}
+\begin{remark}[A simplicial toy calculation]
+\label{rem:hott-holim}
+The simplicial maps $\Delta^1\times\Delta^k\to\Delta^1$ that send the
+left face to $0$ and the right face to $1$ form a singleton in every
+degree, since the endpoint conditions force the vertex assignment.
+This verifies a small ordinary simplicial mapping calculation. It does
+not by itself compute a derived homotopy pullback after the necessary
+fibrant replacements, identify a seven-optic homotopy fixed-point
+object, or prove either higher-categorical conjecture.
+\end{remark}
+
+
+\section{A selected finite-envelope budget margin}
+\noindent This section studies the deliberately chosen margin $h=b-E$;
+it is not the Bregman budget margin in the main manuscript and is not
+identified with an independently specified physical viability margin.
+For $E=\max_j r_j$ and $A(x)=\{j:r_j(x)=E(x)\}$, use the main
+manuscript's normalized statistic
+\[
+ K_E(x)=\frac{1}{V_{\max}}\sup_{\|\omega\|=1,\ \omega\ {\rm simple}}
+ \left[\max_{j\in A(x)}D^Vr_j(F_x(\omega))\right]^+.
+\]
+The main manuscript also proves the active-margin endpoint formula for
+an arbitrary finite family of smooth positive margins, without choosing
+$h_j=b-r_j$. For a finite family of positive smooth margins, its ratio-form curvature
+is the supremum over the same unit simple bivectors of the maximum of
+$[-D^Vh_j(F_x(\omega))]^+/h_j(x)$. The horizontal lifts $H_i$ and
+curvature action $F_{12}$ are those of the specified connection. Where
+used below, the small-loop displacement
+$p_{\rm end}-p_0=\varepsilon^2F_{12}+O(\varepsilon^3)$ is an explicit
+hypothesis supplied by the main manuscript's local small-loop result.
+
+\begin{theorem}[A finite envelope--margin curvature bridge]
+\label{thm:envelope-margin-bridge}
+Let $r_1,\dots,r_N$ be $C^2$ on a neighborhood of a point
+$x=(\theta,p)$ in a local bundle chart, with $N\ge1$, and put
+$E=\max_j r_j$, $A(x)=\{j:r_j(x)=E(x)\}$. Choose a constant
+$b>E(x)$, define $h_j=b-r_j$ and $h=b-E=\min_j h_j$, and use the
+same base metric, unit simple bivectors, vertical curvature action
+$F_x(\omega)$ and positive normalization $V_{\max}$ in both
+the main manuscript's smooth ratio-form definition and the main manuscript's envelope-directional result.
+Assume the latter's directional statistic is evaluated in the fiber
+direction: $E'(x;F_x(\omega))$ means the derivative with base held
+fixed. Set
+\[
+ \kappa_A(x)=\sup_{\|\omega\|=1,\ \omega\ {\rm simple}}
+ \max_{j\in A(x)}\frac{[-D^Vh_j(F_x(\omega))]^+}{h_j(x)}.
+\]
+Then, including at ties,
+\begin{equation}\label{eq:envelope-kappa-identity}
+ \kappa_A(x)=\frac{V_{\max}}{b-E(x)}\,K_E(x).
+\end{equation}
+If $A(x)$ is a singleton, the active branch remains unique locally,
+$h$ is $C^2$ there, and $\kappa_A$ is precisely the ratio-form
+$\kk$ of the main manuscript's smooth ratio-form definition for the single margin $h$.
+At a tie, $h$ need not be differentiable; the identity instead uses
+the finite family of smooth margins indexed by the envelope-active
+branches at $x$, not the smooth-margin definition applied to $h$.
+\end{theorem}
+\begin{proof}
+Finite $C^2$ branches give
+$E'(x;F)=\max_{j\in A(x)}D^V r_j(F)$. For all $j\in A(x)$,
+$h_j(x)=b-E(x)>0$ and $-D^Vh_j=D^Vr_j$. Taking positive parts,
+maxima over the finite active set, and then the same supremum over
+unit simple bivectors proves~\eqref{eq:envelope-kappa-identity}.
+If the active branch is unique, finiteness and continuity give a
+neighborhood where it remains unique, so $h=h_j$ there. At a tie no
+such smoothness conclusion is made.
+\end{proof}
+
+\begin{proposition}[Switching envelopes in a small closed loop]
+\label{prop:envelope-switch-loop}
+In addition to the preceding theorem's hypotheses, suppose a shrinking
+oriented coordinate square has the local transport expansion
+$p_{\rm end}-p=\varepsilon^2F_{12}+O(\varepsilon^3)$ as in
+the main manuscript's small-loop result, with the base returned and any auxiliary
+state held fixed. Then, even if several branches tie at $x$,
+\[
+ \frac{[h(x)-h(\theta,p_{\rm end})]^+}{h(x)}
+ =\frac{\varepsilon^2}{b-E(x)}
+   \left[\max_{j\in A(x)}D^Vr_j(F_{12})\right]^+
+   +O(\varepsilon^3).
+\]
+If the square's coordinate bivector has unit base area at $x$, its
+leading coefficient is at most $\kappa_A(x)$, equivalently
+$V_{\max}K_E(x)/(b-E(x))$.
+\end{proposition}
+\begin{proof}
+By finiteness, every inactive branch is separated by a positive value
+gap at $x$ and remains inactive for sufficiently small displacements.
+For the finitely many active branches, Taylor expansion in the fiber
+gives $r_j(\theta,p_{\rm end})=r_j(x)+\varepsilon^2D^Vr_j(F_{12})
++O(\varepsilon^3)$, uniformly over $j\in A(x)$. Taking the maximum
+preserves the common-order remainder. Since $h=b-E$, taking a positive
+part, which is $1$-Lipschitz, and dividing by $h(x)>0$ gives the
+formula. The last bound follows by evaluating the defining supremum at
+the square's unit coordinate bivector and using
+Theorem~\ref{thm:envelope-margin-bridge}. This is an endpoint statement;
+it does not establish pathwise viability or include auxiliary-state
+changes.
+\end{proof}
+
+\begin{remark}[Why the full margin family is different]
+\label{rem:envelope-inactive-margin}
+The full family $\{h_j\}_{j=1}^N$ is positive near $x$ because
+$b>E(x)$, and its ratio-form $\kk$ is at least $\kappa_A(x)$, but it
+may be strictly larger. For example, with fiber coordinate $p$, at
+$p=0$ let $r_1=0$, $r_2=p-1$, $b=2$, and let the curvature action on
+the two unit orientations be $F=\pm1$. The active-envelope statistic
+and $\kappa_A$ vanish, while the inactive margin $h_2=3-p$ gives the
+full family value $1/3$. Thus~\eqref{eq:envelope-kappa-identity} is
+not a general identity for arbitrary margins or all envelope branches.
+Nor does the selected budget margin establish physical viability, or
+the finite envelope establish the algorithmic-distance conjecture.
+\end{remark}
+
+\begin{theorem}[Pathwise and endpoint control for a finite envelope]
+\label{thm:envelope-pathwise-endpoint}
+In the setting of Theorem~\ref{thm:envelope-margin-bridge}, let the
+finite branches $r_j$ also depend $C^2$-smoothly on an auxiliary state
+$z$ in a finite-dimensional normed space. Start at
+$(\theta_0,p_0,z_0)$ with $h_0=b-E(\theta_0,p_0,z_0)>0$ and set
+$h_{j,0}=b-r_j(\theta_0,p_0,z_0)$. Consider the lifted oriented square
+of the main manuscript's small-loop result, with coordinate length $4\varepsilon$,
+and an absolutely continuous $z(t)$. Assume the connection used for the
+lift is independent of $z$ and that the lift and the relevant auxiliary
+segments lie in a neighborhood where
+\[
+ |H_i r_j|\le M_j\quad(i=1,2),\qquad
+ \|D_zr_j\|_*\le L_j\quad(j=1,\dots,N).
+\]
+Write $V_z=\operatorname{Var}(z)$,
+$\Delta z=z_{\rm end}-z_0$, and $L_{\max}=\max_j L_j$.
+For every point of the lifted loop,
+\begin{equation}\label{eq:envelope-pathwise-bridge}
+ h(\theta(t),p(t),z(t))\ge
+ \min_j\{h_{j,0}-4\varepsilon M_j-L_jV_z\}.
+\end{equation}
+In particular, the right side being strictly positive guarantees
+positivity throughout the loop, regardless of branch switches.
+
+Suppose additionally that the square's coordinate bivector has unit
+base area at the starting point, and the hypotheses of
+Proposition~\ref{prop:envelope-switch-loop} hold on the fixed-$z_0$
+slice. Then there are $C,\varepsilon_0>0$ such that for
+$0<\varepsilon<\varepsilon_0$,
+\begin{equation}\label{eq:envelope-endpoint-with-z}
+ \frac{[h_0-h_{\rm end}]^+}{h_0}
+ \le \varepsilon^2\kappa_A(x_0)
+       +\frac{C\varepsilon^3+L_{\max}\|\Delta z\|}{h_0},
+ \qquad \kappa_A(x_0)=\frac{V_{\max}K_E(x_0)}{h_0},
+\end{equation}
+where $x_0=(\theta_0,p_0)$ and all envelope and curvature quantities on
+the right are evaluated at $z_0$. The constants and derivative bounds
+must be valid on the stated neighborhood; neither their existence nor a
+positive admissible radius is inferred from a scalar curvature alone.
+\end{theorem}
+\begin{proof}
+Along any initial part of an oriented edge, the horizontal contribution
+to the rate of $r_j$ has magnitude at most $M_j$ per unit coordinate
+distance. The auxiliary chain-rule contribution integrates to at most
+$L_jV_z$. Since the initial portion of the loop has coordinate length
+at most $4\varepsilon$, each $h_j$ is bounded below by the corresponding
+expression in~\eqref{eq:envelope-pathwise-bridge}. Taking the minimum
+is valid even as the maximizing branch changes.
+
+On the fixed-$z_0$ slice, Proposition~\ref{prop:envelope-switch-loop}
+gives the $\varepsilon^2\kappa_A$ bound with an absolute remainder
+$C\varepsilon^3$ in the margin. The difference between the actual
+endpoint envelope and the fixed-$z_0$ endpoint envelope is at most
+$L_{\max}\|\Delta z\|$: each branch obeys this bound along the
+assumed auxiliary segment and taking a finite maximum is nonexpansive
+in the sup norm. The positive-part inequality
+$[u+v]^+\le[u]^++|v|$ gives~\eqref{eq:envelope-endpoint-with-z}.
+The identity for $\kappa_A$ is
+Theorem~\ref{thm:envelope-margin-bridge}.
+\end{proof}
+
+\begin{remark}[Admissible size and inactive-branch hazard]
+\label{rem:envelope-path-size}
+If a known $\overline V$ bounds $V_z$, the pathwise condition is
+satisfied when $h_{j,0}>L_j\overline V$ for each $j$ and
+\[
+ 4\varepsilon M_j<h_{j,0}-L_j\overline V\qquad\text{for every }j,
+\]
+in addition to all local-neighborhood restrictions. For $M_j>0$ these
+inequalities give an explicit upper bound on $\varepsilon$; branches
+with $M_j=0$ require only the stated positive numerator. The pathwise
+bound already implies endpoint positivity; the separate endpoint estimate
+quantifies its curvature-driven loss and is not an additional safety
+hypothesis needed after pathwise positivity has been established.
+
+One cannot generally check only the initially active branches along
+the whole path. Take $r_1=0$, $r_2=p-0.05$, $b=0.1$, and a flat
+connection with $dp=d\theta_1$. On a square of side $0.2$ based at
+$p=0$, initially only $r_1$ is active and its horizontal derivative is
+zero. But at the end of the first edge $p=0.2$ and $h=-0.05$; at the
+closed-loop endpoint $p=0$ and $h=0.1$. The initially inactive branch
+becomes dominant, and endpoint safety and zero curvature miss this
+intermediate failure. The bound using all branches remains valid.
+\end{remark}
+
+
+
+\section{Selected RAF reachability channels and feedback optics}
+Let $X$ and $U$ be finite molecule and reaction sets, and let
+$\varnothing\ne F\subseteq X$ be food. For $A\subseteq U$, write
+$\mathrm{cl}_A(F)$ for the food-generated closure using reactants of
+reactions in $A$, and let $D(A)$ retain those reactions in $A$ whose
+reactants and at least one specified catalyst lie in that closure.
+The main manuscript proves that $D$ is monotone and deflationary and
+that its stabilized iterate $P(A)$ is the greatest fixed subset of
+$A$; its nonempty fixed subsets are RAFs.
+
+We use the main manuscript's Set coend-optic convention: a
+representative $(R,f,g)$ from $(M,C)$ to itself has
+$f:M\times R\to M$ and $g:C\to C\times R$. Writing
+$g(c)=(v(c),r(c))$, its normal form is
+$u(m,c)=f(m,r(c))$, $v(c)$. Composition is
+$(u_2,v_2)\circ(u_1,v_1)=( (m,c)\mapsto
+u_2(u_1(m,v_2(c)),c),v_1v_2)$. A Set optic is an adapter exactly
+when its forward normal form factors through $M$; the backward map
+of an adapter composes by ordinary function composition. Strict
+feedback representatives instead have $f:M\times R\to M$ and
+$g:R\times C\to C$, without supplying a canonical residual selector.
+
+The food-anchor channel below is a chosen measure-and-prepare model;
+it is not an assertion that biochemical systems implement such a
+channel. Exact agreement within this model does not identify the other
+semantic interfaces or geometric curvature.
+
+\begin{theorem}[A typed RAF reachability--channel bridge]
+\label{thm:raf-reachability-channel}
+Let $X$ and $U$ be finite, let $\varnothing\ne F\subseteq X$,
+choose a food element $f_0\in F$, and put
+$C_A=\mathrm{cl}_A(F)$ for $A\subseteq U$. Define
+\[
+ q_A(x)=\begin{cases}x,&x\in C_A,\\ f_0,&x\notin C_A,\end{cases}
+ \qquad K_{A,x}=|q_A(x)\rangle\langle x|
+\]
+on $\mathcal H=\mathbb C^X$, and
+$\mathcal E_A(Z)=\sum_{x\in X}K_{A,x}ZK_{A,x}^\dagger$.
+Then:
+\begin{enumerate}[label=\textit{(\roman*)},leftmargin=*,itemsep=2pt]
+\item $\mathcal E_A$ is CPTP and idempotent. Its fixed states are
+exactly density matrices diagonal in the molecule basis and supported
+on $C_A$. If $A\subseteq B$, then
+$\mathcal E_A\mathcal E_B=\mathcal E_B\mathcal E_A=\mathcal E_A$.
+\item For any state $\rho$ and any $B\subseteq X$, let
+$\Pi_B=\sum_{x\in B}|x\rangle\langle x|$. Then
+\[
+ \operatorname{tr}(\Pi_B\mathcal E_A(\rho))
+ =\operatorname{tr}(\Pi_{q_A^{-1}(B)}\rho).
+\]
+Thus the reverse map $B\mapsto q_A^{-1}(B)$ is the exact pullback of
+this declared channel's molecule-event probabilities.
+\item With strict-feedback residual $A\in2^U$, define a map from
+$(2^U,2^X)$ to itself by
+\[
+ f(S,A)=D(S),\qquad g(A,B)=q_A^{-1}(B).
+\]
+These maps have the types of the main manuscript's strict-feedback type convention. Choosing
+the state-dependent residual $A=S$ at each update gives the forward
+pruning iteration and its associated event pullback. The forward
+iteration stabilizes at the coreflection $P(S)$.
+\item For any $\gamma>0$, $\mathcal L_A=\gamma(\mathcal E_A-I)$
+generates the CPTP semigroup
+$e^{t\mathcal L_A}=e^{-\gamma t}I+(1-e^{-\gamma t})\mathcal E_A$.
+When $\mathcal E_A\ne I$, its decay gap is $\gamma$, regardless of
+RAF size. This is a model-dependent relaxation rate, not a measured
+biological or Zeno rate.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each $q_A$ maps into $C_A$ and fixes $C_A$, and
+$\sum_xK_{A,x}^\dagger K_{A,x}=I$, giving a CPTP measure-and-prepare
+channel. Its output is diagonal and supported on $C_A$; every such
+state is fixed, proving idempotence and the fixed-state description.
+For nested sets $C_A\subseteq C_B$, direct inspection yields
+$q_Aq_B=q_Bq_A=q_A$, including on the food anchor $f_0$; the channel
+composition identity follows on basis projectors and both maps erase
+coherences. The trace identity follows by summing the input diagonal
+probabilities over $q_A^{-1}(B)$. The stated strict-feedback types
+are immediate; the selected residual convention is extra data, not a
+canonical coend-optic realization. Finally, idempotence gives the
+exponential formula, a convex mixture of CPTP maps. As a linear
+projection $\mathcal E_A$ is diagonalizable with eigenvalues zero and
+one, so $\gamma(\mathcal E_A-I)$ has eigenvalues $-\gamma$ and $0$
+when $\mathcal E_A\ne I$.
+\end{proof}
+\begin{remark}[Interpretation and limitations]
+The channel is a deliberately chosen classical reachability encoding:
+unreachable labels are redirected to a food anchor and all quantum
+coherence is discarded. The event pullback is therefore a mathematically
+exact feedback map for this encoding, not evidence that catalysts are
+quantum channels, or that a metabolic system physically resets to
+food. Theorem~\ref{thm:raf-coend-optic} gives a separate, explicitly
+typed residual-dependent coend construction; neither construction
+provides the remaining six semantic optics, a geometric curvature comparison, a
+state-dependent Zeno predictor, or a biological viability proof.
+\end{remark}
+
+\begin{theorem}[A non-adapter coend optic for RAF pruning and events]
+\label{thm:raf-coend-optic}
+Under the hypotheses of Theorem~\ref{thm:raf-reachability-channel},
+put $M=2^U$ and $C=2^U\times2^X$. The residual $R=2^U$ and maps
+\[
+ f(S,A)=D(S\cap A),\qquad
+ g(A,B)=\bigl((A,q_A^{-1}(B)),A\bigr),\quad (A,B)\in C,
+\]
+are a coend-optic representative from $(M,C)$ to itself. Its
+normal-form behavior is
+\[
+ u(S,(A,B))=D(S\cap A),\qquad
+ v(A,B)=(A,q_A^{-1}(B)).
+\]
+On the matched feedback slice $A=S$, the forward output is $D(S)$
+and the event pullback is exactly that of the channel $\mathcal E_S$.
+If the network has a nonempty RAF, this coend optic is not an adapter.
+\end{theorem}
+\begin{proof}
+The map $f:M\times R\to M$ and
+$g:C\to C\times R$ have precisely the types in
+the Set coend-optic definition recalled above. The normal form and matched-slice claim
+follow by substitution and Theorem~\ref{thm:raf-reachability-channel}.
+If $Q$ is a nonempty RAF, monotonicity and $Q=D(Q)$ give
+$Q\subseteq D(U)$. For the same input $S=U$, changing the feedback
+reaction set from $A=\varnothing$ to $A=U$ changes the forward output
+from $D(\varnothing)=\varnothing$ to $D(U)\supseteq Q$.
+Thus $u$ cannot factor through $M$, and the normal-form theorem rules
+out an adapter representative.
+\end{proof}
+\begin{remark}[The meaning of the coend construction]
+The feedback reaction set $A$ is an explicitly supplied policy or
+mask, not automatically the actual chemical state. The diagonal
+selection $A=S$ is an external choice of coupling, not a canonical
+operation on the coend class. The food-anchored channel is a chosen
+encoding, not a biological reset or a proof of the remaining six
+semantic interfaces. The theorem nevertheless gives a genuine
+residual-dependent coend optic with an exact declared event decoder.
+\end{remark}
+
+\begin{proposition}[Quantum-effect extension of the RAF optic]
+\label{prop:raf-quantum-effect-optic}
+In the setting of Theorem~\ref{thm:raf-coend-optic}, let
+$\mathrm{Eff}(\mathcal H)=\{E=E^\dagger:0\le E\le I\}$ and set
+$C_Q=2^U\times\mathrm{Eff}(\mathcal H)$. The residual $2^U$ and maps
+\[
+ f_Q(S,A)=D(S\cap A),\qquad
+ g_Q(A,E)=\bigl((A,\mathcal E_A^*(E)),A\bigr)
+\]
+define a coend optic on $(2^U,C_Q)$. Its backward map is well typed,
+and for every density matrix $\rho$,
+\[
+ \operatorname{tr}(E\mathcal E_A(\rho))
+ =\operatorname{tr}(\mathcal E_A^*(E)\rho).
+\]
+The event embedding $j(A,B)=(A,\Pi_B)$ intertwines the event and
+quantum-effect normal-form behaviors: the forward outputs agree and
+$v_Q\circ j=j\circ v$.
+\end{proposition}
+\begin{proof}
+The Hilbert--Schmidt adjoint of a CPTP map is unital and completely
+positive. Hence it maps effects into effects, so $g_Q$ has the stated
+type. The trace identity is the defining adjunction. For
+$E=\Pi_B$, direct evaluation gives
+$\mathcal E_A^*(\Pi_B)=\Pi_{q_A^{-1}(B)}$; this and the identical
+forward map prove the two intertwining identities. No invertibility
+of the embedding $j$ is asserted.
+\end{proof}
+\begin{remark}
+This effect-valued decoder extends the exact event decoder to arbitrary
+quantum measurements for the declared measure-and-prepare model. It
+does not establish that the biological reaction system implements
+that channel or that a separate quantum predictor has been coupled to
+it. In particular it is not an identification with the seven-arc
+predictive--Zeno intertwiner.
+\end{remark}
+
+\begin{theorem}[Finite convergence of the matched RAF--channel model]
+\label{thm:raf-channel-dynamics}
+Under Theorem~\ref{thm:raf-reachability-channel}, define the coupled
+update on reaction subsets and density matrices by
+\[
+ \mathcal T(S,\rho)=\bigl(D(S),\mathcal E_S(\rho)\bigr).
+\]
+For an initial pair $(S_0,\rho_0)$, let $S_n=D^n(S_0)$ and let
+$m\le |U|$ be the first index for which $S_m=P(S_0)$. Then
+\[
+ \mathcal T^n(S_0,\rho_0)=
+ \bigl(S_n,\mathcal E_{S_{n-1}}(\rho_0)\bigr)\quad(n\ge1),
+ \qquad
+ \mathcal T^{m+1}(S_0,\rho_0)=
+ \bigl(P(S_0),\mathcal E_{P(S_0)}(\rho_0)\bigr),
+\]
+and the latter pair is fixed. Its fixed points are precisely the
+pairs $(S,\rho)$ where $S$ is a RAF or empty and $\rho$ is diagonal
+and supported on $\mathrm{cl}_S(F)$. In particular, when $|F|\ge2$
+there are at least two fixed states for each fixed reaction set, so
+$\mathcal T$ cannot be a strict contraction on a metric space
+containing both fixed pairs.
+\end{theorem}
+\begin{proof}
+The $S_n$ decrease and stabilize by the coreflection theorem. Since
+$S_n\subseteq S_{n-1}$, the nested-channel identity gives
+$\mathcal E_{S_n}\mathcal E_{S_{n-1}}=\mathcal E_{S_n}$.
+Induction yields the displayed formula, including the first update;
+at index $m+1$ both components are fixed. The fixed-point
+characterization follows from $D(S)=S$ and the channel fixed-state
+characterization. When $|F|\ge2$, distinct food basis states are
+both supported on every food closure. A strict contraction cannot
+have two distinct fixed points, since their distance would be at
+most a constant $k<1$ times itself.
+\end{proof}
+\begin{theorem}[Pruning layers determine event dynamics]
+\label{thm:raf-pruning-event-dynamics}
+In Theorem~\ref{thm:raf-channel-dynamics}, put
+$S_n=D^n(S_0)$, $C_n=\mathrm{cl}_{S_n}(F)$, $C_{-1}=X$, and
+$\mu(B)=\operatorname{tr}(\Pi_B\rho_0)$. For any molecule event
+$B\subseteq X$, let $p_n(B)=\operatorname{tr}(\Pi_B\rho_n)$ for the
+coupled iterates. Then, for $n\ge0$,
+\[
+ p_{n+1}(B)-p_n(B)=
+ \begin{cases}
+ -\mu\bigl(B\cap(C_{n-1}\setminus C_n)\bigr),&f_0\notin B,\\[2pt]
+ \phantom{-}\mu\bigl((C_{n-1}\setminus C_n)\setminus B\bigr),&f_0\in B.
+ \end{cases}
+\]
+Thus every event excluding the anchor has nonincreasing probability,
+and every event containing it has nondecreasing probability. These
+changes are exactly the initial probability mass of the appropriate
+newly unreachable labels; they may vanish even when reactions are
+removed. Once $S_m=P(S_0)$, the event probabilities stabilize no later
+than update $m+1$ and are those of $\mathcal E_{P(S_0)}(\rho_0)$.
+\end{theorem}
+\begin{proof}
+The closures $C_n$ are nested. For $n\ge1$, the coupled-dynamics
+formula and the event pullback give
+$p_n(B)=\mu(q_{S_{n-1}}^{-1}(B))$. The same formula for $p_0$ holds
+if the map associated with $C_{-1}=X$ is taken to be the identity.
+If $f_0\notin B$, the preimage is $B\cap C_{n-1}$; if $f_0\in B$,
+it is $X\setminus(C_{n-1}\setminus B)$. Subtracting consecutive
+expressions gives the two formulas. Stabilization follows from
+Theorem~\ref{thm:raf-channel-dynamics}. The probabilities concern the
+chosen reachability-encoding channel, not a measured concentration.
+\end{proof}
+
+\begin{proposition}[Static coend composition versus reselected feedback]
+\label{prop:raf-static-coend-feedback}
+Let $\mathcal O$ be the coend optic of
+Theorem~\ref{thm:raf-coend-optic}. For $n\ge1$, its $n$-fold coend
+composite has Set normal form
+\[
+ u_n(S,(A,B))=D^n(S\cap A),\qquad
+ v_n(A,B)=(A,q_A^{-1}(B)).
+\]
+Consequently, inserting $S=A=S_0$ into this \emph{fixed-feedback}
+composite gives the same forward reaction set $S_n$ as the coupled
+pruning dynamics, but its backward event remains $q_{S_0}^{-1}(B)$.
+By contrast, the coupled dynamics reselects the feedback from the
+current forward state at each step and its $n$-step event pullback is
+$q_{S_{n-1}}^{-1}(B)$. These two backward observables can differ.
+\end{proposition}
+\begin{proof}
+The optic normal-composition formula keeps the $A$ component of
+feedback fixed. Since $D(S\cap A)\subseteq A$, induction gives the
+forward expression; since $q_A^2=q_A$, its inverse-image operation is
+idempotent, giving the backward expression. For the reselected coupled
+model, the successive channel pullbacks are
+$q_{S_0}^{-1}\cdots q_{S_{n-1}}^{-1}$, which equal
+$q_{S_{n-1}}^{-1}$ by the nested-channel identities. If
+$x\in C_0\setminus C_1$, then $x\ne f_0$, and for $B=\{x\}$ the
+first preimage contains $x$ while the second is empty. Thus a diagonal
+feedback selection at every update cannot in general be replaced by a
+single diagonal selection after coend composition. No canonical feedback
+operation on coend classes is asserted.
+\end{proof}
+
+\begin{theorem}[A state-carrying optic for nested projection channels]
+\label{thm:nested-channel-state-optic}
+Let $(P,\le)$ be a poset, $D:P\to P$ any deflationary map, and
+$\{\mathcal E_A\}_{A\in P}$ a family of CPTP maps on a fixed
+finite-dimensional Hilbert space such that, whenever $A\le B$,
+\[
+ \mathcal E_A\mathcal E_B=\mathcal E_B\mathcal E_A=\mathcal E_A.
+\]
+Write $\mathrm{Eff}(\mathcal H)$ for the quantum effects and put
+$C=P\times\mathrm{Eff}(\mathcal H)$. The Set adapter endomorphism of
+$(P,C)$ with forward $D$ and backward
+$v(A,E)=(D(A),\mathcal E_A^*(E))$ has, for $n\ge1$, normal form
+\[
+ u_n(S,(A,E))=D^n(S),\qquad
+ v_n(A,E)=\bigl(D^n(A),\mathcal E_{D^{n-1}(A)}^*(E)\bigr).
+\]
+For the coupled update $T(S,\rho)=(D(S),\mathcal E_S(\rho))$,
+the boundary choice $A=S_0$ yields
+\[
+ u_n(S_0,(S_0,E))=D^n(S_0),\quad
+ v_n(S_0,E)=(D^n(S_0),E_n),\quad
+ \operatorname{tr}(E\rho_n)=\operatorname{tr}(E_n\rho_0),
+\]
+where $(S_n,\rho_n)=T^n(S_0,\rho_0)$. These statements do not
+require monotonicity of $D$, finiteness of $P$, or stabilization.
+\end{theorem}
+\begin{proof}
+The channel adjoints map effects to effects, giving a well-typed
+adapter. Deflationarity gives the descending chain
+$A\ge D(A)\ge\cdots$. The nested absorption identities, including
+idempotence at equal indices, imply that compositions of channels
+along a finite descending chain collapse to the channel at its smallest
+index, independent of order; the same holds for their adjoints.
+The Set normal-composition law therefore gives the displayed normal
+form. The coupled state is
+$\rho_n=\mathcal E_{D^{n-1}(S_0)}(\rho_0)$ for $n\ge1$; the trace
+adjunction gives the observable equality. The forward state equality
+is immediate.
+\end{proof}
+
+\begin{theorem}[A state-carrying optic for the coupled RAF channel]
+\label{thm:raf-state-carrying-optic}
+In the finite RAF--channel model of
+Theorem~\ref{thm:raf-reachability-channel}, put $M=2^U$ and
+$C_Q=2^U\times\mathrm{Eff}(\mathcal H)$. Define the Set adapter
+endomorphism $\mathcal L$ of $(M,C_Q)$ by the forward map
+$S\mapsto D(S)$ and the backward map
+\[
+ v(A,E)=\bigl(D(A),\mathcal E_A^*(E)\bigr).
+\]
+Thus the normal-form forward behavior is $u(S,(A,E))=D(S)$.
+For every $n\ge1$, the normal form of $\mathcal L^n$ is
+\[
+ u_n(S,(A,E))=D^n(S),\qquad
+ v_n(A,E)=\bigl(D^n(A),\mathcal E_{D^{n-1}(A)}^*(E)\bigr).
+\]
+With the explicitly chosen boundary feedback $A=S_0$, let
+$(S_n,\rho_n)=\mathcal T^n(S_0,\rho_0)$ be the coupled dynamics of
+Theorem~\ref{thm:raf-channel-dynamics}, and let
+$(A_n,E_n)=v_n(S_0,E)$. Then for every density matrix $\rho_0$ and
+every effect $E$,
+\[
+ u_n(S_0,(S_0,E))=S_n=A_n,\qquad
+ \operatorname{tr}(E\rho_n)=\operatorname{tr}(E_n\rho_0).
+\]
+These equations are a forward-and-backward observable intertwining of
+this selected adapter construction and the declared coupled dynamics.
+For $n=0$ the analogous statement holds with the identity optic.
+The event-valued version is obtained by replacing $E$ with $\Pi_B$;
+its backward map is $(A,B)\mapsto(D(A),q_A^{-1}(B))$ and the event
+to effect embedding intertwines the two adapters.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:raf-reachability-channel} supplies precisely the
+nested-channel absorption hypothesis of
+Theorem~\ref{thm:nested-channel-state-optic}, and the RAF pruning map
+is deflationary. The general theorem therefore gives the normal forms
+and intertwining for all $n\ge1$. For an event,
+$\mathcal E_A^*(\Pi_B)=\Pi_{q_A^{-1}(B)}$, so the embedding
+$(A,B)\mapsto(A,\Pi_B)$ commutes with the backward maps; the forward
+maps coincide. The identity case is immediate.
+\end{proof}
+
+\begin{remark}[Why state carrying works here and its limits]
+\label{rem:raf-state-carrying-scope}
+The adapter in Theorem~\ref{thm:raf-state-carrying-optic} is not the
+non-adapter optic of Theorem~\ref{thm:raf-coend-optic}: it changes the
+backward interface to advance a stored reaction set, and uses an
+explicit initial diagonal choice $A=S_0$. Its agreement with the coupled
+model depends on the nested channels' absorption and commutation.
+Idempotence alone is insufficient. For example, on $X=\{0,1,2\}$ let
+$q_0=(0,0,2)$ and $q_1=(0,1,1)$, written as their values at
+$0,1,2$. Both are idempotent and fix $0$, but for $B=\{0\}$,
+$q_1^{-1}q_0^{-1}(B)=X$ whereas
+$q_0^{-1}q_1^{-1}(B)=\{0,1\}$. Thus reversing the order of pullbacks
+can change the event. The constructed adapter is a genuine typed
+realization of the declared synthetic model, not a canonical
+state-selection mechanism, an identification with physical chemistry,
+or a realization of the remaining six semantic interfaces.
+\end{remark}
+
+\begin{remark}[A selected model, not semantic unification]
+This coupled model uses the matched feedback choice $A=S$ from
+Theorem~\ref{thm:raf-coend-optic} and fixes an explicit order: prune
+and apply the channel associated with the pre-pruning set. It proves
+a finite-time combinatorial/channel limit, while exposing a family of
+possible limiting states rather than a unique predictive fixed point.
+The food-reset encoding and feedback selection remain modeling choices.
+\end{remark}
+
+\section{A pinned-network pruning and channel calculation}
+The main manuscript gives the following finite reaction network over
+$X=\{a,b,\ldots,m\}$ with food $F=\{a,b\}$. Each listed
+catalyst set is disjunctive: at least one catalyst must lie in the
+food-generated closure. The reaction set is $U=\{r_1,\ldots,r_{11}\}$.
+\[
+\begin{aligned}
+ r_1 &: a+b\to c\quad\{d,e\}, & r_2 &: a+c\to d\quad\{c\},\\
+ r_3 &: b+d\to e\quad\{c,d\}, & r_4 &: c+d\to f\quad\{e\},\\
+ r_5 &: a+d\to g\quad\{c\}, & r_6 &: f+g\to h\quad\{c,e\},\\
+ r_7 &: b+f\to i\quad\{d,g\}, & r_8 &: g+h\to j\quad\{e,i\},\\
+ r_9 &: h+i\to k\quad\{j,c\}, & r_{10} &: j+k\to l\quad\{f,g\},\\
+ r_{11}&: k+l\to m\quad\{h,i\}. &&
+\end{aligned}
+\]
+For a subset $A$, let $C_A$ be the food-generated closure under the
+reactions in $A$ (ignoring catalysis while calculating closure), and
+let $D(A)$ retain those reactions in $A$ whose reactants and at least
+one catalyst belong to $C_A$. Iterating $D$ gives the stabilized
+subset $P(A)$. For the selected event encoder define
+$q_A(x)=x$ for $x\in C_A$ and $q_A(x)=a$ otherwise. Its classical
+channel sends basis label $x$ to $q_A(x)$ and discards coherences.
+The fixed-feedback optic calculation below repeatedly uses $q_{S_0}$,
+whereas the coupled update reselects $q_{S_n}$ at step $n$. These are
+specified encoding and feedback choices, not claims about biological
+reset dynamics.
+
+\begin{remark}[A pinned-network intervention with distinct observables]
+\label{rem:raf-coend-pinned-intervention}
+For the eleven-reaction network just specified, start from $S_0=U\setminus\{r_3\}$. Exact food-closure pruning
+gives
+\[
+\begin{aligned}
+ S_0&=\{r_1,r_2,r_4,r_5,r_6,r_7,r_8,r_9,r_{10},r_{11}\},\\
+ S_1&=\{r_1,r_2,r_5,r_6,r_7,r_8,r_9,r_{10},r_{11}\},\\
+ S_2&=\{r_1,r_2,r_5\}=P(S_0).
+\end{aligned}
+\]
+Their closures are $C_0=\{a,b,c,d,f,g,h,i,j,k,l,m\}$ and
+$C_1=C_2=\{a,b,c,d,g\}$.
+Use the explicitly chosen anchor $a$ and initial density matrix uniform
+on the thirteen molecule labels. For the event
+$B=\{f,h,i,j,k,l,m\}$, the matched channel model gives probability
+$7/13$ after update one and $0$ after update two. The twice-composed
+coend optic with its feedback fixed at $A=S_0$ instead pulls this event
+back to probability $7/13$. Its forward reaction output still agrees
+with $S_2$. The calculation is an exact consequence of the declared
+combinatorial network and synthetic channel, not a predicted biological
+knockout outcome or a validation of the remaining semantic arcs.
+\end{remark}
+
+
+\section{Selected feedback--Zeno constructions}
+Let $P$ be an orthogonal projector on a finite-dimensional Hilbert
+space, and $\mathcal D_P$ the supported density matrices with trace
+distance $d(\rho,\eta)=\tfrac12\|\rho-\eta\|_1$. The main manuscript
+proves a Zeno-limit theorem for any target
+$\sigma:\mathcal D_P\to\mathcal D_P$ with Lipschitz constant $a<1$.
+The selected models below illustrate its assumptions or a separate
+postselection estimate; they are not identified with the semantic
+predictor or with a physical single-copy feedback procedure.
+
+\begin{remark}[A nonconstant feedback example beyond depolarization]
+\label{rem:feedback-example}
+Assume $P$ is proper and choose density matrices $\sigma_0,\sigma_1$
+supported on $P$, a density matrix $\omega$ supported on $P^\perp$,
+and an effect $0\leq M\leq I$. For $0<a<1/2$, put
+\[
+ m(\rho)=\operatorname{tr}(M\rho),\quad
+ \sigma_\rho=\bigl(1-a m(\rho)^2\bigr)\sigma_0
+                   +a m(\rho)^2\sigma_1.
+\]
+For $p,s\in(0,1]$, define, for each fixed $\rho$, the CPTP channel
+\[
+ \Phi_\rho(X)=s\bigl((1-p)X+p\operatorname{tr}(X)\sigma_\rho\bigr)
+       +(1-s)\operatorname{tr}(X)\omega.
+\]
+On $\mathcal D_P$ the success probability is the constant $s$ and
+$F(\rho)=(1-p)\rho+p\sigma_\rho$. Since
+$|m(\rho)-m(\eta)|\leq\tfrac12\|\rho-\eta\|_1$ and
+$\|\sigma_1-\sigma_0\|_1\leq2$, we have
+$\|\sigma_\rho-\sigma_\eta\|_1\leq2a\|\rho-\eta\|_1$.
+Consequently $\Lip(F)\leq1-p+2pa<1$. Banach's theorem gives a
+unique feedback-consistent state even though the channel selection
+is state-dependent and, when $m$ is nonconstant on $\mathcal D_P$ and
+$\sigma_1\ne\sigma_0$, the update is nonlinear. This sharper direct estimate is
+useful even when the sufficient bound $2L/q<1$ is too conservative;
+that bound is not necessary for contraction.
+\end{remark}
+
+
+
+\begin{proposition}[A POVM target satisfying the general hypothesis]
+\label{prop:povm-zeno-illustration}
+Choose a finite POVM $\{E_j\}$ on $P$, supported target states
+$\sigma_j,\sigma_0$, a total-variation nonexpansive map $R$ from the
+probability simplex to itself, and $a\in[0,1)$. Then
+\[
+ \sigma(\rho)=(1-a)\sigma_0+a\sum_j R(p(\rho))_j\sigma_j,
+ \qquad p_j(\rho)=\operatorname{tr}(E_j\rho),
+\]
+maps $\mathcal D_P$ to itself and has trace-distance Lipschitz
+constant at most $a$. Thus it satisfies the main theorem's target
+hypothesis. For two outcomes, the nonlinear map
+$R(p_0,p_1)=(p_0^2/2,1-p_0^2/2)$ is total-variation nonexpansive.
+\end{proposition}
+\begin{proof}
+Measurement contracts trace distance to total variation, $R$ is
+nonexpansive, and preparing the states $\sigma_j$ from classical
+probabilities contracts total variation to trace distance. Multiplying
+by $a$ yields the stated bound. In the two-outcome example,
+$|p_0^2-q_0^2|/2\le |p_0-q_0|$ for $p_0,q_0\in[0,1]$.
+\end{proof}
+
+\begin{remark}[A three-level numerical illustration]
+Use the main theorem's feedback and postselection steps with
+$P=\operatorname{diag}(1,1,0)$,
+\[
+ H=\begin{pmatrix}0&0.6&0\\0.6&0&0.7\\0&0.7&0\end{pmatrix},\quad
+ \lambda=1,\quad a=0.35,\quad
+ \sigma_0=\operatorname{diag}(0.8,0.2),\quad
+ \sigma_1=\operatorname{diag}(0.15,0.85),
+\]
+where the last two matrices act on the range of $P$. Use the two
+basis projectors as the POVM and the preceding nonlinear decoder,
+with initial projected state $\operatorname{diag}(0.05,0.95)$.
+At total time $2$, reducing $\tau$ from $0.1$ to $0.00625$ reduced
+the computed trace-distance discrepancy from $0.009815$ to $0.000589$
+and increased the computed all-success probability from $0.94658$ to
+$0.99651$. These are numerical sanity checks of the selected model,
+not a rerun of Claim G, a proof of the theorem, or a realized semantic
+optic.
+\end{remark}
+
+\end{document}
