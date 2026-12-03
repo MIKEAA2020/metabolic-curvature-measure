@@ -1,0 +1,47 @@
+SciPy 1.17.1 threshold for score |dv| > 1e-6; two-stage split LP.
+
+MODEL iJO1366 sha256 2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f objective [('BIOMASS_Ec_iJO1366_core_53p95M', np.float64(1.0))]
+tol 1e-07 WT growth 0.103666583388 pFBA L1 91.9647691662 residual 1e-14
+b0180 proper growth -0 pFBA_L1 20.9106382979 score 164.975322038 changed 422 disabled 2 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+b0180 substring growth -0 pFBA_L1 20.9106382979 score 164.975322038 changed 422 disabled 14 mass_inf 1.78e-14 bounds_inf 0 objective_gap -0
+  selector_distance_L1 5.35682609382e-14 score_diff -2.84217094304e-13
+b3412 proper growth -0 pFBA_L1 20.9106382979 score 164.975322038 changed 422 disabled 1 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+b3412 substring growth -0 pFBA_L1 20.9106382979 score 164.975322038 changed 422 disabled 1 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+b0776 proper growth -0 pFBA_L1 20.9106382979 score 164.975322038 changed 422 disabled 1 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+b0776 substring growth -0 pFBA_L1 20.9106382979 score 164.975322038 changed 422 disabled 1 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+tol 1e-09 WT growth 0.103666583392 pFBA L1 91.9647691687 residual 7.69e-15
+b0180 proper growth -0 pFBA_L1 20.9106382979 score 164.97532205 changed 422 disabled 2 mass_inf 8.88e-16 bounds_inf 0 objective_gap -0
+b0180 substring growth -0 pFBA_L1 20.9106382979 score 164.97532205 changed 422 disabled 14 mass_inf 1.51e-14 bounds_inf 0 objective_gap -0
+  selector_distance_L1 4.01345623402e-14 score_diff -1.13686837722e-13
+b3412 proper growth -0 pFBA_L1 20.9106382979 score 164.97532205 changed 422 disabled 1 mass_inf 8.88e-16 bounds_inf 0 objective_gap -0
+b3412 substring growth -0 pFBA_L1 20.9106382979 score 164.97532205 changed 422 disabled 1 mass_inf 8.88e-16 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+b0776 proper growth -0 pFBA_L1 20.9106382979 score 164.97532205 changed 422 disabled 1 mass_inf 8.88e-16 bounds_inf 0 objective_gap -0
+b0776 substring growth -0 pFBA_L1 20.9106382979 score 164.97532205 changed 422 disabled 1 mass_inf 8.88e-16 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+
+MODEL iML1515 sha256 009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256 objective [('Ec_biomass_iML1515_core_75p37M', np.float64(1.0))]
+tol 1e-07 WT growth 0.103669270148 pFBA L1 130.381051148 residual 4.71e-14
+b0778 proper growth -0 pFBA_L1 45.5387234043 score 253.499103962 changed 412 disabled 1 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+b0778 substring growth -0 pFBA_L1 45.5387234043 score 253.499103962 changed 412 disabled 1 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+b0180 proper growth -0 pFBA_L1 45.5387234043 score 253.499103962 changed 412 disabled 2 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+b0180 substring growth -0 pFBA_L1 45.5387234043 score 253.499103962 changed 412 disabled 14 mass_inf 3.55e-15 bounds_inf 0 objective_gap -0
+  selector_distance_L1 1.09912079438e-14 score_diff 2.84217094304e-14
+b3412 proper growth -0 pFBA_L1 45.5387234043 score 253.499103962 changed 412 disabled 1 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+b3412 substring growth -0 pFBA_L1 45.5387234043 score 253.499103962 changed 412 disabled 1 mass_inf 1.78e-15 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+tol 1e-09 WT growth 0.103669270148 pFBA L1 130.381051148 residual 2.75e-14
+b0778 proper growth -0 pFBA_L1 45.5387234043 score 253.499103963 changed 412 disabled 1 mass_inf 5.33e-15 bounds_inf 0 objective_gap -0
+b0778 substring growth -0 pFBA_L1 45.5387234043 score 253.499103963 changed 412 disabled 1 mass_inf 5.33e-15 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+b0180 proper growth -0 pFBA_L1 45.5387234043 score 253.499103963 changed 412 disabled 2 mass_inf 5.33e-15 bounds_inf 0 objective_gap -0
+b0180 substring growth -0 pFBA_L1 45.5387234043 score 253.499103963 changed 412 disabled 14 mass_inf 5.66e-15 bounds_inf 0 objective_gap -0
+  selector_distance_L1 5.91748872125e-14 score_diff 2.84217094304e-13
+b3412 proper growth -0 pFBA_L1 45.5387234043 score 253.499103963 changed 412 disabled 1 mass_inf 5.33e-15 bounds_inf 0 objective_gap -0
+b3412 substring growth -0 pFBA_L1 45.5387234043 score 253.499103963 changed 412 disabled 1 mass_inf 5.33e-15 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+
+Scope: one sampled condition and implementation, no uniqueness or exact optimality proof; reference and knockout selection matter.
