@@ -1,0 +1,68 @@
+the substantive issues so far are the policy-fiber identity (simplex vs SO(3)), the Claim-E threshold mismatch, an ambiguous counterexample in the nested-channel theorem, and a few unverifiable constants. In the benchmark battery I found one new internal contradiction (phosphate dose response) and several precision points; reading the last 850 lines now.
+Full read-through done (all 10,167 lines). Two more findings from the closing sections: the "exactly eight corrupted calls" count does not reconcile with the rows the text enumerates, and the E14 kernel vector looks inconsistent with the standard BiGG stoichiometry of the three reactions named. I'm verifying the second point against the actual iJO1366 model file before putting it in the report.
+The audit report is assembled and re-checked; I'm now placing it in the repository with the audit scripts, then committing. The remote `main` is still at `cc5805f`, the version I audited, so no line numbers shift.
+The mathematics of `companion_categorical_v21.txt` holds up: I checked all 142 proved statements and none is false as written, and no proof needs a change. The problems are in definitions and reporting: nine internal inconsistencies or gaps, and seven places where the text quotes a number or object it never supplies, so a reader cannot check it.
+
+The full audit is [companion_categorical_v21_scientific_audit.md](/home/z/my-project/metabolic-curvature-measure/download/companion_categorical_v21_scientific_audit.md). It covers the file as it stands on `main` at `cc5805f`, and every line number below refers to that file. **The commits are local only; I could not push** (details at the end).
+
+## Internal inconsistencies and gaps
+
+| # | Location | What is wrong | Repair |
+|---|---|---|---|
+| A1 | L207–226, L246–263 vs L596–600, L972, L4337, L4393–4396 | The policy fiber is the open simplex in Definition `struct` and its remark, with SO(3) as the structure group. Four later passages call SO(3) (once S¹) the fiber itself, and L4337 cites Definition `struct` for the opposite. | State the geometry once: the fiber is the simplex, SO(3) the structure group. |
+| A2 | L433–437 | The RAF closure recurrence puts sets inside braces, so it adds sets as elements rather than molecules. | Replace the braces with a big union. |
+| A3 | L203–206 vs L2684–2698 | Definition 2.1 asserts D_V(a) = κ(a) = a² as a "model-specific relation"; the later remark says the same equality has not been derived. | Delete "κ(a) = a²" from the definition. |
+| A4 | L9326–9332, L8896–8903, L9398–9401 | "Exactly eight corrupted calls" cannot be reconstructed: the rows listed give 6 or 11, and the phosphate proposition says four. `fabI` is also listed as a trace-quota gene without a reason. | Add a one-row-per-call table; give the reason for `fabI` or correct it. |
+| A5 | L8231–8233, L8259–8279 | The network battery never explains its regressions. Four of the six steps create a new endpoint failure, and the step named for the ASP–PYR route leaves PYR failing. | State each step's mechanism and whether the run showed a repair, a regression, or both. |
+| A6 | L8996–8998 vs L8877–8883 | The iron remark says phosphate does not give one dose response on both media, but phosphate gives 0.259 and 0.104 on both. | Delete the contrast or name a property that does distinguish iron. |
+| A7 | L2665–2668 vs L4541–4543 | Claim E's table test adds a noncommuting statistic that is not in the definition, and weakens "large" to "greater than 1". | Make the definition and the test describe the same claim. |
+| A8 | L476–494 | The rate–distortion definition asserts a bound by K(x) and semicomputability without requiring d(x, x) ≤ D or a computable d. | Add both hypotheses. |
+| A9 | L6893–6898 | The nested-channel counterexample writes q₀ = (0, 0, 2), which is not a probability vector. It works only if q₀ and q₁ are read as relabeling maps on the labels. | Write them out as relabeling maps. |
+
+A1 matters most, because the two spaces are not interchangeable: the simplex is simply connected, so any non-abelian holonomy must live in the structure group. A4 and A5 matter most for the benchmark, because they are where a claim rests on data the text does not show.
+
+## Numbers the text needs but does not give
+
+1. **Inflation factors 63.2, 63.2 and 11.8 (L1796–1800).** These cannot be derived from anything in the file; this is the only numerical statement I could not reproduce.
+2. **Precision at K is not monotone (L8451–8452).** P@10 is 0.700, P@100 is 0.680 and P@200 is 0.805, so 32 of the 39 false positives in the top 200 sit in the top 100. The text does not discuss this.
+3. **The acetate-kinase cycle (L9203–9205) is not specified.** It is the stated reason the oxygen correlation rises from +0.603 to +0.945.
+4. **The maintenance endpoints (L9000–9008).** They lie inside the false-viability band, and 10 or 11 of the endpoint gains are not named.
+5. **"Degrades only gracefully" (L8684–8686) describes a rise**, from +0.603 to +0.775.
+6. **Wrong definition reference.** Future directions item 9 (L10042–10043) and the battery caption (L8246) cite `def:autopoiesis-phase3` for the three-phase closure test, which is `def:autopoiesis`.
+7. **Optic typing attribution (L280–305).** The mathematics is correct; I could not verify that the cited Riley paper uses this typing.
+
+## What the Keio benchmark validates
+
+The strong agreement (MCC 0.72, or 0.88 in glucose-only medium) is with the model's own essentiality labels at the canonical flux vertex. Against the Keio collection itself the association is weak: r = +0.085, held-out MCC 0.085, and accuracy 0.26 against a majority baseline of 0.89. The cross-rebuild arm gives r = −0.018.
+
+The text states most of this but omits the dependence on the vertex. On iML1515 at the maintenance endpoint, the correlation runs from 0.475 to 0.943 depending on how ties are resolved.
+
+## Proof audit
+
+- **Coverage:** the report gives a verdict for each of the 174 statements.
+  - 101 were re-derived independently, by hand or with SymPy, NumPy and Monte Carlo.
+  - 41 were checked and follow from the cited lemmas.
+  - 26 are definitions or constructions.
+  - 2 carry archived-run values whose inputs are not in the file.
+  - 4 are open or rest on a cited theorem.
+- **Numbers:** all 46 quantities recomputed from data stated in the text reproduce to rounding, apart from the inflation factors above.
+- **p-values:** seven of the nine differ from my values by more than the last digit, by up to a factor of 1.76. All seven lie inside the interval left by rounding r and ρ to three decimals. The three Spearman values reproduce only under the t approximation. Printing r and ρ to five decimals would make them checkable.
+- **Deposited models:** gene counts, ATPM bounds, the GPRs and the E14 kernel vector agree with the deposited iJO1366 and iML1515 files. The public BiGG site was unreachable, so I used those files.
+- **Cross-references:** no duplicate label and no undefined reference among 387 labels and 224 referenced keys.
+
+Three suspicions from my own first pass were wrong and are withdrawn:
+
+- the constants in the clipped-Euler theorem, which reproduce exactly;
+- the E14 kernel vector, which is in the cytosolic kernel of the deposited model;
+- the identifier at L9400, which is correctly given as `fabI`.
+
+## External audits
+
+The two uploaded audit files (three drafts) cover only the first two thirds of the manuscript.
+
+- **Confirmed:** their points on the closure recurrence (A2), the rate–distortion hypotheses (A8) and the D_V = κ equality (A3).
+- **Not confirmed:** their claim that the Fisher-minimal lift depends on a chosen identification, and their claim that a matched wall is a coordinate artifact.
+- **Already in the manuscript:** the incompatibility of contraction and conservation is the paper's own theorem, with its repair.
+
+
+The statement index is [companion_categorical_v21_statement_index.tsv](/home/z/my-project/metabolic-curvature-measure/download/companion_categorical_v21_statement_index.tsv), and the eleven scripts that reproduce the checks are in `scripts/audit_companion_v21/`; Section 9 of the report lists the commands.
