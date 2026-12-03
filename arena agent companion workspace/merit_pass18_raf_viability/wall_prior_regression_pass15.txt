@@ -1,0 +1,35 @@
+=== nonabelian_reset_coefficients.py ===
+eps=0.04 third-order scaled error=15.0026
+eps=0.02 third-order scaled error=15.237
+eps=0.01 third-order scaled error=15.3601
+eps=0.005 third-order scaled error=15.4231
+=== nonabelian_wall_coefficient.py ===
+h=0.2000 scaled_coefficient_error=0.03323289 raw_remainder=0.0013293156
+h=0.1000 scaled_coefficient_error=0.01659681 raw_remainder=0.0001659681
+h=0.0500 scaled_coefficient_error=0.0082945005 raw_remainder=2.0736251e-05
+h=0.0250 scaled_coefficient_error=0.0041464114 raw_remainder=2.5915071e-06
+h=0.0125 scaled_coefficient_error=0.0020730138 raw_remainder=3.239084e-07
+coefficient matrix:
+ [[-0.   -0.25 -0.  ]
+ [ 0.25 -0.   -0.06]
+ [-0.    0.06 -0.  ]]
+commutator norm: 0.5656854249492381
+=== wall_regimes.py ===
+h=0.200 matching_error=8.3e-14 matched_change=0.113107 reset_change=0.437301
+h=0.100 matching_error=2.76e-14 matched_change=0.0282838 reset_change=0.213804
+h=0.050 matching_error=9.98e-15 matched_change=0.00707106 reset_change=0.106276
+h=0.025 matching_error=3.86e-15 matched_change=0.00176777 reset_change=0.0530593
+different stratum curvatures:
+h=0.200 error=8.78e-14 matched_change=0.113107
+h=0.100 error=2.78e-14 matched_change=0.0282838
+h=0.050 error=1.04e-14 matched_change=0.00707106
+h=0.025 error=4.02e-15 matched_change=0.00176777
+=== wall_defect_u1.py ===
+matched     h=0.200 phase=+0.08000000 formula_error=1.1e-16
+matched     h=0.100 phase=+0.02000000 formula_error=1.4e-17
+matched     h=0.050 phase=+0.00500000 formula_error=1e-17
+matched     h=0.025 phase=+0.00125000 formula_error=6.1e-18
+wall-defect h=0.200 phase=-0.22000000 formula_error=0
+wall-defect h=0.100 phase=-0.13000000 formula_error=0
+wall-defect h=0.050 phase=-0.07000000 formula_error=0
+wall-defect h=0.025 phase=-0.03625000 formula_error=0
