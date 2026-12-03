@@ -1,0 +1,64 @@
+I'll start by examining the file you uploaded.
+This is a large LaTeX theory paper (~10.5k lines). Let me map its structure before reading in depth.
+Let me run automated structural checks in parallel while I read.
+I've now read the full 10,531 lines. Let me run quantitative checks to support the review.
+Now let me build and verify a compilable version to document the structural defects precisely.
+Let me verify the two central mathematical claims of my proposed upgrade numerically.
+Let me verify the exact line anchors I'll cite in the review.
+Now let me generate the claim ledger — one of the proposed upgrades, built as a real artifact.
+Now I'll write the review document.
+Now let me assemble the build kit and verify the whole deliverable set.
+I finished the audit pass on my own review and re-checked every count against the source before closing. Four figures moved; the conclusions did not. Files are ready.
+## What the file actually is
+
+`companion_categorical_v22.txt` is a **body fragment**: no preamble, no title, no abstract, no bibliography — but it ends with a stray `\end{document}`. It uses 15 macros defined nowhere and cites 37 keys with zero bibliography entries. Nothing compiles as delivered.
+
+I reconstructed the missing preamble and bibliography and actually built it: **130 pages, 0 undefined references, 0 undefined citations**. That required a `\rm` shim — the body uses the legacy form 95 times in math, which raises "invalid in math mode" under LaTeX2e.
+
+| | |
+|---|---|
+| Lines / prose words / pages | 10,531 / 61,000 / 130 |
+| Named statements | 297 (152 theorem-like, 115 remarks) |
+| Statements containing their own scope disclaimer | **169 (57%)** |
+| "does not" / "need not" / "remains open" / "not asserted" / "not established" | 147 / 51 / 15 / 5 / 11 = 229 |
+| Median proof length | 659 characters, against 46 theorems and 90 propositions |
+| Unreferenced labels | **168 of 395 (43%)** |
+| Figures referenced / present | 11 / 0 |
+
+## The two defects that matter
+
+**1. κ is either zero or arbitrary.** L522 defines κ as a sup over margins of `[−D^V h(F)]₊ / h`. Then:
+
+- **Rescaling:** `κ_{φ∘h} = (φ′h/φ)·κ_h`, so `h ↦ h^s` multiplies κ by any factor. κ is a property of the pair (system, declared units), never of the system.
+- **Vanishing:** L2063 proves that any margin built from the active constraints gives `κ ≡ 0` "regardless of whether F itself vanishes" — then supplies its own counterexample at L2085, where the vertical bracket is `¾ ∂_y` and the margin is blind to it.
+- **Third choice:** L1987 concedes the connection is "not an intrinsic choice," and L2027 quantifies the drift under a change of fiber identification.
+
+So the central observable depends on three undeclared modelling choices — fiber identification, base metric `g_B`, margin family — and is zero for the natural margin, arbitrary for every other. The manuscript occupies both horns without noticing they are horns.
+
+The repair is cheap and I verified it numerically. Take the Fisher distance to the simplex boundary, `d_∂(p) = min_i 2 arcsin√p_i` (closed form from the square-root embedding at L2397), and define `κ_∂ = [⟨∇^F d_∂, F⟩]₊ / d_∂`. On L2085's own example: bracket `0.750000` (matches L2098), constraint-margin κ `1.3×10⁻¹⁷` (matches L2063), `κ_∂ = 0.6383` and `0.3127` at two nearby points, and `κ_∂·p_min → 0.5000` as `p_min` falls to `10⁻⁴` — a clean `1/p_min` divergence. That divergence is the bridge the application paper posits: essential genes are states near `∂`, and the geometry predicts fragility concentrates there.
+
+**2. Section 7 tests nothing, by its own admission.** Six of seven "empirical verdicts" are circular, mismatched or invalid — A fits and scores on the same 20 points (L4862), B generates data from the law it tests (L4863), C plants `0.05a^{3/2}` before fitting it (L4864), D compares two functionals already proved ordered (L4990, Prop L2985), E uses a signed residual against a magnitude with noise scales 0.005 vs 0.1 (L4871), F compares an agreement residual to a commutator norm (L4606). G is a correct `τ²` vs `2τ` calculation unrelated to the framework (L5396). The honesty is scrupulous and buried in remarks; the table still reads as five confirmations at 0.08%–5.2%.
+
+## Six upgrades
+
+1. **Canonicalise κ** with `d_∂` — removes the margin ambiguity, is nonzero exactly when curvature pushes mass toward the rarest action, and yields a falsifiable `1/p_min` law.
+2. **Invert the polarity** — the real contribution is ten proved obstructions (L2063, 5813, 3865, 6829, 6980, 6174, 6209, 8532, 1716, 3795), not a framework with ten exceptions.
+3. **Replace the "Single Composition Theorem"** — L3151 is associativity of composition, Riley's Prop 2.3 at n=7. The real theorem is that the composite requires at least ten non-canonical choices; promote that.
+4. **State the non-abelian wall defect** — L960's additive form is a U(1) accident; the general case is a Magnus/BCH commutator, which explains why L817 stops at O(ε²).
+5. **Split §7** into instrument validation (Construction L879, Prop L4651) and one pre-registered test of the divergence law.
+6. **Replace 115 scope remarks with a ledger** — `claim_ledger.csv` is the skeleton, 297 rows.
+
+Fifteen results are worth keeping as they stand (L960, 2282, 6829, 6980, 729/771/817, 334, 6563, 6677, 4729, 9459, 1194, 8136, 7373, 1993, 6497). Target after restructuring: 38–42 pages, seven sections, two appendices, no supplement.
+
+## Delivered
+
+| File | Contents |
+|---|---|
+| `review.html` / `review.pdf` | The review, 8 sections, 14 pages |
+| `claim_ledger.csv` | 297 statements: line, kind, label, proof status, scope clause, length |
+| `build/reconstructed.pdf` | The manuscript, 130 pages, compiling clean |
+| `build/preamble.tex`, `references.bib`, `body.tex`, `build.sh` | Build kit; 37 keys, 23 with full metadata, 14 flagged TODO/VERIFY, none fabricated |
+
+Two corrections from the audit worth naming: the word count is 61,000 prose words with math excluded (the 72,800 figure included math tokens), and "selected" occurs 188 times as a word (206 including *postselected*). The bibliography is 23 full / 14 flagged, not 26 / 11.
+
+**If only three things:** fix κ or drop it; move the 169 scope clauses into the ledger and let the theorems stand; let the obstructions be the paper.

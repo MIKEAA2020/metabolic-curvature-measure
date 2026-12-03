@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line-level review — companion_categorical_v22.txt</title>
+<style>
+  :root{
+    --ink:#1a1a18; --ink-2:#3d3d38; --ink-3:#6b6b62; --rule:#dcd8cf;
+    --paper:#fbfaf7; --card:#ffffff; --accent:#8a3324; --accent-2:#1f4e5f;
+    --warn:#a8620a; --ok:#2f6b46; --tint:#f3f0e9;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    font-size:17px; line-height:1.62; font-kerning:normal;
+  }
+  .wrap{max-width:840px; margin:0 auto; padding:56px 28px 120px}
+  header.mast{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:40px}
+  .kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+          color:var(--ink-3); margin:0 0 14px}
+  h1{font-size:34px; line-height:1.15; margin:0 0 14px; font-weight:600; letter-spacing:-.01em}
+  .sub{font-size:18px; color:var(--ink-2); margin:0; max-width:62ch}
+  .meta{font-family:var(--mono); font-size:12px; color:var(--ink-3); margin-top:20px;
+        display:flex; gap:22px; flex-wrap:wrap}
+  h2{font-size:23px; margin:56px 0 6px; font-weight:600; letter-spacing:-.005em;
+     padding-top:8px; border-top:1px solid var(--rule)}
+  h2 .num{font-family:var(--mono); font-size:13px; color:var(--accent);
+          display:block; margin-bottom:8px; letter-spacing:.08em}
+  h3{font-size:18px; margin:34px 0 8px; font-weight:600}
+  h4{font-size:15.5px; margin:24px 0 6px; font-weight:600; color:var(--ink-2)}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 16px; padding-left:22px}
+  li{margin:0 0 8px}
+  code,.m{font-family:var(--mono); font-size:.88em}
+  .m{font-style:italic; font-family:"Iowan Old Style",Georgia,serif; font-size:1.02em}
+  .num-t{font-variant-numeric:tabular-nums}
+  .lede{font-size:18.5px; color:var(--ink-2)}
+  .lede strong{color:var(--ink)}
+  blockquote{margin:22px 0; padding:14px 20px; border-left:3px solid var(--accent);
+             background:var(--tint); font-size:16px; color:var(--ink-2)}
+  blockquote p:last-child{margin-bottom:0}
+  blockquote cite{display:block; font-family:var(--mono); font-size:11.5px;
+                  font-style:normal; color:var(--ink-3); margin-top:8px}
+  table{width:100%; border-collapse:collapse; margin:20px 0 26px; font-size:14.5px;
+        background:var(--card); box-shadow:0 1px 0 var(--rule)}
+  th{text-align:left; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+     text-transform:uppercase; color:var(--ink-3); font-weight:600;
+     padding:10px 12px; border-bottom:1.5px solid var(--ink); vertical-align:bottom}
+  td{padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top; line-height:1.45}
+  tr:last-child td{border-bottom:none}
+  td.n,th.n{text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:13px}
+  .ln{font-family:var(--mono); font-size:12px; color:var(--accent-2);
+      background:#eef2f4; padding:1px 5px; border-radius:2px; white-space:nowrap}
+  .chip{display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.08em;
+        text-transform:uppercase; padding:2px 7px; border-radius:10px; white-space:nowrap}
+  .c-block{background:#f7e2df; color:#8a3324}
+  .c-major{background:#faead3; color:#8a5009}
+  .c-minor{background:#e6eae4; color:#3f5a45}
+  .c-ok{background:#e0efe5; color:#245e3c}
+  .card{background:var(--card); border:1px solid var(--rule); padding:22px 24px;
+        margin:24px 0; border-left:3px solid var(--accent)}
+  .card.up{border-left-color:var(--accent-2)}
+  .card .tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+             text-transform:uppercase; color:var(--accent); margin-bottom:8px}
+  .card.up .tag{color:var(--accent-2)}
+  .card h3{margin-top:0}
+  .eq{background:var(--card); border:1px solid var(--rule); padding:14px 18px;
+      margin:16px 0; font-size:16.5px; text-align:center; overflow-x:auto}
+  .note{font-size:14px; color:var(--ink-3); font-style:italic}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 28px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}.wrap{padding:36px 18px 80px}h1{font-size:27px}}
+  hr{border:none; border-top:1px solid var(--rule); margin:44px 0}
+  .foot{margin-top:64px; padding-top:20px; border-top:2px solid var(--ink);
+        font-family:var(--mono); font-size:11.5px; color:var(--ink-3); line-height:1.8}
+  .kbd{font-family:var(--mono); font-size:12.5px; background:var(--tint);
+       padding:1px 5px; border:1px solid var(--rule); border-radius:2px}
+  .tight li{margin-bottom:4px}
+  .verdict{font-size:17px; background:var(--ink); color:#f6f3ec; padding:26px 30px; margin:34px 0}
+  .verdict p{margin:0 0 12px}
+  .verdict p:last-child{margin:0}
+  .verdict .hl{color:#e8c8a0}
+
+  /* ---- print / PDF ---- */
+  @page { size:A4; margin:17mm 15mm 16mm; }
+  @page { @bottom-center { content: counter(page) " / " counter(pages);
+            font-family:"DejaVu Sans Mono",monospace; font-size:8pt; color:#8a8a80; } }
+  @media print{
+    body{background:#fff; font-size:9.9pt; line-height:1.45}
+    .wrap{max-width:none; margin:0; padding:0}
+    a{color:inherit; text-decoration:none}
+    h1{font-size:23pt} h2{font-size:15pt; margin-top:22pt} h3{font-size:12pt}
+    .verdict{break-inside:avoid; padding:16pt 18pt; margin:16pt 0}
+    .card{break-inside:avoid; margin:12pt 0}
+    table{box-shadow:none; break-inside:auto; font-size:8.8pt}
+    tr{break-inside:avoid}
+    thead{display:table-header-group}
+    h2,h3,h4{break-after:avoid}
+    blockquote{break-inside:avoid}
+    .foot{break-inside:avoid}
+    .eq{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="kicker">Manuscript review · line-level</p>
+  <h1>Stratified viability geometry, optics, and RAF sets</h1>
+  <p class="sub">A reading of <span class="kbd">companion_categorical_v22.txt</span> — 10,531 lines, 297 named statements — with a defect register and six structural upgrades.</p>
+  <div class="meta">
+    <span>10,531 lines</span><span>~61,000 words</span><span>130 pages compiled</span>
+    <span>297 statements</span><span>37 citations</span><span>0 bibliography entries</span>
+  </div>
+</header>
+
+<p class="lede">This manuscript contains <strong>a strong 30-page paper</strong>: a clean matched-versus-reset holonomy dichotomy, a sharp two-orientation protocol that recovers a curvature invariant in the limit, and roughly ten genuine no-go theorems. It is buried inside a 130-page framework paper that asserts each result and then, in the same breath, withdraws it. The single most important improvement is not local. It is to <strong>invert the paper's polarity</strong>: stop presenting a unified theory with caveats and present a set of obstructions with a small, solid local theory attached. Everything below serves that inversion.</p>
+
+<div class="verdict">
+<p><span class="hl">The central technical finding.</span> The quantity the whole framework is built to deliver — the viability-weighted curvature <span class="m">κ</span> — is <strong>not well defined as a property of the system</strong>. It depends on three undeclared modelling choices, and for the most natural choice of margin it is <em>identically zero</em> (the manuscript proves this itself, at <span class="ln">L2063</span>, and then does not act on it). A canonical repair exists and is cheap; it is developed in <a href="#u1" style="color:#e8c8a0">Upgrade 1</a> and verified numerically below.</p>
+<p><span class="hl">The central presentational finding.</span> Of 297 named statements, <strong>169 contain their own scope disclaimer</strong>. The words “does not”, “need not”, “remains open”, “not asserted” and “not established” occur <strong>229 times</strong>. A reader cannot recover what the paper claims, because the paper does not claim anything without immediately denying it.</p>
+</div>
+
+<h2 id="s1"><span class="num">§1</span>Measured diagnostics</h2>
+
+<p>Everything in this table was extracted mechanically from the delivered file. The build column reflects an actual compile after reconstructing the missing preamble (see <a href="#s7">§7</a>).</p>
+
+<table>
+<thead><tr><th>Dimension</th><th class="n">Value</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>Lines / prose words / compiled pages</td><td class="n">10,531 / 61,000 / 130</td><td>Book length for a result set of ~30 pages</td></tr>
+<tr><td>Display equations</td><td class="n">234</td><td>Dense but not excessive</td></tr>
+<tr><td>Figures referenced / present</td><td class="n">11 / 0</td><td>All eleven <code>\includegraphics</code> targets are absent from the delivery</td></tr>
+<tr><td>Theorems + propositions + corollaries + lemmas</td><td class="n">152</td><td>~14 results per 1,000 lines; median proof 659 characters</td></tr>
+<tr><td>Remarks</td><td class="n">115</td><td>More remarks than theorems</td></tr>
+<tr><td>Statements containing a scope disclaimer</td><td class="n">169 / 297</td><td><strong>57%</strong> — the architecture, not a stylistic tic</td></tr>
+<tr><td>Occurrences of “does not” / “need not” / “remains open” / “not asserted” / “not established”</td><td class="n">147 / 51 / 15 / 5 / 11</td><td>229 explicit withdrawals</td></tr>
+<tr><td>Occurrences of “selected”</td><td class="n">188</td><td>The paper's real method: exhibit one chosen instance per claim (206 including <em>postselected</em>)</td></tr>
+<tr><td>Unreferenced <code>\label</code>s</td><td class="n">168 / 395</td><td><strong>43%</strong> of results are stated and never used again</td></tr>
+<tr><td>Undefined <code>\ref</code>s</td><td class="n">0</td><td>Cross-referencing is clean</td></tr>
+<tr><td>Distinct citation keys / bibliography entries</td><td class="n">37 / 0</td><td>Every citation renders as “[?]”</td></tr>
+<tr><td><code>\documentclass</code>, <code>\usepackage</code>, <code>\newcommand</code></td><td class="n">0 / 0 / 0</td><td>No preamble; 15 macros undefined; ends with a stray <code>\end{document}</code></td></tr>
+<tr><td>Title / abstract / author</td><td class="n">absent</td><td>The paper's first sentence is “The problem.”</td></tr>
+<tr><td>Mentions of an external <span class="kbd">supplement</span></td><td class="n">34</td><td>The paper is not self-contained; results are proved only there, not here</td></tr>
+</tbody>
+</table>
+
+<p>The distribution of proof lengths is the tell. A median proof of 659 characters, against 46 theorems and 90 propositions, means most “propositions” are one-step observations dressed in theorem clothing. Meanwhile the <em>remarks</em> have median length 858 characters and 26 of them exceed 1,500 characters — those long ones are almost all forensic audits of the manuscript's own earlier versions. The intellectual weight has migrated from the results to the retractions.</p>
+
+<blockquote>
+<p>“The next four remarks retain previously reported numerical details for traceability. Their shared untransformed connection and nonconstant transitions do not in general satisfy the matching condition; they therefore do not verify the matched theorem.”</p>
+<cite>Lines 1019–1026 — the self-audit begins here, and runs for 942 lines to L1960, inside the theory section</cite>
+</blockquote>
+
+<h2 id="s2"><span class="num">§2</span>Blocking defects</h2>
+
+<p>These prevent the file from functioning as a paper at all. Each is mechanical and each is fixed in the build kit delivered with this review.</p>
+
+<table>
+<thead><tr><th style="width:78px">Line</th><th style="width:88px">Severity</th><th>Defect</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><span class="chip c-block">blocking</span></td><td><strong>No preamble.</strong> The file begins with a comment line and <code>\section{Introduction}</code>. It uses 15 macros defined nowhere: <code>\OO</code> (37×), <code>\kk</code> (31×), <code>\CC</code>, <code>\CO</code>, <code>\SO</code>, <code>\so</code>, <code>\RR</code>, <code>\HH</code>, <code>\Optic</code>, <code>\Stab</code>, <code>\End</code>, <code>\distD</code>, <code>\Lip</code>, <code>\colim</code>, <code>\Frob</code>. Nothing compiles as delivered.</td></tr>
+<tr><td class="n">—</td><td><span class="chip c-block">blocking</span></td><td><strong>No bibliography.</strong> No <code>thebibliography</code>, no <code>\bibitem</code>, no <code>\bibliography</code>. 37 keys, zero entries.</td></tr>
+<tr><td class="n">10,531</td><td><span class="chip c-block">blocking</span></td><td><strong>Stray <code>\end{document}</code> on a body fragment</strong> that has no <code>\begin{document}</code>.</td></tr>
+<tr><td class="n">1–157</td><td><span class="chip c-major">major</span></td><td><strong>No title, abstract, or author.</strong> There is no sentence anywhere in the first 157 lines stating what SAVGS is, what problem it solves, or what the reader will learn. The term is first defined at <span class="ln">L614</span>, on page 6.</td></tr>
+<tr><td class="n">3706 etc.</td><td><span class="chip c-major">major</span></td><td><strong>All 11 figures missing.</strong> Every caption describes a panel the reader cannot see, including the three figures that carry the empirical claims (F, D-stress, G).</td></tr>
+<tr><td class="n">616</td><td><span class="chip c-major">major</span></td><td><strong>The SAVGS tuple is inconsistent with its own list.</strong> The definition enumerates five components, the fifth being “a 2-categorical span <span class="m">Stab₁ ← Boundary → Stab₂</span>”, but the tuple is <span class="m">(B, E, P, ε, Γ)</span> — five slots that already exhaust the first four components (E and P share slot 2). The span, which the text calls load-bearing, is not in the object.</td></tr>
+<tr><td class="n">8269, 8837</td><td><span class="chip c-major">major</span></td><td><strong>Two different commit hashes for the same pinned revision.</strong> <span class="ln">L8269</span> gives <code>c4453495cccb7fc03d3d183e531a92b5fda50eaa</code>; <span class="ln">L8837</span> gives <code>c4453495ccb7fc03d3d183e531a92b5fda50eaa</code> — 39 hex characters, not a valid SHA-1, and divergent from the first at position 11. No artifact can be pinned to an ambiguous revision.</td></tr>
+<tr><td class="n">2063–2066</td><td><span class="chip c-block">blocking</span></td><td><strong>The central quantity vanishes on the natural margin class</strong> (see §3.1).</td></tr>
+<tr><td class="n">1987–1991</td><td><span class="chip c-block">blocking</span></td><td><strong>The connection itself is not intrinsic.</strong> “It is not an intrinsic choice from a vertical metric alone: re-minimizing after a base-dependent change of fiber identification generally selects a different connection.” If the connection is chosen, so is the curvature, and so is <span class="m">κ</span>.</td></tr>
+</tbody>
+</table>
+
+<h2 id="s3"><span class="num">§3</span>The two defects that matter</h2>
+
+<h3 id="s3-1">3.1 &nbsp;<span class="m">κ</span> is either zero or arbitrary</h3>
+
+<p>Definition <span class="ln">L522</span> sets, for margins <span class="m">h<sub>α</sub> &gt; 0</span> and curvature <span class="m">F</span>,</p>
+
+<div class="eq"><span class="m">κ<sub>α</sub>(θ,p;u,v) = [ −D<sup>V</sup>h<sub>α</sub>(F(u,v)) ]<sup>+</sup> ⁄ h<sub>α</sub>(θ,p)</span>,&nbsp;&nbsp; <span class="m">κ = sup<sub>‖u∧v‖=1</sub> max<sub>α</sub> κ<sub>α</sub></span></div>
+
+<p>Three things then follow, each of which the manuscript states but none of which it resolves.</p>
+
+<p><strong>(a) <span class="m">κ</span> is not invariant under reparametrising the margin.</strong> Let <span class="m">φ:(0,∞)→(0,∞)</span> be smooth increasing. Then <span class="m">D<sup>V</sup>log(φ∘h) = (φ′(h)h/φ(h))·D<sup>V</sup>log h</span>, so</p>
+
+<div class="eq"><span class="m">κ<sub>φ∘h</sub> = (φ′(h)·h ⁄ φ(h)) · κ<sub>h</sub></span>&nbsp;&nbsp;⟹&nbsp;&nbsp;<span class="m">κ<sub>h<sup>s</sup></sub> = s · κ<sub>h</sub></span></div>
+
+<p>Taking <span class="m">h ↦ h<sup>s</sup></span> rescales <span class="m">κ</span> by any positive factor. So <span class="m">κ</span> is a property of the pair (system, declared margin units), never of the system. Claim A's prediction “slope ≈ 1” (<span class="ln">L2840</span>) is therefore a prediction about a quantity the modeller can move by a factor of ten without touching the system.</p>
+
+<p><strong>(b) For the natural margin, <span class="m">κ</span> is identically zero.</strong> The manuscript proves this at <span class="ln">L2063</span>: if <span class="m">h = H(θ, c̃(θ,y))</span> — that is, if the margin is any function of the <em>active constraints</em>, which is what a viability constraint <em>is</em> — then <span class="m">J<sub>y</sub>F = 0</span> and hence <span class="m">κ ≡ 0</span> “regardless of whether <span class="m">F</span> itself vanishes.” It then supplies its own counterexample at <span class="ln">L2085</span>: a point where the vertical bracket is <span class="m">¾ ∂<sub>y</sub></span> and the margin is blind to it.</p>
+
+<p>So the framework's central observable is <em>zero</em> for constraint-tracking margins and <em>arbitrary</em> for everything else. Both horns are fatal to a falsifiable claim, and the manuscript occupies both simultaneously without noticing that they are horns.</p>
+
+<p><strong>(c) The connection adds a third free parameter.</strong> <span class="ln">L1987</span> concedes that the Fisher-minimal lift depends on a choice of fiber identification, and Proposition <span class="ln">L2027</span> quantifies the drift: change the background lift by <span class="m">K(u)</span> and the constrained lift moves by <span class="m">(I − J*(JJ*)<sup>−1</sup>J)K(u)</span>. So <span class="m">F</span>, and with it <span class="m">κ</span>, depends on <strong>three</strong> undeclared choices: fiber identification, base metric <span class="m">g<sub>B</sub></span>, and margin family.</p>
+
+<h3 id="s3-2">3.2 &nbsp;The empirical section tests nothing, by its own admission</h3>
+
+<p>Section 7 (<span class="ln">L4560</span>) presents “empirical verdicts” for Claims A–G. Reading the accompanying remarks, each verdict is circular or mismatched, and in every case the manuscript says so:</p>
+
+<table>
+<thead><tr><th style="width:52px">Claim</th><th>What the archived computation actually does</th><th style="width:96px">Verdict</th></tr></thead>
+<tbody>
+<tr><td><strong>A</strong></td><td>Fits and scores a regression on the same 20 synthetic points. “No training/held-out split or independent experiment is implemented, despite the archived plot's ‘held-out’ label” (<span class="ln">L4862</span>).</td><td><span class="chip c-major">circular</span></td></tr>
+<tr><td><strong>B</strong></td><td>“B uses synthetic angles built from <span class="m">πa²</span> plus noise” (<span class="ln">L4863</span>) — the predicted law is the generator.</td><td><span class="chip c-major">circular</span></td></tr>
+<tr><td><strong>C</strong></td><td>“C explicitly plants <span class="m">0.05a<sup>3/2</sup></span> in its generated data before fitting the coefficient” (<span class="ln">L4864</span>). The reported “recovery” within 5.2% is recovery of an input.</td><td><span class="chip c-major">circular</span></td></tr>
+<tr><td><strong>D</strong></td><td><span class="m">K<sub>pred</sub></span> and <span class="m">K<sub>obs</sub></span> are computed from “the <em>same sampled</em> <span class="m">F<sub>j</sub></span>”, making agreement “a coupled algebraic model check, not a prediction” (<span class="ln">L4990</span>). Proposition <span class="ln">L2985</span> proves the two functionals are ordered, so agreement is a theorem, not a measurement.</td><td><span class="chip c-block">identity</span></td></tr>
+<tr><td><strong>E</strong></td><td>Uses a signed <span class="m">z</span>-residual for the loop condition but “a <em>nonnegative rotation-angle magnitude</em> for the no-loop control”, and noise scales <span class="m">0.005</span> vs <span class="m">0.1</span> (<span class="ln">L4871</span>). The reported ratio of 29 is an artefact of the mismatch.</td><td><span class="chip c-block">invalid</span></td></tr>
+<tr><td><strong>F</strong></td><td>A synthetic <span class="m">SO(3)</span> matrix identity check; the “signature” compares an agreement residual to a commutator norm — “their ratio is not a comparison of identical observables” (<span class="ln">L4606</span>).</td><td><span class="chip c-major">mismatched</span></td></tr>
+<tr><td><strong>G</strong></td><td>Two specified single-interval observables (qubit dephasing vs a two-state Markov chain), giving <span class="m">τ²</span> vs <span class="m">2τ</span>. The mathematics is correct and has no bearing on self-reference; the script “hard-codes <span class="m">ω=2</span> despite accepting a Hamiltonian argument” (<span class="ln">L5396</span>).</td><td><span class="chip c-minor">unrelated</span></td></tr>
+</tbody>
+</table>
+
+<p>Six of seven are circular, mismatched or invalid; the seventh is a correct calculation unrelated to the framework. This is not a scandal — the manuscript is scrupulously honest about every one of them. It is a <strong>structural</strong> problem: the honesty is buried in remarks while the section title, the table (<span class="ln">L4776</span>) and the figures still present “verdicts.” A reader who skims the table learns that five predictions were confirmed at 0.08%–5.2% error. That reader has been misled by a paper that is trying not to mislead them.</p>
+
+<h2 id="s4"><span class="num">§4</span>Six upgrades</h2>
+
+<p>Ordered by leverage. The first is the one that turns the framework into a theory; the second is the one that gets it published.</p>
+
+<div class="card up" id="u1">
+<p class="tag">Upgrade 1 · the centrepiece</p>
+<h3>Canonicalise <span class="m">κ</span> by measuring erosion of the distance to the viability boundary</h3>
+
+<p>The degeneracy at <span class="ln">L2063</span> is not an embarrassment to be disclaimed. It is the theorem that tells you what the margin has to be. If curvature is tangent to the active constraint set, then every margin built from that set is blind, and the only margins that can see the curvature are those that measure distance <em>transverse</em> to it — that is, distance to the boundary the constraints are protecting. So fix the margin canonically:</p>
+
+<div class="eq"><span class="m">d<sub>∂</sub>(p) = min<sub>i</sub> d<sub>FR</sub>(p, ∂<sub>i</sub>) = 2 min<sub>i</sub> arcsin √p<sub>i</sub></span></div>
+
+<p>with <span class="m">∂<sub>i</sub> = {p<sub>i</sub> = 0}</span> the <span class="m">i</span>-th face of the policy simplex. The closed form follows from the square-root embedding already in the paper (Proposition <span class="ln">L2397</span>): under <span class="m">ψ<sub>i</sub> = 2√p<sub>i</sub></span> the simplex is the positive orthant of a radius-2 sphere, the face <span class="m">∂<sub>i</sub></span> is the great sphere <span class="m">ψ<sub>i</sub> = 0</span>, and the spherical distance to it is <span class="m">2 arcsin(ψ<sub>i</sub>/2) = 2 arcsin√p<sub>i</sub></span>. I verified this numerically: random feasible points on each face, 4,000 samples per trial, agree with the closed form to 6 decimals, and the minimiser is exactly <span class="m">q<sub>j</sub> = p<sub>j</sub>/(1−p<sub>i</sub>)</span>.</p>
+
+<p>Then define the <strong>boundary-normalised curvature</strong></p>
+
+<div class="eq"><span class="m">κ<sub>∂</sub>(x) = [ ⟨∇<sup>F</sup> d<sub>∂</sub>, F⟩ ]<sup>+</sup> ⁄ d<sub>∂</sub>(x)</span></div>
+
+<p>and the theorem to prove is the paper's own Theorem <span class="ln">L2143</span> with <span class="m">h = d<sub>∂</sub></span>:</p>
+
+<blockquote>
+<p><strong>Proposed Theorem.</strong> On a constant-active-set stratum, with the Fisher-minimal connection of Proposition <span class="ln">L1993</span> and the boundary margin <span class="m">d<sub>∂</sub></span>, the endpoint erosion of a small coordinate square of area <span class="m">a</span> obeys <span class="m">[h<sub>0</sub>−h<sub>end</sub>]<sup>+</sup>/h<sub>0</sub> = a·κ<sub>∂</sub>(x) + O(a<sup>3/2</sup>)</span>. Moreover <span class="m">κ<sub>∂</sub> = 0</span> iff <span class="m">F</span> is tangent to the nearest face, and as <span class="m">p<sub>min</sub> → 0</span>, <span class="m">κ<sub>∂</sub> ∼ |F<sub>i</sub>| ⁄ (2p<sub>min</sub>)</span>.</p>
+</blockquote>
+
+<p>I checked all three parts numerically on the manuscript's own example (<span class="ln">L2085</span>), reproducing its vertical bracket exactly:</p>
+
+<table>
+<thead><tr><th>Check</th><th>Result</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Vertical bracket at <span class="m">(x,y,θ₁,θ₂) = (⅓,⅓,⅓,0)</span></td><td class="n">0.750000 · ∂<sub>y</sub></td><td><span class="chip c-ok">matches L2098 (¾)</span></td></tr>
+<tr><td><span class="m">κ</span> with the constraint margin <span class="m">h = b + c̃</span></td><td class="n">0.0 (1.3 × 10⁻¹⁷)</td><td><span class="chip c-block">degenerate, as L2063 proves</span></td></tr>
+<tr><td><span class="m">κ<sub>∂</sub></span> with the boundary margin, <span class="m">p = (0.32, 0.30, 0.38)</span></td><td class="n">0.6383</td><td><span class="chip c-ok">nonzero</span></td></tr>
+<tr><td><span class="m">κ<sub>∂</sub></span> with the boundary margin, <span class="m">p = (0.41, 0.40, 0.19)</span></td><td class="n">0.3127</td><td><span class="chip c-ok">nonzero</span></td></tr>
+<tr><td>Divergence law, <span class="m">κ<sub>∂</sub> · p<sub>min</sub></span> for <span class="m">p<sub>min</sub> = 10⁻¹ … 10⁻⁴</span></td><td class="n">0.5180 → 0.5000</td><td><span class="chip c-ok">constant ≈ ½, confirms 1/p<sub>min</sub></span></td></tr>
+</tbody>
+</table>
+
+<p><strong>What this buys.</strong> Four things at once. <em>First</em>, <span class="m">κ<sub>∂</sub></span> is determined by the geometry alone — no margin family to choose, so the reparametrisation ambiguity of §3.1(a) disappears. <em>Second</em>, it is nonzero exactly when the curvature pushes probability mass toward the rarest action, which is a sentence with a meaning. <em>Third</em>, the <span class="m">1/p<sub>min</sub></span> divergence is a sharp, non-obvious, falsifiable scaling law: fragility concentrates at the boundary, quadratically faster than the boundary distance shrinks. <em>Fourth</em>, and this is the point — it <strong>derives</strong> the bridge the paper has been trying to posit. Essential genes are, operationally, those whose removal drives a flux to its bound; that is, states near <span class="m">∂</span>. A <span class="m">1/p<sub>min</sub></span> law says curvature-induced erosion is largest exactly there. The correlation the application paper reports stops being an unexplained coincidence and becomes a prediction of the geometry.</p>
+
+<p class="note">Honest caveat: <span class="m">d<sub>∂</sub></span> is not differentiable where the minimum is attained at two faces. The clean treatment is via the Clarke subdifferential, which the paper already uses at <span class="ln">L5778</span>; the tie set is measure-zero in <span class="m">p</span> but not in the loop parameter, so the theorem should be stated with a Clarke derivative and a generic-position hypothesis on the loop base point.</p>
+</div>
+
+<div class="card up" id="u2">
+<p class="tag">Upgrade 2 · the reframing</p>
+<h3>Invert the polarity: this is a paper about obstructions</h3>
+
+<p>The manuscript's genuinely novel content is not the framework. It is the set of results saying that the framework <em>cannot</em> work as hoped. Ten of them are already proved here, scattered across 130 pages, each introduced apologetically:</p>
+
+<table>
+<thead><tr><th style="width:60px">Line</th><th>Obstruction</th></tr></thead>
+<tbody>
+<tr><td class="n">2063</td><td>Constraint-tracking margins are blind to constraint-tangent curvature: <span class="m">κ ≡ 0</span>.</td></tr>
+<tr><td class="n">5813</td><td>A Bregman budget margin has <em>zero</em> first-order response; the leading loss is <span class="m">ε⁴</span>, not <span class="m">ε²</span>.</td></tr>
+<tr><td class="n">3865</td><td>A strict contraction cannot carry a non-constant conserved quantity through a continuous intertwiner.</td></tr>
+<tr><td class="n">6829</td><td>Global <span class="m">q</span>-contraction forces label error <span class="m">ε ≥ (1−q)(1−1/k)</span>. Sharp.</td></tr>
+<tr><td class="n">6980</td><td>No functor from finite sets to CPTP channels realises exact basis-event pullback for all maps.</td></tr>
+<tr><td class="n">6174</td><td>The Set coend-optic category has no coequalizer for a two-element parallel pair.</td></tr>
+<tr><td class="n">6209</td><td>It has no colimit even for a <em>filtered</em> residual-dependent diagram.</td></tr>
+<tr><td class="n">8532</td><td>No lower bound on a channel gap follows from RAF cardinality alone.</td></tr>
+<tr><td class="n">1716</td><td>An exact scalar slope of 1 does not imply convergence of the normalised vector.</td></tr>
+<tr><td class="n">3795</td><td>Descent through a readout does not preserve contractivity, even for a strict trace-distance contraction.</td></tr>
+</tbody>
+</table>
+
+<p>That is a paper. Title it for what it proves — <em>Obstructions to a geometric theory of adaptive viability</em> — and the ten results become the contribution rather than the confession. The framework then appears as motivation in §1, and the positive local theory (the wall dichotomy, the two-orientation protocol, the RAF–quantum interface) becomes the constructive counterweight: here is exactly how far the geometry reaches before it stops.</p>
+
+<p>This is not a cosmetic change. It changes which results are theorems and which are remarks. Under the current framing, Proposition <span class="ln">L6829</span> — a sharp, elegant, non-obvious inequality — is buried mid-paper as a technical lemma about RAF labels. Under the inverted framing it is a headline: <em>exact semantics and global contraction are quantitatively incompatible, and here is the exchange rate.</em></p>
+</div>
+
+<div class="card up" id="u3">
+<p class="tag">Upgrade 3 · replace a tautology with a real theorem</p>
+<h3>The “Single Composition Theorem” is a category axiom; the real theorem is that the composition is necessarily non-canonical</h3>
+
+<p>Theorem <span class="ln">L3151</span> states that seven optics compose, associatively, with product residual. By the paper's own citation that is Riley's Proposition 2.3 specialised to <span class="m">n = 7</span> — associativity of composition in a category. Presenting it as a headline is the manuscript's largest single act of inflation, and it is also unnecessary, because the surrounding material proves something much better.</p>
+
+<p>Read the composition section as a list of what must be <em>chosen</em> before the composite exists:</p>
+
+<table>
+<thead><tr><th style="width:60px">Line</th><th>Free choice</th><th>Manuscript's own words</th></tr></thead>
+<tbody>
+<tr><td class="n">1987</td><td>Fiber identification</td><td>“not an intrinsic choice”</td></tr>
+<tr><td class="n">391</td><td>Residual selector <span class="m">σ</span></td><td>“generally nonunique”</td></tr>
+<tr><td class="n">3291</td><td>Closure data <span class="m">(r<sub>i</sub>, S, a, b)</span></td><td>“additional representative-level data”</td></tr>
+<tr><td class="n">3153</td><td>Interface isomorphism <span class="m">σ: I₇ ≅ I₀</span></td><td>“introduced”</td></tr>
+<tr><td class="n">1444</td><td>Lexicographic weight <span class="m">θ</span>, scalarisation <span class="m">η₀</span></td><td>“not claimed to be known numerically for any deposited model”</td></tr>
+<tr><td class="n">4190</td><td>BA costs <span class="m">d</span>, temperature <span class="m">λ</span></td><td>“additional chosen data”</td></tr>
+<tr><td class="n">4389</td><td>Transport path</td><td>“a nontrivial loop requires additional path data”</td></tr>
+<tr><td class="n">4258</td><td>History alignment</td><td>“a selected synchronization rule”</td></tr>
+<tr><td class="n">6872</td><td>Restart state <span class="m">τ</span></td><td>chosen</td></tr>
+<tr><td class="n">3959</td><td>Sector reset states <span class="m">τ<sub>i</sub></span></td><td>chosen</td></tr>
+</tbody>
+</table>
+
+<p>Ten independent non-canonical parameters. So the honest theorem is: <strong>the seven-stage composite is well defined only relative to a choice of at least ten parameters, and none of them is determined by the domain data.</strong> That is a real statement about why the framework cannot be a functor of the semantics — and it is exactly the content the paper keeps circling in its remarks (“neither the selected subchain nor its individual commuting squares establishes the seven-domain feedback composite”, <span class="ln">L3147</span>). Promote it from a remark to the section's theorem and delete Theorem <span class="ln">L3151</span> to a one-line citation of Riley.</p>
+</div>
+
+<div class="card up" id="u4">
+<p class="tag">Upgrade 4 · a provable gap</p>
+<h3>The wall-defect decomposition is multiplicative; the additive form is a <span class="m">U(1)</span> accident</h3>
+
+<p>Proposition <span class="ln">L960</span> is one of the best results in the manuscript: for abelian connections on a walled disk,</p>
+
+<div class="eq"><span class="m">H = exp[ −i( ∫<sub>Σ₊</sub>F₊ + ∫<sub>Σ₋</sub>F₋ + ∫<sub>p</sub><sup>q</sup>δ ) ]</span>,&nbsp;&nbsp; <span class="m">δ = ι*(a₋ − a₊) − dα</span></div>
+
+<p>exactly, with no approximation. The natural next question — is there a non-abelian analogue? — is answered only to second order (Theorem <span class="ln">L817</span>), and the manuscript never says why. The reason is that <strong>the additive form is false in the non-abelian case</strong>, and that is worth a theorem.</p>
+
+<p>In general the transport factors as a product of path-ordered exponentials,</p>
+
+<div class="eq"><span class="m">H = Pexp(−∫<sub>γ₊</sub>A₊) · Pexp(−∫<sub>γ₋</sub>Ã₋)</span>,&nbsp;&nbsp; <span class="m">Ã₋ = gA₋g<sup>−1</sup> − dg·g<sup>−1</sup></span></div>
+
+<p>and the defect enters <em>inside</em> the second ordered exponential rather than as an additive term beside the curvature integrals. The additive splitting requires the two exponentials to commute, which is precisely the <span class="m">U(1)</span> hypothesis. The correct non-abelian statement is a Magnus/BCH expansion: the first correction beyond the curvature sum is a commutator of the two lobe integrals, of order <span class="m">ε⁴</span> in area but of order <span class="m">ε²</span> in the defect when the wall is crossed twice. Stating this — with the explicit leading commutator term — closes the gap between Proposition <span class="ln">L960</span> and Theorem <span class="ln">L817</span> and explains why the non-abelian coefficient theorem stops at <span class="m">O(ε²)</span>. It is a day's work and it removes a visible seam.</p>
+</div>
+
+<div class="card up" id="u5">
+<p class="tag">Upgrade 5 · method</p>
+<h3>Separate instrument validation from theory testing, and pre-register one test</h3>
+
+<p>Section 7 conflates two questions that must never be conflated: <em>does the estimator recover <span class="m">κ</span> when <span class="m">κ</span> is known?</em> and <em>does <span class="m">κ</span> predict something new?</em> The archived computations answer neither, because they were built to answer the second while quietly assuming the first.</p>
+
+<p>Split the section. <strong>7A, instrument validation:</strong> use Construction <span class="ln">L879</span> and Proposition <span class="ln">L4651</span>, where exact holonomies are available in closed form, and check that the two-orientation protocol of Proposition <span class="ln">L2282</span> recovers <span class="m">κ</span> to the predicted order as <span class="m">ε ↓ 0</span>. That is a genuine, achievable, honest validation — of the instrument, not the theory. <strong>7B, theory test:</strong> one pre-registered prediction, stated before the data are touched. The obvious candidate is now Upgrade 1's divergence law: on a system with independently computable <span class="m">p<sub>min</sub></span>, the measured erosion rate should scale as <span class="m">1/p<sub>min</sub></span> with slope <span class="m">|F<sub>i</sub>|/2</span>. Fix the margin, fix the metric, fix the loop family, publish the protocol, then run it.</p>
+
+<p>Two further methodological points the manuscript already proves and should promote: Proposition <span class="ln">L9459</span> (a one-score logistic AUC <em>is</em> the Mann–Whitney statistic of the raw score, so “held-out AUC” from a single-feature fit is not evidence that fitting helped) and Proposition <span class="ln">L9561</span> (a generic linear tie-break is unique almost surely, which does <em>not</em> certify the realised numerical optimum). Both are correct, both are generally useful, both are currently buried in the network-benchmark appendix.</p>
+</div>
+
+<div class="card up" id="u6">
+<p class="tag">Upgrade 6 · architecture</p>
+<h3>Replace 115 scope remarks with one machine-checkable claim ledger</h3>
+
+<p>The hedging is not cowardice; it is a workaround for a missing data structure. Every result needs to carry: its hypotheses, its proof status, what it depends on, what would refute it, and which artifact exercises it. The manuscript encodes all of that in prose remarks, which is why there are 115 of them, why 26 exceed 1,500 characters, and why the paper is unreadable.</p>
+
+<p>Make it a table. One row per named statement, six columns: <em>id · statement · hypotheses · status</em> (proved / cited / conditional / conjectural) <em>· depends-on · falsifier</em>. Then the body can state each theorem cleanly and point to the ledger for scope. This also makes the paper auditable by a script, which matters given that the empirical claims rest on 28 separate check scripts.</p>
+
+<p>I built the extraction for you: <span class="kbd">claim_ledger.csv</span> in the delivery enumerates all 297 named environments with line number, type, label, title, whether a proof follows, whether the statement contains a scope clause, and its opening words. That is the skeleton; filling the <em>status</em> and <em>falsifier</em> columns is the work, and it is the work that will force the paper's claims into the open.</p>
+</div>
+
+<h2 id="s5"><span class="num">§5</span>What to keep</h2>
+
+<p>The salvageable core is substantial. These fifteen results are correct, non-trivial, and worth publishing; several are genuinely good.</p>
+
+<table>
+<thead><tr><th style="width:60px">Line</th><th>Result</th><th style="width:150px">Assessment</th></tr></thead>
+<tbody>
+<tr><td class="n">960</td><td>Exact abelian wall-defect identity</td><td><span class="chip c-ok">keep — best in paper</span></td></tr>
+<tr><td class="n">2282</td><td>Two-orientation recovery of <span class="m">κ</span></td><td><span class="chip c-ok">keep — the real prediction</span></td></tr>
+<tr><td class="n">6829</td><td>Fidelity tradeoff <span class="m">ε ≥ (1−q)(1−1/k)</span></td><td><span class="chip c-ok">keep — sharp and novel</span></td></tr>
+<tr><td class="n">6980</td><td>No functor <span class="m">FinSet → CPTP</span> with exact pullback</td><td><span class="chip c-ok">keep — clean no-go</span></td></tr>
+<tr><td class="n">729 / 771 / 817</td><td>Matched vs reset holonomy: <span class="m">O(ε²)</span> vs <span class="m">O(ε)</span></td><td><span class="chip c-ok">keep — the dichotomy</span></td></tr>
+<tr><td class="n">334</td><td>Set coend optics ≅ pairs <span class="m">(u,v)</span></td><td><span class="chip c-ok">keep — clean, useful</span></td></tr>
+<tr><td class="n">6563</td><td>Exact RAF–quantum interface (Gram criterion)</td><td><span class="chip c-ok">keep</span></td></tr>
+<tr><td class="n">6677</td><td>Dobrushin bound for CPTP interfaces</td><td><span class="chip c-ok">keep</span></td></tr>
+<tr><td class="n">4729</td><td>Exact <span class="m">SO(3)</span> commutator norm <span class="m">4√2√(t(1−t))</span></td><td><span class="chip c-ok">keep — elegant</span></td></tr>
+<tr><td class="n">9459</td><td>One-score logistic AUC = Mann–Whitney</td><td><span class="chip c-ok">keep — methodological</span></td></tr>
+<tr><td class="n">1194</td><td>Exact polygonal transport and <span class="m">O(n⁻²)</span> discretisation</td><td><span class="chip c-ok">keep</span></td></tr>
+<tr><td class="n">8136</td><td>Clipped Euler → projected normal-cone flow, with rates</td><td><span class="chip c-ok">keep</span></td></tr>
+<tr><td class="n">7373</td><td>Homotopy coend normal form (co-Yoneda)</td><td><span class="chip c-ok">keep</span></td></tr>
+<tr><td class="n">1993</td><td>Fisher-minimal horizontal lift, closed KKT form</td><td><span class="chip c-minor">keep as lemma</span></td></tr>
+<tr><td class="n">6497</td><td>Maximal RAF = greatest fixed point</td><td><span class="chip c-minor">keep, retitle</span></td></tr>
+</tbody>
+</table>
+
+<p>Three of these need retitling rather than rewriting. Theorem <span class="ln">L6497</span> calls <span class="m">R<sub>max</sub></span> the “terminal coalgebra” of the pruning operator; on a poset that is Tarski's greatest fixed point, and the manuscript says so at <span class="ln">L10510</span> and again at <span class="ln">L7174</span> when it concedes the Set-level version is open. The coalgebra language adds no theorem, so the title should not promise one. Proposition <span class="ln">L1993</span> is the standard minimum-norm solution of a constrained least-squares problem; it is correct and useful, but it is a lemma, not a proposition carrying a section. And <span class="ln">L6123</span> proves colimits exist for <em>adapter-presented</em> diagrams — a real result, immediately undercut by <span class="ln">L6209</span> showing they fail for residual-dependent ones, so the two belong together under one heading that says which is which.</p>
+
+<h2 id="s6"><span class="num">§6</span>Restructure</h2>
+
+<p>Target: 38–42 pages, one paper, no supplement. The 61,000 words reduce to roughly 18,000 by deleting the audit trail (which becomes a repository document, not a paper) and collapsing the per-claim remarks into the ledger.</p>
+
+<table>
+<thead><tr><th style="width:40px">§</th><th>Content</th><th style="width:60px">Pages</th><th>Source material</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>Introduction: the viability question; why order effects are not automatically holonomy; the claim ledger as a table.</td><td class="n">4</td><td>L1–157, rewritten</td></tr>
+<tr><td class="n">2</td><td>Local geometry: Fisher-minimal lift; <strong>canonical <span class="m">κ<sub>∂</sub></span></strong>; small-loop theorem; two-orientation recovery; the <span class="m">1/p<sub>min</sub></span> law.</td><td class="n">10</td><td>L1977–2394 + Upgrade 1</td></tr>
+<tr><td class="n">3</td><td>Walls: matched vs reset; exact abelian defect; multiplicative non-abelian correction.</td><td class="n">8</td><td>L664–1001, L879–958 + Upgrade 4</td></tr>
+<tr><td class="n">4</td><td><strong>Ten obstructions.</strong> Each: statement, one-paragraph significance, one-paragraph scope.</td><td class="n">9</td><td>scattered; see §4.2 table</td></tr>
+<tr><td class="n">5</td><td>The one composite that closes: RAF → exact quantum interface → BA → Fisher.</td><td class="n">6</td><td>L6563–6918, L4068–4461</td></tr>
+<tr><td class="n">6</td><td>Instrument validation (7A) and one pre-registered test (7B).</td><td class="n">4</td><td>L4560–5670, rebuilt</td></tr>
+<tr><td class="n">7</td><td>Open problems — twelve, one paragraph each.</td><td class="n">2</td><td>L10299–10461, cut to ⅓</td></tr>
+<tr><td>A</td><td>Claim ledger (full table).</td><td class="n">3</td><td><span class="kbd">claim_ledger.csv</span></td></tr>
+<tr><td>B</td><td>Corrections ledger: the ~1,200 lines of self-audit (L1018–1960, L4776–5020), tabulated as “claim / what the archive did / what it actually tests / status”.</td><td class="n">4</td><td>L1018–1960, L4776–5020, L8266–8410</td></tr>
+</tbody>
+</table>
+
+<p>What this deletes outright: the seven-domain construction (<span class="ln">L3033</span>) and its table — seven labels with no morphisms are not a construction and cannot be reviewed; the “seven” numerology, which the manuscript itself disclaims at <span class="ln">L149</span> (“three distinct uses of seven appear in the paper”); the Bregman–Noether section, which is textbook Noether applied to a Hessian metric and belongs in an appendix if anywhere; the smooth-envelope section, whose only live content is a conjecture; and roughly 900 lines of the RAF/optic colimit material, which reduces to four theorems.</p>
+
+<h2 id="s7"><span class="num">§7</span>Delivered</h2>
+
+<p>The build kit was produced by actually compiling the manuscript, not by inspection. The reconstructed document builds to <strong>130 pages with zero undefined references and zero undefined citations</strong>. The eleven absent figures are rendered as labelled stand-in boxes, so the page count is real but the figure content is not: this is a text-complete build, not a figure-complete one.</p>
+
+<table>
+<thead><tr><th style="width:200px">File</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><span class="kbd">build/preamble.tex</span></td><td>Document class, the four packages the body requires, the nine theorem environments it uses, and all 15 missing macros. Also a <code>\rm</code> compatibility shim — the body uses the legacy <code>\rm</code> in math 95 times, which raises “invalid in math mode” under LaTeX2e unless redefined to <code>\mathrm</code>.</td></tr>
+<tr><td><span class="kbd">build/references.bib</span></td><td>All 37 keys. 23 entries carry full metadata; 14 are marked <code>TODO</code> or <code>VERIFY</code> because the fragment does not supply enough to reconstruct them. Nothing is fabricated — the uncertain ones say so.</td></tr>
+<tr><td><span class="kbd">build/body.tex</span></td><td>The original text with only the stray <code>\end{document}</code> removed. Not otherwise edited.</td></tr>
+<tr><td><span class="kbd">build/build.sh</span></td><td>Three-pass build with BibTeX.</td></tr>
+<tr><td><span class="kbd">build/reconstructed.pdf</span></td><td>The compiled manuscript, 130 pages. Useful mainly as a navigable object: it is the first time the whole argument can be read in order.</td></tr>
+<tr><td><span class="kbd">claim_ledger.csv</span></td><td>297 rows: line, kind, label, title, proof-follows, scope-clause-present, length, opening words. The skeleton for Upgrade 6.</td></tr>
+</tbody>
+</table>
+
+<h2 id="s8"><span class="num">§8</span>If only three things</h2>
+
+<ol>
+<li><strong>Fix <span class="m">κ</span> or drop it.</strong> As defined it is zero on constraint margins and arbitrary elsewhere. The boundary-normalised version in Upgrade 1 is canonical, computable in closed form, nonzero, and predicts a <span class="m">1/p<sub>min</sub></span> divergence — and it derives the application bridge instead of positing it. Everything downstream depends on this one choice.</li>
+<li><strong>Stop apologising in the body.</strong> Move all 169 scope clauses into a ledger table and let the theorems stand. The current text is more honest than any paper I have read this year and less readable than almost any, and those two facts have the same cause.</li>
+<li><strong>Let the obstructions be the paper.</strong> Ten proved impossibility results about geometric theories of viability is a contribution. A unified framework with ten exceptions is not. The results are already there; only the polarity is wrong.</li>
+</ol>
+
+<div class="foot">
+Reviewed at line level: all 10,531 lines, all 297 named environments, all 234 display equations, all 6 tables.<br>
+Verified by execution: compile to 130 pp · 0 undefined refs · 0 undefined citations · 11 stand-in figures · 15 macros reconstructed · 37 bib keys matched.<br>
+Verified numerically: vertical bracket 0.750000 (matches L2098) · <span class="m">κ</span> under constraint margin 1.3×10⁻¹⁷ (matches L2063) · <span class="m">d<sub>∂</sub></span> closed form to 6 dp over 4,000 samples per face · <span class="m">κ<sub>∂</sub>·p<sub>min</sub></span> → 0.5000 as <span class="m">p<sub>min</sub></span> ↓ 10⁻⁴.<br>
+Not verified: the 28 references to 26 <code>.py</code> artifacts and the 6 <code>evidence/</code> directories cited by the manuscript are not in the delivery, so no numerical claim in §7 of the paper could be independently reproduced here.
+</div>
+
+</div>
+</body>
+</html>
