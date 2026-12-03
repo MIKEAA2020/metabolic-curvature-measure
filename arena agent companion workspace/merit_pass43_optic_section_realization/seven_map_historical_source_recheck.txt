@@ -1,0 +1,11 @@
+base grid expansion control lambda 0.5 q 0.5182365058084197 r2 0.9999727737867931
+base grid expansion control lambda 0.7 q 0.7074570067596363 r2 0.9999999937300202
+archived verdicts {'STRONG-CONVERGED': 219, 'CONFIRMED': 152, 'WEAK': 4} q rounded to one 3
+extension 2 canonical halton 27 0.7 q 0.7060172747019635 archived 0.706017 r2 0.999999999836793 zero_tail 0
+extension 10 k=7 rotated random 27 0.9 q 0.8788266933543569 archived 0.878827 r2 0.7910855836983771 zero_tail 0
+extension 2 k=7 rotated halton 27 0.0 q 0.9999999999999999 archived 1.000000 r2 1.0 zero_tail 35
+per-optic 35 max error 0.0 worst-per-optic product 0.6741549835265028
+moving nearest projection 0.1 input Hausdorff 0.10000000000000009 output Hausdorff 1.4
+moving nearest projection 0.001 input Hausdorff 0.0009999999999998899 output Hausdorff 1.4
+moving nearest projection 1e-06 input Hausdorff 9.999999999177334e-07 output Hausdorff 1.4
+base control composite analytic bound 0.13623278902756034
