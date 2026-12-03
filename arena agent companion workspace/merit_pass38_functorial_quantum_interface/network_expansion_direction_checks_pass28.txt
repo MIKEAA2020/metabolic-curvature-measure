@@ -1,0 +1,13 @@
+seed 18 historical scope 45 passes including final no-change 3
+direction-aware scope 45 passes including final no-change 3
+set differences historical-only 0 direction-aware-only 0
+historical test memberships 0 cross-tab dynamic,scope {(0, 0): 22, (0, 1): 0, (1, 0): 28, (1, 1): 0} agreement 0.44
+historical test in scope IDs 
+direction-aware test memberships 0 cross-tab dynamic,scope {(0, 0): 22, (0, 1): 0, (1, 0): 28, (1, 1): 0} agreement 0.44
+direction-aware test in scope IDs 
+extra seeds h2o_e scope 48 new 3 cytosolic glucose False test members 0
+extra seeds h_e scope 60 new 15 cytosolic glucose True test members 0
+extra seeds h2o_e,h_e scope 60 new 15 cytosolic glucose True test members 0
+EX_h_e model-file bound -1000.0 source script resets all exchange uptake and does not reopen this exchange
+EX_h2o_e model-file bound -1000.0 source script resets all exchange uptake and does not reopen this exchange
+This is qualitative network reachability under stated rule; not a validation of causal status, feasibility or a standard method.

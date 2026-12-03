@@ -1,0 +1,21 @@
+
+medium model_default baseline biomass 0.9823718127269727
+status counts {0: 50}
+viability below 5 percent 23 of 50
+historical flag x below5 {(1, False): 5, (0, False): 22, (1, True): 23}
+within positive historical flags surviving >5pct [('g6p_c', 0.98944), ('accoa_c', 0.94034), ('mal__L_c', 0.9189), ('hx2coa_c', 0.98948), ('dutp_c', 0.99989)]
+max balance residual 2.8573692023581287e-11
+structural proxy feature groups (surviving,below5) {(0, 1): (4, 6), (0, 0): (23, 17)}
+best in-sample proxy-only accuracy 29 of 50 historical flag accuracy 45 of 50
+
+medium e14_declared baseline biomass 0.9823718127269689
+status counts {0: 50}
+viability below 5 percent 23 of 50
+historical flag x below5 {(1, False): 5, (0, False): 22, (1, True): 23}
+within positive historical flags surviving >5pct [('g6p_c', 0.98944), ('accoa_c', 0.93669), ('mal__L_c', 0.9189), ('hx2coa_c', 0.98948), ('dutp_c', 0.99989)]
+max balance residual 1.1374207131709113e-11
+structural proxy feature groups (surviving,below5) {(0, 1): (4, 6), (0, 0): (23, 17)}
+best in-sample proxy-only accuracy 29 of 50 historical flag accuracy 45 of 50
+
+cross-medium outcome label differences []
+Observational model result on 50 historical test rows; no external labels, longitudinal recovery, or biological causality inferred.
