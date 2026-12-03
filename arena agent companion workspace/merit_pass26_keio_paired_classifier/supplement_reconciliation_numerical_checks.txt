@@ -1,0 +1,63 @@
+=== kink_wall_bridge.py ===
+epsilon 0.2 kink L1 0.64 translation L1 0.64 margin delta 0.031999999999999994 fractional loss 0.0
+epsilon 0.1 kink L1 0.32000000000000006 translation L1 0.32 margin delta 0.015999999999999997 fractional loss 0.0
+epsilon 0.05 kink L1 0.15999999999999998 translation L1 0.16 margin delta 0.007999999999999998 fractional loss 0.0
+epsilon 0.025 kink L1 0.08000000000000006 translation L1 0.08 margin delta 0.003999999999999999 fractional loss 0.0
+scale 0 wall transport norm 0.0
+scale 0.5 wall transport norm 0.16
+scale 2 wall transport norm 0.64
+smooth eps 0.06 H / D 1.9933643514653985
+smooth eps 0.03 H / D 1.9983352763232782
+smooth eps 0.015 H / D 1.999583454838328
+smooth eps 0.0075 H / D 1.9998958409290784
+smooth limit expected H/D=2 for height epsilon and width 2 epsilon
+=== symmetric_kink_wall_bridge.py ===
+eps 1 i then j [1.  0.5] j then i [0.5 1. ] delta [ 0.5 -0.5] sum readout 0.0
+eps 0.2 i then j [0.2 0.1] j then i [0.1 0.2] delta [ 0.1 -0.1] sum readout 0.0
+eps 0.01 i then j [0.01  0.005] j then i [0.005 0.01 ] delta [ 0.005 -0.005] sum readout 0.0
+eps 0.001 i then j [0.001  0.0005] j then i [0.0005 0.001 ] delta [ 0.0005 -0.0005] sum readout 0.0
+degenerate face eps 1 lex [1. 0.] symmetrized [0.5 0.5] primary cost 1.0
+degenerate face eps 0.1 lex [0.1 0. ] symmetrized [0.05 0.05] primary cost 0.1
+degenerate face eps 0.01 lex [0.01 0.  ] symmetrized [0.005 0.005] primary cost 0.01
+all tests passed; constructed finite models, not an empirical symmetry of M4a
+S3 averaging: optimum, exact rescaled tangent and equivariance checked on 18 transformed cases
+eps 1 LP mismatch [ 0.5 -0.5] wall transport [ 0.5 -0.5] centered kink [-0.5  0.5] invariant readout 0.0
+eps 0.2 LP mismatch [ 0.1 -0.1] wall transport [ 0.1 -0.1] centered kink [-0.1  0.1] invariant readout 0.0
+eps 0.01 LP mismatch [ 0.005 -0.005] wall transport [ 0.005 -0.005] centered kink [-0.005  0.005] invariant readout 0.0
+eps 0.001 LP mismatch [ 0.0005 -0.0005] wall transport [ 0.0005 -0.0005] centered kink [-0.0005  0.0005] invariant readout 0.0
+ordinary flux equivariance forces swap-invariant derivative jump; anti-invariant match requires zero jump
+=== symmetry_selected_adjustments.py ===
+eps 1 i then j [1.  0.5] j then i [0.5 1. ] delta [ 0.5 -0.5] sum readout 0.0
+eps 0.2 i then j [0.2 0.1] j then i [0.1 0.2] delta [ 0.1 -0.1] sum readout 0.0
+eps 0.01 i then j [0.01  0.005] j then i [0.005 0.01 ] delta [ 0.005 -0.005] sum readout 0.0
+eps 0.001 i then j [0.001  0.0005] j then i [0.0005 0.001 ] delta [ 0.0005 -0.0005] sum readout 0.0
+degenerate face eps 1 lex [1. 0.] symmetrized [0.5 0.5] primary cost 1.0
+degenerate face eps 0.1 lex [0.1 0. ] symmetrized [0.05 0.05] primary cost 0.1
+degenerate face eps 0.01 lex [0.01 0.  ] symmetrized [0.005 0.005] primary cost 0.01
+all tests passed; constructed finite models, not an empirical symmetry of M4a
+S3 averaging: optimum, exact rescaled tangent and equivariance checked on 18 transformed cases
+=== envelope_margin_bridge.py ===
+switch: KE 0.3333333333333333 active-margin kappa 0.5 identity 0.5
+orientation -1.0 eps 0.2 relative loss 0.0 predicted -0.0
+orientation -1.0 eps 0.1 relative loss 0.0 predicted -0.0
+orientation -1.0 eps 0.05 relative loss 0.0 predicted -0.0
+orientation -1.0 eps 0.025 relative loss 0.0 predicted -0.0
+orientation 1.0 eps 0.2 relative loss 0.020000000000000018 predicted 0.020000000000000004
+orientation 1.0 eps 0.1 relative loss 0.0050000000000000044 predicted 0.005000000000000001
+orientation 1.0 eps 0.05 relative loss 0.0012499999999999734 predicted 0.0012500000000000002
+orientation 1.0 eps 0.025 relative loss 0.00031250000000004885 predicted 0.00031250000000000006
+inactive-branch example: KE -0.0 active kappa -0.0 all-branch kappa 0.3333333333333333
+unique-active identity verified; finite examples are sanity checks only
+=== envelope_pathwise_bridge.py ===
+curved tie example: min path margin 0.445 bound 0.3 end relative loss 0.010000000000000009 curvature bound 0.010000000000000002
+flat inactive-switch: initially active r1; active-only alleged lower bound 0.1 actual min -0.05000000000000002 end 0.1 valid full-family lower bound -0.65
+auxiliary z: min path margin 0.4399987509367974 lower bound 0.29 endpoint relative loss 0.030000000000000027 bound 0.030000000000000002
+all toy checks passed
+=== coupled_zeno_feedback.py ===
+generator stationary residual: 1.9141014913837113e-13
+limiting fixed point eigenvalues: [0.43207722 0.56792278]
+N= 20 trace_distance_to_Zeno_flow=0.0098149885 survival=0.94658051 step_bound=0.9542295
+N= 40 trace_distance_to_Zeno_flow=0.0048027559 survival=0.97266297 step_bound=0.97242316
+N= 80 trace_distance_to_Zeno_flow=0.0023757217 survival=0.98616959 step_bound=0.98499745
+N=160 trace_distance_to_Zeno_flow=0.0011815114 survival=0.99304366 step_bound=0.99218909
+N=320 trace_distance_to_Zeno_flow=0.00058917635 survival=0.99651146 step_bound=0.99601631
