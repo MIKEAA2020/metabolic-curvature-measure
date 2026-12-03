@@ -1,0 +1,7 @@
+baseline > threshold 29 recovery > threshold 28
+both > threshold 28
+all 50 flags equal conjunction of baseline and recovery threshold comparisons
+maximum abs recorded KO score 1.386390070935395e-13
+positive flags with positive KO biomass 5
+baseline/recovery threshold disagree for [('fdp_c', 7.784185977729024, 0.0)]
+The derivation follows from the script setting to zero every term in its knockout production score; it does not follow that all biochemical production is zero.
