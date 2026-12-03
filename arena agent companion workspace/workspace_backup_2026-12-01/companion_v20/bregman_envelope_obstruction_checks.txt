@@ -1,0 +1,7 @@
+surrogate derivative Dr(F) 3.84028489058525442006832090196 base kappa_B 0 K_E with Vmax=1 3.84028489058525442006832090196
+epsilon 0.1 relative Bregman loss 0.0003786126559749056 loss/epsilon^4 3.786126559749056 expected limit 3.68694701021435
+epsilon 0.05 relative Bregman loss 2.319670697241058e-5 loss/epsilon^4 3.711473115585693 expected limit 3.68694701021435
+epsilon 0.02 relative Bregman loss 5.905374809963053e-7 loss/epsilon^4 3.690859256226908 expected limit 3.68694701021435
+epsilon 0.01 relative Bregman loss 3.687924646597063e-8 loss/epsilon^4 3.687924646597063 expected limit 3.68694701021435
+epsilon 0.005 relative Bregman loss 2.304494620468481e-9 loss/epsilon^4 3.687191392749569 expected limit 3.68694701021435
+base curvature sensitivity zero; quartic law verified numerically for the explicitly specified smooth surrogate

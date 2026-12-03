@@ -1,0 +1,68 @@
+7:%              StCon(B) of stratified connections with the gluing
+314:(Definition~\ref{def:stcon}), their one-wall clutching theorem
+391:Section~\ref{sec:smooth-envelope} develops finite-code envelopes and
+396:Sections~\ref{sec:invlim} and~\ref{sec:terminal-coalgebra}
+398:characterize the maximal one as a terminal coalgebra.
+693:Liouvillian $\mathcal{L}$ of an underlying Markov semigroup may be
+697:channel need not itself specify a unique Liouvillian.
+878:\begin{definition}[Local matched wall data]\label{def:stcon}
+3683:jump operators $\{L_k\}$~\cite{nielsen2000}. The \emph{Liouvillian
+3686:\begin{equation}\label{eq:liouvillian-gap}
+4079:Surrogates}\label{sec:smooth-envelope}
+4134:\label{def:smooth-envelope}
+4139:\begin{equation}\label{eq:smooth-envelope}
+4176:\label{thm:smooth-envelope}
+4185:\item[(c)] The Clarke subdifferential is
+4187:\item[(d)] The ordinary one-sided directional derivative and the Clarke
+4207:continuous gradients, the Clarke max rule gives (c); the same formula
+4208:shows Clarke regularity and equality with (d). The unit simple bivectors
+4242:Likewise, Clarke support is not generally a continuous function of x:
+4245:values do not by themselves give two-sided computation of its Clarke
+4250:\begin{remark}[Numerical scope]\label{rem:smooth-envelope-numeric}
+4371:the weaker product-pool reactant test. Exhaustive comparison shows no
+4668:\section{The Terminal-Coalgebra Characterization of the Maximal
+4669:RAF}\label{sec:terminal-coalgebra}
+4676:deflationary pruning operator, hence the terminal coalgebra of that
+4708:products. Thus replacing only the catalyst pool by the product pool
+4711:by product-pool membership is weaker: with food $\{a\}$, the single
+4716:\begin{theorem}[maxRAF is the terminal coalgebra]
+4717:\label{thm:maxraf-terminal}
+4740:The proof is deferred to Appendix~\ref{app:terminal-coalgebra}.
+4986:general terminal-coalgebra theory for set
+4988:terminal-coalgebra perspective on iterated updates is the one
+4994:on $\mathbf{Set}$ has a terminal coalgebra identifiable with
+5205:flag if the Phase I flag passes, or if the occupation fraction is at
+5241:\begin{proposition}[Threshold occupation averaging with a tie condition]
+5242:\label{prop:poincare-averaging}
+5266:\label{rem:poincare-averaging}
+5271:bounded trajectory, subsequences of occupation \emph{measures} may
+5275:occupation fraction, a viability tube, and a homotopy-type certificate
+5876:$(168+1079)/1366=91.3\%$ accuracy \citep{orth2011}. The
+5878:reported $93.4\%$ figure concerns a different evaluation across
+6009:in-silico essential is $180$ in both media, not $217$ before correction;
+6010:the earlier $217\to180$ statement is contradicted by the deposited
+6063:The source of the earlier $217$ figure is not established.
+6446:\label{prop:keio-atpm}
+6450:demand (the \texttt{ATPM} lower bound; defaults $3.15$ iJO1366 and
+6457:infeasibility --- ATPM is selected, and the axis carries a
+6536:(Proposition~\ref{prop:keio-atpm}) extends the same construction --
+6578:ATPM $\ge 40$ & $+0.949$ & $+0.969$ & $1.000$ & $0.972$ \\
+6579:ATPM $\ge 60$ & $+0.925$ & $+0.949$ & $0.988$ & $0.959$ \\
+6580:ATPM $\ge 80$ & $+0.821$ & $+0.964$ & $0.982$ & $0.934$ \\
+6581:ATPM $\ge 100$ & $+0.444$ & $+0.937$ & $0.991$ & $0.974$ \\
+6593:ATPM $\ge 60$ & $+0.747$ & $+0.703$ & $0.992$ & $0.980$ \\
+6594:ATPM $\ge 80$ & $+0.435$ & $+0.655$ & $0.992$ & $0.960$ \\
+6595:ATPM $\ge 100$ & $+0.244$ & $+0.475$ & $0.978$ & $0.868$ \\
+6941:and the Set-level terminal-coalgebra theorem are established with the
+7000:Theorem~\ref{thm:smooth-envelope}(e) is a raw directional
+7029:\item \emph{Set-functor terminal coalgebra for the maximal RAF.}
+7030:When a nonempty RAF exists, Theorem~\ref{thm:maxraf-terminal}
+7031:identifies the maximal RAF as the terminal coalgebra of the deflationary operator $D$ on the
+7034:terminal coalgebra is identifiable with $R_{\max}$ through
+7056:\section{Proof of the Terminal-Coalgebra Theorem}
+7057:\label{app:terminal-coalgebra}
+7059:\begin{proof}[Proof of Theorem~\ref{thm:maxraf-terminal}]
+7100:The terminal coalgebra is therefore the greatest post-fixed
+7103:equals the greatest fixed point, so the terminal $D$-coalgebra is
+7105:terminal-coalgebra theory~\citep{adamek2005,worrell2005}.
+7118:encoded network size. Precomputing product-pool membership alone does

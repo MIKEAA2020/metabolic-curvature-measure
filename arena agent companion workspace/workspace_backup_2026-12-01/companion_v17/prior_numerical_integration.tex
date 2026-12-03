@@ -1,0 +1,127 @@
+\subsection{Reproduction and refinement of the deposited H/I/J protocol}
+\label{sec:hij-provenance}
+The following are follow-up computations on the H/I/J files at
+repository commit \texttt{c4453495cccb7fc03d3d183e531a92b5fda50eaa},
+not new biological experiments. The pinned inputs, scripts, full output
+and limitations are in \texttt{evidence/v16\_adjudication/}. Re-executing
+the deposited Phase I functions reproduced all $44+46+50=140$ archived
+rows exactly in the recorded environment, including flags and the four
+reported concentrations. Phase III perturbed trajectories were not
+reproduced. The last two baseline iterates differ in maximum coordinate
+by $100$, $100$ and $70.3602$ for H, I and J; hence those discrete
+endpoints are not fixed points of the deposited map. Knockouts start
+from the default initial condition, not from the recorded baseline; a
+knockout flag only checks whether the endpoint is below $0.1$, not
+whether the baseline was viable or a matched control differed.
+
+Recovery starts from the knockout state at step $250$, whereas the
+recorded knockout endpoint is step $500$; the original reaction list
+is restored. The recovery code resets food below $10$ to $10$. This
+changed food in all $140$ starts, with $4$--$9$, $4$--$8$ and $4$--$9$
+food coordinates changed per H, I and J run. ATP, classified as food,
+was changed in $5/44$, $7/46$ and $45/50$ starts, respectively; the
+separate nonfood TF top-up triggered in none of these runs. These
+resets are interventions, not just maintenance of a fixed food-input
+law. Their effect on individual verdicts is not established without
+matched counterfactuals. The Phase III code selects up to five related
+species from a set without sorting; process hash ordering can affect
+selection, but the impact on archived outcomes has not been tested.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Independent finite-horizon diagnostics for H/I/J. ODE values
+are unclipped BDF estimates, not certified bounds; $t_{100}$ is the
+first detected GLU contact with the upper face. The last two columns
+compare two finite-step clipped-Euler endpoints at the same time; the
+finest tested endpoint is a reference, not the exact projected solution.}
+\label{tab:hij-prior-ode}
+\begin{tabular}{lrrrr}
+\toprule
+Network & $t_{100}$ & $\max x_i(25)$ & $\|f(x(25))\|_\infty$
+& Euler endpoint difference \\
+\midrule
+H & 3.10481 & 2334.76 & 138.39 & 80.91 \\
+I & 3.16930 & 2562.15 & 158.36 & 81.94 \\
+J & 3.51283 & 10676.04 & 1117.62 & 98.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The independent stoichiometric implementation integrates the
+unconstrained rate ODE from the default initial state. At $t=25$, H, I
+and J have respectively $5$, $5$ and $20$ coordinates above $100$.
+Tight BDF and Radau endpoints differ by at most $5.83\cdot10^{-6}$,
+$6.49\cdot10^{-6}$ and $2.33\cdot10^{-5}$ in maximum norm. This
+cross-solver agreement is not a certified error bound or proof of
+complete transcription equivalence. The large raw residuals do not
+establish that no other steady state exists. By contrast the last
+column of Table~\ref{tab:hij-prior-ode} compares the original clipped
+scheme at $h=0.000625$ and $0.0003125$ at $t=25$: these tested
+refinements do not demonstrate endpoint convergence. This does not
+contradict the $h\to0$ theorem and does not establish a corrected
+knockout or Phase III verdict.
+
+\begin{proposition}[Lower-face positivity and a sufficient Euler bound]
+\label{prop:hij-positivity}
+Assume the deposited kinetic guards and nonnegative source terms:
+reaction consumption of coordinate $i$ vanishes when $x_i=0$,
+dilution is proportional to $x_i$, and external food supply is
+nonnegative on the lower face. Then $f_i(x)\ge0$ on that face, so
+standard uniqueness and invariance hypotheses give nonnegativity of
+the unclipped ODE on its interval of existence. If on $[0,100]^d$
+constants $K_i$ satisfy $f_i(x)\ge-K_i x_i$, then a clipped-Euler
+step with $h\le1/\max_iK_i$ requires no lower clipping, although
+upper clipping may still occur.
+\end{proposition}
+\begin{proof}
+At $x_i=0$ every consuming term is zero and all remaining terms are
+nonnegative. The invariance statement follows from the tangent-cone
+condition for the nonnegative orthant. The componentwise bound yields
+$x_i+h f_i(x)\ge(1-hK_i)x_i\ge0$; projection at the upper face
+keeps the next iterate in the box, so induction applies.
+\end{proof}
+For the deposited reaction lists, a conservative coefficient bound
+using $K_m=0.1$, catalyst concentrations at most $100$, saturation
+factors at most one, and the source's constitutive/override rules
+produces $\max_iK_i=100000.05$, $101000.05$, $101000.05$ for H, I,
+J, attained at ALA. Thus the sufficient step sizes are approximately
+$9.999995\cdot10^{-6}$, $9.900985\cdot10^{-6}$ and
+$9.900985\cdot10^{-6}$. These are sufficient worst-case positivity
+bounds, not necessary stability thresholds or numerical error
+estimates. Instrumentation independently observed lower clipping at
+$h=0.0003125$. The upper face is reached by the independent unclipped
+ODE, so the upper cap is a substantive modeling constraint, not merely
+a positivity guard.
+
+\paragraph{Projected-limit diagnostics and certified equilibria.}
+The independently implemented penalty ODE of
+Theorem~\ref{thm:projected-bridge} was compared at $t=5$ across
+$\epsilon=10^{-3},10^{-4}$ and with Radau at $10^{-4}$; the largest
+reported projected-endpoint difference over H/I/J is $1.72\cdot10^{-5}$.
+At that horizon, comparing $h=0.00005$ clipped Euler with the
+$\epsilon=10^{-4}$ BDF projection gives maximum coordinate differences
+$0.000466$, $0.000437$ and $0.001988$, respectively. These numerical
+checks support a common short-horizon limit, not a certified error
+bound or accuracy of the deposited $h=0.05$ scheme. At $t=100$, BDF
+and Radau/penalty comparisons were also close at sampled times, but
+nonzero projected-field residuals and finite-penalty normal-force
+proxies do not certify those endpoints as equilibria. Changing the cap
+from $50$ to $100$ or $200$ changed finite-time concentrations and
+active-face counts; it is not by itself an equilibrium sensitivity
+result.
+
+The later interval calculation described in
+Remark~\ref{rem:projected-certificates} is stronger than those
+floating-point diagnostics: on the declared active faces, it isolates
+a free-coordinate root in a nominal $10^{-8}$ box, with dimensions
+$45$, $47$ and $33$ for H, I and J. Upper bounds on interval
+contraction row sums are $0.0755$, $0.0782$ and $0.0209$, and all
+upper-active outward rates are bounded below by $5.0005$, $4.9999$
+and $4.9965$, respectively. The interval Lyapunov calculation verifies
+positive-definite $P$ and $-(J^\top P+PJ)$ on each box, followed by a
+local face-entry argument. The resulting local exponential stability
+is conditional on correct source transcription, exact-binary parameter
+interpretation and directed rounding. Neither global uniqueness nor a
+basin or explicit rate has been certified. The cap forces, sub-threshold
+coordinates and viability limitations in
+Remark~\ref{rem:projected-certificates} remain essential.
+

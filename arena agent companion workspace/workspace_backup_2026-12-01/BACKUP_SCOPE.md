@@ -1,0 +1,3 @@
+# Workspace backup scope
+
+This directory preserves the files visible in the Arena companion workspace at backup time, including manuscript versions 15–21, scripts, numerical evidence, audits, logs, original upload, and PDFs. SHA256SUMS.txt lists every backed-up file except itself and this scope note. The old contraction_source_repo was a partial Git checkout containing only Git metadata and no working-tree source files; its tracked files are already on the repository main branch and are not duplicated here. Sensitive credentials, transient system configuration, and Git metadata were excluded. Files lost before this snapshot cannot be reconstructed merely from this backup.

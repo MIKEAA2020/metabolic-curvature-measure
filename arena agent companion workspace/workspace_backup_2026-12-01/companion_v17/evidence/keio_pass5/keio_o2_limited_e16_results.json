@@ -1,0 +1,340 @@
+{
+  "probe": "oxygen-limited medium, iML1515 cross-rebuild",
+  "baseline_medium": "glucose -10, O2 -20, minerals -10, EX_tre_e CLOSED",
+  "levels": {
+    "-5.0": {
+      "o2_bound": -5.0,
+      "wild_type_biomass": 0.35343632816628134,
+      "o2_uptake_at_optimum": 5.0,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.5592254778244219,
+        "pearson_p_value": 1.8514986788522035e-125,
+        "spearman_rho": 0.547764329154242,
+        "spearman_p_value": 1.951056278225342e-119,
+        "partial_r_given_n_gpr_rxns": 0.5534730716321452,
+        "partial_p_value": 2.0876631317945542e-122,
+        "bootstrap_95ci": [
+          0.5321484398057612,
+          0.5908844983972131
+        ],
+        "n_essential": 286,
+        "n_genes": 1516,
+        "held_out": {
+          "n_test": 455,
+          "n_test_essential": 86,
+          "accuracy": 0.9758241758241758,
+          "mcc": 0.9274525267153888,
+          "roc_auc": 0.9944538980273523,
+          "sensitivity": 1.0,
+          "specificity": 0.9701897018970189,
+          "confusion": {
+            "tn": 358,
+            "fp": 11,
+            "fn": 0,
+            "tp": 86
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 1.0,
+            "base_rate": 0.18865435356200527,
+            "lift": 5.300699300699301
+          },
+          "K=25": {
+            "precision": 0.44,
+            "base_rate": 0.18865435356200527,
+            "lift": 2.332307692307692
+          },
+          "K=50": {
+            "precision": 0.62,
+            "base_rate": 0.18865435356200527,
+            "lift": 3.2864335664335664
+          },
+          "K=100": {
+            "precision": 0.81,
+            "base_rate": 0.18865435356200527,
+            "lift": 4.293566433566434
+          },
+          "K=200": {
+            "precision": 0.895,
+            "base_rate": 0.18865435356200527,
+            "lift": 4.744125874125874
+          },
+          "K=500": {
+            "precision": 0.572,
+            "base_rate": 0.18865435356200527,
+            "lift": 3.032
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1331,
+        "binary_n": 1325,
+        "binary_n_E": 114,
+        "pearson_r": 0.23632245619612044,
+        "pearson_p": 2.833572238459185e-18,
+        "spearman_rho": 0.309417899823954,
+        "spearman_p": 8.623833465928332e-31,
+        "point_biserial_r": 0.23632245619612044,
+        "bootstrap_95ci": [
+          0.17692872176547467,
+          0.28834326760537904
+        ],
+        "roc_auc": 0.8184188795688644,
+        "held_out": {
+          "n_test": 398,
+          "n_test_E": 34,
+          "accuracy": 0.7989949748743719,
+          "sensitivity": 0.6764705882352942,
+          "specificity": 0.8104395604395604,
+          "precision": 0.25,
+          "f1": 0.36507936507936506,
+          "mcc": 0.3228377784129329,
+          "roc_auc": 0.7377989657401423,
+          "confusion": {
+            "tp": 23,
+            "fp": 69,
+            "tn": 295,
+            "fn": 11
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.8081236012877129,
+          "n_high_conf": 69,
+          "low_conf_auc": 0.8120294360518774,
+          "n_low_conf": 34
+        },
+        "n_model_gaps_pecE_insilicoN": 13,
+        "n_medium_mismatch_insilicoE_keioN": 175
+      },
+      "flips_vs_glucose_only": {
+        "label": "iML1515 O2=-5.0 vs glucose-only (O2=-20)",
+        "n_compared": 1516,
+        "n_essential_base": 286,
+        "n_essential_new": 286,
+        "n_gain_essential": 0,
+        "n_loss_essential": 0,
+        "n_both_essential": 286,
+        "cohen_kappa": 1.0,
+        "jaccard": 1.0,
+        "gains": [],
+        "losses": [],
+        "subsystem_enrichment_top": []
+      }
+    },
+    "0.0": {
+      "o2_bound": 0.0,
+      "wild_type_biomass": 0.13410915918519603,
+      "o2_uptake_at_optimum": -0.0,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.2583257405690961,
+        "pearson_p_value": 1.550526361888446e-24,
+        "spearman_rho": 0.25490478946933415,
+        "spearman_p_value": 6.517299553425938e-24,
+        "partial_r_given_n_gpr_rxns": 0.257563493881595,
+        "partial_p_value": 2.1391108633358627e-24,
+        "bootstrap_95ci": [
+          0.23104704798109246,
+          0.28306989076722
+        ],
+        "n_essential": 292,
+        "n_genes": 1516,
+        "held_out": {
+          "n_test": 455,
+          "n_test_essential": 88,
+          "accuracy": 0.8065934065934066,
+          "mcc": 0.0,
+          "roc_auc": 0.6815085459499628,
+          "sensitivity": 0.0,
+          "specificity": 1.0,
+          "confusion": {
+            "tn": 367,
+            "fp": 0,
+            "fn": 88,
+            "tp": 0
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 1.0,
+            "base_rate": 0.19261213720316622,
+            "lift": 5.191780821917808
+          },
+          "K=25": {
+            "precision": 1.0,
+            "base_rate": 0.19261213720316622,
+            "lift": 5.191780821917808
+          },
+          "K=50": {
+            "precision": 1.0,
+            "base_rate": 0.19261213720316622,
+            "lift": 5.191780821917808
+          },
+          "K=100": {
+            "precision": 1.0,
+            "base_rate": 0.19261213720316622,
+            "lift": 5.191780821917808
+          },
+          "K=200": {
+            "precision": 0.86,
+            "base_rate": 0.19261213720316622,
+            "lift": 4.464931506849315
+          },
+          "K=500": {
+            "precision": 0.36,
+            "base_rate": 0.19261213720316622,
+            "lift": 1.869041095890411
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1331,
+        "binary_n": 1325,
+        "binary_n_E": 114,
+        "pearson_r": 0.12461015812199036,
+        "pearson_p": 5.381464091188038e-06,
+        "spearman_rho": 0.16816708111445416,
+        "spearman_p": 7.296932229123014e-10,
+        "point_biserial_r": 0.12461015812199036,
+        "bootstrap_95ci": [
+          0.08219596829426096,
+          0.16294686500744113
+        ],
+        "roc_auc": 0.6730409839627972,
+        "held_out": {
+          "n_test": 398,
+          "n_test_E": 34,
+          "accuracy": 0.4396984924623116,
+          "sensitivity": 0.6764705882352942,
+          "specificity": 0.4175824175824176,
+          "precision": 0.09787234042553192,
+          "f1": 0.17100371747211895,
+          "mcc": 0.05346075608803291,
+          "roc_auc": 0.6125969618616678,
+          "confusion": {
+            "tp": 23,
+            "fp": 212,
+            "tn": 152,
+            "fn": 11
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.6753970248566881,
+          "n_high_conf": 69,
+          "low_conf_auc": 0.6651891970661097,
+          "n_low_conf": 34
+        },
+        "n_model_gaps_pecE_insilicoN": 12,
+        "n_medium_mismatch_insilicoE_keioN": 178
+      },
+      "flips_vs_glucose_only": {
+        "label": "iML1515 O2=0 vs glucose-only (O2=-20) [corrected]",
+        "n_compared": 1516,
+        "n_essential_base": 286,
+        "n_essential_new": 292,
+        "n_gain_essential": 6,
+        "n_loss_essential": 0,
+        "n_both_essential": 286,
+        "cohen_kappa": 0.987174714899665,
+        "jaccard": 0.9794520547945206,
+        "gains": [
+          {
+            "gene_id": "b2779",
+            "gene_name": ""
+          },
+          {
+            "gene_id": "b2926",
+            "gene_name": ""
+          },
+          {
+            "gene_id": "b1779",
+            "gene_name": ""
+          },
+          {
+            "gene_id": "b3612",
+            "gene_name": ""
+          },
+          {
+            "gene_id": "b0755",
+            "gene_name": ""
+          },
+          {
+            "gene_id": "b3867",
+            "gene_name": ""
+          }
+        ],
+        "losses": [],
+        "subsystem_enrichment_top": [
+          {
+            "subsystem": "Glycolysis/Gluconeogenesis",
+            "n_flip": 5,
+            "expected": 0.1,
+            "ratio": 35.09
+          },
+          {
+            "subsystem": "Cofactor and Prosthetic Group Biosynthesis",
+            "n_flip": 2,
+            "expected": 0.7,
+            "ratio": 2.73
+          },
+          {
+            "subsystem": "Metabolite Repair",
+            "n_flip": 1,
+            "expected": 0.0,
+            "ratio": 84.22
+          }
+        ]
+      }
+    }
+  },
+  "solver_integrity": {
+    "finding": "The deposited plain sweep recorded the fabZ (b0180) knockout at the anaerobic level as fully viable (b_ko = wild type exactly).  Fresh single-shot plain FBA and fresh two-stage parsimonious FBA both give b_ko = 0.0 (essential); a verbatim re-run of the sequential warm-started sweep loop reproduces the wrong value, identifying the mechanism as the persistent glpk solver returning a stale solution marked 'optimal' when only bounds (not the objective) are patched.",
+    "correction": "The row was re-solved fresh and patched; the level statistics were recomputed.  The corrected anaerobic label change is +6 gains / -0 losses (fabZ remains essential in every regime through OGMEACPD/OPMEACPD, the only route to the ubiquinone side chain, a biomass requirement in every regime).",
+    "damage_audit": "All deposited plain-sweep levels with canonical counterparts were compared gene-by-gene (biomass to 1e-6 + labels): exactly one discrepancy in ~14,700 comparisons (this row).",
+    "patched_gene": "b0180",
+    "level": "0.0",
+    "old_values": {
+      "b_ko": 0.1341091591851922,
+      "y_essential": 0,
+      "kV": 0.7849829455925673
+    },
+    "new_values": {
+      "b_ko": 0.0,
+      "y_essential": 1,
+      "kV": 352.18783800643354
+    },
+    "old_level_stats": {
+      "labels": [
+        286,
+        291
+      ],
+      "flips": [
+        6,
+        1
+      ],
+      "kappa": 0.9850172248263399,
+      "r": 0.25950784297310475,
+      "auc": 0.6723825587206397,
+      "direct_r": 0.11777131546134448,
+      "direct_auc": 0.672631723818216
+    },
+    "new_level_stats": {
+      "labels": [
+        286,
+        292
+      ],
+      "flips": [
+        6,
+        0
+      ],
+      "kappa": 0.987174714899665,
+      "jaccard": 0.9794520547945206,
+      "r": 0.2583257405690961,
+      "auc": 0.6815085459499628,
+      "mcc": 0.0,
+      "direct_r": 0.12461015812199036,
+      "direct_auc": 0.6730409839627972
+    },
+    "adjudication": "FVA on the fresh KO model: biomass max = 0.0 (true optimum). WT anaerobic flux through OPMEACPD/OGMEACPD = 2.682e-07 each (the ubiquinone side-chain drain). fabZ is essential in every regime via the sole q8 side-chain route."
+  }
+}

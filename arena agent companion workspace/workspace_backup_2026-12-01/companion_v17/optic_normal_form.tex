@@ -1,0 +1,64 @@
+\begin{theorem}[Set coend optics as selected feedback maps]
+\label{thm:optic-set-normal-form}
+For sets $M,C,M',C'$, the coend optics of
+Definition~\ref{def:optic} are in canonical bijection with pairs of
+functions
+\[
+ u:M\times C'\to M',\qquad v:C'\to C.
+\]
+A representative $(R,f,g)$, writing $g(c')=(v(c'),r(c'))$,
+corresponds to $u(m,c')=f(m,r(c'))$ and $v$. Composition is
+\begin{equation}\label{eq:optic-normal-composition}
+ (u_2,v_2)\circ(u_1,v_1)=
+ \bigl((m,c'')\mapsto u_2(u_1(m,v_2(c'')),c''),\ v_1v_2\bigr).
+\end{equation}
+An optic is an adapter precisely when $u(m,c')$ is independent of
+$c'$ (including the empty-domain edge cases, interpreted as existence
+of an appropriate factorization $u=\bar u\circ\pi_M$).
+\end{theorem}
+\begin{proof}
+The generating coend relation preserves both displayed functions.
+Conversely every representative is equivalent to the one with
+residual $C'$, forward $u$, and backward
+$c'\mapsto(v(c'),c')$: use the generating relation with the residual
+map $r:C'\to R$. Hence equal pairs give equivalent representatives,
+and every pair gives such a representative. Substitution into the
+representative composition gives~\eqref{eq:optic-normal-composition}.
+If the representative is an adapter its residual is a singleton and
+$u$ factors through $M$. Conversely, if $u=\bar u\pi_M$, the normal
+representative is equivalent, via $C'\to1$, to the adapter
+$(1,\bar u,v)$. The explicit factorization clause handles $C'=\varnothing$,
+where pointwise independence alone need not supply a map $M\to M'$.
+\end{proof}
+
+\begin{corollary}[Selected strict-feedback translation]
+\label{cor:feedback-coend-selection}
+Given strict feedback data $(R,f,g)$ from $(M,C)$ to $(M',C')$ and
+a selector $\sigma:C'\to R$, the maps
+\[
+ u(m,c')=f(m,\sigma(c')),
+ \qquad v(c')=g(\sigma(c'),c')
+\]
+define a genuine coend optic. For consecutive selected representatives,
+their strict-feedback composite translates to the composite coend
+optic if its selector is chosen as
+\[
+ \sigma_{21}(c'')=
+ \bigl(\sigma_1(g_2(\sigma_2(c''),c'')),\ \sigma_2(c'')\bigr).
+\]
+Every Set coend optic is obtainable in this way, but the translation
+is generally nonunique and is not a canonical translation of bare
+strict-feedback data without a selector.
+\end{corollary}
+\begin{proof}
+The typed formulas are immediate from the normal form. The composite
+selector supplies precisely the residuals consumed by the respective
+stages, so substitution gives~\eqref{eq:optic-normal-composition};
+the unit uses the unique selector into $1$. For surjectivity, take
+$R=C'$, $f=u$, $g(r,c')=v(c')$ and $\sigma=\mathrm{id}_{C'}$.
+Nonuniqueness follows, for example, by taking a two-element residual
+and $f,g$ independent of it: the two constant selectors give the
+same coend optic. A selector need not exist at all when $R=\varnothing$
+and $C'\ne\varnothing$.
+\end{proof}
+

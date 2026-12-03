@@ -1,0 +1,39 @@
+
+NETWORK H
+dt 0.05 endpoint_species {'PYR': 0.0, 'AcCoA': 13.3200133, 'ASP': 100.0} laststep_max 100.0 zeros 4 at_cap 3
+dt 0.01 endpoint_species {'PYR': 100.0, 'AcCoA': 0.0, 'ASP': 0.0} laststep_max 41.94606592 zeros 9 at_cap 37
+dt 0.005 endpoint_species {'PYR': 100.0, 'AcCoA': 0.0, 'ASP': 0.0} laststep_max 15.97802797 zeros 9 at_cap 33
+dt 0.0025 endpoint_species {'PYR': 100.0, 'AcCoA': 0.0, 'ASP': 0.0} laststep_max 5.99101199 zeros 6 at_cap 29
+dt 0.00125 endpoint_species {'PYR': 100.0, 'AcCoA': 0.0, 'ASP': 0.0} laststep_max 2.32950533 zeros 7 at_cap 24
+endpoint max norm vs dt .00125 0.05 100.0
+endpoint max norm vs dt .00125 0.01 88.96269562
+endpoint max norm vs dt .00125 0.005 84.74658842
+endpoint max norm vs dt .00125 0.0025 84.72158998
+endpoint max norm vs dt .00125 0.00125 0.0
+reset tally food changed range, number 4 9 44 / 44 ATP [('PYR', 0.50506, 10.0), ('ALA', 0.510406, 10.0), ('ASP', 0.542688, 10.0), ('PPK1', 5.425902, 10.0), ('PPK2', 5.425902, 10.0)] TF []
+
+NETWORK I
+dt 0.05 endpoint_species {'PYR': 0.0, 'AcCoA': 13.3200133, 'ASP': 100.0} laststep_max 100.0 zeros 4 at_cap 3
+dt 0.01 endpoint_species {'PYR': 100.0, 'AcCoA': 0.0, 'ASP': 0.0} laststep_max 41.94606592 zeros 7 at_cap 41
+dt 0.005 endpoint_species {'PYR': 97.7090355, 'AcCoA': 0.5328005, 'ASP': 15.978028} laststep_max 15.97802797 zeros 5 at_cap 1
+dt 0.0025 endpoint_species {'PYR': 100.0, 'AcCoA': 0.1598402, 'ASP': 5.991012} laststep_max 5.99101199 zeros 4 at_cap 2
+dt 0.00125 endpoint_species {'PYR': 100.0, 'AcCoA': 0.0, 'ASP': 0.0} laststep_max 2.32950533 zeros 7 at_cap 26
+endpoint max norm vs dt .00125 0.05 100.0
+endpoint max norm vs dt .00125 0.01 99.01040777
+endpoint max norm vs dt .00125 0.005 85.0426353
+endpoint max norm vs dt .00125 0.0025 94.80387919
+endpoint max norm vs dt .00125 0.00125 0.0
+reset tally food changed range, number 4 8 46 / 46 ATP [('PYR', 0.0, 10.0), ('ALA', 0.0, 10.0), ('ASP', 0.54299, 10.0), ('ASPAT1', 0.0, 10.0), ('ASPAT2', 0.0, 10.0), ('PPK1', 5.425787, 10.0), ('PPK2', 5.425787, 10.0)] TF []
+
+NETWORK J
+dt 0.05 endpoint_species {'PYR': 100.0, 'AcCoA': 0.0, 'ASP': 0.0} laststep_max 70.36020972 zeros 8 at_cap 45
+dt 0.01 endpoint_species {'PYR': 95.1433036, 'AcCoA': 1.5984016, 'ASP': 41.9460659} laststep_max 41.94606592 zeros 2 at_cap 2
+dt 0.005 endpoint_species {'PYR': 100.0, 'AcCoA': 0.5328005, 'ASP': 15.978028} laststep_max 15.97802797 zeros 4 at_cap 2
+dt 0.0025 endpoint_species {'PYR': 100.0, 'AcCoA': 0.1598402, 'ASP': 5.991012} laststep_max 5.99101199 zeros 2 at_cap 2
+dt 0.00125 endpoint_species {'PYR': 100.0, 'AcCoA': 0.0444, 'ASP': 2.3295053} laststep_max 2.32950533 zeros 3 at_cap 2
+endpoint max norm vs dt .00125 0.05 100.0
+endpoint max norm vs dt .00125 0.01 99.63019843
+endpoint max norm vs dt .00125 0.005 98.00124113
+endpoint max norm vs dt .00125 0.0025 43.51263425
+endpoint max norm vs dt .00125 0.00125 0.0
+reset tally food changed range, number 4 9 50 / 50 ATP [('G6P', 3.635385, 10.0), ('FBP', 0.0, 10.0), ('PEP', 0.0, 10.0), ('PYR', 0.505063, 10.0), ('AcCoA', 0.0, 10.0), ('ALA', 0.510567, 10.0), ('ASP', 0.0, 10.0), ('MAL', 0.0, 10.0), ('GLU', 0.0, 10.0), ('Glycogen', 2.702037, 10.0), ('PolyP', 0.0, 10.0), ('DHAP', 0.0, 10.0), ('G3P', 0.0, 10.0), ('PFK1', 0.0, 10.0), ('PFK2', 0.0, 10.0), ('ALDO1', 0.0, 10.0), ('ALDO2', 0.0, 10.0), ('ALDO3', 0.0, 10.0), ('ALDO4', 0.0, 10.0), ('PYK1', 0.0, 10.0), ('PYK2', 0.0, 10.0), ('ALT1', 0.0, 10.0), ('ALT2', 0.0, 10.0), ('ALT5', 0.0, 10.0), ('ALT6', 0.0, 10.0), ('ASPAT1', 0.0, 10.0), ('ASPAT2', 0.0, 10.0), ('ASPAT3', 0.0, 10.0), ('ASPAT4', 0.0, 10.0), ('ALT7', 0.0, 10.0), ('ALT8', 0.0, 10.0), ('MDH1', 0.0, 10.0), ('MDH2', 0.0, 10.0), ('PDH1', 0.0, 10.0), ('PDH2', 0.0, 10.0), ('PEPC1', 0.0, 10.0), ('PEPC2', 0.0, 10.0), ('ACK1', 0.0, 10.0), ('ACK2', 0.0, 10.0), ('GLY1', 0.0, 10.0), ('GLY2', 0.0, 10.0), ('GLYP1', 0.0, 10.0), ('GLYP2', 0.0, 10.0), ('PPK1', 0.0, 10.0), ('PPK2', 0.0, 10.0)] TF []

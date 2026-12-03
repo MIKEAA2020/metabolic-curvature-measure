@@ -1,0 +1,78 @@
+\subsection{Typed higher-feedback problem and a proved metric case}
+
+Let $\mathcal C_\infty$ be an $\infty$-category with finite products;
+presentability is sufficient for these products but not necessary.
+The category of spaces is an example. A CPTP map does not, merely by
+being a channel, determine a morphism between stable
+$\infty$-categories; a separate embedding and compatible semantic
+interfaces must be specified.
+
+\begin{definition}[Diagonal higher-feedback data]\label{def:hott-optic}
+For objects $S,A,R\in\mathcal C_\infty$, diagonal feedback data
+consist of maps $R\times S\to A$ and $R\times A\to S$, together with
+a residual object $R$. These are proposed higher analogues of the
+strict-feedback representatives in Remark~\ref{rem:optic-strict}.
+This definition alone does not construct an $\infty$-category of optics,
+a coend quotient, a twisted-arrow fibration, or coherently associative
+composition.
+\end{definition}
+
+\begin{conjecture}[Coherent composition of strict-feedback data]
+\label{thm:hott-composition}
+Given a suitable symmetric monoidal $\infty$-category with finite
+products, construct an $\infty$-category of the diagonal feedback data
+above in which the ordinary Set-level strict-feedback composition is
+recovered on discrete objects, composition has coherent units and
+associativity, and a chosen representative of a composite carries the
+product of its residuals. Specify the equivalence relation on
+representatives and compare this construction with a separately
+constructed coend optic $\infty$-category.
+\end{conjecture}
+This is an existence and comparison program, not a consequence of
+merely replacing products by homotopy products. A fiber-product
+residual would require explicit maps to a common base; no such maps
+are determined by the seven semantic labels. Composition of
+morphisms is also not the same operation as a monoidal tensor product.
+
+\begin{proposition}[Contractible homotopy equalizer in a convex model]
+\label{cor:hott-fixedpoint}
+Let $S$ be a nonempty closed convex subset of a Banach space, and let
+$T:S\to S$ be a strict metric contraction. It has a unique ordinary
+fixed point $p$. Regard $S$ and $T$ as spaces and a continuous map.
+The homotopy equalizer
+\[
+ \operatorname{Eq}^{h}(\mathrm{id}_S,T)
+ =\{(x,\gamma):x\in S,\ \gamma:[0,1]\to S,\
+ \gamma(0)=x,\ \gamma(1)=T(x)\}
+\]
+with the uniform path topology is contractible. The ordinary fixed
+point determines the point $(p,\text{constant}_p)$ in that space.
+\end{proposition}
+\begin{proof}
+Banach's theorem gives $p$. The path model is the pullback of the
+endpoint fibration $S^{[0,1]}\to S\times S$ along
+$x\mapsto(x,T(x))$. Convexity contracts $S$, $S^{[0,1]}$ and
+$S\times S$ to the corresponding constants, so their homotopy
+pullback is contractible by homotopy invariance. Equivalently the
+endpoint fibration has contractible base and total space. This
+contractibility in fact follows from convexity and continuity alone;
+contraction is needed here for the unique \emph{ordinary} fixed point.
+\end{proof}
+
+\begin{remark}[Scope of the higher fixed-point problem]
+\label{rem:proof-status-hott}
+The preceding proposition is a concrete topological special case, not
+a proof for arbitrary mapping spaces, the seven-domain optic, or a
+chosen univalent universe. An abstract $\infty$-categorical mapping
+space carries no canonical complete metric; the phrase
+``homotopy-contraction'' must specify metrics and compatibility with
+simplicial or homotopical structure. A homotopy equalizer is the
+homotopy pullback of $\mathrm{id}$ and $T$ over the diagonal, not an
+unspecified $\operatorname{holim}_\Delta T$. In a chosen univalent
+model, a separately established contractible fixed-point type is
+equivalent to the unit type; univalence does not itself prove its
+contractibility. The finite simplicial calculation of
+Remark~\ref{rem:hott-holim} and the historical Phase III diagnostic do
+not establish these higher-semantic claims.
+\end{remark}
+

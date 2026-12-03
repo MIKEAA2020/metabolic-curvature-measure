@@ -1,0 +1,16 @@
+H natural 1.0835776720341528e-13 raw rate norm 997.0183749394248 active 10 min cap force 5.000531116884069 nonfood below .1 7
+I natural 8.171241461241152e-14 raw rate norm 1094.649095553743 active 10 min cap force 4.999959534323338 nonfood below .1 7
+J natural 1.9172857745886063e-13 raw rate norm 1866.4825706193126 active 28 min cap force 4.996610593061659 nonfood below .1 9
+cubic 0.1 residual 0.0010000000000000009 distance/residual 99.99999999999991
+cubic 0.01 residual 9.999999999992654e-07 distance/residual 10000.000000007347
+cubic 0.001 residual 9.99999999907325e-10 distance/residual 1000000.000092675
+strong-monotone check q 0.6
+H CERTIFIED rad 1e-08 nfree 45 K_maxabs 7.540083632663734e-10 max_preconditioned_jacobian_row_sum_upper 0.07540062011200017 cap_min_lower 5.0005066343673175 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP']
+I CERTIFIED rad 1e-08 nfree 47 K_maxabs 7.814509718294672e-10 max_preconditioned_jacobian_row_sum_upper 0.07814355366394703 cap_min_lower 4.999937726556518 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP']
+J CERTIFIED rad 1e-08 nfree 33 K_maxabs 2.0843533315764764e-10 max_preconditioned_jacobian_row_sum_upper 0.02084147911658368 cap_min_lower 4.996578656292833 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP', 'DHAP', 'G3P']
+H CERTIFIED rad 1e-08 nfree 45 K_maxabs 7.540083632663734e-10 max_preconditioned_jacobian_row_sum_upper 0.07540062011200017 cap_min_lower 5.0005066343673175 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP']
+H LYAPUNOV P_LDL (True, 45, 1.767953223307767e-05) H_LDL (True, 45, 0.9731509486912496)
+I CERTIFIED rad 1e-08 nfree 47 K_maxabs 7.814509718294672e-10 max_preconditioned_jacobian_row_sum_upper 0.07814355366394703 cap_min_lower 4.999937726556518 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP']
+I LYAPUNOV P_LDL (True, 47, 2.0417491708803612e-05) H_LDL (True, 47, 0.9690125178153778)
+J CERTIFIED rad 1e-08 nfree 33 K_maxabs 2.0843533315764764e-10 max_preconditioned_jacobian_row_sum_upper 0.02084147911658368 cap_min_lower 4.996578656292833 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP', 'DHAP', 'G3P']
+J LYAPUNOV P_LDL (True, 33, 1.2055995544802544e-05) H_LDL (True, 33, 0.9921846447106362)

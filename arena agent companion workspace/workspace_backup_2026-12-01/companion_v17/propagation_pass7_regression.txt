@@ -1,0 +1,8 @@
+source SHA256 abdfc8bc04970041b991126e15d93123c25daeb489f6f73eed2cbaac5099725b
+55 grid cells rerun; 4-decimal max difference 4.999714618314499e-05 mismatches []
+df 3.0 scale 0.01 runs 200 F<0 any 194 F>=1 any 0 F<0 before/equal first failure 83 F>=1 before/equal first failure 0 negative V first observed crossing 0 no pred crossing 0 no obs crossing 0
+df 2.0 scale 0.02 runs 200 F<0 any 200 F>=1 any 10 F<0 before/equal first failure 186 F>=1 before/equal first failure 0 negative V first observed crossing 0 no pred crossing 0 no obs crossing 0
+df 3.0 scale 0.02 runs 200 F<0 any 200 F>=1 any 0 F<0 before/equal first failure 178 F>=1 before/equal first failure 0 negative V first observed crossing 0 no pred crossing 0 no obs crossing 0
+df 1.5 scale 0.1 runs 200 F<0 any 200 F>=1 any 180 F<0 before/equal first failure 190 F>=1 before/equal first failure 43 negative V first observed crossing 43 no pred crossing 5 no obs crossing 0
+df inf scale 0.1 runs 200 F<0 any 200 F>=1 any 0 F<0 before/equal first failure 199 F>=1 before/equal first failure 0 negative V first observed crossing 0 no pred crossing 0 no obs crossing 0
+note Student-t scale is not standard deviation; SD=scale*sqrt(df/(df-2)) only df>2

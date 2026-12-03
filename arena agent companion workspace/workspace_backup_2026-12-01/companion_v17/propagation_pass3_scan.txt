@@ -1,0 +1,205 @@
+5:%              homotopy-theoretic framework for viability-
+12:%              Lipschitz constants and the Banach contraction, the
+17:%              computational verifications, and proofs; after its v19
+32:%  4.0, concept DOI 10.5281/zenodo.22940819 -- byte-verified
+43:%  two-contractions remark's state space corrected to the theorem's
+96:%  Provenance: computational-verification scripts and artifacts are
+100:%              (marked); proof sketches (marked); computationally verified
+166:             optic composition, homotopy type theory},
+168:              connection, homotopy type theory, holonomy,
+220:validate the historical causal benchmark protocol. An exact Brownian
+228:category; stratified connection; homotopy type theory; holonomy;
+235:\begin{center}\fbox{\parbox{0.9\textwidth}{\textbf{Revision checkpoint, not submission-ready.} Version 17 is being integrated in dependency order. The corrected simplex lift and projected-dynamics bridge below supersede incompatible v16 statements. Other material, including the abstract and later categorical, stochastic, and benchmark claims, remains under audit and must not be interpreted as having been revalidated in this checkpoint.}}
+299:remain open; a selected synthetic contraction and the explicitly
+339:the Banach contraction of the averaged update for the chosen seven-map
+341:contraction of the postselected depolarizing map
+342:(Theorem~\ref{thm:zeno-contraction}), a restricted fixed-point model
+343:rather than a general resolution of self-reference.
+348:(Theorem~\ref{thm:filtered-colimits-optic}) and verified at scale
+350:\item \textbf{The homotopy-theoretic extension}
+352:homotopy type theory
+365:own provenance and validation; they do not by themselves identify the
+369:descent, semantic optic realization, the homotopy extension and the
+376:computationally verified statements, whose scripts and artifacts are
+387:into a seven-claim falsification hierarchy.
+400:$\infty$-categories in homotopy type theory and defines the
+490:homotopy, and the path-ordering in the parallel-transport exponential
+492:signature (Claim F) is then unobservable: the commutator
+1126:therefore do not verify the matched theorem. Treat them as candidate
+1134:The abelian verification of Remark~\ref{rem:2cat-gluing-numeric} is
+1136:prototype's policy fiber (Definition~\ref{def:struct}); the deposited verification
+1145:stratum curvature $F T_z$. The verification: (a) computes the analytic
+1169:\begin{remark}[Third verification regime: non-abelian $G_C = CO(3)$ for
+1195:scaling). The numerical verification confirms: (a)
+1275:verifications: $F_+ = F_- = 2$, $\alpha(x) = 1.5 x$, $\varepsilon
+1292:loop geometries or verification of the matching condition. Outputs:
+1374:a separately verified viability tube around the loop; neither
+1378:it. The tube is operationalized by verifying that the entire
+1433:$\mathbf 1^\top v=0$ together with the active constraints and verify
+1776:protocol class) and whose empirical validation carries an explicit
+1883:precondition check: verify (i) that $\phi$ is $C^3$ with
+1893:Operational verification: (i) compute the Hessian $\nabla^2 \phi$ and
+1894:verify positive definiteness (strict convexity alone does not ensure
+1897:and verify it vanishes; (iii) compute
+1898:the directional derivative $\xi(U)$ and verify it is zero. All three
+1918:\section{The Seven-Claim Falsification Hierarchy}\label{sec:hierarchy}
+1934:a seven-claim falsification
+2070:contraction~\cite{hutchinson1981,barnsley1988}, backward = decoder,
+2071:residual = contraction quotient $c_i$ of $f_i$);
+2112:$\OO_3$ & iterated-function-system contraction \\
+2121:contraction, symmetry, perturbation, information gain and transport.
+2122:That reading and its self-consistent fixed point require a verified
+2124:the abstract composition theorem nor the synthetic contraction model
+2147:Theorem~\ref{thm:unconditional-banach} proves contraction for its
+2185:a contraction of a nonempty complete metric space $S$. Then it has a
+2195:contraction on a nonempty complete invariant state space, it has a
+2199:$R(O)_{\mathrm{reg}}$; when both maps are contractions, their unique
+2206:The analytic contraction bound applies to the explicitly selected
+2207:numeric maps; sample tail fits are not a proof of global contraction
+2227:the endofunctor-semantics analogue of the contraction agenda closed
+2230:has a unique fixed point whenever $T$ is a contraction---is established
+2238:\section{Independent Per-Optic Lipschitz Constants and Unconditional Banach Contraction}\label{sec:lipschitz}
+2246:verifies the bound by giving explicit analytic Lipschitz constants for
+2248:verifying numerically that the bound holds throughout the dimensional
+2252:contraction in trace distance for any depolarizing channel $\Phi$ with
+2345:or closures can give different maps. All contraction and fixed-point
+2394:contraction for every $\lambda\in[0,1)$.
+2419:\begin{theorem}[Banach contraction of $T_{\mathrm{reg}}$ for the chosen
+2433:norms and the $1$-Lipschitz property of $\tanh$) and is verified to
+2444:$X=[-1.5,1.5]^{d}$ (the box-invariance hypothesis verified above)
+2459:above verifies $T:X\to X$ and hence $T_{\mathrm{reg}}:X\to X$,
+2463:\begin{remark}[Numerical verification of the per-optic bounds]
+2470:(deposited verification artifacts). The numerical
+2489:giving the Banach contraction of
+2491:(the optic-side bound of the contraction agenda).}
+2495:\subsection{Projected CPTP channel contraction (Zeno self-reference
+2500:predictor is not established by the contraction calculation below.
+2514:\begin{theorem}[Projected CPTP channel contraction]
+2515:\label{thm:zeno-contraction}
+2519:affine contraction on the projected state space (the space of $k\times
+2536:self-reference.
+2559:This is an affine contraction with Lipschitz constant $\mu<1$ for any
+2564:fixed point, which is the maximally mixed state $P/k$ (verified by
+2566:verification at configurations
+2569:places (Fig.~\ref{fig:cptc-zeno}; deposited verification
+2594:of such feedback maps, all with a common contraction constant
+2596:to a map $F_0$ as $\tau\downarrow0$. Then $F_0$ is a contraction
+2653:that bound is not necessary for contraction.
+2685:contraction with a unique fixed point $\rho_\tau^\star$. For fixed
+2739: e^{-\lambda(1-a)t}$, establishing the contraction of $\varphi_t$.
+2744:of the stationary state follows from contraction.
+2748:$1-c_\tau=\lambda(1-a)\tau+O(\tau^2)$, the contraction inequality
+2783:measurement-and-feedback schedule, proves its limit and contraction,
+2791:fixed point. Constructing and validating such an intertwiner for the
+2797:\includegraphics[width=0.85\columnwidth]{cptc_zeno_contraction.png}
+2799:is a strict contraction in trace distance for every depolarizing $\Phi$
+2802:contraction threshold $\mu=1$ (dashed). At $(n{=}2,k{=}2,p{=}0.1)$ the
+2809:\begin{remark}[The two contraction results are complementary]
+2810:\label{rem:two-contractions}
+2811:Theorem~\ref{thm:unconditional-banach} gives a contraction for the
+2812:chosen seven-map regularized update. Theorem~\ref{thm:zeno-contraction}
+2813:gives a contraction for a postselected depolarizing map on states
+2816:or establishes a general self-reference resolution. The normalized
+2834:executing it doubles as computational verification of the constants the
+2837:commuting-control verdict (Claim~F) together with the non-abelian
+2841:(Claim~G); and the contraction battery that closes the existence
+2845:verification artifacts (Data Availability).
+2847:\subsection{Claim F: the non-abelian commuting-control test}
+2855:prediction of Claim~F is that same-axis rotations commute, giving a
+2861:\begin{proposition}[Claim F verdict]\label{prop:claimF}
+2878:The verdict of Claim~F is positive: the commuting and
+2886:\includegraphics[width=0.95\columnwidth]{claim_f_holonomy_plot.png}
+2887:\caption{Claim~F verdict. Left: same-plane rotations (commuting);
+2900:perturbations commute trivially, which is why Claim~F requires
+3075:verification runs. Claims~A, B, and~D reproduce the abelian
+3230:bootstrap interval are historical model outputs; neither validates a
+3255:can be computed by a deterministic map; self-reference alone does not
+3261:formalism is standard~\cite{nielsen2000}). Theorem~\ref{thm:zeno-contraction} treats a particular
+3263:general self-reference problem. The following distinguishes
+3341:also~\cite{nielsen2000}, cited rather than reproduced. We verify
+3357:Theorem~\ref{thm:zeno-contraction}: for the depolarizing
+3359:renormalized projected channel is an affine contraction with
+3433:predictor or feedback law, so it does not verify
+3450:\subsection{The contraction battery of the composite $T$}
+3454:a contraction; this alone does not establish the semantic unification
+3461:\begin{proposition}[Analytic upper bound on the contraction rate]
+3475:map is a contraction of the complete invariant space $X$ and has a
+3491:exact contraction constant. The reported tail fits, including
+3525:certificates that the underlying maps are contractions. Of the $375$ configurations, $152$ have a
+3548:do not establish global contraction, the proposed transient cause,
+3559:The image's ``Bregman rescue'' label is not established by this plot.
+3562:prove global Lipschitz contraction or identify the semantic maps.}
+3575:values are tail fits, not proofs of global contraction; the $d=10$
+3590:does not establish contraction for the rotated maps.}
+3864:For the inclusion poset, directed-system axioms are verified by
+3876:The construction is verified by direct computation on the small
+3928:verified by direct computation; the filtered colimit equals the
+3981:  claim for arbitrary residual-bearing diagrams is left open; see
+4193:directed-system axioms are verified by direct computation; their
+4487:$\mathcal T$ cannot be a strict contraction on a metric space
+4498:both supported on every food closure. A strict contraction cannot
+4511:\begin{remark}[Numerical verification]\label{rem:maxraf-verification}
+4517:verification artifacts).
+4535:is the one the numerical verification exercises.
+4590:\section{$\infty$-Categorical Extension via Homotopy Type Theory}\label{sec:hott}
+4594:(Theorem~\ref{thm:composition}) to homotopy-coherent optics and type
+4596:models of homotopy limits, and a meaningful contraction principle on
+4632:merely replacing products by homotopy products. A fiber-product
+4637:\begin{proposition}[Contractible homotopy equalizer in a convex model]
+4640:$T:S\to S$ be a strict metric contraction. It has a unique ordinary
+4642:The homotopy equalizer
+4655:$S\times S$ to the corresponding constants, so their homotopy
+4656:pullback is contractible by homotopy invariance. Equivalently the
+4659:contraction is needed here for the unique \emph{ordinary} fixed point.
+4668:``homotopy-contraction'' must specify metrics and compatibility with
+4669:simplicial or homotopical structure. A homotopy equalizer is the
+4670:homotopy pullback of $\mathrm{id}$ and $T$ over the diagonal, not an
+4684:the seven-optic homotopy fixed point is not assumed.
+4695:space. Pairwise homotopy of paths is only path connectedness, not
+4701:appropriate homotopy type and connect it to the optic construction of
+4729:$\gamma_0\in\mathcal R(a,b)$; the continuous homotopy
+4740:homotopy equivalence or contractibility of $\mathcal R(a,b)$. Its
+4782:occupation fraction, a viability tube, and a homotopy-type certificate
+4789:A coherent seven-optic model, a well-defined fixed-point homotopy type,
+4791:testable. The finite seven-map contraction grid does not verify that
+4792:comparison; the H/I summary-statistic checks do not verify recovery-path
+4794:verified implications of the reported numerical tests.
+4801:This verifies a small ordinary simplicial mapping calculation. It does
+4802:not by itself compute a derived homotopy pullback after the necessary
+4803:fibrant replacements, identify a seven-optic homotopy fixed-point
+4809:possible applications of a homotopy-coherent optic theory. Their
+4814:contraction cannot establish a homotopy equivalence.
+4847:automatic validation of the intervention protocol. H/I/J Phase I
+4918:validation]\label{rem:projected-certificates}
+4927:$0.1$. The stability proof uses validated free-face Lyapunov
+4931:validation. They are not equilibria of the unclipped ODE: the upper
+4944:experiment starting from a verified viable state, with external
+5064:contraction row sums are $0.0755$, $0.0782$ and $0.0209$, and all
+5066:and $4.9965$, respectively. The interval Lyapunov calculation verifies
+5080:knockouts start from the default state rather than a verified baseline,
+5093:matched interventions and controls, a verified viable initial state,
+5121:verified causal-internality verdict.}
+5158:Phase~III is the historical finite-sample diagnostic, not a verified
+5217:\label{rem:raf-zeno-verification}
+5253:higher homology and homotopy untested, and thresholding may suppress
+5307:unmodified model, not cross-validation, and the external-data anchor of the next
+5314:essentiality; it does not validate the intervention-based closure test. This
+5336:with the FBA outcome, and requires external validation. Three studies
+5363:\begin{proposition}[Direct primary-source validation (E15)]
+5371:$10.8\%$). Direct validation, no transitive hop: Pearson
+5564:bracket the invariance claim from both ends, and the
+5817:and the cross-arm scan verifies it clean ($0$ discrepancies in
+5893:maintenance-stress axis bracket the claim from both sides. The
+5934:exactly (verified per level) and labels therefore unchanged by
+6068:levels verified exactly this. On a stratified sample of $105$ genes
+6133:otherwise sampled --- and were verified directly: cross-arm
+6159:as the iron levels at wild type $0.156$ verify directly ($0$
+6229:to compare as follows; these are not verified causal classifications.
+6240:labels require independent validation.
+6256:set, not held-out cross-validation. The transitive Keio arm uses FBA
+6261:full independent reproduction before being used as validation of the
+6289:and validation questions are collected below.
+6333:\item \emph{Sharpening and tracing contraction bounds.} The analytic
+6383:alternative schedule and prove its limit and contraction. Construct
+6490:computational-verification code. All AI-assisted content was reviewed,
+6491:verified, and edited by the author, who takes responsibility for the

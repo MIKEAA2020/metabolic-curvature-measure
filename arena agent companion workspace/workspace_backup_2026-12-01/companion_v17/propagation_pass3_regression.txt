@@ -1,0 +1,12 @@
+2000 orthogonal-axis rotations; max absolute error 9.992007221626409e-15
+Abelian counterexample: exp(i area) differs for disk areas 1 and 2
+plane 0 1 error 6.519531340965424e-12
+plane 0 2 error 6.52084726067876e-12
+plane 1 2 error 6.52084726067876e-12
+SO(3) curvature and exact coordinate-plane holonomies verified
+N 24000 steps 1500 Var linear 1.2487876551904251 expected 1.25 Var area 0.25145166397511914 expected .25 cov -0.004523335518644401
+a 0.005 empirical std 0.0002792258198488616 theory 0.00027950849718747374 relative_error 0.0010113371917366276
+a 0.02 empirical std 0.0014101965385095437 theory 0.0014142135623730952 relative_error 0.0028404648141054922
+a 0.1 empirical std 0.012211441459028834 theory 0.012247448713915893 relative_error 0.002939980050387647
+a 0.3 empirical std 0.059865945158344605 theory 0.06 relative_error 0.0022342473609232583
+a 1 empirical std 0.35652098566792434 theory 0.3570714214271425 relative_error 0.0015415284623400138

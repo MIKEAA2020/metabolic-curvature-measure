@@ -1,0 +1,65 @@
+\subsection{Local wall clutching and the global descent problem}
+\label{sec:2cat-gluing}
+
+\begin{definition}[Local matched wall data]\label{def:stcon}
+Let $B$ be a coordinate ball split by a smooth hypersurface $W$ into
+closed half-balls $B_+$ and $B_-$. Let $G$ be a matrix Lie group,
+$A_\pm$ Lie-algebra-valued one-forms smooth up to the wall on their
+respective sides, and $g:W\to G$ smooth. In frames related on $W$ by
+$e_-=e_+g$, the data are \emph{tangentially matched} if
+\begin{equation}\label{eq:matching}
+ \iota^*A_-=g^{-1}(\iota^*A_+)g+g^{-1}d_Wg,
+\end{equation}
+where $\iota:W\hookrightarrow B$ and $d_W$ is the wall derivative.
+This equality concerns tangential pullbacks; it does not identify the
+normal components or their derivatives.
+\end{definition}
+
+\begin{theorem}[Local clutching with piecewise connections]
+\label{thm:2cat-gluing}
+For the data above, the two trivial principal $G$-bundles on $B_+$ and
+$B_-$ glue along $W$ using $g$ to a locally trivial topological
+principal bundle $P\to B$. The pair $(A_+,A_-)$ defines a
+well-defined \emph{piecewise-smooth connection datum} on this bundle,
+with matching tangential traces. Compatible sidewise changes of frame
+$h_\pm:B_\pm\to G$ act by
+\[
+ A_\pm'=h_\pm^{-1}A_\pm h_\pm+h_\pm^{-1}dh_\pm,\qquad
+ g'=h_+^{-1}gh_-\quad\text{on }W,
+\]
+and preserve the matching relation. These constructions are unique
+up to isomorphism for the given local clutching data. They do not
+assert a globally smooth connection or a general stratified
+$2$-stack descent theorem.
+\end{theorem}
+\begin{proof}
+A tubular wall coordinate provides a smooth extension of $g$ to a
+neighborhood on either side. Use it to express both half-bundles in a
+common local frame. The quotient identifying the two wall fibers by
+$g$ is then locally $B\times G$, giving a principal bundle; away from
+$W$ the original half-trivializations suffice. The pullback identity
+is exactly the gauge transformation law for tangential components,
+so the two sidewise forms specify the stated piecewise datum. Under
+$e'_\pm=e_\pm h_\pm$, the transition and connection formulas follow
+by direct substitution, and the matching equation is invariant.
+Any two quotients of the same specified identifications are related by
+the induced bundle isomorphism. No equality of normal components is
+implied: for example, on a wall $y=0$, $A_+=0$, $A_-=Y\,dy$ and
+$g=1$ are tangentially matched for any nonzero Lie-algebra element
+$Y$, but their normal coefficients jump. Thus the datum need not be
+a single smooth connection in that frame.
+\end{proof}
+
+\begin{remark}[Beyond one wall]\label{rem:gluing-proof-status}
+For general stratifications, use incident wall pieces in the common
+frontier of adjacent strata, not intersections of distinct open
+strata. A global construction must specify bundles, compatible trace
+maps and cocycles on actual multiple incidences, as well as the
+regularity and typed morphisms of the desired piecewise-smooth
+category. The one-wall theorem above neither constructs such a
+$2$-category nor invokes ordinary open-cover descent as a substitute
+for wall trace matching. Extending it to a well-typed stratified
+descent theorem remains an open problem. The matched-wall and
+physical-reset holonomy results below are independent local results.
+\end{remark}
+

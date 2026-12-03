@@ -1,0 +1,23 @@
+eps 1 i then j [1.  0.5] j then i [0.5 1. ] delta [ 0.5 -0.5] sum readout 0.0
+eps 0.2 i then j [0.2 0.1] j then i [0.1 0.2] delta [ 0.1 -0.1] sum readout 0.0
+eps 0.01 i then j [0.01  0.005] j then i [0.005 0.01 ] delta [ 0.005 -0.005] sum readout 0.0
+eps 0.001 i then j [0.001  0.0005] j then i [0.0005 0.001 ] delta [ 0.0005 -0.0005] sum readout 0.0
+degenerate face eps 1 lex [1. 0.] symmetrized [0.5 0.5] primary cost 1.0
+degenerate face eps 0.1 lex [0.1 0. ] symmetrized [0.05 0.05] primary cost 0.1
+degenerate face eps 0.01 lex [0.01 0.  ] symmetrized [0.005 0.005] primary cost 0.01
+all tests passed; constructed finite models, not an empirical symmetry of M4a
+S3 averaging: optimum, exact rescaled tangent and equivariance checked on 18 transformed cases
+eps 1 weights [1.0, 2.0] primary 1.0 selected flux [-0.0, 0.0] tangent [-0.0, 0.0]
+eps 1 weights [-1.0, -2.0] primary 1.0 selected flux [1.0, 1.0] tangent [1.0, 1.0]
+eps 0.2 weights [1.0, 2.0] primary 0.2 selected flux [-0.0, 0.0] tangent [-0.0, 0.0]
+eps 0.2 weights [-1.0, -2.0] primary 0.2 selected flux [0.2, 0.2] tangent [1.0, 1.0]
+eps 0.01 weights [1.0, 2.0] primary 0.01 selected flux [-0.0, 0.0] tangent [-0.0, 0.0]
+eps 0.01 weights [-1.0, -2.0] primary 0.01 selected flux [0.01, 0.01] tangent [1.0, 1.0]
+eps 0.0001 weights [1.0, 2.0] primary 0.0001 selected flux [-0.0, 0.0] tangent [-0.0, 0.0]
+eps 0.0001 weights [-1.0, -2.0] primary 0.0001 selected flux [0.0001, 0.0001] tangent [1.0, 1.0]
+large eta changes primary optimum, objective 3.0 flux [2.0, 2.0]
+toy checks passed; weights are chosen examples, not archived M4a solver selection
+mapped anchors 37 missing []
+figures 12 unreferenced []
+prior top-level priority topics 13
+audit and report saved; these checks establish anchors and references only

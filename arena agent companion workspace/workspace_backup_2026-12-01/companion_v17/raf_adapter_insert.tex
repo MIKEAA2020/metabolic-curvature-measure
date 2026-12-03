@@ -1,0 +1,29 @@
+\begin{theorem}[A nontrivial Set-adapter lift of RAF inclusions]
+\label{thm:raf-powerset-adapter}
+Let $\mathcal I$ be a nonempty directed inclusion poset of subsets of a
+reaction universe $\mathcal R$, and let $U=\bigcup_{R\in\mathcal I}R$.
+Assign to $R$ the pair $(R,\mathcal P(R))$ and to an inclusion
+$R\subseteq S$ the adapter with forward inclusion $R\hookrightarrow S$
+and backward restriction $\mathcal P(S)\to\mathcal P(R)$,
+$B\mapsto B\cap R$. These assignments define a functor into the
+Set adapter category. Its colimit in that category is
+$(U,\mathcal P(U))$, with forward inclusions and backward restrictions.
+When the stages are RAFs, the construction is a typed lift of their
+inclusion diagram. It does not realize a catalytic-closure update or a
+viability decoder, and it asserts no colimit universal property against
+arbitrary non-adapter optics.
+\end{theorem}
+\begin{proof}
+Identity and composition of forward inclusions are immediate; backward
+composition holds because $(B\cap S)\cap R=B\cap R$ whenever
+$R\subseteq S$. The forward colimit is the union. For the inverse
+system of powersets, a compatible family $(B_R)$ satisfies
+$B_R=B_S\cap R$ whenever $R\subseteq S$. Map $B\subseteq U$ to
+$(B\cap R)_R$. Conversely, set $B=\bigcup_R B_R$. Directedness
+implies $B\cap R=B_R$: if $x\in B_S\cap R$, choose $T$ containing
+both $R$ and $S$; compatibility gives $x\in B_T\cap R=B_R$.
+Thus these constructions are inverse bijections. Their coordinate
+restrictions are the limit projections, so the universal property of
+Theorem~\ref{thm:filtered-colimits-optic}(ii) proves the claim.
+\end{proof}
+

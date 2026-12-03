@@ -1,0 +1,1049 @@
+{
+  "levels": {
+    "baseline": {
+      "wild_type_biomass": 0.9823718127269576,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.9452027687308755,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.6831185948678339,
+        "spearman_p_value": 1.5302634488977443e-188,
+        "partial_r_given_n_gpr_rxns": 0.9445829799376859,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.9332759566328204,
+          0.956926726578142
+        ],
+        "n_essential": 289,
+        "n_genes": 1367,
+        "held_out": {
+          "n_test": 411,
+          "n_test_essential": 87,
+          "accuracy": 0.9902676399026764,
+          "mcc": 0.9717206101760651,
+          "roc_auc": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.9876543209876543,
+          "confusion": {
+            "tn": 320,
+            "fp": 4,
+            "fn": 0,
+            "tp": 87
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.6,
+            "base_rate": 0.21141185076810534,
+            "lift": 2.838062283737024
+          },
+          "K=25": {
+            "precision": 0.84,
+            "base_rate": 0.21141185076810534,
+            "lift": 3.9732871972318335
+          },
+          "K=50": {
+            "precision": 0.92,
+            "base_rate": 0.21141185076810534,
+            "lift": 4.351695501730104
+          },
+          "K=100": {
+            "precision": 0.96,
+            "base_rate": 0.21141185076810534,
+            "lift": 4.540899653979238
+          },
+          "K=200": {
+            "precision": 0.98,
+            "base_rate": 0.21141185076810534,
+            "lift": 4.635501730103806
+          },
+          "K=500": {
+            "precision": 0.578,
+            "base_rate": 0.21141185076810534,
+            "lift": 2.734
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1212,
+        "binary_n": 1206,
+        "binary_n_E": 130,
+        "pearson_r": 0.35190835324817277,
+        "pearson_p": 1.769979015818177e-36,
+        "spearman_rho": 0.33773030589661773,
+        "spearman_p": 1.4692265776852218e-33,
+        "point_biserial_r": 0.35190835324817277,
+        "bootstrap_95ci": [
+          0.2905421176302835,
+          0.4137049866150261
+        ],
+        "roc_auc": 0.7548291392622248,
+        "held_out": {
+          "n_test": 362,
+          "n_test_E": 39,
+          "accuracy": 0.7624309392265194,
+          "sensitivity": 0.7692307692307693,
+          "specificity": 0.7616099071207431,
+          "precision": 0.2803738317757009,
+          "f1": 0.410958904109589,
+          "mcc": 0.36069139331024197,
+          "roc_auc": 0.7857823291259823,
+          "confusion": {
+            "tp": 30,
+            "fp": 77,
+            "tn": 246,
+            "fn": 9
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.7320266861391398,
+          "n_high_conf": 84,
+          "low_conf_auc": 0.7636484333510356,
+          "n_low_conf": 35
+        },
+        "n_model_gaps_pecE_insilicoN": 30,
+        "n_medium_mismatch_insilicoE_keioN": 180
+      },
+      "kV_rank_corr_vs_baseline_canonical": 1.0,
+      "label_agreement_fba_vs_pfba_kappa": 1.0,
+      "n_essential": 289,
+      "n_genes": 1367
+    },
+    "nh4_-10": {
+      "wild_type_biomass": 0.9258552865966436,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.9398595555683895,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.5966869796950173,
+        "spearman_p_value": 1.2773444021960937e-132,
+        "partial_r_given_n_gpr_rxns": 0.9391765191493906,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.9266999295792179,
+          0.9530109645611894
+        ],
+        "n_essential": 289,
+        "n_genes": 1367,
+        "held_out": {
+          "n_test": 411,
+          "n_test_essential": 87,
+          "accuracy": 0.9902676399026764,
+          "mcc": 0.9717206101760651,
+          "roc_auc": 0.9999999999999999,
+          "sensitivity": 1.0,
+          "specificity": 0.9876543209876543,
+          "confusion": {
+            "tn": 320,
+            "fp": 4,
+            "fn": 0,
+            "tp": 87
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.6,
+            "base_rate": 0.21141185076810534,
+            "lift": 2.838062283737024
+          },
+          "K=25": {
+            "precision": 0.84,
+            "base_rate": 0.21141185076810534,
+            "lift": 3.9732871972318335
+          },
+          "K=50": {
+            "precision": 0.92,
+            "base_rate": 0.21141185076810534,
+            "lift": 4.351695501730104
+          },
+          "K=100": {
+            "precision": 0.96,
+            "base_rate": 0.21141185076810534,
+            "lift": 4.540899653979238
+          },
+          "K=200": {
+            "precision": 0.98,
+            "base_rate": 0.21141185076810534,
+            "lift": 4.635501730103806
+          },
+          "K=500": {
+            "precision": 0.578,
+            "base_rate": 0.21141185076810534,
+            "lift": 2.734
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1212,
+        "binary_n": 1206,
+        "binary_n_E": 130,
+        "pearson_r": 0.35214327978744053,
+        "pearson_p": 1.5787817879582527e-36,
+        "spearman_rho": 0.3395172573859208,
+        "spearman_p": 6.418679621144539e-34,
+        "point_biserial_r": 0.35214327978744053,
+        "bootstrap_95ci": [
+          0.29069753232552825,
+          0.41382585511124104
+        ],
+        "roc_auc": 0.7539712610809265,
+        "held_out": {
+          "n_test": 362,
+          "n_test_E": 39,
+          "accuracy": 0.7624309392265194,
+          "sensitivity": 0.7692307692307693,
+          "specificity": 0.7616099071207431,
+          "precision": 0.2803738317757009,
+          "f1": 0.410958904109589,
+          "mcc": 0.36069139331024197,
+          "roc_auc": 0.78328173374613,
+          "confusion": {
+            "tp": 30,
+            "fp": 77,
+            "tn": 246,
+            "fn": 9
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.729753053637812,
+          "n_high_conf": 84,
+          "low_conf_auc": 0.763210302708444,
+          "n_low_conf": 35
+        },
+        "n_model_gaps_pecE_insilicoN": 30,
+        "n_medium_mismatch_insilicoE_keioN": 180
+      },
+      "kV_rank_corr_vs_baseline_canonical": 0.9745421681548551,
+      "label_agreement_fba_vs_pfba_kappa": 1.0,
+      "n_essential": 289,
+      "n_genes": 1367
+    },
+    "glu_-10": {
+      "wild_type_biomass": 0.9258552865966756,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.8718133481861441,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.5023910019065813,
+        "spearman_p_value": 2.587673856624502e-88,
+        "partial_r_given_n_gpr_rxns": 0.8703317861268999,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.8531064780681692,
+          0.8904930787818023
+        ],
+        "n_essential": 284,
+        "n_genes": 1367,
+        "held_out": {
+          "n_test": 411,
+          "n_test_essential": 85,
+          "accuracy": 0.9781021897810219,
+          "mcc": 0.9377052923205944,
+          "roc_auc": 0.9785276073619632,
+          "sensitivity": 1.0,
+          "specificity": 0.9723926380368099,
+          "confusion": {
+            "tn": 317,
+            "fp": 9,
+            "fn": 0,
+            "tp": 85
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.0,
+            "base_rate": 0.2077542062911485,
+            "lift": 0.0
+          },
+          "K=25": {
+            "precision": 0.48,
+            "base_rate": 0.2077542062911485,
+            "lift": 2.3104225352112677
+          },
+          "K=50": {
+            "precision": 0.74,
+            "base_rate": 0.2077542062911485,
+            "lift": 3.561901408450704
+          },
+          "K=100": {
+            "precision": 0.87,
+            "base_rate": 0.2077542062911485,
+            "lift": 4.187640845070423
+          },
+          "K=200": {
+            "precision": 0.935,
+            "base_rate": 0.2077542062911485,
+            "lift": 4.500510563380282
+          },
+          "K=500": {
+            "precision": 0.568,
+            "base_rate": 0.2077542062911485,
+            "lift": 2.734
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1212,
+        "binary_n": 1206,
+        "binary_n_E": 130,
+        "pearson_r": 0.32449695085105185,
+        "pearson_p": 5.723223604902999e-31,
+        "spearman_rho": 0.2722494125605653,
+        "spearman_p": 6.14024763651923e-22,
+        "point_biserial_r": 0.32449695085105185,
+        "bootstrap_95ci": [
+          0.26163780323515534,
+          0.38515483125463423
+        ],
+        "roc_auc": 0.7362239062053189,
+        "held_out": {
+          "n_test": 362,
+          "n_test_E": 39,
+          "accuracy": 0.7651933701657458,
+          "sensitivity": 0.7692307692307693,
+          "specificity": 0.7647058823529411,
+          "precision": 0.2830188679245283,
+          "f1": 0.41379310344827586,
+          "mcc": 0.3637896868623342,
+          "roc_auc": 0.7797094546320553,
+          "confusion": {
+            "tp": 30,
+            "fp": 76,
+            "tn": 247,
+            "fn": 9
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.7097550451407328,
+          "n_high_conf": 84,
+          "low_conf_auc": 0.7451274561869357,
+          "n_low_conf": 35
+        },
+        "n_model_gaps_pecE_insilicoN": 30,
+        "n_medium_mismatch_insilicoE_keioN": 175
+      },
+      "kV_rank_corr_vs_baseline_canonical": 0.7349270757355891,
+      "label_agreement_fba_vs_pfba_kappa": 1.0,
+      "n_essential": 284,
+      "n_genes": 1367
+    },
+    "nh4_-2.5": {
+      "wild_type_biomass": 0.2314638216491775,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.9148635717706799,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.5007987054584644,
+        "spearman_p_value": 1.1140995178613954e-87,
+        "partial_r_given_n_gpr_rxns": 0.913851502498588,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.891542260314989,
+          0.9374968168229333
+        ],
+        "n_essential": 289,
+        "n_genes": 1367,
+        "held_out": {
+          "n_test": 411,
+          "n_test_essential": 87,
+          "accuracy": 0.9878345498783455,
+          "mcc": 0.9649138698181676,
+          "roc_auc": 0.9876543209876543,
+          "sensitivity": 1.0,
+          "specificity": 0.9845679012345679,
+          "confusion": {
+            "tn": 319,
+            "fp": 5,
+            "fn": 0,
+            "tp": 87
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.0,
+            "base_rate": 0.21141185076810534,
+            "lift": 0.0
+          },
+          "K=25": {
+            "precision": 0.48,
+            "base_rate": 0.21141185076810534,
+            "lift": 2.270449826989619
+          },
+          "K=50": {
+            "precision": 0.74,
+            "base_rate": 0.21141185076810534,
+            "lift": 3.5002768166089964
+          },
+          "K=100": {
+            "precision": 0.87,
+            "base_rate": 0.21141185076810534,
+            "lift": 4.115190311418685
+          },
+          "K=200": {
+            "precision": 0.935,
+            "base_rate": 0.21141185076810534,
+            "lift": 4.42264705882353
+          },
+          "K=500": {
+            "precision": 0.578,
+            "base_rate": 0.21141185076810534,
+            "lift": 2.734
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1212,
+        "binary_n": 1206,
+        "binary_n_E": 130,
+        "pearson_r": 0.3530198387197059,
+        "pearson_p": 1.0297008123182958e-36,
+        "spearman_rho": 0.32785880568428977,
+        "spearman_p": 1.2929479840607414e-31,
+        "point_biserial_r": 0.3530198387197059,
+        "bootstrap_95ci": [
+          0.29098071859137314,
+          0.41630899295002033
+        ],
+        "roc_auc": 0.7445667715184443,
+        "held_out": {
+          "n_test": 362,
+          "n_test_E": 39,
+          "accuracy": 0.7790055248618785,
+          "sensitivity": 0.7692307692307693,
+          "specificity": 0.7801857585139319,
+          "precision": 0.297029702970297,
+          "f1": 0.42857142857142855,
+          "mcc": 0.3797994609455661,
+          "roc_auc": 0.7823291259823767,
+          "confusion": {
+            "tp": 30,
+            "fp": 71,
+            "tn": 252,
+            "fn": 9
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.7221410869180385,
+          "n_high_conf": 84,
+          "low_conf_auc": 0.7563462559745087,
+          "n_low_conf": 35
+        },
+        "n_model_gaps_pecE_insilicoN": 30,
+        "n_medium_mismatch_insilicoE_keioN": 180
+      },
+      "kV_rank_corr_vs_baseline_canonical": 0.9559206859386544,
+      "label_agreement_fba_vs_pfba_kappa": 1.0,
+      "n_essential": 289,
+      "n_genes": 1367
+    },
+    "arg_-10": {
+      "wild_type_biomass": 1.2594539615018205,
+      "n_essential": 275,
+      "n_genes": 1367,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.9534479033657266,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.4121573587193838,
+        "spearman_p_value": 3.416604616839883e-57,
+        "partial_r_given_n_gpr_rxns": 0.9529246826203598,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.9402805743302638,
+          0.9654449940712292
+        ],
+        "n_essential": 275,
+        "n_genes": 1367,
+        "held_out": {
+          "n_test": 411,
+          "n_test_essential": 83,
+          "accuracy": 0.9927007299270073,
+          "mcc": 0.9779002996366731,
+          "roc_auc": 0.9908536585365855,
+          "sensitivity": 1.0,
+          "specificity": 0.9908536585365854,
+          "confusion": {
+            "tn": 325,
+            "fp": 3,
+            "fn": 0,
+            "tp": 83
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.1,
+            "base_rate": 0.2011704462326262,
+            "lift": 0.4970909090909091
+          },
+          "K=25": {
+            "precision": 0.64,
+            "base_rate": 0.2011704462326262,
+            "lift": 3.181381818181818
+          },
+          "K=50": {
+            "precision": 0.82,
+            "base_rate": 0.2011704462326262,
+            "lift": 4.076145454545454
+          },
+          "K=100": {
+            "precision": 0.91,
+            "base_rate": 0.2011704462326262,
+            "lift": 4.523527272727272
+          },
+          "K=200": {
+            "precision": 0.955,
+            "base_rate": 0.2011704462326262,
+            "lift": 4.747218181818181
+          },
+          "K=500": {
+            "precision": 0.55,
+            "base_rate": 0.2011704462326262,
+            "lift": 2.734
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1212,
+        "binary_n": 1206,
+        "binary_n_E": 130,
+        "pearson_r": 0.3660659001727055,
+        "pearson_p": 1.5141553524773715e-39,
+        "spearman_rho": 0.27118237695368885,
+        "spearman_p": 8.985491401849235e-22,
+        "point_biserial_r": 0.3660659001727055,
+        "bootstrap_95ci": [
+          0.3025038752405706,
+          0.42673569999754457
+        ],
+        "roc_auc": 0.7489383757506434,
+        "held_out": {
+          "n_test": 362,
+          "n_test_E": 39,
+          "accuracy": 0.7955801104972375,
+          "sensitivity": 0.7692307692307693,
+          "specificity": 0.7987616099071208,
+          "precision": 0.3157894736842105,
+          "f1": 0.44776119402985076,
+          "mcc": 0.4002751602733537,
+          "roc_auc": 0.7935222672064777,
+          "confusion": {
+            "tp": 30,
+            "fp": 65,
+            "tn": 258,
+            "fn": 9
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.7154916799433528,
+          "n_high_conf": 84,
+          "low_conf_auc": 0.7770313329792884,
+          "n_low_conf": 35
+        },
+        "n_model_gaps_pecE_insilicoN": 30,
+        "n_medium_mismatch_insilicoE_keioN": 166
+      },
+      "kV_rank_corr_vs_baseline_canonical": 0.601545911076525,
+      "label_agreement_fba_vs_pfba_kappa": 1.0,
+      "objective_preservation_abs_diff": 2.02e-14,
+      "plain_reference_r": 0.802424980592895,
+      "plain_reference_auc": 0.9807522774022921
+    },
+    "nh4_-5": {
+      "wild_type_biomass": 0.46292764329859126,
+      "n_essential": 290,
+      "n_genes": 1367,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.9224255693820771,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.6687745735647154,
+        "spearman_p_value": 6.017810674510941e-178,
+        "partial_r_given_n_gpr_rxns": 0.921522657255935,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.9034107272527894,
+          0.9401285924913347
+        ],
+        "n_essential": 290,
+        "n_genes": 1367,
+        "held_out": {
+          "n_test": 411,
+          "n_test_essential": 87,
+          "accuracy": 0.9902676399026764,
+          "mcc": 0.9717206101760651,
+          "roc_auc": 0.9907407407407408,
+          "sensitivity": 1.0,
+          "specificity": 0.9876543209876543,
+          "confusion": {
+            "tn": 320,
+            "fp": 4,
+            "fn": 0,
+            "tp": 87
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.0,
+            "base_rate": 0.2121433796634967,
+            "lift": 0.0
+          },
+          "K=25": {
+            "precision": 0.48,
+            "base_rate": 0.2121433796634967,
+            "lift": 2.2626206896551726
+          },
+          "K=50": {
+            "precision": 0.74,
+            "base_rate": 0.2121433796634967,
+            "lift": 3.4882068965517243
+          },
+          "K=100": {
+            "precision": 0.87,
+            "base_rate": 0.2121433796634967,
+            "lift": 4.101
+          },
+          "K=200": {
+            "precision": 0.935,
+            "base_rate": 0.2121433796634967,
+            "lift": 4.407396551724139
+          },
+          "K=500": {
+            "precision": 0.58,
+            "base_rate": 0.2121433796634967,
+            "lift": 2.734
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1212,
+        "binary_n": 1206,
+        "binary_n_E": 130,
+        "pearson_r": 0.3516299457927373,
+        "pearson_p": 2.0265079067396536e-36,
+        "spearman_rho": 0.3242585076886466,
+        "spearman_p": 6.355567060940375e-31,
+        "point_biserial_r": 0.3516299457927373,
+        "bootstrap_95ci": [
+          0.2893589161122688,
+          0.41386313545466435
+        ],
+        "roc_auc": 0.7426758650271662,
+        "held_out": {
+          "n_test": 362,
+          "n_test_E": 39,
+          "accuracy": 0.7762430939226519,
+          "sensitivity": 0.7692307692307693,
+          "specificity": 0.7770897832817337,
+          "precision": 0.29411764705882354,
+          "f1": 0.425531914893617,
+          "mcc": 0.37652545650506036,
+          "roc_auc": 0.779471302691117,
+          "confusion": {
+            "tp": 30,
+            "fp": 72,
+            "tn": 251,
+            "fn": 9
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.72006107275624,
+          "n_high_conf": 84,
+          "low_conf_auc": 0.7554699946893256,
+          "n_low_conf": 35
+        },
+        "n_model_gaps_pecE_insilicoN": 30,
+        "n_medium_mismatch_insilicoE_keioN": 181
+      },
+      "kV_rank_corr_vs_baseline_canonical": 0.9593223762012665,
+      "label_agreement_fba_vs_pfba_kappa": 0.997808848916366,
+      "objective_preservation": {
+        "fba_optimum": 0.462928,
+        "pfba_biomass_flux": 0.462928,
+        "objective_abs_diff": 0.0,
+        "n_source_uptake": 5.0,
+        "raw_glc_uptake": 10.0,
+        "pfba_glc_uptake": 4.855,
+        "fva_widths": {
+          "EX_glc__D_e": 5.218,
+          "EX_ac_e": 16.622,
+          "EX_for_e": 40.998,
+          "EX_etoh_e": 11.385,
+          "EX_o2_e": 15.572,
+          "PGI": 133.194,
+          "CS": 62.689,
+          "ACKr": 1051.964,
+          "PPCK": 60.206,
+          "G6PDH2r": 48.842
+        }
+      }
+    }
+  },
+  "plain_auc": {
+    "nh4_-10": 0.7090605931602101,
+    "nh4_-5": 0.5460479636724848,
+    "nh4_-2.5": 0.5541010359018023,
+    "glu_-10": 0.6711295561169253,
+    "arg_-10": 0.9807522774022921
+  },
+  "control_levels": [
+    "baseline",
+    "nh4_-10",
+    "glu_-10",
+    "nh4_-2.5",
+    "nh4_-5"
+  ],
+  "objective_preservation_check": {
+    "baseline": {
+      "fba_optimum": 0.982372,
+      "pfba_biomass_flux": 0.982372,
+      "abs_diff": 0.0
+    },
+    "nh4_-10": {
+      "fba_optimum": 0.925855,
+      "pfba_biomass_flux": 0.925855,
+      "abs_diff": 0.0
+    },
+    "glu_-10": {
+      "fba_optimum": 0.925855,
+      "pfba_biomass_flux": 0.925855,
+      "abs_diff": 0.0
+    },
+    "nh4_-2.5": {
+      "fba_optimum": 0.231464,
+      "pfba_biomass_flux": 0.231464,
+      "abs_diff": 0.0
+    }
+  },
+  "method_note": "Canonical kV values are the pFBA (parsimonious) vertices swept by nitrogen_degeneracy_diagnostic.py PART B; biomass rates are the plain-FBA optima, which pFBA preserves exactly at fraction_of_optimum=1.0 (see objective_preservation_check). pfba().objective_value returns the minimized L1 total flux and is NOT the growth rate; the b columns of the originally swept CSVs were contaminated by that misread and have been re-merged here (mathematically identical to a corrected re-run).",
+  "plain_fba_reference": {
+    "nh4_-10": 0.7090605931602101,
+    "nh4_-5": 0.5460479636724848,
+    "nh4_-2.5": 0.5541010359018023,
+    "glu_-10": 0.6711295561169253,
+    "arg_-10": 0.9807522774022921
+  },
+  "iml_levels": {
+    "nh4_-2.5": {
+      "wild_type_biomass": 0.23148330334081493,
+      "n_essential": 286,
+      "n_genes": 1516,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.9089129182235618,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.5968898878311644,
+        "spearman_p_value": 5.2515002129249e-147,
+        "partial_r_given_n_gpr_rxns": 0.9077233094643198,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.8840164501976074,
+          0.9326963896877767
+        ],
+        "n_essential": 286,
+        "n_genes": 1516,
+        "held_out": {
+          "n_test": 455,
+          "n_test_essential": 86,
+          "accuracy": 0.967032967032967,
+          "mcc": 0.903809676367513,
+          "roc_auc": 0.9864498644986449,
+          "sensitivity": 1.0,
+          "specificity": 0.959349593495935,
+          "confusion": {
+            "tn": 354,
+            "fp": 15,
+            "fn": 0,
+            "tp": 86
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.0,
+            "base_rate": 0.18865435356200527,
+            "lift": 0.0
+          },
+          "K=25": {
+            "precision": 0.48,
+            "base_rate": 0.18865435356200527,
+            "lift": 2.5443356643356645
+          },
+          "K=50": {
+            "precision": 0.74,
+            "base_rate": 0.18865435356200527,
+            "lift": 3.9225174825174824
+          },
+          "K=100": {
+            "precision": 0.87,
+            "base_rate": 0.18865435356200527,
+            "lift": 4.611608391608391
+          },
+          "K=200": {
+            "precision": 0.935,
+            "base_rate": 0.18865435356200527,
+            "lift": 4.956153846153846
+          },
+          "K=500": {
+            "precision": 0.572,
+            "base_rate": 0.18865435356200527,
+            "lift": 3.032
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1331,
+        "binary_n": 1325,
+        "binary_n_E": 114,
+        "pearson_r": 0.4231976454421471,
+        "pearson_p": 1.0407890696882317e-58,
+        "spearman_rho": 0.4107779080268472,
+        "spearman_p": 4.288851269713697e-55,
+        "point_biserial_r": 0.4231976454421471,
+        "bootstrap_95ci": [
+          0.36507455145303425,
+          0.47751029422596514
+        ],
+        "roc_auc": 0.8272306488765265,
+        "held_out": {
+          "n_test": 398,
+          "n_test_E": 34,
+          "accuracy": 0.7839195979899497,
+          "sensitivity": 0.6764705882352942,
+          "specificity": 0.7939560439560439,
+          "precision": 0.23469387755102042,
+          "f1": 0.3484848484848485,
+          "mcc": 0.30521676542839254,
+          "roc_auc": 0.7556157078215903,
+          "confusion": {
+            "tp": 23,
+            "fp": 75,
+            "tn": 289,
+            "fn": 11
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.8337521990449862,
+          "n_high_conf": 69,
+          "low_conf_auc": 0.7799096517219605,
+          "n_low_conf": 34
+        },
+        "n_model_gaps_pecE_insilicoN": 13,
+        "n_medium_mismatch_insilicoE_keioN": 175
+      },
+      "kV_rank_corr_vs_baseline_canonical": 0.6123246479228025,
+      "label_agreement_fba_vs_pfba_kappa": 1.0
+    },
+    "glu_-10": {
+      "wild_type_biomass": 0.9259332133633107,
+      "n_essential": 279,
+      "n_genes": 1516,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.9114493545205956,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.4479730046468082,
+        "spearman_p_value": 1.0448438852469883e-75,
+        "partial_r_given_n_gpr_rxns": 0.9103320363700371,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.8952012931831811,
+          0.927034870354733
+        ],
+        "n_essential": 279,
+        "n_genes": 1516,
+        "held_out": {
+          "n_test": 455,
+          "n_test_essential": 84,
+          "accuracy": 0.989010989010989,
+          "mcc": 0.9649353737939643,
+          "roc_auc": 0.9865229110512129,
+          "sensitivity": 1.0,
+          "specificity": 0.9865229110512129,
+          "confusion": {
+            "tn": 366,
+            "fp": 5,
+            "fn": 0,
+            "tp": 84
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.0,
+            "base_rate": 0.18403693931398418,
+            "lift": 0.0
+          },
+          "K=25": {
+            "precision": 0.48,
+            "base_rate": 0.18403693931398418,
+            "lift": 2.6081720430107524
+          },
+          "K=50": {
+            "precision": 0.74,
+            "base_rate": 0.18403693931398418,
+            "lift": 4.020931899641576
+          },
+          "K=100": {
+            "precision": 0.87,
+            "base_rate": 0.18403693931398418,
+            "lift": 4.727311827956989
+          },
+          "K=200": {
+            "precision": 0.935,
+            "base_rate": 0.18403693931398418,
+            "lift": 5.0805017921146955
+          },
+          "K=500": {
+            "precision": 0.558,
+            "base_rate": 0.18403693931398418,
+            "lift": 3.032
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1331,
+        "binary_n": 1325,
+        "binary_n_E": 114,
+        "pearson_r": 0.4202131595288223,
+        "pearson_p": 7.94275148121233e-58,
+        "spearman_rho": 0.33807375856360544,
+        "spearman_p": 8.743144350188292e-37,
+        "point_biserial_r": 0.4202131595288223,
+        "bootstrap_95ci": [
+          0.36344750339623344,
+          0.47302090235074895
+        ],
+        "roc_auc": 0.8298854071595173,
+        "held_out": {
+          "n_test": 398,
+          "n_test_E": 34,
+          "accuracy": 0.7814070351758794,
+          "sensitivity": 0.6764705882352942,
+          "specificity": 0.7912087912087912,
+          "precision": 0.23232323232323232,
+          "f1": 0.3458646616541353,
+          "mcc": 0.30240236312584035,
+          "roc_auc": 0.7429298642533937,
+          "confusion": {
+            "tp": 23,
+            "fp": 76,
+            "tn": 288,
+            "fn": 11
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.8436015270647088,
+          "n_high_conf": 69,
+          "low_conf_auc": 0.7746879098460193,
+          "n_low_conf": 34
+        },
+        "n_model_gaps_pecE_insilicoN": 13,
+        "n_medium_mismatch_insilicoE_keioN": 168
+      },
+      "kV_rank_corr_vs_baseline_canonical": 0.6542390788543149,
+      "label_agreement_fba_vs_pfba_kappa": 1.0
+    },
+    "arg_-10": {
+      "wild_type_biomass": 0.9497821637643239,
+      "n_essential": 271,
+      "n_genes": 1516,
+      "transitive_calibration": {
+        "pearson_r_log_kV_delta_b": 0.8500604048512457,
+        "pearson_p_value": 0.0,
+        "spearman_rho": 0.3459619601259581,
+        "spearman_p_value": 7.244213291589276e-44,
+        "partial_r_given_n_gpr_rxns": 0.848500048145993,
+        "partial_p_value": 0.0,
+        "bootstrap_95ci": [
+          0.8341197274087228,
+          0.8652763523256978
+        ],
+        "n_essential": 271,
+        "n_genes": 1516,
+        "held_out": {
+          "n_test": 455,
+          "n_test_essential": 81,
+          "accuracy": 0.9978021978021978,
+          "mcc": 0.9925541237309334,
+          "roc_auc": 0.997392222882419,
+          "sensitivity": 1.0,
+          "specificity": 0.9973262032085561,
+          "confusion": {
+            "tn": 373,
+            "fp": 1,
+            "fn": 0,
+            "tp": 81
+          }
+        },
+        "precision_at_k": {
+          "K=10": {
+            "precision": 0.5,
+            "base_rate": 0.1787598944591029,
+            "lift": 2.7970479704797047
+          },
+          "K=25": {
+            "precision": 0.64,
+            "base_rate": 0.1787598944591029,
+            "lift": 3.5802214022140224
+          },
+          "K=50": {
+            "precision": 0.82,
+            "base_rate": 0.1787598944591029,
+            "lift": 4.587158671586716
+          },
+          "K=100": {
+            "precision": 0.91,
+            "base_rate": 0.1787598944591029,
+            "lift": 5.090627306273063
+          },
+          "K=200": {
+            "precision": 0.955,
+            "base_rate": 0.1787598944591029,
+            "lift": 5.342361623616236
+          },
+          "K=500": {
+            "precision": 0.542,
+            "base_rate": 0.1787598944591029,
+            "lift": 3.0320000000000005
+          }
+        }
+      },
+      "direct_arm": {
+        "n_merged": 1331,
+        "binary_n": 1325,
+        "binary_n_E": 114,
+        "pearson_r": 0.38302617428795793,
+        "pearson_p": 1.502178099056319e-47,
+        "spearman_rho": 0.30980643602603325,
+        "spearman_p": 7.222991559962685e-31,
+        "point_biserial_r": 0.38302617428795793,
+        "bootstrap_95ci": [
+          0.3267726813522271,
+          0.4345224451567702
+        ],
+        "roc_auc": 0.8172454257029858,
+        "held_out": {
+          "n_test": 398,
+          "n_test_E": 34,
+          "accuracy": 0.7989949748743719,
+          "sensitivity": 0.6764705882352942,
+          "specificity": 0.8104395604395604,
+          "precision": 0.25,
+          "f1": 0.36507936507936506,
+          "mcc": 0.3228377784129329,
+          "roc_auc": 0.7275371687136394,
+          "confusion": {
+            "tp": 23,
+            "fp": 69,
+            "tn": 295,
+            "fn": 11
+          }
+        },
+        "pec_stratification": {
+          "high_conf_auc": 0.8141432999437523,
+          "n_high_conf": 69,
+          "low_conf_auc": 0.7891266333122845,
+          "n_low_conf": 34
+        },
+        "n_model_gaps_pecE_insilicoN": 13,
+        "n_medium_mismatch_insilicoE_keioN": 160
+      },
+      "kV_rank_corr_vs_baseline_canonical": 0.3610468225433574,
+      "label_agreement_fba_vs_pfba_kappa": 1.0,
+      "objective_preservation_abs_diff": 3.66e-15,
+      "plain_reference_r": 0.9146934350470383,
+      "plain_reference_auc": 0.9973592130454876
+    }
+  },
+  "symmetry_note": " nh4_-5 (iJO1366 canonical) restored from the parallel sixth-axis round: r +0.9224, AUC 0.9907, kappa 0.9978 (one boundary gene), artifact keio_nitrogen_pfba_control_nh4_-5.csv."
+}

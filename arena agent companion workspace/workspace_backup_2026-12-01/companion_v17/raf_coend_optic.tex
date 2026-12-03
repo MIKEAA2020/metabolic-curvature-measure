@@ -1,0 +1,40 @@
+\begin{theorem}[A non-adapter coend optic for RAF pruning and events]
+\label{thm:raf-coend-optic}
+Under the hypotheses of Theorem~\ref{thm:raf-reachability-channel},
+put $M=2^U$ and $C=2^U\times2^X$. The residual $R=2^U$ and maps
+\[
+ f(S,A)=D(S\cap A),\qquad
+ g(A,B)=\bigl((A,q_A^{-1}(B)),A\bigr),\quad (A,B)\in C,
+\]
+are a coend-optic representative from $(M,C)$ to itself. Its
+normal-form behavior is
+\[
+ u(S,(A,B))=D(S\cap A),\qquad
+ v(A,B)=(A,q_A^{-1}(B)).
+\]
+On the matched feedback slice $A=S$, the forward output is $D(S)$
+and the event pullback is exactly that of the channel $\mathcal E_S$.
+If the network has a nonempty RAF, this coend optic is not an adapter.
+\end{theorem}
+\begin{proof}
+The map $f:M\times R\to M$ and
+$g:C\to C\times R$ have precisely the types in
+Definition~\ref{def:optic}. The normal form and matched-slice claim
+follow by substitution and Theorem~\ref{thm:raf-reachability-channel}.
+If $Q$ is a nonempty RAF, monotonicity and $Q=D(Q)$ give
+$Q\subseteq D(U)$. For the same input $S=U$, changing the feedback
+reaction set from $A=\varnothing$ to $A=U$ changes the forward output
+from $D(\varnothing)=\varnothing$ to $D(U)\supseteq Q$.
+Thus $u$ cannot factor through $M$, and the normal-form theorem rules
+out an adapter representative.
+\end{proof}
+\begin{remark}[The meaning of the coend construction]
+The feedback reaction set $A$ is an explicitly supplied policy or
+mask, not automatically the actual chemical state. The diagonal
+selection $A=S$ is an external choice of coupling, not a canonical
+operation on the coend class. The food-anchored channel is a chosen
+encoding, not a biological reset or a proof of the remaining six
+semantic interfaces. The theorem nevertheless gives a genuine
+residual-dependent coend optic with an exact declared event decoder.
+\end{remark}
+

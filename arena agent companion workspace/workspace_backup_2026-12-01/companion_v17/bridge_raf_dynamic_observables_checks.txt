@@ -1,0 +1,18 @@
+n= 5 subsets= 31 RAFs= 6 covers= 7 deposited_node_match= True deposited_edge_match= True weak_extra= 0
+union closed= True maximal= [[1, 2, 3, 4, 5]]
+n= 11 subsets= 2047 RAFs= 16 covers= 21 deposited_node_match= True deposited_edge_match= True weak_extra= 0
+union closed= True maximal= [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]
+exhaustive 11-reaction initial subsets 2048 singleton/stage checks 54067 initial sets with strict first closure shrink 640
+intervention remove r3; stages [[1, 2, 4, 5, 6, 7, 8, 9, 10, 11], [1, 2, 5, 6, 7, 8, 9, 10, 11], [1, 2, 5]]
+food closures ['abcdfghijklm', 'abcdg', 'abcdg']
+lost reachability layer fhijklm
+uniform initial-label event B fhijklm pre-update 0.5384615384615384 matched n=1 0.5384615384615384 matched n=2 0.0 static coend square 0.5384615384615384
+the coend-square and reselected-feedback event pullbacks differ; model channel is an artificial encoding
+direct coend normal-form compositions checked: 150 random S,A,B cases, n=1..4
+mapped anchors 37 missing []
+figures 12 unreferenced []
+prior top-level priority topics 13
+audit and report saved; these checks establish anchors and references only
+80 random networks: coreflection adjunction, idempotence, monotonicity, nested channels and event pullbacks passed
+three-stage non-idempotence counterexample passed
+channel semigroup and adjustable spectral gap checks passed

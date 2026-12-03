@@ -1,0 +1,94 @@
+\subsection{A projected-dynamics bridge for the deposited simulator}
+\label{sec:projected-bridge}
+
+The following result identifies a continuous limit of the clipped
+Euler update; it does not identify that limit with the unclipped ODE
+or justify the physical meaning of the cap.
+\begin{theorem}[Clipped Euler and penalized continuous dynamics]
+\label{thm:projected-bridge}
+Let $C=[0,B]^d$ with $B>0$, $P_C$ be Euclidean projection onto $C$,
+and let $f:C\to\mathbb R^d$ be $L$-Lipschitz with $\|f\|\le M$.
+For $x_0\in C$, define
+\[
+ x_{n+1}=P_C(x_n+h f(x_n)),\qquad
+ \dot y_\epsilon=f(P_Cy_\epsilon)-(y_\epsilon-P_Cy_\epsilon)/\epsilon,
+ \quad y_\epsilon(0)=x_0.
+\]
+Let $x_h$ be the linear interpolation of the iterates. There is a
+unique absolutely continuous solution of
+\[
+ \dot x+N_C(x)\ni f(x),\quad x(0)=x_0,
+ \qquad\text{equivalently}\quad
+ \dot x=\Pi_{T_C(x)} f(x)\quad\text{a.e.}
+\]
+Both $x_h$ and $P_Cy_\epsilon$ converge uniformly to $x$ on every
+finite time interval. For $0\le t\le T$,
+\begin{align*}
+ \|x_h(t)-x(t)\|^2
+ &\le(4M^2h+L^2M^2h^2)\frac{e^{(2L+1)t}-1}{2L+1},\\
+ \|P_Cy_\epsilon(t)-x(t)\|^2
+ &\le(2M^2\epsilon+L^2M^2\epsilon^2)
+       \frac{e^{(2L+1)t}-1}{2L+1},\\
+ \operatorname{dist}(y_\epsilon(t),C)&\le\epsilon M.
+\end{align*}
+Here $N_C$ is the outward convex normal cone and $T_C$ the tangent
+cone. An unconstrained ODE solution coincides with this projected
+solution on any interval on which it remains in $C$.
+\end{theorem}
+\begin{proof}
+Existence and uniqueness of the projected normal-cone evolution
+follow from the standard closed-convex normal-cone evolution theorem
+with a Lipschitz perturbation; uniqueness also follows by monotonicity
+of $N_C$ and Gr\"onwall. For the Euler estimate, put
+$v_n=(x_{n+1}-x_n)/h$. Projection gives
+$f(x_n)-v_n\in N_C(x_{n+1})$, $\|v_n\|\le M$, and
+$\|f(x_n)-v_n\|\le2M$. For $e=x_h-x$, the two normal-cone
+inequalities and Lipschitz continuity give, almost everywhere,
+\[
+ \tfrac12\tfrac d{dt}\|e\|^2\le
+ (L+\tfrac12)\|e\|^2+\tfrac12L^2M^2h^2+2M^2h.
+\]
+Gr\"onwall yields the first bound. For the penalized system write
+$w=y_\epsilon-P_Cy_\epsilon$. The distance inequality gives
+$\|w\|\le\epsilon M$. With $e=y_\epsilon-x$, normal-cone
+monotonicity and the projected normal's bound by $M$ imply
+\[
+ \tfrac12\tfrac d{dt}\|e\|^2\le
+ (L+\tfrac12)\|e\|^2+\tfrac12L^2M^2\epsilon^2+M^2\epsilon.
+\]
+Gr\"onwall and nonexpansiveness of $P_C$ give the second bound. If
+an ODE solution remains in $C$, it solves the normal-cone inclusion
+with zero normal and agrees with $x$ by uniqueness.
+\end{proof}
+
+\begin{remark}[Computer-assisted constrained equilibria, not biological
+validation]\label{rem:projected-certificates}
+The deposited H/I/J rate fields are Lipschitz on $[0,100]^d$ and
+fit Theorem~\ref{thm:projected-bridge}. Independent interval
+root, strict-complementarity, and Lyapunov checks certify, conditional
+on the stated interval-arithmetic implementation and on the deposited
+floating-point parameters interpreted as exact binary real values, a
+locally exponentially stable projected equilibrium for each network.
+The active upper-face sizes are $10$, $10$, and $28$, respectively;
+the certified points have $7$, $7$, and $9$ nonfood coordinates below
+$0.1$. The stability proof uses validated free-face Lyapunov
+inequalities and strict outward boundary signs to show that nearby
+trajectories enter the face in finite time. These are local
+computer-assisted statements, not global uniqueness or biological
+validation. They are not equilibria of the unclipped ODE: the upper
+normal forces are nonzero and their physical interpretation requires
+separate justification. The actual interval code, root boxes, pinned
+network specifications and evidence accompany this revision in
+\texttt{evidence/v16\_adjudication/}.
+
+The archived H/I/J Phase~I rows were separately reproduced, but the
+knockouts start from the generic initial condition rather than the
+recorded baseline; recovery restores reactions from the knockout
+midpoint and resets food concentrations. Moreover, the recorded
+baseline endpoints are not fixed points of the implemented discrete
+update. Hence the archived flags are outputs of that protocol, not
+certificates of the reference-state causal test. A matched-control
+experiment starting from a verified viable state, with external
+interventions declared and the cap physically justified, remains open.
+\end{remark}
+

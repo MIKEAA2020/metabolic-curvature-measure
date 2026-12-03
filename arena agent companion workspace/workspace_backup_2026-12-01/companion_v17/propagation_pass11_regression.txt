@@ -1,0 +1,42 @@
+0 H ALA related 28 selected GLY2,ALT2,ACK1,GLYP2,ACK2 fraction 0.498008 summary_gate True final True
+0 I FBP related 6 selected ASP,G6P,ALDO2,ALA,ALDO1 fraction 0.85259 summary_gate True final True
+0 J AcCoA related 5 selected ASP,ALA,ACK1,ACK2,PYR fraction 0.2749 summary_gate False final False
+1 H ALA related 28 selected HK2,AcCoA,HK1,G6P,GLY2 fraction 0.498008 summary_gate True final True
+1 I FBP related 6 selected PEP,ALA,G6P,ALDO1,ASP fraction 0.85259 summary_gate True final True
+1 J AcCoA related 5 selected ALA,ACK2,ACK1,ASP,PYR fraction 0.2749 summary_gate False final False
+2 H ALA related 28 selected PPK2,AcCoA,Glycogen,ASP,PFK2 fraction 0.498008 summary_gate True final True
+2 I FBP related 6 selected G6P,ALDO1,ALDO2,ALA,ASP fraction 0.85259 summary_gate True final True
+2 J AcCoA related 5 selected ACK2,PYR,ACK1,ALA,ASP fraction 0.2749 summary_gate False final False
+3 H ALA related 28 selected PFK1,GLY1,ASP,ALT2,ACK1 fraction 0.498008 summary_gate True final True
+3 I FBP related 6 selected G6P,PEP,ASP,ALDO1,ALA fraction 0.85259 summary_gate True final True
+3 J AcCoA related 5 selected ASP,ACK2,PYR,ACK1,ALA fraction 0.2749 summary_gate False final False
+4 H ALA related 28 selected PDH1,Glycogen,FBP,GLYP2,HK1 fraction 0.498008 summary_gate True final True
+4 I FBP related 6 selected ALDO2,ALDO1,PEP,G6P,ALA fraction 0.85259 summary_gate True final True
+4 J AcCoA related 5 selected PYR,ASP,ALA,ACK1,ACK2 fraction 0.2749 summary_gate False final False
+5 H ALA related 28 selected PFK2,GLY1,ACK2,ALDO1,PYR fraction 0.498008 summary_gate True final True
+5 I FBP related 6 selected ALA,ASP,G6P,ALDO1,PEP fraction 0.85259 summary_gate True final True
+5 J AcCoA related 5 selected ALA,ASP,ACK2,PYR,ACK1 fraction 0.2749 summary_gate False final False
+6 H ALA related 28 selected ALDO1,GLY1,PDH2,ALDO2,ACK1 fraction 0.498008 summary_gate True final True
+6 I FBP related 6 selected ALDO1,G6P,ASP,ALDO2,PEP fraction 0.85259 summary_gate True final True
+6 J AcCoA related 5 selected ACK2,ASP,PYR,ACK1,ALA fraction 0.2749 summary_gate False final False
+7 H ALA related 28 selected ALT2,ASP,PDH2,GLYP1,PPK2 fraction 0.498008 summary_gate True final True
+7 I FBP related 6 selected ALA,ASP,G6P,PEP,ALDO1 fraction 0.85259 summary_gate True final True
+7 J AcCoA related 5 selected ALA,ASP,ACK2,PYR,ACK1 fraction 0.2749 summary_gate False final False
+8 H ALA related 28 selected PYR,PPK2,AcCoA,PDH2,GLYP2 fraction 0.498008 summary_gate True final True
+8 I FBP related 6 selected G6P,ALDO1,ALDO2,ASP,PEP fraction 0.85259 summary_gate True final True
+8 J AcCoA related 5 selected PYR,ACK2,ASP,ACK1,ALA fraction 0.2749 summary_gate False final False
+9 H ALA related 28 selected PFK1,HK2,GLYP2,ASP,PFK2 fraction 0.498008 summary_gate True final True
+9 I FBP related 6 selected G6P,ALDO2,ASP,ALDO1,ALA fraction 0.85259 summary_gate True final True
+9 J AcCoA related 5 selected ACK1,ACK2,ASP,ALA,PYR fraction 0.2749 summary_gate False final False
+10 H ALA related 28 selected AcCoA,Glycogen,ALT1,GLU,PEP fraction 0.498008 summary_gate True final True
+10 I FBP related 6 selected ALDO2,ALDO1,PEP,G6P,ASP fraction 0.85259 summary_gate True final True
+10 J AcCoA related 5 selected ACK2,ACK1,PYR,ASP,ALA fraction 0.2749 summary_gate False final False
+11 H ALA related 28 selected PPK2,ASP,ALDO1,GLYP1,ACK1 fraction 0.498008 summary_gate True final True
+11 I FBP related 6 selected PEP,ALA,G6P,ASP,ALDO1 fraction 0.85259 summary_gate True final True
+11 J AcCoA related 5 selected ALA,ACK1,PYR,ACK2,ASP fraction 0.2749 summary_gate False final False
+H distinct related subsets 12 perturbed target differences max/min 0.0 0.0 perturbations with selected initial > cap 5
+I distinct related subsets 4 perturbed target differences max/min 0.035281177656813156 0.004312418811224461 perturbations with selected initial > cap 11
+J distinct related subsets 1 perturbed target differences max/min None None perturbations with selected initial > cap 0
+convex path example preserves endpoints and viability
+sin orbit fraction 0.500008 reference .5
+threshold tie counterexample and transverse convergence checks passed

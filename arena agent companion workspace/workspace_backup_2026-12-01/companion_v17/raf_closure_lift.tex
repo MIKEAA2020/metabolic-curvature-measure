@@ -1,0 +1,111 @@
+\begin{theorem}[RAF pruning as a coreflection]
+\label{thm:raf-coreflection}
+For each $S\subseteq U$, iterate the monotone deflationary map $D$
+from $S$ until it stabilizes, and denote the result by $P(S)$. Then
+$P$ is monotone, deflationary and idempotent, with $P(S)$ the greatest
+$D$-fixed subset of $S$. Thus the inclusion
+$J:\operatorname{Fix}(D)\hookrightarrow 2^U$ has the right adjoint
+$P:2^U\to\operatorname{Fix}(D)$:
+\[
+ Q\subseteq S\quad\Longleftrightarrow\quad Q\subseteq P(S)
+ \qquad(Q\in\operatorname{Fix}(D)).
+\]
+Equivalently, $P$ is an interior operator on the reaction-subset
+lattice, and the full subposet of fixed points is coreflective. It
+contains the empty set and the RAFs. In contrast, one parallel pruning
+step $D$ need not be idempotent.
+\end{theorem}
+\begin{proof}
+Finiteness and deflationarity make iteration from $S$ stabilize. If
+$Q=D(Q)\subseteq S$, monotonicity gives $Q\subseteq D^n(S)$ for every
+$n$, so $Q\subseteq P(S)$. Hence $P(S)$ is the greatest fixed subset.
+Monotonicity of $P$ follows by comparing iterations from nested
+initial sets. A fixed starting set is unchanged, so $P(P(S))=P(S)$;
+the displayed adjunction follows from maximality and deflationarity.
+For non-idempotence, take food $\{a\}$ and reactions
+$r_1:a\to b$ catalyzed by $c$, $r_2:a\to c$ catalyzed by $d$, and
+$r_3:a\to d$ catalyzed by $z$, with $z$ absent from all products and
+food. From $U=\{r_1,r_2,r_3\}$ the food closure is
+$\{a,b,c,d\}$, so $D(U)=\{r_1,r_2\}$; its closure is
+$\{a,b,c\}$, so $D^2(U)=\{r_1\}\ne D(U)$.
+\end{proof}
+\begin{remark}[Cooperative closure is not additive]
+Let food be $\{a\}$, $r_1:a\to b$ catalyzed by $c$, and
+$r_2:a\to c$ catalyzed by $b$. Then
+$P(\{r_1\})=P(\{r_2\})=\varnothing$, whereas
+$P(\{r_1,r_2\})=\{r_1,r_2\}$. Thus even the stabilized interior
+operator need not preserve unions; the two reactions can jointly
+form a RAF although neither forms one alone.
+\end{remark}
+
+\begin{theorem}[A typed RAF reachability--channel bridge]
+\label{thm:raf-reachability-channel}
+Let $X$ and $U$ be finite, let $\varnothing\ne F\subseteq X$,
+choose a food element $f_0\in F$, and put
+$C_A=\mathrm{cl}_A(F)$ for $A\subseteq U$. Define
+\[
+ q_A(x)=\begin{cases}x,&x\in C_A,\\ f_0,&x\notin C_A,\end{cases}
+ \qquad K_{A,x}=|q_A(x)\rangle\langle x|
+\]
+on $\mathcal H=\mathbb C^X$, and
+$\mathcal E_A(Z)=\sum_{x\in X}K_{A,x}ZK_{A,x}^\dagger$.
+Then:
+\begin{enumerate}[label=\textit{(\roman*)},leftmargin=*,itemsep=2pt]
+\item $\mathcal E_A$ is CPTP and idempotent. Its fixed states are
+exactly density matrices diagonal in the molecule basis and supported
+on $C_A$. If $A\subseteq B$, then
+$\mathcal E_A\mathcal E_B=\mathcal E_B\mathcal E_A=\mathcal E_A$.
+\item For any state $\rho$ and any $B\subseteq X$, let
+$\Pi_B=\sum_{x\in B}|x\rangle\langle x|$. Then
+\[
+ \operatorname{tr}(\Pi_B\mathcal E_A(\rho))
+ =\operatorname{tr}(\Pi_{q_A^{-1}(B)}\rho).
+\]
+Thus the reverse map $B\mapsto q_A^{-1}(B)$ is the exact pullback of
+this declared channel's molecule-event probabilities.
+\item With strict-feedback residual $A\in2^U$, define a map from
+$(2^U,2^X)$ to itself by
+\[
+ f(S,A)=D(S),\qquad g(A,B)=q_A^{-1}(B).
+\]
+These maps have the types of Remark~\ref{rem:optic-strict}. Choosing
+the state-dependent residual $A=S$ at each update gives the forward
+pruning iteration and its associated event pullback. The forward
+iteration stabilizes at the coreflection $P(S)$.
+\item For any $\gamma>0$, $\mathcal L_A=\gamma(\mathcal E_A-I)$
+generates the CPTP semigroup
+$e^{t\mathcal L_A}=e^{-\gamma t}I+(1-e^{-\gamma t})\mathcal E_A$.
+When $\mathcal E_A\ne I$, its decay gap is $\gamma$, regardless of
+RAF size. This is a model-dependent relaxation rate, not a measured
+biological or Zeno rate.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each $q_A$ maps into $C_A$ and fixes $C_A$, and
+$\sum_xK_{A,x}^\dagger K_{A,x}=I$, giving a CPTP measure-and-prepare
+channel. Its output is diagonal and supported on $C_A$; every such
+state is fixed, proving idempotence and the fixed-state description.
+For nested sets $C_A\subseteq C_B$, direct inspection yields
+$q_Aq_B=q_Bq_A=q_A$, including on the food anchor $f_0$; the channel
+composition identity follows on basis projectors and both maps erase
+coherences. The trace identity follows by summing the input diagonal
+probabilities over $q_A^{-1}(B)$. The stated strict-feedback types
+are immediate; the selected residual convention is extra data, not a
+canonical coend-optic realization. Finally, idempotence gives the
+exponential formula, a convex mixture of CPTP maps. As a linear
+projection $\mathcal E_A$ is diagonalizable with eigenvalues zero and
+one, so $\gamma(\mathcal E_A-I)$ has eigenvalues $-\gamma$ and $0$
+when $\mathcal E_A\ne I$.
+\end{proof}
+\begin{remark}[Interpretation and limitations]
+The channel is a deliberately chosen classical reachability encoding:
+unreachable labels are redirected to a food anchor and all quantum
+coherence is discarded. The event pullback is therefore a mathematically
+exact feedback map for this encoding, not evidence that catalysts are
+quantum channels, or that a metabolic system physically resets to
+food. The strict-feedback representative is not identified with a
+nontrivial coend class, and the construction does not provide the
+remaining six semantic optics, a geometric curvature comparison, a
+state-dependent Zeno predictor, or a biological viability proof.
+\end{remark}
+

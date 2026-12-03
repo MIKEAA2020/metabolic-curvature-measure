@@ -1,0 +1,27 @@
+epsilon 0.2 kink L1 0.64 translation L1 0.64 margin delta 0.031999999999999994 fractional loss 0.0
+epsilon 0.1 kink L1 0.32000000000000006 translation L1 0.32 margin delta 0.015999999999999997 fractional loss 0.0
+epsilon 0.05 kink L1 0.15999999999999998 translation L1 0.16 margin delta 0.007999999999999998 fractional loss 0.0
+epsilon 0.025 kink L1 0.08000000000000006 translation L1 0.08 margin delta 0.003999999999999999 fractional loss 0.0
+scale 0 wall transport norm 0.0
+scale 0.5 wall transport norm 0.16
+scale 2 wall transport norm 0.64
+smooth eps 0.06 H / D 1.9933643514653985
+smooth eps 0.03 H / D 1.9983352763232782
+smooth eps 0.015 H / D 1.999583454838328
+smooth eps 0.0075 H / D 1.9998958409290784
+smooth limit expected H/D=2 for height epsilon and width 2 epsilon
+matched     h=0.200 phase=+0.08000000 formula_error=1.1e-16
+matched     h=0.100 phase=+0.02000000 formula_error=1.4e-17
+matched     h=0.050 phase=+0.00500000 formula_error=1e-17
+matched     h=0.025 phase=+0.00125000 formula_error=6.1e-18
+wall-defect h=0.200 phase=-0.22000000 formula_error=0
+wall-defect h=0.100 phase=-0.13000000 formula_error=0
+wall-defect h=0.050 phase=-0.07000000 formula_error=0
+wall-defect h=0.025 phase=-0.03625000 formula_error=0
+pairs: 76 classes: {'zero': 64, 'slope~1': 9, 'insufficient': 3} fit-count: 9
+slope median: 0.9982407513015231 mean: 1.0086156949053782 min/max: 0.8572741891537602 1.2438675878502259
+max discrepancy from pair summary: 0.0
+mapped anchors 37 missing []
+figures 12 unreferenced []
+prior top-level priority topics 13
+audit and report saved; these checks establish anchors and references only

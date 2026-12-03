@@ -1,0 +1,21 @@
+switch: KE 0.3333333333333333 active-margin kappa 0.5 identity 0.5
+orientation -1.0 eps 0.2 relative loss 0.0 predicted -0.0
+orientation -1.0 eps 0.1 relative loss 0.0 predicted -0.0
+orientation -1.0 eps 0.05 relative loss 0.0 predicted -0.0
+orientation -1.0 eps 0.025 relative loss 0.0 predicted -0.0
+orientation 1.0 eps 0.2 relative loss 0.020000000000000018 predicted 0.020000000000000004
+orientation 1.0 eps 0.1 relative loss 0.0050000000000000044 predicted 0.005000000000000001
+orientation 1.0 eps 0.05 relative loss 0.0012499999999999734 predicted 0.0012500000000000002
+orientation 1.0 eps 0.025 relative loss 0.00031250000000004885 predicted 0.00031250000000000006
+inactive-branch example: KE -0.0 active kappa -0.0 all-branch kappa 0.3333333333333333
+unique-active identity verified; finite examples are sanity checks only
+mapped anchors 37 missing []
+figures 12 unreferenced []
+prior top-level priority topics 13
+audit and report saved; these checks establish anchors and references only
+d 2 op norm 0.22834002984386093 sample maximum 0.228340029843861
+d 3 op norm 1.9864866589181494 sample maximum 1.9864073981739572
+d 5 op norm 5.387448558454998 sample maximum 5.209566549441349
+d 8 op norm 3.5360068069109896 sample maximum 3.045916389389167
+flat connection loop: initial and end margin 0.1 0.1 minimum -0.1
+Nagumo-compatible boundary trajectory has no positive interior tube

@@ -1,0 +1,37 @@
+\begin{proposition}[Quantum-effect extension of the RAF optic]
+\label{prop:raf-quantum-effect-optic}
+In the setting of Theorem~\ref{thm:raf-coend-optic}, let
+$\mathrm{Eff}(\mathcal H)=\{E=E^\dagger:0\le E\le I\}$ and set
+$C_Q=2^U\times\mathrm{Eff}(\mathcal H)$. The residual $2^U$ and maps
+\[
+ f_Q(S,A)=D(S\cap A),\qquad
+ g_Q(A,E)=\bigl((A,\mathcal E_A^*(E)),A\bigr)
+\]
+define a coend optic on $(2^U,C_Q)$. Its backward map is well typed,
+and for every density matrix $\rho$,
+\[
+ \operatorname{tr}(E\mathcal E_A(\rho))
+ =\operatorname{tr}(\mathcal E_A^*(E)\rho).
+\]
+The event embedding $j(A,B)=(A,\Pi_B)$ intertwines the event and
+quantum-effect normal-form behaviors: the forward outputs agree and
+$v_Q\circ j=j\circ v$.
+\end{proposition}
+\begin{proof}
+The Hilbert--Schmidt adjoint of a CPTP map is unital and completely
+positive. Hence it maps effects into effects, so $g_Q$ has the stated
+type. The trace identity is the defining adjunction. For
+$E=\Pi_B$, direct evaluation gives
+$\mathcal E_A^*(\Pi_B)=\Pi_{q_A^{-1}(B)}$; this and the identical
+forward map prove the two intertwining identities. No invertibility
+of the embedding $j$ is asserted.
+\end{proof}
+\begin{remark}
+This effect-valued decoder extends the exact event decoder to arbitrary
+quantum measurements for the declared measure-and-prepare model. It
+does not establish that the biological reaction system implements
+that channel or that a separate quantum predictor has been coupled to
+it. In particular it is not an identification with the seven-arc
+predictive--Zeno intertwiner.
+\end{remark}
+

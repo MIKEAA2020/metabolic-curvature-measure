@@ -1,0 +1,1676 @@
+A discrete curvature measure for flux balance analysis predicts1
+transcriptional regulation in Escherichia coli2
+Amin Abaee∗3
+September 20264
+Abstract5
+When nutrients change, cells reroute metabolism through alternative pathways, and control6
+must act at the switching points. Flux balance analysis (FBA) predicts metabolic states by7
+solving linear optimization problems; as nutrient and enzyme capacities vary, the optimal re-8
+sponse is piecewise linear, and ordinary curvature vanishes almost everywhere. Here we show9
+that the true curvature of the optimal flux map is not a function but a discrete, matrix-valued10
+measure concentrated on the boundaries where the active constraint set switches; in genome-11
+scale E. coli models, 93.4–100.0% of the second-order response concentrates at these transi-12
+tions. Integrating the measure along physiological paths assigns each enzyme a parameter-free13
+rerouting burden, κµ. In carbon-starved E. coli, κµ predicts transcriptional induction across14
+424 genes (r = +0.395, p = 2.6 × 10−17); induced genes sit in operons of global carbon15
+and energy regulons, and the rerouting mass concentrates on the fork metabolites of cen-16
+tral carbon metabolism. The association survives five tie-breaking protocols and multiple17
+stress axes, yet vanishes at the protein layer (r = −0.083, 366 genes, matched proteomics),18
+consistent with cells transcribing standby capacity for rerouting while buffering translation.19
+Cyclic-perturbation memory — 66% of closed cycles fail to revert, with path-dependent drift20
+scaling linearly in loop size (slope 1.00) where smooth systems scale quadratically — must21
+live in fast post-translational state. Double-knockout epistasis mirrors active-set boundary22
+overlaps (ρS = 0.865). The framework unites linear programming, discrete geometry, and23
+transcriptional regulation into a predictive foundation for metabolic systems biology.24
+Keywords: flux balance analysis; metabolic rerouting; active-set curvature; transcriptional reg-25
+ulation; translational buffering; epistasis26
+1 Introduction27
+Genome-scale metabolic modeling relies heavily on flux balance analysis (FBA) to predict how28
+cells allocate metabolic resources to maximize growth or maintain physiological function [16, 18,29
+25]. In realistic environments, nutrient availabilities and enzymatic capacities fluctuate continu-30
+ously. Mathematically, tracking optimal metabolic states under varying constraints is governed31
+by parametric linear programming [4]. A defining property of linear optimization is that the32
+relationship between external parameters (such as nutrient uptake rates) and optimal reaction33
+fluxes is piecewise linear (or more formally, piecewise aﬀine).34
+This piecewise structure means that parameter space is partitioned into polyhedral “cham-35
+bers.” Inside any single chamber, the set of active governing constraints — the network’s op-36
+erational bottlenecks — remains unchanged, and fluxes adjust in simple linear proportion to37
+parameter changes. However, as soon as a nutrient becomes fully depleted or an enzyme hits38
+its maximum capacity, the network crosses a boundary into an adjacent chamber. Across this39
+∗Independent Researcher, Tehran, Iran.
+Email: amin_abaee@ut.ac.ir; ORCID: 0000-0002-0019-1842.
+1
+boundary interface, the active set of constraints switches, causing the system to abruptly redirect40
+fluxes through alternative pathways.41
+In classical calculus, the sensitivity of a nonlinear system to perturbations is captured by its42
+second derivatives (its Hessian matrix, or curvature). But for a piecewise-linear system, the second43
+derivative is zero almost everywhere inside the chambers and undefined along the boundaries.44
+Consequently, traditional smooth calculus cannot characterize metabolic rerouting. In this work,45
+we resolve this limitation using modern geometric measure theory. We demonstrate that the46
+second derivative of an optimal metabolic flux map is a matrix-valued Radon measure supported on47
+the boundary facets between active-set chambers. Rather than being an intractable discontinuity,48
+this measure provides the natural mathematical language for metabolic rerouting.49
+The object. Let a metabolic network with m reactions be operated by flux balance analysis [18,50
+25] with parameters θ ∈ Θ ⊂ Rp (uptake bounds, knockdown scalings) entering the constraints51
+aﬀinely. The optimal flux map v : Θ → Rm is continuous and piecewise aﬀine (parametric linear52
+programming [4]), and its distributional second derivative µ = D2v is a measure concentrated53
+on the switching boundaries: the discrete curvature carrier of the network’s rerouting geometry.54
+Degeneracy sharpens the choice of object: when the optimum is non-unique, classical sensitivity55
+analysis still sees the value layer (Danskin envelopes [6]), but the reroutings inside optimal faces56
+are invisible to it and the flux map itself becomes selection-dependent — which is why the57
+deterministic lexicographic tie-break is declared as part of the metric (Remark 2.5) rather than58
+left to the solver.59
+What this paper establishes. The paper answers three questions in order.60
+First, what mathematics governs rerouting? The optimal flux map of parametric FBA is con-61
+tinuous and piecewise aﬀine, so its distributional second derivative is not a matrix of functions62
+but a matrix-valued Radon measure concentrated on the switching boundaries of the active-set63
+complex (Theorem A.1). The growth objective Φ = c⊤ biov∗ and the internal fluxes v∗ form two64
+distinct geometric layers — the value layer, immune to optimization tie-breaks and measurable65
+against Danskin envelopes to 6–7 digits, and the flux layer, which carries the reroutings the value66
+layer cannot see — joined by the exact coupling identity D2Φ = ∑ r cr D2v∗ r (Theorem 2.11).67
+Under mesh refinement these discrete jump measures converge weakly to smooth curvature den-68
+sities but not in total variation, and the gap defines the resolution window (h ≪ σ ≪ Lvar) inside69
+which smooth sensitivity models are valid (Appendix A).70
+Second, does this geometry capture real rerouting? On two genome-scale reconstructions of71
+E. coli (Section 3), the measured geometry behaves as the theory predicts: 93.4–100.0% of the72
+second-order response concentrates at active-set boundary transitions; path-dependent memory73
+around closed parameter loops scales linearly in loop size (slope 1.00, where any smooth system74
+scales quadratically); 66% of closed genotype cycles fail to return to their initial flux state; and75
+double-knockout epistasis mirrors active-set boundary overlaps (Spearman ρS = 0.865). The76
+curvature mass has identifiable chemical coordinates — the fork metabolites of central carbon77
+metabolism — and the order in which knockouts are constructed changes the reachable endpoints.78
+Third, does the geometry predict regulation? Integrating the measure along physiological79
+trajectories yields a parameter-free, per-gene rerouting burden, κµ. In carbon-starved E. coli,80
+κµ predicts transcriptional induction across 424 genes (r = +0.395, p = 2.6 × 10−17), transfers81
+to oxygen-limitation and carbon-switch trajectories (r = +0.32, +0.22), and is stable under five82
+optimization tie-breaking protocols (r ∈ [+0.386, +0.396]), with the underlying event measures83
+stabilizing at the Glivenko–Cantelli rate across random panels (designed panels reproduce them84
+exactly). The association vanishes at the protein layer (r = −0.083 across 366 genes in matched85
+quantitative proteomics), consistent with cells transcribing standby capacity for rerouting while86
+buffering energy-intensive translation — the translational-buffering model this paper tests.87
+Positioning. Kochanowski et al. [15] demonstrated that global metabolic coordination under88
+2
+catabolic limitation is largely passive at the protein/metabolite level, driven by Crp and local89
+metabolite concentrations. Our question is different: whether a gene-specific, network-derived90
+measure of rerouting necessity predicts transcriptional response. It does. The transcript-level91
+association does not propagate to the protein layer — consistent with a model in which cells92
+transcribe the potential for rerouting while buffering its translation.93
+Plan of the paper. Section 2 defines the curvature measure, derives the gene sensitivity metric94
+κµ, works a hand-checkable example, and records the value-layer structure that makes the two95
+layers complementary. Section 3 validates the geometry on genome-scale models: where the96
+curvature mass sits chemically, the interior architecture it defines, and a construction-order rule97
+for genotype design. Section 4 reports the association with transcriptional regulation, the anatomy98
+of one switch, and the protein-layer decision. Section 5 develops the memory-substrate deduction,99
+positions the framework against smooth sensitivity theory and metabolic control analysis, and100
+states the limitations. Section 6 gives methods. The refinement–resolution bridge, the complete101
+proofs, and the technical arguments are collected in appendices, so the biological line of argument102
+can be followed without them.103
+2 The discrete curvature measure of parametric FBA104
+2.1 The atomic curvature measure105
+Let a metabolic network be described by a stoichiometric matrix S ∈ Rk×m balancing m reactions106
+among k metabolites, and let θ ∈ Θ ⊂ Rp represent a vector of variable parameters — such as107
+nutrient uptake limits or enzyme expression capacities — which aﬀinely dictate the lower and108
+upper flux bounds ℓ(θ),u(θ) ∈ Rm. The standard flux balance analysis problem is formulated as109
+max
+v
+c⊤v subject to Sv = 0, ℓ(θ) ≤ v ≤ u(θ), (1)
+where c ∈ Rm selects the biological objective (typically biomass production), with ties resolved110
+by the three-stage engine of §6. From the theory of multi-parametric linear programming [4],111
+the parameter space Θ is divided into a collection of polyhedral regions called chambers. Within112
+each chamber τ , the subset of binding constraints — the network’s active set — is fixed, and113
+the optimal flux vector v∗(θ) is governed by a local aﬀine equation v∗(θ) = Kτ θ + dτ , where114
+Kτ ∈ Rm×p is the local sensitivity matrix and dτ ∈ Rm is an offset vector. When θ crosses an115
+interface (facet F ) separating two chambers τ − and τ +, one metabolic constraint releases while116
+another becomes binding: across this interface, the flux map remains continuous, but its slope117
+changes from Kτ − to Kτ + . The following definition collects all of these slope changes into a single118
+geometric object; read u as the optimal-flux map and C as its active-set complex.119
+Definition 2.1 (Atomic curvature measure). Let u : Ω → Rm be a continuous, piecewise-aﬀine120
+map defined over a polyhedral complex C covering Ω ⊂ Rp. Across each codimension-one bound-121
+ary facet F shared by adjacent chambers τ − and τ +, let122
+[∇u]F = ∇u|τ + − ∇u|τ − = Kτ + − Kτ − ∈ Rm×p
+denote the jump in the gradient. Let nF ∈ Rp be the unit normal vector pointing from τ − to123
+τ +, and let |F | denote the (p − 1)-dimensional area (Hausdorff measure) of the facet. The atomic124
+curvature measure is the matrix-valued Radon measure125
+µ = D2u = ∑
+F
+AF δF , AF = [∇u]F ⊗ nF |F | ∈ Rm×p×p,
+where δF is the Dirac measure concentrated on facet F , and ⊗ denotes the outer tensor product.126
+3
+In simple terms: because the gradient is constant inside each chamber, the second derivative127
+vanishes everywhere except on the boundary facets. On these facets, the second derivative acts as128
+an “impulse” or directional shock wave whose magnitude and direction are captured by the jump129
+tensor AF . For a one-dimensional path (p = 1), these facets are simply the breakpoint coordinates130
+where the slope kinks, and AF is the scalar change in slope. Curvature, in this setting, is not131
+spread over parameter space; it lives entirely on the walls between chambers.132
+Remark 2.2 (Support). µ is concentrated exclusively on the (p − 1)-skeleton of C. The (p − 2)-133
+skeleton carries a different object altogether — the angle-defect layer of Proposition A.3 — and134
+the two must not be conflated. For one-dimensional parameter cuts (p = 1), the facets reduce to135
+discrete breakpoint coordinates and the atoms are precisely the scalar jumps in slope.136
+This formulation bridges several classical bodies of mathematics: matrix-valued Radon mea-137
+sures and their weak convergence [3], the Alexandrov Hessian of convex functions [1], the Monge–138
+Ampère measure [10], and Regge-type defect measures for piecewise-flat curvature [5, 20] on139
+the geometric side; chamber complexes, normal fans, and multi-parametric LP value functions140
+[4, 21, 29] on the polyhedral side. The Kantorovich–Rubinstein (flat) norm used in the refinement–141
+resolution bridge is the standard optimal-transport flat norm [26].142
+2.2 The measure-theoretic sensitivity metric143
+In experimental biology, perturbations are typically applied along continuous paths — progressive144
+glucose starvation over time, for example. The measure µ lives on parameter space; to determine145
+how much an environmental trajectory forces a specific gene’s reactions to reroute, we integrate146
+its mass along the trajectories that environments actually take and attribute the accumulated147
+mass to the genes that govern the crossed boundaries.148
+Definition 2.3 (κµ). Let θ(t) : [0,T ] → Θ be a parameter trajectory that crosses active-set149
+boundaries at discrete event times {te}e, and let Ae = AF (e) be the jump tensor evaluated on the150
+crossed facet. Define the gene sensitivity metric for gene g as151
+κµ(g) = 1 T ∑ e ‖‖Ae ‖‖ we(g),
+where ‖·‖ is the entrywise 1-norm on Rm×p×p and we(g) ∈ {0, 1} is an indicator variable that152
+equals 1 if the active-set change at event e alters the capacity bound or activity status of any153
+reaction catalyzed by gene g (max over its reactions, via the standard Gene–Protein–Reaction154
+logical associations).155
+Remark 2.4 (κµ integrates along a one-dimensional path). Because κµ integrates discrete bound-156
+ary shocks along a one-dimensional trajectory, it operates in the regime where total variation157
+and measure mass are automatically consistent (see Appendix A); in computational simulations158
+across multiple grid resolutions, the total calculated value of κµ remains numerically stable (mea-159
+sured mass 288.77, within machine precision across 4×/8× trajectory refinement), making it a160
+robust, parameter-free metric — and its resolution independence is exactly the L1-reconstruction161
+regime of Theorem A.1(iv). Its per-reaction masses are the components of the flux-layer crease162
+measure whose objective contraction is D2Φ (Theorem 2.11): the metric is the primal layer of163
+the canonical object.164
+Remark 2.5 (Definition, tie-breaking, and layer assignment). For the empirical claims of this165
+manuscript, the specification of κµ is fixed as follows. (i) The carrier is the flux-layer signed166
+crease measure D2v∗ (Definition 2.1 applied to u = v∗) of the three-stage lexicographic optimal167
+flux (§6); the lexicographic tie-break (biomass, then ℓ1 flux, then seeded deterministic weights)168
+is part of the metric’s definition, not an implementation detail — the flux layer is selection-169
+dependent by construction, and the tie-break is declared rather than eliminated. (ii) The per-170
+reaction mass is the unsigned total variation 1 T ∑ e ‖Ae‖1 along the parameter trajectory. (iii) The171
+4
+value layer D2Φ enters only as a derived diagnostic (Theorem 2.11: D2Φ = ∑ r cr D2v∗ r ), never172
+as the predictor: no claim of this manuscript attributes transcriptional response to Alexandrov173
+curvature of the value function. (iv) The layer correlated with transcriptomics is the codimension-174
+one Hessian/crease layer of the flux map — not the Monge–Ampère atom layer (Proposition 2.13),175
+which requires concavity and serves as the dual-face diagnostic. Robustness to the declared176
+selection is measured, not assumed: the within-layer rank agreement ρ(κµ,κlex V ) = 0.99998 (§4.3),177
+the trajectory substitutions of §4.6 reproduce the association under the same declared selection178
+on two further paths, and §4.7 holds the association stable (r ∈ [+0.386, +0.396], partial constant179
+to three decimals) under four alternative stage-3 selection rules while the value layer stays exactly180
+invariant.181
+2.3 The value-function layer (Alexandrov)182
+Parametric linear programming also produces a scalar object of independent interest: the optimal183
+value Φ(θ), which in the metabolic setting reflects the organism’s maximum achievable growth184
+rate. A central question is whether metabolic sensitivity should be measured through changes185
+in overall growth rate (the objective value function Φ(θ) = max c⊤v) or through changes in the186
+internal fluxes (v∗(θ)). The value function is canonical — it does not depend on which optimal187
+flux the solver returns — and classical convex analysis attaches to it a curvature measure of its188
+own. This subsection develops the value layer, and the coupling identity of the next subsection189
+answers the question.190
+Proposition 2.6 (Properties of the value-function layer). Let the capacity bounds ℓ(θ) and u(θ)191
+depend aﬀinely on θ, with the LP feasible and bounded, and let Φ(θ) = max{c⊤v : Sv = 0, ℓ(θ) ≤192
+v ≤ u(θ)}. The optimal value function Φ(θ) is concave, continuous, and piecewise aﬀine (pointwise193
+infimum of aﬀine dual objectives over a θ-independent dual feasible set). By Alexandrov’s theorem194
+[1], its negative −Φ(θ) carries a symmetric, positive semidefinite matrix-valued Hessian measure195
+D2(−Φ). This value-layer curvature depends solely on the network bounds and stoichiometry,196
+and is completely invariant to how ties are broken between alternative optimal flux solutions.197
+Concavity fails in general under OR (isoenzyme) GPR rules for simultaneous multi-gene capacity198
+vectors; single-gene axes, exchange-bound families, and AND-only subnetworks retain it. For199
+OR-containing rules the value function remains continuous piecewise aﬀine and carries the signed200
+crease measure of Proposition 2.12; only the Monge–Ampère layer requires the concave class.201
+The value function Φ(θ) represents the organism’s maximum fitness envelope, and its chamber202
+boundaries correspond to the sector divisions seen in classical phenotype phase planes [7, 13].203
+However, as we establish below, looking only at the value function creates a profound blind spot.204
+Proposition 2.7 (Two-layer structure of D2(−Φ)). Let f be convex piecewise aﬀine. (i) The205
+singular part of D2f is supported on the codimension-one facets, with density (g+ − g−) ⊗ n =206
+[∂nf ] n ⊗ n per unit facet measure; it has no atoms: the mass in an ε-neighborhood of a207
+codimension-two vertex is O(ε) (measured log–log slope 1.000). (ii) The Monge–Ampère mea-208
+sure det D2f is atomic at codimension-two vertices, each atom equal to the volume of the normal209
+fan | conv{∇f (τ ) : τ ∋ vertex}| (measured: constant 0.5 under ε-shrinking).210
+Proposition 2.8 (Dual optimal face identity). At a codimension-two vertex θv of a parametric-211
+LP value function, the Monge–Ampère atom of −Φ equals the area of the normal fan, and the fan212
+is the image of the LP dual optimal face under θ ↦→ U ⊤y:213
+det D2(−Φ)({θv}) = ⏐⏐conv{∇Ci} ⏐⏐ = ⏐⏐{U ⊤y : (λ,y) optimal dual} ⏐⏐.
+Machine-verified on a two-parameter max-flow LP (the phenotype phase plane in miniature):214
+vertex refined to machine precision by exact triple-tie solve, Φ(θv) matching the LP value to215
+10−15, fan area 0.235 vs dual-face enumeration area 0.235000068 (16 direction LPs over the dual216
+optimal face).217
+5
+Remark 2.9 (Layer separation and PhPP positioning). The phenotype phase planes of Edwards–218
+Ibarra–Palsson [7, 13] are the chamber complex of Φ; their sector corners are the atoms of the219
+Monge–Ampère layer. The empirical κµ of Definition 2.3 is a functional of the flux-map measure220
+D2v (Definition 2.1), which is tie-break-sensitive: under two lexicographic tie-breaks the value221
+layer of a controlled follower-variable LP is invariant, while the flux layer’s second-difference mass222
+moves by ten orders of magnitude (§3.1). The controlled relation between the value layer and the223
+flux layer is a theorem (Theorem 2.11 and Corollary 2.16); the association results of §4 stand on224
+the flux layer alone, which is where the evidence (§4.3, §4.5) actually lives.225
+2.4 The value–flux coupling226
+The two layers are not independent: because the value function is the inner product of the227
+objective vector and the optimal flux vector, their curvature measures are directly coupled. The228
+next results record the exact relation — the value measure is the objective’s contraction of the229
+flux measure, and the flux-layer mass that the value layer cannot see is precisely the degenerate230
+rerouting inside optimal faces.231
+Lemma 2.10 (Lex-selection regularity). Let ℓ,u be continuous piecewise aﬀine and let v∗(θ) be232
+the three-stage lexicographic optimal flux (§6). Then v∗ is well defined, continuous, and piecewise233
+aﬀine; its graph over each GPR cell is a finite polyhedral complex in (v,θ)-space (each lexicographic234
+stage adjoins the graph of a piecewise-aﬀine value function, which is polyhedral, and an injective235
+polyhedral projection is piecewise aﬀine). Measured: path segment residuals ≤ 8 × 10−14 (§3.1);236
+Φ piecewise aﬀine at 4.2 × 10−13 (§3.7).237
+Theorem 2.11 (The value–flux coupling identity and visibility dichotomy). Because Φ(θ) =238
+c⊤v∗(θ) holds everywhere, the distributional second derivatives satisfy, as symmetric matrix-valued239
+signed Radon measures on the parameter domain,240
+D2Φ = ∑
+r
+cr D2v∗ r .
+Along any piecewise-aﬀine trajectory θ(t), the directional slope jump of the objective value ∆Φ′(tk)241
+and the flux slope jumps ∆v′(tk) at every crease time tk satisfy ∆Φ′(tk) = c⊤∆v′(tk), with242
+|∆Φ′(tk)| ≤ ‖c‖∞ ‖∆v′(tk)‖1. This induces an exact structural dichotomy:243
+(i) (Visibility dichotomy.) An event with unique optima on both sides is a transversal244
+optimal-vertex switch and is necessarily objective-moving (∆Φ′ ⁄= 0); objective-invisible events245
+(c⊤∆v′ = 0, ∆v′ ⁄= 0) are exactly the degenerate reroutings inside ≥ 1-dimensional optimal246
+faces (mask-type events) — metabolic pathway substitutions that sustain identical growth247
+rates. The tie-break sensitivity of the flux layer is concentrated in the invisible events; the248
+c-contraction is tie-break-free because it annihilates the degenerate layer.249
+(ii) (Sparse-objective annihilation.) In standard FBA the objective vector selects only the250
+biomass reaction (c = γebio), and the coupling identity simplifies to D2Φ = γD2v∗ bio: the251
+value layer is the crease measure of the single biomass component, and per-gene attribution252
+from the value layer is structurally impossible.253
+In words: an optimal switch is visible to the value layer only when it moves growth; the objective-254
+invisible events are zero-cost pathway substitutions — reroutings among flux patterns of equal255
+growth — carrying large flux changes at unchanged value. Machine-verified: identity error 0.0 at256
+all 12 events and all 4 clusters of the iML1515 cut (Φ = c⊤v∗ to 10−9; Fig. 2); 11 of 12 events257
+objective-invisible, with flux ℓ1 slope jumps up to 1.6 × 104 against |c⊤∆v′| ≤ 1.51 × 10−7; 150258
+random dense-objective LPs to 1.1 × 10−13 (5 events, all objective-moving — the dichotomy); the259
+degenerate follower family 60/60 with invisible kinks at identity error 2.0×10−13; two-dimensional260
+mixed second differences at crease-straddling boxes to 6.4 × 10−16.261
+6
+Proposition 2.12 (Semiconvexity collapse; signed layer for mixed GPRs). A continuous piecewise-262
+aﬀine function is semiconvex (resp. semiconcave) iff it is convex (resp. concave) — semiconvexity263
+is not an available weakening for LP value functions (measured: the required constant blows up264
+like 1/(2h); λ · hmax = 0.500 numerically across λ = 1 ... 106, the analytic law hmax = 1/(2λ)265
+— equivalently λhmax = 1/2 — holding at every scale, with the numerical grid flooring above266
+λ ≈ 107). Nevertheless every continuous piecewise-aﬀine Φ, for any GPR structure, carries a267
+finite signed symmetric Radon Hessian measure on its crease skeleton with per-crease sign flags:268
+for the OR-plus-cap value function min(max(θ1,θ2),K), the diagonal crease density is positive269
+semidefinite (eigenvalues {0,
+√
+2}) and the cap crease negative semidefinite ({−1, 0}). Concavity270
+is required only by the Monge–Ampère layer and the dual-face identity; the signed Hessian layer271
+applies to all genes. Under multiplicative activity scaling with ℓ ≤ 0 ≤ u, Φ = Ψ(a(θ)) with272
+Ψ concave nondecreasing: AND-only (min-tree) GPRs retain concavity, top-level OR nodes can273
+break it, and disaggregating isozymes into separate reactions restores aﬀine bounds while replac-274
+ing max-semantics by sum-semantics (capacity 1 vs 2 at full expression) — a different biological275
+model, not a regularization.276
+Proposition 2.13 (Monge–Ampère atoms are determinants, not products). For convex piecewise-277
+aﬀine f on R2 at a generic vertex with incident gradients n1,n2,n3 and codimension-one gradient278
+jumps ji: the atom equals 1 2 | det(j1,j2)| = | conv{ni}| = 1 2 |j1||j2| sin ∠; the product |j1||j2| over-279
+estimates by 2/ sin ∠ ≥ 2, with equality iff the jumps are orthogonal (measured on 400 random280
+max-of-aﬀine vertices: determinant = fan area to 8.9 × 10−16; product/atom median 3.296, mini-281
+mum exactly 2.000 (the orthogonal edge case; 2.000031 over random vertices); the 2/ sin ∠ law to282
+2.5 × 10−12; in p dimensions, atom = (1/p!)| det(j1,...,jp)| for simplex fans).283
+Remark 2.14 (Sign and normalization conventions). Definition 2.1 applied to u = −Φ is the284
+signed crease measure of the value function: per facet F , the density AF = [∇(−Φ)]F ⊗ nF |F |, a285
+symmetric matrix whose eigenvalue signs flag the crease’s convexity/concavity (Proposition 2.12).286
+This is the explicit extension of Alexandrov’s setting to arbitrary GPR structure: within the287
+concave class −Φ is convex, every AF ≽ 0, and the measure coincides with the Alexandrov288
+Hessian measure; outside it, the same definition produces the signed layer. All masses in this289
+manuscript are unsigned total variations (entrywise 1-norm for matrix atoms, trajectory sums for290
+κµ); Monge–Ampère atoms are unsigned 1 2 | det(j1,j2)| equal to the normal-fan volume, normalized291
+to (1/p!)| det(j1,...,jp)| for simplex fans in dimension p (Proposition 2.13). Signed determinants292
+appear only in the concave class, where they are nonnegative.293
+Remark 2.15 (The exact value–flux relation). Theorem 2.11 is the exact form of the value–flux294
+layer relation: the empirical κµ is the per-reaction total variation of the flux-layer crease measure295
+whose objective contraction is D2Φ — the metric is the primal layer of the canonical object,296
+justified by identity rather than by rank agreement.297
+2.5 A worked example298
+Every object of this section can be built by hand on a network small enough to check line by line.299
+Take one internal metabolite pool, an import reaction v0 whose upper bound is the parameter θ300
+(the external substrate supply), and two pathways out of the pool: a high-yield pathway v1 limited301
+by an enzyme capacity c, and a low-yield pathway v2 limited by a capacity d. The stoichiometric302
+balance is v0 = v1 + v2, and growth is Φ = av1 + bv2 with a>b: the first pathway converts each303
+unit of substrate to more biomass than the second. We sweep θ upward — a progressive nutrient304
+repletion — and watch the optimal flux map v∗(θ) and the value function Φ(θ).305
+Because the high-yield pathway is worth more per unit, the optimum fills v1 first, and the306
+parameter axis splits into three chambers:307
+7
+phase v0 v1 v2 binding constraints
+I: θ ≤ c θ θ 0 import bound
+II: c<θ ≤ c + d θ c θ − c import, v1 capacity
+III: θ>c + d c + d c d both capacities
+308
+The fluxes are continuous in θ everywhere; their slopes are not. At θ = c the capacity of the309
+high-yield pathway binds and the network crosses its first wall: v1 flattens (slope 1 → 0) while v2310
+opens (0 → 1) to carry the overflow. At θ = c + d the import bound stops binding — the network311
+is saturated downstream — and v0 flattens. These are exactly the codimension-one boundary312
+crossings of Definition 2.1: the atomic measure of v1 carries a point mass −δc, that of v2 carries313
+δc − δc+d, and that of v0 carries −δc+d. The curvature is not spread over the sweep; it sits at the314
+two walls, as point masses with exactly computable weights.315
+The value function is Φ(θ) = aθ, then ac + b(θ − c), then the constant ac + bd; its measure316
+is D2Φ = (b − a) δc − bδc+d. The coupling identity of Theorem 2.11 checks by arithmetic: at317
+the first wall, a ∆v′ 1 + b ∆v′ 2 = a(−1) + b(+1) = b − a; at the second, a (0) + b (−1) = −b, the318
+import reaction having objective coeﬀicient zero. The objective value sees each wall exactly as319
+the weighted sum of the flux-layer jumps — the contraction made visible, on a network small320
+enough to check by hand.321
+The gene metric is equally explicit. If gene g1 catalyzes v1 and gene g2 catalyzes v2, integrating322
+along the sweep gives κµ(g1) = 1 and κµ(g2) = 2 (up to the common 1/T normalization of323
+Definition 2.3). The low-yield pathway is crossed by both walls — it opens at the first and closes324
+at the second — so it carries twice the rerouting burden of the high-yield pathway. The bypass,325
+not the main road, is where the geometry accumulates.326
+One further substitution sharpens the story. Set a = b: the two pathways now yield identical327
+growth, and the first wall becomes objective-invisible. Every split v1 + v2 = v0 with v1 ≤ c attains328
+the same Φ, the optimal face is a segment, and Φ(θ) = a min(θ,c + d) has no kink at θ = c at329
+all — the contraction a(−1) + a(+1) = 0 annihilates exactly this wall, while the flux layer must330
+still choose a vertex. Which vertex it chooses is the declared tie-break: a stage-3 rule preferring331
+v1 keeps the kink in v1 at θ = c; a rule preferring v2 moves the flux-layer kink to θ = d. The332
+wall structure — where the degeneracy lives — is selection-free; the assignment of the kink to333
+a reaction at a degenerate face is not. This is, in miniature, why the lexicographic tie-break is334
+declared as part of the metric (Remark 2.5), why the value layer is the canonical tie-break-free335
+carrier (Proposition 2.6), and why the genome-scale rank stability under alternative selections336
+(§4.7) is a measured property of the network rather than a triviality. Machine verification of337
+every number above — phase formulas, slope jumps, the coupling identity, the κµ values, and338
+both tie-break variants, by LP re-solves at wall-straddling parameter values — is deposited with339
+the artifacts.340
+2.6 Value events and flux events341
+Before turning to computation, we record one structural consequence of the coupling identity,342
+because it organizes how the empirical results of Section 4 should be read: the two layers see343
+different events. Growth sees only the events that change the objective; the flux layer sees every344
+rerouting, including the zero-cost substitutions that dominate nutrient transitions. The metric345
+of Definition 2.3 lives on the second, larger family.346
+Corollary 2.16 (Decoupling; resolves the value–flux layer relation). Theorem 2.11 resolves the347
+layer relation exactly: value events are a subset of flux events, never the converse, and the flux348
+events invisible to the value layer are the degenerate reroutings (mask-type events — rerouting349
+without growth loss, the Kochanowski pattern [15]). On the iML1515 cut: 12 flux events vs 1350
+value atom, 11 objective-invisible; on the reference trajectory (§4.5) the value layer carries no351
+network events at all. The association of κµ with transcriptional response is therefore a flux-layer352
+property by structural necessity, not merely by empirical choice.353
+8
+Fig. 1 Active-set curvature verification (iML1515). Second-order response D2 (log scale) along
+the glucose and oxygen sweeps with the operational active-set event markers: the D2 mass concen-
+trates on the event points; off-event D2 sits at the 10−11 noise floor. The engine is the three-stage
+lexicographic pFBA solver of §6; all sweeps are cold-started and deterministic.
+3 Computational validation354
+We validated this active-set curvature framework across genome-scale reconstructions of E. coli355
+(iML1515 [17] and iJO1366 [19]). The geometric claims of Section 2 and Appendix A are oper-356
+ational rather than merely formal: they refer to the active set of a solved linear program and357
+can therefore be tested directly on genome-scale models. Each subsection below reports one such358
+test.359
+3.1 Active-set curvature verification360
+To verify that second-order responses concentrate at active-set boundaries, we executed thirteen361
+high-resolution parameter sweeps on the genome-scale E. coli model iML1515 (Fig. 1): two362
+environmental nutrient sweeps (progressive glucose uptake decline and oxygen limitation); ten363
+enzymatic capacity titrations of key metabolic genes (pgi, zwf, tktA, pfkA, eno, gltA, aceA,364
+ppc, gnd, rpe); and one negative control sweep, titrating aceA (isocitrate lyase) under glucose-365
+excess conditions where the glyoxylate shunt is inactive — with an iJO1366 glucose replication,366
+all solved by the three-stage lexicographic pFBA engine (deterministic optimum; fixed seeded367
+tie-break weights resolving the vertex degeneracy of plain pFBA). Across all eleven sweeps that368
+crossed active-set boundaries, 93.4–100.0% of the total second-order response mass concentrated369
+precisely at active-set transitions — ten of the eleven at mass exactly 1.000000 (AUC 0.83–1.00;370
+Mann–Whitney p ≤ 2 × 10−3, with seven of eleven crossing sweeps at p ≤ 10−4; mass 0.934–1.0).371
+Between events, the paths are piecewise aﬀine to solver precision (event-free segment residuals372
+≤ 1.2 × 10−10, with 8 × 10−14 on the glucose sweep; one 19-point segment of the eno sweep carries373
+4.1 × 10−3 — a sub-threshold kink invisible to the operational event proxy, which is also why374
+that sweep’s event mass is 0.934 rather than 1.0). The negative control confirmed specificity: the375
+unused-pathway knockdown produced zero boundary crossings and zero curvature mass, and the376
+single-critical-region sweep sits at the noise level D2 ∼ 10−11.377
+3.2 The chemical coordinates of the walls378
+Where, chemically, does the curvature mass sit? The eleven boundary-crossing sweeps of §3.1379
+answer directly: each sweep’s per-reaction curvature masses, normalized by that sweep’s own380
+total, aggregate to a per-reaction distribution over the network, and the distribution is strik-381
+ingly concentrated. Fifty reactions — 1.8% of the network — carry 85.9% of all curvature mass,382
+9
+Fig. 2 Machine verification of the value–flux crease coupling (Theorem 2.11). The controlled
+follower-variable LPs: the value function Φ stays aﬀine and identical under two lexicographic
+tie-breaks while the follower’s second-difference mass flips; the coupling identity ∆Φ′ = c⊤∆v′
+holds to 0.0 on the toys, 1.1 × 10−13 on 150 random dense-objective LPs, and 2.0 × 10−13 on the
+60/60 degenerate follower family; on the iML1515 cut the identity error is 0.0 at all 12 events
+and all 4 clusters.
+and twenty-three of the twenty-five heaviest reactions participate in every one of the eleven383
+sweeps. The heaviest are the enzymes of central carbon metabolism: glucose-6-phosphate iso-384
+merase (3.7% of all mass), ATP synthase (3.5%), phosphofructokinase and fructose-bisphosphate385
+aldolase (3.3% each), and the pentose-phosphate entry block (glucose-6-phosphate dehydrogenase,386
+6-phosphogluconolactonase, phosphogluconate dehydrogenase; 3.2% each).387
+Rolling the per-reaction mass up to the metabolites those reactions share gives the wall coor-388
+dinates of Table 1: the forks of central carbon. The hexose-phosphate pool, the triose-phosphate389
+pool, the PEP/pyruvate energy fork, the anaplerotic TCA forks, and coenzyme A are the heaviest390
+coordinates; together the top twenty branch metabolites carry 59.7% of the total mass. Includ-391
+ing the energy and redox currency layer (ATP, NAD(P)(H), ubiquinone, protons) brings branch-392
+and currency-adjacent reactions to 98.6% of the mass. The geometry of rerouting lives, almost393
+entirely, at the chemical coupling layer — exactly where one metabolite feeds several enzymes.394
+Two honesty notes bound the claim. First, the reaction-level enrichment is a concentration395
+effect, not a distributional shift: 46.3% of reactions are branch-adjacent and carry 60.9% of the396
+mass (permutation p = 0.017; under a tighter branch-degree threshold, 28.1% of reactions carry397
+50.6%, p = 0.002), while the rank AUC is ∼ 0.5 — branch degree alone does not predict a398
+reaction’s mass. The strong statement is the concentration one: the mass that exists attaches to399
+branch chemistry, and a handful of forks carry most of it. Second, of the fifty heaviest reactions,400
+56% are branch-adjacent against the 46.3% baseline: the concentration is on central branch-point401
+chemistry, not on branching as such.402
+The table converts the discrete measure into a wet-lab observable: targeted metabolomics403
+of roughly twenty pools during a nutrient transition is a direct experimental readout of the404
+theory’s central object. The prediction is developed in §5.5, where the same pools reappear as405
+the candidate substrate of metabolic memory.406
+3.3 A conserved interior architecture407
+A natural expectation is that the walls sit at the network’s boundary with its environment — at408
+the exchange and transport reactions, where nutrients enter and leave. The sweeps say otherwise.409
+Exchange reactions are 12.4% of the network but carry 3.9% of the curvature mass, and 92.6%410
+of them stay flat across every sweep; transport reactions are 32.7% and carry 20.7% (90.4% flat);411
+internal reactions are 54.9% of the network and carry 75.4% of the mass (74.3% flat; permutation412
+p = 0.0012). The interface with the environment is flat; the walls sit on internal chemistry.413
+The split is stable across sweep families — nutrient sweeps place 74.1% of the mass on internal414
+10
+Table 1 Wall coordinates: the ten branch metabolites carrying the most curvature mass over
+the eleven boundary-crossing M1 sweeps (each sweep normalized by its own total mass; each
+reaction’s mass split over the branch metabolites it connects). The full top-twenty list carries
+59.7% of all curvature mass. Degree is the number of reactions the metabolite participates in.
+metabolite role degree mass share
+fructose-6-phosphate carbon branch point 18 8.1%
+glyceraldehyde-3-phosphate carbon branch point 15 6.9%
+glucose-6-phosphate carbon branch point 14 5.5%
+dihydroxyacetone phosphate carbon branch point 16 4.9%
+phosphoenolpyruvate carbon branch point 34 4.5%
+2-oxoglutarate nitrogen branch point 30 3.6%
+pyruvate carbon branch point 72 3.6%
+coenzyme A acyl-transfer hub 80 3.6%
+oxaloacetate carbon branch point 13 2.1%
+succinate carbon branch point 28 2.1%
+reactions, enzyme-knockdown sweeps 75.7% — so it is not an artifact of perturbing uptake bounds415
+rather than internal capacities.416
+The subsystem rollup names the walls: glycolysis and gluconeogenesis (23.4% of all curvature417
+mass), the pentose phosphate pathway (19.7%), the citric acid cycle (13.9%), oxidative phospho-418
+rylation (11.6%), and anaplerosis (4.7%) — 73.3% of the mass in five central subsystems, with419
+branch-point chemistry carrying 74.4% of the internal mass. The iJO1366 glucose sweep com-420
+pletes the picture from the other side: its total second-difference mass is 6.5 × 10−9 across all421
+2,583 reactions — an entire trajectory traversing a single chamber, every kink an anchor corner422
+of the trajectory design — while its active-reaction support moves between 421 and 440 reactions,423
+bracketing the endpoint census of 438 (§4.1).424
+The architectural reading inverts the interface picture. The walls of the flux geometry sit at the425
+conserved, internal, branch-point chemistry of central carbon metabolism; the exchange interface426
+is flat. The species-specific layer is then not the wall chemistry — the forks of central carbon427
+are shared across biology — but its regulon curation (§4.4): which regulators price crossings of428
+the same walls. This offers a mechanism for a familiar observation, the deep conservation of429
+central branch chemistry alongside the divergence of its transcriptional wiring: the chemistry430
+is where the geometry has to be; the regulation is how each species prices crossings of it. A431
+cross-species prediction follows, partially checkable with the machinery already deposited: the432
+branch-metabolite concentration of curvature mass should be conserved across reconstructions,433
+while the regulon membership of the same wall-adjacent genes diverges.434
+3.4 Double-knockout epistasis and path dependence435
+Epistasis — the interaction between two knockouts beyond the sum of their individual effects436
+— provides a combinatorial test of the active-set reading: if the measure is a genuine geometry,437
+pairs of perturbations should interact through it. We next analyzed whether active-set geometry438
+explains genetic interactions across 1,516 single-gene knockouts and 2,779 double-knockout pairs439
+(five panels). We measured epistatic curvature as εij = κij − κi − κj :440
+• Synthetic lethality: all 40 synthetic-lethal gene pairs (such as tktA/tktB, acnA/acnB, and441
+metE/metH) corresponded to redundant isoenzyme pairs exhibiting pure emergence epista-442
+sis.443
+• Footprint overlap: across all viable double-knockout pairs, the magnitude of genetic interac-444
+tion |εij | correlated strongly with the overlap (Jaccard index) of their individual active-set445
+footprints (Spearman ρS = 0.865, Jsupport = 0.800).446
+11
+• Phenotypic memory: when sequential gene knockouts were introduced dynamically using447
+regulatory minimization of metabolic adjustment (L1-MOMA [24]), sequential paths did448
+not commute in 25% of active pairs; and when the network was subjected to closed cyclic449
+perturbations (A → AB → B → wild-type), 66% of pairs failed to return to their initial450
+flux state, retaining persistent metabolic memory (median path holonomy ∼ 110).451
+3.5 Construction order as a design variable452
+The path dependence above has a practical reading. If the same final genotype can be reached453
+by different orders of introduction, and the orders do not commute, then which order to choose454
+is a design decision — in strain construction, in directed evolution, in any protocol that builds a455
+genotype in stages. The double-mutant panels quantify it. Among non-synthetic-lethal pairs, the456
+90th-percentile endpoint separation between the two construction orders is 101.3 in ℓ1 flux units,457
+against a wild-type total flux magnitude of 770: the same final genotype can sit roughly 13% of458
+total flux magnitude away from the other order’s state.459
+Is the better order predictable in advance? Yes — from a quantity the singles panel already460
+computes. For each of the 66 non-degenerate closed loops, let P be the normalized difference in461
+single-knockout curvature between the two genes (which knockout crosses more wall mass), and462
+A the normalized asymmetry in terminal drift between the two excursion orders. They track each463
+other: Spearman ρ = 0.442 (p = 2.0 × 10−4), with sign agreement in 59 of 66 pairs (binomial464
+p = 2.4 × 10−11). The gene whose knockout crosses more wall mass sets the loop’s irreversibility465
+when it leads the excursion. The planning rule is one line: schedule deep wall-crossers last to466
+minimize terminal drift — the right choice when intermediate states must remain recoverable —467
+or first to lock the endpoint away from the initial state, when a production phenotype should468
+persist.469
+An honest null sharpens what the rule is not. Order asymmetry is not predicted by active-470
+set footprint overlap (ρ = 0.07, p = 0.38, against the same Jaccard index that tracks epistasis471
+magnitude at ρS = 0.865): epistasis alignment and order ranking are governed by different472
+geometric quantities — overlap versus mass — and the machinery for either is a single LP per473
+candidate gene, already a byproduct of the singles panel.474
+3.6 Regime dial475
+The discrete and smooth regimes of Appendix A can be separated empirically by setting the476
+loop size ε against the smoothing scale σ and dialing one against the other — a regime dial.477
+The smoothing identity D2(v ∗ ϕσ) = (D2v) ∗ ϕσ holds to kernel self-test error 1.2 × 10−6; the478
+measured crossover ε∗/σ ∈ [2.45, 4.11] (median 3.1) separates the O(ε2) smooth regime from the479
+O(ε) discrete regime. The scaling slope is 1.00 on the interacting stratum, and the regime-dial480
+census resolves the thin-wedge sliver structure (net measure jump 8.9 vs. nominal ±1884.6).481
+3.7 The value function as canonical carrier482
+The tie-break-freeness of the value layer (Proposition 2.6) is directly testable: solve the same483
+parametric problem under two different tie-break conventions and compare layers. Φ = c⊤ biov∗ is484
+single-valued with no tie-breaking; it is piecewise aﬀine at 4.2 × 10−13 on the flux-event partition,485
+carries one real atom ∆Φ′ = −0.006439 at t = 0.0358286, and decouples from the flux-jump486
+hierarchy (value/flux mass ratio 1.7 × 10−6). Finite-difference shadow prices match Danskin487
+envelope marginals to 6–7 digits. A controlled follower-variable LP reproduces the same structure:488
+the value function stays aﬀine and identical under two lexicographic tie-breaks while the follower’s489
+second-difference mass flips 0.0100 ↔ 10−13 — the value layer is canonical (Proposition 2.6), the490
+flux-strain layer is not (Corollary 2.16). The coupling identity of Theorem 2.11 is machine-verified491
+on this same cut: ∆Φ′ = c⊤∆v′ with error 0.0 at all 12 events and all 4 clusters, Φ = c⊤v∗ to 10−9,492
+12
+and the 11 invisible events carry flux ℓ1 slope jumps up to 1.6 × 104 against |c⊤∆v′| ≤ 1.51 × 10−7493
+— the decoupling is the objective contraction, not a loss of network information.494
+4 Empirical association and protein-layer buffering495
+This section takes the metric to data. Which genes does the network itself flag as rerouting-496
+sensitive, and do those genes respond when the environment actually tightens? The answer497
+comes in layers: first a robust transcriptional association, then an explicit negative result at the498
+protein layer, and finally robustness checks across trajectories, tie-break conventions, and panels.499
+4.1 The gene panel and GPR classes500
+Reaction-based sampling on the reference physiology (glucose 5.0 → 1.0, oxygen 22 → 5; iJO1366)501
+leaves 438 of 2,583 reactions active (17.0%) and 435 genes with at least one active reaction. The502
+GPR complexity classes over the active reactions — single-gene 254, isozyme-OR 96, complex-503
+AND 36, mixed 18, no-GPR 34 — are exactly the classes that drive the concavity analysis of504
+Proposition 2.12. Four verification checks were applied to the panel construction. (i) GPR505
+mapping: taken from cobra’s authoritative reaction.genes, spot-checked against the raw rule506
+strings on four reactions spanning all complexity classes, with set-equality of gene tokens and a507
+bidirectional gene–reaction symmetry check on 50 sampled genes (0 failures over 120 gene–reaction508
+pairs). (ii) Definition consistency: the fresh re-derivation reproduces the deposited values exactly509
+(per-gene maxima, the biomass-deficit maximum, and the unmasked/masked panel correlations510
+to four decimals). (iii) Distinctness: the panel shares exactly one b-number with the κV panel511
+(b2097). (iv) Non-zero variation: every panel gene has κV variation > 0 over T1–T8 (435/435).512
+For completeness, the geometric metric κV is weak at the panel level (r from −0.063 unmasked to513
++0.084 masked); the measure-theoretic κµ (§4.3) is the recalibrated predictor on the same panel.514
+4.2 Multi-condition support515
+Nine FBA conditions were probed (baseline carbon decline; galactose, trehalose, glycerol-3-P,516
+and proline-N carbon sources; anaerobic-nitrate, oxidative, and osmotic designs): active-reaction517
+support is 438–454 per condition, with union 537 (20.8%), and genes with nonzero κV expand518
+435 → 525 across conditions. The endogeneity check is clean (feed caps non-binding except the519
+designed glycerol-3-P limitation; imposed-burden magnitudes flagged as not interpretable). The520
+rerouting metric is thus well posed across carbon sources and stress designs: its support expands521
+with condition diversity rather than migrating — the measure sees more of the network as the522
+environment demands more of it.523
+4.3 Transcriptional response under carbon depletion524
+To test whether active-set curvature predicts real biological adaptation, we modeled E. coli adapt-525
+ing to carbon starvation on the deterministic lexicographic trajectory (the reference physiology,526
+iJO1366), comparing κµ (Definition 2.3) against log-fold carbon-depletion response (M3D [9],527
+n = 424 genes; Fig. 3). The active-set sensitivity metric κµ showed a strong, highly significant528
+positive correlation with transcriptional induction: Pearson r = +0.395 (p = 2.6 × 10−17), Spear-529
+man ρS = +0.414 (full panel, zeros included). One confound deserves a direct look: because530
+highly expressed metabolic enzymes often show larger absolute dynamic ranges, the raw asso-531
+ciation could partly reflect baseline expression rather than rerouting; we therefore evaluated a532
+partial correlation controlling for baseline log-phase expression. The association remained highly533
+significant: residualizing the M3D reference level leaves the association intact (partial r = +0.269,534
+p = 1.8×10−8), and genes in the extreme deciles separate cleanly (top versus bottom response 1.92535
+vs 0.89 — more than double; MWU 1.3×10−7). The baseline reproduces to the digit (r = +0.3739,536
+n = 433), and the two metrics agree to five decimals, ρ(κµ,κlex V ) = 0.99998: both metrics sample537
+13
+Table 2 Regulon enrichment of the top-κµ quartile (110 of the 424 nonzero-κµ panel genes) against
+PRECISE regulatory annotations, panel background, Fisher exact tests with Benjamini–Hochberg
+correction across the 31 testable regulons; eleven survive q < 0.10 (all shown). The enriched sets
+are the global carbon, energy, and stress regulons.
+regulon top / panel fold p q (BH)
+crp 56 / 89 2.43 2.8 × 10−17 8.6 × 10−16
+cra 39 / 52 2.89 1.8 × 10−15 2.8 × 10−14
+fur 24 / 27 3.43 1.6 × 10−12 1.5 × 10−11
+fnr 46 / 77 2.30 2.0 × 10−12 1.5 × 10−11
+rpoS 26 / 33 3.04 4.4 × 10−11 2.7 × 10−10
+fis 22 / 31 2.74 5.6 × 10−8 2.9 × 10−7
+arcA 41 / 89 1.78 2.6 × 10−6 1.1 × 10−5
+narL 14 / 20 2.70 2.9 × 10−5 1.1 × 10−4
+ihf 21 / 38 2.13 5.1 × 10−5 1.8 × 10−4
+rpoD 86 / 274 1.21 3.1 × 10−4 9.7 × 10−4
+nagC 6 / 8 2.89 4.8 × 10−3 1.3 × 10−2
+the same flux-event structure along the same lexicographic trajectory, so the association is an538
+event-structure property of the flux layer — not a metric artifact and not a value-function shadow.539
+A cross-platform replication with the declared metric completes the picture. The carbon-switch540
+arms replicate on the same platform (M3D microarray: glycerol +0.195, acetate +0.166, proline541
++0.175, switch-MAX +0.206; n = 424 genes, all p < 6 × 10−4) but dissociate across platforms542
+— the PRECISE RNA-seq carbon-switch statistic (ten WT non-glucose carbon conditions) gives543
+r = −0.044 (partial −0.088, NS), with individual conditions weakly positive (glycerol +0.126,544
+acetate +0.130, fructose +0.099) except galactose (−0.088). The association is thus specific to545
+the carbon-exhaustion class and the platform-matched design; the cross-platform dissociation is546
+reported as a negative result.547
+4.4 Anatomy of one switch548
+The association of §4.3 is statistical; this subsection opens it up and names its parts. The switch549
+is carbon depletion itself — the progressive glucose decline of the reference trajectory — and its550
+anatomy has three layers, each computable from the deposited artifacts.551
+Which chemistry reroutes. The curvature mass of the sweeps concentrates on the forks of552
+central carbon (§3.2), and the reactions carrying the largest mass are the enzymes of those553
+forks: glucose-6-phosphate isomerase, phosphofructokinase, fructose-bisphosphate aldolase, and554
+the pentose-phosphate entry block. The hexose-phosphate pool, the triose-phosphate pool, the555
+PEP/pyruvate fork, and the anaplerotic TCA forks are where the rerouting of carbon depletion556
+physically happens.557
+Which regulons the genes belong to. Partitioning the panel by κµ quartile and testing the top558
+quartile (110 of the 424 nonzero-κµ genes) for enrichment against the PRECISE transcriptional-559
+regulatory annotations [22], with the panel as background, gives a precise answer (Table 2): the560
+global carbon and energy regulons. CRP targets are enriched 2.4-fold, with 56 of the 89 CRP561
+panel targets in the top quartile (Benjamini–Hochberg q = 8.6 × 10−16); Cra, Fur, Fnr, RpoS,562
+Fis, ArcA, NarL, IHF, RpoD, and NagC follow; eleven regulons survive control at q < 0.10. The563
+enrichment is induction-specific. CRP’s activation targets carry high curvature (median κµ 0.64564
+against 0.02 for the rest of the panel; Mann–Whitney p = 0.0016), while its repression targets do565
+not (p = 0.43): induction prices the option set; repression does not track the geometry.566
+At operon granularity the pattern is stronger. Whole operons sit entirely in the top curvature567
+quartile: the NADH dehydrogenase operon nuoABCEFGHIJKLMN (13 of its 13 panel genes;568
+q = 4.3×10−7), the ATP synthase operon atpIBEFHAGDC (9 of 9), the succinate dehydrogenase569
+14
+operon sdhCDAB-sucABCD (8 of 8), cytochrome bo oxidase cyoABCDE (4 of 4), and manXYZ,570
+ptsHI-crr, and pdhR-aceEF-lpd (3 of 3 each). Within-operon curvature is near-uniform: the571
+mean within-operon |∆κµ| is 0.044, against 1.045 across operons (381 pairs; permutation p <572
+2 × 10−4). The control that makes this non-trivial is the GPR structure itself. Restricted to573
+intra-operon pairs catalyzing disjoint reactions — genuinely different enzymes, such as the sdh574
+gene products against the suc gene products — the gap remains 0.082 against 1.045 (205 pairs,575
+permutation p< 2 × 10−4), while pairs sharing a reaction (enzyme-complex subunits; 176 pairs)576
+are trivially identical. Co-transcribed units carry near-uniform curvature across their different577
+enzymes: the option set is priced in pre-packaged units. The co-expression modules that light up578
+in the iModulon annotations are the carbon and energy ones (DhaR/Mlc, Crp-2, ArcA-1, ArcA-2)579
+— the same sector again.580
+What growth sees of it. Nothing. On all three trajectories of §4.6, the growth-attributed581
+curvature is identically zero — 0 of the 433 panel genes has nonzero κc on any path — and582
+the value layer carries between 0.024% and 0.145% of the flux layer’s curvature mass. The583
+association of §4.3 is therefore carried entirely by growth-invisible wall mass. Transcriptional584
+induction during carbon depletion concentrates on the sector where selection on growth is silent:585
+the zero-cost pathway substitutions of Theorem 2.11(i), which is precisely the degeneracy’s design586
+space.587
+Put together, the anatomy closes a loop that Kochanowski et al. [15] opened from the other588
+side. They showed that the response to carbon limitation is coordinated largely at the metabolite589
+level, through Crp and local metabolite concentrations; here the regulon that governs the response590
+is the regulon whose operons carry the curvature, and its enzymes sit on the fork metabolites that591
+carry the walls. One chemical corollary follows, as a prediction: of the 237 regulators in the tran-592
+scriptional network, the sensing molecules of five are themselves metabolites of the reconstruction593
+(FMN, L-tryptophan, adenosylcobalamin, molybdopterin, spermidine); the metabolite-effectors594
+of the enriched regulons should prove to be wall-adjacent pools from Table 1.595
+Provenance and honesty. The enrichment shares the correlational design and the expression-596
+level confound structure of the parent association (§4.3); the activation/repression split partially597
+controls for direction of effect, but expression-matched per-gene controls are future work, and the598
+PRECISE RNA-seq arms replicate the association only weakly (§4.3), so the magnitude of the599
+enrichment is platform-dependent even where its sign is consistent.600
+4.5 The layer decision601
+Which layer carries the association? We answer this by running every value-layer attribution602
+arm under the declared protocol of §4.3 (iJO1366, the reference physiology, n = 424 genes).603
+The flux layer κµ gives r = +0.395, partial r = +0.269 (p = 1.8 × 10−8); the c-attribution604
+arm is supported on the biomass pseudo-reaction alone (0 of 433 genes; Theorem 2.11(ii)); the605
+shadow-price-jump arm gives 51 genes at r = +0.032 (partial −0.013, p = 0.93). The value606
+trajectory has zero chamber crossings: the path stays in one chamber of Φ throughout — Φ607
+is aﬀine along it, with dµ/dqglc = Y = 0.099544 (= |yglc|, the constant glucose uptake shadow608
+price; aﬀine intercept −0.0124) and uptake shadow prices jumping by exactly zero — all four609
+value kinks are anchor corners of the trajectory design, of magnitude Y ∆(dqglc/dt), carrying610
+no network structure. Value/flux strain mass ratio 1.45 × 10−3; the coupling identity holds at611
+machine precision (error 0.0 at every kink). The value-gated flux strain coincides with κµ exactly612
+(433/433 genes attain their maximum at a value-kink time), a property of the trajectory design613
+(anchor rerouting dominates per-gene maxima), not evidence of value-layer content. The layer614
+decision: the association lives on the flux layer, with Theorem 2.11 as the exact bridge to the615
+canonical object.616
+15
+4.6 Path robustness: what survives a trajectory change617
+To establish that κµ captures general network vulnerabilities rather than a quirk of glucose618
+limitation, we tested two alternative environmental stress paths through the same LP (same619
+engine, seed, panel, statistics; only the path and its matched response vary; Fig. 4): P0 glucose620
+decline (reference-physiology anchors; the layer-decision control of §4.5), P1 oxygen limitation —621
+progressive transition from aerobic to anaerobic growth (qglc = 5 fixed, qO2 linear from 22 to 1)622
+— and P2 acetate diauxic switch — progressive transition from glucose to acetate (qO2 = 22 fixed;623
+glucose 5 → 0 while acetate uptake ramps 0 → 10). Kinks are classified by the chamber test —624
+the parameters are the uptake bounds, so ∇Φ = (yglc,yO2 ,yac): a kink is a design corner iff it625
+sits at a trajectory anchor and the uptake shadow prices are continuous across it (jump ≤ 10−9),626
+and a chamber crossing iff they jump.627
+(i) The one-chamber property is path-dependent: P0 has zero chamber crossings (the §4.5 control,628
+reproduced digit-exactly), while P1 has three genuine crossings (qO2 ≈ 9.3, 6.3, 2.9; |∆Φ′|629
+up to 0.68; yO2 jumps +0.032 at the respiratory boundary) and P2 has four (two large, near630
+the glucose–acetate handoff; two micro-slivers with dual jumps ∼ 10−4). The single-chamber631
+structure of the reference trajectory is a property of the glucose-decline design, not a law.632
+(ii) The layer decision survives the change: on every path the value-layer arms contribute nothing.633
+The c-attribution arm is degenerate (0 of 433 genes — the sparse-objective corollary of634
+Theorem 2.11 is path-free); the chamber-crossing shadow-price arm is null (r = −0.17, n = 68635
+on P1; r = +0.032, n = 71 on P2); value-gated flux strain is a subset of κµ (equal or weaker636
+on every path, never stronger).637
+(iii) The flux-layer association generalizes: against the matched oxygen response (M3D WT anaer-638
+obic vs aerobic contrast) P1 gives r = +0.318 (partial +0.258, p = 6×10−8, n = 426); against639
+the matched acetate-switch response P2 gives r = +0.223 (partial +0.160, p = 9 × 10−4);640
+and the P1/P2 predictors correlate with the primary-panel carbon response at r = +0.378 /641
++0.391 — κµ identifies core architectural bottlenecks that dictate transcriptional regulation642
+across multiple environments, and the per-gene ranking is largely trajectory-independent: the643
+direct rank correlation between the path predictors and the reference-path κµ is ρ = +0.92644
+(P1) and +0.96 (P2) over the 424 genes nonzero on both paths.645
+(iv) Theorem 2.11 holds at every kink on all three paths (identity error 0; worst case 1.6 × 10−15).646
+Value/flux strain mass ratios: 1.5 × 10−3 (P0), 2.4 × 10−4 (P1), 5.5 × 10−4 (P2).647
+4.7 Tie-break robustness: the association as a property of the protocol class648
+Because linear programs can possess multiple alternative optimal flux distributions, the flux layer649
+requires a tie-breaking rule — it is selection-dependent by construction (Remark 2.5), and the650
+declared lexicographic tie-break is one member of a family. To confirm that the biological findings651
+do not depend on a specific computational convention, the experiment fixes the entire protocol652
+of the primary association (iJO1366, reference-physiology anchors, 8× refinement, the 433-gene653
+panel, the M3D carbon-depletion response, the reference-level confound control) and varies only654
+the stage-3 tie-break of the engine:655
+• TB0 (declared baseline): w ∼ U (0.5, 1.5), seed 20240901, min w⊤v — the declared656
+metric (control: reproduces the primary association, r = +0.3954, digit-exactly);657
+• TB1 (seed replication): w ∼ U (0.5, 1.5), seed 20240902 — same family, independent658
+draw;659
+• TB2 (dynamic-range expansion): w ∼ LogN(0, 1) clipped to [0.05, 20], seed 20240903660
+— a different distribution family with a roughly 130-fold wider dynamic range (support ratio661
+400:1 versus 3:1);662
+16
+Table 3 Evaluation across alternative tie-breaking protocols (primary protocol fixed; only
+the stage-3 selection rule varies). The first-stage growth rate µ and the second-stage parsimonious
+sum ℓ1 agree to 0.0 across all variants, confirming the mathematical invariance of the value layer
+— the measured form of the tie-break-freeness of Proposition 2.6.
+Tie-breaking rule Active genes (n) Pearson r Partial r ρS (κµ,κµ TB0) Reassigned genes
+TB0 (declared) 424 +0.3954 +0.269 — —
+TB1 (fresh seed) 426 +0.3861 +0.270 0.99998 91
+TB2 (log-normal) 424 +0.3954 +0.269 0.99999 90
+TB3 (|v| rule) 425 +0.3959 +0.269 0.99897 109
+TB4 (adversarial) 424 +0.3954 +0.269 0.99998 117
+• TB3 (absolute-flux rule): stage-3 objective on the split variables, min ∑ r wr(fr + rr) —663
+weighted absolute-flux selection with TB0’s weights;664
+• TB4 (adversarial selection): max w⊤v — the far end of the stage-2-pinned optimal face,665
+with TB0’s weights.666
+Three findings (Table 3, Fig. 5). (i) The association is stable: across all five rules r ∈667
+[+0.386, +0.396] (maximum deviation 0.009; all p ≤ 1.4 × 10−16) and the partial correlation668
+is constant to three decimals (+0.269–+0.270). (ii) The tie-break genuinely binds: the stage-2-669
+pinned optimal face is multi-vertex, and the alternative rules select different flux vectors at all 57670
+grid points (max ‖vk − v0‖∞ up to 5.0), changing per-gene κµ for 90–117 of 433 genes — yet the671
+per-gene ranking is essentially unchanged (ρS ≥ 0.99897), and the changed values are small on672
+the κµ scale (max absolute change 9.3 × 10−5); the TB1 deviation of 0.009 traces to two boundary673
+genes entering the nonzero support (n : 424 → 426), not to a reshaping of the metric. (iii) The674
+value layer is exactly invariant: stage-1 biomass µ and stage-2 ℓ1 mass agree across variants to 0.0675
+— Proposition 2.6 (tie-break-freeness of the value layer) measured on the full trajectory. Together676
+with Corollary 2.16 this completes the robustness picture: the declared selection is a convention,677
+the value layer does not see it, and the flux-layer association is a property of the lexicographic678
+protocol class, not of one rule — a feature of the network’s active-set architecture, not an artifact679
+of solver mechanics.680
+4.8 Event-measure stabilization (Glivenko–Cantelli type)681
+The refinement-stabilization question (do the empirical event point measures of the lex-pFBA map682
+converge as the sampled family grows?) has a near-term statistical form, executed here on three683
+data sources: random straight cuts through the (qglc,qO2 ) signature plane (iML1515, 34 × 34684
+census, 350 boundary edges; a pool of 4,000 random cuts yielding 25,107 cut events), the thirteen685
+parameter sweeps of §3.1 (2 aﬀine, 11 event-bearing), and the panel protocol of this paper (gene686
+panel and trajectory). The metric is the bounded-Lipschitz distance (domains normalized to unit687
+diameter, where it equals W1; exact in one dimension, transport LP in two); each arm carries688
+a permutation null (event locations replaced by uniforms, panel structure kept) and the one-689
+dimensional arms carry the classical Glivenko–Cantelli asymptotic constant C =
+∫ √
+F (1 − F ) dx690
+of del Barrio–Giné–Uzet computed from the population (Fig. 6).691
+(i) Random panels stabilize at the GC rate. Pooled cut-event locations on the cut coordinate692
+(d=1): measured tail slope −0.492 versus null −0.506, measured/null ratio 1.24 at the largest693
+panel, and the iid prediction C/√n matches the measured curve to 2.5% at the largest panel694
+(mid-range deviations as large as 8.2%); the two-dimensional pooled locations (transport LP)695
+decay consistently with the d = 2 rate up to the reference-noise floor. Sweep panels (the696
+thirteen sweep families) stabilize with a heterogeneity penalty that falls from ≈ 1.8× the697
+17
+Fig. 3 The primary association. (a) Per-gene log10 κµ (flux-layer measure mass, per-gene max
+over the gene’s reactions) versus M3D carbon-depletion response (max | log2 FC|, four stationary
+contrasts, n = 424 nonzero genes); (b) metric comparison: the geometric time-course κV (refer-
+ence physiology, plain-FBA), the engine control κlex V , and the measure-theoretic κµ on the same
+trajectory; (c) predictor agreement between κµ and the plain-FBA κV .
+uniform null at small panels through ≈ 1.5× at k = 6 to ≈ 0.5× at k = 12, and a tail faster698
+than iid-GC — consistent with the finite-population correction
+√
+(13 − k)/12 of sampling699
+without replacement from thirteen heterogeneous sweeps (measured null-relative ratio 0.49 at700
+k = 12, against the pure FPC value 0.29; the residual is the sweep heterogeneity). The gene701
+panel: the κ distribution stabilizes at the GC rate (measured effective constant ≈ 1.6–2.1702
+across panel sizes (dipping at m = 128), against the population Glivenko–Cantelli constant703
+C = 2.49 on the log10 κµ axis), and the association itself stabilizes at r ≈ +0.39 with the704
+Fisher standard error 1/√m − 3.705
+(ii) Designed panels stabilize exactly, not statistically. The trajectory event point measure is706
+a four-atom object: the four design corners of the physiology anchors carry the entire flux-707
+layer mass (288.77, the primary association’s flux-layer mass to the digit) — the one-chamber708
+structure of §4.5 in its event form. Anchor-preserving thinning reproduces it exactly at every709
+panel size m ≥ 8 (shape distance 0 to machine precision, ≤ 7 × 10−13; total-mass error710
+≤ 2 × 10−12; value-kink census ≡ 4); uniform random thinning decays by corner censoring711
+(shape distance 0.12 → 0.005 by m = 43, mass error 26% → 0.13% by m = 29, machine-zero712
+(≤ 3 × 10−12) from m = 43, and exactly 0 at the full panel m = 57) — a resolution effect in713
+the sense of Theorem A.1(iv), not statistical averaging.714
+Interpretation: the mean-field intuition is confirmed in its statistical form — the empirical event715
+measures over random panels (cuts, sweeps, genes) are Glivenko–Cantelli objects — and simul-716
+taneously sharpened: stabilization has two regimes, statistical for random panels and structural717
+(exact, design-immediate) for designed panels. The deterministic refinement-sequence form of the718
+question (refinement along explicit model-family sequences) remains open.719
+4.9 Platform-by-class disambiguation (2 × 2)720
+Is the association a carbon-depletion artifact, or a platform artifact? The question has a clean721
+2 × 2 answer: two platforms crossed with two perturbation classes, executed with the geometric722
+κV metric (rank-equivalent to κµ at ρ = 0.99998). Carbon switch on microarray (M3D glyc-723
+erol/acetate/proline vs glucose) switch-MAX r = +0.196; stress on microarray (heat shock, acid724
+shock, ciprofloxacin) MAX r = +0.298; carbohydrate-responsive transcript levels: carbon starva-725
+tion on RNA-seq (GSE64021 [2] time course) MAX r = +0.191; heat shock on RNA-seq MAX726
+r = +0.345 (n = 241–433; permutation p ≤ 0.003). Signed responses flip sign (stress arms −0.22727
+to −0.32): the metric tracks rerouting magnitude, not direction, on both platforms and both728
+classes. The association is thus neither platform-specific nor carbon-class-specific.729
+18
+Fig. 4 Path robustness. Three trajectories through the same LP (P0 glucose decline, P1 oxygen
+limitation, P2 acetate switch) with matched M3D responses: the one-chamber property is path-
+dependent (P1: 3 chamber crossings; P2: 4), while the layer decision and the flux-layer association
+survive on every path; the P1/P2 predictors correlate with the primary-panel carbon response at
+r = +0.378/+0.391.
+4.10 Protein abundance versus protein change730
+Does the transcriptional response propagate downstream to change protein levels? We evaluated731
+two quantitative proteomic datasets for E. coli — baseline protein abundance averages from732
+the PaxDb integrated database [27], and condition-dependent quantitative proteomics across the733
+GSE64021 [2] starvation time courses (n = 169–429) — and our analysis revealed a striking734
+biological dissociation. First, abundance level associates (PaxDb baseline r = +0.334): high-735
+rerouting genes are abundant proteins. Second, abundance change does not: in sharp contrast to736
+mRNA, dynamic protein log-fold change showed no correlation with κµ (r = +0.008 to +0.032),737
+and the transcript–protein fold-change coupling across matched conditions was essentially zero738
+(r = +0.020, n = 799). The transcriptional association thus stops at translation, consistent739
+with buffering: rerouting capacity is carried at the transcript level, and the translational cost is740
+deferred until a rerouting bottleneck actually demands it (§4.11).741
+4.11 Protein-layer null742
+The decisive negative result comes from condition-dependent quantitative proteomics (Schmidt743
+et al. [23]; 22 conditions, triplicates, n = 366): in this multi-condition dataset, the correlation744
+19
+Fig. 5 Tie-break robustness. (a) The association across the five stage-3 selection rules (declared
+plus four variants); (b) per-gene predictor agreement between the declared rule and each variant;
+(c) the number of grid points at which the tie-break binds (of 57). The value layer is invariant to
+0.0 across all variants.
+between κµ and protein fold change was weakly negative (r = −0.083), directly opposing the745
+strong transcriptional correlation (r = +0.419) observed for the same genes — the association746
+that is robust at the transcript layer vanishes entirely at the protein layer. Transcription does747
+not propagate through translation; buffering at translation is the consistent model, positioning748
+Kochanowski et al. [15] as prior art for the protein-layer null.749
+5 Discussion750
+5.1 Unifying discrete switches and continuous models751
+For decades, mathematical modeling in systems biology has been divided between two distinct752
+approaches: continuous, smooth ordinary differential equation (ODE) models of enzyme kinetics,753
+and discrete, piecewise-linear optimization models such as FBA. Our work bridges this divide by754
+providing an explicit geometric framework for the second derivatives of constraint-based models:755
+the sensitivity of a metabolic network is captured by an atomic Radon measure concentrated756
+on the active-set boundary complex. The sensitivity objects of the framework are one measure757
+at different resolutions — the atomic measure of Definition 2.1, its coarse-grainings µ ∗ ϕσ, and758
+its integrals along parameter trajectories (κµ). Through the refinement–resolution bridge (Theo-759
+rem A.1), discrete active-set transitions converge weakly to continuous curvature densities under760
+spatial averaging, but total-variation measures do not converge due to triangulation anisotropy.761
+A smooth model of metabolic sensitivity is valid only when observed through an intermediate762
+resolution window (h ≪ σ ≪ Lvar); the σ → 0 limit is the atomic object, and outside the window763
+— σ below the mesh scale or above the variation scale — the smooth representation breaks down,764
+the true physical behavior of the network being inherently discrete and linear, characterized by765
+O(ε) holonomy scaling. Two items remain open: Conjecture A.6 (general complex stability) and766
+second differences on measured time courses (under the (ε,σ) design law). The statistical form767
+of the stabilization question is settled here (§4.8): random panels are Glivenko–Cantelli objects768
+and designed panels reproduce the event measure exactly; the deterministic refinement-sequence769
+form (refinement along explicit model-family sequences) remains open.770
+5.2 Relation to metabolic control analysis771
+Metabolic control analysis [11, 14] asks a sister question with different machinery: how much does772
+a steady state move when one enzyme’s kinetics change? Its answers — flux and concentration773
+control coeﬀicients, elasticity coeﬀicients — are local smooth sensitivities: first derivatives at a774
+single stable steady state of a kinetic model, defined exactly where the response is differentiable.775
+20
+Fig. 6 Event-measure stabilization. (a) Random-cut panels: pooled event-location distance decays
+at the Glivenko–Cantelli rate (measured tail slope −0.492; null −0.506; iid prediction C/√n to
+2.5% at the largest panel, mid-range deviations as large as 8.2%); (b) Parameter-sweep panels:
+stabilization with a finite-population-corrected, heterogeneity-penalized tail (null-relative ratio
+0.49 at k = 12 against the pure FPC 0.29); (c) Gene panel: the κ distribution at the GC
+rate (effective constant ≈ 1.6–2.1, dipping at m = 128, vs. the population constant C = 2.49);
+(d) Reference trajectory: the L1-reconstruction regime — random thinning decays by corner
+censoring, anchor-preserving thinning is exact (dBL ≡ 0) from m ≥ 8.
+The objects of this paper are their complements. κµ is a global, path-integrated, second-order776
+measure concentrated precisely where differentiability fails — on active-set boundaries — and it777
+needs only stoichiometry and bounds, not kinetic parameters. The two frameworks meet in the778
+middle of the resolution window: the σ-smoothed curvature densities of Theorem A.1 are the779
+regime in which smooth sensitivity language is valid, and there the averaged discrete measure780
+plays the role that control analysis assigns to smooth response coeﬀicients. Outside the window781
+— at a wall — the steady state is not unique or the response is kinked, control coeﬀicients are782
+undefined, and the discrete measure is exactly at home.783
+The structural analogies are exact enough to be worth naming. The flux-control summation784
+theorem (∑ i Ci = 1) says that the system-level view sees a fixed contraction of the enzyme785
+layer; the coupling identity D2Φ = ∑ r cr D2v∗ r (Theorem 2.11) is the parametric-LP form of786
+the same statement, and the invisible events of Theorem 2.11(i) are the degenerate faces where a787
+control coeﬀicient would have to divide its response among infinitely many co-optimal states. The788
+empirical dissociation adds a sharper point: control analysis lives at the enzyme level — kinetic789
+parameters set the response — whereas the transcriptional association here lives on rerouting790
+geometry that the protein layer does not carry (§4.11). Regulation tracks the geometry of the791
+option set, not the kinetic magnitudes of the enzymes that implement it.792
+21
+5.3 Why growth rate fails to predict gene expression793
+A key conceptual takeaway of our work is the value–flux coupling theorem (Theorem 2.11). In794
+systems biology, metabolic stress is frequently evaluated through growth rate reductions or dual795
+shadow prices. However, the coupling identity proves that the objective value function acts as796
+a mathematical contraction: it sums internal reaction curvatures weighted by objective coeﬀi-797
+cients (D2Φ = ∑ r cr D2v∗ r ), grounding the association’s flux-layer footing and complementing798
+the measured metric agreement of §4.3. Because cells routinely exploit alternative pathways799
+of equal growth during nutrient transitions, most metabolic rerouting is objective-invisible (the800
+zero-cost substitutions of Theorem 2.11(i)), and when the objective is biomass production the801
+contraction zeroes out all internal pathway adjustments that do not reduce immediate growth:802
+in our E. coli simulations, 11 out of 12 internal rerouting events were entirely silent in the growth803
+rate. Consequently, transcriptional regulation correlates strongly with the internal flux metric κµ804
+(r = +0.395) but has no correlation with value-layer derivatives (shadow-price arm r = +0.032,805
+p = 0.93, n = 51). Regulatory networks are organized to manage internal pathway capacity and806
+prevent local traﬀic jams, not simply to track external growth yield: transcriptional response807
+tracks rerouting, and rerouting is a flux-layer quantity.808
+5.4 Biological implications of translational buffering809
+Why transcribe a rerouting program without translating it? The decoupling between transcrip-810
+tional induction and protein synthesis observed in our study highlights an elegant cellular survival811
+strategy. Synthesizing large, multi-subunit metabolic enzymes is energetically expensive, and812
+when nutrients become scarce, a cell under catabolic limitation cannot afford to blindly translate813
+every enzyme it might need. By upregulating mRNA transcripts for high-κµ bottleneck pathways,814
+the cell pre-positions the necessary genetic templates: if an active-set boundary is crossed and a815
+metabolic pathway becomes completely blocked, local translation can be released immediately; if816
+the starvation condition resolves, the untranslated mRNA can be recycled at minimal metabolic817
+cost. The measured dissociation — transcript +0.419 against protein r = −0.083 on the same818
+366 genes (§4.11) — is the quantitative signature of this standby model, for which Kochanowski819
+et al. [15] is the prior art at the metabolite level.820
+5.5 Where metabolic memory lives821
+Two established results, put side by side, force a structural conclusion. First, 66% of closed822
+genotype cycles retain flux-state drift after full restoration (§3): the flux state after an A →823
+AB → B → A cycle is not the initial state, with a median residual drift of ∼ 110 ℓ1 units.824
+Second, the protein layer does not carry the association: protein fold change explains at most825
+0.7% of the curvature variance (r = −0.083, R2 = 0.007, n = 366; §4.11), while transcripts on826
+the same genes carry r = +0.419; the picture is unchanged under the per-gene path metric of827
+§4.6 (protein r = −0.098, p = 0.06; transcript r = +0.339). A state difference of median size 110828
+cannot be stored in a layer that moves by less than one percent of the signal: enzyme abundance829
+is quantitatively excluded as the carrier of metabolic hysteresis. Transcripts carry the association830
+but are instructions, not state — the menu, not the meal. The persistent state variable must831
+therefore be fast and post-translational: metabolite pools and their modification states.832
+This deduction tells the wet-lab investigator where not to look (enzyme titers) and where to833
+look. Kochanowski et al. [15] document metabolite-level passive coordination on precisely this834
+class of timescales, and the wall coordinates of §3.2 name the candidate pools: the F6P/GAP/PEP835
+forks that carry most of the curvature mass. A testable prediction follows. In public metabolomics836
+time series across nutrient transitions, branch-metabolite pools should show slope kinks at wall837
+crossings while dedicated-metabolite pools respond smoothly; and the same pools, not dedicated838
+ones, should carry the non-reverting offset after a restoration cycle. The branch-metabolite table839
+22
+is thus the shared substrate of two of this paper’s claims — the chemical coordinates of the walls840
+and the carrier of their memory.841
+Limitations.842
+1. Design and scope. The study is correlational by design, and its scope is a single organism;843
+whether the protein-layer buffering null extends beyond E. coli is open.844
+2. Operational active sets. The active sets used throughout are operational (obtained from845
+solved LPs) rather than combinatorial.846
+3. Selection dependence. The lexicographic tie-breaking is an engine convention: the value-847
+function carrier is immune to it, the flux layer declares it (Remark 2.5), and the association848
+is stable across all five selection rules tested (declared plus four variants, §4.7).849
+4. Path dependence. The one-chamber structure of the reference path is condition-specific850
+(§4.6), while the layer decision itself is path-robust.851
+5. Cross-platform generality. The cross-platform carbon-switch dissociation (PRECISE852
+arm, §4.3) bounds the generality of the association.853
+6. Census sensitivity. The active-reaction census of the reference physiology (438/2,583 and854
+the GPR class counts) is plain-FBA and solver-version-sensitive at the ±1-reaction level,855
+while the gene-level panel (435) is stable.856
+7. Stabilization limits. The sweep arm of the stabilization experiment is panel-limited857
+(thirteen sweep families, two of them aﬀine — the finite-population correction is part of858
+the reported result), and the two-dimensional arm is floor-limited at large panels by the859
+transport-LP atom cap.860
+8. Enrichment and prediction provenance. The regulon and operon enrichment of §4.4 is861
+correlational and shares the parent association’s confound structure; the metabolomics, cross-862
+species, and effector statements of §§3.2–5.5 are predictions, labeled as such and untested863
+here.864
+The companion theory paper. The categorical and homotopy-theoretic reading behind the865
+active-set curvature interpretation — the 2-category StCon(B) of stratified connections with866
+its gluing theorem, the Fisher-minimal transport law on constant-active-set strata, the optic-867
+composition semantics with its contraction analysis, the filtered-colimit construction of auto-868
+catalytic sets, the viability-kernel reading of its dynamical closure test (a finite-time, feedback-869
+certifying probe of kernel and capture-basin membership, with the Poincaré/averaging analysis870
+of its pathwise levels), and the homotopy-type-theoretic extension — is developed in full, as a871
+standalone theory paper with its own proofs, machine verifications, and per-result proof-status872
+marking (the homotopy-type-theoretic extension is proof-sketch-marked there; the stratified glu-873
+ing is descent-by-citation with construction-level verification), in a companion manuscript [28].874
+The division of labor is deliberate: this paper is the application — the measure-theoretic curva-875
+ture of parametric FBA, the metric κµ, and the genome-scale empirical association with its layer876
+decision — and is written in measure-theoretic terms alone; the companion carries the categorical877
+framework. Neither manuscript depends on the other’s claims.878
+Scope of the contribution. The mathematics is classical: parametric linear programming879
+(chamber complexes, active sets, Danskin duality [6]), Alexandrov’s theorem [1], and distribu-880
+tional second derivatives of piecewise-aﬀine maps; Theorem 2.11 is an elementary identity. The881
+contribution is the systematic application of this machinery to flux-balance models [16, 18, 25]882
+— the two-layer measure structure of the value/flux pair, the exact coupling identity, the signed883
+extension to arbitrary GPR structure — together with the empirical association and its layer884
+23
+decision. No new measure-theoretic theorem is claimed; the nearest prior art (phenotype phase885
+planes [7, 13], mpLP value-function theory [4], discrete Monge–Ampère [10], Regge-type defect886
+measures [5, 20]) is cited where it applies.887
+6 Methods888
+6.1 The lexicographic pFBA engine889
+To ensure that optimal flux trajectories are unique, deterministic, continuous, and piecewise
+linear, all parametric linear programs were solved using a purpose-built three-stage lexicographic
+solver — the engine that makes every preceding experiment reproducible — on the variable split
+x = (v,f,r) with v = f − r, f,r ≥ 0, stoichiometry Sv = 0, and flux bounds ℓ(θ) ≤ v ≤ u(θ)
+entering aﬀinely through the uptake bounds. The stages are strict lexicographic optimizations,
+each pinned at the previous stage’s optimum:
+(1) µ∗ = max c⊤ biov (growth)
+(2) s2 = min ∑ r(fr + rr) s.t. vbio ≥ µ∗(1 − εµ) (parsimony)
+(3) min w⊤v s.t. ∑ r(fr + rr) ≤ s2(1 + εs) (tie-break)
+with relaxation tolerances εµ = εs = 10−9; the weight vector w ∈ Rm was sampled from w ∼890
+U (0.5, 1.5) using fixed seed 20240901 and held fixed thereafter. Stage 3 exists for a reason: plain891
+pFBA is vertex-degenerate on these models, with repeated warm-started solves of the same LP892
+flipping 0.69 reactions on average between vertices of the optimal face. The LPs are solved with893
+HiGHS [12] via scipy.optimize.linprog, cold-started and deterministic; a presolve-disabled894
+retry handles the rare infeasibility mis-report. The lex optimum exists, is unique by construction,895
+and is continuous piecewise aﬀine in θ (Lemma 2.10); the tie-break is part of the metric’s definition896
+(Remark 2.5), and its robustness is measured in §4.7. The active-reaction census of the reference897
+physiology is the one plain-FBA computation retained (kept for comparability with the geometric898
+metric κV ); it is solver-version-sensitive at the ±1-reaction level, while the gene-level panel is899
+stable.900
+6.2 Models and data provenance901
+Models. The genome-scale models E. coli iJO1366 (2,583 reactions) [19] and iML1515 [17] were902
+retrieved from the BiGG database — iJO1366 for the association experiments of §4, iML1515 for903
+the computational batteries of §3 and the value–flux coupling verification cut — and are loaded904
+from the local BiGG JSON copies with SHA-256 manifests.905
+M3D microarray compendium. Transcriptional profiles were obtained from the Many Mi-906
+crobe Microarrays Database (M3D) E. coli compendium v4 Build 6 [8, 9], using uniformly nor-907
+malized arrays: 4,297 gene probes × 907 arrays, log2 uniformly normalized. The carbon-depletion908
+response is the maximum | log2 FC| over the four stationary time points (135/330/480/720 min)909
+against the MOPS glucose reference; the oxygen-limitation and acetate-switch responses use the910
+M9 WT anaerobic versus aerobic and MOPS acetate versus glucose contrasts. The reference-level911
+confound control is the mean log-phase WT MOPS glucose expression. The 117 MB compendium912
+tarball is not committed (repository size); it is re-downloadable from the recorded URL with the913
+committed SHA-256 (e73088f7…).914
+PRECISE. The cross-platform arm uses the ten WT non-glucose carbon conditions of the915
+PRECISE compendium [22] (RNA-seq, TPM). PRECISE has no carbon-depletion class; the916
+dissociation is reported as a negative result with per-condition values (§4.3).917
+24
+Proteomics. Protein copy numbers were obtained from the PaxDb integrated database [27],918
+and condition-dependent quantitative proteomic measurements across 22 experimental conditions919
+were obtained from Schmidt et al. [23] (triplicates); the GSE64021 [2] time course supplies the920
+RNA-seq carbon-starvation and the quantitative proteomics arms (§§4.9–4.10). Gene–Protein–921
+Reaction (GPR) associations were parsed using COBRApy, classifying each active reaction into922
+single-gene, isoenzyme OR-branches, multi-protein AND-complexes, or mixed architectures.923
+6.3 Panel construction and GPR association924
+The gene panel is built by reaction-based sampling: solve the lexicographic trajectory on the925
+reference physiology (glucose 5.0 → 1.0, oxygen 22 → 5; eight anchors, 8× per-segment trajectory926
+refinement), take the 438 reactions active (|v| > 10−9 at any grid point) on the plain-FBA census927
+of the reference physiology, classify each active reaction’s GPR rule (single-gene 254, isozyme-928
+OR 96, complex-AND 36, mixed 18, no-GPR 34), and assign each gene the maximum over its929
+associated reactions. The expression panel consists of the 433 genes of this set carrying M3D930
+response data; the primary correlation uses the 424 genes with nonzero κµ. The remaining near-931
+colliding counts are distinct quantities: 435 genes with at least one active reaction, 438 reactions932
+active on the reference physiology, 440 reaction-level trajectory events, 525 genes with nonzero933
+metric across conditions, and 537 the union of active reactions across conditions — each deposited934
+with its own artifact file (Data Availability).935
+6.4 Statistical protocols936
+The predictor variable was evaluated as log10 of the per-gene κµ, reflecting the log-linear distri-937
+bution of the metric across five orders of magnitude; the experimental response variable was the938
+maximum absolute log2-fold change, max | log2 FC| of the matched contrast. Reported statistical939
+metrics include two-sided Pearson correlation coeﬀicients (r) with analytical p-values, Spearman940
+rank coeﬀicients (ρS ; raw predictor ranks, full panel and nonzero subset as labeled), partial941
+correlations controlling for baseline log-phase expression (the M3D reference level, by linear resid-942
+ualization of both variables), permutation tests (105 random label shuffles), and bootstrap 95%943
+confidence intervals (104 resamples); decile differences were tested using one-sided Mann–Whitney944
+U tests. All tests are two-sided except the decile contrast. The PRECISE per-condition arms945
+use the same protocol with TPM log-fold changes. The enrichment statistics of §4.4 use Fisher946
+exact tests of the top-κµ quartile against PRECISE regulatory annotations with the panel as947
+background, Benjamini–Hochberg corrected across the testable sets (31 regulons, 31 operons, 18948
+iModulons); the within-versus-across-operon curvature gap and its disjoint-reaction GPR control949
+use 5,000-fold label permutation (p reported as < 2 × 10−4). The wall-coordinate, class-share,950
+and order-rule statistics of §§3.2–3.5 aggregate the deposited per-reaction curvature masses of the951
+eleven boundary-crossing M1 sweeps (each normalized by its own total) and the deposited M3952
+double-mutant panels, with 104-fold class-label permutation for the class shares. The worked ex-953
+ample of §2.5 is machine-verified by LP re-solves at wall-straddling parameter values under both954
+tie-break variants. Every manuscript number traces to a deposited artifact file and is re-derived955
+by the automated numeric verification described under Reproducibility (372 checks).956
+6.5 Reproducibility957
+All experiments deposit their result files and generating scripts in the public repository cited in958
+the Data Availability statement. Independent-seed reproductions are recorded for the refinement959
+prototype and the stress batteries. The layer-decision, path-robustness, and tie-break-robustness960
+analyses, the cross-platform arm, and the event-measure stabilization re-run in minutes each on961
+a single workstation. An automated suite of 372 numeric checks re-derives every manuscript962
+number from the deposited artifacts and is re-runnable end-to-end.963
+25
+A The refinement–resolution bridge964
+Computational biologists often ask: can discrete linear-programming switches be approximated965
+by smooth, continuous curves? Section 2 treated the discrete measure exactly; this appendix966
+establishes the refinement–resolution bridge, which characterizes how discrete active-set jump967
+measures behave as the sampling mesh becomes arbitrarily fine (h → 0). The answer splits cleanly968
+— weakly and cell-wise yes, in total variation no — and a resolution parameter σ separates the969
+two regimes. Throughout this appendix Ω ⊂ Rp is compact, p ≥ 1, u ∈ C2(Ω; Rm), {Th} is a970
+shape-regular family of conforming triangulations with mesh size h = maxτ diam(τ ) → 0, and uh971
+is the continuous piecewise-aﬀine interpolant of u on Th.972
+Theorem A.1 (Refinement–resolution bridge). Let µh = D2uh (Definition 2.1) and µ = D2u dvol.973
+Then:974
+(i) (Atoms / support.) µh is a finite matrix-valued Radon measure concentrated on the (p−1)-975
+skeleton of Th with atoms AF = [∇uh]F ⊗ nF |F |; there are no atoms on lower-dimensional976
+strata.977
+(ii) (Weak convergence.) As the mesh is refined (h → 0), µh converges weakly to the smooth978
+measure: for every smooth test window φ ∈ C∞ c (Ω), the average behavior matches, ⟨µh,φ⟩ →979
+⟨µ,φ⟩. Furthermore, this convergence holds in the flat Kantorovich–Rubinstein transport980
+norm (‖µh − µ‖KR → 0).981
+(iii) (Total variation: the exact statement.) Despite weak convergence, the total variation982
+norm of µh does not converge to the smooth total variation: suph ‖µh‖TV ≤ C |u|C2 |Ω| (under983
+quasi-uniformity) and lim inf h ‖µh‖TV ≥ ‖µ‖TV; but ‖µh‖TV → ‖µ‖TV is false in general —984
+see Remark A.2. It holds in the one-signed regime (convex or concave data restricted to one-985
+dimensional parameter families), which is the regime of the parametric-LP value function986
+and of κµ.987
+(iv) (No-mass-loss, correct form: L1 reconstruction.) If the discrete jump atoms are988
+averaged over local dual grid cells, the resulting reconstructed piecewise-constant density989
+ρh(cell) = |cell|−1 ∑ F →cell AF converges to D2u strongly in L1 with rate O(h) for u ∈990
+C3; consequently ‖ρh‖L1 → ‖µ‖TV. This holds on structured complexes; on unstructured991
+complexes the unweighted three-facet patch is not the dual cell, and the general statement992
+requires the discrete-duality (dual-diamond) pairing.993
+(v) (Resolution window.) If the discrete measure is smoothed using a continuous filter (mol-994
+lifier) of width σ — the coarse-grained family µh,σ = µh ∗ φσ — the smooth curvature density995
+emerges only at matched resolution, through the window h ≪ σ ≪ Lvar, where Lvar is the996
+length scale on which the smooth curvature density itself varies (measured in §3.6); at fixed997
+h, the limit σ → 0 is the atomic measure.998
+All five parts are proved in Appendix B, the reconstruction part (iv) in Appendix C.999
+Remark A.2 (Why total variation fails to converge). The failure of total-variation convergence1000
+stems directly from the directional anisotropy of the triangulation — grid-alignment bias. When1001
+a curved surface is approximated by flat triangular tiles, the edges of the tiles run along fixed1002
+geometric directions. To represent a diagonal saddle surface like u(x,y) = xy, the discrete model1003
+cannot bend smoothly; it must alternate between directional slope jumps along the fixed grid1004
+axes. On the right-triangle mesh of [0, 1]2 with Hessian H = ( a b b c ) , the per-cell atoms are1005
+Adiag = bh211⊤, Avert = (a − b)h2 ex ⊗ ex, Ahoriz = (c − b)h2 ey ⊗ ey; their sum is exactly h2H1006
+(machine-verified to 0.0), while the entrywise total variation per cell is |a−b|+|c−b|+ 4|b| against1007
+the target |a| + |c| + 2|b|. These jumps sum algebraically to the correct net curvature, but their1008
+absolute magnitudes add up with extra geometric overhead — exactly like navigating a grid-based1009
+26
+city street layout instead of walking as the crow flies. Hence for u = xy the ratio of discrete to1010
+continuous total variation is exactly 3 − 1/n, for the strictly convex u = 2x2 − xy + 2y2 it is1011
+1.4 − 1/n (measured: 2.9922 and 1.3922 at n = 128), and for generic smooth maps 3.6–4.4. Total-1012
+variation convergence fails generically — including under convexity — while weak convergence1013
+holds at rate O(h2) throughout.1014
+Proposition A.3 (Two-layer separation and the sec law). Let Kh = ∑ v defect(v) δv be the1015
+vertex angle-defect measure of the polyhedral graph {(x,uh(x))}. Then Kh converges weakly to1016
+the Gauss-map area density1017
+det D2u
+(1 + |∇u|2)3/2 dvol = K
+√
+1 + |∇u|2 dvol, K = det D2u (1 + |∇u|2)2 ,
+i.e. curvature per projected parameter area, not the intrinsic Gaussian curvature. The bias factor1018
+is exactly
+√
+1 + |∇u|2 (the sec law): machine-verified to 0.0% excess across 13 probes spanning1019
+tilts 0.11–2.83 and three tilt directions. Recovering intrinsic curvature requires the graph area1020
+correction.1021
+Remark A.4 (Consequences). (i) The codimension-one Hessian layer is the unbiased estimator and1022
+the canonical carrier for the bridge; (ii) Regge/angle-defect formulations need the area correction1023
+of Proposition A.3; (iii) defects of a fixed complex (as measured in the regime-dial census, §3.6)1024
+are scale-invariant O(1) objects and are not contradicted by Proposition A.3, which concerns1025
+refinement limits.1026
+Proposition A.5 (Scaling dichotomy of parameter holonomy). A fundamental distinction be-1027
+tween smooth physical systems and active-set metabolic networks appears when tracing a closed1028
+parameter loop. Let an organism be perturbed around a small closed loop, and let B(ε) be the1029
+curvature mass captured by a loop of radius ε. For a smooth nonlinear system (C2 map), the1030
+discrepancy scales quadratically: B(ε) = O(ε2); for a piecewise-aﬀine map whose kink complex1031
+meets the loop transversally, crossing a constraint boundary incurs a first-order jump, and the1032
+discrepancy scales linearly: B(ε) = O(ε). Measured slopes on the regime-dial design (§3.6): 2.0001033
+(smooth) and 1.00 (parametric FBA, 76-pair perturbation scan).1034
+In words: carried around a small closed loop, a smooth map drifts by something of the order1035
+of the enclosed area, while an active-set map pays a toll proportional to the loop’s diameter1036
+for every wall it crosses — confirming that metabolic networks operate in the discrete active-set1037
+regime rather than behaving like smooth systems.1038
+A.1 Bridge to parametric FBA1039
+The bridge of Theorem A.1 concerns interpolants of a smooth map. The natural parametric-FBA1040
+analogue replaces interpolation by sequences of LP value functions; we state it as a conjecture1041
+and mark what is verified.1042
+Conjecture A.6 (mpLP refinement bridge). Let {Φn} be a sequence of parametric-LP value1043
+functions (minima of tangent-plane families; θ in the right-hand side; nested outer approximations)1044
+converging uniformly to a C2 limit f , with induced complexes Cn. Then µn = D2Φn converges1045
+weakly to D2f dvol provided the complexes satisfy a per-cell discrete-duality identity (structured1046
+complexes) or a stable discrete-duality (dual-diamond) pairing. Along one-dimensional parameter1047
+cuts the conclusion holds unconditionally by monotone telescoping of the concave restriction.1048
+Remark A.7 (Status). The one-dimensional cut case is machine-verified (independent-seed repro-1049
+duction of the refinement experiment: folded Wasserstein distance 0.058 → 0.0039, mass ratio1050
+0.939 → 1.0009 across n = 4 → 128). The general complex case is open; the discrete-duality1051
+pairing stability is the identified missing assumption.1052
+27
+Remark A.8 (Existence vs. resolution). Proposition 2.6 supplies existence of the curvature mea-1053
+sure without refinement sequences, smoothing, or interpolation; Theorem A.1 governs what a1054
+discretely sampled trajectory can resolve of that measure, and at what rate. The two layers are1055
+complementary: the Alexandrov layer removes the extrinsic hypotheses, the refinement bridge1056
+keeps the quantitative rate.1057
+B Proofs1058
+This appendix proves the results of the manuscript in full. Where an argument would repeat1059
+textbook material, the standard source is cited in lieu of reproduction; the two long technical1060
+arguments (Lemma 2.10 and the reconstruction part (iv) of Theorem A.1) are delegated to Ap-1061
+pendix C and cited there.1062
+B.1 Proof of Proposition 2.61063
+Write the primal as max{c⊤v : Sv = 0, ℓ(θ) ≤ v ≤ u(θ)} with ℓ,u aﬀine in θ. Its dual is1064
+min
+{
+u(θ)⊤w+ − ℓ(θ)⊤w− : S⊤y + w+ − w− = c, w± ≥ 0 } ,
+with y free. The constraint set D of the dual does not involve θ, so by weak duality every1065
+dual-feasible triple furnishes an aﬀine upper bound on Φ, and by strong duality (feasibility and1066
+boundedness are hypotheses) the value equals the dual optimum. The dual objective is linear in1067
+(w+,w−) for each fixed θ, so the optimum over the polyhedron D is attained at one of its finitely1068
+many vertices. Hence Φ is the pointwise minimum of finitely many aﬀine functions of θ and is1069
+therefore concave and piecewise aﬀine (the polyhedral value-function structure is classical [4, 21]).1070
+Since Φ is concave piecewise aﬀine, −Φ is convex piecewise aﬀine, and for every continuous1071
+piecewise-aﬀine function the distributional second derivative is the finite signed facet measure1072
+computed in the proof of Proposition 2.7 below; each facet density of D2(−Φ) is positive semidef-1073
+inite because −Φ is convex — the jump of the gradient across a facet of a continuous convex1074
+piecewise-aﬀine function is purely normal, [∇(−Φ)]F = αF nF with αF ≥ 0 by monotonicity of1075
+the subdifferential. This is the piecewise-aﬀine instance of the Alexandrov Hessian measure of a1076
+convex function [1]; in particular D2(−Φ) is a finite symmetric positive-semidefinite matrix-valued1077
+Radon measure. As a measure it is a function of Φ alone, and Φ is a function of the LP data1078
+(c,S,ℓ,u) alone: no optimal-flux selection rule enters either object. Every measurable selection1079
+v∗ of optima reproduces the same Φ = c⊤v∗, so D2(−Φ) is selection-invariant; the selection acts1080
+only on the flux layer D2v∗, whose mass moves by ten orders of magnitude between two lexico-1081
+graphic tie-breaks while the value layer stays exactly invariant (the controlled follower-variable1082
+experiment, §3.1).1083
+For the GPR structure, recall that under multiplicative activity scaling the capacity of a GPR-1084
+constrained reaction is built from gene activities by min (AND) and max (OR) nodes. AND-only1085
+rules: the capacity mink ak(θ) uj is the conjunction of the aﬀine inequalities vj ≤ ak(θ) uj , one per1086
+participating gene, so the feasible set remains a polyhedron with θ entering only through aﬀine1087
+right-hand sides, and the concavity argument above applies verbatim (AND-only subnetworks1088
+retain concavity). Exchange-bound families: the bounds are aﬀine in θ by assumption; the same1089
+argument applies. Single-gene axes: hold all activities at the reference level and vary one gene.1090
+AND gates fall under the previous case. For an OR gate with further genes held at reference1091
+activity, the branch max(ag(t), 1) uj is dominated by the constant reference branch for ag(t) ≤ 11092
+— the knockdown direction of the empirical trajectories — so the bound is constant; if the1093
+varying gene is the gate’s only member, the bound is aﬀine. Either way the axis restriction is a1094
+parametric LP with aﬀine or constant bounds, hence concave. Failure under OR: an OR gate1095
+with two genes, capacity max(θ1,θ2), all else unbounded, gives Φ(θ1,θ2) = max(θ1,θ2), which is1096
+convex and concave only if aﬀine: at θA = (1, 0) and θB = (0, 1) the midpoint ( 1 2 , 1 2 ) violates1097
+concavity by exactly 1 2 (the canonical measured violation; the random off-diagonal two-gene1098
+28
+probe violates by 0.548). OR-containing rules: the value function is the maximum of finitely1099
+many concave piecewise-aﬀine functions, one per branch selection, hence continuous piecewise1100
+aﬀine, and it carries the signed crease measure of Proposition 2.12; only the Monge–Ampère layer1101
+(Propositions 2.7 and 2.8) requires the concave class.1102
+B.2 Proof of Proposition 2.71103
+(i). Let {τ } be the finite cell decomposition on which f is aﬀine, with cell gradients gτ = ∇f |τ .1104
+For a test function φ ∈ C∞ c (Ω) and indices i,j, the definition of distributional derivatives and a1105
+cellwise Green identity give1106
+⟨∂i∂j f,φ⟩ =
+∫
+Ω
+f∂i∂j φ dvol = −
+∑
+τ
+(gτ )j
+∫
+∂τ
+φ (ντ )i dHp−1,
+where ντ is the outward normal of τ ; the boundary terms on ∂Ω vanish for φ compactly supported.1107
+On an interior facet F shared by cells τ +,τ − the two outward normals are opposite, so the facet1108
+contributes −([g]F )j (nF )i
+∫
+F φ dHp−1 with [g]F = gτ + − gτ − and nF = ντ + ; the jump is constant1109
+along F because f is aﬀine on each cell. Since f is continuous, the tangential components1110
+of the gradient agree across F (both equal the tangential derivative of the common trace), so1111
+[g]F is purely normal, [g]F = [∂nf ]F nF , and the facet density (g+ − g−) ⊗ nF = [∂nf ]F nF ⊗1112
+nF is symmetric and constant on F . Hence the singular part of D2f is the finite facet sum1113 ∑
+F [∂nf ]F nF ⊗ nF Hp−1|F . There are no atoms: each facet F incident on a codimension-two1114
+vertex v meets Bε(v) in (p − 1)-measure at most Cεp−1 (a ball of F ’s aﬀine hull), and there are1115
+finitely many facets, so the total variation mass in Bε(v) is O(εp−1) = O(ε) in the plane — the1116
+measured log–log slope 1.000.1117
+(ii). For convex f the Monge–Ampère measure is defined by νf (E) = |∂f (E)|, the Lebesgue1118
+measure of the image of the subdifferential [10]. At an interior cell point the subdifferential is the1119
+single gradient; at a facet point it is the segment conv{g+,g−}, of area zero; at a codimension-1120
+two vertex v the subdifferential is the convex hull of the gradients of the aﬀine pieces active at1121
+v (the max rule for subdifferentials, 21), which for three or more active pieces in the plane is1122
+a two-dimensional polytope — the normal fan of v. Hence νf ({v}) = | conv{ni}|, the volume1123
+of the normal fan, and these are the only atoms, since facet-level subdifferentials carry zero1124
+two-dimensional area. The measured constancy of the atom under ε-shrinking of the vertex1125
+neighborhood is the ε → 0 limit of this identity (0.5 for the canonical right-triangle fan).1126
+B.3 Proof of Proposition 2.81127
+Let g = −Φ, convex piecewise aﬀine (Proposition 2.6). The minimum of a linear objective over1128
+the dual polyhedron D is attained at a vertex, so g is the maximum of the finitely many aﬀine1129
+dual objectives Ci(θ) = −
+(
+u(θ)⊤w+ i − ℓ(θ)⊤w− i ) indexed by the basic dual solutions (λi,yi,w± i );1130
+with the parameters carried into the upper bounds as u(θ) = u0 + Uθ, the gradient of the i-th1131
+piece is ∇Ci = −U ⊤yi (the bound prices yi are the sensitivity coeﬀicients of the value function1132
+— Danskin’s theorem [6]). The pieces active at θv are exactly those of the basic dual solutions1133
+optimal at θv, and the dual optimal face is the face of D on which the θv-objective attains the1134
+optimum, whose vertices are precisely those basic optimal solutions [4, 29].1135
+By the max rule [21], ∂g(θv) = conv{∇Ci : i active}, the normal fan of g at θv; and by the1136
+subdifferential-image formula for the Monge–Ampère measure (proof of Proposition 2.7(ii); 10),1137
+det D2(−Φ)({θv}) = νg({θv}) = |∂g(θv)| = ⏐⏐conv{∇Ci} ⏐⏐,
+the area of the normal fan: the first identity of the display. For the second, the linear map1138
+y ↦→ U ⊤y sends the dual optimal face to the polytope conv{U ⊤yi} = − conv{∇Ci} (linear maps1139
+commute with convex hulls), so the two polygons are reflections of each other through the origin1140
+and have equal area:1141 ⏐⏐conv{∇Ci} ⏐⏐ = ⏐⏐{ U ⊤y : (λ,y) optimal dual }⏐⏐.
+29
+The machine verification enumerates the dual optimal face directly: vertex refined to machine1142
+precision by the exact triple-tie solve, Φ(θv) matching the LP value to 10−15, fan area 0.2351143
+against dual-face enumeration area 0.235000068 over 16 direction LPs.1144
+B.4 Proof of Lemma 2.101145
+The proof is delegated to Appendix C: well-definedness of the staged selections by compactness1146
+and coordinate pinning; polyhedral chamber structure of each stage by multi-parametric LP the-1147
+ory [4]; polyhedrality of the coordinate-fixing step by Fourier–Motzkin elimination [29]; continuity1148
+and piecewise aﬀinity of the inverse of the injective polyhedral projection.1149
+B.5 Proof of Theorem 2.111150
+Φ = c⊤v∗ holds pointwise by optimality. Both sides are continuous piecewise aﬀine (Lemma 2.101151
+for v∗; LP value function theory for Φ), and differentiation of distributions is linear: applying D21152
+to the pointwise identity gives the measure identity D2Φ = ∑ r cr D2v∗ r . Restricting to a crease1153
+facet F gives the per-crease form ∆Φ′(tk) = c⊤∆v′(tk) at every crease time tk of any piecewise-1154
+aﬀine trajectory, and the contraction bound |∆Φ′| ≤ ‖c‖∞‖∆v′‖1 is Hölder’s inequality. (i) An1155
+event with unique optima on both sides is a transversal optimal-vertex switch; its slope jump1156
+satisfies c⊤∆v′ = ∆Φ′ ⁄= 0 unless the value function is aﬀine through it, which would force the1157
+optimum to persist — hence objective-invisibility (c⊤∆v′ = 0, ∆v′ ⁄= 0) occurs exactly inside1158
+≥ 1-dimensional optimal faces, where the tie-break selects among vertices without moving the1159
+objective; Theorem 2.11(ii) is the sparse-objective special case. The regularity input (continuity1160
+and piecewise aﬀinity of v∗) is measured, not assumed: segment residuals ≤ 8 × 10−14 (§3.1,1161
+glucose sweep) and Φ piecewise aﬀine at 4.2 × 10−13 (§3.7).1162
+B.6 Proof of Proposition 2.12 (collapse)1163
+If f is λ-semiconvex, then D2f + λI · Leb ≽ 0 as symmetric-matrix measures. For continuous1164
+piecewise-aﬀine f , D2f is supported on the codimension-one skeleton, hence purely singular with1165
+respect to Lebesgue; testing the inequality on skeleton sets forces the singular part itself PSD,1166
+so D2f ≽ 0. Mollifying, D2(f ∗ ρε) = (D2f ) ∗ ρε ≽ 0, and f ∗ ρε → f uniformly, so f is1167
+convex as a uniform limit of convex functions. The converse is trivial. The numerical form: the1168
+smallest violating scale hmax(λ) of the OR-plus-cap value function satisfies hmax = 1/(2λ) — i.e.1169
+λhmax = 1/2, the measured 0.500 identity of the OR-plus-cap value function below — exactly,1170
+i.e. no finite semiconvexity constant exists at any scale. The signed-layer statement is elementary1171
+distribution theory: a continuous PWL function has distributional D2 supported on its crease1172
+skeleton, a finite symmetric Radon measure with per-crease sign flags.1173
+B.7 Proof of Proposition 2.131174
+At a generic codimension-two vertex of a convex PWL f on R2, exactly three facets meet with1175
+gradients n1,n2,n3 (cyclically ordered). The Monge–Ampère atom is the volume of the normal1176
+fan conv{ni} (the gradient image sweeps the triangle). Writing ji = ni+1 −ni for the codimension-1177
+one jumps, twice the fan area is | det(j1,j2)| (the shoelace formula on the triangle), giving atom1178
+= 1 2 | det(j1,j2)| = 1 2 |j1||j2| sin ∠; the product |j1||j2| overestimates by 2/ sin ∠ ≥ 2 with equality1179
+iff j1 ⊥ j2. The simplex-fan generalization to dimension p is the same shoelace argument on a1180
+p-simplex fan. Machine verification: 400 random max-of-aﬀine vertices, determinant = fan area1181
+to 8.9 × 10−16, the 2/ sin ∠ law to 2.5 × 10−12, orthogonal edge case exactly 2.1182
+B.8 Proof of Theorem A.11183
+(i). The interpolant uh is continuous piecewise aﬀine, so the facet computation of the proof of1184
+Proposition 2.7(i) applies verbatim: D2uh is the finite signed measure ∑ F [∇uh]F ⊗ nF Hp−1|F1185
+30
+over the interior facets of Th, with the jump constant on each facet (hence the atom AF =1186
+[∇uh]F ⊗ nF |F | of Definition 2.1, and [∇uh]F = [∂nuh]F nF by continuity of uh). No atoms sit1187
+on lower-dimensional strata: the mass in Bε(v) around a point v of a codimension-two stratum1188
+is at most ∑ F ∋v |[∂nuh]F | Hp−1(F ∩ Bε(v)) = O(εp−1) → 0, each facet being a (p − 1)-polytope1189
+whose intersection with the ball is contained in a (p − 1)-ball of radius ε.1190
+(ii). For φ ∈ C∞ c (Ω), ⟨D2uh,φ⟩ = ∫ Ω uh D2φ dvol by the definition of distributional deriva-1191
+tives; no boundary terms arise because φ is compactly supported. The interpolation bound1192
+‖u − uh‖∞ ≤ 1 2 h2|u|C2 holds on shape-regular families by a barycentric argument: for x ∈ τ with1193
+vertices zi and barycentric coordinates λi(x), uh(x) − u(x) = ∑ i λi(x) ( u(zi) − u(x) ) , and Taylor’s1194
+formula at x gives u(zi) − u(x) = ∇u(x)⊤(zi − x) + Ri with |Ri| ≤ 1 2 |u|C2 |zi − x|2; the linear terms1195
+sum to ∇u(x)⊤(∑ i λi(x)zi − x ) = 0 (the barycenter identity), leaving ‖uh − u‖∞ ≤ 1 2 h2|u|C2 .1196
+Hence
+∫
+(uh − u) D2φ → 0 and ⟨D2uh,φ⟩ → ∫ uD2φ = ⟨µ,φ⟩. For the flat-norm statement, the1197
+Kantorovich–Rubinstein norm is the dual norm over the class {ϕ : Lip(ϕ) ≤ 1, ‖ϕ‖∞ ≤ 1} [26];1198
+on the compact Ω this class is uniformly equicontinuous and uniformly bounded, hence totally1199
+bounded in the uniform norm (Arzelà–Ascoli). Weak convergence holds against each element1200
+of a uniform ε-net of the class by the first part of this item, and the uniform mass bound of1201
+part (iii) controls the remainder of the class, so the supremum over the whole class converges:1202
+‖µh − µ‖KR → 0, componentwise and hence entrywise. No convergence of total variation is used1203
+or needed, consistent with part (iii).1204
+(iii). For the upper bound, the gradient of the linear interpolant satisfies, on each simplex τ1205
+and for every x ∈ τ ,1206
+∇uh|τ − ∇u(x) =
+∑
+i
+Ri(x) ∇λi, |Ri(x)| ≤ 1 2 h2|u|C2(τ ),
+a decomposition obtained from the same barycentric representation, using ∑ i ∇λi = 0 and1207 ∑
+i(zi − x)∇λ⊤ i = I; shape regularity gives |∇λi| ≤ C/h, so ‖∇uh − ∇u‖L∞(τ ) ≤ Ch|u|C2 . At1208
+an interior facet F with midpoint m, |[∇uh]F | ≤ 2Ch|u|C2 , and |F | ≤ Chp−1; quasi-uniformity1209
+bounds the number of facets by C|Ω|h−p. Summing the entrywise norms of the atoms, ‖µh‖TV ≤1210
+C |u|C2 |Ω|, uniformly in h. For the liminf, the total variation of a matrix-valued measure is the1211
+sum of the total variations of its entries, each lower semicontinuous under weak convergence [3],1212
+so lim inf h ‖µh‖TV ≥ ‖µ‖TV. That convergence of the total variation itself fails in general is1213
+the content of Remark A.2 (exact ratios 3 − 1/n and 1.4 − 1/n; generic smooth maps 3.6–4.4,1214
+including convex data). In the one-signed regime along a one-dimensional family the telescoping1215
+identity restores it: for convex u ∈ C2 on [a,b] with mesh a = t0 < · · · <tN = b, the interpolant1216
+uh is convex, its slope process u′ h is nondecreasing piecewise constant, and1217
+‖µh‖TV = µh([a,b]) =
+∑
+k
+∆u′ h(tk) = u′ h(b) − u′ h(a) → u′(b) − u′(a) = µ([a,b]) = ‖µ‖TV,
+the endpoint slopes being one-sided secant slopes of u; the concave case is identical up to sign.1218
+The parametric-LP value function is concave, so its one-dimensional restrictions sit in this regime,1219
+as does κµ along a C1 trajectory.1220
+(iv). The reconstruction statement is proved in Appendix C (quadratic exactness of the1221
+per-cell facet sum on structured complexes, a third-order Taylor remainder bound, and the L11222
+summation over cells).1223
+(v). At fixed h, µh is a fixed finite facet sum; for the mollified family and a test ψ,
+∫
+ψ d(µh ∗1224
+φσ) =
+∫
+(ψ ∗ ˜φσ) dµh →
+∫
+ψ dµh as σ → 0, because ψ ∗ ˜φσ → ψ uniformly and µh is a finite1225
+measure: the limit is the atomic measure. For the window, fix σ and let h → 0 first:1226
+µh,σ(x) =
+⟨
+µh, φσ(x − ·)
+⟩
+→
+⟨
+µ, φσ(x − ·)
+⟩
+= (µ ∗ φσ)(x),
+uniformly in x over compact sets, by the weak convergence of part (ii) applied to the family of1227
+translates {φσ(x − ·)}, which is uniformly bounded and equicontinuous in C2, together with the1228
+31
+uniform mass bound of part (iii). The second limit is classical mollification of the smooth density:1229
+‖µ ∗ φσ − D2u‖L1 ≤ Cσ|u|C3 . Combining the two: at matched resolution, with h/σ small enough1230
+that the first error is dominated and σ/Lvar small enough that the second is, the coarse-grained1231
+family µh,σ tracks the smooth curvature density, while for σ ≪ h it resolves the individual atoms1232
+and for σ ≳ Lvar it averages out the very variation it is supposed to measure: the smooth object1233
+exists only inside the window h ≪ σ ≪ Lvar, as measured in §3.6.1234
+B.9 Proof of Proposition A.31235
+The proof combines three facts. (a) Exact polyhedral identity. For a polyhedral surface, the1236
+angle defect at a vertex equals the area of the spherical image of its normal fan: transporting the1237
+incident facet normals to the unit sphere, the spherical polygon they span has area 2π minus the1238
+sum of the exterior angles at the vertex, which is the defect [5, 20]; the identity is machine-verified1239
+to 0.0 on the canonical fan (defect, spherical excess, and fan integral all equal). (b) Smooth graph1240
+identity. For the graph Su = {(x,u(x))}, the Gauss map n(x) = (−∇u(x), 1)/
+√
+1 + |∇u|2 has1241
+spherical Jacobian per unit projected (parameter) area1242
+⏐⏐Jac n ⏐⏐ = K dA dvol = det D2u ( 1 + |∇u|2)3/2 ,
+because the Jacobian with respect to surface area is the Gaussian curvature K = det D2u/(1 +1243
+|∇u|2)2 (the determinant of the shape operator, the classical Gauss-map identity) and the sur-1244
+face element is dA =
+√
+1 + |∇u|2 dvol. (c) Convergence. The vertex defect measure of the1245
+interpolant’s graph assigns to each parameter-domain vertex the spherical area of its normal fan;1246
+by (a) this is the polyhedral Gauss-map image, and the curvature measures of piecewise-flat ap-1247
+proximations converge weakly to the smooth curvature measures [5]. On the graph of uh over1248
+the triangulated parameter domain, the facet normals track the smooth Gauss map at scale h1249
+(the gradient interpolation bound ‖∇uh − ∇u‖∞ ≤ Ch|u|C2 of the proof of Theorem A.1(iii)), so1250
+the union of the vertex normal fans over a parameter region R covers the spherical image n(R)1251
+up to a vanishing boundary discrepancy. Combining (a)–(c), against a test ψ on the parameter1252
+domain,1253 ∫
+ψ dKh →
+∫
+ψ(x) det D2u(x) (
+1 + |∇u(x)|2)3/2 dvol,
+the Gauss-map area density per projected parameter area. The intrinsic Gaussian curvature is the1254
+same integrand divided by
+√
+1 + |∇u|2; the discrepancy factor is exactly √ 1 + |∇u|2 = sec(tilt),1255
+the tilt being the angle between the graph normal and the vertical: the sec law. Recovering1256
+intrinsic curvature therefore requires multiplying by the graph area correction, as stated. The1257
+0.0% excess across the 13 probes spanning tilts 0.11–2.83 and three tilt directions is the numerical1258
+form of the exact factor.1259
+B.10 Proof of Proposition A.51260
+Smooth case. For a C2 map the curvature mass is the total variation of D2u, whose density is the1261
+bounded matrix field D2u: the mass captured by a planar loop of radius ε is at most ‖D2u‖L∞1262
+times the loop’s area πε2 — B(ε) = O(ε2), the measured slope 2.000 on the smooth arm of the1263
+regime-dial design.1264
+Piecewise-aﬀine case. For a piecewise-aﬀine map the mass measure D2v is the facet-layer1265
+measure of the proof of Proposition 2.7(i): finitely many facets, each carrying a bounded density1266
+against (p − 1)-dimensional facet measure. A loop of radius ε meets any given facet line in a1267
+chord of length at most 2ε, so the captured mass is at most density times 2ε per facet crossed:1268
+B(ε) = O(ε). When the kink complex meets the loop transversally, the crossing is genuine, the1269
+chord is of exact order ε, and the captured mass is Θ(ε): the log–log slope 1.00 of the parametric-1270
+FBA arm (76-pair perturbation scan). In general parameter dimension p the same facet-measure1271
+32
+computation gives B(ε) = O(εp−1); the dichotomy as stated is the planar case, which is where it1272
+is measured.1273
+C Technical proofs1274
+The two long arguments deferred from Appendix B.1275
+C.1 Proof of Lemma 2.101276
+Well-definedness. For each θ the feasible set P (θ) = {v : Sv = 0, ℓ(θ) ≤ v ≤ u(θ)} is a nonempty1277
+compact polytope (hypothesis). Stage 1 maximizes a linear objective over P (θ); its argmax P1(θ)1278
+is a nonempty compact face. Stage 2 maximizes the secondary objective over P1(θ), and so on.1279
+Two selection rules complete the lexicographic stack, and we state both. The coordinate-pinned1280
+completion minimizes the coordinates v1,...,vn one at a time, in a fixed order, over the current1281
+face: after the coordinate vj has been fixed to its conditional minimum, the remaining set is the1282
+face intersected with the hyperplane vj = mj ; after all n coordinates every component is pinned1283
+to a specific value, so the final set is a single point v∗(θ) — uniqueness is unconditional. The1284
+engine’s weighted stage 3 (§6) minimizes w⊤v over the compact stage-2 face with the fixed weight1285
+vector w (seed 20240901): for stage-3 objectives of this form the argmin is a unique vertex of1286
+the face for every θ outside a Lebesgue-null set of weight vectors (the finitely many hyperplane1287
+arrangements {w⊤v = w⊤v′}, v ⁄= v′ vertices of the face, bound the exceptional set), so the fixed1288
+seed realizes a generic draw and the pinned vertex is unique for it; the chamber and projection1289
+argument below then applies verbatim, and the coordinate-pinned rule is the representative for1290
+which uniqueness holds for every w. Existence at every stage follows from compactness, and the1291
+lexicographic optimum is therefore well defined under both completions.1292
+Piecewise aﬀinity and continuity. Consider the graph1293
+G =
+{
+(v,θ) : Sv = 0, ℓ(θ) ≤ v ≤ u(θ)
+}
+⊂ Rn × Rp,
+a polyhedron, since ℓ and u are aﬀine. The optimal-set graphs are tracked through the stages by1294
+induction on the stage index k, with the following claim.1295
+Claim. For each objective stage k there is a finite partition of the parameter box into closed1296
+polyhedral chambers {Kk,α} such that the stage-k value Φk is aﬀine on each chamber and the1297
+stage-k graph Gk = {(v,θ) ∈ Gk−1 : c⊤ k v = Φk(θ)} intersects Rn × Kk,α in a polyhedron.1298
+For k = 1 this is the structure theorem of multi-parametric linear programming: for an1299
+LP whose parameters enter aﬀine right-hand sides, the parameter space admits a finite closed1300
+polyhedral chamber cover on which the value is aﬀine and the optimal face varies polyhedrally1301
+[4]. Explicitly, over a chamber K with Φ1 = ℓK aﬀine,1302
+G1 ∩
+(
+Rn × K ) = { (v,θ) : (v,θ) ∈ G, θ ∈ K, c⊤ 1 v = ℓK (θ) } ,
+an intersection of polyhedra; the aﬀine constraint c⊤ 1 v − ℓK (θ) = 0 is legitimate because Φ1 = ℓK1303
+on K, so for θ ∈ K membership in the stage-1 face is exactly this equation. For the induction1304
+step, write each polyhedron Q = Gk ∩ (Rn × Kk) in the form {(v,θ) : Av ≤ b + Bθ} (every1305
+aﬀine constraint in (v,θ) can be so rearranged, with the chamber constraint on θ absorbed into1306
+the right-hand side). The stage-(k+1) value Φk+1(θ) = max{c⊤ k+1v : Av ≤ b + Bθ} is again a1307
+multi-parametric LP value function, so it subdivides Kk into finitely many closed sub-chambers1308
+on which it is aﬀine and the stage-(k+1) graph is polyhedral, exactly as at k = 1 [4]. This proves1309
+the claim for the objective stages: each value Φk is continuous piecewise aﬀine, and each graph1310
+Gk is a finite union of polyhedra, polyhedral over each chamber of a common refinement.1311
+The coordinate-fixing stage keeps polyhedrality by Fourier–Motzkin elimination [29]. Let1312
+Q = Gk ∩ (Rn × K) be one chamber piece of the stage-k graph and let j be the next coordinate1313
+to fix. Consider1314
+Aj =
+{(
+(v,θ), (v′,θ′) ) ∈ Q × Q : θ = θ′, vj ≤ v′ j } ,
+33
+a polyhedron in Rn+p × Rn+p. Its projection onto the first factor is1315
+{
+(v,θ) ∈ Q : vj ≤ v′ j for every (v′,θ′) ∈ Q with θ′ = θ } ,
+which is precisely the stage graph after fixing vj = mj (θ) = min{v′ j : (v′,θ) ∈ Q}; projections of1316
+polyhedra are polyhedra (Fourier–Motzkin elimination), so the fixed-coordinate graph is polyhe-1317
+dral over the chamber, with compact slices preserved. Iterating over the n coordinates, the final1318
+graph G∗ is, over each final chamber Kα, a polyhedron that projects injectively onto Kα, the1319
+v-slice being the single point v∗(θ).1320
+Over each final chamber, v∗ is the inverse of an injective polyhedral projection. Its continuity1321
+is the closed-graph lemma: the graph piece is closed, the slices are singletons, and a function1322
+with closed graph and locally bounded values is continuous. Its piecewise aﬀinity is polyhedral1323
+geometry: the face lattice of the graph polyhedron projects to a finite polyhedral decomposition1324
+of Kα, and on the relative interior of each projected face the inverse map is aﬀine, an injective1325
+aﬀine map between polytopes having an aﬀine inverse on its image [29]. Chambers overlap on1326
+shared faces, and the selections computed on different chambers agree there because v∗(θ) is1327
+unique; gluing the aﬀine pieces along the common closed faces gives a globally defined continuous1328
+piecewise-aﬀine v∗. The graph over each GPR cell is a finite union of the chamber pieces (the1329
+chambers subdivide the cells, since the LP data is aﬀine over a cell), that is, a finite polyhedral1330
+complex, as stated. The measured regularity inputs — path segment residuals ≤ 8 × 10−14 (§3.1)1331
+and Φ piecewise aﬀine at 4.2 × 10−13 (§3.7) — are the numerical form of the exact polyhedral1332
+identities above.1333
+C.2 Proof of Theorem A.1(iv)1334
+Structured complexes. Fix a translation-invariant complex with period h: each cell C carries1335
+a fixed simplex pattern, and the assignment F → C of skeleton facets to cells is translation-1336
+equivariant. Write SC (u) = ∑ F →C AF for the per-cell signed facet sum and ρh(C) = |C|−1SC (u)1337
+for the reconstructed density. Two properties drive the argument.1338
+(a) Quadratic exactness. The map u ↦→ SC (u) is linear, since interpolation is linear in the1339
+data; and SC kills aﬀine functions, since the interpolant of an aﬀine function is exact and no1340
+jumps arise. For the quadratic qH (x) = 1 2 x⊤Hx, scaling homogeneity of the construction (atoms1341
+have the form [∇q] |F | ∼ h · hp−1) gives SC (qH ) = c(P ) hpH with a dimensionless constant1342
+c(P ) depending only on the cell pattern. For the structured right-triangle lattice, c(P ) hp = |C|:1343
+the per-cell atoms Adiag,Avert,Ahoriz of Remark A.2 sum exactly to h2H for the interpolant of1344
+u = 1 2 x⊤Hx (machine-verified to 0.0). Hence SC (q) = |C| D2q exactly for every quadratic q: for1345
+quadratic data the reconstruction is exact, ρh(C) = D2q.1346
+(b) Third-order remainder. Let u ∈ C3 and q its second-order Taylor polynomial at the1347
+cell center xC . On C, |u − q| ≤ Ch3|u|C3 and |u − q|C2 ≤ Ch|u|C3 . On each simplex of the1348
+pattern, the barycentric gradient bound of the proof of Theorem A.1(iii) gives ‖∇(u − q)h‖L∞ ≤1349
+‖∇(u − q)‖L∞ + Ch |u − q|C2 ≤ Ch2|u|C3 , so each facet atom of the remainder is bounded by1350
+Ch2 · hp−1 = Chp+1, and each cell carries a fixed number of facets: |SC (u − q)| ≤ Chp+1|u|C3 .1351
+(c) L1 summation. By (a) and (b),1352
+ρh(C) = |C|−1( SC (q) + SC (u − q) ) = D2u(xC ) + O(h|u|C3 ),
+using D2q = D2u(xC ) and |C| ∼ hp. Summing over cells,1353
+‖ρh − D2u‖L1 = ∑
+C
+∫
+C
+⏐⏐ρh(C) − D2u(x) ⏐⏐ dvol
+≤
+∑
+C
+|C|
+(
+Ch|u|C3 + sup
+x∈C
+⏐⏐D2u(x) − D2u(xC ) ⏐⏐ ) ≤ 2Ch|Ω| |u|C3 ,
+34
+the second term using supx∈C |D2u(x) − D2u(xC )| ≤ h |u|C3 . This is strong L1 convergence1354
+at rate O(h) for u ∈ C3, and consequently ⏐⏐‖ρh‖L1 − ‖D2u‖L1 ⏐⏐ ≤ ‖ρh − D2u‖L1 → 0 with1355
+‖D2u‖L1 = ‖µ‖TV: the no-mass-loss statement in its correct, cell-averaged form.1356
+Unstructured complexes. The unweighted three-facet patch of an arbitrary cell is not the1357
+discrete-duality cell: the correct pairing weights each skeleton facet by its covolume (dual cell) in1358
+the normal direction, which is the framework in which the translation-covariance argument above1359
+is replaced by the discrete-duality (dual-diamond) identities [5]. The theorem therefore asserts1360
+the structured case, proved above, and records the pairing required for the general statement.1361
+Data, Software, and Code Availability1362
+All figures, tables, and numerical claims in this manuscript are produced by committed scripts1363
+from deposited artifacts; the complete bundle (generation scripts, result artifacts, genome-scale1364
+models, data manifests with SHA-256 checksums, and the verification scripts that re-derive ev-1365
+ery manuscript number) is available at github.com/ MIKEAA2020/metabolic-curvature-measure,1366
+and the compile-ready submission package of this manuscript (LaTeX sources, figures, and the1367
+compiled PDF) is archived on Zenodo at DOI 10.5281/zenodo. 22941018 (CC-BY 4.0). Genome-1368
+scale models (iJO1366, iML1515) were obtained from the BiGG database; expression compendia1369
+from M3D and PRECISE; proteome data from PaxDb and the condition-dependent proteome of1370
+Schmidt et al.; all sources are public and cited in the reference list. No new experiments were1371
+performed.1372
+Funding1373
+None.1374
+Competing Interests1375
+The author declares no competing interests.1376
+Ethics Approval1377
+Not applicable.1378
+Declaration of Generative AI in Scientific Writing1379
+GLM (Z.ai) and DeepSeek AI assisted with development and documentation of analysis code. All1380
+AI-assisted content was reviewed, verified, and edited by the author, who takes responsibility for1381
+the final content.1382
+CRediT Authorship Contribution Statement1383
+Amin Abaee: Conceptualization, Methodology, Software, Validation, Formal analysis, Investi-1384
+gation, Data curation, Writing – original draft, Writing – review and editing, Visualization.1385
+References1386
+[1] Alexandrov AD (1939) Almost everywhere existence of the second differential of a convex function and1387
+some properties of convex functions connected with it. Leningrad University Annals (Mathematics1388
+Series) 6: 3–35. In Russian.1389
+35
+[2] Barrett T, Wilhite SE, Ledoux P, Evangelista C, Kim IF, Tomashevsky M, et al. (2013) NCBI GEO:1390
+archive for functional genomics data sets—update. Nucleic Acids Research 41: D991–D995.1391
+[3] Billingsley P (1999) Convergence of Probability Measures. 2nd edition. New York: Wiley.1392
+[4] Borrelli F, Bemporad A, Morari M (2003) Geometric algorithm for multi-parametric linear program-1393
+ming. Journal of Optimization Theory and Applications 118: 515–540.1394
+[5] Cheeger J, Müller W, Schrader R (1984) On the curvature of piecewise flat spaces. Communications1395
+in Mathematical Physics 92: 405–454.1396
+[6] Danskin JM (1967) The Theory of Max-Min and its Application to Weapons Allocation Problems.1397
+Berlin: Springer.1398
+[7] Edwards JS, Ibarra RU, Palsson BO (2001) In silico predictions of Escherichia coli metabolic capa-1399
+bilities are consistent with experimental data. Nature Biotechnology 19: 125–130.1400
+[8] Faith JJ, Hayete B, Thaden JT, Mogno I, Wierzbowski J, Cottarel G, et al. (2007) Large-scale map-1401
+ping and validation of Escherichia coli transcriptional regulation from a compendium of expression1402
+profiles. PLoS Biology 5: e8.1403
+[9] Faith JJ, Driscoll ME, Fusaro VA, Cosgrove EJ, Hayete B, Juhn FS, et al. (2008) Many microarrays1404
+database: Affymetrix microarray data and statistical processing routines for transcriptional network1405
+analysis. Nucleic Acids Research 36: D866–D870.1406
+[10] Gutiérrez CE (2001) The Monge-Ampère Equation. Boston: Birkhäuser.1407
+[11] Heinrich R, Rapoport TA (1974) A linear steady-state treatment of enzymatic chains: general prop-1408
+erties, control and effector strength. European Journal of Biochemistry 42: 89–95.1409
+[12] Huangfu Q, Hall JAJ (2018) Parallelizing the dual revised simplex method. Mathematical Program-1410
+ming Computation 10: 119–142.1411
+[13] Ibarra RU, Edwards JS, Palsson BO (2002) Escherichia coli K-12 undergoes adaptive evolution to1412
+achieve in silico predicted optimal growth. Nature 420: 186–189.1413
+[14] Kacser H, Burns JA (1973) The control of flux. Symposia of the Society for Experimental Biology 27:1414
+65–104.1415
+[15] Kochanowski K, Volkmer B, Gerosa L, Haverkamp van Rijsewijk BR, Schmidt A, Heinemann M (2013)1416
+Functioning of a metabolic flux sensor in Escherichia coli. Proceedings of the National Academy of1417
+Sciences 110: 2050–2055.1418
+[16] Lewis NE, Hixson KK, Conrad TM, Lerman JA, Charusanti P, Polpitiya AD, et al. (2010) Omic1419
+data from evolved E. coli are consistent with computed optimal growth from genome-scale metabolic1420
+network models. Molecular Systems Biology 6: 390.1421
+[17] Monk JM, Lloyd CJ, Misra E, King ZA, Sandberg T, Walker R, et al. (2017) iML1515, a knowledge-1422
+base that computes Escherichia coli traits. Nature Biotechnology 35: 904–908.1423
+[18] Orth JD, Thiele I, Palsson BO (2010) What is flux balance analysis? Nature Biotechnology 28:1424
+245–248.1425
+[19] Orth JD, Conrad TM, Na J, Lerman JA, Lofgren H, Lewis NE, et al. (2011) A comprehensive genome-1426
+scale reconstruction of Escherichia coli metabolism—2011. Molecular Systems Biology 7: 535.1427
+[20] Regge T (1961) General relativity without coordinates. Il Nuovo Cimento 19: 558–571.1428
+[21] Rockafellar RT (1970) Convex Analysis. Princeton: Princeton University Press.1429
+[22] Sastry AV, Gao Y, Szubin R, Hefner Y, Xu P, Dang H, et al. (2019) The Escherichia coli transcriptome,1430
+proteome, and metabolome in precise knockouts of every transcription factor (PRECISE 1.0). bioRxiv.1431
+doi:10.1101/080929.1432
+[23] Schmidt A, Kochanowski K, Vedelaar S, Ahrné E, Volkmer B, Calloni R, et al. (2016) The quantitative1433
+and condition-dependent Escherichia coli proteome. Nature Biotechnology 34: 104–110.1434
+[24] Segrè D, Vitkup D, Church GM (2002) Analysis of optimality in natural and perturbed metabolic1435
+networks. Proceedings of the National Academy of Sciences 99: 15112–15117.1436
+[25] Varma A, Palsson BO (1994) Stoichiometric flux balance models quantitatively predict growth and1437
+metabolic by-product secretion in wild-type Escherichia coli W3110. Applied and Environmental1438
+Microbiology 60: 3724–3731.1439
+[26] Villani C (2009) Optimal Transport: Old and New. Berlin: Springer.1440
+[27] Wang M, Herrmann CJ, Simonovic M, Szklarczyk D, von Mering C (2015) Version 4.0 of PaxDb:1441
+protein abundance data, integrated across model organisms, with a much expanded coverage of the1442
+Arabidopsis thaliana proteome. Proteomics 15: 3143–3146.1443
+36
+[28] Abaee A (2026) A Geometric and Category-Theoretic Theory of Viability: How Sequential Adapta-1444
+tions Induce Path-Dependent Risk. Companion theory manuscript, in preparation.1445
+[29] Ziegler GM (1995) Lectures on Polytopes. New York: Springer.1446
+37

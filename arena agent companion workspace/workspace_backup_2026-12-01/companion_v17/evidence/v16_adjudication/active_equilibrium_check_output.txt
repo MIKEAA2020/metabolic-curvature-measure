@@ -1,0 +1,9 @@
+
+ H root_success False msg The iteration is not making good progress, as measured by the 
+ improvement from the last five Jacobian evaluations. nfev 367 fixed_upper 10 free 45 bound_violation 0.0 max_free_res 0.16313954464923364 natural_res 22.0718089068732 min_upper_force -22.0718089068732 below_0.1 [('G6P', np.float64(0.017529271)), ('FBP', np.float64(0.023262314)), ('PEP', np.float64(0.028443479)), ('AcCoA', np.float64(0.071774764)), ('ASP', np.float64(0.036085319)), ('Glycogen', np.float64(0.00361783)), ('PolyP', np.float64(0.006157223))]
+
+ I root_success False msg The iteration is not making good progress, as measured by the 
+ improvement from the last five Jacobian evaluations. nfev 536 fixed_upper 8 free 49 bound_violation 0.0 max_free_res 0.0381518172020594 natural_res 0.03815181720205629 min_upper_force 1.0977244275579263 below_0.1 [('G6P', np.float64(0.017119308)), ('FBP', np.float64(0.023461146)), ('PEP', np.float64(0.029135665)), ('AcCoA', np.float64(0.065270108)), ('ASP', np.float64(0.039444044)), ('Glycogen', np.float64(0.003039673)), ('PolyP', np.float64(0.006445775))]
+
+ J root_success True msg The solution converged. nfev 40 fixed_upper 28 free 33 bound_violation 0.0 max_free_res 6.299221561034685e-12 natural_res 6.299221561034685e-12 min_upper_force 4.996610593061659 below_0.1 [('G6P', np.float64(0.007424403)), ('FBP', np.float64(0.029473609)), ('PEP', np.float64(0.040540106)), ('AcCoA', np.float64(0.013055692)), ('ASP', np.float64(0.04608993)), ('Glycogen', np.float64(0.005213921)), ('PolyP', np.float64(0.093528371)), ('DHAP', np.float64(0.091243461)), ('G3P', np.float64(0.091243461))]
+free_block spectral_abscissa -0.049999999995194264 smallest cap force 4.996610593061659 upper species ['ADP', 'Pi', 'OAA', 'PYR', 'ALA', 'MAL', 'GLU', 'ALDO3', 'ALDO4', 'ALT1', 'ALT2', 'ALT3', 'ALT4', 'ALT5', 'ALT6', 'ASPAT1', 'ASPAT2', 'ASPAT3', 'ASPAT4', 'ALT7', 'ALT8', 'MDH1', 'MDH2', 'PDH1', 'PDH2', 'PPK1', 'PPK2', 'TF']

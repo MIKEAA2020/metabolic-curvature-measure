@@ -1,0 +1,180 @@
+\section{The Smooth Envelope of Algorithmic Rate-Distortion
+Surrogates}\label{sec:smooth-envelope}
+
+The finite-code family below provides a smooth model, not a proved
+smooth extension of the discrete algorithmic distance. We establish
+its precise soft-minimum, regularity and active-direction properties;
+effective curvature approximation and the asymptotic algorithmic
+bridge require additional hypotheses.
+
+\begin{definition}[Smooth finite-code rate-distortion surrogate]
+\label{def:ard-surrogate}
+Let $\{c_j\}_{j=1}^N$ be a nonempty finite code family with lengths
+$\ell_j$ and reconstructions $\widehat x_j$. Let $d_j(x)=d(x,\widehat
+x_j)$ be $C^2$, and let $\psi_s(t)=s\log(1+e^{t/s})$. For
+$\tau,\beta,s>0$ and $D\ge0$ define
+\begin{equation}\label{eq:ard-surrogate}
+ r_{\tau,\beta,D,s}(x)=-\tau\log\!\sum_{j=1}^N
+ \exp\!\left(-\frac{\ell_j\log2+\beta\psi_s(d_j(x)-D)^2}{\tau}\right).
+\end{equation}
+For fixed parameters this is $C^2$. Prefix-freeness may be imposed
+when interpreting the codes, but is not needed for the finite-family
+regularity estimates below.
+\end{definition}
+
+\begin{proposition}[A positive smooth budget margin]
+\label{prop:ard-surrogate}
+Let $r$ be a surrogate, let $\phi$ be $C^2$ and convex on an interval
+containing its values, and choose a budget $b>0$. Then
+\[
+ h(x)=b-D_\phi(r(x),r(x_0))
+\]
+is $C^2$ and $h(x_0)=b>0$; consequently it is positive on some
+neighborhood of $x_0$. If a $C^2$ policy-to-state map is specified,
+the resulting positive margin meets the local margin regularity
+hypothesis of Theorem~\ref{thm:smallloop}. This construction does not
+by itself identify the budget or surrogate with physical viability or
+with the discrete algorithmic distance.
+\end{proposition}
+\begin{proof}
+For fixed second argument the Bregman divergence is $C^2$ in its
+first argument, and $D_\phi(z,z)=0$. Continuity gives a positive
+neighborhood; composition with a $C^2$ state map preserves regularity.
+\end{proof}
+
+\begin{conjecture}[Algorithmic upper-envelope bridge]
+\label{conj:alg-envelope}
+For a specified effective code enumeration and a specified family of
+positive smooth margins, construct an effectively approximable
+curvature majorant with a quantitative, non-vacuous comparison to
+the surrogate curvatures as the code bound grows, and relate it to
+the algorithmic rate-distortion quantity. The necessary representation,
+normalization and uniform error rate are part of the conjecture; the
+finite envelope theorem below does not settle it.
+\end{conjecture}
+
+\begin{definition}[Envelope over a compact parameter family]
+\label{def:smooth-envelope}
+Fix compact positive ranges for $\tau,\beta,s$, a compact range for
+$D$, and a finite collection of nonempty sub-code families. Let $Q$
+be their finite disjoint union of compact parameter boxes. For each
+$q\in Q$ let $r_q$ denote the corresponding surrogate, and set
+\begin{equation}\label{eq:smooth-envelope}
+ E(x)=\max_{q\in Q}r_q(x).
+\end{equation}
+The maximum exists because $q\mapsto r_q(x)$ is continuous on $Q$.
+The maximum equals the supremum over any dense subfamily, although an
+argmax need not lie in that dense subfamily.
+\end{definition}
+
+\begin{lemma}[Soft-minimum and uniform gradient bounds]
+\label{lem:uniform-lip}
+Let $c_j(x)=\ell_j\log2+\beta\psi_s(d_j(x)-D)^2$ and
+$m(x)=\min_j c_j(x)$. For a code family of size $N$,
+\[
+ m(x)-\tau\log N\le r_q(x)\le m(x),\qquad
+ \nabla r_q(x)=\sum_j w_j(x)\,2\beta\psi_s(d_j-D)\psi_s'(d_j-D)
+ \nabla d_j(x),
+\]
+where $w_j=e^{-c_j/\tau}/\sum_k e^{-c_k/\tau}$. On each compact
+$K\subset\mathbb R^n$, the family is uniformly Lipschitz. Explicitly,
+if $R_K=\max_j\sup_{x\in\operatorname{conv}K}|d_j(x)|$ and
+$G_K=\max_j\sup_{x\in\operatorname{conv}K}\|\nabla d_j(x)\|$, then
+one bound is
+\[
+ L_K=2\beta_{\max}(R_K+D_{\max}+s_{\max}\log2)G_K.
+\]
+\end{lemma}
+\begin{proof}
+Factor the largest exponential out of the sum to obtain the soft-min
+sandwich. Differentiating the outer $-\tau\log$ cancels the $-1/\tau$
+in the exponent, giving the displayed positive weighted average. Since
+$0\le\psi_s'\le1$ and $\psi_s(t)\le t_++s\log2$, the gradient is
+bounded by $L_K$ on the convex hull of K. Integrating along line
+segments yields the stated Lipschitz bound; no denominator estimate or
+prefix-free assumption is needed.
+\end{proof}
+
+\begin{theorem}[Finite-code envelope and active gradients]
+\label{thm:smooth-envelope}
+Assume $r_q$ and $\nabla_x r_q$ are continuous jointly in $(x,q)$ on
+$\mathbb R^n\times Q$. Write $A(x)=\operatorname{argmax}_{q\in Q}r_q(x)$.
+Then:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item[(a)] $E$ is locally Lipschitz, with the bound of
+Lemma~\ref{lem:uniform-lip}.
+\item[(b)] If $A(x)=\{q^*\}$, then $E$ is differentiable at $x$ and
+$\nabla E(x)=\nabla r_{q^*}(x)$.
+\item[(c)] The Clarke subdifferential is
+$\partial^C E(x)=\operatorname{conv}\{\nabla r_q(x):q\in A(x)\}$.
+\item[(d)] The ordinary one-sided directional derivative and the Clarke
+support agree and are
+$E'(x;v)=\max_{q\in A(x)}\nabla r_q(x)\cdot v$.
+\item[(e)] For a specified finite-dimensional base metric and
+continuous curvature action $F_x(\omega)$ on unit simple bivectors,
+define the raw directional envelope statistic
+\begin{equation}\label{eq:kappa-alg}
+ K_E(x)=\frac1{V_{\max}}\sup_{\|\omega\|=1,\ \omega\ \mathrm{simple}}
+ [E'(x;F_x(\omega))]^+,\qquad V_{\max}>0.
+\end{equation}
+It dominates the corresponding raw directional statistic of every
+$q\in A(x)$, with the same normalization. No such domination of
+non-active surrogates follows in general, and this statistic is not
+identified with the ratio-form $\kk$ of Definition~\ref{def:kv}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) follows by taking the supremum of the common Lipschitz bound.
+The compact-index Danskin theorem gives (b) and the directional max
+formula (d). For a compact family jointly $C^1$ in the state with
+continuous gradients, the Clarke max rule gives (c); the same formula
+shows Clarke regularity and equality with (d). The unit simple bivectors
+form a compact set in finite dimension; (e) follows by taking positive
+parts and suprema in the active-gradient inequality. For a non-active
+counterexample use $E(x)=\max(0,x)$ at $x=-1$ in direction $+1$:
+$E'=0$ but the inactive branch derivative is $1$.
+\end{proof}
+
+\begin{proposition}[Effective finite-family special case]
+\label{prop:effective-envelope}
+At a computable point $x$ suppose the surrogate family is finite,
+its values and gradients and the curvature action are computable, and
+one has a computable positive gap separating a unique maximizer from
+all other family members. Suppose also that $V_{\max}>0$ and the
+finite-dimensional base metric are computable. Then $E(x)$,
+$\nabla E(x)$ and the raw statistic $K_E(x)$ in~\eqref{eq:kappa-alg}
+are computable to any prescribed accuracy.
+\end{proposition}
+\begin{proof}
+Approximate all finitely many values sufficiently to identify the
+maximizer using the given gap, and then approximate its gradient.
+On the effectively compact unit simple-bivector set, the resulting
+computable continuous directional function has an effective modulus;
+finite nets therefore give two-sided approximations to its supremum.
+This uses the explicit computability and separation assumptions, not
+compactness and continuity alone.
+\end{proof}
+
+\begin{remark}[What remains of the algorithmic bridge]
+\label{rem:envelope-distD}
+The soft-min bound compares $r_q$ to the penalized finite-code costs
+$c_j$, not automatically to the shortest feasible code. Outside-ball
+codes retain positive weight; even inside the ball the softplus penalty
+is generally nonzero. Identifying a limit with $\distD$ requires a
+specified enumeration, effective approximation and parameter limits.
+Likewise, Clarke support is not generally a continuous function of x:
+for $E(x)=\max(0,x)$ its support in direction $+1$ is $0$ for $x<0$
+and $1$ at $x=0$. Thus continuity and finite nets for the envelope
+values do not by themselves give two-sided computation of its Clarke
+support at arbitrary inputs. The active-set result above preserves the
+valid finite-family content while Conjecture~\ref{conj:alg-envelope}
+remains open.
+\end{remark}
+\begin{remark}[Numerical scope]\label{rem:smooth-envelope-numeric}
+The historical finite-grid checks are exploratory checks of an
+implementation and selected points, not a proof of effective
+computability, domination of inactive branches, or the asymptotic
+algorithmic bridge. The companion regression script checks the
+corrected gradient and soft-min bounds independently.
+\end{remark}
+

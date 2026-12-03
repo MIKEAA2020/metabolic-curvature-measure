@@ -1,0 +1,33 @@
+n= 5 subsets= 31 RAFs= 6 covers= 7 deposited_node_match= True deposited_edge_match= True weak_extra= 0
+union closed= True maximal= [[1, 2, 3, 4, 5]]
+n= 11 subsets= 2047 RAFs= 16 covers= 21 deposited_node_match= True deposited_edge_match= True weak_extra= 0
+union closed= True maximal= [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]
+all 2048 starting sets and singleton events: state-carrying coend iterations 80691 passed
+n 1 reaction count 9 event forward 0.5056493306638047 event pullback 0.5056493306638047
+n 2 reaction count 3 event forward 0.0 event pullback 0
+n 3 reaction count 3 event forward 0.0 event pullback 0
+n 4 reaction count 3 event forward 0.0 event pullback 0
+pinned example n=2 state-carrying optic event 0, old static-feedback optic 7/13
+noncommuting idempotent maps: coend backward {0, 1, 2} physical scheduled backward {0, 1}
+all checks passed; chosen deterministic channel/feedback are not physical validation
+general quantum effect n 1 forward 0.21825285392852345 dual 0.21825285392852345 imag residual 1.354042567158277e-19
+general quantum effect n 2 forward 0.2714623510393443 dual 0.2714623510393443 imag residual 5.2775077258983944e-21
+general quantum effect n 3 forward 0.2714623510393443 dual 0.2714623510393443 imag residual 5.2775077258983944e-21
+general quantum effect n 4 forward 0.2714623510393443 dual 0.2714623510393443 imag residual 5.2775077258983944e-21
+generic nested-channel construction also checked with nonmonotone deflationary map
+non-stabilizing Z descending example: 100 distinct stages (identity channels)
+mapped anchors 37 missing []
+figures 12 unreferenced []
+prior top-level priority topics 13
+audit and report saved; these checks establish anchors and references only
+n= 5 subsets= 31 RAFs= 6 covers= 7 deposited_node_match= True deposited_edge_match= True weak_extra= 0
+union closed= True maximal= [[1, 2, 3, 4, 5]]
+n= 11 subsets= 2047 RAFs= 16 covers= 21 deposited_node_match= True deposited_edge_match= True weak_extra= 0
+union closed= True maximal= [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]
+exhaustive 11-reaction initial subsets 2048 singleton/stage checks 54067 initial sets with strict first closure shrink 640
+intervention remove r3; stages [[1, 2, 4, 5, 6, 7, 8, 9, 10, 11], [1, 2, 5, 6, 7, 8, 9, 10, 11], [1, 2, 5]]
+food closures ['abcdfghijklm', 'abcdg', 'abcdg']
+lost reachability layer fhijklm
+uniform initial-label event B fhijklm pre-update 0.5384615384615384 matched n=1 0.5384615384615384 matched n=2 0.0 static coend square 0.5384615384615384
+the coend-square and reselected-feedback event pullbacks differ; model channel is an artificial encoding
+direct coend normal-form compositions checked: 150 random S,A,B cases, n=1..4

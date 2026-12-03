@@ -1,0 +1,27 @@
+N 24000 steps 1500 Var linear 1.2487876551904251 expected 1.25 Var area 0.25145166397511914 expected .25 cov -0.004523335518644401
+a 0.005 empirical std 0.0002792258198488616 theory 0.00027950849718747374 relative_error 0.0010113371917366276
+a 0.02 empirical std 0.0014101965385095437 theory 0.0014142135623730952 relative_error 0.0028404648141054922
+a 0.1 empirical std 0.012211441459028834 theory 0.012247448713915893 relative_error 0.002939980050387647
+a 0.3 empirical std 0.059865945158344605 theory 0.06 relative_error 0.0022342473609232583
+a 1 empirical std 0.35652098566792434 theory 0.3570714214271425 relative_error 0.0015415284623400138
+convex path example preserves endpoints and viability
+sin orbit fraction 0.500008 reference .5
+threshold tie counterexample and transverse convergence checks passed
+h=0.2000 scaled_coefficient_error=0.03323289 raw_remainder=0.0013293156
+h=0.1000 scaled_coefficient_error=0.01659681 raw_remainder=0.0001659681
+h=0.0500 scaled_coefficient_error=0.0082945005 raw_remainder=2.0736251e-05
+h=0.0250 scaled_coefficient_error=0.0041464114 raw_remainder=2.5915071e-06
+h=0.0125 scaled_coefficient_error=0.0020730138 raw_remainder=3.239084e-07
+coefficient matrix:
+ [[-0.   -0.25 -0.  ]
+ [ 0.25 -0.   -0.06]
+ [-0.    0.06 -0.  ]]
+commutator norm: 0.5656854249492381
+matched     h=0.200 phase=+0.08000000 formula_error=1.1e-16
+matched     h=0.100 phase=+0.02000000 formula_error=1.4e-17
+matched     h=0.050 phase=+0.00500000 formula_error=1e-17
+matched     h=0.025 phase=+0.00125000 formula_error=6.1e-18
+wall-defect h=0.200 phase=-0.22000000 formula_error=0
+wall-defect h=0.100 phase=-0.13000000 formula_error=0
+wall-defect h=0.050 phase=-0.07000000 formula_error=0
+wall-defect h=0.025 phase=-0.03625000 formula_error=0

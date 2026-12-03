@@ -1,0 +1,70 @@
+### Comprehensive Line-Level Audit: `companion_categorical_v15.tex`
+
+**Document Overview:** 6,214 lines (320,866 characters), 179 structural elements, 241 unique `\label` tags.  
+**Overall Assessment:** The LaTeX engineering and internal cross-referencing are exceptionally clean. The primary audit findings concern **epistemic terminology** (specifically *"machine-verified"* in a HoTT/category-theory venue), **environment discipline** (wrapping empirical benchmarks in `\begin{proposition}`), **proof-sketch status** in the $$\infty$$-categorical section, and **cross-paper synchronization** with `journal_manuscript_v22.txt`.
+
+---
+
+### 1. LaTeX & Structural Hygiene (Pass)
+* **Labels & Cross-References:** 241 labels, **0 duplicate labels**, **0 undefined `\ref`/`\eqref` targets**.
+* **Draft Markers:** **0 occurrences** of `TODO`, `FIXME`, `TBD`, `XXX`, `"left to the reader"`, or `"straightforward to verify"` in body text.
+* **Bibliography:** Properly points to `companion_refs_v15` (L6212).
+
+---
+
+### 2. Terminological Risk: *"Machine-Verified"* in a HoTT / Category Theory Paper
+* **Locations:** Header L16; Body L328, L387 (6 body matches total).
+* **Finding:** The manuscript repeatedly describes its numerical checks as *"machine-verified"* (e.g., L387: *"machine-verified statements for the numerics"*). However, there are **0 formal proof-assistant artifacts** (Lean, Coq, or Agda) in the paper.
+* **Referee Risk:** In a paper featuring 2-categories, terminal coalgebras, HoTT, and $$\infty$$-categories, *"machine-verified"* is standard shorthand for **formally verified in a proof assistant** (Lean 4 / Agda / Coq). Using it for floating-point Python/LP scripts will trigger immediate pushback from mathematical referees.
+* **Recommended Fix:** Globally replace *"machine-verified"* with ***"computationally verified"*** or ***"numerically verified"*** (and specify *"script-verified numerics"* at L387).
+
+---
+
+### 3. Theorem-Environment Discipline (16 Unproved Theorem-Like Environments)
+Out of 95 theorem-like and proof environments, **16 theorem-like environments are not immediately followed by a `\begin{proof}`**:
+
+1. **Empirical / Computational Benchmarks Wrapped in `\begin{proposition}` (10 instances, L4787–L5539):**
+   * L4787: `Proposition [Anchor verdicts]`
+   * L5053: `Proposition [Transitive Keio anchor (E12)]`
+   * L5077: `Proposition [Direct primary-source validation (E15)]`
+   * L5104: `Proposition [Cross-rebuild stress test (E16)]`
+   * L5147: `Proposition [Medium-corrected glucose-only re-run]`
+   * L5194: `Proposition [Second perturbation probe: oxygen-limited medium]`
+   * L5284: `Proposition [Third perturbation axis: nitrogen source]`
+   * L5390: `Proposition [Fourth perturbation axis: phosphate limitation]`
+   * L5460: `Proposition [Fifth perturbation axis: iron limitation]`
+   * L5539: `Proposition []`
+   * **Audit Note:** Wrapping empirical metabolic-network benchmark runs (e.g., iron/phosphate/oxygen limitation probes) in mathematical `proposition` environments without proofs creates a genre mismatch.
+   * **Recommended Fix:** Define a dedicated `\newtheorem{benchmark}{Benchmark}[section]` or `\newtheorem{finding}{Empirical Finding}[section]` environment for L4787–L5539 so that `Theorem`/`Proposition` are reserved strictly for proved mathematical statements.
+
+2. **Mathematical Statements Without Immediate Proofs (6 instances):**
+   * **L4135** (`Theorem [maxRAF is the terminal coalgebra]`): Proof is deferred to L6101 (after the Conclusion/Future Directions). *Fix:* Add an explicit forward pointer right after L4135 (`Proof deferred to Appendix~\ref{...}`) if not already present, and ensure the appendix header clearly separates L6101 from the Conclusion (L5986).
+   * **L1713** (`Corollary [Affine Bregman invariance; sufficient condition]`), **L2061** (`Corollary [Unification object]`), **L2079** (`Proposition [Sufficient condition for fixed-point existence]`), **L2520** (`Proposition [Claim F verdict]`), and **L4003** (`Proposition []`): Verify whether each is an immediate one-line consequence of the preceding theorem; if so, add a brief 2–3 line `\begin{proof}...\end{proof}` block to eliminate any appearance of unproved claims.
+
+---
+
+### 4. HoTT / $$\infty$$-Categorical Section: Proof Sketches (L4300–L4375)
+* **Locations:** L4300 (`\infty`-categorical composition theorem) with `\begin{proof}[Proof sketch]` at L4321; fixed-point corollary with `\begin{proof}[Proof sketch]` at L4363.
+* **Finding:** The authors are commendably transparent at L400 (*"proof sketches (marked)"*) and in the Conclusion/Future Directions (noting the $$\infty$$-optic composition as an open problem). However, invoking homotopy pullbacks, presentability, Yoneda, and univalence to lift Banach's contraction theorem to $$\infty$$-categories is non-trivial and remains a sketch rather than a complete proof.
+* **Recommended Fix:** To preempt strict pure-math referee objections, consider downgrading the L4300/L4360 environments from `Theorem`/`Corollary` to **`Conjecture`** or **`Programmatic Proposition`** (matching the existing `Conjecture` environment at L132 / L3450), while retaining the proof sketches as justification.
+
+---
+
+### 5. Cross-Paper Synchronization with `journal_manuscript_v22.txt`
+* **Good Alignment:** `companion_categorical_v15.tex` contains **0 occurrences** of the phrase *"parameter-free"*, completely avoiding the semantic vulnerability flagged by the reviewer on the main manuscript.
+* **Protein-Layer "Buffering" Overclaim (L6013–L6015):**
+  * Current text at L6013–L6015: *"rerouting ($$r = +0.395$$) against a protein-layer null ($$r = -0.083$$) --- supplies the empirical reading: cells keep rerouting capacity ready at the transcript level while buffering its..."*
+  * **Recommended Fix:** Soften L6014–L6015 in sync with the revisions to `journal_manuscript_v22.txt` so it does not overinterpret the $$r = -0.083$$ null as proven translational buffering (e.g., *"while remaining uncoupled at the protein layer, consistent with enzyme turnover latency or post-transcriptional buffering"*).
+* **Version Pointer Drift:** `journal_manuscript_v22.txt` (header comments) still references `companion_categorical_v14.tex`, whereas this file is `v15`. Update the pointer in `journal_manuscript_v22.txt` to `v15` on the next pass.
+
+---
+
+### Summary Checklist of Priority Edits
+
+| Priority | Line(s) | Action |
+| :--- | :--- | :--- |
+| **High** | L16, L328, L387 (+3 others) | Replace *"machine-verified"* with *"computationally verified"* / *"numerically verified"*. |
+| **High** | L4787–L5539 | Move the 10 empirical benchmark blocks out of `\begin{proposition}` into a dedicated `\begin{benchmark}` or `\begin{finding}` environment. |
+| **Medium** | L4300–L4375 | Consider changing `Theorem`/`Corollary` with `[Proof sketch]` to `Conjecture` or `Programmatic Claim` to match pure-math standards. |
+| **Medium** | L1713, L2061, L2079, L2520, L4003 | Add concise `\begin{proof}` blocks (or explicit inline justification) for the 5 unproved mathematical propositions/corollaries. |
+| **Low** | L6013–L6015 | Soften the *"buffering"* interpretation of $$r = -0.083$$ to stay synchronized with the revised `journal_manuscript_v22.txt`. |

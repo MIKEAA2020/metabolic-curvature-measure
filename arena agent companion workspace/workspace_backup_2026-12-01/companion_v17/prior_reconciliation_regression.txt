@@ -1,0 +1,10 @@
+H max_K 100000.05 species ALA sufficient_dt_at_most 9.9999950000025e-06 specific [('ATP', 70604.05), ('NH3', 60001.05), ('alphaKG', 74001.05), ('ASP', 92000.05)]
+I max_K 101000.05 species ALA sufficient_dt_at_most 9.90098519753208e-06 specific [('ATP', 74604.05), ('NH3', 60001.05), ('alphaKG', 79001.05), ('ASP', 92000.05)]
+J max_K 101000.05 species ALA sufficient_dt_at_most 9.90098519753208e-06 specific [('ATP', 78604.05), ('NH3', 60001.05), ('alphaKG', 83001.05), ('ASP', 92000.05)]
+H n 44 max_abs_error {'baseline_conc': 0.0, 'knockout_conc_final': 0.0, 'knockout_min': 0.0, 'recover_conc_final': 0.0} flag_mismatches 0
+I n 46 max_abs_error {'baseline_conc': 0.0, 'knockout_conc_final': 0.0, 'knockout_min': 0.0, 'recover_conc_final': 0.0} flag_mismatches 0
+J n 50 max_abs_error {'baseline_conc': 0.0, 'knockout_conc_final': 0.0, 'knockout_min': 0.0, 'recover_conc_final': 0.0} flag_mismatches 0
+n= 5 subsets= 31 RAFs= 6 covers= 7 deposited_node_match= True deposited_edge_match= True weak_extra= 0
+union closed= True maximal= [[1, 2, 3, 4, 5]]
+n= 11 subsets= 2047 RAFs= 16 covers= 21 deposited_node_match= True deposited_edge_match= True weak_extra= 0
+union closed= True maximal= [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]

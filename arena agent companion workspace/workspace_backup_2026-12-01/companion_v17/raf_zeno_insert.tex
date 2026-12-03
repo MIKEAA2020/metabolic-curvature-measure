@@ -1,0 +1,40 @@
+\begin{proposition}[No RAF-count-only lower bound for a channel gap]
+\label{prop:raf-zeno-bound}
+Fix any nonempty finite RAF and any $\eta>0$. Even if every catalyst
+is assigned a finite-dimensional CPTP semigroup with a strictly
+positive dissipative gap, those assumptions alone do not impose a
+positive lower bound depending only on the RAF cardinality: the
+assigned gaps can all be smaller than $\eta$.
+\end{proposition}
+\begin{proof}
+For a qubit define $\mathcal L_\lambda(\rho)=
+\lambda(\mathrm{tr}(\rho)I/2-\rho)$ with $\lambda>0$. The CPTP
+semigroup is
+$e^{t\mathcal L_\lambda}(\rho)=e^{-\lambda t}\rho+
+(1-e^{-\lambda t})\mathrm{tr}(\rho)I/2$; its nonzero eigenvalues
+are $-\lambda$, so its decay gap is $\lambda$. Assign this same
+semigroup to each catalyst, choosing $0<\lambda<\eta$. The RAF and
+its cardinality are unchanged. Therefore no count-only strictly
+positive gap lower bound follows. A lower bound for a distinct
+measurement-renewal rate would likewise need an explicit definition
+and a model linking that rate to the assigned channels.
+\end{proof}
+
+\begin{remark}[A conditional serial relaxation model]
+\label{rem:raf-zeno-verification}
+One may impose a separate model with $n\ge1$ serial exponential
+relaxation stages, each of rate $\Delta>0$, and identify the
+reciprocal of their \emph{mean total relaxation time} with the
+aggregate rate. The mean is $n/\Delta$, so the aggregate rate is
+$\Delta/n$; the reciprocal quantity is a time, not another rate.
+If one further postulates $n=1+\lceil\log_2 N\rceil$ and normalizes
+by $\Delta$, the resulting rate is exactly
+$1/(1+\lceil\log_2 N\rceil)$. This is a stipulated serial model,
+not a consequence of RAF closure, a derived spectral gap for a
+channel composition, or a Zeno theorem. A binary doubling capacity
+alone gives a lower bound on the number of stages needed to reach $N$
+items, not an upper bound on actual causal depth. The previously
+reported E--K ratios and monotonicity have not been independently
+reproduced and cannot establish the missing mechanistic connection.
+\end{remark}
+

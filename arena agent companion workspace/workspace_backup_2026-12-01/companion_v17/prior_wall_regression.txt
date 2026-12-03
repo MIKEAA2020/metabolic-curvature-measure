@@ -1,0 +1,25 @@
+pairs: 76 classes: {'zero': 64, 'slope~1': 9, 'insufficient': 3} fit-count: 9
+slope median: 0.9982407513015231 mean: 1.0086156949053782 min/max: 0.8572741891537602 1.2438675878502259
+max discrepancy from pair summary: 0.0
+h=0.2000 scaled_coefficient_error=0.03323289 raw_remainder=0.0013293156
+h=0.1000 scaled_coefficient_error=0.01659681 raw_remainder=0.0001659681
+h=0.0500 scaled_coefficient_error=0.0082945005 raw_remainder=2.0736251e-05
+h=0.0250 scaled_coefficient_error=0.0041464114 raw_remainder=2.5915071e-06
+h=0.0125 scaled_coefficient_error=0.0020730138 raw_remainder=3.239084e-07
+coefficient matrix:
+ [[-0.   -0.25 -0.  ]
+ [ 0.25 -0.   -0.06]
+ [-0.    0.06 -0.  ]]
+commutator norm: 0.5656854249492381
+eps=0.04 third-order scaled error=15.0026
+eps=0.02 third-order scaled error=15.237
+eps=0.01 third-order scaled error=15.3601
+eps=0.005 third-order scaled error=15.4231
+matched     h=0.200 phase=+0.08000000 formula_error=1.1e-16
+matched     h=0.100 phase=+0.02000000 formula_error=1.4e-17
+matched     h=0.050 phase=+0.00500000 formula_error=1e-17
+matched     h=0.025 phase=+0.00125000 formula_error=6.1e-18
+wall-defect h=0.200 phase=-0.22000000 formula_error=0
+wall-defect h=0.100 phase=-0.13000000 formula_error=0
+wall-defect h=0.050 phase=-0.07000000 formula_error=0
+wall-defect h=0.025 phase=-0.03625000 formula_error=0

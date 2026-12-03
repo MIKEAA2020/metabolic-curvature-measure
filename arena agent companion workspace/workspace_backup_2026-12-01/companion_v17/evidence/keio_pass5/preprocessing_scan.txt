@@ -1,0 +1,182 @@
+evidence/keio_pass5/atpm_stress_keio_probe.py:464:              f"AUC = {cal['held_out']['roc_auc']:.4f}; labels "
+evidence/keio_pass5/atpm_stress_keio_probe.py:468:              f"{da['pearson_r']:+.4f}/{da['roc_auc']:.4f}", flush=True)
+evidence/keio_pass5/atpm_stress_keio_probe.py:510:            "plain_reference_auc": cal["held_out"]["roc_auc"],
+evidence/keio_pass5/atpm_stress_keio_probe.py:518:              f"{ccal['held_out']['roc_auc']:.4f}; MCC "
+evidence/keio_pass5/atpm_stress_keio_probe.py:629:              f"AUC = {cal['held_out']['roc_auc']:.4f}; labels "
+evidence/keio_pass5/atpm_stress_keio_probe.py:633:              f"{da['pearson_r']:+.4f}/{da['roc_auc']:.4f}", flush=True)
+evidence/keio_pass5/atpm_stress_keio_probe.py:674:            "plain_reference_auc": cal["held_out"]["roc_auc"],
+evidence/keio_pass5/atpm_stress_keio_probe.py:684:              f"{ccal['held_out']['roc_auc']:.4f}; MCC "
+evidence/keio_pass5/atpm_stress_keio_probe.py:720:             f"(AUC {bl['held_out']['roc_auc']:.4f})")
+evidence/keio_pass5/atpm_stress_keio_probe.py:736:        f"{cal['held_out']['roc_auc']:.4f}; canonical r = "
+evidence/keio_pass5/atpm_stress_keio_probe.py:738:        f"{ccal['held_out']['roc_auc']:.4f} / MCC "
+evidence/keio_pass5/atpm_stress_keio_probe.py:755:        f"{cal['held_out']['roc_auc']:.4f}; canonical r = "
+evidence/keio_pass5/atpm_stress_keio_probe.py:757:        f"{ccal['held_out']['roc_auc']:.4f}")
+evidence/keio_pass5/glucose_only_keio_e12.py:40:    roc_auc_score, roc_curve, matthews_corrcoef, f1_score,
+evidence/keio_pass5/glucose_only_keio_e12.py:44:from sklearn.model_selection import train_test_split
+evidence/keio_pass5/glucose_only_keio_e12.py:165:X_tr, X_te, y_tr, y_te = train_test_split(
+evidence/keio_pass5/glucose_only_keio_e12.py:166:    X, y, test_size=0.30, random_state=42, stratify=y)
+evidence/keio_pass5/glucose_only_keio_e12.py:176:auc = roc_auc_score(y_te, y_proba)
+evidence/keio_pass5/glucose_only_keio_e12.py:259:            "f1": float(f1), "mcc": float(mcc), "roc_auc": float(auc),
+evidence/keio_pass5/glucose_only_keio_e12.py:322:    Xo_tr, Xo_te, yo_tr, yo_te = train_test_split(
+evidence/keio_pass5/glucose_only_keio_e12.py:323:        Xo, yo, test_size=0.30, random_state=42, stratify=yo)
+evidence/keio_pass5/glucose_only_keio_e12.py:327:    auc_o = roc_auc_score(yo_te, yo_prob)
+evidence/keio_pass5/glucose_only_keio_e12.py:340:xs = np.linspace(log_kV.min(), log_kV.max(), 100)
+evidence/keio_pass5/glucose_only_keio_e16.py:27:from sklearn.metrics import (roc_auc_score, matthews_corrcoef, f1_score,
+evidence/keio_pass5/glucose_only_keio_e16.py:30:from sklearn.model_selection import train_test_split
+evidence/keio_pass5/glucose_only_keio_e16.py:149:bin_df['log10_kV'] = np.log10(bin_df['kV'].clip(lower=1.0))
+evidence/keio_pass5/glucose_only_keio_e16.py:153:x = bin_df['log10_kV'].values
+evidence/keio_pass5/glucose_only_keio_e16.py:168:auc = float(roc_auc_score(y, x)) if len(np.unique(y)) == 2 else float('nan')
+evidence/keio_pass5/glucose_only_keio_e16.py:175:X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3,
+evidence/keio_pass5/glucose_only_keio_e16.py:176:                                          random_state=20260830, stratify=y)
+evidence/keio_pass5/glucose_only_keio_e16.py:187:auc_te = float(roc_auc_score(y_te, y_prob))
+evidence/keio_pass5/glucose_only_keio_e16.py:216:            "roc_auc": auc,
+evidence/keio_pass5/glucose_only_keio_e16.py:221:            "precision": prec, "mcc": mcc, "roc_auc": auc_te,
+evidence/keio_pass5/iron_limited_keio_probe.py:547:              f"AUC = {cal['held_out']['roc_auc']:.4f}; labels "
+evidence/keio_pass5/iron_limited_keio_probe.py:551:              f"{da['pearson_r']:+.4f}/{da['roc_auc']:.4f}", flush=True)
+evidence/keio_pass5/iron_limited_keio_probe.py:591:            "plain_reference_auc": cal["held_out"]["roc_auc"],
+evidence/keio_pass5/iron_limited_keio_probe.py:604:              f"{ccal['held_out']['roc_auc']:.4f}; MCC "
+evidence/keio_pass5/iron_limited_keio_probe.py:712:              f"AUC = {cal['held_out']['roc_auc']:.4f}; labels "
+evidence/keio_pass5/iron_limited_keio_probe.py:716:              f"{da['pearson_r']:+.4f}/{da['roc_auc']:.4f}", flush=True)
+evidence/keio_pass5/iron_limited_keio_probe.py:757:            "plain_reference_auc": cal["held_out"]["roc_auc"],
+evidence/keio_pass5/iron_limited_keio_probe.py:771:              f"{ccal['held_out']['roc_auc']:.4f}; MCC "
+evidence/keio_pass5/iron_limited_keio_probe.py:811:             f"(AUC {bl['held_out']['roc_auc']:.4f})")
+evidence/keio_pass5/iron_limited_keio_probe.py:827:        f"{cal['held_out']['roc_auc']:.4f}; canonical r = "
+evidence/keio_pass5/iron_limited_keio_probe.py:829:        f"{ccal['held_out']['roc_auc']:.4f} / MCC "
+evidence/keio_pass5/iron_limited_keio_probe.py:846:        f"{cal['held_out']['roc_auc']:.4f}; canonical r = "
+evidence/keio_pass5/iron_limited_keio_probe.py:848:        f"{ccal['held_out']['roc_auc']:.4f}")
+evidence/keio_pass5/nitrogen_source_keio_probe.py:71:from sklearn.metrics import (roc_auc_score, roc_curve, matthews_corrcoef,
+evidence/keio_pass5/nitrogen_source_keio_probe.py:75:from sklearn.model_selection import train_test_split
+evidence/keio_pass5/nitrogen_source_keio_probe.py:272:    X_tr, X_te, y_tr, y_te = train_test_split(
+evidence/keio_pass5/nitrogen_source_keio_probe.py:273:        X, y, test_size=0.30, random_state=42, stratify=y)
+evidence/keio_pass5/nitrogen_source_keio_probe.py:280:    auc = roc_auc_score(y_te, y_proba)
+evidence/keio_pass5/nitrogen_source_keio_probe.py:303:                     "roc_auc": float(auc),
+evidence/keio_pass5/nitrogen_source_keio_probe.py:324:    bin_df['log10_kV'] = np.log10(bin_df['kV'].clip(lower=1.0))
+evidence/keio_pass5/nitrogen_source_keio_probe.py:327:    x = bin_df['log10_kV'].values
+evidence/keio_pass5/nitrogen_source_keio_probe.py:342:    auc = float(roc_auc_score(y, x)) if len(np.unique(y)) == 2 else float('nan')
+evidence/keio_pass5/nitrogen_source_keio_probe.py:344:    X_tr, X_te, y_tr, y_te = train_test_split(
+evidence/keio_pass5/nitrogen_source_keio_probe.py:345:        X, y, test_size=0.3, random_state=20260830, stratify=y)
+evidence/keio_pass5/nitrogen_source_keio_probe.py:357:    auc_te = float(roc_auc_score(y_te, y_prob))
+evidence/keio_pass5/nitrogen_source_keio_probe.py:363:        xs = np.concatenate([np.log10(hi_conf_E['kV'].clip(lower=1.0).values),
+evidence/keio_pass5/nitrogen_source_keio_probe.py:364:                             np.log10(keio_N_df['kV'].clip(lower=1.0).values)])
+evidence/keio_pass5/nitrogen_source_keio_probe.py:367:        strat["high_conf_auc"] = float(roc_auc_score(ys, xs))
+evidence/keio_pass5/nitrogen_source_keio_probe.py:370:        xs2 = np.concatenate([np.log10(lo_conf_E['kV'].clip(lower=1.0).values),
+evidence/keio_pass5/nitrogen_source_keio_probe.py:371:                              np.log10(keio_N_df['kV'].clip(lower=1.0).values)])
+evidence/keio_pass5/nitrogen_source_keio_probe.py:374:        strat["low_conf_auc"] = float(roc_auc_score(ys2, xs2))
+evidence/keio_pass5/nitrogen_source_keio_probe.py:386:        "roc_auc": auc,
+evidence/keio_pass5/nitrogen_source_keio_probe.py:391:                     "roc_auc": auc_te,
+evidence/keio_pass5/nitrogen_source_keio_probe.py:577:              f"held-out AUC = {cal['held_out']['roc_auc']:.4f}, "
+evidence/keio_pass5/nitrogen_source_keio_probe.py:583:              f"r = {da['pearson_r']:+.4f}, AUC = {da['roc_auc']:.4f}",
+evidence/keio_pass5/nitrogen_source_keio_probe.py:690:              f"held-out AUC = {iml_cal['held_out']['roc_auc']:.4f}; "
+evidence/keio_pass5/nitrogen_source_keio_probe.py:695:              f"{iml_da['pearson_r']:+.4f}, AUC {iml_da['roc_auc']:.4f}",
+evidence/keio_pass5/nitrogen_source_keio_probe.py:729:             f"AUC {base_ijo['held_out_essentiality_prediction']['roc_auc']:.4f}")
+evidence/keio_pass5/nitrogen_source_keio_probe.py:742:                 f"held-out AUC {cal['held_out']['roc_auc']:.4f}, "
+evidence/keio_pass5/nitrogen_source_keio_probe.py:745:                 f"AUC {da['roc_auc']:.4f}")
+evidence/keio_pass5/nitrogen_source_keio_probe.py:754:             f"AUC {base_iml['direct_validation']['roc_auc']:.4f}")
+evidence/keio_pass5/nitrogen_source_keio_probe.py:766:                 f"{da['pearson_r']:+.4f}, AUC {da['roc_auc']:.4f}; "
+evidence/keio_pass5/nitrogen_source_keio_probe.py:768:                 f"held-out AUC {cal['held_out']['roc_auc']:.4f}")
+evidence/keio_pass5/nitrogen_source_keio_probe.py:838:aucs = [base_ijo['held_out_essentiality_prediction']['roc_auc']] + \
+evidence/keio_pass5/nitrogen_source_keio_probe.py:839:       [ijo_results["levels"][l["key"]]["transitive_calibration"]["held_out"]["roc_auc"]
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:101:    roc_auc_score, roc_curve,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:106:from sklearn.model_selection import train_test_split
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:354:bin_df['log10_kV'] = np.log10(bin_df['kV'].clip(lower=1.0))
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:365:x = bin_df['log10_kV'].values
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:383:auc = roc_auc_score(y, x) if len(np.unique(y)) == 2 else float('nan')
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:397:X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:398:                                          random_state=20260830, stratify=y)
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:410:auc_te = roc_auc_score(y_te, y_prob)
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:451:kv_hi = np.log10(hi_conf_E['kV'].clip(lower=1.0).values) if len(hi_conf_E) else np.array([])
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:452:kv_lo = np.log10(lo_conf_E['kV'].clip(lower=1.0).values) if len(lo_conf_E) else np.array([])
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:453:kv_N  = np.log10(keio_N['kV'].clip(lower=1.0).values) if len(keio_N) else np.array([])
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:456:    print(f"    median log10(κ_V)  Keio=E,PEC=E = {np.median(kv_hi):.3f}")
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:458:    print(f"    median log10(κ_V)  Keio=E,PEC=N = {np.median(kv_lo):.3f}")
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:460:    print(f"    median log10(κ_V)  Keio=N       = {np.median(kv_N):.3f}")
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:464:    x_strat = np.concatenate([np.log10(hi_conf_E['kV'].clip(lower=1.0).values),
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:465:                               np.log10(keio_N['kV'].clip(lower=1.0).values)])
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:467:    auc_strat = roc_auc_score(y_strat, x_strat)
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:472:    x_strat2 = np.concatenate([np.log10(lo_conf_E['kV'].clip(lower=1.0).values),
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:473:                                np.log10(keio_N['kV'].clip(lower=1.0).values)])
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:475:    auc_strat2 = roc_auc_score(y_strat2, x_strat2)
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:579:      f"{e15_direct['pearson_r_log10_kV_keio_E']:>15.4f}  "
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:580:      f"{r_p:>15.4f}  {r_p - e15_direct['pearson_r_log10_kV_keio_E']:>+10.4f}")
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:585:      f"{e15_direct['roc_auc']:>15.4f}  "
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:586:      f"{auc:>15.4f}  {auc - e15_direct['roc_auc']:>+10.4f}")
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:588:      f"{e15_held['roc_auc']:>15.4f}  "
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:589:      f"{auc_te:>15.4f}  {auc_te - e15_held['roc_auc']:>+10.4f}")
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:611:            'kV', 'log10_kV']
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:613:export['log10_kV'] = np.log10(export['kV'].clip(lower=1.0))
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:647:        "pearson_r_log10_kV_keio_E": r_p,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:655:        "roc_auc": auc,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:669:        "roc_auc": auc_te,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:677:            "median_log10_kV": float(np.median(kv_hi)) if len(kv_hi) else None,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:678:            "roc_auc_vs_Keio_N": auc_strat,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:684:            "median_log10_kV": float(np.median(kv_lo)) if len(kv_lo) else None,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:685:            "roc_auc_vs_Keio_N": auc_strat2,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:703:            "pearson_r": e15_direct['pearson_r_log10_kV_keio_E'],
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:705:            "roc_auc": e15_direct['roc_auc'],
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:706:            "held_out_roc_auc": e15_held['roc_auc'],
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:717:            "roc_auc": auc,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:718:            "held_out_roc_auc": auc_te,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:743:ax.scatter(bin_df['log10_kV'], bin_df['keio_E'] + jitter,
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:745:xs = np.linspace(bin_df['log10_kV'].min(), bin_df['log10_kV'].max(), 200)
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:766:e15_csv_bin['log10_kV'] = np.log10(e15_csv_bin['kV'].clip(lower=1.0))
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:768:x_ijo = e15_csv_bin['log10_kV'].values
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:770:auc_ijo = roc_auc_score(y_ijo, x_ijo)
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:887:    f.write(f"  {'Pearson r':40s} {e15_direct['pearson_r_log10_kV_keio_E']:>15.4f} "
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:888:            f"{r_p:>15.4f} {r_p - e15_direct['pearson_r_log10_kV_keio_E']:>+10.4f}\n")
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:891:    f.write(f"  {'ROC AUC':40s} {e15_direct['roc_auc']:>15.4f} "
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:892:            f"{auc:>15.4f} {auc - e15_direct['roc_auc']:>+10.4f}\n")
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:893:    f.write(f"  {'Held-out ROC AUC':40s} {e15_held['roc_auc']:>15.4f} "
+evidence/keio_pass5/novelty_keio_iml1515_e16.py:894:            f"{auc_te:>15.4f} {auc_te - e15_held['roc_auc']:>+10.4f}\n")
+evidence/keio_pass5/novelty_keio_validation_e12.py:75:    roc_auc_score, roc_curve,
+evidence/keio_pass5/novelty_keio_validation_e12.py:80:from sklearn.model_selection import train_test_split
+evidence/keio_pass5/novelty_keio_validation_e12.py:277:X_tr, X_te, y_tr, y_te = train_test_split(
+evidence/keio_pass5/novelty_keio_validation_e12.py:278:    X, y, test_size=0.30, random_state=42, stratify=y)
+evidence/keio_pass5/novelty_keio_validation_e12.py:289:auc  = roc_auc_score(y_te, y_proba)
+evidence/keio_pass5/novelty_keio_validation_e12.py:369:        "roc_auc": float(auc),
+evidence/keio_pass5/novelty_keio_validation_e12.py:463:xs = np.linspace(log_kV.min(), log_kV.max(), 100)
+evidence/keio_pass5/o2_limited_keio_probe.py:36:       merge by b-number, log10 clip, seed 20260830, PEC strata,
+evidence/keio_pass5/o2_limited_keio_probe.py:60:from sklearn.metrics import (roc_auc_score, roc_curve, matthews_corrcoef,
+evidence/keio_pass5/o2_limited_keio_probe.py:64:from sklearn.model_selection import train_test_split
+evidence/keio_pass5/o2_limited_keio_probe.py:199:    X_tr, X_te, y_tr, y_te = train_test_split(
+evidence/keio_pass5/o2_limited_keio_probe.py:200:        X, y, test_size=0.30, random_state=42, stratify=y)
+evidence/keio_pass5/o2_limited_keio_probe.py:207:    auc = roc_auc_score(y_te, y_proba)
+evidence/keio_pass5/o2_limited_keio_probe.py:230:                     "roc_auc": float(auc),
+evidence/keio_pass5/o2_limited_keio_probe.py:251:    bin_df['log10_kV'] = np.log10(bin_df['kV'].clip(lower=1.0))
+evidence/keio_pass5/o2_limited_keio_probe.py:254:    x = bin_df['log10_kV'].values
+evidence/keio_pass5/o2_limited_keio_probe.py:269:    auc = float(roc_auc_score(y, x)) if len(np.unique(y)) == 2 else float('nan')
+evidence/keio_pass5/o2_limited_keio_probe.py:271:    X_tr, X_te, y_tr, y_te = train_test_split(
+evidence/keio_pass5/o2_limited_keio_probe.py:272:        X, y, test_size=0.3, random_state=20260830, stratify=y)
+evidence/keio_pass5/o2_limited_keio_probe.py:284:    auc_te = float(roc_auc_score(y_te, y_prob))
+evidence/keio_pass5/o2_limited_keio_probe.py:290:        xs = np.concatenate([np.log10(hi_conf_E['kV'].clip(lower=1.0).values),
+evidence/keio_pass5/o2_limited_keio_probe.py:291:                             np.log10(keio_N_df['kV'].clip(lower=1.0).values)])
+evidence/keio_pass5/o2_limited_keio_probe.py:294:        strat["high_conf_auc"] = float(roc_auc_score(ys, xs))
+evidence/keio_pass5/o2_limited_keio_probe.py:297:        xs2 = np.concatenate([np.log10(lo_conf_E['kV'].clip(lower=1.0).values),
+evidence/keio_pass5/o2_limited_keio_probe.py:298:                              np.log10(keio_N_df['kV'].clip(lower=1.0).values)])
+evidence/keio_pass5/o2_limited_keio_probe.py:301:        strat["low_conf_auc"] = float(roc_auc_score(ys2, xs2))
+evidence/keio_pass5/o2_limited_keio_probe.py:313:        "roc_auc": auc,
+evidence/keio_pass5/o2_limited_keio_probe.py:318:                     "roc_auc": auc_te,
+evidence/keio_pass5/o2_limited_keio_probe.py:448:              f"held-out AUC = {cal['held_out']['roc_auc']:.4f}, "
+evidence/keio_pass5/o2_limited_keio_probe.py:454:              f"r = {da['pearson_r']:+.4f}, AUC = {da['roc_auc']:.4f}",
+evidence/keio_pass5/o2_limited_keio_probe.py:546:          f"held-out AUC = {iml_cal['held_out']['roc_auc']:.4f}; "
+evidence/keio_pass5/o2_limited_keio_probe.py:551:          f"{iml_da['pearson_r']:+.4f}, AUC {iml_da['roc_auc']:.4f}",
+evidence/keio_pass5/o2_limited_keio_probe.py:575:             f"AUC {base_ijo['held_out_essentiality_prediction']['roc_auc']:.4f}")
+evidence/keio_pass5/o2_limited_keio_probe.py:587:                 f"held-out AUC {cal['held_out']['roc_auc']:.4f}, "
+evidence/keio_pass5/o2_limited_keio_probe.py:590:                 f"AUC {da['roc_auc']:.4f}")
+evidence/keio_pass5/o2_limited_keio_probe.py:597:             f"AUC {base_iml['direct_validation']['roc_auc']:.4f}")
+evidence/keio_pass5/o2_limited_keio_probe.py:610:                 f"{da['pearson_r']:+.4f}, AUC {da['roc_auc']:.4f}; "
+evidence/keio_pass5/o2_limited_keio_probe.py:612:                 f"held-out AUC {cal['held_out']['roc_auc']:.4f}")
+evidence/keio_pass5/o2_limited_keio_probe.py:668:aucs = [base_ijo['held_out_essentiality_prediction']['roc_auc']] + \
+evidence/keio_pass5/o2_limited_keio_probe.py:669:       [ijo_results["levels"][str(o2)]["transitive_calibration"]["held_out"]["roc_auc"]
+evidence/keio_pass5/phosphate_limited_keio_probe.py:360:              f"AUC = {cal['held_out']['roc_auc']:.4f}; labels "
+evidence/keio_pass5/phosphate_limited_keio_probe.py:364:              f"{da['pearson_r']:+.4f}/{da['roc_auc']:.4f}", flush=True)
+evidence/keio_pass5/phosphate_limited_keio_probe.py:398:            "plain_reference_auc": cal["held_out"]["roc_auc"],
+evidence/keio_pass5/phosphate_limited_keio_probe.py:406:              f"{ccal['held_out']['roc_auc']:.4f}; MCC "
+evidence/keio_pass5/phosphate_limited_keio_probe.py:511:              f"AUC = {cal['held_out']['roc_auc']:.4f}; labels "
+evidence/keio_pass5/phosphate_limited_keio_probe.py:515:              f"{da['pearson_r']:+.4f}/{da['roc_auc']:.4f}", flush=True)
+evidence/keio_pass5/phosphate_limited_keio_probe.py:549:            "plain_reference_auc": cal["held_out"]["roc_auc"],
+evidence/keio_pass5/phosphate_limited_keio_probe.py:558:              f"{ccal['held_out']['roc_auc']:.4f}; MCC "
+evidence/keio_pass5/phosphate_limited_keio_probe.py:591:             f"(AUC {bl['held_out']['roc_auc']:.4f})")
+evidence/keio_pass5/phosphate_limited_keio_probe.py:607:        f"{cal['held_out']['roc_auc']:.4f}; canonical r = "
+evidence/keio_pass5/phosphate_limited_keio_probe.py:609:        f"{ccal['held_out']['roc_auc']:.4f} / MCC "
+evidence/keio_pass5/phosphate_limited_keio_probe.py:626:        f"{cal['held_out']['roc_auc']:.4f}; canonical r = "
+evidence/keio_pass5/phosphate_limited_keio_probe.py:628:        f"{ccal['held_out']['roc_auc']:.4f}")

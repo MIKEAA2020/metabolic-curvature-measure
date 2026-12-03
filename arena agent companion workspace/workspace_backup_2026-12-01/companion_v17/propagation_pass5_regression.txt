@@ -1,0 +1,33 @@
+sha256 novelty_keio_validation_e12.csv 56e7ff5579f5bdce1b2cdccdf88609294f8cc3e69093910876b0bb775d3a8021
+sha256 keio_glucose_only_e12.csv 4a9c5379436f762e7007dbd20c2c118029bc701f3f1c612710420e62b275d992
+sha256 novelty_keio_iml1515_e16.csv 931b6aa48744254e13bf53c0be28746ba3aba5f44f6f64bfe70073b89ecd1a28
+sha256 keio_glucose_only_e16.csv 9246bf608ddf9cf48689df3d78c0b3ea3ebac3b1ef42993db6aec5dd5915eef4
+
+E12 novelty_keio_validation_e12.csv n 1367 kV<1 0 zero 0 pearson log1p vs delta_b 0.369537376018041 spearman raw 0.3901105856221552
+test confusion [307  17  21  66] AUC 0.9532070384560806
+
+E12 keio_glucose_only_e12.csv n 1367 kV<1 199 zero 0 pearson log1p vs delta_b 0.6034446094458503 spearman raw 0.5914695972267876
+test confusion [318   6  10  77] AUC 0.9769050659855257
+
+E16 old/new 1331 1331
+joined 1331 matched all 1331 calls changed 0 model labels changed 0
+
+E16 novelty_keio_iml1515_e16.csv n 1325 E 114 below 1 1 zero 1
+floored_log10 pearson -0.017807718640376224 spearman -0.07015510670926377 auc 0.4277855042229852
+  test confusion [241 123  19  15] auc 0.5588235294117647 coefficient -0.27044975022805184
+log1p pearson -0.01785650870188918 spearman -0.07017623093573194 auc 0.42776377359583934
+  test confusion [241 123  19  15] auc 0.5589851325145443 coefficient -0.12163544252790974
+
+E16 keio_glucose_only_e16.csv n 1325 E 114 below 1 5 zero 1
+floored_log10 pearson 0.3759696624201931 spearman 0.30390889872448756 auc 0.8127834035956945
+  test confusion [295  69  11  23] auc 0.7112152553329024 coefficient 1.9112284217194597
+log1p pearson 0.37737201315325813 spearman 0.3039497706897982 auc 0.8128232430787952
+  test confusion [295  69  11  23] auc 0.7114576599870719 coefficient 0.840345401236906
+nitrogen nh4_-10 CSV plain 0.34980479303807543 JSON plain 0.34980479303807566 JSON canonical 0.9398595555683895
+nitrogen nh4_-5 CSV plain 0.07894616526702115 JSON plain 0.07894616526702113 JSON canonical 0.9224255693820771
+nitrogen nh4_-2.5 CSV plain -0.12200481554667382 JSON plain -0.12200481554667386 JSON canonical 0.9148635717706799
+nitrogen glu_-10 CSV plain 0.2134412486708418 JSON plain 0.21344124867084185 JSON canonical 0.8718133481861441
+nitrogen arg_-10 CSV plain 0.8024249805928946 JSON plain 0.802424980592895 JSON canonical 0.9534479033657266
+nitrogen canonical independent CSV nh4_-2.5 0.9148635717706797 JSON 0.9148635717706799
+nitrogen canonical independent CSV glu_-10 0.8718133481861444 JSON 0.8718133481861441
+1000 generic square tests pass; fixed tie and one-coordinate FVA counterexamples verified

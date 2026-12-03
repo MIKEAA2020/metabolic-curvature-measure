@@ -1,0 +1,14 @@
+SHA256 two_cat_gluing_so3_triangular.py 704cf8ca40aa2d3b6fb3233e7e602055ddc484e0cff5f77086e21ad4d7341c8f
+SHA256 two_cat_gluing_so3_topology.py 73a1b4ebe96aecb7b937a055469d0c84d3f28b13c04198740ac3dd618815c127
+triangle eps 0.2 signed area -0.08000000000000002 cross 2 historical sign error 0.4506199370536299 correct sign error 1.3570202485219975e-13 reset analytic-numeric 1.3707272256280762e-13
+triangle eps 0.8 signed area -1.2800000000000002 cross 2 historical sign error 1.553811817517199 correct sign error 1.13568923796375e-13 reset analytic-numeric 1.1493903908383056e-13
+circle sample_count 200 signed poly area 2.010288581000207 true area 2.0106192982974678 same-poly numeric vs fine 4.135468550717997e-13 vs polygon exact 8.234495059614851e-14 vs smooth exact 0.000935409757132698 crossings 2
+ellipse sample_count 200 signed poly area 1.0051442905001036 true area 1.0053096491487339 same-poly numeric vs fine 2.7676916988540466e-13 vs polygon exact 4.0812325405533376e-14 vs smooth exact 0.00046770488496061823 crossings 2
+wall-vertex transverse crossings reported 0 actual 2
+SHA256 two_cat_gluing_so3.py bfff89e5dbb1a538b614846104d4073147b6aa28997c32ca9971d965442f0fbe
+rect eps 0.2 F=0 H[0,2] -0.2955202066613393 expected -0.2955202066613396 F=2 H[0,2] -0.2960197533098736
+rect eps 0.05 F=0 H[0,2] -0.07492970727274227 expected -0.07492970727274235 F=2 H[0,2] -0.07494378445260008
+rect eps 0.01 F=0 H[0,2] -0.014999437506328242 expected -0.01499943750632809 F=2 H[0,2] -0.014999559093517788
+SHA256 two_cat_gluing_co3.py 6bdbc44b4b3821662c2c471418b38a67976f489c31883f3599ec334ada4ecf4b
+CO3 eps 0.2 crossings 2 log scale -0.07999999999999996 expected -0.08000000000000002 correct error 6.849748227905531e-14 wrong plus-sign error 0.2774238271563851
+CO3 eps 0.8 crossings 2 log scale -0.32000000000000006 expected -0.32000000000000006 correct error 3.088680224439244e-13 wrong plus-sign error 1.1275282302645162

@@ -1,0 +1,44 @@
+\begin{theorem}[Finite convergence of the matched RAF--channel model]
+\label{thm:raf-channel-dynamics}
+Under Theorem~\ref{thm:raf-reachability-channel}, define the coupled
+update on reaction subsets and density matrices by
+\[
+ \mathcal T(S,\rho)=\bigl(D(S),\mathcal E_S(\rho)\bigr).
+\]
+For an initial pair $(S_0,\rho_0)$, let $S_n=D^n(S_0)$ and let
+$m\le |U|$ be the first index for which $S_m=P(S_0)$. Then
+\[
+ \mathcal T^n(S_0,\rho_0)=
+ \bigl(S_n,\mathcal E_{S_{n-1}}(\rho_0)\bigr)\quad(n\ge1),
+ \qquad
+ \mathcal T^{m+1}(S_0,\rho_0)=
+ \bigl(P(S_0),\mathcal E_{P(S_0)}(\rho_0)\bigr),
+\]
+and the latter pair is fixed. Its fixed points are precisely the
+pairs $(S,\rho)$ where $S$ is a RAF or empty and $\rho$ is diagonal
+and supported on $\mathrm{cl}_S(F)$. In particular, when $|F|\ge2$
+there are at least two fixed states for each fixed reaction set, so
+$\mathcal T$ cannot be a strict contraction on a metric space
+containing both fixed pairs.
+\end{theorem}
+\begin{proof}
+The $S_n$ decrease and stabilize by the coreflection theorem. Since
+$S_n\subseteq S_{n-1}$, the nested-channel identity gives
+$\mathcal E_{S_n}\mathcal E_{S_{n-1}}=\mathcal E_{S_n}$.
+Induction yields the displayed formula, including the first update;
+at index $m+1$ both components are fixed. The fixed-point
+characterization follows from $D(S)=S$ and the channel fixed-state
+characterization. When $|F|\ge2$, distinct food basis states are
+both supported on every food closure. A strict contraction cannot
+have two distinct fixed points, since their distance would be at
+most a constant $k<1$ times itself.
+\end{proof}
+\begin{remark}[A precise bridge, not semantic unification]
+This coupled model uses the matched feedback choice $A=S$ from
+Theorem~\ref{thm:raf-coend-optic} and fixes an explicit order: prune
+and apply the channel associated with the pre-pruning set. It proves
+a finite-time combinatorial/channel limit, while exposing a family of
+possible limiting states rather than a unique predictive fixed point.
+The food-reset encoding and feedback selection remain modeling choices.
+\end{remark}
+

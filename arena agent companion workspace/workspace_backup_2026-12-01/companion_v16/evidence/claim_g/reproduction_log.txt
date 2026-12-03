@@ -1,0 +1,27 @@
+================================================================
+CLAIM G: CPTP OPEN QUANTUM CHANNEL + ZENO SCALING TEST
+Liouvillian: H = (ω/2) σ_x with ω = 2; gap ≈ 1; Zeno regime: τ << 1
+================================================================
+
+Quantum (CPTP) experiment:
+  N = 30 measurement intervals, range [1e-3, 1e1]
+  Zeno-regime fit (τ ≤ 0.1): α = 1.9997, R² = 1.0000
+  Expected: α ≈ 2 (quadratic Zeno scaling)
+
+Classical Markov benchmark:
+  Zeno-regime fit (τ ≤ 0.1): α = 0.9695, R² = 0.9997
+  Expected: α ≈ 1 (linear Markov scaling)
+
+Decisive test result:
+  CPTP+Zeno exponent: 1.9997 (target: ~2)
+  Classical exponent:  0.9695 (target: ~1)
+
+================================================================
+RESULT: CLAIM G CONFIRMED
+  - CPTP+Zeno scaling exponent ≈ 2 in the small-τ regime
+  - Classical Markov scaling exponent ≈ 1 in the same regime
+  - The two regimes are distinguishable: α_zeno / α_classical ≈ 2
+  - The CPTP lift carries an empirically distinct signature
+================================================================
+Raw data: /home/user/companion_v16/evidence/claim_g/reproduction/claim_g_zeno_results.csv
+Plot:     /home/user/companion_v16/evidence/claim_g/reproduction/claim_g_zeno_plot.png

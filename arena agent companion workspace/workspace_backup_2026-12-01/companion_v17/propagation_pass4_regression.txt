@@ -1,0 +1,32 @@
+novelty_keio_direct_e15.csv SHA256 afc3f417947b23d4eff2311802c9c471af113fd2bf308f56d18a55d4c7374efd
+keio_glucose_only_e15.csv SHA256 395a95d9df2f8bb26dce64996496df04eccb0edbdfa5619802ad630de58d3481
+novelty_keio_validation_e12.csv SHA256 56e7ff5579f5bdce1b2cdccdf88609294f8cc3e69093910876b0bb775d3a8021
+keio_glucose_only_e12.csv SHA256 4a9c5379436f762e7007dbd20c2c118029bc701f3f1c612710420e62b275d992
+
+ historical keio calls × model label:
+y_essential_in_silico_iJO1366    0    1
+keio_call                              
+E                               41   89
+N                              896  180
+u                                6    0
+model gap E/PEC E/model N: 30
+floor below 1: 0 minimum: 901.5810531084124
+deposited-floor Pearson 0.08466201564006265 Spearman 0.2284394204156901 AUC 0.7126000857878182
+  heldout confusion [ 58 265   3  36] AUC 0.7572437882035405
+unfloored-positive Pearson 0.08466201564006265 Spearman 0.2284394204156901 AUC 0.7126000857878182
+  heldout confusion [ 58 265   3  36] AUC 0.7572437882035405
+
+ glucose keio calls × model label:
+y_essential    0    1
+keio_call            
+E             41   89
+N            896  180
+u              6    0
+model gap E/PEC E/model N: 30
+floor below 1: 176 minimum: 1.919647566158079e-07
+deposited-floor Pearson 0.22969300282649682 Spearman 0.2555410339133769 AUC 0.7374714040606234
+  heldout confusion [196 127   6  33] AUC 0.7632769707073113
+unfloored-positive Pearson 0.19438035833731637 Spearman 0.25634041020725845 AUC 0.7385830712038891
+  heldout confusion [149 174   5  34] AUC 0.7645471143923156
+
+E12 joined 1367 old/new essential 289 289 changed 0

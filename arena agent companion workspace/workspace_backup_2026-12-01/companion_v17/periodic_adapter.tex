@@ -1,0 +1,36 @@
+\begin{theorem}[A functorial periodic-system adapter]
+\label{thm:periodic-adapter}
+Let $\mathbf{End}(\mathbf{Set})$ have objects $(X,f)$ with
+$f:X\to X$ and morphisms $h:(X,f)\to(Y,g)$ satisfying
+$h\circ f=g\circ h$. Define a functor $J$ to the Set adapter
+category by
+\[
+ J(X,f)=(X,1),\qquad J(h)=(1,h,\mathrm{id}_1).
+\]
+The adapters $\eta_{(X,f)}=(1,f,\mathrm{id}_1)$ form a natural
+endomorphism $\eta:J\Rightarrow J$. Restricting to the full
+subcategory of finite-period systems, each $\eta_{(X,f)}$ is an
+isomorphism, and $\eta^k$ is a natural automorphism for every
+integer $k$. If $f$ has minimal period $n$, then the component
+$\eta^k_{(X,f)}$ has minimal period $n/\gcd(n,k)$, with the
+convention $\gcd(n,0)=n$.
+\end{theorem}
+\begin{proof}
+Identity and composition of the forward functions, together with the
+unique backward map $1\to1$, prove functoriality. Naturality is
+exactly $h f=g h$. If $f^n=\mathrm{id}$, then $f$ is invertible,
+with inverse $f^{n-1}$, so its adapter and each power are invertible.
+The smallest positive $m$ with $(f^k)^m=\mathrm{id}$ is the
+smallest $m$ such that $n$ divides $km$, namely $n/\gcd(n,k)$.
+\end{proof}
+\begin{remark}[What this does and does not realize]
+For $(\mathbb Z/4,x\mapsto x+1)$ the maps $f^k$ are equivariant
+and the seven-stage instance $f^7$ has period four. Their naturality
+is a consequence of commutation, not evidence that an unspecified
+semantic seven-optic realization is unique. The functor $J$ forgets
+$f$ at the object level but retains it as the component of $\eta$;
+its backward carrier is the singleton. It is a typed functorial
+baseline, not a realization of the RAF, predictor or other semantic
+arcs.
+\end{remark}
+

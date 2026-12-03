@@ -1,0 +1,127 @@
+\subsection{Recovery paths, phase averaging and higher structure}
+\label{sec:phase3}
+
+The following separates the mathematical recovery-path question from
+the historical finite-sample diagnostic. The claimed connection to
+the seven-optic homotopy fixed point is not assumed.
+
+\begin{definition}[Recovery-path space and Phase III research target]
+\label{def:autopoiesis-phase3}
+Fix a time horizon $T>0$, viable region $K\subseteq\mathbb R^d$,
+initial and final states $a,b\in K$, and an explicitly specified class
+of admissible controlled trajectories. Let $\mathcal R(a,b)$ be their
+set of continuous paths $\gamma:[0,T]\to K$ with endpoints $a,b$,
+equipped with the uniform topology. A path-space criterion may ask
+whether $\mathcal R(a,b)$ is nonempty and contractible, meaning its
+identity map is homotopic to a constant map through maps of the entire
+space. Pairwise homotopy of paths is only path connectedness, not
+contractibility. Knockout, restoration, external inputs, viability,
+and endpoint requirements must be specified independently before this
+criterion can be interpreted as causal internality.
+
+A higher-categorical refinement would replace the path space by an
+appropriate homotopy type and connect it to the optic construction of
+Conjectures~\ref{thm:hott-composition} and~\ref{cor:hott-fixedpoint};
+that identification is an open construction, not a consequence of a
+finite set of observed trajectories. A periodic phase shift is a
+reparameterization of $S^1$; it is not generally an increasing
+homeomorphism of $[0,1]$ fixing endpoints when the endpoint states
+change.
+\end{definition}
+
+\begin{theorem}[Contractible controlled recovery paths in a convex model]
+\label{thm:convex-recovery-paths}
+Let $K\subset\mathbb R^d$ and $U\subset\mathbb R^m$ be convex, and let
+$A(t),B(t),b(t)$ be bounded measurable coefficients. Let
+$\mathcal R(a,b)$ consist of trajectories of
+$\dot x=A(t)x+B(t)u+b(t)$, with measurable essentially bounded controls
+$u(t)\in U$ almost everywhere, $x(t)\in K$ for all $t$, and fixed
+endpoints $x(0)=a$, $x(T)=b$. If $\mathcal R(a,b)$ is nonempty, then
+it is contractible in the uniform topology. The same conclusion holds
+for any specified class of admissible paths closed under pointwise
+convex combinations.
+\end{theorem}
+\begin{proof}
+For any two admissible pairs $(x_1,u_1)$ and $(x_2,u_2)$ and
+$s\in[0,1]$, the pair $((1-s)x_1+sx_2,(1-s)u_1+su_2)$ satisfies the
+same affine differential equation and endpoints. Convexity of $K$ and
+$U$ preserves viability and the control constraint, so the path space
+is convex as a subset of $C([0,T],\mathbb R^d)$. Choose any
+$\gamma_0\in\mathcal R(a,b)$; the continuous homotopy
+$H(\gamma,s)=(1-s)\gamma+s\gamma_0$ contracts the entire space to
+$\gamma_0$. No claim is made that the deposited nonlinear biochemical
+network meets these convexity or control assumptions.
+\end{proof}
+
+\begin{remark}[Historical Phase III diagnostic]
+\label{rem:phase3-operational}
+The deposited implementation samples two additionally perturbed
+recoveries and compares summary statistics with relative tolerance
+$0.30$. This is a finite-sample stability diagnostic, not a proof of
+homotopy equivalence or contractibility of $\mathcal R(a,b)$. Its
+selection of related species also depends on set iteration order;
+fixed random seeds alone need not fix that selection across hash
+seeds. The recorded H/I/J Phase I and recovery protocols have the
+separate limitations described in Remark~\ref{rem:projected-certificates}.
+No corrected Phase III verdict is inferred here.
+\end{remark}
+
+\begin{proposition}[Threshold occupation averaging with a tie condition]
+\label{prop:poincare-averaging}
+Let $x:[0,\infty)\to\mathbb R^d$ and let $x^{\mathrm{lc}}$ be a
+continuous $\tau_c$-periodic orbit. Suppose that for some phase $s$,
+$\|x(t)-x^{\mathrm{lc}}(t+s)\|\to0$ as $t\to\infty$, and that
+\[
+ \operatorname{Leb}\{t\in[0,\tau_c]:x_j^{\mathrm{lc}}(t)=\theta\}=0.
+\]
+Then
+\[
+ \frac1T\int_0^T\mathbf 1\{x_j(t)\ge\theta\}\,dt\longrightarrow
+ \frac1{\tau_c}\int_0^{\tau_c}\mathbf 1\{x_j^{\mathrm{lc}}(t)\ge\theta\}\,dt,
+\]
+and the limit is independent of the phase $s$.
+\end{proposition}
+\begin{proof}
+For each $\eta>0$, after a finite transient the two indicators can
+only differ when $|x_j^{\mathrm{lc}}(t+s)-\theta|\le\eta$. The long-run
+fraction of this periodic exceptional set is its one-period measure
+divided by $\tau_c$. As $\eta\downarrow0$ these sets decrease to the
+threshold level set, whose measure is zero; continuity of measure
+completes the comparison. A periodic function's long-time average is
+its period average, independent of phase.
+\end{proof}
+\begin{remark}[Why the tie hypothesis matters]
+\label{rem:poincare-averaging}
+If the actual threshold coordinate is $\theta-e^{-t}$ and the limiting
+periodic orbit has coordinate identically $\theta$, then the former
+indicator is always zero and the latter is one. Thus convergence to an
+orbit alone does not imply threshold-indicator convergence. For a
+bounded trajectory, subsequences of occupation \emph{measures} may
+converge weakly under the usual compactness conditions, but weak
+convergence alone does not determine the mass of a threshold set whose
+boundary has positive limiting measure. An endpoint sample, an
+occupation fraction, a viability tube, and a homotopy-type certificate
+are distinct observables.
+\end{remark}
+
+\subsection{Higher-categorical predictions and tests}
+\begin{remark}[Status of the proposed predictions]
+\label{rem:hott-falsifiable}
+A coherent seven-optic model, a well-defined fixed-point homotopy type,
+and a comparison functor would make higher-categorical predictions
+testable. The finite seven-map contraction grid does not verify that
+comparison; the H/I summary-statistic checks do not verify recovery-path
+contractibility. These claims remain research questions rather than
+verified implications of the reported numerical tests.
+\end{remark}
+\begin{remark}[A simplicial toy calculation]
+\label{rem:hott-holim}
+The simplicial maps $\Delta^1\times\Delta^k\to\Delta^1$ that send the
+left face to $0$ and the right face to $1$ form a singleton in every
+degree, since the endpoint conditions force the vertex assignment.
+This verifies a small ordinary simplicial mapping calculation. It does
+not by itself compute a derived homotopy pullback after the necessary
+fibrant replacements, identify a seven-optic homotopy fixed-point
+object, or prove either higher-categorical conjecture.
+\end{remark}
+

@@ -1,0 +1,182 @@
+12:%              Lipschitz constants and the Banach contraction, the
+27:%  V15 Zenodo-archive round (v14 -> v15): the Data and code
+29:%  compile-ready submission package on Zenodo (version DOI
+30:%  10.5281/zenodo.22940820; the deposited file is the v26
+32:%  4.0, concept DOI 10.5281/zenodo.22940819 -- byte-verified
+33:%  against the live Zenodo record this round); the
+43:%  two-contractions remark's state space corrected to the theorem's
+210:contracts, and an explicit nonlinear predictor--feedback--Zeno model
+212:identification with the full semantic optic architecture is open.
+297:and finite-network results. The seven-domain semantic optic, the global
+299:remain open; a selected synthetic contraction and the explicitly
+300:constructed feedback--Zeno model do not by themselves establish that
+339:the Banach contraction of the averaged update for the chosen seven-map
+341:contraction of the postselected depolarizing map
+342:(Theorem~\ref{thm:zeno-contraction}), a restricted fixed-point model
+343:rather than a general resolution of self-reference.
+369:descent, semantic optic realization, the homotopy extension and the
+390:model; the semantic domain bridges remain open.
+1805:the model's own essentiality call into the predictor and is
+2008:\item[\textbf{G.}] (CPTP-Zeno lift) The proposed test compares single-interval
+2010:$2$ and $1$, respectively. Its relevance to a self-referential
+2011:predictor requires additional modeling.
+2111:residual objects and interface maps for the seven named semantic domains
+2113:provides a genuine, deliberately nonsemantic adapter-level instance.
+2132:contraction~\cite{hutchinson1981,barnsley1988}, backward = decoder,
+2133:residual = contraction quotient $c_i$ of $f_i$);
+2162:intended quantum, feedback or self-referential semantics. The
+2167:\caption{Proposed semantic arcs. The table lists targets, not constructed
+2174:$\OO_3$ & iterated-function-system contraction \\
+2183:contraction, symmetry, perturbation, information gain and transport.
+2186:the abstract composition theorem nor the synthetic contraction model
+2187:establishes this semantic bridge.
+2205:optic category $\Optic(\CC)$ requires explicit functorial semantics
+2209:Theorem~\ref{thm:unconditional-banach} proves contraction for its
+2243:\begin{corollary}[Fixed point of a selected realization]\label{cor:unification}
+2247:a contraction of a nonempty complete metric space $S$. Then it has a
+2249:unification object only relative to that chosen realization. A
+2250:semantic identification with the seven proposed domains requires
+2257:contraction on a nonempty complete invariant state space, it has a
+2261:$R(O)_{\mathrm{reg}}$; when both maps are contractions, their unique
+2268:The analytic contraction bound applies to the explicitly selected
+2269:numeric maps; sample tail fits are not a proof of global contraction
+2270:for unconstructed semantic maps.
+2286:functorial semantics: an object map, a morphism map, identity
+2289:the endofunctor-semantics analogue of the contraction agenda closed
+2292:has a unique fixed point whenever $T$ is a contraction---is established
+2300:\section{Independent Per-Optic Lipschitz Constants and Unconditional Banach Contraction}\label{sec:lipschitz}
+2314:contraction in trace distance for any depolarizing channel $\Phi$ with
+2407:or closures can give different maps. All contraction and fixed-point
+2426:fixed point, but it supplies no semantic identification of the seven
+2456:contraction for every $\lambda\in[0,1)$.
+2481:\begin{theorem}[Banach contraction of $T_{\mathrm{reg}}$ for the chosen
+2552:giving the Banach contraction of
+2554:(the optic-side bound of the contraction agenda).}
+2558:\subsection{Projected CPTP channel contraction (Zeno self-reference
+2562:connection to the optic realization and to a self-referential
+2563:predictor is not established by the contraction calculation below.
+2577:\begin{theorem}[Projected CPTP channel contraction]
+2578:\label{thm:zeno-contraction}
+2582:affine contraction on the projected state space (the space of $k\times
+2588:In particular, the self-referential fixed-point equation
+2589:\begin{equation}\label{eq:zeno-fixed-eq}
+2599:self-reference.
+2622:This is an affine contraction with Lipschitz constant $\mu<1$ for any
+2632:places (Fig.~\ref{fig:cptc-zeno}; deposited verification
+2637:\begin{theorem}[Feedback-dependent postselection and Zeno-limit stability]
+2643:choice may depend on the predictor's current state. Put
+2657:of such feedback maps, all with a common contraction constant
+2659:to a map $F_0$ as $\tau\downarrow0$. Then $F_0$ is a contraction
+2662:\begin{equation}\label{eq:feedback-zeno-stability}
+2688:which gives~\eqref{eq:feedback-zeno-stability}.
+2716:that bound is not necessary for contraction.
+2720:\begin{theorem}[An explicit feedback predictor with a Zeno limit]
+2721:\label{thm:explicit-feedback-zeno}
+2726:The predictor reads the probabilities $p_j(\rho)=\operatorname{tr}(E_j\rho)$,
+2738:\begin{equation}\label{eq:coupled-zeno-step}
+2748:contraction with a unique fixed point $\rho_\tau^\star$. For fixed
+2751:\begin{equation}\label{eq:coupled-zeno-generator}
+2757:$O(\tau)$. At this stationary state, the predictor's probabilities,
+2759:\eqref{eq:coupled-zeno-generator}.
+2767:\begin{equation}\label{eq:zeno-feedback-lip}
+2795:right-hand side of~\eqref{eq:coupled-zeno-generator}. The vector field
+2802: e^{-\lambda(1-a)t}$, establishing the contraction of $\varphi_t$.
+2807:of the stationary state follows from contraction.
+2811:$1-c_\tau=\lambda(1-a)\tau+O(\tau^2)$, the contraction inequality
+2817:\label{rem:explicit-zeno-scope}
+2819:it requires access to the predictor probabilities, for example from
+2828:This theorem establishes a concrete coupled predictor and Zeno model,
+2829:not that the paper's seven-optic predictor is that model. Its POVM,
+2841:\begin{remark}[What remains to realize a Zeno predictor]
+2845:particular predictive arc belongs to that class. Theorem~\ref{thm:explicit-feedback-zeno} constructs one explicit
+2846:measurement-and-feedback schedule, proves its limit and contraction,
+2860:\includegraphics[width=0.85\columnwidth]{cptc_zeno_contraction.png}
+2862:is a strict contraction in trace distance for every depolarizing $\Phi$
+2865:contraction threshold $\mu=1$ (dashed). At $(n{=}2,k{=}2,p{=}0.1)$ the
+2869:\label{fig:cptc-zeno}
+2872:\begin{remark}[The two contraction results are complementary]
+2873:\label{rem:two-contractions}
+2874:Theorem~\ref{thm:unconditional-banach} gives a contraction for the
+2875:chosen seven-map regularized update. Theorem~\ref{thm:zeno-contraction}
+2876:gives a contraction for a postselected depolarizing map on states
+2879:or establishes a general self-reference resolution. The normalized
+2899:under their own hypotheses; the semantic unification object remains
+3454:\subsection{The CPTP--Zeno lift and the Claim G scaling verdict}
+3457:The open-quantum-systems treatment of the Zeno effect whose
+3459:to~\citet{becker2021zeno} (among others).
+3462:(Construction~\ref{con:seven}, $\OO_2$) models a predictor whose
+3464:can be computed by a deterministic map; self-reference alone does not
+3468:measurement the quantum Zeno effect~\cite{misra1977,facchi2008}
+3470:formalism is standard~\cite{nielsen2000}). Theorem~\ref{thm:zeno-contraction} treats a particular
+3471:postselected depolarizing map, not Zeno suppression alone or a
+3472:general self-reference problem. The following distinguishes
+3496:\begin{proposition}[Quantum Zeno survival probability: rank-one case]
+3497:\label{prop:zeno-survival}
+3501:\begin{equation}\label{eq:zeno-scaling}
+3510:\begin{equation}\label{eq:zeno-limit}
+3532:In the lifted setting the predictor's prediction is an ensemble
+3559:\begin{remark}[Self-referential fixed point]\label{rem:zeno-fixed-point}
+3560:The quantum predictor's self-referential fixed-point equation
+3561:\begin{equation}\label{eq:zeno-fixed-point}
+3565:for a CPTP channel $\Phi$ and Zeno projector $P$, is closed by
+3566:Theorem~\ref{thm:zeno-contraction}: for the depolarizing
+3568:renormalized projected channel is an affine contraction with
+3641:anti-Zeno regime. The simulation contains no state-dependent
+3642:predictor or feedback law, so it does not verify
+3649:\includegraphics[width=0.98\columnwidth]{claim_g_zeno_plot_v16.png}
+3656:\label{fig:zeno}
+3659:\subsection{The contraction battery of the composite $T$}
+3663:a contraction; this alone does not establish the semantic unification
+3670:\begin{proposition}[Analytic upper bound on the contraction rate]
+3684:map is a contraction of the complete invariant space $X$ and has a
+3700:exact contraction constant. The reported tail fits, including
+3717:noncontractive semantic system. The selected analytic model is treated
+3734:certificates that the underlying maps are contractions. Of the $375$ configurations, $152$ have a
+3744:semantic unification object across the five expansion profiles.
+3757:do not establish global contraction, the proposed transient cause,
+3767:expansion control; neither panel constructs the semantic RPSI optic.
+3771:prove global Lipschitz contraction or identify the semantic maps.}
+3784:values are tail fits, not proofs of global contraction; the $d=10$
+3799:does not establish contraction for the rotated maps.}
+4057:\begin{construction}[RAF inclusion diagram and proposed semantic lift]
+4134:Theorem~\ref{thm:raf-powerset-adapter}; a semantic closure optic
+4376:the proposed full semantic optic system, or establish dynamical
+4567:biological or Zeno rate.
+4595:provides the remaining six semantic optics, a geometric curvature comparison, a
+4596:state-dependent Zeno predictor, or a biological viability proof.
+4635:semantic interfaces. The theorem nevertheless gives a genuine
+4671:that channel or that a separate quantum predictor has been coupled to
+4673:predictive--Zeno intertwiner.
+4696:$\mathcal T$ cannot be a strict contraction on a metric space
+4707:both supported on every food closure. A strict contraction cannot
+4711:\begin{remark}[A precise bridge, not semantic unification]
+4737:semantics of learning optics~\citep{fong2017backprop}. What the
+4776:semantic seven-optic realization is unique. The functor $J$ forgets
+4779:baseline, not a realization of the RAF, predictor or other semantic
+4783:\begin{remark}[Semantic functorial realization remains open]
+4789:functor and a comparison with the predictive--Zeno model, and then
+4805:models of homotopy limits, and a meaningful contraction principle on
+4816:$\infty$-categories; a separate embedding and compatible semantic
+4843:are determined by the seven semantic labels. Composition of
+4849:$T:S\to S$ be a strict metric contraction. It has a unique ordinary
+4868:contraction is needed here for the unique \emph{ordinary} fixed point.
+4877:``homotopy-contraction'' must specify metrics and compatibility with
+4885:not establish these higher-semantic claims.
+5000:testable. The finite seven-map contraction grid does not verify that
+5023:contraction cannot establish a homotopy equivalence.
+5273:contraction row sums are $0.0755$, $0.0782$ and $0.0209$, and all
+5404:\label{prop:raf-zeno-bound}
+5426:\label{rem:raf-zeno-verification}
+5436:channel composition, or a Zeno theorem. A binary doubling capacity
+5534:predictor used in the historical comparisons is the \emph{unmasked} flux-rerouting
+6592:The selected seven-map and nonlinear feedback--Zeno models have
+6594:semantic optics remains to be constructed. Finite RAF enumeration
+6620:under explicitly declared matched or reset semantics, and determine
+6622:\item \emph{Endofunctor semantics.} The full semantic functorial construction
+6627:provides a general but nonsemantic adapter baseline. Fixed-point claims
+6647:\item \emph{Sharpening and tracing contraction bounds.} The analytic
+6677:\item \emph{Strict-feedback/coend semantics beyond Set.}
+6694:\item \emph{Realizing the predictive Zeno feedback model.}
+6696:schedule of Theorem~\ref{thm:explicit-feedback-zeno}, or derive an
+6697:alternative schedule and prove its limit and contraction. Construct
+6791:\href{https://doi.org/10.5281/zenodo.22940820}{DOI 10.5281/zenodo.22940820}
