@@ -1,0 +1,11 @@
+scikit-learn 1.6.1 seed 20261201, pool 989 sample 150 successful 150 status {0: 150}
+baseline biomass 0.9823718127269689 severe 44 nonsevere 106 largest balance residual 6.9650674117127664e-12
+majority TN FP FN TP 106 0 44 0 accuracy 0.7067 balanced 0.5 MCC 0.0
+two_proxy_tree TN FP FN TP 104 2 43 1 accuracy 0.7 balanced 0.5019 MCC 0.0126
+structural_logistic TN FP FN TP 96 10 35 9 accuracy 0.7 balanced 0.5551 MCC 0.1509
+structural_tree_depth2 TN FP FN TP 25 81 15 29 accuracy 0.36 balanced 0.4475 MCC -0.1082
+structural_tree_depth3 TN FP FN TP 56 50 18 26 accuracy 0.5467 balanced 0.5596 MCC 0.1086
+reconstructed_historical_rule_model_shared TN FP FN TP 98 8 2 42 accuracy 0.9333 balanced 0.9395 MCC 0.849
+false negative 2ippm_c active signed flux in deleted forward-producer set [('IPPMIa', -0.442588955)]
+false negative acg5sa_c active signed flux in deleted forward-producer set [('ACOTA', -0.290577723)]
+No independent biological labels; deterministic optimum selection, default medium, 5% threshold and historical outside-domain proxy coding remain limitations.
