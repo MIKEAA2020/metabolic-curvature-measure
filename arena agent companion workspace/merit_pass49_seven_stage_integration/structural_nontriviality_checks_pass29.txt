@@ -1,0 +1,7 @@
+slice 28 x 14; positive exact left-null witness: all 1, except fdp_c=2 and pep_c=2
+12 enabled directions: rank 11 nullity 1 exact null vector {'FRUpts2pp': -1, 'GLCptspp': 1, 'PGI': 1}
+opposite signs on two irreversible reactions force the nullspace coefficient to zero
+Therefore Sv >= 0 with original reaction bounds implies v = 0 in this restricted balance model.
+joint proxy groups (negative,positive): {(0, 1): (1, 9), (0, 0): (21, 19)}
+best in-sample feature-only classification 30 / 50
+Exact statements concern this specified matrix and table, not biological causal validity.

@@ -1,0 +1,109 @@
+
+=== checks/raf_quantum_interface_pass34.py ===
+CPTP channel pulls all basis events back to deterministic preimages
+Coherence across distinct fixed outputs survives; coherence within one D-fiber is erased
+Two distinct fixed pure states obstruct strict contraction on the full state space
+Finite example illustrates; theorem applies to every finite deterministic update under its stated hypotheses.
+
+=== checks/raf_quantum_basins_pass35.py ===
+two deterministic RAF-like basins reset after two steps
+one-step trace distance unchanged for distinct pre-reset states
+weighted equivalent metric contracts by factor at most 1/2 within each basin
+inter-basin coherence can oscillate with period two
+
+=== checks/raf_quantum_global_limit_pass36.py ===
+unit-modulus negative phase: iterates oscillate; Cesaro average is fixed
+modulus one half: inter-basin coherence decays geometrically; basin weights are invariant
+Gram factor one: inter-basin fixed coherence survives
+Finite illustration only; theorem covers all finite RAF pruning channels of the exact interface class.
+
+=== checks/semantic_contraction_tradeoff_pass37.py ===
+labels 2 contraction 0.0 worst event error 0.5 sharp bound 0.5
+labels 2 contraction 0.35 worst event error 0.325 sharp bound 0.325
+labels 2 contraction 0.8 worst event error 0.1 sharp bound 0.1
+labels 2 contraction 1.0 worst event error 0.0 sharp bound 0.0
+labels 3 contraction 0.0 worst event error 0.66666667 sharp bound 0.66666667
+labels 3 contraction 0.35 worst event error 0.43333333 sharp bound 0.43333333
+labels 3 contraction 0.8 worst event error 0.13333333 sharp bound 0.13333333
+labels 3 contraction 1.0 worst event error 0.0 sharp bound 0.0
+labels 5 contraction 0.0 worst event error 0.8 sharp bound 0.8
+labels 5 contraction 0.35 worst event error 0.52 sharp bound 0.52
+labels 5 contraction 0.8 worst event error 0.16 sharp bound 0.16
+labels 5 contraction 1.0 worst event error 0.0 sharp bound 0.0
+Reset mixture realizes equality on the fixed-label sector; not an identified physical seven-stage implementation.
+restart 0.05 fixed point basin weights 0.3 0.7 iterations 502
+restart 0.3 fixed point basin weights 0.3 0.7 iterations 79
+restart 1.0 fixed point basin weights 0.3 0.7 iterations 2
+oscillatory example restart 0.2 fixed-state coherence 0.055555556
+oscillatory example restart 0.02 fixed-state coherence 0.005050505
+oscillatory example restart 0.002 fixed-state coherence 0.000500501
+Abel fixed states approach Cesaro projection even when unregularized iterates oscillate
+
+=== checks/raf_quantum_functor_pass38.py ===
+section 0 off-diagonal retention 0.707106781 trace error 0.146446609
+section 1 off-diagonal retention 0.707106781 trace error 0.146446609
+dephased deterministic embedding composes, but its full-matrix identity is dephasing
+two-step RAF-like pruning relation E^2=E^3; E^0 is the genuine identity channel
+exhaustive nonidentity deflationary maps on 2^2: 15 preserve tested power relations
+stochastic dephased composition matches matrix multiplication
+
+=== checks/higher_feedback_selected_pass39.py ===
+100 random finite examples: selected associativity and coend-normal-form composition pass
+selected singleton-interface residual 3: automorphism group has order 2 while ordinary coend target is singleton
+
+=== checks/homotopy_coend_yoneda_pass40.py ===
+representable residual slice has initial identity object for all 6 sample objects
+singleton-to-three residual map exists; residual-iso symmetry alone need not survive the full slice
+finite reparameterization preserves the evaluated normal-form map
+Finite category checks illustrate; the general statement uses the infinity-categorical co-Yoneda lemma.
+
+=== checks/observational_feedback_quotient_pass41.py ===
+6 representatives, 3 residual-isomorphism components, one observational component
+old selected representative retains S2; quotient has unique identity automorphism
+pair groupoid on each behavioral fiber is contractible; seeded composition test retained from pass39
+
+=== checks/global_cech_descent_pass42.py ===
+C4 -> C2: hom-set map splits, kernel-pair quotient is C2
+No homomorphic section exists; homwise choices need not form a functor
+Finite analogue illustrates the descent distinction, not the general infinity-categorical proof
+
+=== checks/canonical_optic_section_action_pass43.py ===
+4096 optic pairs, all four sections: representable action respects composition
+selected-family numerical illustration: sup-distance ratio 0.47200644244028694 analytic bound 0.6973082515456 constant sections intertwine
+Finite and numerical checks illustrate the functorial and analytic proofs, not semantic domain identification.
+
+=== checks/raf_quantum_optic_homotopy_pass44.py ===
+Kraus completeness, exact event pushforward, dephasing commutation and 21 equivariant homotopy parameters verified
+Separate fixed labels yield a fixed probability simplex; inter-output coherences can survive
+Identity-channel coherence trace distance 1-1/n verified for n=2,...,8
+Numerical illustrations do not establish biological or predictive-quantum semantics.
+
+=== checks/raf_quantum_dobrushin_pass45.py ===
+135 deterministic map-iterate cases: reset or orthogonal-output certificate
+200 stochastic kernels, 3000 distribution pairs: Dobrushin inequality verified
+Two noncontracting exact stages can compose to a reset
+Checks illustrate finite algebra, not biological or quantum-predictive semantics.
+
+=== checks/quantum_ifs_interface_pass46.py ===
+Strict quantum trace contraction .5; descended TV expansion ratio 2.5
+Arbitrary POVM: projected-model forward and backward square verified
+Selected reset branches have disjoint first-level Cantor intervals; RAF event error positive
+These checks do not identify predictive or biological semantics.
+
+=== checks/ifs_noether_sectors_pass47.py ===
+Sector weights and charge preserved; same-sector trace factor 0.37 global factor 1
+Quantum and classical forward/backward sector interfaces agree
+Covariant depolarization nevertheless changes a non-scalar charge; sharp worst-case defect .8
+Selected algebraic check does not identify a mechanical Noether momentum or physical model.
+
+=== checks/sector_blahut_arimoto_pass48.py ===
+Sector mass preservation, Shannon decomposition I=H(C)+I(X;Y|C), and BA descent verified
+1000 distortion perturbations satisfy the one-step TV bound
+Zero distortion: continuum of prior fixed points and I=H(C)
+Backward effect expectation identity verified; costs and source remain selected data.
+
+=== checks/seven_interface_integration_pass49.py ===
+100 quantum states: exact pointwise trace discrepancy
+Smallest-sector pure state attains sharp worst-case discrepancy 0.2666666666666667
+Selected projected -> sector repair -> measurement -> BA chain has positive law and preserves post-Ψ sector masses
+Changed BA prior changes backward effect; stored-prior synchronization is nontrivial
