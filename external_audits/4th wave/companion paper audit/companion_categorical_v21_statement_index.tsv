@@ -1,0 +1,174 @@
+184	definition	def:kappa-depth	Viability depth functional $D_V$; distinct from curvature
+207	definition	def:struct	Structure group: $O(r)$, $SO(r)$, or $CO(r)$ with Weyl scale
+280	definition	def:optic	Optic category
+348	theorem	thm:optic-set-normal-form	Set coend optics as selected feedback maps
+395	corollary	cor:feedback-coend-selection	Selected strict-feedback translation
+426	definition	def:raf	Hordijk--Steel closure and RAF set
+449	definition	def:cptp	CPTP channel
+464	definition	def:bregman	Bregman divergence
+476	definition	def:ard	Algorithmic rate-distortion distance
+496	definition	def:kv	Typed viability-weighted curvature $\kk$
+530	proposition	prop:kappa-operator-norm	Computable finite-dimensional curvature support
+588	definition	def:savgs	SAVGS
+641	definition	def:stcon	Local matched wall data
+655	theorem	thm:2cat-gluing	Local clutching with piecewise connections
+703	theorem	thm:stratified-holonomy	Matched transitions versus physical resets
+745	theorem	thm:matched-stratified-scaling	Small-loop scaling for matched stratified connections
+791	theorem	thm:nonabelian-wall-coefficient	Nonabelian second-order coefficient at a matched wall
+842	proposition	prop:nonabelian-reset-second-order	Ordered second-order coefficient for nonabelian resets
+904	proposition	prop:abelian-wall-defect	Exact abelian wall-defect identity
+1138	proposition	prop:polygon-area-error	Exact polygonal abelian transport and discretization
+1168	proposition	prop:adjustment-tangent-commutator	A first-order limit for sequential adjustments
+1196	theorem	thm:lp-tangent-map	Tangent maps for affine-parametric linear programs
+1254	corollary	cor:lp-tangent-lipschitz	An explicit Lipschitz bound for the LP tangent map
+1283	proposition	prop:adjustment-tangent-error	A finite-scale error budget for the adjustment bridge
+1321	theorem	thm:uniform-lex-lp-selector	One generic lexicographic selector for an LP family
+1374	corollary	cor:lex-selected-lp-tangent	Selected LP tangent maps without primary uniqueness
+1412	theorem	thm:symmetric-adjustment-selection	Equivariant selection of convex adjustment optima
+1463	corollary	cor:equivariant-minimum-norm-selection	A unique equivariant selection of closed convex optima
+1492	proposition	prop:symmetry-order-mismatch	Exchange symmetry constrains order mismatch
+1521	proposition	prop:lp-output-uniqueness	A finite LP test for uniqueness of the declared output
+1544	proposition	prop:moma-reverse-column-flat	A reverse-column flat direction for L1 adjustment
+1577	corollary	cor:l1moma-tangent	Conditional bridge for sequential L1 adjustments
+1607	proposition	prop:scalar-mismatch-limit	What scalar scaling cannot identify
+1631	proposition	prop:ordinary-equivariant-kink-obstruction	A conditional symmetry obstruction for a flux kink
+1661	proposition	prop:smoothing-finite-nodes	Gaussian smoothing and finite-node resolution
+1840	proposition	prop:kkt	Fisher-minimal horizontal lift on the simplex
+1874	proposition	prop:constraint-tangent-curvature	Constraint-tangent curvature and invisible margins
+1962	theorem	thm:smallloop	Small-loop viability--holonomy
+2018	proposition	prop:horizontal-path-margin	A separate finite-loop pathwise bound
+2045	proposition	prop:vulnerability	Relative and absolute small-loop erosion
+2072	proposition	prop:two-orientation-kappa	Two-orientation recovery of the curvature bound
+2123	proposition	prop:minimum-margin-endpoint	Endpoint erosion of a finite minimum of margins
+2187	proposition	prop:sqrt	Fisher square-root embedding
+2230	definition	def:closure-criteria	Operational closure criteria
+2257	definition	def:autopoiesis	Autopoiesis closure test --- dynamical closure with viability threshold
+2341	proposition	prop:closure-viability	Endpoint recovery, viability and capture
+2396	definition	def:kappa-closure	Closure-aware viability curvature
+2461	proposition	prop:noether	Bregman--Hessian Noether correspondence; cf.\ the contact-geometric Noether program of thermody
+2508	corollary	cor:affine-bregman	Affine Bregman and Hessian symmetries
+2554	proposition	prop:noether-precondition	Falsifiable precondition check
+2624	definition	def:hierarchy	Falsification hierarchy
+2713	proposition	prop:fatigue-probability	A distribution-free one-sided safety bound
+2733	proposition	prop:fatigue-prefix-risk	Prefix-risk bounds without nonnegative increments
+2776	proposition	prop:fatigue-product	Coupled cumulative and product thresholds
+2824	construction	con:seven	Proposed seven-domain optic interfaces
+2942	theorem	thm:composition	Composition as a typed endo-optic
+2998	corollary	cor:unification	Fixed point of a selected realization
+3009	proposition	prop:sufficient	Sufficient condition for fixed-point existence
+3078	definition	def:realization	A selected strict-feedback realization
+3100	proposition	prop:treg-lip	Lipschitz bound for the Krasnoselskii--Mann-averaged update
+3130	proposition	prop:projection-fixed-point-displacement	Projection-induced fixed-point displacement
+3188	theorem	thm:zeno-contraction	Projected CPTP channel contraction
+3247	proposition	prop:depolarizing-time-scaling	Time scaling of the projected depolarizing model
+3282	theorem	thm:feedback-postselection	Feedback-dependent postselection and Zeno-limit stability
+3336	theorem	thm:explicit-feedback-zeno	A contracting feedback target with a Zeno limit
+3500	theorem	thm:projected-channel-ifs-bridge	A typed measurement bridge from the projected channel
+3556	proposition	prop:quantum-measurement-descent	When a quantum update descends through a readout
+3594	proposition	prop:quantum-ifs-branch-bridge	Conditional multi-branch quantum--IFS bridge
+3626	theorem	thm:contraction-conservation-obstruction	Contraction, symmetry, and conserved quantities
+3651	proposition	prop:projected-ifs-noether-obstruction	The projected IFS is covariant but loses charges
+3685	proposition	prop:conserved-parameter-fixed-section	A general conserved-parameter contraction principle
+3716	theorem	thm:quantum-charge-sector-repair	A charge-preserving, sectorwise-contracting repair
+3829	theorem	thm:sector-ba-interface	Block Blahut--Arimoto update and sector information
+3899	proposition	prop:sector-ba-perturbation	Distortion sensitivity and fixed-point limits
+3941	proposition	prop:sector-ba-optic-link	From measured conserved sectors to the update
+3983	theorem	thm:ba-posterior-history	Posterior and history-aligned effect pullbacks for BA
+4037	proposition	prop:ba-fresh-source-epochs	Fresh-source epochs are not a sequential channel orbit
+4097	theorem	thm:sector-ba-fisher-geometry	Fisher geometry of fixed-sector BA priors
+4132	proposition	prop:ba-fisher-path-optic	Transport along a selected BA path
+4171	proposition	prop:ba-fisher-boundary-lift	Boundary and horizontal-lift limitations
+4226	theorem	thm:projected-sector-compatibility-cost	Sharp compatibility cost between the two quantum stages
+4270	proposition	prop:selected-quantum-ba-subchain	A composable selected forward subchain
+4348	proposition	prop:claimF	Claim F verdict
+4409	proposition	prop:so3-coordinate-realization	An explicit nonabelian coordinate-plane realization
+4442	lemma	lem:comm	Non-abelian commutator signature
+4487	proposition	prop:exact-so3-comm	Exact orthogonal-axis rotation commutator
+4646	proposition	prop:n4-correction-order	Correction-order dependence of the synthetic E residual
+4674	proposition	prop:euler-rotation	What the historical $n=4$ Euler product computes
+4820	lemma	lem:ito-expand	Exact Brownian expansion
+4850	theorem	thm:levy-3half	Exact variance and crossover
+4872	proposition	prop:brownian-chord-closure	Straight-chord closure changes the area law
+4963	definition	def:lindbladian	Dissipative Lindbladian and the two gap notions
+4984	proposition	prop:zeno-survival	Quantum Zeno survival probability: rank-one case
+5019	proposition	prop:zeno-higher-rank-loss	Leading repeated-projection loss at arbitrary rank
+5067	proposition	prop:holevo	Holevo information as the ensemble bound
+5119	proposition	prop:claimG	Single-interval Claim G comparison
+5219	proposition	prop:qbound	Analytic upper bound on the contraction rate
+5294	proposition	prop:base-control-contraction	The historical base control is already contractive
+5337	proposition	prop:titer	Historical dimensional sweep outputs
+5436	definition	def:ard-surrogate	Smooth finite-code rate-distortion surrogate
+5451	proposition	prop:ard-surrogate	A positive smooth budget margin
+5471	conjecture	conj:alg-envelope	Algorithmic upper-envelope bridge
+5482	definition	def:smooth-envelope	Envelope over a compact parameter family
+5496	lemma	lem:uniform-lip	Soft-minimum and uniform gradient bounds
+5524	theorem	thm:smooth-envelope	Finite-code envelope and active gradients
+5569	proposition	prop:bregman-envelope-obstruction	A baseline obstruction for the Bregman margin
+5629	proposition	prop:effective-envelope	Effective finite-family special case
+5672	corollary	cor:kappa-geometric-phase	Geometric-phase computation for radially symmetric $V$; model-specific
+5744	construction	con:invlim	RAF inclusion diagram and proposed semantic lift
+5793	proposition	prop:invlim	Two conditional routes to viability at a union
+5879	theorem	thm:filtered-colimits-optic	Colimits of coherently presented adapter diagrams
+5930	proposition	prop:optic-no-general-coequalizer	A residual-dependent pair without a coequalizer
+5965	proposition	prop:optic-no-filtered-colimit	A filtered residual-dependent diagram without a colimit
+6009	corollary	cor:adapter-colimit-ccc	Cartesian-closed generalization
+6030	theorem	thm:raf-powerset-adapter	A nontrivial Set-adapter lift of RAF inclusions
+6115	construction	con:invlim-extended	Extended catalytic reaction network ($|M|=13$, $|R|=11$)
+6146	proposition	prop:invlim-extended	RAF inclusion enumeration at scale $|M|=13$
+6221	definition	def:deflationary	Catalytic support and the deflationary pruning operator
+6253	theorem	thm:maxraf-terminal	maxRAF is the terminal coalgebra
+6279	theorem	thm:raf-coreflection	RAF pruning as a coreflection
+6319	theorem	thm:raf-quantum-exact-interface	Exact deterministic RAF--quantum interface
+6378	theorem	thm:raf-quantum-basin-contraction	Exact finite-time contraction on a pruning basin
+6433	theorem	thm:channel-dobrushin-interface	Sharp contraction bound from the classical interface
+6492	corollary	cor:raf-trace-mixing-time	Exact trace-distance mixing time for RAF basins
+6537	theorem	thm:raf-quantum-global-limit	Global asymptotics of an exact RAF interface
+6585	theorem	thm:raf-contraction-fidelity-tradeoff	Global contraction costs distinguishable RAF semantics
+6626	theorem	thm:raf-global-restart	A global restart repair and its selected limit
+6736	theorem	thm:raf-classical-quantum-functor	A classical--quantum functor and its coherent obstruction
+6785	proposition	prop:quantum-section-obstruction	A quantitative section obstruction
+6810	theorem	thm:raf-pruning-monoid-quantum	An honest functor for one RAF pruning system
+6854	theorem	thm:nested-channel-state-optic	State carrying, channel order, and conditional intertwining
+6938	theorem	thm:periodic-adapter	A functorial periodic-system adapter
+7013	definition	def:hott-optic	Diagonal higher-feedback data
+7023	conjecture	thm:hott-composition	Coherent composition of strict-feedback data
+7044	theorem	thm:finite-higher-feedback	A finite homotopy-coherent strict-feedback category
+7094	theorem	thm:finite-higher-feedback-comparison	Selected higher feedback compares to ordinary coend optics
+7129	theorem	thm:higher-cartesian-coend-normal	Homotopy coend normal form over a cartesian higher base
+7177	corollary	cor:finite-feedback-higher-coend	The finite comparison fails even for the homotopy coend
+7197	theorem	thm:general-selected-higher-feedback	Selected higher feedback over a cartesian base
+7250	proposition	prop:higher-feedback-observational-quotient	Observational comparison and its homotopy fibers
+7294	theorem	thm:global-feedback-cech-descent	Global descent for the selected observational quotient
+7400	theorem	thm:canonical-optic-section-action	A canonical section realization of cartesian optics
+7437	proposition	prop:optic-section-homotopy-fixed	From a section action to a fixed-point type
+7462	proposition	prop:seven-section-action	The selected seven-map model inside the section action
+7521	theorem	thm:raf-quantum-optic-equivariant-deformation	RAF--quantum optic action and equivariant deformation
+7567	corollary	cor:raf-quantum-fixed-topology	RAF fixed states versus homotopy fixed points
+7619	proposition	cor:hott-fixedpoint	A null-homotopic update has a contractible homotopy equalizer
+7699	definition	def:autopoiesis-phase3	Recovery-path space and Phase III research target
+7724	theorem	thm:convex-recovery-paths	Contractible controlled recovery paths in a convex model
+7791	proposition	prop:poincare-averaging	Threshold occupation averaging with a tie condition
+7892	theorem	thm:projected-bridge	Clipped Euler and penalized continuous dynamics
+7952	proposition	prop:projected-natural-residual	Natural residual and conditional error bound
+8086	proposition	prop:hij-positivity	Lower-face positivity and a sufficient Euler bound
+8288	proposition	prop:raf-zeno-bound	No RAF-count-only lower bound for a channel gap
+8330	definition	def:persistent-homology-contractibility	Finite-cloud homology screen
+8357	construction	con:iJO1366-external-essentiality	Dependency-ratio comparison on the unmodified model
+8369	proposition	prop:iJO1366-external	Reported dependency-ratio comparison with FBA essentiality
+8434	proposition	prop:keio-e12	Transitive Keio anchor (E12)
+8458	proposition	prop:keio-e15	Direct primary-source validation (E15)
+8485	proposition	prop:keio-e16	Cross-rebuild stress test (E16)
+8528	proposition	prop:keio-glucose-only	Medium-corrected glucose-only re-run
+8669	proposition	prop:keio-o2-limited	Second perturbation probe: oxygen-limited medium
+8760	proposition	prop:keio-n-source	Third perturbation axis: nitrogen source
+8864	proposition	prop:keio-phosphate	Fourth perturbation axis: phosphate limitation
+8932	proposition	prop:keio-iron	Fifth perturbation axis: iron limitation
+9011	proposition	prop:keio-atpm	Sixth perturbation axis: non-medium maintenance stress
+9261	proposition	prop:lex-generic	Generic exact linear tie-break on a bounded face
+9447	proposition	prop:e14-structural	What the historical structural comparison reports (E14)
+9518	proposition	prop:e14-deletion-identity	Producer deletion makes the historical knockout score vanish
+9580	proposition	prop:e14-biomass-reconstruction	A non-forced in-model knockout response
+9628	proposition	prop:deletion-optimal-face	The shared-optimizer dependence of deletion outcomes
+9720	proposition	prop:e14-nontrivial-certificate	Nontrivial self-maintenance and an exact obstruction
+9761	proposition	prop:e14-feature-ceiling	What the two recorded proxy features can encode
+9780	conjecture	conj:structural-causal-increment	Prospective comparison of causal and structural information
