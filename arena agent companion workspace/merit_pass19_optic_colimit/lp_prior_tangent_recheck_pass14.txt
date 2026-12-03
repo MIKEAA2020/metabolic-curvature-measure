@@ -1,0 +1,12 @@
+eps 1.0 i [1. 0.] j [0. 1.] combined i-first [1.  0.5] j-first [1. 1.] chi 0.5 chi/eps 0.5
+eps 0.5 i [0.5 0. ] j [0.  0.5] combined i-first [0.5  0.25] j-first [0.5 0.5] chi 0.25 chi/eps 0.5
+eps 0.1 i [0.1 0. ] j [0.  0.1] combined i-first [0.1  0.05] j-first [0.1 0.1] chi 0.05 chi/eps 0.5
+eps 0.01 i [0.01 0.  ] j [0.   0.01] combined i-first [0.01  0.005] j-first [0.01 0.01] chi 0.005 chi/eps 0.5
+eps 0.001 i [0.001 0.   ] j [0.    0.001] combined i-first [0.001  0.0005] j-first [0.001 0.001] chi 0.0005 chi/eps 0.5
+degenerate-base tangent 0.2 [0.  0.5]
+degenerate-base tangent 0.02 [0.  0.5]
+degenerate-base tangent 0.002 [0.  0.5]
+all LP checks passed; uniqueness follows analytically, not from solver status
+nonunique auxiliary eps 0.5 uniform output error 0.0
+nonunique auxiliary eps 0.05 uniform output error 1.1102230246251565e-16
+nonunique auxiliary eps 0.005 uniform output error 1.1102230246251565e-16
