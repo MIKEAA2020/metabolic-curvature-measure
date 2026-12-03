@@ -1,0 +1,20 @@
+labels 2 contraction 0.0 worst event error 0.5 sharp bound 0.5
+labels 2 contraction 0.35 worst event error 0.325 sharp bound 0.325
+labels 2 contraction 0.8 worst event error 0.1 sharp bound 0.1
+labels 2 contraction 1.0 worst event error 0.0 sharp bound 0.0
+labels 3 contraction 0.0 worst event error 0.66666667 sharp bound 0.66666667
+labels 3 contraction 0.35 worst event error 0.43333333 sharp bound 0.43333333
+labels 3 contraction 0.8 worst event error 0.13333333 sharp bound 0.13333333
+labels 3 contraction 1.0 worst event error 0.0 sharp bound 0.0
+labels 5 contraction 0.0 worst event error 0.8 sharp bound 0.8
+labels 5 contraction 0.35 worst event error 0.52 sharp bound 0.52
+labels 5 contraction 0.8 worst event error 0.16 sharp bound 0.16
+labels 5 contraction 1.0 worst event error 0.0 sharp bound 0.0
+Reset mixture realizes equality on the fixed-label sector; not an identified physical seven-stage implementation.
+restart 0.05 fixed point basin weights 0.3 0.7 iterations 502
+restart 0.3 fixed point basin weights 0.3 0.7 iterations 79
+restart 1.0 fixed point basin weights 0.3 0.7 iterations 2
+oscillatory example restart 0.2 fixed-state coherence 0.055555556
+oscillatory example restart 0.02 fixed-state coherence 0.005050505
+oscillatory example restart 0.002 fixed-state coherence 0.000500501
+Abel fixed states approach Cesaro projection even when unregularized iterates oscillate
