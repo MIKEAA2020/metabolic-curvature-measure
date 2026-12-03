@@ -1,0 +1,7 @@
+sklearn 1.6.1 numpy 2.3.5
+iJO 0.5 n 1367 test 411 positive 87 auc 0.987654320988 mcc 0.964913869818 confusion 319 5 0 87 coefficient 2.4482798985585013 pair_auc 0.987654320988
+iJO 0.25 n 1367 test 411 positive 87 auc 0.987654320988 mcc 0.964913869818 confusion 319 5 0 87 coefficient 1.7523686031940195 pair_auc 0.987654320988
+iJO 0.1 n 1367 test 411 positive 87 auc 0.987654320988 mcc 0.951596476982 confusion 317 7 0 87 coefficient 1.7599613558547118 pair_auc 0.987654320988
+iML 0.25 n 1516 test 455 positive 86 auc 0.986449864499 mcc 0.903809676368 confusion 354 15 0 86 coefficient 1.8303452665536877 pair_auc 0.986449864499
+iML 0.1 n 1516 test 455 positive 86 auc 0.986449864499 mcc 0.903809676368 confusion 354 15 0 86 coefficient 1.705424498623012 pair_auc 0.986449864499
+One split, random seed 42, no scaling, score ln(1+kV), in-silico labels. Not external validation, fresh optimization, label verification, or original solver-environment reproduction.
