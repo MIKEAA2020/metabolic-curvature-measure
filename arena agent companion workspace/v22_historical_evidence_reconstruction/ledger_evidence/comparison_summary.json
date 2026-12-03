@@ -1,0 +1,175 @@
+{
+  "post_revision": "2a5e4c9217a921efd92fc7a7258d0e1295eab4c2",
+  "pre_revision": "bf5e2d4",
+  "sha256": {
+    "keio_glucose_only_e12.csv": "4a9c5379436f762e7007dbd20c2c118029bc701f3f1c612710420e62b275d992",
+    "keio_glucose_only_e16_sweep.csv": "c0fe9d6b94aa5798b5e679c9f74b06f3a998f73adb329da9568401e46edbf56f",
+    "keio_nitrogen_pfba_control_baseline.csv": "ef886a130e53004db845187ae4cdd3c858cab0da57d070ae0c0b8754e5e6b6ae",
+    "keio_nitrogen_pfba_control_glu_-10.csv": "29c76566b3c1c927781130a6dbc5c6bffa58e72948611e8506a4c7c7ce0e88ca",
+    "keio_nitrogen_pfba_control_iml_glu_-10.csv": "e63a9117874b1fd2d2925f8d9a37be90f5db755fbedf15d1d8f46aad3e7f69c2",
+    "keio_nitrogen_pfba_control_iml_nh4_-2.5.csv": "9afa6b97ad3efdaba31708976e9ed27709c31d0c96845db96a5cb5d6d40cf682",
+    "keio_nitrogen_pfba_control_nh4_-10.csv": "76c3a5ed429a7335c36dcefd1280ff94c50ef6d5316371e0f8c1bf3b89074532",
+    "keio_nitrogen_pfba_control_nh4_-2.5.csv": "42200170c5e9d772031a2ecbcf775d4792cd9cfa11dd92079f7d40200a59271e",
+    "keio_nitrogen_source_e12_sweep.csv": "f76c8a3bea1687a40efc8b05eced990eae4df01c0afb8ddf6ab039d65e0f887d",
+    "keio_nitrogen_source_e16_sweep.csv": "ef8be9d8fdc1bc54ae090ca91e96d256f62f5b836fe348183f6c9a57c94a41e5",
+    "keio_o2_limited_e12_sweep.csv": "67645516ddf659b57aeb2d77de39c2f1b377d197aeee6ce4244feb18cf5d19b1",
+    "keio_o2_limited_e16_sweep.csv": "9d0c77dcf85f338f339b24eb57853e2d076d631d05b21a5ebcda19fda43e75e2",
+    "keio_o2_pfba_control_ijo_o2_10.csv": "292c1a908c1f320aa401c915f70ca8fbe7a4304b0901c904aaad58288c8ffa4b",
+    "keio_o2_pfba_control_ijo_o2_2.5.csv": "f02187361798c77f1451821cec9ffa78a035ca5c2f8c404e06d8b9eb7deb8e73",
+    "keio_o2_pfba_control_ijo_o2_5.csv": "7e74f3ed05364080a9d05504fa90b5ced7fe8fd69772309cadbff1bf3ea07faa",
+    "keio_o2_pfba_control_iml_baseline.csv": "32f852bee401d8dd5d8dbe14bbac490a0e4d8de5b566716fd97aef0b891ea5a8",
+    "keio_o2_pfba_control_iml_o2_0.csv": "609caadb0100d27f566b4e0b9de7d72e227c7e3e207fbd46d90c29bc410eaa23",
+    "keio_o2_pfba_control_iml_o2_5.csv": "538028d630590736e559b8d74f0e7ac0b9c4c2b0e0079d102698a0f754adf7f9",
+    "keio_phosphate_limited_e12_sweep.csv": "21ce0d9387c73ad0860ab43dfbb485519324489bc39e49a809b000aae20f8a45",
+    "keio_phosphate_limited_e16_sweep.csv": "bad6fd0d396c12d54864634864898e560a91bad38eb422704c83c208a361f246",
+    "keio_phosphate_pfba_control_iml_pi_0.1.csv": "948afe60fa5bec86f81d8720241f5b6f3f2dc4bc5451645a6d8e2a92b03034e4",
+    "keio_phosphate_pfba_control_iml_pi_0.25.csv": "8f786a4bbb52e0474b2af2c99fd2187a449e8787dcd0d27a3027fb0b8e5e0d6e",
+    "keio_phosphate_pfba_control_pi_0.1.csv": "85119757b51e13f5064a5a35c8096331569aaee169c2a7d3a1bb0890ac73e7e1",
+    "keio_phosphate_pfba_control_pi_0.25.csv": "7b3709650ad2d445af4ec72d04c5ee5e1dc0a9e52b8210ef96b6455e87e392c3",
+    "keio_phosphate_pfba_control_pi_0.5.csv": "09577f92cf99c79f9fc53d522e2a02ea86df4c0e83f4215e3bd20a4b07bf25b3"
+  },
+  "pre_o2_sha256": "2eb43b5c212b247ec73dc64ea2de358e8516c123004fcb24c6d4ad827a0a416a",
+  "records": [
+    {
+      "level": "iML baseline",
+      "n": 1516,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 4.926439812808432e-11,
+      "hits": []
+    },
+    {
+      "level": "iML O2 -5",
+      "n": 1516,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 7.23431943933095e-08,
+      "hits": []
+    },
+    {
+      "level": "iML O2 0",
+      "n": 1516,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 1.3995817450818127e-07,
+      "hits": []
+    },
+    {
+      "level": "iJO O2 -10",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 2.27794449969565e-11,
+      "hits": []
+    },
+    {
+      "level": "iJO O2 -5",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 2.724734810345251e-11,
+      "hits": []
+    },
+    {
+      "level": "iJO O2 -2.5",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 5.579968259672441e-08,
+      "hits": []
+    },
+    {
+      "level": "iJO baseline",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 6.310887241768095e-30,
+      "hits": []
+    },
+    {
+      "level": "iJO nh4 -10",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 1.0339757656912846e-25,
+      "hits": []
+    },
+    {
+      "level": "iJO nh4 -2.5",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 1.262177448353619e-29,
+      "hits": []
+    },
+    {
+      "level": "iJO glu -10",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 2.0679515313825692e-25,
+      "hits": []
+    },
+    {
+      "level": "iML nh4 -2.5",
+      "n": 1516,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 1.39884175369426e-10,
+      "hits": []
+    },
+    {
+      "level": "iML glu -10",
+      "n": 1516,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 9.083856400346067e-11,
+      "hits": []
+    },
+    {
+      "level": "iJO Pi -0.5",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 2.749923533329479e-08,
+      "hits": []
+    },
+    {
+      "level": "iJO Pi -0.25",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 2.1802755989508427e-08,
+      "hits": []
+    },
+    {
+      "level": "iJO Pi -0.1",
+      "n": 1367,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 7.94454688979318e-08,
+      "hits": []
+    },
+    {
+      "level": "iML Pi -0.25",
+      "n": 1516,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 3.551998101203324e-08,
+      "hits": []
+    },
+    {
+      "level": "iML Pi -0.1",
+      "n": 1516,
+      "biomass_discrepancies_over_1e-6": 0,
+      "label_discrepancies": 0,
+      "max_abs_biomass_difference": 7.95023828992214e-08,
+      "hits": []
+    }
+  ],
+  "n_total": 24282,
+  "n_any": 0,
+  "prepost_o2_changed_genes": [
+    "b0180"
+  ]
+}

@@ -1,0 +1,23 @@
+iML baseline n 1516 label 0 growth_diff_gt1e-6 0 maxdiff 4.92643981281e-11
+iML O2 -5 n 1516 label 0 growth_diff_gt1e-6 0 maxdiff 7.23431943933e-08
+iML O2 0 n 1516 label 0 growth_diff_gt1e-6 0 maxdiff 1.39958174508e-07
+iJO O2 -10 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 2.2779444997e-11
+iJO O2 -5 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 2.72473481035e-11
+iJO O2 -2.5 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 5.57996825967e-08
+iJO baseline n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 6.31088724177e-30
+iJO nh4 -10 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 1.03397576569e-25
+iJO nh4 -2.5 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 1.26217744835e-29
+iJO glu -10 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 2.06795153138e-25
+iML nh4 -2.5 n 1516 label 0 growth_diff_gt1e-6 0 maxdiff 1.39884175369e-10
+iML glu -10 n 1516 label 0 growth_diff_gt1e-6 0 maxdiff 9.08385640035e-11
+iJO Pi -0.5 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 2.74992353333e-08
+iJO Pi -0.25 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 2.18027559895e-08
+iJO Pi -0.1 n 1367 label 0 growth_diff_gt1e-6 0 maxdiff 7.94454688979e-08
+iML Pi -0.25 n 1516 label 0 growth_diff_gt1e-6 0 maxdiff 3.5519981012e-08
+iML Pi -0.1 n 1516 label 0 growth_diff_gt1e-6 0 maxdiff 7.95023828992e-08
+TOTAL 24282 rows with either discrepancy 0
+anaerobic fabZ before data {'gene_id': 'b0180', 'o2_bound': 0.0, 'b_wt': 0.134109159185196, 'b_ko': 0.1341091591851922, 'y_essential': 0, 'kV': 0.7849829455925673, 'n_changed': 69}
+anaerobic fabZ after data {'gene_id': 'b0180', 'o2_bound': 0.0, 'b_wt': 0.134109159185196, 'b_ko': 0.0, 'y_essential': 1, 'kV': 352.18783800643354, 'n_changed': 410}
+anaerobic pre/post label or biomass >1e-6 changed ['b0180'] n 1
+bitwise parsed numeric inequality count 23 includes negligible CSV round-trip differences
+Raw archived values; agreement does not independently prove correct knockout semantics or solver feasibility.
