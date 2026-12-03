@@ -1,0 +1,6 @@
+target forward size 1 coequalizing optics 2 formula 2
+target forward size 2 coequalizing optics 6 formula 6
+target forward size 3 coequalizing optics 12 formula 12
+target forward size 4 coequalizing optics 20 formula 20
+candidate forward size 0..6 and backward size 0..9: none matches Y=1 and Y=2
+general impossibility including infinite carriers follows from the cardinal proof

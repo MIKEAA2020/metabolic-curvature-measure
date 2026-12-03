@@ -1,0 +1,19 @@
+historical status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+objective BIOMASS_Ec_iJO1366_core_53p95M = 0.9823718127269689 nonzero_fluxes 448 balance_inf_norm 1.2219114609024473e-12
+exchanges: glucose -10.0 oxygen -17.5789335302543 water 45.61943037003569 proton 9.02626012559653
+maximum bound violation 0
+water_only status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+objective BIOMASS_Ec_iJO1366_core_53p95M = 0.9823718127269689 nonzero_fluxes 448 balance_inf_norm 1.2219114609024473e-12
+exchanges: glucose -10.0 oxygen -17.5789335302543 water 45.61943037003569 proton 9.02626012559653
+maximum bound violation 0
+proton_only status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+objective BIOMASS_Ec_iJO1366_core_53p95M = 0.9823718127269689 nonzero_fluxes 448 balance_inf_norm 1.2219114609024473e-12
+exchanges: glucose -10.0 oxygen -17.5789335302543 water 45.61943037003569 proton 9.02626012559653
+maximum bound violation 0
+water_and_proton status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+objective BIOMASS_Ec_iJO1366_core_53p95M = 0.9823718127269689 nonzero_fluxes 448 balance_inf_norm 1.2219114609024473e-12
+exchanges: glucose -10.0 oxygen -17.5789335302543 water 45.61943037003569 proton 9.02626012559653
+maximum bound violation 0
+Computed from deposited JSON; original dynamically downloaded model identity not established.
+FDP forward-producer score minimum on biomass-optimal-within-1e-8 face 0.0 biomass 0.9823718027269689 balance residual 1.366663726631856e-12
+FDP forward-producer score maximum on biomass-optimal-within-1e-8 face 7.784188452010425 biomass 0.9823718027269689 balance residual 7.991315942312838e-13
