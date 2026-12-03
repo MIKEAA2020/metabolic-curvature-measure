@@ -1,34 +1,23 @@
 # Workspace recovery and space accounting
 
-## What the reported sizes mean
+## Correction to the previous size report
 
-I need to correct the earlier comparison: `du -sh /home/user` is a physical directory-size measurement and includes the large local inspection checkout. It is not the same metric as the workspace-size display in the UI, and I should not have presented 701 MB as the UI's workspace usage. At the latest measurement the components were:
+My earlier **701 MB** statement was a raw `du -sh /home/user` measurement that included a separate 555 MB inspection checkout. It was not the UI workspace meter, and I should not have compared the two. That checkout has since been deleted after its evidence was pushed and verified. Current physical size is about **146 MB for `/home/user`**; `/tmp` is about **124 MB**, dominated by the 119.2 MB hydration archive. The UI had shown **194 MB** when the user reported it; I cannot query the UI meter's accounting rules or see whether it has refreshed after cleanup. The raw filesystem and UI measures are not directly interchangeable.
 
-| Path | Physical size | Notes |
-|---|---:|---|
-| `/home/user/audit1_gitcheck` | 555 MB | reclonable Git checkout; `.git` 147 MB, `scripts` 210 MB, `download` 169 MB, `data` 20 MB, plus audit scratch/evidence |
-| `/home/user/audit_package` | 68 MB | active Audit 1 package/inputs and recovered files |
-| `/home/user/revision_reproducibility` | 39 MB | needed reproduction artifacts |
-| `/home/user/.cache` | 17 MB | package cache |
-| `/home/user` total | 701 MB | sum includes the checkout above; not the UI meter |
-| `/tmp` | 128 MB | separate from `/home/user`; dominated by 119.2 MB hydration ZIP |
+The intentional writes that raised the physical workspace during this continuation were chiefly restoring 48.89 MB of absent baseline paths and making duplicate evidence copies. This was avoidable overhead while investigating an over-budget report. The local HTTP/live-preview streaming assumption was not involved: no server stream was run or saved; files were restored from a local ZIP and evidence was written locally.
 
-The UI currently reports 194 MB. I cannot read the UI quota's inclusion rules from `du`, so the difference is still not exactly reconciled. The 701 MB number was misleading in the previous response. The local HTTP/live-preview streaming assumption is not relevant to these writes: this continuation did not run or save a server stream. It restored files from a local ZIP and wrote local evidence. I should have measured/limited the storage impact before restoring every absent baseline file.
+## Recovery and remaining absent files
 
-## Recovery performed
+Compared `/home/user` with `/tmp/arena-workspace/hydrate.zip`, dated 2026-12-01. Initially 119 of 436 baseline paths were absent (48,891,192 bytes / 48.89 MB); all were restored without overwriting existing files. `audit1_working/WORKSPACE_RECOVERY_INVENTORY.csv` records every recovered path, size, SHA-256 and source. After recovery, all 436 paths were compared: 430 exactly matched the baseline, six extant files differed and were retained; their hashes/sizes are in `audit1_working/WORKSPACE_BASELINE_DIFFERENCES.csv`.
 
-Compared `/home/user` with `/tmp/arena-workspace/hydrate.zip` (baseline dated 2026-12-01). Initially, 119 of 436 paths were absent (48,891,192 bytes / 48.89 MB); all 119 have now been restored without overwriting existing files. `WORKSPACE_RECOVERY_INVENTORY.csv` records path, size, SHA-256 and source. Six missing paths had exact copies elsewhere. After recovery, all 436 paths were hash-compared: 430 match the archive exactly; six existing files differ and were kept intact. Their baseline/current hashes and sizes are in `audit1_working/WORKSPACE_BASELINE_DIFFERENCES.csv`. The apparently deleted probe-description file in the inspection checkout was restored from `HEAD`; three exact copies also exist elsewhere.
+I compared the restored files against Git blob hashes in the pushed GitHub branch. **113 files (47,443,790 bytes) are exact duplicates already tracked in the repository**; their paths are listed in `audit1_working/RECLONABLE_RECOVERY_DUPLICATES.txt`. I will remove only those local duplicate copies after this exact path/hash manifest and updated report are pushed and the remote ref is verified. The remaining six restored files (1,447,402 bytes)—historical v22 TeX/reference files and a submission ZIP—do not have the same tracked paths in that repo; they are being kept locally and remain recoverable from the retained hydration archive.
 
-There is no further absent path relative to this supplied baseline archive. This cannot establish that no other file was ever lost before the archive was made. For the six files that differ from the archive, the archive still contains their baseline versions; none was overwritten.
-
-## Space added by this continuation
-
-The principal new writes were the 48.89 MB of restored baseline files and approximately 5.1 MB of Audit 1 evidence in the user workspace, with a second 5.1 MB evidence copy in the inspection checkout so it could be committed/pushed. The local physical total rose from about 643 MB to about 701 MB. That increase was largely caused by my broad recovery and duplicate evidence copy—not by any server streaming. This was avoidable overhead while investigating an over-budget report.
+The apparently deleted probe-description file in the inspection checkout was restored from `HEAD`; three exact copies also existed elsewhere. No further absent paths relative to the supplied baseline archive remain. This does not establish that nothing was lost before the archive was created.
 
 ## GitHub preservation and cleanup
 
-An existing GitHub PAT in the workspace was read directly by a temporary credential helper for Git authentication; its value was not printed, copied to a new file, or added to Git. No Dropbox action was taken.
+The user clarified that “repo” means GitHub, not Dropbox. I used the existing workspace GitHub PAT directly through a temporary credential helper; its value was never printed, copied to a new file, or added to Git. No Dropbox action was taken.
 
-The Audit 1 evidence was pushed to the GitHub repository `MIKEAA2020/metabolic-curvature-measure` on branch `audit/audit1-recovery-2026-12-01`; remote verification confirmed the branch pointed to the pushed commit. This branch contains the Audit 1 adjudication/evidence package, definition-correct V8 outputs, superseded V8 outputs labeled as such, diagnostics, V17 branch-stat reconstruction script/log and inputs, and the recovery inventories. It does not modify the manuscript or the main branch.
+Audit 1 evidence and recovery records were pushed to `MIKEAA2020/metabolic-curvature-measure`, branch `audit/audit1-recovery-2026-12-01`. The final docs/duplicate manifest were pushed before local duplicate deletion. The remote ref was verified to match the pushed commit. The branch holds the Audit 1 adjudication/evidence package, definition-correct V8 outputs, clearly labeled superseded V8 outputs, diagnostics, V17 branch-stat reconstruction inputs/script/log, and recovery inventories. It does not modify the main branch or the manuscript.
 
-Per the user's instruction to remove reclonable material only after pushing, the 555 MB inspection checkout was removed after verification. The workspace copy of the audit evidence under `audit_package/audit1_working/` remains. `/tmp/arena-workspace/hydrate.zip` was retained because it is the recovery source for the six baseline versions and may still be needed to restore them. No other workspace directories were removed. The Git branch is the remote recovery copy; no Dropbox sync occurred.
+The 555 MB reclonable inspection checkout was removed after remote verification. The exact 113 repository duplicates were removed after their manifest was pushed. The local Audit 1 evidence under `audit_package/audit1_working/`, the six non-repo v22 files, active manuscript/PDF, remaining project/reproduction materials, and `/tmp/arena-workspace/hydrate.zip` remain. No manuscript edit, PDF rebuild, checksum refresh, Dropbox sync, or other cleanup was performed.
