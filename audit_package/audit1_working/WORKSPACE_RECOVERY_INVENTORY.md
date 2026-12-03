@@ -16,7 +16,7 @@ The apparently deleted M3D probe-description file was restored from `HEAD`; thre
 
 ## GitHub preservation
 
-Audit 1 evidence and recovery records are on `MIKEAA2020/metabolic-curvature-measure`, branch `audit/audit1-recovery-2026-12-01`. The final branch includes the adjudication/evidence package, corrected-definition V8 results, superseded outputs explicitly labeled as such, diagnostics, V17 reconstruction input/script/log, recovery inventories and the complete duplicate-path manifest. Its latest pushed commit is recorded in the companion status note. The latest verified remote commit is `c02342fe3f5039ee029ddb08a2e7ab9ae00dc21f`; the remote ref matched exactly. The main branch and manuscript were not changed.
+Audit 1 evidence and recovery records are on `MIKEAA2020/metabolic-curvature-measure`, branch `audit/audit1-recovery-2026-12-01`. The final branch includes the adjudication/evidence package, corrected-definition V8 results, superseded outputs explicitly labeled as such, diagnostics, V17 reconstruction input/script/log, recovery inventories and the complete duplicate-path manifest. Its latest pushed commit is recorded in the companion status note. After cleanup, I verified that the remote branch ref matched the pushed local commit. The main branch and manuscript were not changed.
 
 The user’s existing GitHub PAT was read directly through a temporary credential helper; its value was never printed, copied into another file, or committed. The 555 MB inspection checkout was removed after the first evidence push. A temporary 173 MB no-checkout Git index clone remains in `/tmp` solely for the final remote-blob verification and will be removed after pushing this final status note. `/tmp/arena-workspace/hydrate.zip` remains (about 119 MB).
 
