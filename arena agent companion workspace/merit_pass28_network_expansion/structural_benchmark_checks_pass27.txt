@@ -1,0 +1,6 @@
+ne_internal {(0, 0): 22, (0, 1): 0, (1, 0): 28, (1, 1): 0} agreement 0.44
+cot_internal {(0, 0): 21, (0, 1): 1, (1, 0): 19, (1, 1): 9} agreement 0.6
+outside declared COT metabolite list 40 dynamic positives 19 dynamic negatives 21
+COT table membership equals declared-list membership: True
+depleting reaction: archived-form LP succeeds with v= [0.0]
+Historical source loops use written stoichiometric orientation and do not inspect reaction bounds in expansion.
