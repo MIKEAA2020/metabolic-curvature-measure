@@ -1,0 +1,26 @@
+model 009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256 WT 23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a pairs fce7e4818680f555720f7d683fa4e95a6ae68e45d11f7edcaa721ace5b4b4a42 total 76
+pairs where true joint Boolean disables extra reactions 19 classes {'zero': 19}
+joint_mismatch cydA appC b0733 b0978 class zero additional ['CYTBDpp']
+joint_mismatch hyfC hycB b2483 b2724 class zero additional ['FHL']
+joint_mismatch mglA ytfQ b2149 b4227 class zero additional ['GALabcpp']
+joint_mismatch lysO argO b0874 b2923 class zero additional ['LYSt3pp']
+joint_mismatch mglB yjfF b2150 b4231 class zero additional ['GALabcpp']
+joint_mismatch hyaC hybA b0974 b2996 class zero additional ['HYD2pp', 'HYD3pp']
+joint_mismatch ydiB aroE b1692 b3281 class zero additional ['SHK3Dr']
+joint_mismatch ybjI yigB b0844 b3812 class zero additional ['PMDPHT']
+joint_mismatch |can| cynT b0126 b0339 class zero additional ['HCO3E']
+joint_mismatch dadX alr b1190 b4053 class zero additional ['ALAR']
+joint_mismatch aspC tyrB b0928 b4054 class zero additional ['ASPTA']
+joint_mismatch gutQ kdsD b2708 b3197 class zero additional ['A5PISO']
+joint_mismatch ilvH ilvB b0078 b3671 class zero additional ['ACHBS', 'ACLS']
+joint_mismatch ilvH ilvN b0078 b3670 class zero additional ['ACHBS', 'ACLS']
+joint_mismatch ilvI ilvB b0077 b3671 class zero additional ['ACHBS', 'ACLS']
+joint_mismatch ilvI ilvN b0077 b3670 class zero additional ['ACHBS', 'ACLS']
+joint_mismatch pfkA pfkB b3916 b1723 class zero additional ['PFK']
+joint_mismatch tktA tktB b2935 b2465 class zero additional ['TKT1', 'TKT2']
+joint_mismatch acnA acnB b1276 b0118 class zero additional ['ACONTa', 'ACONTb']
+pair sdhD disabled nonzero WT [('SUCDi', 5.970563247941516)] count 1
+example SUCDi WT 5.970563247941516 threshold 5.2242428419488265 WT violates by 0.7463204059926895
+pair nuoG disabled nonzero WT [('NADH16pp', 37.9956180517917), ('NADH17pp', 0.001425997469031509)] count 2
+example NADH16pp WT 37.9956180517917 threshold 33.24616579531774 WT violates by 4.749452256473963
+Source-level GPR comparison only: not a fresh sweep, not a claim that extra reaction changes growth or score.

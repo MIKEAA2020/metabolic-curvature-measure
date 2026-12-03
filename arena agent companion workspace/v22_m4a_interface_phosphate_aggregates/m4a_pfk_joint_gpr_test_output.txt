@@ -1,0 +1,14 @@
+numpy 2.3.5 scipy 1.17.1
+reactions 2719 metabolites 1919 WT S residual max 3.836930773104541e-13 WT bound max violation 0.0
+iML1515.json SHA256 009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256
+m1_wt_reference.npy SHA256 23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a
+epsilon 0.125 single disabled counts 2 0 union 2 PFK_in_union False WT_PFK 5.745713822330911 original_combined_objective 0.3824516051552077 joint_boolean_success True
+joint_boolean_objective 5.2753619901618425 joint_boolean_PFK 5.027499594539547 joint_minus_original 4.892910385006635 mass_inf 8.526512829121202e-14
+joint Boolean selected sequential chi 2.3146432898951534e-12 objectives 5.19887166913121 5.2753619901624225 residuals 1.2789769243681803e-13 5.684341886080802e-14
+epsilon 0.5 single disabled counts 2 0 union 2 PFK_in_union False WT_PFK 5.745713822330911 original_combined_objective 1.5298064206207895 joint_boolean_success True
+joint_boolean_objective 21.485646043531176 joint_boolean_PFK 2.8728569111654556 joint_minus_original 19.955839622910386 mass_inf 7.815970093361102e-14
+joint Boolean selected sequential chi 1.9562874074072602e-11 objectives 21.179684759406335 21.48564604353098 residuals 6.394884621840902e-14 4.973799150320701e-14
+epsilon 1.0 single disabled counts 2 0 union 2 PFK_in_union False WT_PFK 5.745713822330911 original_combined_objective 3.0596128412415915 joint_boolean_success True
+joint_boolean_objective 43.09940183225695 joint_boolean_PFK 0.0 joint_minus_original 40.03978899101536 mass_inf 4.192202140984591e-13
+joint Boolean selected sequential chi 8.822329594733834e-12 objectives 42.48747926400256 43.099401832256504 residuals 4.121147867408581e-13 2.7000623958883807e-13
+Only PFK added, since it is the sole extra joint-disabled reaction for this pair; eps=1 is the Boolean knockout endpoint. Intermediate depth is one chosen counterfactual rule.

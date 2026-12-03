@@ -1,0 +1,13 @@
+SciPy 1.17.1 threshold for score |dv| > 1e-6; two-stage split LP.
+
+MODEL iML1515 sha256 009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256 objective [('Ec_biomass_iML1515_core_75p37M', np.float64(1.0))]
+tol 1e-07 WT growth 0.134109159185 pFBA L1 333.412379831 residual 2.66e-14
+b0180 proper growth -0 pFBA_L1 99.47 score 1914.65326118 changed 409 disabled 2 mass_inf 0 bounds_inf 0 objective_gap -0
+b0180 substring growth -0 pFBA_L1 99.47 score 1914.65326118 changed 409 disabled 14 mass_inf 0 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+tol 1e-09 WT growth 0.134109159185 pFBA L1 333.412379831 residual 2.66e-14
+b0180 proper growth -0 pFBA_L1 99.47 score 1914.65326118 changed 409 disabled 2 mass_inf 0 bounds_inf 0 objective_gap -0
+b0180 substring growth -0 pFBA_L1 99.47 score 1914.65326118 changed 409 disabled 14 mass_inf 0 bounds_inf 0 objective_gap -0
+  selector_distance_L1 0 score_diff 0
+
+Scope: one sampled condition and implementation, no uniqueness or exact optimality proof; reference and knockout selection matter.

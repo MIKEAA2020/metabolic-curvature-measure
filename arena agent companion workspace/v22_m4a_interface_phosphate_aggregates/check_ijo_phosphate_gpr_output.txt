@@ -1,0 +1,9 @@
+model_sha256 2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f scipy 1.17.1 primal_dual_tolerance 1e-9
+none proper growth 0.103666583388 disabled 0 overdeleted_if_substring [] balance_inf 2.81e-13
+b0776 proper growth -0 disabled 1 overdeleted_if_substring [] balance_inf 1.14e-13
+b0776 substring growth -0 disabled 1 overdeleted_if_substring [] balance_inf 1.14e-13
+b0180 proper growth -0 disabled 2 overdeleted_if_substring ['3HAD100', '3HAD120', '3HAD121', '3HAD140', '3HAD141', '3HAD160', '3HAD161', '3HAD180', '3HAD181', '3HAD40', '3HAD60', '3HAD80'] balance_inf 1.14e-13
+b0180 substring growth -0 disabled 14 overdeleted_if_substring ['3HAD100', '3HAD120', '3HAD121', '3HAD140', '3HAD141', '3HAD160', '3HAD161', '3HAD180', '3HAD181', '3HAD40', '3HAD60', '3HAD80'] balance_inf 1.14e-13
+b3412 proper growth -0 disabled 1 overdeleted_if_substring [] balance_inf 1.14e-13
+b3412 substring growth -0 disabled 1 overdeleted_if_substring [] balance_inf 1.14e-13
+This compares growth objectives only, not pFBA score, archived prepatch rows, or exact LP certification.

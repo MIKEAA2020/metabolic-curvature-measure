@@ -1,0 +1,2415 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./companion_categorical_v22.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/jknapltx/mathrsfs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./companion_categorical_v22.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./companion_categorical_v22.out) (./companion_categorical_v22.out)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/jknapltx/ursfs.fd)
+(./companion_categorical_v22.toc)
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+Package natbib Warning: Citation `aubin2011' on page 2 undefined on input line 
+251.
+
+
+LaTeX Warning: Reference `prop:kkt' on page 2 undefined on input line 301.
+
+
+LaTeX Warning: Reference `thm:smallloop' on page 2 undefined on input line 302.
+
+
+
+LaTeX Warning: Reference `sec:noether' on page 2 undefined on input line 306.
+
+
+LaTeX Warning: Reference `prop:noether' on page 2 undefined on input line 307.
+
+
+LaTeX Warning: Reference `sec:composition' on page 2 undefined on input line 31
+1.
+
+
+LaTeX Warning: Reference `sec:lipschitz' on page 2 undefined on input line 311.
+
+
+
+LaTeX Warning: Reference `thm:composition' on page 2 undefined on input line 31
+3.
+
+
+LaTeX Warning: Reference `def:realization' on page 2 undefined on input line 31
+6.
+
+
+LaTeX Warning: Reference `prop:treg-lip' on page 2 undefined on input line 317.
+
+
+
+LaTeX Warning: Reference `thm:zeno-contraction' on page 2 undefined on input li
+ne 319.
+
+
+LaTeX Warning: Reference `sec:invlim' on page 2 undefined on input line 322.
+
+
+LaTeX Warning: Reference `thm:filtered-colimits-optic' on page 2 undefined on i
+nput line 325.
+
+
+LaTeX Warning: Reference `prop:invlim-extended' on page 2 undefined on input li
+ne 327.
+
+
+[2]
+
+LaTeX Warning: Reference `sec:hott' on page 3 undefined on input line 330.
+
+
+LaTeX Warning: Reference `thm:hott-composition' on page 3 undefined on input li
+ne 332.
+
+
+LaTeX Warning: Reference `cor:hott-fixedpoint' on page 3 undefined on input lin
+e 333.
+
+
+LaTeX Warning: Reference `rem:proof-status-hott' on page 3 undefined on input l
+ine 334.
+
+
+LaTeX Warning: Reference `def:autopoiesis-phase3' on page 3 undefined on input 
+line 336.
+
+
+Package natbib Warning: Citation `zai2026measure' on page 3 undefined on input 
+line 340.
+
+
+LaTeX Warning: Reference `sec:future' on page 3 undefined on input line 359.
+
+
+LaTeX Warning: Reference `sec:noether' on page 3 undefined on input line 364.
+
+
+LaTeX Warning: Reference `sec:hierarchy' on page 3 undefined on input line 367.
+
+
+
+LaTeX Warning: Reference `sec:composition' on page 3 undefined on input line 36
+9.
+
+
+LaTeX Warning: Reference `sec:lipschitz' on page 3 undefined on input line 369.
+
+
+
+LaTeX Warning: Reference `sec:smooth-envelope' on page 3 undefined on input lin
+e 373.
+
+
+LaTeX Warning: Reference `sec:verdicts' on page 3 undefined on input line 374.
+
+
+LaTeX Warning: Reference `sec:invlim' on page 3 undefined on input line 378.
+
+
+LaTeX Warning: Reference `sec:terminal-coalgebra' on page 3 undefined on input 
+line 378.
+
+
+LaTeX Warning: Reference `sec:hott' on page 3 undefined on input line 381.
+
+
+LaTeX Warning: Reference `sec:network-battery' on page 3 undefined on input lin
+e 383.
+
+
+LaTeX Warning: Reference `sec:conclusion' on page 3 undefined on input line 385
+.
+
+
+LaTeX Warning: Reference `sec:future' on page 3 undefined on input line 386.
+
+
+[3]
+
+Package natbib Warning: Citation `kobayashinomizu1969' on page 4 undefined on i
+nput line 435.
+
+
+Package natbib Warning: Citation `amari2000' on page 4 undefined on input line 
+435.
+
+
+Package natbib Warning: Citation `chentsov1982' on page 4 undefined on input li
+ne 443.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-euf.cfg)
+[4]
+
+Package natbib Warning: Citation `riley2018optics' on page 5 undefined on input
+ line 506.
+
+
+Package natbib Warning: Citation `riley2018optics' on page 5 undefined on input
+ line 520.
+
+
+LaTeX Warning: Reference `con:seven' on page 5 undefined on input line 540.
+
+
+LaTeX Warning: Reference `tab:optics' on page 5 undefined on input line 540.
+
+
+LaTeX Warning: Reference `def:realization' on page 5 undefined on input line 54
+1.
+
+
+LaTeX Warning: Reference `sec:invlim' on page 5 undefined on input line 542.
+
+
+LaTeX Warning: Reference `def:realization' on page 5 undefined on input line 54
+9.
+
+
+[5]
+
+Package natbib Warning: Citation `steel2004' on page 6 undefined on input line 
+652.
+
+
+Package natbib Warning: Citation `hordijk2011' on page 6 undefined on input lin
+e 652.
+
+
+[6]
+
+Package natbib Warning: Citation `bregman1967' on page 7 undefined on input lin
+e 723.
+
+
+Package natbib Warning: Citation `amari2000' on page 7 undefined on input line 
+723.
+
+
+LaTeX Warning: Reference `cor:affine-bregman' on page 7 undefined on input line
+ 730.
+
+
+Package natbib Warning: Citation `vereshchagin2010rate' on page 7 undefined on 
+input line 754.
+
+
+[7]
+[8]
+[9]
+[10]
+[11]
+
+LaTeX Warning: Reference `eq:wall-defect' on page 12 undefined on input line 12
+23.
+
+
+[12]
+
+LaTeX Warning: Reference `prop:abelian-wall-defect' on page 13 undefined on inp
+ut line 1233.
+
+
+LaTeX Warning: Reference `thm:nonabelian-wall-coefficient' on page 13 undefined
+ on input line 1235.
+
+
+LaTeX Warning: Reference `prop:nonabelian-reset-second-order' on page 13 undefi
+ned on input line 1237.
+
+(/usr/share/texmf/tex/latex/R/tex/latex/omscmtt.fd)
+[13]
+[14]
+[15]
+
+LaTeX Warning: Reference `prop:adjustment-tangent-commutator' on page 16 undefi
+ned on input line 1516.
+
+
+LaTeX Warning: Reference `thm:lp-tangent-map' on page 16 undefined on input lin
+e 1550.
+
+
+LaTeX Warning: Reference `thm:lp-tangent-map' on page 16 undefined on input lin
+e 1564.
+
+
+LaTeX Warning: Reference `prop:adjustment-tangent-commutator' on page 16 undefi
+ned on input line 1579.
+
+
+[16]
+[17]
+
+LaTeX Warning: Reference `thm:lp-tangent-map' on page 18 undefined on input lin
+e 1671.
+
+
+LaTeX Warning: Reference `thm:lp-tangent-map' on page 18 undefined on input lin
+e 1678.
+
+
+LaTeX Warning: Reference `prop:adjustment-tangent-commutator' on page 18 undefi
+ned on input line 1680.
+
+
+LaTeX Warning: Reference `prop:adjustment-tangent-commutator' on page 18 undefi
+ned on input line 1728.
+
+
+[18]
+
+LaTeX Warning: Reference `thm:symmetric-adjustment-selection' on page 19 undefi
+ned on input line 1759.
+
+
+LaTeX Warning: Reference `thm:symmetric-adjustment-selection' on page 19 undefi
+ned on input line 1771.
+
+
+LaTeX Warning: Reference `thm:symmetric-adjustment-selection' on page 19 undefi
+ned on input line 1789.
+
+
+[19]
+
+LaTeX Warning: Reference `thm:lp-tangent-map' on page 20 undefined on input lin
+e 1876.
+
+
+LaTeX Warning: Reference `cor:lp-tangent-lipschitz' on page 20 undefined on inp
+ut line 1889.
+
+
+LaTeX Warning: Reference `prop:adjustment-tangent-error' on page 20 undefined o
+n input line 1890.
+
+
+LaTeX Warning: Reference `thm:lp-tangent-map' on page 20 undefined on input lin
+e 1896.
+
+
+LaTeX Warning: Reference `prop:adjustment-tangent-commutator' on page 20 undefi
+ned on input line 1897.
+
+
+LaTeX Warning: Reference `prop:adjustment-tangent-commutator' on page 20 undefi
+ned on input line 1914.
+
+
+[20]
+
+LaTeX Warning: Reference `prop:ordinary-equivariant-kink-obstruction' on page 2
+1 undefined on input line 1952.
+
+
+LaTeX Warning: Reference `prop:adjustment-tangent-commutator' on page 21 undefi
+ned on input line 2018.
+
+
+LaTeX Warning: Reference `thm:lp-tangent-map' on page 21 undefined on input lin
+e 2020.
+
+
+LaTeX Warning: Reference `prop:lp-output-uniqueness' on page 21 undefined on in
+put line 2027.
+
+
+LaTeX Warning: Reference `thm:symmetric-adjustment-selection' on page 21 undefi
+ned on input line 2031.
+
+
+LaTeX Warning: Reference `prop:symmetry-order-mismatch' on page 21 undefined on
+ input line 2032.
+
+
+[21]
+
+LaTeX Warning: Reference `prop:moma-reverse-column-flat' on page 22 undefined o
+n input line 2057.
+
+
+LaTeX Warning: Reference `thm:uniform-lex-lp-selector' on page 22 undefined on 
+input line 2065.
+
+
+LaTeX Warning: Reference `cor:lex-selected-lp-tangent' on page 22 undefined on 
+input line 2066.
+
+
+LaTeX Warning: Reference `prop:smoothing-finite-nodes' on page 22 undefined on 
+input line 2079.
+
+
+LaTeX Warning: Reference `thm:nonabelian-wall-coefficient' on page 22 undefined
+ on input line 2100.
+
+
+[22]
+
+LaTeX Warning: Reference `eq:kkt' on page 23 undefined on input line 2163.
+
+
+[23]
+
+LaTeX Warning: Reference `prop:kkt' on page 24 undefined on input line 2199.
+
+
+LaTeX Warning: Reference `prop:kkt' on page 24 undefined on input line 2204.
+
+
+LaTeX Warning: Reference `prop:kkt' on page 24 undefined on input line 2242.
+
+
+[24]
+
+LaTeX Warning: Reference `prop:kkt' on page 25 undefined on input line 2292.
+
+
+LaTeX Warning: Reference `thm:smallloop' on page 25 undefined on input line 234
+8.
+
+
+[25]
+
+LaTeX Warning: Reference `thm:smallloop' on page 26 undefined on input line 237
+5.
+
+
+LaTeX Warning: Reference `thm:smallloop' on page 26 undefined on input line 240
+2.
+
+
+LaTeX Warning: Reference `rem:fisher-invisible-curvature' on page 26 undefined 
+on input line 2444.
+
+
+LaTeX Warning: Reference `thm:smallloop' on page 26 undefined on input line 245
+4.
+
+
+[26]
+
+LaTeX Warning: Reference `thm:smallloop' on page 27 undefined on input line 249
+4.
+
+
+LaTeX Warning: Reference `prop:horizontal-path-margin' on page 27 undefined on 
+input line 2497.
+
+
+LaTeX Warning: Reference `rem:pathwise' on page 27 undefined on input line 2499
+.
+
+
+LaTeX Warning: Reference `eq:fr' on page 27 undefined on input line 2535.
+
+
+[27]
+
+Package natbib Warning: Citation `dittrich2007cot' on page 28 undefined on inpu
+t line 2562.
+
+
+Package natbib Warning: Citation `hirota2023alife' on page 28 undefined on inpu
+t line 2563.
+
+
+Package natbib Warning: Citation `segura2026topos' on page 28 undefined on inpu
+t line 2564.
+
+
+[28]
+[29]
+
+Package natbib Warning: Citation `zai2026measure' on page 30 undefined on input
+ line 2748.
+
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 30 undefined on inpu
+t line 2781.
+
+
+Package natbib Warning: Citation `bravetti2023noether' on page 30 undefined on 
+input line 2786.
+
+
+Package natbib Warning: Citation `noether1918' on page 30 undefined on input li
+ne 2802.
+
+
+Package natbib Warning: Citation `olver1993' on page 30 undefined on input line
+ 2802.
+
+
+[30]
+
+LaTeX Warning: Reference `eq:hessian-isometry' on page 31 undefined on input li
+ne 2817.
+
+
+Package natbib Warning: Citation `olver1993' on page 31 undefined on input line
+ 2821.
+
+
+LaTeX Warning: Reference `prop:noether' on page 31 undefined on input line 2844
+.
+
+
+LaTeX Warning: Reference `cor:affine-bregman' on page 31 undefined on input lin
+e 2874.
+
+
+[31]
+
+LaTeX Warning: Reference `thm:symmetric-adjustment-selection' on page 32 undefi
+ned on input line 2918.
+
+
+LaTeX Warning: Reference `prop:symmetry-order-mismatch' on page 32 undefined on
+ input line 2920.
+
+
+LaTeX Warning: Reference `thm:contraction-conservation-obstruction' on page 32 
+undefined on input line 2927.
+
+
+LaTeX Warning: Reference `prop:projected-ifs-noether-obstruction' on page 32 un
+defined on input line 2928.
+
+
+LaTeX Warning: Reference `thm:quantum-charge-sector-repair' on page 32 undefine
+d on input line 2929.
+
+
+LaTeX Warning: Reference `sec:verdicts' on page 32 undefined on input line 2944
+.
+
+
+LaTeX Warning: Reference `prop:two-orientation-kappa' on page 32 undefined on i
+nput line 2959.
+
+
+LaTeX Warning: Reference `thm:levy-3half' on page 32 undefined on input line 29
+69.
+
+
+LaTeX Warning: Reference `prop:brownian-chord-closure' on page 32 undefined on 
+input line 2976.
+
+
+[32]
+
+LaTeX Warning: Reference `prop:euler-rotation' on page 33 undefined on input li
+ne 2985.
+
+
+LaTeX Warning: Reference `prop:fatigue-probability' on page 33 undefined on inp
+ut line 2987.
+
+
+LaTeX Warning: Reference `lem:comm' on page 33 undefined on input line 2995.
+
+
+LaTeX Warning: Reference `thm:levy-3half' on page 33 undefined on input line 30
+30.
+
+
+[33]
+[34]
+
+LaTeX Warning: Reference `prop:holevo' on page 35 undefined on input line 3162.
+
+
+
+Package natbib Warning: Citation `hutchinson1981' on page 35 undefined on input
+ line 3164.
+
+
+Package natbib Warning: Citation `barnsley1988' on page 35 undefined on input l
+ine 3164.
+
+
+Package natbib Warning: Citation `blahut1972' on page 35 undefined on input lin
+e 3170.
+
+
+Package natbib Warning: Citation `arimoto1972' on page 35 undefined on input li
+ne 3170.
+
+
+LaTeX Warning: Reference `tab:optics' on page 35 undefined on input line 3188.
+
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 35 undefined on inpu
+t line 3197.
+
+
+LaTeX Warning: Reference `prop:sector-ba-optic-link' on page 35 undefined on in
+put line 3198.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-exact-interface' on page 35 undefined
+ on input line 3233.
+
+
+LaTeX Warning: Reference `thm:projected-channel-ifs-bridge' on page 35 undefine
+d on input line 3236.
+
+
+LaTeX Warning: Reference `thm:contraction-conservation-obstruction' on page 35 
+undefined on input line 3240.
+
+
+LaTeX Warning: Reference `thm:projected-sector-compatibility-cost' on page 35 u
+ndefined on input line 3243.
+
+
+[35]
+
+LaTeX Warning: Reference `prop:sector-ba-optic-link' on page 36 undefined on in
+put line 3245.
+
+
+LaTeX Warning: Reference `thm:ba-posterior-history' on page 36 undefined on inp
+ut line 3248.
+
+
+LaTeX Warning: Reference `prop:ba-fresh-source-epochs' on page 36 undefined on 
+input line 3249.
+
+
+LaTeX Warning: Reference `prop:selected-quantum-ba-subchain' on page 36 undefin
+ed on input line 3251.
+
+
+LaTeX Warning: Reference `thm:sector-ba-fisher-geometry' on page 36 undefined o
+n input line 3254.
+
+
+LaTeX Warning: Reference `prop:ba-fisher-path-optic' on page 36 undefined on in
+put line 3255.
+
+
+LaTeX Warning: Reference `prop:ba-fisher-boundary-lift' on page 36 undefined on
+ input line 3259.
+
+
+LaTeX Warning: Reference `rem:typed-optic' on page 36 undefined on input line 3
+273.
+
+
+LaTeX Warning: Reference `thm:canonical-optic-section-action' on page 36 undefi
+ned on input line 3280.
+
+
+LaTeX Warning: Reference `def:realization' on page 36 undefined on input line 3
+286.
+
+
+Package natbib Warning: Citation `riley2018optics' on page 36 undefined on inpu
+t line 3301.
+
+
+[36]
+
+LaTeX Warning: Reference `thm:composition' on page 37 undefined on input line 3
+322.
+
+
+LaTeX Warning: Reference `def:realization' on page 37 undefined on input line 3
+324.
+
+
+Package natbib Warning: Citation `banach1922' on page 37 undefined on input lin
+e 3336.
+
+
+LaTeX Warning: Reference `thm:composition' on page 37 undefined on input line 3
+344.
+
+
+Package natbib Warning: Citation `riley2018optics' on page 37 undefined on inpu
+t line 3359.
+
+
+LaTeX Warning: Reference `sec:lipschitz' on page 37 undefined on input line 336
+6.
+
+
+LaTeX Warning: Reference `def:realization' on page 37 undefined on input line 3
+367.
+
+
+LaTeX Warning: Reference `cor:unification' on page 37 undefined on input line 3
+369.
+
+
+LaTeX Warning: Reference `rem:cloud-vs-fixed' on page 37 undefined on input lin
+e 3373.
+
+
+[37]
+
+LaTeX Warning: Reference `thm:canonical-optic-section-action' on page 38 undefi
+ned on input line 3416.
+
+
+LaTeX Warning: Reference `prop:treg-lip' on page 38 undefined on input line 345
+5.
+
+
+[38]
+
+LaTeX Warning: Reference `eq:depolarizing' on page 39 undefined on input line 3
+513.
+
+
+LaTeX Warning: Reference `eq:psi-renorm' on page 39 undefined on input line 351
+5.
+
+
+LaTeX Warning: Reference `fig:cptc-zeno' on page 39 undefined on input line 356
+6.
+
+
+[39]
+
+LaTeX Warning: Reference `thm:zeno-contraction' on page 40 undefined on input l
+ine 3573.
+
+
+LaTeX Warning: Reference `prop:zeno-survival' on page 40 undefined on input lin
+e 3587.
+
+
+LaTeX Warning: Reference `thm:explicit-feedback-zeno' on page 40 undefined on i
+nput line 3588.
+
+
+LaTeX Warning: Reference `eq:feedback-zeno-stability' on page 40 undefined on i
+nput line 3656.
+
+
+[40]
+
+LaTeX Warning: Reference `eq:coupled-zeno-generator' on page 41 undefined on in
+put line 3721.
+
+
+LaTeX Warning: Reference `eq:coupled-zeno-generator' on page 41 undefined on in
+put line 3756.
+
+
+[41]
+
+LaTeX Warning: Reference `thm:feedback-postselection' on page 42 undefined on i
+nput line 3797.
+
+
+LaTeX Warning: Reference `thm:explicit-feedback-zeno' on page 42 undefined on i
+nput line 3800.
+
+
+LaTeX Warning: Reference `thm:feedback-postselection' on page 42 undefined on i
+nput line 3809.
+
+
+LaTeX Warning: Reference `thm:explicit-feedback-zeno' on page 42 undefined on i
+nput line 3811.
+
+
+LaTeX Warning: Reference `thm:zeno-contraction' on page 42 undefined on input l
+ine 3837.
+
+
+LaTeX Warning: Reference `thm:zeno-contraction' on page 42 undefined on input l
+ine 3855.
+
+
+[42]
+
+LaTeX Warning: Reference `thm:zeno-contraction' on page 43 undefined on input l
+ine 3882.
+
+
+[43 <./cptc_zeno_contraction.png>]
+
+LaTeX Warning: Reference `thm:projected-channel-ifs-bridge' on page 44 undefine
+d on input line 3955.
+
+
+LaTeX Warning: Reference `thm:projected-channel-ifs-bridge' on page 44 undefine
+d on input line 3967.
+
+
+LaTeX Warning: Reference `prop:noether' on page 44 undefined on input line 3989
+.
+
+
+[44]
+[45]
+
+LaTeX Warning: Reference `thm:contraction-conservation-obstruction' on page 46 
+undefined on input line 4144.
+
+
+LaTeX Warning: Reference `thm:projected-channel-ifs-bridge' on page 46 undefine
+d on input line 4152.
+
+
+LaTeX Warning: Reference `prop:holevo' on page 46 undefined on input line 4161.
+
+
+
+LaTeX Warning: Reference `eq:ard-surrogate' on page 46 undefined on input line 
+4177.
+
+
+LaTeX Warning: Reference `eq:lagrangian' on page 46 undefined on input line 417
+8.
+
+
+[46]
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 47 undefined on inpu
+t line 4254.
+
+
+[47]
+
+LaTeX Warning: Reference `thm:quantum-charge-sector-repair' on page 48 undefine
+d on input line 4296.
+
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 48 undefined on inpu
+t line 4301.
+
+
+LaTeX Warning: Reference `thm:ba-posterior-history' on page 48 undefined on inp
+ut line 4323.
+
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 48 undefined on inpu
+t line 4327.
+
+
+LaTeX Warning: Reference `thm:quantum-charge-sector-repair' on page 48 undefine
+d on input line 4328.
+
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 48 undefined on inpu
+t line 4338.
+
+
+[48]
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 49 undefined on inpu
+t line 4376.
+
+
+LaTeX Warning: Reference `thm:ba-posterior-history' on page 49 undefined on inp
+ut line 4406.
+
+
+[49]
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 50 undefined on inpu
+t line 4452.
+
+
+LaTeX Warning: Reference `prop:sqrt' on page 50 undefined on input line 4471.
+
+
+LaTeX Warning: Reference `thm:sector-ba-fisher-geometry' on page 50 undefined o
+n input line 4492.
+
+
+[50]
+
+LaTeX Warning: Reference `prop:kkt' on page 51 undefined on input line 4541.
+
+
+LaTeX Warning: Reference `thm:quantum-charge-sector-repair' on page 51 undefine
+d on input line 4597.
+
+
+[51]
+
+LaTeX Warning: Reference `thm:projected-sector-compatibility-cost' on page 52 u
+ndefined on input line 4626.
+
+
+LaTeX Warning: Reference `thm:quantum-charge-sector-repair' on page 52 undefine
+d on input line 4628.
+
+
+LaTeX Warning: Reference `thm:sector-ba-interface' on page 52 undefined on inpu
+t line 4649.
+
+
+LaTeX Warning: Reference `thm:projected-sector-compatibility-cost' on page 52 u
+ndefined on input line 4651.
+
+
+LaTeX Warning: Reference `prop:ba-fisher-path-optic' on page 52 undefined on in
+put line 4662.
+
+
+LaTeX Warning: Reference `thm:ba-posterior-history' on page 52 undefined on inp
+ut line 4665.
+
+
+LaTeX Warning: Reference `def:hierarchy' on page 52 undefined on input line 467
+7.
+
+
+LaTeX Warning: Reference `lem:comm' on page 52 undefined on input line 4699.
+
+
+[52]
+
+LaTeX Warning: Reference `lem:comm' on page 53 undefined on input line 4716.
+
+
+LaTeX Warning: Reference `prop:exact-so3-comm' on page 53 undefined on input li
+ne 4723.
+
+
+LaTeX Warning: Reference `fig:claimF' on page 53 undefined on input line 4726.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 4741.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 4741.
+
+
+LaTeX Warning: Reference `prop:kkt' on page 53 undefined on input line 4751.
+
+
+[53 <./claim_f_holonomy_plot.png>]
+
+LaTeX Warning: Reference `eq:so3comm' on page 54 undefined on input line 4786.
+
+
+LaTeX Warning: Reference `eq:so3comm' on page 54 undefined on input line 4831.
+
+
+LaTeX Warning: Reference `eq:norm' on page 54 undefined on input line 4837.
+
+
+LaTeX Warning: Reference `def:hierarchy' on page 54 undefined on input line 488
+4.
+
+
+LaTeX Warning: Reference `prop:euler-rotation' on page 54 undefined on input li
+ne 4884.
+
+
+LaTeX Warning: Reference `def:hierarchy' on page 54 undefined on input line 488
+4.
+
+
+LaTeX Warning: Reference `prop:euler-rotation' on page 54 undefined on input li
+ne 4884.
+
+
+LaTeX Warning: Reference `rem:fatigue-convention' on page 54 undefined on input
+ line 4909.
+
+
+LaTeX Warning: Reference `sec:verdict-levy' on page 54 undefined on input line 
+4911.
+
+
+[54]
+
+LaTeX Warning: Reference `fig:n4' on page 55 undefined on input line 4917.
+
+
+LaTeX Warning: Reference `prop:euler-rotation' on page 55 undefined on input li
+ne 4942.
+
+
+LaTeX Warning: Reference `prop:euler-rotation' on page 55 undefined on input li
+ne 4942.
+
+
+LaTeX Warning: Reference `lem:comm' on page 55 undefined on input line 4953.
+
+
+LaTeX Warning: Reference `prop:n4-correction-order' on page 55 undefined on inp
+ut line 4997.
+
+
+[55]
+[56 <./revised_figures/claims_ae_n4_nonabelian.png>]
+[57]
+
+LaTeX Warning: Reference `prop:fatigue-product' on page 58 undefined on input l
+ine 5117.
+
+
+LaTeX Warning: Reference `prop:fatigue-probability' on page 58 undefined on inp
+ut line 5126.
+
+
+LaTeX Warning: Reference `prop:fatigue-prefix-risk' on page 58 undefined on inp
+ut line 5127.
+
+
+LaTeX Warning: Reference `prop:fatigue-prefix-risk' on page 58 undefined on inp
+ut line 5129.
+
+
+LaTeX Warning: Reference `fig:stress' on page 58 undefined on input line 5134.
+
+
+LaTeX Warning: Reference `prop:stress' on page 58 undefined on input line 5155.
+
+
+
+LaTeX Warning: Reference `prop:stress' on page 58 undefined on input line 5155.
+
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 5159.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 5159.
+
+
+LaTeX Warning: Reference `prop:brownian-chord-closure' on page 58 undefined on 
+input line 5174.
+
+
+[58]
+
+LaTeX Warning: Reference `lem:ito-expand' on page 59 undefined on input line 52
+21.
+
+
+LaTeX Warning: Reference `lem:ito-expand' on page 59 undefined on input line 52
+30.
+
+
+[59 <./revised_figures/claim_d_heavytail_stress.png>]
+
+LaTeX Warning: Reference `lem:ito-expand' on page 60 undefined on input line 52
+56.
+
+
+LaTeX Warning: Reference `fig:levy-3half' on page 60 undefined on input line 52
+83.
+
+
+Package natbib Warning: Citation `becker2021zeno' on page 60 undefined on input
+ line 5301.
+
+
+LaTeX Warning: Reference `con:seven' on page 60 undefined on input line 5304.
+
+
+LaTeX Warning: Reference `prop:zeno-survival' on page 60 undefined on input lin
+e 5310.
+
+
+Package natbib Warning: Citation `misra1977' on page 60 undefined on input line
+ 5312.
+
+
+Package natbib Warning: Citation `facchi2008' on page 60 undefined on input lin
+e 5312.
+
+
+Package natbib Warning: Citation `nielsen2000' on page 60 undefined on input li
+ne 5314.
+
+
+LaTeX Warning: Reference `thm:zeno-contraction' on page 60 undefined on input l
+ine 5314.
+
+
+Package natbib Warning: Citation `nielsen2000' on page 60 undefined on input li
+ne 5324.
+
+
+[60]
+
+LaTeX Warning: Reference `prop:zeno-higher-rank-loss' on page 61 undefined on i
+nput line 5359.
+
+
+[61 <./stochastic_area_v17.png>]
+
+LaTeX Warning: Reference `prop:zeno-survival' on page 62 undefined on input lin
+e 5395.
+
+
+LaTeX Warning: Reference `eq:zeno-higher-rank-loss' on page 62 undefined on inp
+ut line 5417.
+
+
+Package natbib Warning: Citation `holevo1973' on page 62 undefined on input lin
+e 5428.
+
+
+Package natbib Warning: Citation `holevo1973' on page 62 undefined on input lin
+e 5442.
+
+
+Package natbib Warning: Citation `nielsen2000' on page 62 undefined on input li
+ne 5443.
+
+
+LaTeX Warning: Reference `thm:projected-channel-ifs-bridge' on page 62 undefine
+d on input line 5454.
+
+
+LaTeX Warning: Reference `thm:zeno-contraction' on page 62 undefined on input l
+ine 5462.
+
+
+Package natbib Warning: Citation `banach1922' on page 62 undefined on input lin
+e 5467.
+
+
+[62]
+
+LaTeX Warning: Reference `prop:zeno-higher-rank-loss' on page 63 undefined on i
+nput line 5496.
+
+
+LaTeX Warning: Reference `eq:claim-g-single' on page 63 undefined on input line
+ 5524.
+
+
+LaTeX Warning: Reference `thm:feedback-postselection' on page 63 undefined on i
+nput line 5544.
+
+
+LaTeX Warning: Reference `fig:zeno' on page 63 undefined on input line 5548.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 5562.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 5562.
+
+
+LaTeX Warning: Reference `rem:cloud-vs-fixed' on page 63 undefined on input lin
+e 5573.
+
+
+[63]
+
+LaTeX Warning: Reference `prop:treg-lip' on page 64 undefined on input line 559
+6.
+
+
+LaTeX Warning: Reference `rem:cloud-vs-fixed' on page 64 undefined on input lin
+e 5609.
+
+
+LaTeX Warning: Reference `prop:treg-lip' on page 64 undefined on input line 562
+5.
+
+
+[64 <./claim_g_zeno_plot_v16.png>]
+
+LaTeX Warning: Reference `rem:cloud-vs-fixed' on page 65 undefined on input lin
+e 5688.
+
+
+[65]
+
+LaTeX Warning: Reference `fig:titer-conv' on page 66 undefined on input line 57
+34.
+
+
+LaTeX Warning: Reference `fig:titer-d10d20' on page 66 undefined on input line 
+5749.
+
+
+LaTeX Warning: Reference `fig:titer-rotated' on page 66 undefined on input line
+ 5764.
+
+
+[66 <./t_iteration_convergence_plot.png>]
+[67 <./t_iteration_robustness_extension_axis_aligned.png>]
+[68 <./t_iteration_robustness_extension_rotated.png>]
+
+LaTeX Warning: Reference `thm:smallloop' on page 69 undefined on input line 581
+7.
+
+
+LaTeX Warning: Reference `lem:uniform-lip' on page 69 undefined on input line 5
+887.
+
+
+[69]
+
+LaTeX Warning: Reference `prop:bregman-envelope-obstruction' on page 70 undefin
+ed on input line 5908.
+
+
+LaTeX Warning: Reference `prop:ard-surrogate' on page 70 undefined on input lin
+e 5910.
+
+
+LaTeX Warning: Reference `prop:ard-surrogate' on page 70 undefined on input lin
+e 5928.
+
+
+[70]
+
+LaTeX Warning: Reference `eq:kappa-alg' on page 71 undefined on input line 5992
+.
+
+
+LaTeX Warning: Reference `conj:alg-envelope' on page 71 undefined on input line
+ 6017.
+
+
+[71]
+
+LaTeX Warning: Reference `eq:extended-rxn' on page 72 undefined on input line 6
+104.
+
+
+LaTeX Warning: Reference `thm:filtered-colimits-optic' on page 72 undefined on 
+input line 6132.
+
+
+[72]
+
+LaTeX Warning: Reference `fig:hasse' on page 73 undefined on input line 6210.
+
+
+LaTeX Warning: Reference `thm:raf-powerset-adapter' on page 73 undefined on inp
+ut line 6223.
+
+
+LaTeX Warning: Reference `thm:raf-powerset-adapter' on page 73 undefined on inp
+ut line 6223.
+
+
+LaTeX Warning: Reference `con:invlim' on page 73 undefined on input line 6248.
+
+
+[73]
+[74 <./inverse_limit_raf_hasse.png>]
+
+LaTeX Warning: Reference `prop:optic-no-filtered-colimit' on page 75 undefined 
+on input line 6299.
+
+
+LaTeX Warning: Reference `prop:optic-no-general-coequalizer' on page 75 undefin
+ed on input line 6360.
+
+
+[75]
+
+LaTeX Warning: Reference `thm:filtered-colimits-optic' on page 76 undefined on 
+input line 6411.
+
+
+LaTeX Warning: Reference `thm:filtered-colimits-optic' on page 76 undefined on 
+input line 6424.
+
+
+LaTeX Warning: Reference `prop:optic-no-general-coequalizer' on page 76 undefin
+ed on input line 6427.
+
+
+LaTeX Warning: Reference `prop:optic-no-filtered-colimit' on page 76 undefined 
+on input line 6428.
+
+
+LaTeX Warning: Reference `cor:adapter-colimit-ccc' on page 76 undefined on inpu
+t line 6437.
+
+
+LaTeX Warning: Reference `thm:filtered-colimits-optic' on page 76 undefined on 
+input line 6448.
+
+
+LaTeX Warning: Reference `prop:invlim' on page 76 undefined on input line 6450.
+
+
+
+LaTeX Warning: Reference `rem:raf-viability-nonmonotone' on page 76 undefined o
+n input line 6454.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 6458.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 6458.
+
+
+LaTeX Warning: Reference `con:invlim' on page 76 undefined on input line 6462.
+
+
+[76]
+
+LaTeX Warning: Reference `con:invlim-extended' on page 77 undefined on input li
+ne 6505.
+
+
+LaTeX Warning: Reference `thm:filtered-colimits-optic' on page 77 undefined on 
+input line 6518.
+
+
+LaTeX Warning: Reference `fig:hasse-extended' on page 77 undefined on input lin
+e 6537.
+
+
+LaTeX Warning: Reference `con:invlim-extended' on page 77 undefined on input li
+ne 6554.
+
+
+LaTeX Warning: Reference `thm:raf-powerset-adapter' on page 77 undefined on inp
+ut line 6554.
+
+
+LaTeX Warning: Reference `con:invlim-extended' on page 77 undefined on input li
+ne 6554.
+
+
+LaTeX Warning: Reference `thm:raf-powerset-adapter' on page 77 undefined on inp
+ut line 6554.
+
+
+LaTeX Warning: Reference `sec:invlim' on page 77 undefined on input line 6565.
+
+
+Package natbib Warning: Citation `hedges2024cybernetics' on page 77 undefined o
+n input line 6575.
+
+
+[77]
+[78 <./inverse_limit_raf_extended_hasse.png>]
+
+Package natbib Warning: Citation `hordijk2011' on page 79 undefined on input li
+ne 6618.
+
+
+Package natbib Warning: Citation `steel2004' on page 79 undefined on input line
+ 6618.
+
+
+LaTeX Warning: Reference `app:terminal-coalgebra' on page 79 undefined on input
+ line 6633.
+
+
+[79]
+
+LaTeX Warning: Reference `eq:raf-channel-gram' on page 80 undefined on input li
+ne 6728.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-exact-interface' on page 80 undefined
+ on input line 6736.
+
+
+LaTeX Warning: Reference `cor:raf-trace-mixing-time' on page 80 undefined on in
+put line 6762.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-exact-interface' on page 80 undefined
+ on input line 6769.
+
+
+[80]
+
+LaTeX Warning: Reference `thm:raf-classical-quantum-functor' on page 81 undefin
+ed on input line 6809.
+
+
+LaTeX Warning: Reference `thm:channel-dobrushin-interface' on page 81 undefined
+ on input line 6869.
+
+
+[81]
+
+LaTeX Warning: Reference `thm:raf-quantum-basin-contraction' on page 82 undefin
+ed on input line 6884.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-basin-contraction' on page 82 undefin
+ed on input line 6895.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-exact-interface' on page 82 undefined
+ on input line 6919.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-exact-interface' on page 82 undefined
+ on input line 6936.
+
+
+[82]
+
+LaTeX Warning: Reference `eq:semantic-fidelity-tradeoff' on page 83 undefined o
+n input line 6976.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-global-limit' on page 83 undefined on
+ input line 6984.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-global-limit' on page 83 undefined on
+ input line 7000.
+
+
+LaTeX Warning: Reference `thm:raf-contraction-fidelity-tradeoff' on page 83 und
+efined on input line 7015.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-global-limit' on page 83 undefined on
+ input line 7024.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-global-limit' on page 83 undefined on
+ input line 7063.
+
+
+[83]
+
+LaTeX Warning: Reference `thm:raf-quantum-optic-equivariant-deformation' on pag
+e 84 undefined on input line 7084.
+
+
+LaTeX Warning: Reference `cor:raf-quantum-fixed-topology' on page 84 undefined 
+on input line 7085.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-exact-interface' on page 84 undefined
+ on input line 7131.
+
+
+[84]
+
+LaTeX Warning: Reference `thm:raf-quantum-optic-equivariant-deformation' on pag
+e 85 undefined on input line 7203.
+
+
+[85]
+
+LaTeX Warning: Reference `sec:invlim-extended' on page 86 undefined on input li
+ne 7269.
+
+
+Package natbib Warning: Citation `adamek2005' on page 86 undefined on input lin
+e 7280.
+
+
+Package natbib Warning: Citation `worrell2005' on page 86 undefined on input li
+ne 7280.
+
+
+Package natbib Warning: Citation `hedges2024cybernetics' on page 86 undefined o
+n input line 7283.
+
+
+Package natbib Warning: Citation `fong2017backprop' on page 86 undefined on inp
+ut line 7284.
+
+
+Package natbib Warning: Citation `adamek1994' on page 86 undefined on input lin
+e 7289.
+
+
+Package natbib Warning: Citation `worrell2005' on page 86 undefined on input li
+ne 7289.
+
+
+[86]
+
+LaTeX Warning: Reference `thm:raf-classical-quantum-functor' on page 87 undefin
+ed on input line 7334.
+
+
+LaTeX Warning: Reference `thm:raf-pruning-monoid-quantum' on page 87 undefined 
+on input line 7335.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 7349.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\infty' on input line 7349.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 7349.
+
+
+LaTeX Warning: Reference `thm:composition' on page 87 undefined on input line 7
+353.
+
+
+[87]
+[88]
+
+LaTeX Warning: Reference `eq:higher-coend-normal' on page 89 undefined on input
+ line 7512.
+
+
+LaTeX Warning: Reference `eq:higher-coend-normal' on page 89 undefined on input
+ line 7525.
+
+
+LaTeX Warning: Reference `thm:higher-cartesian-coend-normal' on page 89 undefin
+ed on input line 7536.
+
+
+LaTeX Warning: Reference `thm:finite-higher-feedback-comparison' on page 89 und
+efined on input line 7538.
+
+
+LaTeX Warning: Reference `eq:higher-coend-normal' on page 89 undefined on input
+ line 7545.
+
+
+LaTeX Warning: Reference `thm:finite-higher-feedback-comparison' on page 89 und
+efined on input line 7548.
+
+
+LaTeX Warning: Reference `thm:finite-higher-feedback' on page 89 undefined on i
+nput line 7569.
+
+
+LaTeX Warning: Reference `thm:higher-cartesian-coend-normal' on page 89 undefin
+ed on input line 7574.
+
+
+LaTeX Warning: Reference `thm:finite-higher-feedback' on page 89 undefined on i
+nput line 7589.
+
+
+LaTeX Warning: Reference `thm:higher-cartesian-coend-normal' on page 89 undefin
+ed on input line 7600.
+
+
+[89]
+
+LaTeX Warning: Reference `thm:general-selected-higher-feedback' on page 90 unde
+fined on input line 7608.
+
+
+LaTeX Warning: Reference `thm:global-feedback-cech-descent' on page 90 undefine
+d on input line 7633.
+
+
+LaTeX Warning: Reference `thm:finite-higher-feedback-comparison' on page 90 und
+efined on input line 7636.
+
+
+LaTeX Warning: Reference `thm:finite-higher-feedback' on page 90 undefined on i
+nput line 7647.
+
+
+LaTeX Warning: Reference `thm:general-selected-higher-feedback' on page 90 unde
+fined on input line 7652.
+
+
+Package natbib Warning: Citation `lurie2017ha' on page 90 undefined on input li
+ne 7688.
+
+
+LaTeX Warning: Reference `thm:general-selected-higher-feedback' on page 90 unde
+fined on input line 7694.
+
+
+LaTeX Warning: Reference `prop:higher-feedback-observational-quotient' on page 
+90 undefined on input line 7697.
+
+
+[90]
+
+LaTeX Warning: Reference `thm:global-feedback-cech-descent' on page 91 undefine
+d on input line 7710.
+
+
+LaTeX Warning: Reference `thm:general-selected-higher-feedback' on page 91 unde
+fined on input line 7726.
+
+
+LaTeX Warning: Reference `thm:global-feedback-cech-descent' on page 91 undefine
+d on input line 7729.
+
+
+LaTeX Warning: Reference `thm:finite-higher-feedback' on page 91 undefined on i
+nput line 7738.
+
+
+LaTeX Warning: Reference `thm:finite-higher-feedback-comparison' on page 91 und
+efined on input line 7739.
+
+
+LaTeX Warning: Reference `thm:higher-cartesian-coend-normal' on page 91 undefin
+ed on input line 7744.
+
+
+LaTeX Warning: Reference `cor:finite-feedback-higher-coend' on page 91 undefine
+d on input line 7746.
+
+
+LaTeX Warning: Reference `thm:general-selected-higher-feedback' on page 91 unde
+fined on input line 7746.
+
+
+LaTeX Warning: Reference `thm:global-feedback-cech-descent' on page 91 undefine
+d on input line 7749.
+
+
+LaTeX Warning: Reference `thm:higher-cartesian-coend-normal' on page 91 undefin
+ed on input line 7761.
+
+
+LaTeX Warning: Reference `thm:general-selected-higher-feedback' on page 91 unde
+fined on input line 7774.
+
+
+[91]
+
+LaTeX Warning: Reference `cor:hott-fixedpoint' on page 92 undefined on input li
+ne 7854.
+
+
+LaTeX Warning: Reference `prop:optic-section-homotopy-fixed' on page 92 undefin
+ed on input line 7856.
+
+
+LaTeX Warning: Reference `def:realization' on page 92 undefined on input line 7
+867.
+
+
+[92]
+
+LaTeX Warning: Reference `eq:raf-channel-pullback-exact' on page 93 undefined o
+n input line 7881.
+
+
+LaTeX Warning: Reference `thm:canonical-optic-section-action' on page 93 undefi
+ned on input line 7902.
+
+
+LaTeX Warning: Reference `cor:hott-fixedpoint' on page 93 undefined on input li
+ne 7950.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-optic-equivariant-deformation' on pag
+e 93 undefined on input line 7952.
+
+
+[93]
+
+LaTeX Warning: Reference `rem:raf-functorial-quantum-scope' on page 94 undefine
+d on input line 8038.
+
+
+LaTeX Warning: Reference `rem:finite-higher-feedback-scope' on page 94 undefine
+d on input line 8040.
+
+
+LaTeX Warning: Reference `thm:higher-cartesian-coend-normal' on page 94 undefin
+ed on input line 8042.
+
+
+[94]
+
+LaTeX Warning: Reference `thm:hott-composition' on page 95 undefined on input l
+ine 8071.
+
+
+LaTeX Warning: Reference `cor:hott-fixedpoint' on page 95 undefined on input li
+ne 8072.
+
+
+LaTeX Warning: Reference `rem:projected-certificates' on page 95 undefined on i
+nput line 8142.
+
+
+[95]
+
+LaTeX Warning: Reference `rem:projected-certificates' on page 96 undefined on i
+nput line 8215.
+
+
+LaTeX Warning: Reference `sec:hij-provenance' on page 96 undefined on input lin
+e 8238.
+
+
+[96]
+[97]
+
+LaTeX Warning: Reference `thm:projected-bridge' on page 98 undefined on input l
+ine 8350.
+
+
+LaTeX Warning: Reference `rem:phase3-operational' on page 98 undefined on input
+ line 8388.
+
+
+[98]
+
+LaTeX Warning: Reference `rem:phase3-operational' on page 99 undefined on input
+ line 8407.
+
+
+LaTeX Warning: Reference `tab:hij-prior-ode' on page 99 undefined on input line
+ 8436.
+
+
+LaTeX Warning: Reference `thm:projected-bridge' on page 99 undefined on input l
+ine 8476.
+
+
+[99]
+
+LaTeX Warning: Reference `prop:projected-natural-residual' on page 100 undefine
+d on input line 8493.
+
+
+LaTeX Warning: Reference `rem:projected-certificates' on page 100 undefined on 
+input line 8508.
+
+
+LaTeX Warning: Reference `rem:projected-certificates' on page 100 undefined on 
+input line 8521.
+
+
+LaTeX Warning: Reference `def:autopoiesis' on page 100 undefined on input line 
+8533.
+
+
+[100]
+
+LaTeX Warning: Reference `tab:network-battery' on page 101 undefined on input l
+ine 8590.
+
+
+LaTeX Warning: Reference `def:autopoiesis-phase3' on page 101 undefined on inpu
+t line 8618.
+
+
+LaTeX Warning: Reference `rem:phase3-operational' on page 101 undefined on inpu
+t line 8618.
+
+
+LaTeX Warning: Reference `def:autopoiesis-phase3' on page 101 undefined on inpu
+t line 8618.
+
+
+LaTeX Warning: Reference `rem:phase3-operational' on page 101 undefined on inpu
+t line 8618.
+
+
+[101]
+
+Package natbib Warning: Citation `tralie2018ripser' on page 102 undefined on in
+put line 8689.
+
+
+LaTeX Warning: Reference `thm:convex-recovery-paths' on page 102 undefined on i
+nput line 8707.
+
+
+[102]
+
+LaTeX Warning: Reference `prop:iJO1366-external' on page 103 undefined on input
+ line 8754.
+
+
+Package natbib Warning: Citation `baba2006keio' on page 103 undefined on input 
+line 8767.
+
+
+Package natbib Warning: Citation `orth2011' on page 103 undefined on input line
+ 8770.
+
+
+Package natbib Warning: Citation `orth2011' on page 103 undefined on input line
+ 8771.
+
+
+Package natbib Warning: Citation `monk2017iml1515' on page 103 undefined on inp
+ut line 8772.
+
+
+LaTeX Warning: Reference `prop:keio-glucose-only' on page 103 undefined on inpu
+t line 8809.
+
+
+LaTeX Warning: Reference `prop:keio-glucose-only' on page 103 undefined on inpu
+t line 8837.
+
+
+[103]
+
+LaTeX Warning: Reference `prop:keio-glucose-only' on page 104 undefined on inpu
+t line 8853.
+
+
+LaTeX Warning: Reference `prop:keio-glucose-only' on page 104 undefined on inpu
+t line 8875.
+
+
+LaTeX Warning: Reference `prop:keio-e16' on page 104 undefined on input line 88
+79.
+
+
+LaTeX Warning: Reference `prop:keio-e16' on page 104 undefined on input line 89
+11.
+
+
+[104]
+Underfull \hbox (badness 3758) in paragraph at lines 8931--8944
+[]\OT1/cmr/m/n/10.95 An in-de-pen-dent cal-cu-la-tion from the pinned E12 CSVs 
+re-pro-duces the re-ported
+
+[105]
+
+LaTeX Warning: Reference `sec:canonical-selection' on page 106 undefined on inp
+ut line 9074.
+
+
+LaTeX Warning: Reference `prop:keio-glucose-only' on page 106 undefined on inpu
+t line 9080.
+
+
+LaTeX Warning: Reference `prop:keio-o2-limited' on page 106 undefined on input 
+line 9081.
+
+
+LaTeX Warning: Reference `sec:canonical-selection' on page 106 undefined on inp
+ut line 9107.
+
+
+LaTeX Warning: Reference `rem:keio-invariance' on page 106 undefined on input l
+ine 9109.
+
+
+[106]
+[107]
+
+LaTeX Warning: Reference `rem:keio-invariance' on page 108 undefined on input l
+ine 9185.
+
+
+LaTeX Warning: Reference `rem:keio-o2-invariance' on page 108 undefined on inpu
+t line 9185.
+
+
+LaTeX Warning: Reference `rem:keio-invariance' on page 108 undefined on input l
+ine 9191.
+
+
+LaTeX Warning: Reference `sec:canonical-selection' on page 108 undefined on inp
+ut line 9223.
+
+
+LaTeX Warning: Reference `sec:canonical-selection' on page 108 undefined on inp
+ut line 9257.
+
+
+[108]
+
+LaTeX Warning: Reference `sec:canonical-selection' on page 109 undefined on inp
+ut line 9276.
+
+
+LaTeX Warning: Reference `prop:keio-iron' on page 109 undefined on input line 9
+280.
+
+
+LaTeX Warning: Reference `sec:canonical-selection' on page 109 undefined on inp
+ut line 9330.
+
+
+LaTeX Warning: Reference `sec:canonical-selection' on page 109 undefined on inp
+ut line 9356.
+
+
+[109]
+
+LaTeX Warning: Reference `prop:keio-o2-limited' on page 110 undefined on input 
+line 9396.
+
+
+LaTeX Warning: Reference `rem:canonical-protocol' on page 110 undefined on inpu
+t line 9410.
+
+
+LaTeX Warning: Reference `sec:canonical-selection' on page 110 undefined on inp
+ut line 9443.
+
+
+[110]
+
+LaTeX Warning: Reference `tab:canonical-selection' on page 111 undefined on inp
+ut line 9452.
+
+
+LaTeX Warning: Reference `prop:keio-atpm' on page 111 undefined on input line 9
+457.
+
+
+LaTeX Warning: Reference `rem:canonical-protocol' on page 111 undefined on inpu
+t line 9534.
+
+
+LaTeX Warning: Reference `rem:canonical-protocol' on page 111 undefined on inpu
+t line 9534.
+
+
+LaTeX Warning: Reference `tab:canonical-selection' on page 111 undefined on inp
+ut line 9552.
+
+
+LaTeX Warning: Reference `rem:keio-o2-invariance' on page 111 undefined on inpu
+t line 9568.
+
+
+[111]
+
+LaTeX Warning: Reference `prop:lex-generic' on page 112 undefined on input line
+ 9642.
+
+
+[112]
+[113]
+
+LaTeX Warning: Reference `def:closure-criteria' on page 114 undefined on input 
+line 9804.
+
+
+Package natbib Warning: Citation `dittrich2007cot' on page 114 undefined on inp
+ut line 9806.
+
+
+Package natbib Warning: Citation `handorf2005network' on page 114 undefined on 
+input line 9807.
+
+
+[114]
+[115]
+
+LaTeX Warning: Reference `prop:e14-deletion-identity' on page 116 undefined on 
+input line 9954.
+
+
+Underfull \hbox (badness 2600) in paragraph at lines 9968--9976
+\OT1/cmtt/m/n/10.95 checks/e14[]biomass[]response[]pass31.py \OT1/cmr/m/n/10.95
+ and \OT1/cmtt/m/n/10.95 evidence/biomass[]pass31/\OT1/cmr/m/n/10.95 . The mode
+l
+
+[116]
+
+LaTeX Warning: Reference `prop:e14-biomass-reconstruction' on page 117 undefine
+d on input line 10019.
+
+
+LaTeX Warning: Reference `prop:deletion-optimal-face' on page 117 undefined on 
+input line 10038.
+
+
+[117]
+[118]
+
+LaTeX Warning: Reference `rem:keio-paired-classification' on page 119 undefined
+ on input line 10170.
+
+
+LaTeX Warning: Reference `rem:e14-proxy-validity' on page 119 undefined on inpu
+t line 10173.
+
+
+LaTeX Warning: Reference `prop:e14-deletion-identity' on page 119 undefined on 
+input line 10174.
+
+
+LaTeX Warning: Reference `rem:e14-full-model-witness' on page 119 undefined on 
+input line 10176.
+
+
+LaTeX Warning: Reference `prop:e14-biomass-reconstruction' on page 119 undefine
+d on input line 10178.
+
+
+LaTeX Warning: Reference `rem:e14-biomass-baseline' on page 119 undefined on in
+put line 10179.
+
+
+LaTeX Warning: Reference `rem:e14-richer-baselines' on page 119 undefined on in
+put line 10181.
+
+
+LaTeX Warning: Reference `prop:deletion-optimal-face' on page 119 undefined on 
+input line 10182.
+
+
+LaTeX Warning: Reference `rem:e14-new-case-holdout' on page 119 undefined on in
+put line 10183.
+
+
+LaTeX Warning: Reference `prop:e14-nontrivial-certificate' on page 119 undefine
+d on input line 10186.
+
+
+LaTeX Warning: Reference `prop:e14-feature-ceiling' on page 119 undefined on in
+put line 10187.
+
+
+LaTeX Warning: Reference `conj:structural-causal-increment' on page 119 undefin
+ed on input line 10188.
+
+
+LaTeX Warning: Reference `prop:constraint-tangent-curvature' on page 119 undefi
+ned on input line 10202.
+
+
+LaTeX Warning: Reference `rem:seven-chain-dependency-map' on page 119 undefined
+ on input line 10214.
+
+
+LaTeX Warning: Reference `prop:constraint-tangent-curvature' on page 119 undefi
+ned on input line 10233.
+
+
+LaTeX Warning: Reference `prop:minimum-margin-endpoint' on page 119 undefined o
+n input line 10235.
+
+
+LaTeX Warning: Reference `prop:two-orientation-kappa' on page 119 undefined on 
+input line 10236.
+
+
+LaTeX Warning: Reference `prop:nonabelian-reset-second-order' on page 119 undef
+ined on input line 10240.
+
+
+LaTeX Warning: Reference `prop:fatigue-prefix-risk' on page 119 undefined on in
+put line 10243.
+
+
+[119]
+
+LaTeX Warning: Reference `prop:invlim' on page 120 undefined on input line 1024
+9.
+
+
+LaTeX Warning: Reference `prop:optic-no-filtered-colimit' on page 120 undefined
+ on input line 10252.
+
+
+LaTeX Warning: Reference `thm:projected-sector-compatibility-cost' on page 120 
+undefined on input line 10258.
+
+
+LaTeX Warning: Reference `thm:contraction-conservation-obstruction' on page 120
+ undefined on input line 10261.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-optic-equivariant-deformation' on pag
+e 120 undefined on input line 10263.
+
+
+LaTeX Warning: Reference `prop:ba-fresh-source-epochs' on page 120 undefined on
+ input line 10267.
+
+
+LaTeX Warning: Reference `thm:ba-posterior-history' on page 120 undefined on in
+put line 10270.
+
+
+LaTeX Warning: Reference `prop:ba-fisher-boundary-lift' on page 120 undefined o
+n input line 10273.
+
+
+LaTeX Warning: Reference `prop:zeno-higher-rank-loss' on page 120 undefined on 
+input line 10277.
+
+
+LaTeX Warning: Reference `thm:levy-3half' on page 120 undefined on input line 1
+0285.
+
+
+LaTeX Warning: Reference `prop:brownian-chord-closure' on page 120 undefined on
+ input line 10286.
+
+
+LaTeX Warning: Reference `cor:hott-fixedpoint' on page 120 undefined on input l
+ine 10291.
+
+
+LaTeX Warning: Reference `thm:convex-recovery-paths' on page 120 undefined on i
+nput line 10293.
+
+
+LaTeX Warning: Reference `prop:seven-section-action' on page 120 undefined on i
+nput line 10295.
+
+
+LaTeX Warning: Reference `prop:ordinary-equivariant-kink-obstruction' on page 1
+20 undefined on input line 10314.
+
+
+LaTeX Warning: Reference `thm:nonabelian-wall-coefficient' on page 120 undefine
+d on input line 10320.
+
+
+LaTeX Warning: Reference `prop:nonabelian-reset-second-order' on page 120 undef
+ined on input line 10321.
+
+
+[120]
+
+LaTeX Warning: Reference `rem:typed-optic' on page 121 undefined on input line 
+10328.
+
+
+LaTeX Warning: Reference `thm:periodic-adapter' on page 121 undefined on input 
+line 10328.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-exact-interface' on page 121 undefine
+d on input line 10332.
+
+
+LaTeX Warning: Reference `thm:raf-quantum-basin-contraction' on page 121 undefi
+ned on input line 10334.
+
+
+LaTeX Warning: Reference `thm:raf-contraction-fidelity-tradeoff' on page 121 un
+defined on input line 10334.
+
+
+LaTeX Warning: Reference `thm:raf-global-restart' on page 121 undefined on inpu
+t line 10335.
+
+
+LaTeX Warning: Reference `thm:projected-channel-ifs-bridge' on page 121 undefin
+ed on input line 10336.
+
+
+LaTeX Warning: Reference `prop:quantum-ifs-branch-bridge' on page 121 undefined
+ on input line 10338.
+
+
+LaTeX Warning: Reference `prop:ba-fisher-path-optic' on page 121 undefined on i
+nput line 10344.
+
+
+LaTeX Warning: Reference `thm:ba-posterior-history' on page 121 undefined on in
+put line 10346.
+
+
+LaTeX Warning: Reference `thm:filtered-colimits-optic' on page 121 undefined on
+ input line 10349.
+
+
+LaTeX Warning: Reference `cor:adapter-colimit-ccc' on page 121 undefined on inp
+ut line 10351.
+
+
+LaTeX Warning: Reference `prop:optic-no-filtered-colimit' on page 121 undefined
+ on input line 10352.
+
+
+LaTeX Warning: Reference `thm:general-selected-higher-feedback' on page 121 und
+efined on input line 10360.
+
+
+LaTeX Warning: Reference `thm:higher-cartesian-coend-normal' on page 121 undefi
+ned on input line 10361.
+
+
+LaTeX Warning: Reference `thm:global-feedback-cech-descent' on page 121 undefin
+ed on input line 10365.
+
+
+LaTeX Warning: Reference `thm:canonical-optic-section-action' on page 121 undef
+ined on input line 10368.
+
+
+LaTeX Warning: Reference `prop:optic-section-homotopy-fixed' on page 121 undefi
+ned on input line 10369.
+
+
+LaTeX Warning: Reference `thm:contraction-conservation-obstruction' on page 121
+ undefined on input line 10373.
+
+
+LaTeX Warning: Reference `thm:quantum-charge-sector-repair' on page 121 undefin
+ed on input line 10375.
+
+
+LaTeX Warning: Reference `rem:cloud-vs-fixed' on page 121 undefined on input li
+ne 10379.
+
+
+LaTeX Warning: Reference `prop:projection-fixed-point-displacement' on page 121
+ undefined on input line 10382.
+
+
+LaTeX Warning: Reference `thm:smooth-envelope' on page 121 undefined on input l
+ine 10387.
+
+
+LaTeX Warning: Reference `prop:ard-surrogate' on page 121 undefined on input li
+ne 10392.
+
+
+LaTeX Warning: Reference `prop:bregman-envelope-obstruction' on page 121 undefi
+ned on input line 10393.
+
+
+Package natbib Warning: Citation `zai2026measure' on page 121 undefined on inpu
+t line 10396.
+
+
+Package natbib Warning: Citation `zai2026measure' on page 121 undefined on inpu
+t line 10399.
+
+
+LaTeX Warning: Reference `prop:constraint-tangent-curvature' on page 121 undefi
+ned on input line 10404.
+
+
+[121]
+
+LaTeX Warning: Reference `def:autopoiesis-phase3' on page 122 undefined on inpu
+t line 10409.
+
+
+LaTeX Warning: Reference `thm:general-selected-higher-feedback' on page 122 und
+efined on input line 10419.
+
+
+LaTeX Warning: Reference `thm:global-feedback-cech-descent' on page 122 undefin
+ed on input line 10420.
+
+
+LaTeX Warning: Reference `thm:nested-channel-state-optic' on page 122 undefined
+ on input line 10428.
+
+
+LaTeX Warning: Reference `thm:maxraf-terminal' on page 122 undefined on input l
+ine 10433.
+
+
+LaTeX Warning: Reference `rem:maxraf-community' on page 122 undefined on input 
+line 10439.
+
+
+LaTeX Warning: Reference `thm:explicit-feedback-zeno' on page 122 undefined on 
+input line 10443.
+
+
+LaTeX Warning: Reference `thm:smallloop' on page 122 undefined on input line 10
+448.
+
+
+LaTeX Warning: Reference `prop:two-orientation-kappa' on page 122 undefined on 
+input line 10449.
+
+
+LaTeX Warning: Reference `prop:horizontal-path-margin' on page 122 undefined on
+ input line 10452.
+
+
+LaTeX Warning: Reference `rem:pathwise' on page 122 undefined on input line 104
+53.
+
+
+LaTeX Warning: Reference `rem:smallloop-scope' on page 122 undefined on input l
+ine 10453.
+
+
+LaTeX Warning: Reference `prop:minimum-margin-endpoint' on page 122 undefined o
+n input line 10457.
+
+
+LaTeX Warning: Reference `thm:maxraf-terminal' on page 122 undefined on input l
+ine 10470.
+
+
+LaTeX Warning: Reference `eq:Phi-def' on page 122 undefined on input line 10476
+.
+
+
+[122]
+
+Package natbib Warning: Citation `adamek2005' on page 123 undefined on input li
+ne 10516.
+
+
+Package natbib Warning: Citation `worrell2005' on page 123 undefined on input l
+ine 10516.
+
+
+LaTeX Warning: Reference `sec:hij-provenance' on page 123 undefined on input li
+ne 10554.
+
+(./companion_categorical_v22.bbl
+[123]
+[124]
+
+LaTeX Warning: Reference `thm:hott-composition' on page 125 undefined on input 
+line 167.
+
+
+[125])
+
+Package natbib Warning: There were undefined citations.
+
+
+[126]
+[127] (./companion_categorical_v22.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `companion_categorical_v22.out' has change
+d.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information) </home/user/.texlive2025/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/tcti1095.600pk> </home/user/.texlive2025/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> </home/user/.texlive2025/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/tcti1000.600pk></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmitt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb></usr/share/texlive/texmf
+-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on companion_categorical_v22.pdf (127 pages, 4535463 bytes).
+Transcript written on companion_categorical_v22.log.
