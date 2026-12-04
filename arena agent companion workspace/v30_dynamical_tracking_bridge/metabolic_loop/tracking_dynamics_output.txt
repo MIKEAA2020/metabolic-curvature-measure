@@ -1,0 +1,11 @@
+versions numpy scipy osqp 2.3.5 1.17.1 1.1.3
+iML1515 2719 1919 biomass reference 0.87699721342697 model cutoff 0.438498606713485
+SHA model,reference 009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256 23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a
+K margin threshold range 0.6252888337940532 30.522923838297153
+K sign thresholds [{'pair': ('b0722', 'b2283'), 'eps': 0.03125, 'selected_reference_biomass_difference': -0.0025529516534029684, 'K_sufficient_for_order_sign': 2207.0481604408974}, {'pair': ('b0722', 'b2283'), 'eps': 0.0625, 'selected_reference_biomass_difference': -0.005072913775226229, 'K_sufficient_for_order_sign': 2220.676600448584}, {'pair': ('b0722', 'b2283'), 'eps': 0.125, 'selected_reference_biomass_difference': -0.010125516611006247, 'K_sufficient_for_order_sign': 2224.821268880136}, {'pair': ('b1852', 'b2029'), 'eps': 0.03125, 'selected_reference_biomass_difference': -0.00038456857334590033, 'K_sufficient_for_order_sign': 1660.3263273328107}, {'pair': ('b1852', 'b2029'), 'eps': 0.0625, 'selected_reference_biomass_difference': -0.0007691314720468245, 'K_sufficient_for_order_sign': 1660.335104625882}, {'pair': ('b1852', 'b2029'), 'eps': 0.125, 'selected_reference_biomass_difference': -0.0015420124042251349, 'K_sufficient_for_order_sign': 1656.2742217056136}]
+K 1.0 sampled box violation min/max 0.04576991703323241 2.953351616832961 paths >1e-8 12
+K 10.0 sampled box violation min/max 0.003533290189307259 0.22798923331571075 paths >1e-8 12
+K 50.0 sampled box violation min/max 0.00016958638061570497 0.01094273802201684 paths >1e-8 12
+K 100.0 sampled box violation min/max 4.3279857818490086e-05 0.0027926779498415044 paths >1e-8 12
+K 1000.0 sampled box violation min/max 4.407483396029477e-07 2.843974614563649e-05 paths >1e-8 12
+DONE: conditional sufficient bounds, and unconstrained lag diagnostic, not a simulation or validation of moving-set dynamics
