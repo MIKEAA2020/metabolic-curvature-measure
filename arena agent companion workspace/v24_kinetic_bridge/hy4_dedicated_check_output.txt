@@ -1,0 +1,9 @@
+SymPy 1.14.0
+c= 9/10 missing c*x*[X,Z]=
+Matrix([[0, 0, -9*x/10], [0, 0, 0], [9*x/10, 0, 0]])
+c= -2/5 missing c*x*[X,Z]=
+Matrix([[0, 0, 2*x/5], [0, 0, 0], [-2*x/5, 0, 0]])
+Exact ordered matrix holonomy 2-jet equals stated leading expression: True
+adapter E1* E0* effect= Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]]) actual E0* E1* effect= Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 0]])
+state |2> adapter 1 actual 0
+D may be completed with D(0)=1,D(1)=1; for n=2 only D(0) matters.

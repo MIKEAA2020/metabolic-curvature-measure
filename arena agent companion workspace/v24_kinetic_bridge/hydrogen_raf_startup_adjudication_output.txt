@@ -1,0 +1,7 @@
+total nonempty subsets 2047 RAFs 16 covers 21 catalytically startable subsets 0
+all-reaction uncatalyzed closure abcdefghijklm all-reaction catalytic closure ab
+example r1,r2,r3,r4,r5,r6,r8 RAF True uncatalyzed closure abcdefghj catalytic startup False
+externally seeded c full-set catalytically startable True closure abcdefghijklm
+externally seeded d full-set catalytically startable True closure abcdefghijklm
+externally seeded e full-set catalytically startable True closure abcdefghijklm
+Seed is an explicitly added starting molecule, not a claim of spontaneous startup or changing the original RAF enumeration.
