@@ -1,0 +1,115 @@
+\begin{proposition}[A continuously feasible interpolation of flux states]
+\label{prop:continuous-flux-path-v26}
+Let $S$ be fixed and suppose, for $j=0,\ldots,N$, that
+$v_j\in\mathbb R^R$ obeys $Sv_j=0$ and
+$\ell_j\le v_j\le u_j$ componentwise. On the interval
+$[t_j,t_{j+1}]$ of duration $T_j>0$, put
+$s=(t-t_j)/T_j$ and $\rho(s)=3s^2-2s^3$, and set
+\[
+\begin{aligned}
+ v(t)&=(1-\rho(s))v_j+\rho(s)v_{j+1},\\
+ \ell(t)&=(1-\rho(s))\ell_j+\rho(s)\ell_{j+1},\\
+ u(t)&=(1-\rho(s))u_j+\rho(s)u_{j+1}.
+\end{aligned}
+\]
+Then $Sv(t)=0$ and $\ell(t)\le v(t)\le u(t)$ throughout. The
+concatenated flux and bound paths are $C^1$, and
+\[
+ \sup_{t\in[t_j,t_{j+1}]}\|\dot v(t)\|
+ =\frac{3}{2T_j}\|v_{j+1}-v_j\|
+\]
+for any norm. If $h(v)=c^\top v-b$ is affine, then
+$\min_t h(v(t))=\min_j h(v_j)$. Thus strictly positive endpoint
+margins give pathwise positivity on this particular constructed path.
+For approximate endpoints with mass-balance residual at most $\sigma$
+and componentwise bound violation at most $\delta$, the interpolated
+path has the same respective upper bounds $\sigma$ and $\delta$.
+\end{proposition}
+\begin{proof}
+For $0\le s\le1$, $0\le\rho(s)\le1$. Applying $S$ and subtracting
+the interpolated lower and upper bounds shows that each residual is a
+convex combination of the corresponding endpoint residuals. The
+approximate statement follows from convexity of the norm and of the
+positive-part bound violation. Since $\rho'(0)=\rho'(1)=0$, consecutive
+segments join with zero derivative in both $v$ and the bounds. The
+maximum of $\rho'$ is $3/2$, giving the speed formula. The affine
+margin is the same convex combination of the endpoint margins, so its
+minimum on each interval is the smaller endpoint value.
+\end{proof}
+
+\begin{construction}[Pathwise-positive flux interpolation for the
+pinned model]\label{con:metabolic-continuous-v26}
+For the twelve L1-selected forward/reverse trajectories of
+Remark~\ref{rem:metabolic-loop-v25}, interpolate the computed states
+and their stagewise box bounds as in
+Proposition~\ref{prop:continuous-flux-path-v26}, with unit duration
+per stage. The smallest endpoint value of the chosen biomass margin is
+$0.36469$, so the affine interpolation has the same minimum over the
+whole selected path in exact arithmetic. At the computed floating-point
+endpoints the largest mass residual is below $10^{-12}$ and the bound
+violation is zero to the reported precision; the proposition propagates
+these endpoint residual bounds through each entire segment. Checking
+$41$ times per stage independently reproduces the endpoint margin
+minimum and detects no larger residual. The maximum L1 flux speed for
+the sdhD--nuoG depth-$0.125$ forward path is approximately $33.52$ per
+chosen time unit; changing the stage duration scales this speed
+inversely. Figure~\ref{fig:metabolic-continuous-v26} shows the selected
+biomass paths at depth $0.125$.
+
+This strengthens the discrete calculation to an \emph{existence
+construction in flux space}: there is a continuously feasible,
+positive-margin interpolation of the selected model states under the
+specified interpolated bounds. The velocity depends on precomputed
+future endpoint fluxes, and the bounds between stages are a newly
+specified interpolation; neither is inferred from enzyme kinetics or
+actual gene-expression dynamics. In particular, this does not prove
+that the organism follows the path, that all admissible paths are safe,
+or that the loop is smooth-connection holonomy. It is also not a
+certificate for the numerically less accurate L2 paths.
+\end{construction}
+
+\begin{proposition}[Finite relaxation need not track a moving bound]
+\label{prop:moving-bound-lag-v26}
+Let $u(t)=1-kt$, with $k>0$, and consider the scalar relaxation
+\[
+ \dot x=-\alpha\,[x-u(t)]_+,\qquad x(0)=u(0)=1,
+ \quad \alpha>0.
+\]
+For $t>0$,
+\[
+ x(t)-u(t)=\frac{k}{\alpha}(1-e^{-\alpha t})>0.
+\]
+Thus this finite-gain relaxation violates the moving upper constraint
+$x\le u(t)$ immediately, despite starting feasible. More generally,
+if a differentiable path satisfies $x_i(t)\le u_i(t)$ and touches the
+upper bound, then its right derivative must obey
+$\dot x_i(t)\le\dot u_i(t)$; at a lower bound it must obey
+$\dot x_i(t)\ge\dot\ell_i(t)$.
+\end{proposition}
+\begin{proof}
+With $d=x-u$, the proposed expression solves
+$\dot d=k-\alpha d$, $d(0)=0$, and is positive for $t>0$, validating
+the active positive-part branch. The boundary inequalities follow by
+differentiating the right-hand difference of two functions whose
+nonnegative gap is zero at the contact time.
+\end{proof}
+A static feasible selector or a penalty relaxation is therefore not,
+by itself, a continuously viable biochemical adjustment law. The
+interpolated flux path provides one controlled mathematical trajectory;
+identifying a causal finite-rate mechanism that tracks the changing
+constraints remains a separate model and experimental problem.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{metabolic_continuous_path_v26.png}
+\caption{Constructed $C^1$ interpolation of the selected L1 model
+fluxes at depth $0.125$, not a simulated or measured biological
+trajectory. Dots are the optimizer states, and curves use the smooth
+convex interpolation of Proposition~\ref{prop:continuous-flux-path-v26}.
+The stage-time unit and interpolated bounds are chosen; the model
+biomass threshold $0.43850$ lies below the displayed range. Forward
+and reverse controls return to their initial bounds but the selected
+flux states need not return.}
+\label{fig:metabolic-continuous-v26}
+\end{figure}
+

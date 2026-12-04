@@ -1,0 +1,124 @@
+% v24 constructive realization and experiment interface.
+\subsection{A kinetic realization of selected transport}
+\label{sec:kinetic-transport-realization}
+The preceding readout can be connected to a dynamical reaction system
+without identifying it with an archived metabolic network. The next
+construction shows exactly which additional kinetic data suffice; it
+also distinguishes internal turnover from a proof of autopoiesis.
+
+\begin{theorem}[Positive exchange realization of a simplex lift]
+\label{thm:kinetic-simplex-lift-v24}
+Let $p=(p_1,\ldots,p_n)$ be an interior simplex state and let
+$v(\theta,p;u)\in T_p\Delta^{n-1}$ be a smooth selected vertical
+velocity, linear in the base velocity $u=\dot\theta$. Fix a compact
+set $K$ in the interior on which $p_i\ge m>0$ and the velocity is
+bounded for $\|u\|\le U$. Choose $M>0$ so that
+\[
+ M p_i+v_i(\theta,p;u)\ge0
+ \quad\text{for all }i,\ (\theta,p)\in K,\ \|u\|\le U.
+\]
+For each ordered pair $i\ne j$, introduce a conversion
+$X_j\to X_i$ with controlled per-capita rate
+\begin{equation}\label{eq:kinetic-simplex-rate-v24}
+ q_{ij}(\theta,p;u)=M p_i+v_i(\theta,p;u).
+\end{equation}
+The resulting mass-conserving kinetic system
+\begin{equation}\label{eq:kinetic-simplex-ode-v24}
+ \dot p_i=\sum_{j\ne i}\bigl(q_{ij}p_j-q_{ji}p_i\bigr)
+\end{equation}
+realizes $\dot p=v(\theta,p;u)$ exactly, as long as the trajectory
+remains in $K$. At $u=0$ every conversion has strictly positive flux
+$Mp_ip_j$, and each pair has zero net flux. Thus the realization has
+positive internal exchange at fixed control, without asserting net
+production or self-maintenance. For any positive readout margin
+$h(p)$, its loop responses are those of the selected transport.
+\end{theorem}
+\begin{proof}
+A finite $M$ exists by compactness, bounded velocity and $p_i\ge m$.
+Since $\sum_i p_i=1$ and $\sum_i v_i=0$,
+\begin{align*}
+ \sum_{j\ne i}\bigl[(Mp_i+v_i)p_j-(Mp_j+v_j)p_i\bigr]
+ &=v_i(1-p_i)-p_i\sum_{j\ne i}v_j=v_i.
+\end{align*}
+All specified rates are nonnegative on $K$, and every conversion
+preserves total mass. At $u=0$, linearity gives $v=0$ and
+$q_{ij}p_j=q_{ji}p_i=Mp_ip_j>0$. Standard local ODE uniqueness
+identifies trajectories with those of the prescribed lift for the
+same controls and initial state until exit from $K$. Hence every
+specified readout has the same response on that interval.
+\end{proof}
+
+This is a constructive controlled exchange network, not a universal
+representation of a biochemical network with fixed enzyme kinetics.
+The rates depend on the state and on intervention velocity, and the
+reactions and feedback law are engineered to realize the lift. Fixed
+chemical rate constants, thermodynamic driving, catalyst production,
+and a measured phenotype require additional modeling and evidence.
+Positive exchange alone is not an RAF, a regeneration assay, or a
+certificate of persistence.
+
+\begin{construction}[A safe, nonzero kinetic loop response]
+\label{con:kinetic-fisher-loop-v24}
+Use the three-state Fisher-minimal lift of
+Construction~\ref{ex:fisher-readout-v23}, and set $p_1=x$,
+$p_2=y$, $p_3=1-x-y$. Theorem~\ref{thm:kinetic-simplex-lift-v24}
+realizes it by six controlled conversions. Start at
+$(\theta_1,\theta_2,p)=(1/4,0,(1/4,1/10,13/20))$ and use the
+kinetic readout $r(p)=p_2$ with the positive safety margin
+$h(p)=p_2-1/20$. For a small positively oriented base loop with area
+$a$, the chosen convention gives
+\[
+ \Delta h=\frac{104}{225}a+o(a),\qquad
+ \frac{\Delta h}{h(p)}=\frac{416}{45}a+o(a).
+\]
+Reversing the loop reverses these leading terms. The active constraint
+$x-\theta_1-\theta_2y=0$ remains fixed along each realized trajectory,
+while the physical pool readout changes. For sufficiently small
+loops, the entire trajectory stays in a compact interior neighborhood
+where $h>0$ and the rates are nonnegative. More quantitatively, if
+$|v_2|\le C\|\dot\theta\|$ in that neighborhood and the protocol has
+base length $\ell<1/(20C)$, then
+$h(p(t))\ge1/20-C\ell>0$ throughout, provided the trajectory remains
+in the neighborhood. This is a pathwise safety bound as well as an
+endpoint response, not merely an endpoint test.
+\end{construction}
+
+\begin{proof}
+At the stated point the bracket in
+Construction~\ref{ex:fisher-readout-v23} pairs with $dp_2$ as
+$104/225$ and $h=1/20$. The kinetic realization has exactly the same
+state path as the lift, so the loop and reversed-loop expansions give
+the displayed expressions. For the pathwise bound integrate
+$|\dot p_2|\le C\|\dot\theta\|$. Local continuous dependence ensures
+that sufficiently short protocols remain in a chosen interior
+neighborhood; the explicit inequality is conditional on remaining in
+that neighborhood.
+\end{proof}
+
+\begin{proposition}[Controlled orientation estimator]
+\label{prop:orientation-estimator-v24}
+Suppose repeated opposite-orientation protocols of common area
+$a>0$ begin at the same state and yield measured signed readout changes
+\[
+ Z_+=ac+b+e_+,\qquad Z_-=-ac+b+e_-,
+\]
+where $b$ is any common orientation-even contribution and
+$|e_\pm|\le\eta_\pm$. Then
+\begin{equation}\label{eq:orientation-estimator-v24}
+ \left|\frac{Z_+-Z_-}{2a}-c\right|
+ \le\frac{\eta_++\eta_-}{2a}.
+\end{equation}
+If $\eta_++\eta_-=o(a)$, the estimate converges to $c$; a common
+$b$ need not itself be $o(a)$. Conversely, an uncontrolled
+orientation-odd contribution of order $a$ is inseparable from $c$ by
+this difference alone. In the ideal kinetic construction above,
+$c=104/225$ for the stated initial state and readout. A comparison
+model can replace ideal transport if the total response defect from
+Proposition~\ref{prop:response-comparison-v23} is $o(a)$.
+\end{proposition}
+\begin{proof}
+Subtract the two equations: the common $b$ cancels and the triangle
+inequality gives \eqref{eq:orientation-estimator-v24}. An unknown
+additional $\pm a d$ shifts the estimator by $d$, giving the final
+identifiability statement.
+\end{proof}

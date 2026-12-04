@@ -1,0 +1,6 @@
+versions numpy scipy osqp 2.3.5 1.17.1 1.1.3
+iML1515 2719 1919 biomass reference 0.87699721342697 model cutoff 0.438498606713485
+SHA model,reference 009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256 23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a
+L1 restored WT-anchor L1 deviation 2.875903183131856e-14 L2 deviation 6.644574503289859e-15 biomass diff 0.0 diagnostics {'iterations': 292, 'objective': 0.0, 'bound_violation': 0.0, 'stoich_residual': 3.836930773104541e-13}
+L2 restored WT-anchor L1 deviation 0.011337552533390787 L2 deviation 0.0006886368673700664 biomass diff -0.00027117073552274107 diagnostics {'iterations': 5900, 'status': 'solved', 'primal_residual': 1.649374501646278e-06, 'dual_residual': 7.0499518298084615e-06, 'objective_shiftless': 2.3711036755062922e-07, 'bound_violation': 1.4910188742193433e-06, 'stoich_residual': 2.9849037115622126e-09}
+Exact projection has zero objective at the feasible WT reference and hence fixes it; numerical discrepancies report solver tolerance.

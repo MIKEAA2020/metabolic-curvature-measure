@@ -1,0 +1,141 @@
+\section{A tangent bridge for stateful optimization and order effects}
+\label{sec:tangent-order-v27}
+The sequential L1 experiment of Remark~\ref{rem:metabolic-loop-v25}
+and the smooth transport formula of Proposition~\ref{prop:maintained-readout-v23}
+both concern order, but they do not have the same scaling in general.
+The following local polyhedral result makes their interface explicit.
+It is a theorem about an exactly specified optimization model; it does
+not infer biological dynamics or a smooth connection from an LP.
+
+\begin{proposition}[Exact local scaling of sequential polyhedral adjustments]
+\label{prop:tangent-sequential-v27}
+Let $E$ and $A_j$ be fixed real matrices, $b_j,c_j$ fixed vectors,
+and $x_0$ satisfy $Ex_0=0$ and $A_jx_0\le b_j$ for each stage
+$j=1,\ldots,N$. For $\varepsilon>0$, define
+\[
+ C_j(\varepsilon)=\{x:Ex=0,\ A_jx\le b_j+\varepsilon c_j\}.
+\]
+Let $I_j=\{i:(A_jx_0)_i=(b_j)_i\}$ and suppose each tangent feasible
+set
+\[
+ D_j=\{z:Ez=0,\ (A_jz)_i\le(c_j)_i\text{ for }i\in I_j\}
+\]
+is nonempty. At each stage choose \emph{any} minimizer of
+$\|x-x_{j-1}\|_1$ over $C_j(\varepsilon)$, starting at $x_0$.
+Define the corresponding set-valued tangent update by minimizing
+$\|z-z_{j-1}\|_1$ over $D_j$, starting at $z_0=0$.
+Then there exists $\varepsilon_0>0$ such that, simultaneously for
+all $0<\varepsilon\le\varepsilon_0$, the complete sets of possible
+stage histories satisfy exactly
+\[
+ \{(x_0,x_1,\ldots,x_N)\}
+ =\{(x_0,x_0+\varepsilon z_1,\ldots,x_0+\varepsilon z_N):
+ (0,z_1,\ldots,z_N)\text{ is a tangent history}\}.
+\]
+The equality is set-valued; no uniqueness or consistent numerical
+tie-break is assumed. For two stage lists, use the smaller radius.
+If their selected normalized histories are fixed as $\varepsilon$
+varies, then for an affine readout $f(x)=q^\top x+d$,
+\[
+ f(x_N^{\rm f})-f(x_N^{\rm r})
+ =\varepsilon\,q^\top(z_N^{\rm f}-z_N^{\rm r}).
+\]
+A positive fixed cap on each absolute deviation variable does not
+change this conclusion after possibly decreasing $\varepsilon_0$.
+\end{proposition}
+\begin{proof}
+Write $x=x_0+\varepsilon z$. Active inequalities become the defining
+inequalities of $D_j$, while an inactive inequality is
+$\varepsilon (A_jz)_i\le s_{ji}+\varepsilon(c_j)_i$ with
+$s_{ji}=(b_j-A_jx_0)_i>0$. Choose any $q_j\in D_j$. Starting with
+$R_0=0$, define $R_j=2R_{j-1}+\|q_j\|_1$. For any normalized previous
+state $a$ with $\|a\|_1\le R_{j-1}$, every minimizer over $D_j$ has
+\[
+ \|z\|_1\le \|a\|_1+\|z-a\|_1
+ \le 2\|a\|_1+\|q_j\|_1\le R_j.
+\]
+By finiteness of the inequalities and positive inactive slacks, one
+can choose a common positive $\varepsilon_0$ so that, for every
+stage, all its inactive inequalities are satisfied for every
+$\|z\|_1\le R_j$. In particular $q_j$ is feasible in the original
+normalized problem. Every minimizer of that problem is likewise
+bounded by $R_j$ using $q_j$ as competitor. The normalized original
+feasible set is contained in $D_j$, while both sets agree inside that
+ball. Their complete argmin sets therefore coincide. Induction gives
+the history equality for all choices at each stage. An L1 deviation
+between successive states is at most $\varepsilon(R_j+R_{j-1})$;
+a sufficiently small radius makes every coordinatewise positive cap
+inactive. The affine readout formula is immediate.
+\end{proof}
+
+The theorem concerns the entire set of exact optimizer histories.
+A solver can choose different elements of that set at different depths,
+so the formula for a \emph{single} coefficient additionally needs a
+consistent selection; degeneracy is not eliminated by normalization.
+The radius may be extremely conservative and is not a claim that a
+particular finite intervention is already in the tangent regime.
+
+\begin{proposition}[A first-order order effect with unique projections]
+\label{ex:projection-first-order-v27}
+Take $x_0=(0,0)$ and the two halfspaces
+$C_1(\varepsilon)=\{x:x_1\ge\varepsilon\}$ and
+$C_2(\varepsilon)=\{x:x_1+x_2\ge\varepsilon\}$. Use \emph{Euclidean}
+nearest-point projection and the sequential protocols
+$C_1\to C_1\cap C_2\to\mathbb R^2$ and
+$C_2\to C_1\cap C_2\to\mathbb R^2$. All projections are unique.
+The resulting final states are respectively
+$(\varepsilon,0)$ and $(\varepsilon,\varepsilon/2)$, so their signed
+second-coordinate difference is $-\varepsilon/2$. Releasing the
+constraints does not change either state. Thus a first-order order
+effect can arise from uniquely selected convex projections, without a
+selection tie or a smooth-connection curvature term. This example
+uses L2, whereas Proposition~\ref{prop:tangent-sequential-v27} treats
+set-valued L1 updates; neither is claimed to be a biological model.
+\end{proposition}
+
+\begin{remark}[Comparison with smooth curvature]
+\label{rem:tangent-vs-smooth-v27}
+For smooth near-identity maps with suitable second-order expansions,
+interchanging two updates has an order-$\varepsilon^2$ leading Lie
+bracket, with sign fixed by the convention; a horizontal-lift
+interpretation additionally requires a connection and compatible loop
+closure. In contrast, Proposition~\ref{prop:tangent-sequential-v27}
+allows order-$\varepsilon$ differences at a polyhedral boundary.
+A nonzero first-order term therefore obstructs identifying that same
+normalized signal with a finite smooth area-order curvature coefficient.
+A vanishing first-order term alone does not prove the required smoothness
+or identify curvature. Higher-order, selector-dependent, and singular
+limit behaviors remain distinct questions.
+\end{remark}
+
+\begin{remark}[Pinned-model tangent calculation and its limits]
+\label{rem:tangent-model-v27}
+As a numerical diagnostic, we built tangent LPs for the two selected
+v25 pairs by classifying wild-type bounds as active within $10^{-8}$,
+then solved the four sequential normalized L1 updates. The stored wild
+type has mass residual $3.84\times10^{-13}$, so this is not an exact
+application of Proposition~\ref{prop:tangent-sequential-v27}. The
+selected tangent biomass coefficients (forward minus reverse) were
+approximately $+0.00176$ for sdhD--nuoG and $-0.01231$ for zwf--gnd.
+They arise from particular LP solutions and are not selector-invariant.
+In particular the first sign differs from the v25 finite-depth L1
+results; this is not a contradiction of the theorem, because the
+finite-depth and tangent selectors need not select corresponding states
+and the finite paths need not be in the tangent regime.
+
+Indeed, lifting these selected tangent paths to depth $0.125$ gives a
+maximum original bound violation of about $0.249$ for the first pair;
+it is not a feasible finite-depth reconstruction. For the second pair
+the selected forward path violates an original bound by about
+$3.1\times10^{-4}$ at that depth, while the reverse path has zero
+reported bound violation. The conservative radii computed after
+numerical active-set classification are on the order of
+$10^{-10}$; neither those estimates nor residuals certify an exact
+radius for the floating-point model. The diagnostic deliberately
+reports the mismatch rather than interpreting tangent coefficients as
+finite-depth data. The code, selected tangent states, residuals and
+classification are preserved with this version. Further work requires
+exact or certified active sets and a quantified treatment of tied
+optimal faces before comparing a selected tangent coefficient to
+finite-depth model results.
+\end{remark}
