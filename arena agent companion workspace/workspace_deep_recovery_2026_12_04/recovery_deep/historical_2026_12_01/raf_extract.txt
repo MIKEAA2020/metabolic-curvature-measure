@@ -1,0 +1,356 @@
+$C_A=\mathrm{cl}_A(F)$ for $A\subseteq U$. Define
+\[
+ q_A(x)=\begin{cases}x,&x\in C_A,\\ f_0,&x\notin C_A,\end{cases}
+ \qquad K_{A,x}=|q_A(x)\rangle\langle x|
+\]
+on $\mathcal H=\mathbb C^X$, and
+$\mathcal E_A(Z)=\sum_{x\in X}K_{A,x}ZK_{A,x}^\dagger$.
+Then:
+\begin{enumerate}[label=\textit{(\roman*)},leftmargin=*,itemsep=2pt]
+\item $\mathcal E_A$ is CPTP and idempotent. Its fixed states are
+exactly density matrices diagonal in the molecule basis and supported
+on $C_A$. If $A\subseteq B$, then
+$\mathcal E_A\mathcal E_B=\mathcal E_B\mathcal E_A=\mathcal E_A$.
+\item For any state $\rho$ and any $B\subseteq X$, let
+$\Pi_B=\sum_{x\in B}|x\rangle\langle x|$. Then
+\[
+ \operatorname{tr}(\Pi_B\mathcal E_A(\rho))
+ =\operatorname{tr}(\Pi_{q_A^{-1}(B)}\rho).
+\]
+Thus the reverse map $B\mapsto q_A^{-1}(B)$ is the exact pullback of
+this declared channel's molecule-event probabilities.
+\item With strict-feedback residual $A\in2^U$, define a map from
+$(2^U,2^X)$ to itself by
+\[
+ f(S,A)=D(S),\qquad g(A,B)=q_A^{-1}(B).
+\]
+These maps have the types of Remark~\ref{rem:optic-strict}. Choosing
+the state-dependent residual $A=S$ at each update gives the forward
+pruning iteration and its associated event pullback. The forward
+iteration stabilizes at the coreflection $P(S)$.
+\item For any $\gamma>0$, $\mathcal L_A=\gamma(\mathcal E_A-I)$
+generates the CPTP semigroup
+$e^{t\mathcal L_A}=e^{-\gamma t}I+(1-e^{-\gamma t})\mathcal E_A$.
+When $\mathcal E_A\ne I$, its decay gap is $\gamma$, regardless of
+RAF size. This is a model-dependent relaxation rate, not a measured
+biological or Zeno rate.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each $q_A$ maps into $C_A$ and fixes $C_A$, and
+$\sum_xK_{A,x}^\dagger K_{A,x}=I$, giving a CPTP measure-and-prepare
+channel. Its output is diagonal and supported on $C_A$; every such
+state is fixed, proving idempotence and the fixed-state description.
+For nested sets $C_A\subseteq C_B$, direct inspection yields
+$q_Aq_B=q_Bq_A=q_A$, including on the food anchor $f_0$; the channel
+composition identity follows on basis projectors and both maps erase
+coherences. The trace identity follows by summing the input diagonal
+probabilities over $q_A^{-1}(B)$. The stated strict-feedback types
+are immediate; the selected residual convention is extra data, not a
+canonical coend-optic realization. Finally, idempotence gives the
+exponential formula, a convex mixture of CPTP maps. As a linear
+projection $\mathcal E_A$ is diagonalizable with eigenvalues zero and
+one, so $\gamma(\mathcal E_A-I)$ has eigenvalues $-\gamma$ and $0$
+when $\mathcal E_A\ne I$.
+\end{proof}
+\begin{remark}[Interpretation and limitations]
+The channel is a deliberately chosen classical reachability encoding:
+unreachable labels are redirected to a food anchor and all quantum
+coherence is discarded. The event pullback is therefore a mathematically
+exact feedback map for this encoding, not evidence that catalysts are
+quantum channels, or that a metabolic system physically resets to
+food. Theorem~\ref{thm:raf-coend-optic} gives a separate, explicitly
+typed residual-dependent coend construction; neither construction
+provides the remaining six semantic optics, a geometric curvature comparison, a
+state-dependent Zeno predictor, or a biological viability proof.
+\end{remark}
+
+\begin{theorem}[A non-adapter coend optic for RAF pruning and events]
+\label{thm:raf-coend-optic}
+Under the hypotheses of Theorem~\ref{thm:raf-reachability-channel},
+put $M=2^U$ and $C=2^U\times2^X$. The residual $R=2^U$ and maps
+\[
+ f(S,A)=D(S\cap A),\qquad
+ g(A,B)=\bigl((A,q_A^{-1}(B)),A\bigr),\quad (A,B)\in C,
+\]
+are a coend-optic representative from $(M,C)$ to itself. Its
+normal-form behavior is
+\[
+ u(S,(A,B))=D(S\cap A),\qquad
+ v(A,B)=(A,q_A^{-1}(B)).
+\]
+On the matched feedback slice $A=S$, the forward output is $D(S)$
+and the event pullback is exactly that of the channel $\mathcal E_S$.
+If the network has a nonempty RAF, this coend optic is not an adapter.
+\end{theorem}
+\begin{proof}
+The map $f:M\times R\to M$ and
+$g:C\to C\times R$ have precisely the types in
+Definition~\ref{def:optic}. The normal form and matched-slice claim
+follow by substitution and Theorem~\ref{thm:raf-reachability-channel}.
+If $Q$ is a nonempty RAF, monotonicity and $Q=D(Q)$ give
+$Q\subseteq D(U)$. For the same input $S=U$, changing the feedback
+reaction set from $A=\varnothing$ to $A=U$ changes the forward output
+from $D(\varnothing)=\varnothing$ to $D(U)\supseteq Q$.
+Thus $u$ cannot factor through $M$, and the normal-form theorem rules
+out an adapter representative.
+\end{proof}
+\begin{remark}[The meaning of the coend construction]
+The feedback reaction set $A$ is an explicitly supplied policy or
+mask, not automatically the actual chemical state. The diagonal
+selection $A=S$ is an external choice of coupling, not a canonical
+operation on the coend class. The food-anchored channel is a chosen
+encoding, not a biological reset or a proof of the remaining six
+semantic interfaces. The theorem nevertheless gives a genuine
+residual-dependent coend optic with an exact declared event decoder.
+\end{remark}
+
+\begin{proposition}[Quantum-effect extension of the RAF optic]
+\label{prop:raf-quantum-effect-optic}
+In the setting of Theorem~\ref{thm:raf-coend-optic}, let
+$\mathrm{Eff}(\mathcal H)=\{E=E^\dagger:0\le E\le I\}$ and set
+$C_Q=2^U\times\mathrm{Eff}(\mathcal H)$. The residual $2^U$ and maps
+\[
+ f_Q(S,A)=D(S\cap A),\qquad
+ g_Q(A,E)=\bigl((A,\mathcal E_A^*(E)),A\bigr)
+\]
+define a coend optic on $(2^U,C_Q)$. Its backward map is well typed,
+and for every density matrix $\rho$,
+\[
+ \operatorname{tr}(E\mathcal E_A(\rho))
+ =\operatorname{tr}(\mathcal E_A^*(E)\rho).
+\]
+The event embedding $j(A,B)=(A,\Pi_B)$ intertwines the event and
+quantum-effect normal-form behaviors: the forward outputs agree and
+$v_Q\circ j=j\circ v$.
+\end{proposition}
+\begin{proof}
+The Hilbert--Schmidt adjoint of a CPTP map is unital and completely
+positive. Hence it maps effects into effects, so $g_Q$ has the stated
+type. The trace identity is the defining adjunction. For
+$E=\Pi_B$, direct evaluation gives
+$\mathcal E_A^*(\Pi_B)=\Pi_{q_A^{-1}(B)}$; this and the identical
+forward map prove the two intertwining identities. No invertibility
+of the embedding $j$ is asserted.
+\end{proof}
+\begin{remark}
+This effect-valued decoder extends the exact event decoder to arbitrary
+quantum measurements for the declared measure-and-prepare model. It
+does not establish that the biological reaction system implements
+that channel or that a separate quantum predictor has been coupled to
+it. In particular it is not an identification with the seven-arc
+predictive--Zeno intertwiner.
+\end{remark}
+
+\begin{theorem}[Finite convergence of the matched RAF--channel model]
+\label{thm:raf-channel-dynamics}
+Under Theorem~\ref{thm:raf-reachability-channel}, define the coupled
+update on reaction subsets and density matrices by
+\[
+ \mathcal T(S,\rho)=\bigl(D(S),\mathcal E_S(\rho)\bigr).
+\]
+For an initial pair $(S_0,\rho_0)$, let $S_n=D^n(S_0)$ and let
+$m\le |U|$ be the first index for which $S_m=P(S_0)$. Then
+\[
+ \mathcal T^n(S_0,\rho_0)=
+ \bigl(S_n,\mathcal E_{S_{n-1}}(\rho_0)\bigr)\quad(n\ge1),
+ \qquad
+ \mathcal T^{m+1}(S_0,\rho_0)=
+ \bigl(P(S_0),\mathcal E_{P(S_0)}(\rho_0)\bigr),
+\]
+and the latter pair is fixed. Its fixed points are precisely the
+pairs $(S,\rho)$ where $S$ is a RAF or empty and $\rho$ is diagonal
+and supported on $\mathrm{cl}_S(F)$. In particular, when $|F|\ge2$
+there are at least two fixed states for each fixed reaction set, so
+$\mathcal T$ cannot be a strict contraction on a metric space
+containing both fixed pairs.
+\end{theorem}
+\begin{proof}
+The $S_n$ decrease and stabilize by the coreflection theorem. Since
+$S_n\subseteq S_{n-1}$, the nested-channel identity gives
+$\mathcal E_{S_n}\mathcal E_{S_{n-1}}=\mathcal E_{S_n}$.
+Induction yields the displayed formula, including the first update;
+at index $m+1$ both components are fixed. The fixed-point
+characterization follows from $D(S)=S$ and the channel fixed-state
+characterization. When $|F|\ge2$, distinct food basis states are
+both supported on every food closure. A strict contraction cannot
+have two distinct fixed points, since their distance would be at
+most a constant $k<1$ times itself.
+\end{proof}
+\begin{theorem}[Pruning layers determine event dynamics]
+\label{thm:raf-pruning-event-dynamics}
+In Theorem~\ref{thm:raf-channel-dynamics}, put
+$S_n=D^n(S_0)$, $C_n=\mathrm{cl}_{S_n}(F)$, $C_{-1}=X$, and
+$\mu(B)=\operatorname{tr}(\Pi_B\rho_0)$. For any molecule event
+$B\subseteq X$, let $p_n(B)=\operatorname{tr}(\Pi_B\rho_n)$ for the
+coupled iterates. Then, for $n\ge0$,
+\[
+ p_{n+1}(B)-p_n(B)=
+ \begin{cases}
+ -\mu\bigl(B\cap(C_{n-1}\setminus C_n)\bigr),&f_0\notin B,\\[2pt]
+ \phantom{-}\mu\bigl((C_{n-1}\setminus C_n)\setminus B\bigr),&f_0\in B.
+ \end{cases}
+\]
+Thus every event excluding the anchor has nonincreasing probability,
+and every event containing it has nondecreasing probability. These
+changes are exactly the initial probability mass of the appropriate
+newly unreachable labels; they may vanish even when reactions are
+removed. Once $S_m=P(S_0)$, the event probabilities stabilize no later
+than update $m+1$ and are those of $\mathcal E_{P(S_0)}(\rho_0)$.
+\end{theorem}
+\begin{proof}
+The closures $C_n$ are nested. For $n\ge1$, the coupled-dynamics
+formula and the event pullback give
+$p_n(B)=\mu(q_{S_{n-1}}^{-1}(B))$. The same formula for $p_0$ holds
+if the map associated with $C_{-1}=X$ is taken to be the identity.
+If $f_0\notin B$, the preimage is $B\cap C_{n-1}$; if $f_0\in B$,
+it is $X\setminus(C_{n-1}\setminus B)$. Subtracting consecutive
+expressions gives the two formulas. Stabilization follows from
+Theorem~\ref{thm:raf-channel-dynamics}. The probabilities concern the
+chosen reachability-encoding channel, not a measured concentration.
+\end{proof}
+
+\begin{proposition}[Static coend composition versus reselected feedback]
+\label{prop:raf-static-coend-feedback}
+Let $\mathcal O$ be the coend optic of
+Theorem~\ref{thm:raf-coend-optic}. For $n\ge1$, its $n$-fold coend
+composite has Set normal form
+\[
+ u_n(S,(A,B))=D^n(S\cap A),\qquad
+ v_n(A,B)=(A,q_A^{-1}(B)).
+\]
+Consequently, inserting $S=A=S_0$ into this \emph{fixed-feedback}
+composite gives the same forward reaction set $S_n$ as the coupled
+pruning dynamics, but its backward event remains $q_{S_0}^{-1}(B)$.
+By contrast, the coupled dynamics reselects the feedback from the
+current forward state at each step and its $n$-step event pullback is
+$q_{S_{n-1}}^{-1}(B)$. These two backward observables can differ.
+\end{proposition}
+\begin{proof}
+The optic normal-composition formula keeps the $A$ component of
+feedback fixed. Since $D(S\cap A)\subseteq A$, induction gives the
+forward expression; since $q_A^2=q_A$, its inverse-image operation is
+idempotent, giving the backward expression. For the reselected coupled
+model, the successive channel pullbacks are
+$q_{S_0}^{-1}\cdots q_{S_{n-1}}^{-1}$, which equal
+$q_{S_{n-1}}^{-1}$ by the nested-channel identities. If
+$x\in C_0\setminus C_1$, then $x\ne f_0$, and for $B=\{x\}$ the
+first preimage contains $x$ while the second is empty. Thus a diagonal
+feedback selection at every update cannot in general be replaced by a
+single diagonal selection after coend composition. No canonical feedback
+operation on coend classes is asserted.
+\end{proof}
+
+\begin{theorem}[A state-carrying optic for nested projection channels]
+\label{thm:nested-channel-state-optic}
+Let $(P,\le)$ be a poset, $D:P\to P$ any deflationary map, and
+$\{\mathcal E_A\}_{A\in P}$ a family of CPTP maps on a fixed
+finite-dimensional Hilbert space such that, whenever $A\le B$,
+\[
+ \mathcal E_A\mathcal E_B=\mathcal E_B\mathcal E_A=\mathcal E_A.
+\]
+Write $\mathrm{Eff}(\mathcal H)$ for the quantum effects and put
+$C=P\times\mathrm{Eff}(\mathcal H)$. The Set adapter endomorphism of
+$(P,C)$ with forward $D$ and backward
+$v(A,E)=(D(A),\mathcal E_A^*(E))$ has, for $n\ge1$, normal form
+\[
+ u_n(S,(A,E))=D^n(S),\qquad
+ v_n(A,E)=\bigl(D^n(A),\mathcal E_{D^{n-1}(A)}^*(E)\bigr).
+\]
+For the coupled update $T(S,\rho)=(D(S),\mathcal E_S(\rho))$,
+the boundary choice $A=S_0$ yields
+\[
+ u_n(S_0,(S_0,E))=D^n(S_0),\quad
+ v_n(S_0,E)=(D^n(S_0),E_n),\quad
+ \operatorname{tr}(E\rho_n)=\operatorname{tr}(E_n\rho_0),
+\]
+where $(S_n,\rho_n)=T^n(S_0,\rho_0)$. These statements do not
+require monotonicity of $D$, finiteness of $P$, or stabilization.
+\end{theorem}
+\begin{proof}
+The channel adjoints map effects to effects, giving a well-typed
+adapter. Deflationarity gives the descending chain
+$A\ge D(A)\ge\cdots$. The nested absorption identities, including
+idempotence at equal indices, imply that compositions of channels
+along a finite descending chain collapse to the channel at its smallest
+index, independent of order; the same holds for their adjoints.
+The Set normal-composition law therefore gives the displayed normal
+form. The coupled state is
+$\rho_n=\mathcal E_{D^{n-1}(S_0)}(\rho_0)$ for $n\ge1$; the trace
+adjunction gives the observable equality. The forward state equality
+is immediate.
+\end{proof}
+
+\begin{theorem}[A state-carrying optic for the coupled RAF channel]
+\label{thm:raf-state-carrying-optic}
+In the finite RAF--channel model of
+Theorem~\ref{thm:raf-reachability-channel}, put $M=2^U$ and
+$C_Q=2^U\times\mathrm{Eff}(\mathcal H)$. Define the Set adapter
+endomorphism $\mathcal L$ of $(M,C_Q)$ by the forward map
+$S\mapsto D(S)$ and the backward map
+\[
+ v(A,E)=\bigl(D(A),\mathcal E_A^*(E)\bigr).
+\]
+Thus the normal-form forward behavior is $u(S,(A,E))=D(S)$.
+For every $n\ge1$, the normal form of $\mathcal L^n$ is
+\[
+ u_n(S,(A,E))=D^n(S),\qquad
+ v_n(A,E)=\bigl(D^n(A),\mathcal E_{D^{n-1}(A)}^*(E)\bigr).
+\]
+With the explicitly chosen boundary feedback $A=S_0$, let
+$(S_n,\rho_n)=\mathcal T^n(S_0,\rho_0)$ be the coupled dynamics of
+Theorem~\ref{thm:raf-channel-dynamics}, and let
+$(A_n,E_n)=v_n(S_0,E)$. Then for every density matrix $\rho_0$ and
+every effect $E$,
+\[
+ u_n(S_0,(S_0,E))=S_n=A_n,\qquad
+ \operatorname{tr}(E\rho_n)=\operatorname{tr}(E_n\rho_0).
+\]
+These equations are a forward-and-backward observable intertwining of
+this selected adapter construction and the declared coupled dynamics.
+For $n=0$ the analogous statement holds with the identity optic.
+The event-valued version is obtained by replacing $E$ with $\Pi_B$;
+its backward map is $(A,B)\mapsto(D(A),q_A^{-1}(B))$ and the event
+to effect embedding intertwines the two adapters.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:raf-reachability-channel} supplies precisely the
+nested-channel absorption hypothesis of
+Theorem~\ref{thm:nested-channel-state-optic}, and the RAF pruning map
+is deflationary. The general theorem therefore gives the normal forms
+and intertwining for all $n\ge1$. For an event,
+$\mathcal E_A^*(\Pi_B)=\Pi_{q_A^{-1}(B)}$, so the embedding
+$(A,B)\mapsto(A,\Pi_B)$ commutes with the backward maps; the forward
+maps coincide. The identity case is immediate.
+\end{proof}
+
+\begin{remark}[Why state carrying works here and its limits]
+\label{rem:raf-state-carrying-scope}
+The adapter in Theorem~\ref{thm:raf-state-carrying-optic} is not the
+non-adapter optic of Theorem~\ref{thm:raf-coend-optic}: it changes the
+backward interface to advance a stored reaction set, and uses an
+explicit initial diagonal choice $A=S_0$. Its agreement with the coupled
+model depends on the nested channels' absorption and commutation.
+Idempotence alone is insufficient. For example, on $X=\{0,1,2\}$ let
+$q_0=(0,0,2)$ and $q_1=(0,1,1)$, written as their values at
+$0,1,2$. Both are idempotent and fix $0$, but for $B=\{0\}$,
+$q_1^{-1}q_0^{-1}(B)=X$ whereas
+$q_0^{-1}q_1^{-1}(B)=\{0,1\}$. Thus reversing the order of pullbacks
+can change the event. The constructed adapter is a genuine typed
+realization of the declared synthetic model, not a canonical
+state-selection mechanism, an identification with physical chemistry,
+or a realization of the remaining six semantic interfaces.
+\end{remark}
+
+\begin{remark}[A selected model, not semantic unification]
+This coupled model uses the matched feedback choice $A=S$ from
+Theorem~\ref{thm:raf-coend-optic} and fixes an explicit order: prune
+and apply the channel associated with the pre-pruning set. It proves
+a finite-time combinatorial/channel limit, while exposing a family of
+possible limiting states rather than a unique predictive fixed point.
+The food-reset encoding and feedback selection remain modeling choices.
+\end{remark}
+
+\begin{remark}[Numerical verification]\label{rem:maxraf-verification}
+On the thirteen-metabolite, eleven-reaction test case of
+Section~\ref{sec:invlim-extended}, the stabilized iterate

@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\kk}{\kappa_{\!V}}
+\begin{document}
+\begin{center}
+{\Large Illustrative supplement: selected L1 and wall constructions}\\[0.5em]
+{\large Accompanying the v18 companion manuscript}
+\end{center}
+\noindent These deliberately chosen examples illustrate mathematical possibilities and obstructions; they are not derived from the deposited M4a optimization, an application-specific physical connection, or a biological system. Their coincidences are not used as evidence for those identifications. The main manuscript contains the general conditional results and states what remains unproved. All numbered statements below are local to this supplement.
+
+\section{A chosen kink--wall transport}
+\begin{theorem}[A constructed kink--wall transport bridge]
+\label{thm:kink-wall-bridge}
+Let $v:(-r,r)\to\mathbb R^m$ be continuous, $C^2$ on each side of
+$0$ with bounded one-sided second derivatives and finite one-sided
+first derivatives $a_-=v'(0-)$ and $a_+=v'(0+)$. Write
+$J=a_+-a_-$. On the two half-planes $x<0$ and $x>0$ choose the
+trivial affine fiber $p\in\mathbb R^m$ with translation transport
+\[
+ dp=-A,\qquad A=v'(x)\,dy.
+\]
+For $0<\varepsilon<r$, transport around the counterclockwise
+rectangle with vertices $(-\varepsilon,-\varepsilon/2)$,
+$(\varepsilon,-\varepsilon/2)$, $(\varepsilon,\varepsilon/2)$,
+$(-\varepsilon,\varepsilon/2)$, with no additional reset at either
+crossing. Let $\Delta p$ be the final minus initial fiber coordinate.
+Then
+\begin{align*}
+ \Delta p&=-\varepsilon\bigl(v'(\varepsilon)-v'(-\varepsilon)\bigr)
+             =-\varepsilon J+O(\varepsilon^2),\\
+ v(\varepsilon)-2v(0)+v(-\varepsilon)
+          &=\varepsilon J+O(\varepsilon^2).
+\end{align*}
+If $v$ is affine on each side, both remainders vanish: the negative
+wall-transport displacement equals the vector centered second
+\emph{difference}, and the $L^1$ norm of either is
+$\varepsilon\|J\|_1$. For a chosen linear margin
+$h(p)=h_0+\ell(p-p_0)$, with $h_0>0$, the leading relative positive
+endpoint loss is
+\[
+ \frac{[h(p_0)-h(p_{\rm end})]^+}{h_0}
+ =\frac{\varepsilon[\ell(J)]^+}{h_0}+O(\varepsilon^2).
+\]
+The latter is a margin readout of this constructed transport, not an
+identification with the smooth-stratum $\kk$ of
+the main manuscript's smooth-stratum curvature definition.
+\end{theorem}
+\begin{proof}
+The horizontal rectangle edges contribute zero to $\int A$. The right
+vertical edge contributes $\varepsilon v'(\varepsilon)$ and the left
+one contributes $-\varepsilon v'(-\varepsilon)$; integrating the
+translation equation gives the first identity. Bounded one-sided
+second derivatives give $v'(\pm\varepsilon)=a_\pm+O(\varepsilon)$.
+Integrating the one-sided derivative expansions from zero gives the
+second identity. In the affine case the equalities are exact.
+The linear margin formula follows from the 1-Lipschitz positive-part
+function. For fixed $h_0>0$, the margin stays positive along the
+entire loop for all sufficiently small $\varepsilon$, since the
+one-sided derivatives are bounded and each vertical segment has
+length $\varepsilon$.
+
+Distributionally, $dA=v''(x)\,dx\wedge dy$ includes the atomic wall
+term $J\delta_0(dx)\wedge dy$; in the piecewise-affine case the
+one-sided smooth curvatures vanish and this defect alone gives the
+linear transport. The tangential forms jump by $J\,dy$, so the
+matched-tangential hypotheses of
+the main manuscript's matched-tangential wall theorem do not hold when
+$J\ne0$. This example is an additive translation connection, not a
+matrix $SO(n)$ holonomy or a physical reset model.
+\end{proof}
+
+\begin{remark}[What the constructed bridge does and does not identify]
+\label{rem:kink-wall-bridge-scope}
+Theorem~\ref{thm:kink-wall-bridge} gives an explicit connection from a
+flux-map kink to a closed-loop transport observable and a selected
+margin readout. It is a construction, not a canonical consequence of
+$v$: replacing $A$ by $c\,v'(x)dy$ leaves $v$ unchanged but multiplies
+the transport by the arbitrary scalar $c$, including $c=0$. Thus the
+flux kink or its scalar norm alone cannot identify a unique physical
+connection, a seven-optic realization, or the M4a sequential L1-MOMA
+order-mismatch vector. Verifying those identifications requires the
+actual state bundle, transport law, wall transitions and optimization
+map limits. Nor is the singular wall coefficient the finite smooth
+$\kk$ in the main manuscript's smooth-stratum curvature definition: a separate regularization or
+measure-valued definition is needed.
+
+For a smooth $v_\sigma$, the same rectangle and constructed connection
+instead give
+\[ -\Delta p=2\varepsilon^2v_\sigma''(0)+o(\varepsilon^2), \]
+whereas the centered difference is
+$\varepsilon^2v_\sigma''(0)+o(\varepsilon^2)$. The factor two is the
+rectangle's width-to-height convention, and a norm-based ratio requires
+$v_\sigma''(0)\ne0$. Thus even this selected bridge does not equate
+finite-scale smoothed observables without their geometric conventions.
+\end{remark}
+
+\section{Finite-dimensional L1 adjustments}
+\begin{proposition}[Explicit sequential L1 order dependence]
+\label{ex:l1-order-kink-bridge}
+In $\mathbb R_{\ge0}^2$, let the first adjustment minimize
+$\|x-a\|_1$ subject to $x_1\ge\varepsilon$, the second minimize it
+subject to $x_1+2x_2\ge2\varepsilon$, and the combined adjustment
+impose both inequalities. Starting at $a=(0,0)$, the unique single
+outputs are $(\varepsilon,0)$ and $(0,\varepsilon)$. The corresponding
+unique combined outputs are $(\varepsilon,\varepsilon/2)$ and
+$(\varepsilon,\varepsilon)$, respectively. Hence their open-path
+vector mismatch is $(0,-\varepsilon/2)$ and its L1 norm is
+$\varepsilon/2$ exactly for $\varepsilon>0$.
+
+To connect this \emph{specific} optimization example to the wall
+model below, choose $v(x)=(0,\tfrac12 x_+)$ in
+Theorem~\ref{thm:kink-wall-bridge}. Its selected translation connection
+has displacement $(0,-\varepsilon/2)$ around the stated rectangle,
+exactly the same vector as the optimization mismatch. This is a
+constructed mathematical identification, not an identification of the
+archived M4a optimization or any physical connection.
+\end{proposition}
+\begin{proof}
+For the second single adjustment, $x_1+2x_2\ge2\varepsilon$ and
+$x\ge0$ imply $x_1+x_2\ge\varepsilon$, with equality only at
+$(0,\varepsilon)$. The first single solution is immediate. Starting
+from $(\varepsilon,0)$, the combined inequality requires
+$(x_1-\varepsilon)+2x_2\ge\varepsilon$, so the L1 distance is at
+least $\varepsilon/2$, uniquely attained by
+$(\varepsilon,\varepsilon/2)$. Starting from $(0,\varepsilon)$,
+$x_1\ge\varepsilon$ forces L1 distance at least $\varepsilon$,
+uniquely attained at $(\varepsilon,\varepsilon)$. The wall equality
+then follows by substituting its jump $J=(0,1/2)$ into
+Theorem~\ref{thm:kink-wall-bridge}.
+\end{proof}
+
+\begin{proposition}[Symmetric L1 mismatch need not vanish]
+\label{prop:symmetric-l1-mismatch}
+In $\mathbb R_{\ge0}^2$, use unweighted L1 adjustment from an anchor,
+with the first constraint $2x_1+x_2\ge2\varepsilon$, the second
+$x_1+2x_2\ge2\varepsilon$, and the combined constraint imposing both.
+From $x_0=(0,0)$ the unique single optima are $(\varepsilon,0)$ and
+$(0,\varepsilon)$, and their unique combined optima are
+$(\varepsilon,\varepsilon/2)$ and $(\varepsilon/2,\varepsilon)$.
+Coordinate exchange swaps the labels and gives
+$\Delta_\varepsilon=(\varepsilon/2,-\varepsilon/2)$: its invariant
+sum is zero, but $\|\Delta_\varepsilon\|_1=\varepsilon$.
+\end{proposition}
+\begin{proof}
+For the first single problem, $2x_1+x_2\ge2\varepsilon$ and
+$x\ge0$ force $x_1+x_2\ge\varepsilon$, with equality uniquely at
+$(\varepsilon,0)$; the second follows by exchange. From
+$(\varepsilon,0)$, writing $a=x_1-\varepsilon$ and $b=x_2\ge0$,
+the second constraint gives $a+2b\ge\varepsilon$. Therefore
+$|a|+b\ge\varepsilon/2$, with equality only at
+$a=0$, $b=\varepsilon/2$; that point satisfies both constraints.
+Exchange gives the other combined solution. The mismatch and norm
+follow directly.
+\end{proof}
+
+\begin{remark}[Invariant tie-breaks can fail to choose uniquely]
+On the primary-optimal segment $x_1+x_2=\varepsilon$ in the
+nonnegative quadrant, every coordinate-exchange-invariant linear
+weight has equal coefficients and is constant. A generic asymmetric
+linear tie-break chooses an endpoint; averaging it with its exchanged
+selector gives $(\varepsilon/2,\varepsilon/2)$, an equivariant
+primary optimum. Thus requiring the tie-break weight itself to be
+invariant can destroy uniqueness, while averaging selected optima
+preserves both the primary objective and equivariance. This does not
+make the averaged selector canonical in a general problem.
+\end{remark}
+
+\section{A symmetry-compatible choice and an obstruction}
+\begin{theorem}[Exchange-antisymmetric mismatch and an equivariant wall]
+\label{thm:symmetry-kink-wall}
+Let $V$ be a finite-dimensional real vector space and let $g:V\to V$
+be a linear involution. Suppose $d\in V$ obeys $gd=-d$. On a trivial
+fiber over the $(x,y)$ plane define the piecewise-affine kink and
+translation connection
+\[
+ v(x)=-\tfrac12d|x|,\qquad
+ A=v'(x)\,dy=-\tfrac12d\,\operatorname{sgn}(x)\,dy,
+ \quad dp=-A\qquad(x\ne0),
+\]
+with no reset at crossings. Let $r(x,y)=(-x,y)$ and let $g$ act on
+the fiber. Then the connection is equivariant in the explicit sense
+$r^*A=gA$ on both strata; its distributional wall curvature is
+$dA=-d\,\delta_0(dx)\wedge dy$ and obeys the same covariance.
+The kink $v$ itself satisfies the \emph{twisted} condition
+$v(-x)=-gv(x)$, not in general $v(-x)=gv(x)$.
+
+For the counterclockwise rectangle of
+Theorem~\ref{thm:kink-wall-bridge}, the transport displacement and
+centered kink difference obey exactly
+\[
+ \Delta p_\varepsilon=\varepsilon d,\qquad
+ v(\varepsilon)-2v(0)+v(-\varepsilon)=-\varepsilon d.
+\]
+Thus any selected sequential mismatch
+$\Delta_\varepsilon=\varepsilon d+o(\varepsilon)$ is matched by the
+wall transport to $o(\varepsilon)$, and exact linear mismatches are
+matched exactly. Every $g$-invariant linear readout $\ell$ is blind to
+this constructed transport at \emph{every point of every lifted path},
+since $\ell(d)=0$; this does not make the vector transport zero.
+\end{theorem}
+\begin{proof}
+Since $gd=-d$, the derivative satisfies $v'(-x)=gv'(x)$ and so
+$r^*A=A(-x)\,dy=gA(x)$. Also $v(-x)=v(x)=-gv(x)$.
+The derivative jump is $J=v'(0+)-v'(0-)=-d$, so distributionally
+$dA=-d\,\delta_0(dx)\wedge dy$. Reflection reverses the $dx$
+orientation and $gd=-d$, giving covariance of this wall measure. The exact
+piecewise-affine formula in Theorem~\ref{thm:kink-wall-bridge} gives
+the displayed transport and second difference. The approximation
+statement follows by subtraction. If $\ell g=\ell$, then
+$\ell(d)=\ell(gd)=-\ell(d)$, hence $\ell(d)=0$. As $A$ is everywhere
+a scalar multiple of $d$ away from the wall, integrating $dp=-A$
+leaves $\ell(p)$ constant along each piece; continuity and the
+no-reset rule preserve it across the wall.
+\end{proof}
+
+\begin{proposition}[Obstruction for an ordinarily equivariant flux kink]
+\label{prop:ordinary-equivariant-kink-obstruction}
+Let $g^2=I$ and let $v$ be continuous and piecewise $C^1$ with finite
+one-sided derivatives at zero. If it is \emph{ordinarily} equivariant
+under normal reflection, $v(-x)=gv(x)$, then its derivative jump
+$J=v'(0+)-v'(0-)$ is $g$-invariant. Consequently, in the
+piecewise-affine kink--wall construction of
+Theorem~\ref{thm:kink-wall-bridge}, a nonzero anti-invariant vector
+$d$ cannot satisfy $\Delta p_\varepsilon=\varepsilon d$ for all
+$\varepsilon>0$ while $v$ has this ordinary equivariance.
+\end{proposition}
+\begin{proof}
+Differentiating the equivariance identity on the two sides gives
+$g v'(0+)=-v'(0-)$ and $g v'(0-)=-v'(0+)$. Hence $gJ=J$.
+Exact wall transport is $-\varepsilon J$; matching $\varepsilon d$
+requires $J=-d$, which would be both invariant and anti-invariant.
+Over the reals this forces $J=d=0$. The twisted equivariance in
+Theorem~\ref{thm:symmetry-kink-wall} avoids this obstruction; it is
+extra modeling data, not a derivation from a physical flux symmetry.
+\end{proof}
+
+\begin{remark}[A complete symmetry-compatible toy chain]
+\label{rem:symmetry-wall-l1-example}
+For Proposition~\ref{prop:symmetric-l1-mismatch}, take $g$ to exchange
+the two coordinates and $d=(1/2,-1/2)$. The L1 mismatch is exactly
+$\varepsilon d$. The preceding theorem therefore supplies a
+reflection-equivariant wall connection with exactly the same vector
+transport and with kink difference $-\varepsilon d$; the invariant sum
+readout vanishes on all three. This is a complete constructed
+optimization--kink--transport connection with a symmetry test, not an
+identification of the archived M4a flux map or of a physical connection.
+\end{remark}
+
+\end{document}

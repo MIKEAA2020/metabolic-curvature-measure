@@ -1,0 +1,23 @@
+[
+  {
+    "path": "audit_package/v37_release/journal_manuscript_v37_audit_implemented.tex",
+    "sha256": "92cca910350c0de74225de676fdbe4d1d380bd74d269c674943d2b53cbcbae3f",
+    "expected": "92cca910350c0de74225de676fdbe4d1d380bd74d269c674943d2b53cbcbae3f",
+    "bytes": 191075,
+    "ok": true
+  },
+  {
+    "path": "audit_package/v37_release/journal_manuscript_v37_audit_implemented.pdf",
+    "sha256": "f77b0ad086e882bd3243301b1870322d459c28e3d28b3e45e99532a7a86ab1e8",
+    "expected": "f77b0ad086e882bd3243301b1870322d459c28e3d28b3e45e99532a7a86ab1e8",
+    "bytes": 1528790,
+    "ok": true
+  },
+  {
+    "path": "audit_package/v37_release/README.md",
+    "sha256": "a7ce77d2675041dd82a9e285c9d8f18f4c7a04a74d9c2e962f4de3c072312c7b",
+    "expected": "a7ce77d2675041dd82a9e285c9d8f18f4c7a04a74d9c2e962f4de3c072312c7b",
+    "bytes": 2140,
+    "ok": true
+  }
+]

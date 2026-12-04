@@ -1,0 +1,245 @@
+[
+  {
+    "path": "audit_package/ADJUDICATED_REVIEW_v35.md",
+    "expected_baseline_sha256": "5aea26bcd564b9d54c5da01d79f423795a4ecdc522a881f0a639db72dbae0dfd",
+    "expected_then_current_sha256": "34eaf4715d947f9f6b1f83bd0ad251eb3e1dcc4c96dad922bb33bf512fb63b43",
+    "distinct_blobs": 2,
+    "matches": [
+      {
+        "oid": "eb0b77350d6866623570e6a7f2c30c46082f6fb6",
+        "commit": "656129ec322664fd127d2f21a7182a62559cb705",
+        "path": "arena agent main workspace/audit_package/ADJUDICATED_REVIEW_v35.md",
+        "sha256": "34eaf4715d947f9f6b1f83bd0ad251eb3e1dcc4c96dad922bb33bf512fb63b43",
+        "size": 31024,
+        "match": "then_current"
+      },
+      {
+        "oid": "515d2bf9ebebbb16af04f42e0a05e4a750c78870",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/audit_package/ADJUDICATED_REVIEW_v35.md",
+        "sha256": "5aea26bcd564b9d54c5da01d79f423795a4ecdc522a881f0a639db72dbae0dfd",
+        "size": 30963,
+        "match": "baseline"
+      }
+    ],
+    "versions": [
+      {
+        "oid": "eb0b77350d6866623570e6a7f2c30c46082f6fb6",
+        "commit": "656129ec322664fd127d2f21a7182a62559cb705",
+        "path": "arena agent main workspace/audit_package/ADJUDICATED_REVIEW_v35.md",
+        "sha256": "34eaf4715d947f9f6b1f83bd0ad251eb3e1dcc4c96dad922bb33bf512fb63b43",
+        "size": 31024,
+        "match": "then_current"
+      },
+      {
+        "oid": "515d2bf9ebebbb16af04f42e0a05e4a750c78870",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/audit_package/ADJUDICATED_REVIEW_v35.md",
+        "sha256": "5aea26bcd564b9d54c5da01d79f423795a4ecdc522a881f0a639db72dbae0dfd",
+        "size": 30963,
+        "match": "baseline"
+      }
+    ]
+  },
+  {
+    "path": "audit_package/journal_manuscript_v25_dam_refs.tex",
+    "expected_baseline_sha256": "7a0e72511f77587ab6d8f287a260f8486b140850356eafbc6c28805edc8999a7",
+    "expected_then_current_sha256": "250f4e0a757067e09a36e107a30a9fa9e0572ba11197d46f77464646332768d9",
+    "distinct_blobs": 2,
+    "matches": [
+      {
+        "oid": "ae157886b0d2eb6a764a434230dfd01101a64fea",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/audit_package/journal_manuscript_v25_dam_refs.tex",
+        "sha256": "7a0e72511f77587ab6d8f287a260f8486b140850356eafbc6c28805edc8999a7",
+        "size": 7686,
+        "match": "baseline"
+      },
+      {
+        "oid": "912aa1f149557c8038af773945141eec0bb44666",
+        "commit": "40481ffad215574ad783aeb81f948bd02dc80bc1",
+        "path": "audit_package/v37_release/journal_manuscript_v25_dam_refs.tex",
+        "sha256": "250f4e0a757067e09a36e107a30a9fa9e0572ba11197d46f77464646332768d9",
+        "size": 8039,
+        "match": "then_current"
+      }
+    ],
+    "versions": [
+      {
+        "oid": "ae157886b0d2eb6a764a434230dfd01101a64fea",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/audit_package/journal_manuscript_v25_dam_refs.tex",
+        "sha256": "7a0e72511f77587ab6d8f287a260f8486b140850356eafbc6c28805edc8999a7",
+        "size": 7686,
+        "match": "baseline"
+      },
+      {
+        "oid": "912aa1f149557c8038af773945141eec0bb44666",
+        "commit": "40481ffad215574ad783aeb81f948bd02dc80bc1",
+        "path": "audit_package/v37_release/journal_manuscript_v25_dam_refs.tex",
+        "sha256": "250f4e0a757067e09a36e107a30a9fa9e0572ba11197d46f77464646332768d9",
+        "size": 8039,
+        "match": "then_current"
+      }
+    ]
+  },
+  {
+    "path": "audit_package/journal_manuscript_v36_adjudicated.tex",
+    "expected_baseline_sha256": "5b031dce2af85774f73c109069da769a418137b60d71affda00d9eb7655a8ff7",
+    "expected_then_current_sha256": "d62ebba3ed84b4d633653b0b5ee08a04173dbc0d39a049e0216e444b6adba416",
+    "distinct_blobs": 2,
+    "matches": [
+      {
+        "oid": "8a173e3a7e0869a28294afc80bafb4c4bf3b6b21",
+        "commit": "656129ec322664fd127d2f21a7182a62559cb705",
+        "path": "arena agent main workspace/audit_package/journal_manuscript_v36_adjudicated.tex",
+        "sha256": "d62ebba3ed84b4d633653b0b5ee08a04173dbc0d39a049e0216e444b6adba416",
+        "size": 187811,
+        "match": "then_current"
+      },
+      {
+        "oid": "c3a362d78e8332e510fbd7fdcfe15350f01ab1c1",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/audit_package/journal_manuscript_v36_adjudicated.tex",
+        "sha256": "5b031dce2af85774f73c109069da769a418137b60d71affda00d9eb7655a8ff7",
+        "size": 187870,
+        "match": "baseline"
+      }
+    ],
+    "versions": [
+      {
+        "oid": "8a173e3a7e0869a28294afc80bafb4c4bf3b6b21",
+        "commit": "656129ec322664fd127d2f21a7182a62559cb705",
+        "path": "arena agent main workspace/audit_package/journal_manuscript_v36_adjudicated.tex",
+        "sha256": "d62ebba3ed84b4d633653b0b5ee08a04173dbc0d39a049e0216e444b6adba416",
+        "size": 187811,
+        "match": "then_current"
+      },
+      {
+        "oid": "c3a362d78e8332e510fbd7fdcfe15350f01ab1c1",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/audit_package/journal_manuscript_v36_adjudicated.tex",
+        "sha256": "5b031dce2af85774f73c109069da769a418137b60d71affda00d9eb7655a8ff7",
+        "size": 187870,
+        "match": "baseline"
+      }
+    ]
+  },
+  {
+    "path": "audit_package/reaction_D2_event_ledger_8x_README.md",
+    "expected_baseline_sha256": "014a761ac2b86e55c4b837f086758439371e5f9ad5d5fa9388983dd535a37d12",
+    "expected_then_current_sha256": "4872922cd09ac71ad5ea70b6fbe7c0ce6fa15f0ab40edaa27a4dd2fd16b2d72b",
+    "distinct_blobs": 2,
+    "matches": [
+      {
+        "oid": "4c759000b19b2bf139a6a6d7f812bb438fa6b4fb",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/audit_package/reaction_D2_event_ledger_8x_README.md",
+        "sha256": "014a761ac2b86e55c4b837f086758439371e5f9ad5d5fa9388983dd535a37d12",
+        "size": 2297,
+        "match": "baseline"
+      },
+      {
+        "oid": "f86c99b41fa9cd994f36f4264bb31722efe4d9ae",
+        "commit": "da61f42b94cd3a3395261164e8cfe18b1329e388",
+        "path": "audit_package/v37_release/reaction_D2_event_ledger_8x_README.md",
+        "sha256": "4872922cd09ac71ad5ea70b6fbe7c0ce6fa15f0ab40edaa27a4dd2fd16b2d72b",
+        "size": 2262,
+        "match": "then_current"
+      }
+    ],
+    "versions": [
+      {
+        "oid": "4c759000b19b2bf139a6a6d7f812bb438fa6b4fb",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/audit_package/reaction_D2_event_ledger_8x_README.md",
+        "sha256": "014a761ac2b86e55c4b837f086758439371e5f9ad5d5fa9388983dd535a37d12",
+        "size": 2297,
+        "match": "baseline"
+      },
+      {
+        "oid": "f86c99b41fa9cd994f36f4264bb31722efe4d9ae",
+        "commit": "da61f42b94cd3a3395261164e8cfe18b1329e388",
+        "path": "audit_package/v37_release/reaction_D2_event_ledger_8x_README.md",
+        "sha256": "4872922cd09ac71ad5ea70b6fbe7c0ce6fa15f0ab40edaa27a4dd2fd16b2d72b",
+        "size": 2262,
+        "match": "then_current"
+      }
+    ]
+  },
+  {
+    "path": "repo_stream_browser.py",
+    "expected_baseline_sha256": "cdc4c6e696ae8e8b57a33534bfdb414ed785059fa027128371041f44be2dcfb1",
+    "expected_then_current_sha256": "0f99a4f4b3c041e159ce913141d67c3d4010faa64b0fc984096619112ef97dd7",
+    "distinct_blobs": 3,
+    "matches": [
+      {
+        "oid": "eb74ffc990fc310fa1d87d0d3f12d669d0be8a2c",
+        "commit": "de9c7a1bd5678e357ce97021bb8946359c198bec",
+        "path": "arena agent main workspace/repo_stream_browser.py",
+        "sha256": "0f99a4f4b3c041e159ce913141d67c3d4010faa64b0fc984096619112ef97dd7",
+        "size": 5273,
+        "match": "then_current"
+      },
+      {
+        "oid": "e3559008c2fb15fdbe78e4679b963f9e0e5f2bed",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/repo_stream_browser.py",
+        "sha256": "cdc4c6e696ae8e8b57a33534bfdb414ed785059fa027128371041f44be2dcfb1",
+        "size": 4685,
+        "match": "baseline"
+      }
+    ],
+    "versions": [
+      {
+        "oid": "eb74ffc990fc310fa1d87d0d3f12d669d0be8a2c",
+        "commit": "de9c7a1bd5678e357ce97021bb8946359c198bec",
+        "path": "arena agent main workspace/repo_stream_browser.py",
+        "sha256": "0f99a4f4b3c041e159ce913141d67c3d4010faa64b0fc984096619112ef97dd7",
+        "size": 5273,
+        "match": "then_current"
+      },
+      {
+        "oid": "95d2d58abde38d489106693699b11b195eda0cf6",
+        "commit": "79655d79651ccb74ed3e947bfea84df7fdcc49bb",
+        "path": "arena agent main workspace/repo_stream_browser.py",
+        "sha256": "d884b403b4587771284ecb851284e47ebfe48a21f5019738ba1120c5c56ab528",
+        "size": 5163
+      },
+      {
+        "oid": "e3559008c2fb15fdbe78e4679b963f9e0e5f2bed",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/repo_stream_browser.py",
+        "sha256": "cdc4c6e696ae8e8b57a33534bfdb414ed785059fa027128371041f44be2dcfb1",
+        "size": 4685,
+        "match": "baseline"
+      }
+    ]
+  },
+  {
+    "path": "v6_glc_o2_lshaped_glpk_crosscheck_v26.json",
+    "expected_baseline_sha256": "9d7247c24a5bd6c7e4e0dc4e369b3fa8f1ae962a18c1179289187371d51f7e60",
+    "expected_then_current_sha256": "41cd2db0bd0c18e528f1c7691851a3cf092e305c79bc00b4a42e4eef50c3d5dc",
+    "distinct_blobs": 1,
+    "matches": [
+      {
+        "oid": "bf45e74b21325a9e2395874673006ec85efd3f98",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/v6_glc_o2_lshaped_glpk_crosscheck_v26.json",
+        "sha256": "9d7247c24a5bd6c7e4e0dc4e369b3fa8f1ae962a18c1179289187371d51f7e60",
+        "size": 831143,
+        "match": "baseline"
+      }
+    ],
+    "versions": [
+      {
+        "oid": "bf45e74b21325a9e2395874673006ec85efd3f98",
+        "commit": "2677800c1cde51068ddafda7f451a57f5936fb28",
+        "path": "arena agent main workspace/v6_glc_o2_lshaped_glpk_crosscheck_v26.json",
+        "sha256": "9d7247c24a5bd6c7e4e0dc4e369b3fa8f1ae962a18c1179289187371d51f7e60",
+        "size": 831143,
+        "match": "baseline"
+      }
+    ]
+  }
+]
