@@ -1,0 +1,161 @@
+% Integrated v23: conditional architecture and proved interfaces.
+\subsection{Maintained transport and observable comparison}
+\label{sec:maintained-transport-bridge}
+The constructions above can be related without identifying a policy,
+a biochemical state, an optic and a quantum channel as the same object.
+On a regular stratum, let $\pi:E\to B$ be a smooth bundle with a
+selected connection, and let $T_\gamma$ denote its locally defined
+transport. A maintained locus $M\subseteq E$ is separately specified;
+it may encode an admissibility or maintenance certificate. A readout
+$r:E\to Y$ and a margin $h:Y\to\mathbb R$ give the scalar
+$f=h\circ r$. The intervention--response chain is
+\[
+ e\in E_b\xrightarrow{\ T_\gamma\ }T_\gamma e
+ \xrightarrow{\ r\ }r(T_\gamma e)
+ \xrightarrow{\ h\ }h(r(T_\gamma e)).
+\]
+This is local mathematical data, not an assertion that all fibers in
+this paper form one global bundle or that the archived metabolic
+models have supplied the readout $r$. Discrete RAF supports, channels
+and optic interfaces can instead be compared by the explicit maps
+appropriate to their own categories.
+
+\begin{proposition}[Maintenance restriction and readout response]
+\label{prop:maintained-readout-v23}
+Let $M$ be an embedded submanifold of $E$ such that
+$\pi|_M:M\to B$ is a submersion and every horizontal lift at a point
+of $M$ is tangent to $M$. Then these lifts define a connection on
+$M\to B$; its local transport preserves $M$, and its vertical
+curvature action is tangent to $M$. Suppose also that $f=h\circ r$ is
+$C^1$ and a family of based loops with signed area $a_\epsilon>0$
+satisfies, in a common fiber chart and a declared curvature convention,
+\[
+ T_{\gamma_\epsilon}(e)=e+a_\epsilon F_e(u,v)+o(a_\epsilon).
+\]
+Then
+\begin{equation}\label{eq:readout-loop-v23}
+ f(T_{\gamma_\epsilon}e)-f(e)
+ =a_\epsilon Df_e\!\left(F_e(u,v)\right)+o(a_\epsilon).
+\end{equation}
+The same statement holds without $M$ for any point where the loop
+expansion is valid. If $f(e)>0$, division by $f(e)$ gives its signed
+fractional response. Reversing the loop reverses the displayed leading
+curvature term; experimental estimation additionally requires control
+of orientation-odd nuisance and imperfect base closure.
+\end{proposition}
+\begin{proof}
+The horizontal distribution is tangent to $M$ and projects
+isomorphically to $TB$, so it splits $TM$ into horizontal and vertical
+parts for $\pi|_M$. Local uniqueness of the horizontal ODE preserves
+$M$. Brackets of vector fields tangent to a submanifold are tangent;
+the vertical curvature action is the bracket after subtracting the
+horizontal lift of the base bracket, so it is tangent to $M$. The
+readout formula follows by the first-order Taylor expansion of $f$
+in the fiber chart. For the reversed geometric loop the inverse
+transport has the opposite leading displacement. This last statement
+is about the specified geometric transport, not arbitrary physical
+noise or reset dynamics.
+\end{proof}
+
+\begin{proposition}[Exact and approximate transfer of loop responses]
+\label{prop:response-comparison-v23}
+Let two locally defined transports $T^A_\gamma,T^B_{\bar\gamma}$
+act on metric state spaces, let $\eta$ map the relevant $A$ states to
+$B$ states, and write $f_A=h_A\circ r_A$, $f_B=h_B\circ r_B$. Suppose
+$f_B$ is $L$-Lipschitz on the compared states and, at $e$ and
+$T^A_\gamma e$,
+\[
+ |f_A(z)-f_B(\eta z)|\le\delta_h,\qquad
+ d_B(\eta T^A_\gamma e,T^B_{\bar\gamma}\eta e)\le\delta_T.
+\]
+Then their endpoint responses differ by at most
+\begin{equation}\label{eq:response-defect-v23}
+ 2\delta_h+L\delta_T.
+\end{equation}
+In particular, exact transport and readout compatibility transfer the
+response exactly. For loops of area $a_\epsilon$, the normalized
+leading coefficients transfer when the bound in
+\eqref{eq:response-defect-v23} is $o(a_\epsilon)$ and the individual
+limits exist. If maps $P:X\to X$ and $\Phi:Y\to Y$ satisfy
+$\eta P=\Phi\eta$, then $\eta$ maps $P$-fixed points to
+$\Phi$-fixed points. More generally, if $Px=x$,
+$d(\eta Px,\Phi\eta x)\le\varepsilon$, and $\Phi$ is a contraction
+with constant $L_\Phi<1$ and fixed point $y_*$, then
+$d(\eta x,y_*)\le\varepsilon/(1-L_\Phi)$.
+\end{proposition}
+\begin{proof}
+Insert $f_B(\eta T^A_\gamma e)$ between the two final readouts and
+$f_B(\eta e)$ between the two initial readouts. The triangle inequality
+and the Lipschitz bound give the estimate. Dividing by the loop area
+proves the limiting statement. The exact fixed-point statement follows
+by substitution. In the approximate case,
+$d(\eta x,\Phi\eta x)\le\varepsilon$, and the triangle inequality and
+contraction give
+$d(\eta x,y_*)\le\varepsilon+L_\Phi d(\eta x,y_*)$.
+\end{proof}
+The inequalities specify what an actual comparison must establish;
+choosing $\eta$ or naming a coherence defect does not establish that a
+biological or seven-optic comparison exists. Existing exact comparison
+maps include the dephased classical--quantum interface
+(Theorem~\ref{thm:raf-classical-quantum-functor}) and the selected
+canonical optic-section action
+(Theorem~\ref{thm:canonical-optic-section-action}), each in its stated
+category. Their restrictions and obstructions are part of the results.
+
+\begin{proposition}[Fisher boundary response on a simplex]
+\label{prop:fisher-boundary-v23}
+On the open probability simplex with Fisher metric
+$g_p(v,v)=\sum_i v_i^2/p_i$, put
+$d_i(p)=2\arcsin\sqrt{p_i}$ and $d_\partial=\min_i d_i$. The latter
+is the Fisher distance to the simplex boundary. On a region where $i$
+is the unique nearest face, for a tangent curvature action $F$,
+\begin{equation}\label{eq:fisher-boundary-v23}
+ \frac{|D d_\partial(F)|}{d_\partial}
+ =\frac{|F_i|}{2\sqrt{p_i(1-p_i)}\,\arcsin\sqrt{p_i}}.
+\end{equation}
+As $p_i\downarrow0$, its denominator is $2p_i(1+O(p_i))$.
+Thus its behavior depends on $F_i$: a nonzero limiting component gives
+$1/p_i$ divergence, while $F_i=O(p_i)$ gives a bounded relative
+response. For a fixed orientation replace the numerator by the
+appropriate positive part; it can vanish despite nonzero $F_i$.
+At a tie of nearest faces the one-sided directional derivative is the
+minimum of the directional derivatives of the tied $d_i$; the ordinary
+gradient need not exist.
+\end{proposition}
+\begin{proof}
+The map $p\mapsto 2(\sqrt{p_i})$ is an isometry onto the positive
+orthant of the sphere of radius two. The spherical distance to the
+closed face $q_i=0$ is $2\arcsin\sqrt{p_i}$, attained by projecting
+to that great subsphere; minimizing over faces gives $d_\partial$.
+Differentiation yields $Dd_i(F)=F_i/\sqrt{p_i(1-p_i)}$ and hence
+\eqref{eq:fisher-boundary-v23}. The asymptotic follows from the Taylor
+series of $\arcsin$. For the finite minimum, the active functions
+control the one-sided directional derivative; ties need not have a
+common gradient.
+\end{proof}
+
+\begin{example}[A nonzero observable in the Fisher-minimal lift]
+\label{ex:fisher-readout-v23}
+In Remark~\ref{rem:fisher-invisible-curvature}, at $\theta_2=0$ the
+same Fisher-minimal constrained lift has
+\[
+ [H_1,H_2]=\frac{y(1-x-y)}{x(1-x)^2}\,\partial_y.
+\]
+Take the declared readout $r(x,y)=y$ and margin $h(r)=r$ on the
+interior. At $x=1/4$, $y=1/10$ the bracket readout is $104/225$;
+with the orientation convention of
+Proposition~\ref{prop:maintained-readout-v23}, a sufficiently small
+based loop therefore has $\Delta h=(104/225)a+o(a)$. The active
+constraint remains fixed, but this transverse margin is not a function
+of it. Thus constraint-margin blindness and a nonzero readout response
+coexist in one actual selected construction. The readout here is a
+policy-coordinate observable, not a measured growth rate.
+
+Along the same family with $x=1/4$, $y\downarrow0$, the $y$ face is
+uniquely nearest and $F_y=16y(3-4y)/9$. Formula
+\eqref{eq:fisher-boundary-v23} tends to $8/3$; the absolute pairing
+$Dd_\partial(F)$ tends to zero like $(16/3)\sqrt y$. This explicitly
+shows why boundary proximity alone does not force a divergent relative
+response. The limits refer to a family of interior points; no uniform
+small-loop estimate at the boundary is asserted.
+\end{example}
