@@ -1,0 +1,7 @@
+side 0.04 signed dy/area 0.4359840527997337 target 0.4622222222222222 constraint -2.7777410921432933e-17
+side 0.02 signed dy/area 0.4480267693722506 target 0.4622222222222222 constraint 8.326672684688674e-17
+side 0.01 signed dy/area 0.4548308694217462 target 0.4622222222222222 constraint 0.0
+side 0.005 signed dy/area 0.4584496908277558 target 0.4622222222222222 constraint -2.7755575615628914e-17
+comparison bound sharp: 0.6
+comparison bound sharp: 1.1
+PASS: exact lift bracket, nonzero readout, numerical loop, constraint, response transfer

@@ -1,0 +1,111 @@
+\begin{remark}[A controlled closed-loop comparison on the pinned metabolic model]
+\label{rem:metabolic-loop-v25}
+A new model-level test connects the projection obstruction above to an
+explicit biomass-flux readout. Use the pinned iML1515 stoichiometric
+matrix, bounds and archived wild-type reference $v_{\rm WT}$, with
+$2719$ reactions, $1919$ metabolites and reference biomass flux
+$\mu_{\rm WT}=0.87699721$. Two selected pairs are sdhD--nuoG
+(\texttt{b0722,b2283}) and zwf--gnd
+(\texttt{b1852,b2029}); they were selected from the existing M4a
+analysis, not from an independent validation set. For each pair,
+Boolean GPR evaluation with both genes absent gives the same disabled
+reaction set as the union of the singles; this equality is specific
+to these two pairs and does not remove the general joint-GPR issue
+above. The intermediate bounds follow the stated M4a
+wild-type-relative scaling at depth $\varepsilon$; they are a chosen
+mathematical interpolation, not a validated partial-gene-dose model.
+
+From $v_{\rm WT}$, sequentially impose the first single-gene bounds,
+the joint bounds, the second single-gene bounds, and finally the
+original bounds. The reverse ordering interchanges the genes. At each
+stage select the feasible steady flux minimizing distance to the
+preceding state, using either the deposited-style L1 objective or the
+strictly convex unweighted squared-L2 objective. In exact arithmetic,
+relaxing a constraint fixes an already feasible reference, so the
+release steps are identities. The control settings return to their
+initial values, but these generally noninvertible adjustment maps need
+not return the flux to its initial value. In contrast, a memoryless
+selector with the fixed reference $v_{\rm WT}$ returns to that
+reference at the restored bounds; this is also the general result of
+Proposition~\ref{prop:memoryless-selector-v24}.
+
+At $\varepsilon=0.125$, the computed forward-minus-reverse biomass
+fluxes and L1 distances between final flux vectors are:
+\[
+\begin{array}{llrr}
+\toprule
+\text{pair} & \text{selection} & \Delta\mu & \|v_F-v_R\|_1\\
+\midrule
+\text{sdhD--nuoG} & L^1 & -0.01013 & 12.6498\\
+\text{sdhD--nuoG} & L^2 & -0.01141 & 10.9723\\
+\text{zwf--gnd}  & L^1 & -0.00154 &  2.1055\\
+\text{zwf--gnd}  & L^2 & -0.00497 &  2.0844\\
+\bottomrule
+\end{array}
+\]
+The L1 numbers use the solver-selected flux on any nonunique optimal
+face; the L2 rule is a different, strictly convex selection, not a
+rerun of the archived L1 method. At depths $0.03125$, $0.0625$ and
+$0.125$, all four signed differences have the same sign in these
+runs, while their magnitudes depend on the selector and pair. For
+the first pair the three-point log--log slope of the absolute L1
+biomass difference is approximately $0.994$; this is a finite-grid
+description, not an asymptotic exponent or a smooth-curvature law.
+
+For a declared \emph{model} margin $h(v)=\mu(v)-\mu_{\rm WT}/2$,
+the minimum across the five discrete states in either ordering is
+positive in all twelve runs (the smallest is approximately $0.287$).
+The threshold is illustrative, not biologically calibrated. These
+are steady-state optimizer outputs at discrete stages, not a measured
+continuous trajectory; positivity at those stages does not establish
+pathwise safety or a viability kernel.
+
+The L1 solves have maximum mass-balance residual below
+$10^{-12}$ in these runs. Pinning the numerically obtained joint-stage
+L1 optimum and optimizing biomass over its face gives the same biomass
+to the recorded solver tolerance for the two depths $0.125$ and
+$0.03125$, conditional on each selected first-stage reference. At
+$0.125$, five additional directional probes of each first-stage
+optimal face change the final biomass slightly: approximately
+$0.80308$--$0.80321$ forward and $0.81331$--$0.81332$ reverse for
+sdhD--nuoG. These are sampled numerical alternatives, not certified
+ranges over all possible first-stage selections.
+
+The L2 solver results have maximum reported bound violation about
+$1.6\cdot10^{-6}$ and mass residual about $5.5\cdot10^{-8}$; re-solving
+the theoretically identity release steps yields L1 numerical changes
+up to $0.0049$. Even the fixed-reference L2 restoration solve changes
+biomass by approximately $-0.00027$ at the default settings, although
+the exact projection must fix the feasible reference. Tightening the
+solver for sdhD--nuoG gives $\Delta\mu\simeq-0.01133$ at depth
+$0.125$, but some release solves terminate as inaccurate. The L2
+values are therefore sensitivity evidence at the stated solver
+accuracy, not exact optima or precision certificates.
+
+This comparison supplies an explicit stateful optimization model and
+biomass readout alongside a memoryless baseline. It does \emph{not}
+show that the noninvertible, active-set-switching loop has the smooth
+area-order curvature of Proposition~\ref{prop:maintained-readout-v23},
+or establish temporal biochemical dynamics, causal gene effects or
+external biological validation. The selected mathematical kinetic
+realization of Section~\ref{sec:kinetic-transport-realization} is a
+separate model, not a fitted realization of these iML1515
+adjustments. Scripts, inputs, solver diagnostics and finite-grid
+outputs are in the accompanying \texttt{metabolic\_loop} directory.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{metabolic_closed_loop_v25.png}
+\caption{Model-based closed-control-loop comparison on the pinned
+ iML1515 network, not biological measurements. Left: signed biomass
+ difference between two sequential adjustment orders. Right: smallest
+ selected biomass margin at the discrete optimizer states in either
+ order, relative to the declared half-reference threshold. L1 and L2
+ are different selection rules; the L2 results have the numerical
+ qualifications in Remark~\ref{rem:metabolic-loop-v25}. Lines join three
+ computed depths and do not establish an asymptotic scaling law or
+ safety between stages.}
+\label{fig:metabolic-loop-v25}
+\end{figure}
+
