@@ -1,0 +1,7 @@
+bracket theta2=0 Matrix([[0], [-y*(x + y - 1)/(x*(x - 1)**2)]])
+unique-nearest y-face bracket 16*y*(3 - 4*y)/9 limit boundary sensitivity 8/3
+p_min 0.01 sensitivity 2.639946333998414
+p_min 0.0001 sensitivity 2.6663999946663366
+p_min 1e-06 sensitivity 2.6666639999994666
+p_min 1e-08 sensitivity 2.6666666399999994
+For p1=1/4, theta2=0, p2→0, oriented worst sign: sensitivity tends to 8/3, not 1/p2. Fixed x is a selected local family; no biological claim.
