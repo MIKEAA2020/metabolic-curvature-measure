@@ -1,0 +1,41 @@
+Now I'll build the synthesis: one diagram, one ledger, one argument that reconciles the two audits.
+## The picture that emerges
+
+Read at three altitudes, the manuscript stops being a confused framework and becomes **one architecture with twelve arrows** — of which one is carried by a theorem, one is a definition, four are partial, two are assumed, one is blocked by the manuscript's own result, and three are absent.
+
+The second audit supplies the container: a stratified fibration of maintained realizations over interventions, with a realization map `r: E → Y`, margins evaluated on `Y`, a five-level maintenance ladder, a protocol category, and comparison maps instead of identifications. My audit supplies the measurement: 57% of statements carry their own disclaimer, 43% of labels are never used again, and the central quantity is zero for the natural margin and arbitrary for every other.
+
+The two do not conflict; they describe different objects. **The architecture is a container; the no-go theorems are statements about which arrows the container can hold.** A container with no measurable arrow is a taxonomy. A list of obstructions with no container is a demolition report. The paper needs both, in that order.
+
+## The one arrow that must be built
+
+The second audit's observable, `χ_α = −d(h_α∘r)(F)/h_α`, is better than the manuscript's — signed, orientation-sensitive, physical — but it inherits both defects: it still divides by the margin, so it still rescales under `h ↦ h^s`; and if `h∘r` factors through the active constraints, it is still zero. Adding `r` supplies meaning, not scale.
+
+The resolution is to stop asking one quantity to be both a physical response and a geometric invariant:
+
+> `Δh = a · h′(d_∂) · d_∂ · κ_∂ + o(a)`
+
+with `d_∂(p) = min_i 2 arcsin√p_i` and `κ_∂ = [d(d_∂)(F)]₊/d_∂`. The response factors into a geometric invariant, a margin gradient, and the boundary distance. Absolute response stays finite; **relative fragility diverges as `1/p_min`** — which is the correction to my own earlier claim, and the reason the law is testable.
+
+## The reconciliation, in one table
+
+| | |
+|---|---|
+| **1 carried** | Fisher-minimal transport (L1993) |
+| **1 definition** | curvature of the selected connection (L522) |
+| **4 partial** | RAF → maintenance; optic composition; classical → quantum; local → global |
+| **2 assumed** | the global bundle; the symmetry action |
+| **1 blocked** | curvature → margin, by L2063 itself |
+| **3 absent** | margin → viability; realization `r`; feedback → fixed point |
+
+The ten obstructions then stop being apologies and become the specification: each one says *this arrow is unavailable in general; here is the largest subcategory on which it exists*. That is the strongest claim the text actually proves.
+
+Two further findings worth flagging. First, **four comparison arrows are already proved** and buried inside theorems titled for their negative half — L6980 constructs the dephased classical–quantum functor before proving it cannot extend; L6563, L6123, L6677 are the others. Second, the master theorem as proposed **cannot be proved as stated**: its item 3 is vacuous under constraint margins, item 8 is false exactly (L6980), and item 10 holds only to `O(ε²)`. The corrected version has five clauses provable now, two that need the boundary margin, and three that must be demoted.
+
+## The fork
+
+Everything reduces to one question: **does any realization supply a margin transverse to its active constraints?**
+
+If yes, the architecture has an observable, and the paper is forty pages with one measured arrow. If no, `κ_∂` is still canonical but nothing can be measured, and the paper is the obstructions paper with the architecture as prologue — which is the stronger paper, because it would contain a theorem explaining why the geometric program cannot be measured.
+
+The 9-page synthesis, the diagram (also standalone as PNG), and the print PDF are above. I checked the second audit's structural claims against the source — policy fiber `SO(3)` at L4634, no realization map anywhere, RAF fixed point at L6497, optic colimit gaps at L6174/L6209, dephased functor at L6980 — and all of them hold. Its only technical gap is the one this document repairs.

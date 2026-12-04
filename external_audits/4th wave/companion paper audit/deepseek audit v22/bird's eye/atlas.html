@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One architecture, one measurable arrow — a bird's-eye view</title>
+<style>
+  :root{
+    --ink:#1a1a18; --ink-2:#3d3d38; --ink-3:#6b6b62; --rule:#dcd8cf;
+    --paper:#fbfaf7; --card:#ffffff; --accent:#8a3324; --accent-2:#1f4e5f;
+    --warn:#a8620a; --ok:#2f6b46; --tint:#f3f0e9;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    font-size:17px;line-height:1.62;font-kerning:normal}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 28px 120px}
+  header.mast{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-3);margin:0 0 14px}
+  h1{font-size:35px;line-height:1.14;margin:0 0 14px;font-weight:600;letter-spacing:-.012em}
+  .sub{font-size:18px;color:var(--ink-2);margin:0;max-width:64ch}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:20px;
+    display:flex;gap:20px;flex-wrap:wrap}
+  h2{font-size:23px;margin:54px 0 6px;font-weight:600;letter-spacing:-.005em;
+    padding-top:8px;border-top:1px solid var(--rule)}
+  h2 .num{font-family:var(--mono);font-size:12.5px;color:var(--accent);
+    display:block;margin-bottom:8px;letter-spacing:.1em}
+  h3{font-size:17.5px;margin:30px 0 6px;font-weight:600}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin:0 0 7px}
+  code,.m{font-family:var(--mono);font-size:.88em}
+  .m{font-style:italic;font-family:inherit;font-size:1.03em}
+  .lede{font-size:18.5px;color:var(--ink-2)}
+  .lede strong{color:var(--ink)}
+  blockquote{margin:22px 0;padding:14px 20px;border-left:3px solid var(--accent);
+    background:var(--tint);font-size:16px;color:var(--ink-2)}
+  blockquote p:last-child{margin-bottom:0}
+  blockquote cite{display:block;font-family:var(--mono);font-size:11.5px;font-style:normal;
+    color:var(--ink-3);margin-top:8px}
+  figure{margin:22px 0 26px}
+  figure img{width:100%;display:block;border:1px solid var(--rule);background:#fbfaf7}
+  figcaption{font-size:13px;color:var(--ink-3);margin-top:10px;line-height:1.5}
+  table{width:100%;border-collapse:collapse;margin:20px 0 26px;font-size:14px;
+    background:var(--card);box-shadow:0 1px 0 var(--rule)}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:10px 11px;
+    border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+  td{padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+  tr:last-child td{border-bottom:none}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:12.5px}
+  td.lc{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+  .ln{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);background:#eef2f4;
+    padding:1px 5px;border-radius:2px;white-space:nowrap}
+  .chip{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;
+    text-transform:uppercase;padding:2px 7px;border-radius:9px;white-space:nowrap}
+  .c-proved{background:#e0efe5;color:#245e3c}
+  .c-def{background:#e3edf0;color:#1f4e5f}
+  .c-partial{background:#faead3;color:#8a5009}
+  .c-blocked{background:#f7e2df;color:#8a3324}
+  .c-absent{background:#f0ece3;color:#5c564a;border:1px solid #cfc8b8}
+  .c-assumed{background:#eceae4;color:#6b6558}
+  .box{background:var(--card);border:1px solid var(--rule);padding:20px 22px;margin:24px 0;
+    border-left:3px solid var(--accent)}
+  .box.up{border-left-color:var(--accent-2)}
+  .box .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:8px}
+  .box.up .tag{color:var(--accent-2)}
+  .box h3{margin-top:0}
+  .eq{background:var(--card);border:1px solid var(--rule);padding:16px 18px;margin:18px 0;
+    text-align:center;font-size:16.5px;overflow-x:auto}
+  .eq .lbl{display:block;font-family:var(--mono);font-size:10px;color:var(--ink-3);
+    letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+  .note{font-size:14px;color:var(--ink-3);font-style:italic}
+  .tn{padding-left:20px;text-indent:-20px;margin:0 0 9px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .kbd{font-family:var(--mono);font-size:12.5px;background:var(--tint);padding:1px 5px;
+    border:1px solid var(--rule);border-radius:2px}
+  .foot{margin-top:60px;padding-top:20px;border-top:2px solid var(--ink);
+    font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.85}
+  hr{border:none;border-top:1px solid var(--rule);margin:40px 0}
+  table.keep{break-inside:avoid}
+  table.tight td{padding:7px 11px}
+  .pull{font-size:21px;line-height:1.45;color:var(--ink);margin:30px 0;padding-left:18px;
+    border-left:3px solid var(--accent);font-style:italic}
+  @media(max-width:680px){.wrap{padding:34px 18px 80px}h1{font-size:27px}.grid2{grid-template-columns:1fr}}
+  @page{size:A4;margin:16mm 15mm}
+  @page{@bottom-center{content:counter(page) " / " counter(pages);
+    font-family:"DejaVu Sans Mono",monospace;font-size:8pt;color:#8a8a80}}
+  @media print{
+    body{background:#fff;font-size:9.8pt;line-height:1.45}
+    figure img{width:94%;margin:0 auto}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    h1{font-size:23pt}h2{font-size:15pt;margin-top:20pt}h3{font-size:12pt}
+    table{box-shadow:none;font-size:8.6pt}tr{break-inside:avoid}thead{display:table-header-group}
+    h2,h3{break-after:avoid}figure{break-inside:avoid}.box{break-inside:avoid}
+    .eq{break-inside:avoid}.pull{break-inside:avoid}.foot{break-inside:avoid;margin-top:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="kicker">Synthesis · bird's-eye view</p>
+  <h1>One architecture, one measurable arrow</h1>
+  <p class="sub">The manuscript read at three altitudes — its own 130 pages, the line-level audit, and the second architectural audit — resolved into a single picture.</p>
+  <div class="meta">
+    <span>130 pages</span><span>297 statements</span><span>12 arrows</span>
+    <span>1 carried</span><span>4 partial</span><span>3 absent</span>
+  </div>
+</header>
+
+<p class="lede">The manuscript is <strong>a five-layer architecture with twelve arrows</strong>: one carried, four partial, one blocked by its own result, three absent; the rest definitional or assumed. The second audit proposes the architecture it should have had; the first measures what the text actually carries. Together they divide the cure: <strong>keep the architecture, build the missing invariant, let the no-go theorems be the walls.</strong></p>
+
+<figure>
+  <img src="assets/architecture.png" alt="Layered diagram: stratified intervention base, configuration fibers, transport and resets, realization layer, margins, attachments, and the spine of the theory">
+  <figcaption><strong>The architecture in one frame.</strong> Solid arrows are carried by a theorem; dashed red are absent or blocked. The three <span class="m">r?</span> arrows are the second audit's central observation: the realization map is used throughout the prose and defined nowhere. The bottom strip is the only chain that yields a number.</figcaption>
+</figure>
+
+<h2 id="s1"><span class="num">§1</span>The picture</h2>
+
+
+
+<p>Read the diagram from the top down, and the manuscript's contents fall into place without remainder:</p>
+
+<ol>
+  <li><strong>The base is interventions, stratified.</strong> Not "parameters" — protocols, knockouts, medium changes, measurement schedules. The strata are where the active set is constant. A wall is a stratum boundary; a reset is an arrow that crosses one and is not invertible.</li>
+  <li><strong>The fibers are configurations.</strong> Policies on a simplex, flux states, RAF supports, density matrices. Each fiber contains an admissible region, and inside it a maintained region. The manuscript has the first two; the third is asserted by name.</li>
+  <li><strong>Transport is selected, not given.</strong> The Fisher-minimal lift picks one horizontal distribution among many. That selection is the source of both the theory's content and its ambiguity.</li>
+  <li><strong>The realization map is missing.</strong> Nothing in 130 pages takes an internal configuration to the physical state on which a margin is evaluated. Without it, "policy curvature" and "growth rate" remain adjacent vocabularies.</li>
+  <li><strong>Margins are evaluated on <span class="m">Y</span>, not on <span class="m">E</span>.</strong> So the observable is always a composite, <span class="m">h∘r</span>. Every statement about "the curvature of viability" is a statement about this composite, and inherits whatever is missing from <span class="m">r</span>.</li>
+  <li><strong>The attachments enter at different layers.</strong> RAF at the fiber, optics between modules, fixed points at feedback, symmetry over the whole, the quantum tier as a parallel realization. None of them is the theory; each is a module bolted to a specific floor.</li>
+</ol>
+
+<p>The bottom strip is the point of the whole exercise. <strong>Loop → transport → curvature → invariant → response → relative fragility</strong> is the only path in the architecture that ends in a measured number. Everything else is structure that either supports this path or decorates it.</p>
+
+<h2 id="s2"><span class="num">§2</span>What the two audits jointly establish</h2>
+
+<p>The second audit is constructive: it proposes a stratified fibration of maintained realizations over interventions, with a typed core object, a realization map, a maintenance ladder, a protocol category, and a master theorem. The first is forensic: what is stated, what is withdrawn, what the numbers test. Written independently, they converge on six points.</p>
+
+<table class="tight">
+<thead><tr><th>Finding</th><th>Line-level audit</th><th>Second audit</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Identity-unification is the wrong claim</td><td>Ten no-go theorems contradict it</td><td>Replace "same object" with "same architecture"</td><td><span class="chip c-proved">agreed</span></td></tr>
+<tr><td>Transport is the load-bearing layer</td><td>The matched/reset dichotomy is the best result</td><td>Transport is the spine of the architecture</td><td><span class="chip c-proved">agreed</span></td></tr>
+<tr><td>The empirical section tests nothing</td><td>Six of seven verdicts circular; the seventh unrelated</td><td>Replace verdicts with a true loop protocol</td><td><span class="chip c-proved">agreed</span></td></tr>
+<tr><td>Fixed points are united by name only</td><td>No semiconjugacy anywhere</td><td>Require an intertwining map</td><td><span class="chip c-proved">agreed</span></td></tr>
+<tr><td>Optics cannot carry the semantics</td><td>No coequalizer, no colimit (L6174, L6209)</td><td>Optics compose modules; they do not define them</td><td><span class="chip c-proved">agreed</span></td></tr>
+<tr><td>RAF is a certificate, not a dynamics</td><td>No bound from cardinality alone (L8532)</td><td>RAF is level 1 of a five-level ladder</td><td><span class="chip c-proved">agreed</span></td></tr>
+</tbody>
+</table>
+
+<p>The disagreement is narrower than it looks. The second audit says: build the architecture, and the ambition is preserved. The first says: the architecture's centre is empty, so the honest paper is the obstructions. Both are right about different objects. The architecture is a <em>container</em>; the obstructions are statements about which arrows the container can hold. A container with no measurable arrow is a taxonomy. A list of obstructions with no container is a demolition report. The paper needs both, in that order.</p>
+
+<h2 id="s3"><span class="num">§3</span>The one arrow that must be built</h2>
+
+<p>Everything in the architecture can be stated without a canonical observable. Nothing in it can be <em>measured</em>. That is the gap both audits circle and neither closes, so it is worth stating exactly.</p>
+
+<p>The manuscript defines, at <span class="ln">L522</span>, for margins <span class="m">h<sub>α</sub> &gt; 0</span> and curvature <span class="m">F</span>,</p>
+
+<div class="eq">
+  <span class="m">κ<sub>α</sub> = [−D<sup>V</sup>h<sub>α</sub>(F(u,v))]<sub>+</sub> ⁄ h<sub>α</sub></span>, &nbsp;&nbsp; <span class="m">κ = sup<sub>‖u∧v‖=1</sub> max<sub>α</sub> κ<sub>α</sub></span>
+</div>
+
+<p>This has two horns, and the manuscript occupies both. Rescaling the margin by <span class="m">φ</span> multiplies <span class="m">κ</span> by <span class="m">φ′(h)h/φ(h)</span>, so <span class="m">h ↦ h<sup>s</sup></span> gives <span class="m">κ ↦ sκ</span>: the quantity is a property of the pair (system, units). And at <span class="ln">L2063</span> the manuscript proves that for any margin built from the active constraints — which is what a viability margin is — <span class="m">κ ≡ 0</span> "regardless of whether <span class="m">F</span> itself vanishes." It then supplies its own counterexample at <span class="ln">L2085</span>.</p>
+
+<p>The second audit's observable does not escape either horn. Its signed response is</p>
+
+<div class="eq">
+  <span class="m">χ<sub>α</sub> = −d(h<sub>α</sub>∘r)(F) ⁄ h<sub>α</sub>(r(e))</span>, &nbsp;&nbsp; <span class="m">κ = sup |χ<sub>α</sub>|</span>
+</div>
+
+<p>which is better in one respect — it is signed, orientation-sensitive, and physically interpretable — and identical in the two that matter: it still divides by the margin, so it still rescales; and if <span class="m">h∘r</span> factors through the active constraints, it is still zero. Adding <span class="m">r</span> supplies a physical meaning but not a scale.</p>
+
+<p>The resolution is to stop asking one quantity to be both a physical response and a geometric invariant. Split them.</p>
+
+<div class="box up">
+  <div class="tag">The factorization</div>
+  <p>Let <span class="m">d<sub>∂</sub>(p) = min<sub>i</sub> 2 arcsin √p<sub>i</sub></span> be the Fisher distance to the simplex boundary and <span class="m">κ<sub>∂</sub> = [d(d<sub>∂</sub>)(F)]<sub>+</sub> ⁄ d<sub>∂</sub></span>. For any margin that is a function of <span class="m">d<sub>∂</sub></span>,</p>
+  <div class="eq" style="border:none;background:transparent;margin:10px 0 6px">
+    <span class="m">Δh = a · h′(d<sub>∂</sub>) · d<sub>∂</sub> · κ<sub>∂</sub> + o(a)</span>
+  </div>
+  <p style="margin-bottom:0">The response factors into a geometric invariant (<span class="m">κ<sub>∂</sub></span>), a margin gradient (<span class="m">h′</span>), and the boundary distance (<span class="m">d<sub>∂</sub></span>).</p>
+</div>
+
+<p>Three consequences follow, and they settle both audits at once.</p>
+
+<p><strong>First, the invariant is canonical.</strong> <span class="m">d<sub>∂</sub></span> is determined by the Fisher geometry alone: under <span class="m">ψ<sub>i</sub> = 2√p<sub>i</sub></span> the simplex is the positive orthant of a radius-2 sphere and each face is a great sphere, so the distance to face <span class="m">i</span> is <span class="m">2 arcsin√p<sub>i</sub></span> exactly. No margin family to choose, so the reparametrisation horn disappears.</p>
+
+<p><strong>Second, the invariant is nonzero exactly when curvature pushes mass toward the rarest action.</strong> <span class="m">κ<sub>∂</sub> = 0</span> iff <span class="m">F</span> is tangent to the nearest face — which is a sentence with a meaning, and a falsifiable one.</p>
+
+<p><strong>Third, absolute response and relative fragility behave differently.</strong> The absolute response stays finite as <span class="m">p<sub>min</sub> → 0</span> whenever <span class="m">h′</span> is bounded, because the divergence in <span class="m">κ<sub>∂</sub> ∼ |F<sub>i</sub>|/2p<sub>min</sub></span> is cancelled by <span class="m">d<sub>∂</sub> ∼ 2p<sub>min</sub></span>. What diverges is the <em>relative</em> response,</p>
+
+<div class="eq">
+  <span class="m">Δh ⁄ h ∼ a · (|F<sub>i</sub>| ⁄ 2) ⁄ h</span> &nbsp;&nbsp;⟹&nbsp;&nbsp; <span class="m">Δh ⁄ h ∼ 1 ⁄ p<sub>min</sub></span>
+</div>
+
+<p>This is a correction to the first audit, which claimed fragility diverges without qualification: it is relative fragility that diverges, at the rate the boundary distance shrinks. And it is a correction to the second: <span class="m">χ</span> is the right <em>observable</em>, but <span class="m">κ<sub>∂</sub></span> is the right <em>invariant</em>, and the bridge between them is the chain rule above.</p>
+
+<p>The numerical check is on the manuscript's own example. At <span class="m">(x,y,θ<sub>1</sub>,θ<sub>2</sub>) = (⅓,⅓,⅓,0)</span> the vertical bracket is <span class="m">0.750000·∂<sub>y</sub></span>, matching <span class="ln">L2098</span>. With the constraint margin <span class="m">h = b + c̃</span>, <span class="m">κ = 1.3×10<sup>−17</sup></span>, as <span class="ln">L2063</span> requires. With the boundary margin, <span class="m">κ<sub>∂</sub> = 0.6383</span> at <span class="m">p = (0.32,0.30,0.38)</span> and <span class="m">0.3127</span> at <span class="m">(0.41,0.40,0.19)</span>. And <span class="m">κ<sub>∂</sub>·p<sub>min</sub></span> runs <span class="m">0.5180 → 0.5000</span> as <span class="m">p<sub>min</sub></span> falls from <span class="m">10<sup>−1</sup></span> to <span class="m">10<sup>−4</sup></span>: the <span class="m">1/p<sub>min</sub></span> law with the predicted constant.</p>
+
+<h2 id="s4"><span class="num">§4</span>The arrow ledger</h2>
+
+<p>Once the architecture is drawn, every claim in the manuscript can be located on exactly one arrow. This is the bird's-eye view in tabular form: twelve arrows, what carries each, and what the text actually supplies.</p>
+
+<table>
+<thead><tr><th>Arrow</th><th>Carrier in the text</th><th>Status</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Base → fiber (the bundle)</td><td>Charts, Fisher metric per fiber; no global bundle</td><td><span class="chip c-assumed">assumed</span></td><td class="lc">L193</td></tr>
+<tr><td>Fiber → fiber (transport)</td><td>Fisher-minimal lift, closed KKT form</td><td><span class="chip c-proved">carried</span></td><td class="lc">L1993</td></tr>
+<tr><td>Transport → curvature</td><td>Curvature of the selected connection</td><td><span class="chip c-def">definition</span></td><td class="lc">L522</td></tr>
+<tr><td>Curvature → margin response</td><td><span class="m">d(h∘r)(F)</span></td><td><span class="chip c-blocked">blocked</span></td><td class="lc">L2063</td></tr>
+<tr><td>Margin → viability</td><td>No dynamics, no invariance condition</td><td><span class="chip c-absent">absent</span></td><td class="lc">—</td></tr>
+<tr><td>Fiber → physical state (<span class="m">r</span>)</td><td>Used in prose, defined nowhere</td><td><span class="chip c-absent">absent</span></td><td class="lc">—</td></tr>
+<tr><td>RAF → maintenance</td><td>Pruning fixed point, greatest fixed point</td><td><span class="chip c-partial">partial</span></td><td class="lc">L6497</td></tr>
+<tr><td>Module → module (optic)</td><td>Coend optics; no coequalizer, no colimit</td><td><span class="chip c-partial">partial</span></td><td class="lc">L6174, L6209</td></tr>
+<tr><td>Feedback → fixed point</td><td>Six fixed-point notions, no intertwining map</td><td><span class="chip c-absent">absent</span></td><td class="lc">—</td></tr>
+<tr><td>Classical → quantum</td><td>Dephased functor ≅ stochastic kernels</td><td><span class="chip c-partial">partial</span></td><td class="lc">L6980</td></tr>
+<tr><td>Local → global (descent)</td><td>Colimits for adapter-presented diagrams only</td><td><span class="chip c-partial">partial</span></td><td class="lc">L6123</td></tr>
+<tr><td>Symmetry → conservation</td><td>Textbook Noether applied to a Hessian metric</td><td><span class="chip c-assumed">assumed</span></td><td class="lc">L59xx</td></tr>
+</tbody>
+</table>
+
+<p>One arrow is carried: the transport itself. One is a definition: curvature. Four are partial, in the precise sense that the construction works on a restricted class and the manuscript proves the restriction cannot be lifted. Two are assumed: the global bundle and the symmetry action. One is blocked by the manuscript's own theorem. Three are absent — and one of those, the realization map, is the one the second audit correctly identifies as the difference between a mathematical analogy and a science.</p>
+
+<p>The ledger also explains a number from the first audit that otherwise looks like carelessness: <strong>168 of 395 labels are never referenced again</strong>. An architecture with twelve arrows does not need 297 named statements. It needs one statement per arrow, plus the theorems that say where each arrow stops. The 43% dead-label rate is the signature of a paper that has not yet been factored through its own diagram.</p>
+
+<h2 id="s5"><span class="num">§5</span>The obstructions are the walls</h2>
+
+<p>Here is the move that reconciles the two audits. In the architecture, a no-go theorem is not a confession. It is a statement that a particular arrow does not exist, or exists only on a subcategory. That is exactly what a load-bearing wall is: the part of the structure that tells you where the building ends.</p>
+
+<table>
+<thead><tr><th>Result</th><th>Arrow it blocks</th><th>What it licenses instead</th></tr></thead>
+<tbody>
+<tr><td><span class="ln">L2063</span> constraint-tangent curvature is invisible</td><td>curvature → margin</td><td>a transverse margin, and only a transverse margin</td></tr>
+<tr><td><span class="ln">L5813</span> Bregman budget margin is flat to first order</td><td>margin → response</td><td>second-order budgeting; <span class="m">ε<sup>4</sup></span>, not <span class="m">ε<sup>2</sup></span></td></tr>
+<tr><td><span class="ln">L6829</span> <span class="m">ε ≥ (1−q)(1−1/k)</span></td><td>exact coherence</td><td>a quantitative exchange rate for approximate coherence</td></tr>
+<tr><td><span class="ln">L6980</span> no exact functor on all maps</td><td>classical → quantum</td><td>the dephased subcategory as the exact domain</td></tr>
+<tr><td><span class="ln">L6174</span> no coequalizer</td><td>optic composition</td><td>composition only for residual-independent pairs</td></tr>
+<tr><td><span class="ln">L6209</span> no filtered colimit</td><td>local → global</td><td>descent for adapter-presented diagrams only</td></tr>
+<tr><td><span class="ln">L8532</span> no bound from RAF cardinality</td><td>RAF → maintenance</td><td>the five-level ladder, with no shortcuts between levels</td></tr>
+<tr><td><span class="ln">L3865</span> contraction cannot carry a conserved quantity</td><td>symmetry → dynamics</td><td>conservation only in the variational specialization</td></tr>
+<tr><td><span class="ln">L1716</span> slope 1 does not imply vector convergence</td><td>empirical inference</td><td>a protocol that measures the vector, not the slope</td></tr>
+<tr><td><span class="ln">L3795</span> readout does not preserve contraction</td><td><span class="m">r</span> → dynamics</td><td>contractivity must be checked after realization</td></tr>
+</tbody>
+</table>
+
+<p>Read this way, the manuscript's ten best results stop being apologies and become the specification. Each one says: <em>this arrow is not available in general; here is the largest subcategory on which it is.</em> That is a stronger and more useful claim than any of the framework's positive assertions, because it is the only kind of claim the text actually proves.</p>
+
+<h2 id="s6"><span class="num">§6</span>The comparison arrows already exist</h2>
+
+<p>The second audit's most useful proposal is that realizations should be connected by explicit comparison maps rather than identified. What it does not say — because it reads the text at the level of structure, not line — is that <strong>four such maps are already proved in the manuscript</strong>, and all four are buried inside theorems that advertise their negative half.</p>
+
+<ul>
+  <li><span class="ln">L6980</span> constructs an equivalence between dephased quantum systems and stochastic kernels, then proves no extension to all maps exists. The positive half is a genuine classical–quantum comparison functor on the commutative subcategory; the theorem is titled for its obstruction.</li>
+  <li><span class="ln">L6563</span> gives an exact deterministic RAF–quantum interface with a Gram criterion — a real bridge between a combinatorial certificate and a state space.</li>
+  <li><span class="ln">L6123</span> proves colimits exist for coherently presented adapter diagrams: a descent theorem for local models, valid exactly where <span class="ln">L6209</span> says it fails.</li>
+  <li><span class="ln">L6677</span> gives a Dobrushin contraction bound across the classical interface — a quantitative coherence estimate of the kind the architecture needs.</li>
+</ul>
+
+<p>So the architecture is not a wish list. Four of its arrows are proved; the paper simply files them under "obstruction" because that is the polarity it has chosen. Moving these four to Part II, under the heading <em>comparison maps that exist</em>, would do more for the framework's credibility than any new theorem.</p>
+
+<h2 id="s7"><span class="num">§7</span>The master theorem, corrected</h2>
+
+<p>The second audit proposes a ten-part master theorem. As stated it cannot be proved, because three of its clauses are false or vacuous in the manuscript's own setting. The version below separates what is available now from what needs the boundary margin and what must be demoted.</p>
+
+<div class="box">
+  <div class="tag">Tier A · provable now</div>
+  <ol style="margin-bottom:0">
+    <li>On each regular stratum, the background-relative minimum-norm rule defines a unique smooth connection (<span class="ln">L1993</span>).</li>
+    <li>For a reset-free small loop, opposite orientations isolate the curvature term: <span class="m">(Δh<sup>+</sup> − Δh<sup>−</sup>)/2a → d(h∘r)(F)</span> (<span class="ln">L2282</span>).</li>
+    <li>Matched wall transitions preserve the area-order expansion; resets contribute a separate, non-invertible term (<span class="ln">L729</span>, <span class="ln">L771</span>, <span class="ln">L817</span>).</li>
+    <li>On a walled disk with abelian connection, the defect is exact: <span class="m">H = exp[−i(∫<sub>Σ₊</sub>F<sub>₊</sub> + ∫<sub>Σ₋</sub>F<sub>₋</sub> + ∫pqδ)]</span> (<span class="ln">L960</span>).</li>
+    <li>If the horizontal distribution is tangent to an invariant subbundle, the connection restricts and its curvature is tangent (<span class="ln">L6123</span> supplies the gluing).</li>
+  </ol>
+</div>
+
+<div class="box up">
+  <div class="tag">Tier B · provable with the boundary margin</div>
+  <div style="margin-bottom:0">
+    <p class="tn"><b>6.</b> With <span class="m">h = d<sub>∂</sub></span>, the endpoint erosion of a coordinate square of area <span class="m">a</span> is <span class="m">a·κ<sub>∂</sub> + O(a<sup>3/2</sup>)</span>.</p>
+    <p class="tn" style="margin-bottom:0"><b>7.</b> <span class="m">κ<sub>∂</sub> = 0</span> iff <span class="m">F</span> is tangent to the nearest face; and <span class="m">κ<sub>∂</sub> ∼ |F<sub>i</sub>|/2p<sub>min</sub></span> as <span class="m">p<sub>min</sub> → 0</span>.</p>
+  </div>
+</div>
+
+<div class="box">
+  <div class="tag">Tier C · demote</div>
+  <div style="margin-bottom:0">
+    <p class="tn"><b>8.</b> <em>Exact transfer between realizations via comparison maps.</em> False in general by <span class="ln">L6980</span>; true only approximately, with the defect bounded by <span class="m">L<sub>h</sub>·δ<sub>T</sub></span>.</p>
+    <p class="tn"><b>9.</b> <em>A universal realization map <span class="m">r</span>.</em> Not available; each realization must supply its own, and <span class="ln">L3795</span> says contractivity need not survive it.</p>
+    <p class="tn" style="margin-bottom:0"><b>10.</b> <em>A non-abelian wall formula without ordering assumptions.</em> Only <span class="m">O(ε<sup>2</sup>)</span> is proved (<span class="ln">L817</span>); the additive form is a <span class="m">U(1)</span> accident and the general case is a Magnus expansion.</p>
+  </div>
+</div>
+
+<p>The critical repair is to item 3 of the original schema. As written — "for a reset-free small loop, <span class="m">Δh<sub>α</sub> = a·d(h<sub>α</sub>∘r)(F) + o(a)</span>" — it is a theorem about zero whenever the margin tracks the active constraints, which is the case the manuscript itself proves at <span class="ln">L2063</span>. Adding "with <span class="m">h = d<sub>∂</sub></span>" is not a technicality. It is the difference between a theorem and a tautology.</p>
+
+<h2 id="s8"><span class="num">§8</span>The empirical reset</h2>
+
+<p>The manuscript's Section 7 reports seven verdicts. Six are circular, mismatched or invalid by its own accompanying remarks; the seventh is a correct calculation with no bearing on the framework. The second audit proposes the right replacement, and it splits cleanly into two experiments that must never be conflated.</p>
+
+<div class="grid2">
+  <div>
+    <h3>7A · Instrument validation</h3>
+    <p>Use the constructions where holonomies are known in closed form (<span class="ln">L879</span>, <span class="ln">L4651</span>) and check that the two-orientation protocol of <span class="ln">L2282</span> recovers <span class="m">κ</span> at the predicted order as <span class="m">ε ↓ 0</span>. This tests the estimator, not the theory. It is achievable now, and it is the only honest way to earn the right to run 7B.</p>
+  </div>
+  <div>
+    <h3>7B · One pre-registered test</h3>
+    <p>A true closed protocol: medium change → partial knockdown → medium restoration → knockdown restoration, compared with the reversed order, measuring <span class="m">Δ<sub>ord</sub> = h(T<sub>γ₂γ₁</sub>e) − h(T<sub>γ₁γ₂</sub>e)</span>. At small amplitude this is a finite commutator estimate; at large amplitude it is path dependence, and should not be called curvature.</p>
+  </div>
+</div>
+
+<p>Two design choices make 7B informative rather than decorative. First, <strong>compare selectors</strong>: pFBA, a strictly convex MOMA-like rule, and a lexicographic rule. If the order effect survives all three, it is structural; if it moves, it is selector-induced. That single comparison converts the framework's worst vulnerability — everything depends on a chosen connection — into its most interesting measurement.</p>
+
+<p>Second, <strong>pre-register the scaling law</strong>. On any system with independently computable <span class="m">p<sub>min</sub></span>, relative erosion should scale as <span class="m">1/p<sub>min</sub></span> with slope <span class="m">|F<sub>i</sub>|/2</span>. This is cheap on the simplex, expensive in the metabolics, and it is the only prediction in the manuscript that could fail in a way that teaches something.</p>
+
+<h2 id="s9"><span class="num">§9</span>The paper that results</h2>
+
+<p>Forty pages, four parts, no supplement. The architecture is cheap to state — one definition, one diagram, one ledger — and expensive only if every realization gets its own section. The obstructions are cheap too, because they are already proved. What is expensive is the middle: the boundary margin and the two experiments.</p>
+
+<table>
+<thead><tr><th>Part</th><th>Content</th><th>Pages</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>The architecture: base, bundle, transport, realization, margins, maintenance, comparison</td><td class="n">10</td><td>second audit §1–3, rewritten</td></tr>
+<tr><td>II</td><td>What is carried: connection, two-orientation recovery, walls, abelian defect, the four comparison maps</td><td class="n">12</td><td>L960–2394, L6123, L6563, L6677, L6980</td></tr>
+<tr><td>III</td><td>The walls: ten obstructions, one page each, statement + significance + exact domain</td><td class="n">8</td><td>see §5</td></tr>
+<tr><td>IV</td><td>Realizations and the two experiments</td><td class="n">6</td><td>§8; L4560–5670 rebuilt</td></tr>
+<tr><td>A</td><td>Claim ledger and corrections ledger</td><td class="n">4</td><td><span class="kbd">claim_ledger.csv</span></td></tr>
+</tbody>
+</table>
+
+<p>Deleted outright: the seven-domain construction and its table (seven labels with no morphisms are not a construction); the "seven" numerology, which the text itself disclaims at <span class="ln">L149</span>; the Bregman–Noether section, which is textbook Noether applied to a Hessian metric; the smooth-envelope section, whose only live content is a conjecture; and roughly 900 lines of colimit material that reduce to four theorems. The 115 scope remarks become the ledger's status column. The ~1,200 lines of self-audit become Appendix A.</p>
+
+<p>The title should change with the structure. <em>Stratified viability geometry</em> promises a theory of everything the paper touches. <em>An architecture for maintained transport, and the obstructions to measuring it</em> promises exactly what the forty pages deliver.</p>
+
+<h2 id="s10"><span class="num">§10</span>The fork</h2>
+
+<p>One question decides which paper this is, and it is not a question about exposition.</p>
+
+<p class="pull">Does any realization supply a margin that is transverse to its active constraints — that is, a margin that is not a function of the constraints themselves?</p>
+
+<p>If yes, the architecture has an observable. <span class="m">κ<sub>∂</sub></span> is computable, the <span class="m">1/p<sub>min</sub></span> law is testable, the realization map can be built for that case, and the paper is Parts I–IV: an architecture with one measured arrow.</p>
+
+<p>If no — if every biological, economic, or policy margin turns out to be constraint-tracking — then <span class="m">κ<sub>∂</sub></span> is still well defined and still canonical, but nothing in the framework can be measured, and the paper is the obstructions paper with the architecture as its prologue. That is not a failure. It is the stronger paper, because it would then contain a theorem saying <em>why</em> the geometric program cannot be measured, rather than a framework hoping it can.</p>
+
+<p>Either way, the same three decisions have to be made, and they are the three the first audit ended on, now with the architecture to hold them:</p>
+
+<ol>
+  <li><strong>Build the invariant or drop the claim.</strong> <span class="m">κ<sub>∂</sub></span>, not <span class="m">κ</span>; and state the factorization so the physical response and the geometric invariant are never confused again.</li>
+  <li><strong>State the architecture once, then stop.</strong> One diagram, twelve arrows, a ledger. The 169 scope clauses move into the ledger and the theorems stand unhedged.</li>
+  <li><strong>Let the walls be the contribution.</strong> Ten proved impossibilities, each with the exact domain on which the arrow does exist, is a paper that cannot be accused of overreach — and it is the only paper the current text has actually finished.</li>
+</ol>
+
+<div class="foot">
+  Built from <span class="kbd">companion_categorical_v22.txt</span> (10,531 lines, 130 pp compiled), the line-level audit (<span class="kbd">review.html</span>), and the second architectural audit (<span class="kbd">2nd audit</span>).<br>
+  Structural claims of the second audit checked against the source: policy fiber <span class="m">SO(3)</span> at <span class="ln">L4634</span> · no realization map anywhere · RAF greatest fixed point <span class="ln">L6497</span> · optic colimit gaps <span class="ln">L6174</span>, <span class="ln">L6209</span> · dephased functor <span class="ln">L6980</span> — all confirmed.<br>
+  Numerical checks: bracket <span class="m">0.750000</span> · constraint-margin <span class="m">κ = 1.3×10<sup>−17</sup></span> · <span class="m">κ<sub>∂</sub> = 0.6383, 0.3127</span> · <span class="m">κ<sub>∂</sub>·p<sub>min</sub> → 0.5000</span>.
+</div>
+
+</div>
+</body>
+</html>
