@@ -1,0 +1,288 @@
+1\. The central problem: the empirical score is a first-order glucose sensitivity, not a curvature
+
+The paper's own certification (L1297–1312, L1405–1429) establishes that the locked reference path lies in a single chamber: one common Jacobian K K on D \\mathcal D, ∥ K + − K − ∥ 1 ≤ 3.3 × 10 − 10 \\|K\+-K\_-\\|\1\\le3.3\\times10^{-10}, map-only peaks < 4.6 × 10 − 10 <4.6\\times10^{-10} for every gene, path-only scores reproducing all 433 gene scores. Combine this with two other reported facts:
+
+*   oxygen column of K K: ≤ 1.11 × 10 − 10 \\le1.11\\times10^{-10} (L1413–1415);
+*   the four non-zero glucose-tangent changes have relative magnitudes (1 / 2,1,1,1 / 2) (1/2,1,1,1/2) (L1317–1319).
+
+Then every event vector is K (τ + − τ −) \= K g l c Δ τ g l c K(\\tau\+-\\tau\-)=K\{\\rm glc}\\Delta\\tau\{\\rm glc}, so
+
+total mass \= 288.768923 \= ∥ K g l c ∥ 1 ∑ e ∣ Δ τ g l c,e ∣ \= 68.75450547 × ∑ e ∣ Δ τ g l c,e ∣,\\text{total mass}=288.768923=\\|K\{\\rm glc}\\|\_1\\sum\e|\\Delta\\tau\{{\\rm glc},e}|=68.75450547\\times\\sum\e|\\Delta\\tau\{{\\rm glc},e}|,
+
+giving ∑ e ∣ Δ τ g l c,e ∣ \= 4.2000000 \\sum\e|\\Delta\\tau\{\\rm glc,e}|=4.2000000 and a largest tangent change of 1.4 1.4 (the arithmetic closes to 9 digits). Therefore, exactly:
+
+κ μ (g) \= 1.4 max ⁡ r ∈ R (g) ∣ ∂ v r ∂ q g l c ∣.\\kappa^\\mu(g)=1.4\\max\_{r\\in R(g)}\\left|\\frac{\\partial v\r}{\\partial q\{\\rm glc}}\\right|.
+
+Consequences the manuscript never states:
+
+1.  The "pathwise flux-response score" is a flux control coefficient with respect to glucose uptake — a first-order sensitivity. The "event-sum = 3× peak" check (L1313–1319) is just 4.2 / 1.4 4.2/1.4, and the near-identity with maximum absolute flux (ρ S \= 0.99993 \\rho\_S=0.99993, argmax agreement 423/424, L1123–1130) follows immediately from v r \= K g l c,r q g l c + d r v\r=K\{{\\rm glc},r}q\_{\\rm glc}+d\_r with small d r d\r.
+2.  The MCA discussion is upside down (L1816–1838): it says the score is "not yet an established complement to metabolic control coefficients", when on the reference path it is a control coefficient. The appropriate comparison is with the substantial existing literature on flux–expression correlation, which is not cited.
+3.  The tie-break robustness is close to trivial, not "a measured property of the network rather than a triviality" (L683–688): with a common K K, all rules share the same corner term K (τ + − τ −) K(\\tau\+-\\tau\-); only the tie-break-dependent residuals differ.
+4.  The chord result is a prediction, not a finding (L1443–1446): a straight path has Δ τ \= 0 \\Delta\\tau=0, so the score is identically zero. The "parameterization dependence" (median ratio 0.61, L1440–1442) is simply the factor Δ τ g l c \\Delta\\tau\{\\rm glc} in the formula above.
+5.  The O 2 \2 half of the "two-parameter" path and of the L-shaped domain is inert (K O 2 ≈ 0 \{{\\rm O}\2}\\approx0; growth 0.0865–0.4847 is consistent with a pure glucose law Φ \= 0.09955   q g l c − 0.0131 \\Phi=0.09955\\,q\{\\rm glc}-0.0131, the intercept matching NGAM). The 16-triangle 2-D certificate certifies an effectively 1-D problem.
+
+The introduction is candid ("these data do not establish a distinct active-set signal", L68–72), but the framing throughout — "active-set curvature framework" (L714–718), "walls", "curvature mass", "conserved interior architecture" — and the placement of the iML1515 wall chemistry inside the gene-panel section (L1160–1170) invite a connection the data do not support.
+
+2\. The two halves of the paper never meet
+
+*   The sweeps with genuine active-set events are iML1515 (L721–760) and have no gene-level analysis.
+*   The gene-level analysis is iJO1366 on the reference path, which has zero chamber crossings (L1481–1482).
+*   P1/P2 do cross chambers (3 and 4), but their scores rank-correlate 0.92/0.96 with the P0 score (L1502–1505), and each correlates with the carbon response (0.378/0.391) at least as strongly as with its "matched" response (0.318/0.223) (L1494–1501). That is evidence against condition specificity and against an active-set-specific signal; the text presents it as supporting "matched responses".
+*   The originally intended "geometric metric" \\kk \\kk is reported in one sentence as weak (r \= − 0.063 r=-0.063 to + 0.084 +0.084, L1055–1057), is never defined, and its replacement by κ μ \\kappa^\\mu is absent from the limitations (L1905–1952).
+*   The canonical value layer has no gene-level resolution at all (0/433 genes, L1276–1279), so the "canonical carrier" cannot substitute.
+
+No analysis anywhere links a genuine active-set event to a gene-level transcript association.
+
+3\. Internal inconsistencies
+
+1.  Tie-break magnitudes (L1571–1577). Flux vectors differ by up to 5.0 in max norm at all 57 grid points, yet the maximum per-gene score change is 9.3 × 10 − 5 9.3\\times10^{-5}. With Δ t \= 1 / 56 \\Delta t=1/56, a change δ \= 5 \\delta=5 at one grid point changes the stencils at j 0 − 1,j 0,j 0 + 1 j\_0-1,j\_0,j\_0+1 by 56 δ,− 112 δ,56 δ 56\\delta,-112\\delta,56\\delta (280,560,280 280,560,280). Since every peak is ≤ \\le the total mass 288.77, any GPR-associated reaction with δ ≈ 5 \\delta\\approx5 must move its gene's score by ≥ 10 2 \\ge10^2. The two numbers are reconcilable only if all large differences sit in non-GPR reactions — which is not stated and would leave the 90–117 "reassigned" genes with 10 − 5 10^{-5} -level changes unexplained.
+2.  Order-asymmetry p-value (L977–978). ρ \= 0.07 \\rho=0.07 with n \= 66 n=66 gives p \= 0.58 p=0.58 (t-approximation), not 0.38; 0.38 corresponds to n ≈ 161 n\\approx161. The adjacent ρ \= 0.442 \\rho=0.442 p-value (2.0×10⁻⁴) and the binomial 59/66 (2.4×10⁻¹¹) are both correct for n \= 66 n=66.
+3.  iJO1366 replication described three incompatible ways. "two detected events" (L738–740); "an entire trajectory traversing a single chamber, every kink an anchor corner of the trajectory design" (L879–885); "the separate one-dimensional iJO1366 glucose sweep" (L2105–2106); "2 affine" (L1594–1595). A 1-D sweep has no anchor corners, and the reference polyline has four non-zero corners, not two. The two "events" carry 0.00995 × 6.5 × 10 − 9 \= 6.5 × 10 − 11 0.00995\\times6.5\\times10^{-9}=6.5\\times10^{-11} of mass — i.e. the event detector is firing at the noise floor, and its false-positive rate is never characterised.
+4.  Support swing vs single chamber vs census sensitivity. "active-reaction support moves between 421 and 440 reactions" (L883–885) cannot happen in one chamber except by threshold effects on near-zero fluxes; that is a ±19-reaction sensitivity, contradicting "solver-version-sensitive at the ±1-reaction level" (L1937–1939, L2036–2038).
+5.  Suspicious numeric coincidence. The eight heaviest reactions sum to exactly 23.4% (3.7+3.5+3.3+3.3+3.2×3, L789–795), which is also the reported glycolysis/gluconeogenesis subsystem share (L873–875). One of these is likely a transcription error.
+6.  Branch-adjacency numbers are mutually inconsistent and undefined. 46.3% of reactions → 60.9% of mass; 28.1% → 50.6% (L809–814); "branch-point chemistry carrying 74.4% of the internal mass" (=56.1% of total, L877–878); "98.6%" once ATP/NAD(P)(H)/ubiquinone/protons are included (L803–805) — the last is near-tautological because currency metabolites are ubiquitous. "Branch-adjacent" and the "tighter threshold" are never defined; the rank AUC ≈0.5 (L814) means the enrichment is carried by a handful of reactions.
+7.  Value/flux ratio vs largest invisible jump (L1002–1018). Ratio 1.7 × 10 − 6 1.7\\times10^{-6} with one value atom of 0.006439 implies a flux mass of ≈3.8×10³, yet a single invisible event has an ℓ 1 \\ell\_1 slope jump of 1.6 × 10 4 1.6\\times10^4. Any sum- or peak-based flux mass is then ≥1.6×10⁴, so the ratio should be ≤4×10⁻⁷.
+8.  Worked example contradicts itself. "This illustrates the ambient event measure, not the sampled gene-level score" (L668–671) versus "machine verification of … the \\kmu \\kmu values" (L687). Also "the low-yield pathway … closes at the second \[wall\]" (L672–675) is wrong — v 2 v\2 saturates, and it is the import that flattens.
+9.  MOMA loop is not closed and the two 66s are conflated. "closed restoration protocol (A → A B → B → A\\to AB\\to B\\to wild-type)" (L942–945) starts at A and ends at WT; "66% of pairs did not return" vs "the 66 non-degenerate closed loops" (L965) — the selection of 66 loops from 2,739 non-lethal pairs is unexplained. "Single-knockout curvature" (L964) is the squared-displacement score defined at L916–918, not a curvature.
+10.  Table 3 "zero curvature mass" for aceA (L1806–1809) vs the measured 5.19 × 10 − 11 5.19\\times10^{-11} (L741–742).
+11.  Wrong cross-reference. The follower-variable experiment is cited as §m1 (L2632–2634); it is §v1 (L1012–1016).
+12.  §v7 p-values (L1494–1500) belong to the partial correlations (r \= 0.318,n \= 426 r=0.318,n=426 gives p \= 1.8 × 10 − 11 p=1.8\\times10^{-11}, not 6×10⁻⁸) but are placed so they read as the primary p-values.
+13.  Regulon table. The p-values are one-sided Fisher tests (arcA 2.6×10⁻⁶, ihf 5.1×10⁻⁵, rpoD 3.1×10⁻⁴ match "greater", not two-sided), but the alternative is never stated (L2127–2131). The fur q-value (1.5×10⁻¹¹) does not match 31p/3 = 1.68×10⁻¹¹.
+14.  Census definition drifts. "endpoint census of 438" (L884) vs "|v|>10⁻⁹ at any grid point" (L2088–2090); and the panel is built from a plain-FBA census (L2036–2038) while the score comes from the lexicographic engine — a different computation, which likely explains the 9 zero-score genes.
+15.  "the panel shares exactly one b-number with the \\kk \\kk panel" (L1053) is incompatible with "the gene-level panel is stable" (L1939) unless the \\kk \\kk panel comes from a different model, which is not said.
+16.  §e23 (L1060–1074) reports \\kk \\kk (not κ μ \\kappa^\\mu), and "its support expands with condition diversity rather than migrating" is a tautology (a union over more conditions is larger).
+17.  GSE sentence (L1716–1720) attaches the MAX operon interval \[0.006, 0.431\] (centred on 0.22, i.e. the MAX r=0.231) to the time-averaged response (r=0.171).
+18.  Finite-population correction applied selectively. The sweep arm uses an FPC (L1609–1617) but the gene-panel arm (L1618–1623), also a finite population of 424, does not; the "effective constant 1.6–2.1 < C=2.49" is exactly what an FPC predicts.
+19.  Stage-3 LP as displayed (L2009–2011) omits the stage-1 band. With w ∼ U (0.5,1.5) \> 0 w\\sim U(0.5,1.5)>0, minimising w ⊤ v w^\\top v subject only to the stage-2 band would drive v b i o v\{\\rm bio} to its lower bound. The displayed problem is wrong as written.
+20.  Bands below solver precision. δ μ \= δ s \= 10 − 9 \\delta\_\\mu=\\delta\_s=10^{-9} (L2013) versus HiGHS feasibility tolerance 10 − 7 10^{-7} (L2014–2016); the stage-1 band is 10 − 9 10^{-9} while the certified dual-gap residual is 7.7 × 10 − 10 7.7\\times10^{-10} (L1388–1392) and the GLPK cross-check differs by 5.1 × 10 − 8 5.1\\times10^{-8} (L1396–1399). The lexicographic hierarchy is not enforced with any margin, even in the "stricter" 10 − 9 10^{-9} run.
+21.  eno off-event segment (L746–751) vs "event-free segment residuals ≤1.2×10⁻¹⁰" (L743–745). A D 2 \_2 mass of 1.336 spread over 19 off-event points means the flux is not affine there.
+22.  PRECISE "per-condition values" are promised (L2066–2069) but only the MAX is reported (L1147–1149).
+23.  r=0.415 on 415 genes (L1435–1439) is compared with nothing: the locked score on the same 415 genes is not given, so "the same statistics" is not an apples-to-apples statement.
+24.  Artifact map. Fig. 2 is mapped to "iJO1366 … domain D \\mathcal D " (L2170) although the figure shows the iML1515 cut and the follower LPs (L765–775); "440-reaction census" (L2175) is a D 2 \_2 count, not a census (L2097–2106).
+
+4\. Mathematical and statistical problems
+
+1.  Prop. 2.3 (alex) single-gene axis claim is false as stated (L355–362; proof L2636–2652). With an OR gate and other members at reference, the bound is max ⁡ (a g,1) u j \\max(a\_g,1)u\_j; the proof's own example gives Φ \= max ⁡ (a g,1) \\Phi=\\max(a\_g,1), which is convex at a g \= 1 a\_g=1. Concavity holds only on the knockdown side a g ≤ 1 a\_g\\le1, a restriction absent from the proposition and from the description of the M1 "titrations".
+2.  Prop. 2.3 says the value curvature "depends solely on the network bounds and stoichiometry" (L350–352); it also depends on the objective c c.
+3.  Prop. B.2 (sec law) is not proved under the stated hypotheses (L2296–2309; proof L2858–2892). Weak convergence of the angle-defect measure of inscribed polyhedral surfaces requires an asymptotically equilateral family (Hildebrandt–Polthier–Wardetzky), which shape regularity does not give and which the right-triangle mesh itself violates; the proof is a heuristic "covers … up to a vanishing boundary discrepancy", and "0.0% excess across 13 probes" has no raw numbers.
+4.  The "chamber test" (L1474–1479) tests the wrong object. It classifies kinks by continuity of ∇ Φ \\nabla\\Phi (shadow prices), i.e. kinks of the value function. By the paper's own Theorem 2.8, flux-map kinks with c ⊤ Δ v ′ \= 0 c^\\top\\Delta v'=0 are invisible to Φ \\Phi — 11 of 12 events on the iML1515 cut (L1015–1018). So "P1 has three genuine crossings" (L1483) is a count of value-visible events, not of the flux-map events that define the P1 score; the number of flux-map kinks on P1/P2 is never reported.
+5.  Theorem B.1 does not concern LP active-set measures. It is about the P1 interpolant of a smooth function (L2205–2270). An LP selector is exactly piecewise affine; its Hessian is a facet measure with no mesh dependence. The appendix's framing ("characterizes how discrete active-set jump measures behave as the sampling mesh becomes arbitrarily fine", L2203–2210) and the "Existence vs resolution" remark ("governs what a discretely sampled trajectory can resolve of that measure", L2568–2573) misdescribe it. The citation of B.1(iv) for "corner censoring" under random thinning (L1641) is a misapplication: that is the off-grid splitting of Prop. 2.2.
+6.  The "exact decomposition" (L224–232) is an algebraic identity (1 2 (A − B) (C + D) + 1 2 (A + B) (C − D) \= A C − B D \\frac12(A-B)(C+D)+\\frac12(A+B)(C-D)=AC-BD) with an admitted attribution convention. Presenting it as the first main finding overstates it.
+7.  Operon enrichment is largely a GPR artefact (L1221–1244). nuo (13 genes), atp (9), sdh (4), cyo (5), manXYZ (3), ptsHI-crr (3), aceEF-lpd (3) are all single-reaction AND complexes whose subunits receive identical scores by construction. The gene-level Fisher test treats 13 nuo genes as 13 independent observations; q=4.3×10⁻⁷ is not valid. The disjoint-reaction control (205 pairs) is a within-operon contrast and does not rescue the enrichment claim.
+8.  Regulon enrichment has no flux-matched control. Given ρ S \= 0.99993 \\rho\_S=0.99993 with max flux, a max-flux-ranked top quartile would give nearly the same table; this control is absent. The CRP activation/repression split (L1186–1192) is derived from the same expression compendium and compares activation targets against "the rest" rather than against repression targets.
+9.  The 10-bin result is uninterpretable as evidence of absence (L1131–1138). Δ R 2 \= 10 − 6 \\Delta R^2=10^{-6} reflects near-perfect collinearity, so p \= 0.98 p=0.98 and CI \[−0.288, 0.280\] carry no information. It also contradicts the continuous-control model, where κ μ \\kappa^\\mu is significant (Δ R 2 \= 0.014 \\Delta R^2=0.014, CI \[0.064, 0.306\], L1114–1122); the discrepancy (bins absorb a nonlinear component of the max-flux rank) is not explained.
+10.  The epistasis section does not test active-set geometry (L909–948). κ i \\kappa\i is a squared flux displacement; correlating ∣ ε i j ∣ |\\varepsilon\{ij}| with Jaccard overlap of the same displacements is close to tautological, and the two Jaccards are not shown to be distinct. "Pure emergence epistasis" is undefined, and ε i j \\varepsilon\_{ij} for the 40 lethal pairs (included in the correlations, L927–930) is never defined.
+11.  The MOMA "memory" has a known computational explanation. After the last update the constraints are the WT model's, so the L1-MOMA projection of the B-knockout state is not the pFBA WT optimum; the 110-unit residual is that gap. Conjecture 2 (L1878–1885) proposes a metabolite carrier for an artefact of the projection geometry.
+12.  The Glivenko–Cantelli section is vacuous (L1587–1646). GC convergence is a theorem for any iid sample, so "the mean-field intuition is confirmed" is empty; "designed panels stabilize exactly" is the triviality that keeping the corners preserves the measure. The thinning thresholds ("machine-zero from m=43", "0.13% by m=29") are single-realisation values: at m=43 the chance of retaining all four corners is ~31%, at m=29 ~6%. The "mean-field intuition" is never defined.
+13.  Primary analysis design. The response is a max over four noisy contrasts (L2055–2058) while the predictor is a max over stencils/reactions; there is no flux-matched null, no held-out prediction, no growth-rate control (acknowledged, L1910–1916), no strain/condition matching between iJO1366's reference physiology and M3D, and the panel is selected by the model (435 of ~4,300 genes). Many condition correlations are reported with nominal p-values (L1144–1154, L1699–1728).
+14.  Path/response "matching" is loose. P1/P2 are transitions; the M3D responses are steady-state contrasts (anaerobic vs aerobic; acetate vs glucose, L2058–2060). The primary response is a 4-time-point max, the P1/P2 responses are single contrasts, so effect sizes are not comparable.
+15.  §m4 (L982–993) has no theoretical prediction for ε ∗ / σ ≈ 3.1 \\varepsilon^\*/\\sigma\\approx3.1; "net measure jump 8.9 vs nominal ±1884.6" is a 200-fold cancellation presented as a success.
+16.  §m1 is a self-consistency check, not a validation. Events are "operational" (detected from solved LPs), and the mass is computed at the same points; "93.4–100% of mass on detected event points" therefore tests the implementation, with the eno run's 6.6% off-event mass attributed to a "sub-threshold segment" without analysis.
+
+5\. Undefined objects and missing information
+
+*   Undefined: \\kk \\kk ("geometric metric") and its panel; κ V \\kappa\V; T1–T8; "non-carbon stress MAX" (L1707); "branch-adjacent"/"tighter branch-degree threshold"; "pure emergence epistasis"; "interacting stratum"; "thin-wedge sliver"; "mean-field intuition"; the shadow-price-jump proxy (L1281–1285); "stated normalization" in the worked example; the "endogeneity check" (L1068–1070).
+*   Not specified: the eight reference-path anchors (L2086–2090) — the arithmetic above implies glucose anchors ≈5, 4.5, 4, 3.5, 2.9, 2.1, 1.5, 1, but the manuscript never states them, so the central object is not reproducible from the text; the event detector and its threshold; the iML1515 "cut" (endpoints, parameterisation); the five M3 panels and the 66-loop selection; the stage-3 cross-complementarity groups; the 372-check suite contents.
+*   Missing analyses: a gene-level analysis on a path with genuine chamber crossings (the obvious fix — make P1 or P2 the primary); a flux-matched null for the transcript association and for the regulon/operon enrichment; an operon-level enrichment test; cross-validation; a growth-rate covariate; sensitivity to the response definition (max vs mean across time points).
+*   Missing literature: flux–expression correlation and control-coefficient work; loopless/alternative-optima FBA (relevant to the pFBA degeneracy); Hildebrandt–Polthier–Wardetzky for the defect-measure convergence; del Barrio–Giné–Uzet is named without a citation.
+
+6\. Reproducibility status (as stated in the text)
+
+The 372-check suite has not been run on a frozen v37 snapshot (L2148–2153, L2188–2199); the number-to-artifact crosswalk is not frozen; the artifact map points into an "arena agent main workspace" tree (L2158–2162) and "does not certify byte identity"; the reaction-resolved event ledger "should be included" (L2108–2109); a score-join crosswalk "remains to be frozen" (L2178); the M3D tarball is not committed. The paper is explicitly not in a submittable state.
+
+7\. What I would require
+
+1.  State the identity κ μ (g) \= 1.4 max ⁡ r ∈ R (g) ∣ ∂ v r / ∂ q g l c ∣ \\kappa^\\mu(g)=1.4\\max\{r\\in R(g)}|\\partial v\r/\\partial q\{\\rm glc}| in the Results, and reframe the empirical claim as "glucose flux elasticity / flux burden predicts transcript-response magnitude". Retitle accordingly.
+2.  Make a chamber-crossing path (P1 or P2) the primary gene-level analysis, or show that its score's association survives a flux-matched control; report the number of flux-map kinks and how many are value-visible.
+3.  Fix the inconsistencies in §3 (items 1–4, 7, 8, 9, 19, 20 are substantive).
+4.  Correct Prop. 2.3 (knockdown restriction; objective dependence) and either prove Prop. B.2 under an equilateral/quasi-uniform hypothesis or downgrade it to a numerical observation.
+5.  Replace the operon/regulon gene-level tests with operon-level tests and add a max-flux-matched control.
+6.  Give the reference-path anchors, the event detector, the M3 protocol, and the definitions listed in §5; freeze the artifacts and run the check suite before submission.
+
+The mathematical appendices are largely textbook or elementary (the paper says so), and the genuinely novel empirical content reduces to a flux-burden/transcript correlation that the manuscript itself shows is not distinct from maximum flux. As written, the paper is a careful negative result embedded in a positive-sounding "active-set curvature" narrative.
+
+repo for deeper inspection: https://github.com/MIKEAA2020/metabolic-curvature-measure/tree/main
+
+Readmanuscript\_v37\_2.txt
+
+Readmanuscript\_v37\_2.txt
+
+Readmanuscript\_v37\_2.txt
+
+Readmanuscript\_v37\_2.txt
+
+flux\_control\_functional\_form.pyPYTHON
+
+#!/usr/bin/env python3 """Repo verification: does log10(kappa^mu) add anything beyond path-flux controls once the score and its controls use the same functional form? Inputs (all from the public repo clone at /home/user/repo): data/m3d/E\_coli\_v4\_Build\_6/... M3D Build 6 compendium arena agent main workspace/revision\_reproducibility/ data/m3d/E\_coli\_v4\_Build\_6/E\_coli\_v4\_Build\_6\_chips907probes4297.tab download/deepseek\_bridge\_rebuilt/v6\_locked\_path\_fluxes.npz (57 x 2583) data/bigg\_models/iJO1366.json gene -> reaction rules download/novelty\_v15\_reaction\_sampling\_e22.csv 433-gene panel + controls download/deepseek\_bridge/v6\_layer\_decision.csv deposited kappa^mu, kappa\_v\_lex data/precise/data/gene\_info.csv operon blocks Reproduces the specification of arena agent main workspace/extended\_empirical\_controls.py (operon-cluster sandwich OLS) without cobra, then varies only the transformation applied to the flux controls and to the score. """ import json, re from collections import defaultdict import numpy as np, pandas as pd from scipy import stats ROOT = "/home/user/repo" RR = ROOT + "/arena agent main workspace/revision\_reproducibility" def ols\cluster(y, X, groups): y = np.asarray(y, float); X = np.asarray(X, float); n, p = X.shape inv = np.linalg.pinv(X.T @ X); b = inv @ (X.T @ y); res = y - X @ b u = pd.unique(groups); meat = np.zeros((p, p)) for g in u: ix = np.asarray(groups) == g; s = X\[ix\].T @ res\[ix\]; meat += np.outer(s, s) cov = inv @ meat @ inv \* (len(u) / (len(u) - 1)) \* ((n - 1) / (n - p)) se = np.sqrt(np.maximum(np.diag(cov), 0)); df = len(u) - 1 pv = 2 \* stats.t.sf(np.abs(b / se), df); crit = stats.t.ppf(.975, df) ci = np.c\\[b - crit \* se, b + crit \* se\] r2 = float(1 - (res @ res) / np.sum((y - y.mean()) \\ 2)) return b, se, pv, ci, r2, len(u), int(np.linalg.matrix\_rank(X)) # ---------------------------------------------------------------- outcome comp = RR + "/data/m3d/E\_coli\_v4\_Build\_6" expr = pd.read\_csv(comp + "/E\_coli\_v4\_Build\_6\_chips907probes4297.tab", sep="\\t", index\_col=0) psd = pd.read\_csv(ROOT + "/data/m3d/E\_coli\_v4\_Build\_6/E\_coli\_v4\_Build\_6.probe\_set\_descriptions", sep="\\t") loc = dict(zip(psd.probe\_set\_name, psd.locus.astype(str))) expr.index = \[loc.get(x, x) for x in expr.index\] if expr.index.duplicated(keep=False).any(): expr = expr.groupby(level=0).mean() ref = expr\[\[f"WT\_MOPS\_glucose\_r{i}" for i in range(1, 6)\]\].mean(axis=1) times = {"t135": \[f"WT\_MOPS\_stationary\_r{i}" for i in (1, 2)\], "t330": \[f"WT\_MOPS\_stationary2\_r{i}" for i in (1, 2)\], "t480": \[f"WT\_MOPS\_stationary3\_r{i}" for i in (1, 2)\], "t720": \[f"WT\_MOPS\_stationary4\_r{i}" for i in (1, 2)\]} resp = pd.DataFrame({k: expr\[v\].mean(axis=1) - ref for k, v in times.items()}).abs().max(axis=1).rename("response") # ---------------------------------------------------------------- trajectory traj = np.load(RR + "/download/deepseek\_bridge\_rebuilt/v6\_locked\_path\_fluxes.npz") V = traj\["fluxes"\]; rids = \[str(x) for x in traj\["reaction\_ids"\]\] mj = json.load(open(ROOT + "/data/bigg\_models/iJO1366.json")) assert \[r\["id"\] for r in mj\["reactions"\]\] == rids ix = {r: i for i, r in enumerate(rids)} grx = {} for r in mj\["reactions"\]: for tok in set(re.findall(r"b\\d{4}", r.get("gene\_reaction\_rule", "") or "")): grx.setdefault(tok, \[\]).append(ix\[r\["id"\]\]) absV = np.abs(V); dV = np.abs(np.diff(V, axis=0)) tv = dV.sum(axis=0); stepmax = dV.max(axis=0); maxflux = absV.max(axis=0); meanflux = absV.mean(axis=0) met2rx = defaultdict(list) for i, r in enumerate(mj\["reactions"\]): for m in r\["metabolites"\]: met2rx\[m\].append(i) deg = np.zeros(len(rids)) for m, lst in met2rx.items(): for i in lst: deg\[i\] += len(lst) - 1 panel = pd.read\_csv(ROOT + "/download/novelty\_v15\_reaction\_sampling\_e22.csv") v6 = pd.read\_csv(ROOT + "/download/deepseek\_bridge/v6\_layer\_decision.csv") d = panel.merge(v6\[\["gene\_bnumber", "kappa\_mu"\]\], on="gene\_bnumber", how="inner", validate="one\_to\_one").set\_index("gene\_bnumber") d\["response"\] = resp; d\["baseline\_expr"\] = ref d\["log\_active"\] = np.log1p(pd.to\_numeric(d.n\_reactions\_active, errors="coerce")) d\["log\_total"\] = np.log1p(pd.to\_numeric(d.n\_reactions\_total, errors="coerce")) d\["log10\_kappa\_mu"\] = np.log10(pd.to\_numeric(d.kappa\_mu, errors="coerce").replace(0, np.nan)) d\["log10\_kappa\_V\_E22"\] = np.log10(pd.to\_numeric(d.kappa\_V\_max, errors="coerce").replace(0, np.nan)) ko = pd.read\_csv(ROOT + "/arena agent main workspace/reference\_growth\_deletion\_control.csv", index\_col=0) d\["reference\_growth\_loss\_fraction"\] = ko.growth\_loss\_fraction.reindex(d.index) d\["reference\_essential"\] = ko\["essential\_at\_1e-6"\].reindex(d.index).astype(float) feats = \["mean\_abs\_flux", "max\_abs\_flux", "mean\_path\_TV", "max\_path\_TV", "mean\_step\_flux", "mean\_rxn\_degree", "max\_rxn\_degree"\] rows = \[\] for g in d.index: js = grx.get(g, \[\]) rows.append(\[0.0\] \* 7 if not js else \[meanflux\[js\].mean(), maxflux\[js\].max(), tv\[js\].mean(), tv\[js\].max(), stepmax\[js\].mean(), deg\[js\].mean(), deg\[js\].max()\]) d = pd.concat(\[d, pd.DataFrame(rows, index=d.index, columns=feats)\], axis=1) gi = pd.read\_csv(ROOT + "/data/precise/data/gene\_info.csv", index\_col=0) d\["operon"\] = gi.operon.reindex(d.index).astype(str) d = d.replace(\[np.inf, -np.inf\], np.nan).dropna( subset=\["response", "log10\_kappa\_mu", "log10\_kappa\_V\_E22", "baseline\_expr", "log\_active", "log\_total", "dominant\_gpr\_class", "operon", "reference\_growth\_loss\_fraction", "reference\_essential", \*feats\]) print(f"analysis set: n={len(d)} genes, {d.operon.nunique()} operon blocks") # ---------------------------------------------------------------- exact identities ratio = d.max\_path\_TV / d.kappa\_mu print(f"\\n\[identity\] max\_path\_TV / kappa\_mu: min {ratio.min():.10f} max {ratio.max():.10f} (4.2/1.4 = {4.2/1.4:.10f})") print(f"\[identity\] max\_path\_TV == (4.2/1.4)\kappa\_mu for all genes: {np.allclose(ratio, 4.2/1.4, rtol=1e-9)}") print(f"\[identity\] spearman(kappa\_mu, max\_path\_TV) = {stats.spearmanr(d.kappa\_mu, d.max\_path\_TV).statistic:.10f}") print(f"\[identity\] spearman(kappa\_mu, max\_abs\_flux) = {stats.spearmanr(d.kappa\_mu, d.max\_abs\_flux).statistic:.6f}") print(f"\[identity\] pearson(log10 kappa\_mu, log10 max\_abs\_flux) = {stats.pearsonr(np.log10(d.kappa\_mu), np.log10(d.max\_abs\_flux)).statistic:.6f}") print(f"\[identity\] kappa\_mu / 1.4 = |dv/dq\_glc| implied; kappa\_v\_lex / kappa\_mu^2 (single-reaction genes): " f"{np.unique(np.round((d.kappa\_v\_lex/d.kappa\_mu\\*2)\[d.kappa\_mu>0\], 6))\[:5\]}") def fit(dd, ctrl\_cols, score\_col=None): cols = list(ctrl\_cols) + (\[score\_col\] if score\_col else \[\]) b, se, pv, ci, r2, G, rk = ols\_cluster(dd.response, dd\[cols\].astype(float), dd.operon.to\_numpy()) out = {"r2": r2, "rank": rk, "p": len(cols)} if score\_col: k = cols.index(score\_col) out.update(beta=b\[k\], lo=ci\[k, 0\], hi=ci\[k, 1\], pval=pv\[k\]) return out def build(dd, ctrl\_transforms, score\_transform): dd = dd.copy() ctrl = \[\] for c in feats: for tf in ctrl\transforms: name = f"z\{tf}\_{c}" dd\[name\] = tf(dd\[c\]); ctrl.append(name) dd\["z\_score"\] = score\_transform(dd.kappa\_mu) cont = \["baseline\_expr", "log\_active", "log\_total"\] + ctrl + \["z\_score"\] for c in cont: dd\[c\] = (dd\[c\] - dd\[c\].mean()) / dd\[c\].std(ddof=0) cat = pd.get\_dummies(dd.dominant\_gpr\_class.astype(str), prefix="gpr", drop\_first=True, dtype=float) dd = pd.concat(\[dd, cat\], axis=1); dd\["const"\] = 1.0 dd\["z\_gl"\] = (dd.reference\_growth\_loss\_fraction - dd.reference\_growth\_loss\_fraction.mean()) / dd.reference\_growth\_loss\_fraction.std(ddof=0) base = \["const", "z\_baseline\_expr", "z\_log\_active", "z\_log\_total", \cat.columns\] return dd, base, ctrl def report(label, dd, base, ctrl, extra=()): c0 = base + ctrl + list(extra) m0 = fit(dd, c0); m1 = fit(dd, c0, "z\_score") # collinearity of the score with the controls Xc = dd\[c0\].astype(float).to\_numpy(); ys = dd\["z\_score"\].astype(float).to\_numpy() bj = np.linalg.pinv(Xc.T @ Xc) @ (Xc.T @ ys); rs = ys - Xc @ bj r2s = float(1 - (rs @ rs) / np.sum((ys - ys.mean()) \\* 2)) print(f"\\n\[{label}\]") print(f" controls R2={m0\['r2'\]:.6f} rank={m0\['rank'\]}/{m0\['p'\]}") print(f" controls+score R2={m1\['r2'\]:.6f} rank={m1\['rank'\]}/{m1\['p'\]} dR2={m1\['r2'\]-m0\['r2'\]:.6f} " f"beta={m1\['beta'\]:.4f} CI=\[{m1\['lo'\]:.4f},{m1\['hi'\]:.4f}\] p={m1\['pval'\]:.4g} " f"R2(score~controls)={r2s:.6f} VIF={1/max(1e-300,1-r2s):.4g}") l1p = lambda x: np.log1p(np.maximum(0, x)) l10 = lambda x: np.log10(np.maximum(x, 1e-12)) dd, base, ctrl = build(d, \[l1p\], l10); report("as reported: controls log1p, score log10", dd, base, ctrl) dd, base, ctrl = build(d, \[l1p\], l10); report("as reported + growth-loss control", dd, base, ctrl, \["z\_gl"\]) dd, base, ctrl = build(d, \[l10\], l10); report("matched: controls log10, score log10", dd, base, ctrl) dd, base, ctrl = build(d, \[l1p\], l1p); report("matched: controls log1p, score log1p", dd, base, ctrl) dd, base, ctrl = build(d, \[l1p, l10\], l10); report("flexible: controls log1p AND log10, score log10", dd, base, ctrl) dd, base, ctrl = build(d, \[l1p, l10\], l1p); report("flexible: controls log1p AND log10, score log1p", dd, base, ctrl) # ---------------------------------------------------------------- leverage diagnosis dd, base, ctrl = build(d, \[l1p\], l10) lev = dd\[dd.log10\_kappa\_mu < -2\].sort\_values("kappa\_mu") print(f"\\n\[leverage\] {len(lev)} of {len(dd)} genes have log10(kappa\_mu) < -2 " f"(kappa\_mu < 0.01); their score range {lev.kappa\_mu.min():.3e}..{lev.kappa\_mu.max():.3e}") print(lev\[\["kappa\_mu", "max\_path\_TV", "max\_abs\_flux", "response"\]\].to\_string()) keep = dd\[dd.log10\_kappa\_mu >= -2\] print(f"\\n\[leverage\] refit of the reported specification dropping those {len(dd)-len(keep)} genes (n={len(keep)}):") c0 = base + ctrl m0 = fit(keep, c0); m1 = fit(keep, c0, "z\_score") print(f" controls R2={m0\['r2'\]:.6f}; +score R2={m1\['r2'\]:.6f} dR2={m1\['r2'\]-m0\['r2'\]:.6f} " f"beta={m1\['beta'\]:.4f} CI=\[{m1\['lo'\]:.4f},{m1\['hi'\]:.4f}\] p={m1\['pval'\]:.4g}") print(f" pearson r(log10 kappa\_mu, response) all n={len(dd)}: {stats.pearsonr(dd.log10\_kappa\_mu, dd.response).statistic:.4f}; " f"excluding the {len(dd)-len(keep)}: {stats.pearsonr(keep.log10\_kappa\_mu, keep.response).statistic:.4f}")
+
+Open
+
+Readmanuscript\_v37\_2.txt
+
+Readmanuscript\_v37\_2.txt
+
+Readmanuscript\_v37\_2.txt
+
+Readmanuscript\_v37\_2.txt
+
+Wroteverify/enrichment\_complex\_level.py95 lines
+
+enrichment\_complex\_level.pyPYTHON
+
+#!/usr/bin/env python3 """Repo verification: are the top-quartile regulon/operon enrichments of kappa^mu driven by GPR complexes (subunits of one reaction share an identical score)? Inputs: /home/user/repo download/deepseek\_bridge/v6\_layer\_decision.csv deposited kappa^mu (433 genes) arena agent main workspace/revision\_reproducibility/download/ deepseek\_bridge\_rebuilt/v6\_locked\_path\_fluxes.npz locked 57-point path data/bigg\_models/iJO1366.json GPR rules data/precise/data/TRN.csv, gene\_info.csv PRECISE regulons / operons """ import json, re from collections import defaultdict import numpy as np, pandas as pd from scipy import stats ROOT = "/home/user/repo" RR = ROOT + "/arena agent main workspace/revision\_reproducibility" traj = np.load(RR + "/download/deepseek\_bridge\_rebuilt/v6\_locked\_path\_fluxes.npz") V = traj\["fluxes"\]; rids = \[str(x) for x in traj\["reaction\_ids"\]\] mj = json.load(open(ROOT + "/data/bigg\_models/iJO1366.json")) ix = {r: i for i, r in enumerate(rids)} grx = {}; rxn\_genes = {} for r in mj\["reactions"\]: gs = sorted(set(re.findall(r"b\\d{4}", r.get("gene\_reaction\_rule", "") or ""))) rxn\_genes\[r\["id"\]\] = gs for g in gs: grx.setdefault(g, \[\]).append(ix\[r\["id"\]\]) dt = 1.0 / (len(V) - 1) D2 = np.abs(V\[2:\] - 2 \* V\[1:-1\] + V\[:-2\]) / dt peak = D2.max(axis=0) v6 = pd.read\_csv(ROOT + "/download/deepseek\_bridge/v6\_layer\_decision.csv").set\_index("gene\_bnumber") nz = v6\[v6.kappa\_mu > 0\].copy() nz\["argmax\_rxn"\] = \[rids\[int(np.argmax(peak\[grx\[g\]\]))\] if g in grx else None for g in nz.index\] nz\["complex\_size"\] = \[len(rxn\_genes.get(r, \[\])) for r in nz.argmax\_rxn\] print(f"nonzero-score genes: {len(nz)}") print("genes whose score-maximising reaction is a multi-gene complex:") print(nz.complex\_size.value\_counts().sort\_index().to\_string()) print(f" in complexes of size >=3: {int((nz.complex\_size>=3).sum())} of {len(nz)} " f"({100\*(nz.complex\_size>=3).mean():.1f}%)") # ---- top quartile at gene level n = len(nz); q = n // 4 order = nz.sort\_values("kappa\_mu", ascending=False) top = order.iloc\[:q\].copy() print(f"\\ntop quartile: {len(top)} genes; distinct scores among them: {top.kappa\_mu.round(9).nunique()}; " f"genes in complexes of size >=3: {int((top.complex\_size>=3).sum())}") print("largest identical-score groups in the top quartile:") print(top.groupby(top.kappa\_mu.round(9)).size().sort\_values(ascending=False).head(8).to\_string()) # ---- complex-level collapse: one observation per score-maximising reaction nz\["is\_top"\] = nz.index.isin(top.index) comp = nz.groupby("argmax\_rxn").agg(n\_genes=("kappa\_mu", "size"), kappa=("kappa\_mu", "max"), is\_top=("is\_top", "max")).reset\_index() print(f"\\ncomplex-level table: {len(comp)} distinct score-maximising reactions " f"({int(comp.is\_top.sum())} in the top quartile)") gene2comp = dict(zip(nz.index, nz.argmax\_rxn)) trn = pd.read\_csv(ROOT + "/data/precise/data/TRN.csv", index\_col=0) trn\["regulator"\] = trn.regulator.astype(str) gi = pd.read\_csv(ROOT + "/data/precise/data/gene\_info.csv", index\_col=0) operon = gi.operon.reindex(nz.index).astype(str) REG = \["CRP", "Cra", "Fur", "FNR", "RpoS", "Fis", "ArcA", "NarL", "IHF", "RpoD", "NagC"\] print("\\nregulon enrichment, gene level vs complex level (one-sided Fisher; panel = 424 nonzero genes)") print(f"{'reg':6s} {'gene: top/panel':>16s} {'fold':>6s} {'p':>10s} | {'complex: top/panel':>20s} {'fold':>6s} {'p':>10s}") for reg in REG: targets = set(trn.gene\id\[trn.regulator.str.lower() == reg.lower()\]) & set(nz.index) if not targets: print(f"{reg:6s} (no targets in panel)"); continue a = len(targets & set(top.index)); b = len(targets) tab = \[\[a, b - a\], \[len(top) - a, n - b - (len(top) - a)\]\] \, p\_g = stats.fisher\_exact(tab, alternative="greater") # complex level tc = {gene2comp\[g\] for g in targets} topc = set(comp.argmax\_rxn\[comp.is\top\]) a2 = len(tc & topc); b2 = len(tc) tab2 = \[\[a2, b2 - a2\], \[len(topc) - a2, len(comp) - b2 - (len(topc) - a2)\]\] \, p\_c = stats.fisher\_exact(tab2, alternative="greater") print(f"{reg:6s} {a:6d}/{b:<9d} {a/b/(len(top)/n):6.2f} {p\_g:10.2e} | {a2:8d}/{b2:<11d} {a2/b2/(len(topc)/len(comp)):6.2f} {p\_c:10.2e}") # ---- operon level op = pd.DataFrame({"operon": operon, "is\_top": nz.is\_top}).groupby("operon").agg( n=("is\_top", "size"), any\_top=("is\_top", "max")) op\["all\_top"\] = op.n == op.groupby("operon").is\_top.transform("size").groupby(op.index).transform("max") if False else op.any\_top big = op\[op.n >= 3\] print(f"\\noperons with >=3 panel genes: {len(big)}; of these, operons entirely in the top quartile: " f"{int(big.any\_top.sum())}") top\_ops = op\[op.any\_top\] print(f"operons containing >=1 top-quartile gene: {len(top\_ops)}; genes in them: {int(top\_ops.n.sum())}") print("operons contributing the most top-quartile genes:") print(top\_ops.sort\_values("n", ascending=False).head(8).to\_string())
+
+Open
+
+I cloned the repository at d05dc13 and re-derived the key quantities from the deposited artifacts rather than trusting the manuscript's summaries. The earlier critique holds up in its main lines, three of its points are wrong and must be withdrawn, and the code and data expose several problems that are more serious than anything in the original critique.
+
+Verification scripts and their outputs are in /home/user/verify/; the clone is at /home/user/repo.
+
+1\. What the repo confirms
+
+*   The score is a glucose flux-control coefficient, exactly. From the locked 57-point trajectory (revision_reproducibility/download/deepseek_bridge_rebuilt/v6_locked_path_fluxes.npz) and the iJO1366 GPR rules, for all 424 nonzero genes:
+    *   κ^μ = 1.4·|∂v\_r/∂q\_glc| for the gene's top reaction.
+    *   The reaction's total flux variation along the path is (20/7)·κ^μ (ratio 2.8571428556–2.8571428573).
+    *   κ\_V,lex = (20/7)²·κ^μ² for all 261 single-reaction genes (8.163265305–8.163265307).
+    *   The "value-layer comparator" is an exact quadratic function of the score, and the "first-difference flux-movement control" is an exact rescaling of it.
+*   The four corners are path corners, not chamber crossings. In audit_package/reaction_D2_event_ledger_8x.csv, all 440 flagged reactions have nonzero jumps at all four corners, in the fixed ratio 1/2: 1: 1: 1/2 (0.4999–0.5000, 0.9999–1.0000, 0.4999–0.5000). The active set is identical at every corner. The "440-reaction census" is simply the set of reactions with a nonzero glucose control coefficient; 30 of the 440 have no GPR.
+*   The iJO1366 "replication" has no events. download/v17_insight_substantiation.json → V_drift_free_interior.ijo_glucose_one_chamber gives D2\_total 6.48e-9, reactions\_with\_mass 0, interior crossings 0, anchor kinks 4. m1_summary.json → ijo_glucose gives 2 detected events, 0 material, D2\_max 8.4e-11, MWU p = 0.30, AUC 0.61.
+*   The two halves never meet. Unchanged: the iML1515 sweeps have events but no gene analysis; the gene analysis is iJO1366 on a path with zero chamber crossings.
+
+2\. Earlier points corrected or withdrawn
+
+*   "Anchors unspecified" — resolved. The anchors are in four places: q\_glc = \[5.0, 4.2, 3.4, 2.7, 2.0, 1.5, 1.2, 1.0\], q\_o2 = \[22.0, 18.5, 15.0, 12.0, 9.0, 7.0, 5.5, 5.0\]. The manuscript (line 2085) gives only the endpoints and the count.
+    
+*   "κ^μ defined as max but the code sums" — withdrawn. The deposited score is the peak. Recomputed from the locked trajectory, the max-over-stencils form reproduces all 433 deposited values to 9.1e-11, and the generating script is revision_reproducibility/scripts/e24_layer_decision_reproduce.py (D2[:, ridx].max()). Definition 2.x and lines 1290–1292 are correct.
+    
+    However, the two scripts the artifact map cites for the census and the tie-break (scripts/e24_measure_kappa.py:197, scripts/v8_tiebreak_robustness.py:249) use the sum over stencils. On this path that is exactly 3× the peak for every gene, so v8_tiebreak_robustness.csv is 3× the defined score (TB0/deposited = 3.0000000000–3.0000000363 for all 424 genes). Therefore:
+    
+    *   The tie-break table's "max absolute change 9.3 × 10⁻⁵" (line 1574) is 3.1 × 10⁻⁵ in κ^μ units.
+    *   The "control reproduces V5 digit-exactly" check is a correlation check and cannot detect the factor 3.
+    *   The 288.768923 mass (lines 299, 1298, 1416) is the sum-form mass; the peak score's own total is 96.256 (= 1.4 × 68.7545).
+*   "ρ = 0.07 with n = 66 gives p = 0.58, not 0.38" — withdrawn as an arithmetic error. ρ = 0.07, p = 0.38 is Spearman(χ, J\_dR) over all 160 pairs (recomputed 0.0705, p = 0.3755). The real defect is the comparison across different samples (see 3.1).
+    
+*   "Eight heaviest reactions sum to 23.4%, the same as the glycolysis share" — coincidence, not an error. Both numbers are in the artifact.
+    
+*   "Branch-adjacent undefined" — defined in the artifact, not in the paper. The threshold is d\* = 9 (a metabolite in ≥9 reactions). The manuscript reports d\* = 9 and 16 but omits d\* = 6 (0.625 → 0.667, permutation p = 0.25). The 98.6% figure (line 811) counts 85.8% of all reactions as branch/currency-adjacent, and "74.4% of the internal mass" (line 876) has a 59.5% count baseline. These need their baselines stated.
+    
+*   "Support 421–440 vs 883/1937" — garbled, withdrawn. The artifact supports 421 (glucose 1) → 440 (glucose 10) bracketing 438.
+    
+*   "Table 3 aceA zero vs 5.19e-11" — consistent (κ\_final = 0, D2\_total = 5.19e-11).
+    
+
+3\. New problems the repo reveals, by severity
+
+3.1 The construction-order result (lines 962–979) is an artefact of ties and GPR duplication
+
+The generator is scripts/v17_insight_substantiation.py:441–452: P = (κ\_i − κ\_j)/(κ\_i + κ\_j), A = (h\_i − h\_j)/(h\_i + h\_j), sample = pairs with κ\_i + κ\_j > 0 (n = 66).
+
+*   31 of the 66 have P = A = 0 exactly (28 atp–atp subunit pairs, 3 nuo–nuo). np.sign(0) == np.sign(0) counts them as sign agreements, so 59/66 = 31 ties + 28 real agreements among the 35 non-tied pairs. The binomial p for 28/35 is 5.1e-4, not 2.4e-11.
+*   Among the 35 non-tied pairs, Spearman ρ = 0.009 (p = 0.96). Fourteen rows share one (P, A) value (the sdh–nuo subunit combinations), four share another (atp–nuo), three another (cyo–nuo), and six have |A| < 1e-12.
+*   The 35 contain only 13 distinct (P, A) values. Collapsed to those: ρ = −0.10 (p = 0.74), sign agreement 9/13 (p = 0.27). Across all 66 rows there are 18 distinct (κ\_i, κ\_j, h\_i, h\_j) combinations; 54 of 66 rows are duplicates within 6 groups.
+*   The "null" ρ = 0.07 is over 160 pairs, of which 130 have exactly zero asymmetry. On the same 66 pairs, Spearman(J\_dR, A) = 0.073 (p = 0.56), so the null is not a sample artefact, but the sentence compares different samples.
+
+The "candidate ordering hypothesis" is not supported by the deposited data.
+
+3.2 The epistasis–overlap correlations (lines 925–930) are zero-inflation artefacts
+
+*   1,824 of 2,779 rows have J = 0 and ε = 0. Within the rows with any overlap, Spearman(|ε|, J\_support) = 0.144 (n = 648) and Spearman(|ε|, J\_dR) = −0.040 (p = 0.27, n = 783). The 0.865 with J\_dR is produced entirely by the (0, 0) block.
+*   The table has only 201 distinct (κ\_i, κ\_j, κ\_ij, ε) tuples. De-duplicated (n = 200), the correlations are 0.538 and 0.599.
+
+The claim that the two correlations "distinguish active/inactive support changes from material flux displacement" is not supported.
+
+3.3 "Pure emergence epistasis" of the 40 synthetic-lethal pairs is a constant of the zero-growth state (lines 931–933)
+
+*   39 of the 40 pairs have κ\_ij = ε = 18414.902542344, identical to 12 digits; the 40th (acnB+acnA) has 18884.133038133. All 40 have growth\_ij = 0.
+*   Those two numbers are the endpoint κ of the two M1 titrations that also end at zero growth: kd\_tktA κ\_final = 18414.902542343996 and kd\_gltA κ\_final = 18884.133038132593.
+*   κ\_ij for a lethal pair is therefore the squared distance between the WT flux and the lexicographic zero-growth flux vector, set by the maintenance and uptake constraints. It is not undefined, but it carries no information about the gene pair.
+*   The machinery is otherwise sound: κ\_ij(pfkA+pfkB) = 244.645344 = κ\_final(kd\_pfkA), because pfkB is inactive in the model.
+
+3.4 The score's incremental association beyond flux controls depends on a transform mismatch (lines 1113–1122)
+
+I reproduced the reported model exactly (controls log1p, score log10): R² 0.5573 → 0.5711, β = 0.185, CI \[0.064, 0.306\], p = 0.0028. The control "max path total variation" is (20/7)·κ^μ exactly, so:
+
+| Specification | ΔR² | β (per SD) | 95% CI | p |
+| --- | --- | --- | --- | --- |
+| As reported: controls log1p, score log10 | 0.0137 | 0.185 | \[0.064, 0.306\] | 0.0028 |
+| Matched log10 | 0.0000 | not identified (R² = 1.000000 on controls) | — | 0.60 |
+| Matched log1p | 0.0068 | 3.02 | \[−0.20, 6.25\] | 0.066 |
+| Both transforms in controls, score log10 | 0.0000 | not identified | — | 0.45 |
+
+The 0.185 coefficient is a functional-form artefact of comparing log10(κ^μ) with log1p-transformed flux controls.
+
+3.5 The baseline-adjusted primary association is a between-group contrast (lines 1277–1278, 2114–2120)
+
+*   176 of 424 genes have κ^μ < 0.01 (max |v| < 0.03), with log10 scores spanning 4.5 decades (2.8e-7 to 7.9e-3).
+*   Partial r given the reference level: all 424, 0.269 (p = 1.8e-8); κ^μ ≥ 0.01 (n = 248), 0.088 (p = 0.17); κ^μ < 0.01 (n = 176), 0.030 (p = 0.69).
+*   Baseline expression plus the single indicator I(κ^μ ≥ 0.01) gives R² = 0.5286, higher than baseline plus continuous log10 κ^μ (0.5249). With the indicator in the model, the score coefficient is 0.079, CI \[−0.076, 0.234\], p = 0.32.
+*   This is threshold-dependent (at 1e-3 the bulk partial r is 0.20; at 1e-1 the top 111 genes have 0.069, p = 0.47). The relationship is saturating, not linear, and the Pearson r on log10 κ^μ is a crude summary of it.
+
+3.6 Tie-break: units and the "5.0 vs 9.3e-5" puzzle (lines 1566–1576)
+
+The unit issue is in 3.2 above. The puzzle is explained by the operator: a flux difference that is constant or affine along the path has zero second difference. TB3 changes fluxes by at most 2.5e-3 yet changes the score by 2.2e-3 (sum-form), while TB1/TB2/TB4 change fluxes by 5.0 and the score by at most 1.6e-4. The manuscript juxtaposes the two numbers without explaining, and does not list which reactions differ.
+
+3.7 The M1 battery counts one experiment twice (lines 723–736)
+
+kd\_zwf and kd\_gnd are numerically the same titration: D2\_total 3.0103554730 vs 3.0103554704, κ\_final 58.57163871265266 for both, endpoint growth 0.873398 for both. The oxidative PPP branch is linear, so blocking zwf or gnd is the same perturbation. "Eleven iML1515 runs crossed detected active-set boundaries" is ten distinct perturbations.
+
+3.8 eno: the off-event segment is not affine (lines 745–753)
+
+m1_summary.json → kd_eno.top_segments lists segment 91–109 (19 points) with max\_abs\_residual 3.2889 (relative 0.0041). The manuscript reports the off-event mass (1.336375 of 1.336379) but still states that between events the paths are "piecewise affine to solver precision (event-free segment residuals ≤ 1.2 × 10⁻¹⁰)". That segment is a sub-threshold active-set change the detector missed (18 material vs 20 detected events).
+
+3.9 Regulon and operon enrichment (lines 1157–1273, Table 4)
+
+*   The gene-level top quartile is 106 genes with 36 distinct scores; 63 are in complexes of ≥3 subunits.
+*   Collapsing to one observation per score-maximising reaction (284 units, 48 in the top quartile):
+
+| Regulon | Complex level | p |
+| --- | --- | --- |
+| CRP | 21/48 | 8.8e-7 |
+| Cra | 15/27 | 1.3e-6 |
+| Fur | 15/18 | 1.9e-10 |
+| FNR | 22/49 | 2.2e-7 |
+| RpoS | 18/25 | 1.2e-10 |
+| Fis | 7/16 | 0.0088 |
+| ArcA | 16/56 | 0.0105 |
+| NarL | 2/8 | 0.40 |
+| IHF | 6/19 | 0.080 |
+| RpoD | 36/187 | 0.095 |
+| NagC | 1/3 | 0.43 |
+
+Seven of the eleven survive BH q < 0.10, not eleven. The core enrichments are real, but four are not robust to complex-level collapse.
+
+*   31 operons have ≥3 panel genes (142 genes); 7 of them (43 genes) are entirely in the top quartile: nuo (13), atp (9), sdhCDAB-sucABCD (8), cyo (4), ptsHI-crr, thrLABC, pdhR-aceEF-lpd (3 each). 47 of the 106 top-quartile genes sit in operons with ≥3 panel genes, so the gene-level permutation p-values are anti-conservative.
+
+3.10 Artifact map and reproducibility (lines 2155–2199)
+
+*   24 of the 34 paths in the map resolve against the repository root, not against arena agent main workspace/ as the caption states. Only the ledger, the v6 certificates and the conceptual map are workspace-relative.
+*   The ledger exists at arena agent main workspace/audit_package/reaction_D2_event_ledger_8x.csv, but its README says it is "not yet part of the public GitHub repository".
+*   The wall-coordinate table (Table 2), the interior-architecture numbers and the construction-order numbers trace to download/v17_insight_substantiation.json, which is not in the map. The order analysis is generated by scripts/v17_insight_substantiation.py, not by the M3 script the map names.
+*   "372-check numerical suite": the newest audit script (scripts/audit_v32_numbers.py) contains 304 checks and targets journal_manuscript_v22.tex. The number 372 is the count of manuscript number sites in the v32 ledger (scripts/make_audit_v32.py).
+*   The public scripts hard-code BASE = "/home/z/my-project" (scripts/e24_measure_kappa.py), so they do not run from the repository.
+
+3.11 A pre-specified external test exists and has not been run
+
+arena agent main workspace/audit_package/prediction_test/gse4706/ contains a locked plan for GSE4706 (Franchini & Egli 2006; 40 h and 500 h glucose-limited cultures), with frozen operon-grouped folds, a rebuilt flux comparator and the M3D baseline-expression vector. Its status is: "No GSE4706 outcomes were joined to predictors; no association or prediction was run."
+
+The plan's baseline model includes the maximum absolute associated-reaction flux, and it states that the score and flux burden are near rank-identical, that GSE4706 lacks the measured uptake trajectory, and that it cannot establish mechanism. The decision rule requires the paired cluster-bootstrap CI for out-of-fold MSE improvement to exclude zero. This is the cleanest available test of the flux-proxy question and should be run or disclosed as outstanding.
+
+3.12 The follower-variable toy and the real model point in opposite directions (lines 1005–1012)
+
+The repo's own verifier says that in the toy "the flux layer is genuinely degenerate, so its kink structure is a pure tie-break artifact" (revision_reproducibility/verify_alexandrov_bridge.py, AX-6). On the real reference path the flux layer is tie-break-invariant to 3e-5. The toy shows what can happen, not what happens in the model.
+
+4\. Not resolvable from the repo
+
+The theory points stand as written: Proposition 2.3 for an OR gate, Proposition B.2's mesh assumption, Theorem B.1's scope, and the chamber test based on ∇Φ continuity. The GSE64021 accession/design mismatch is external. The value/flux arithmetic at lines 1002–1018, the worked example, the missing crosswalks and the uncommitted M3D tarball also remain open.
+
+5\. Revision list, in priority order
+
+1.  Withdraw or restate the construction-order result (962–979) with the tie and duplicate structure.
+2.  Restate the epistasis–overlap correlations (925–937) with the zero-inflation block and the de-duplicated n.
+3.  Replace "pure emergence epistasis" for the 40 lethal pairs (931–933) with the zero-growth constant.
+4.  Add the matched-transform and within-group analyses to the flux-control paragraph (1099–1144).
+5.  Correct the tie-break units (Table 5, 1571–1576) and state why a 5.0 flux difference leaves the score unchanged.
+6.  Count zwf/gnd as one titration (723–736) and reconcile the eno off-event segment with the affine claim (745–753).
+7.  Report the complex-level regulon enrichment and the operon composition (1157–1273).
+8.  Fix the artifact-map base path, add download/v17_insight_substantiation.json and scripts/v17_insight_substantiation.py, correct the ledger README, and describe the audit suite accurately (2155–2199).
+9.  Add the anchors and the identities κ^μ = 1.4|K\_r| = (7/20)·TV\_r to Methods (2082–2107).
+10.  Report or disclose the GSE4706 test.
