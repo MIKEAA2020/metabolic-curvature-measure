@@ -1,0 +1,101 @@
+\section{From tangent histories to finite-depth certificates}
+\label{sec:tangent-finite-v28}
+Proposition~\ref{prop:tangent-sequential-v27} supplies a uniform
+radius for all optimizer histories, but its proof bounds entire
+optimal sets and may be conservative. A particular tangent history
+admits a sharper, computable \emph{path-specific} test.
+
+\begin{proposition}[A selected tangent history lifts whenever its slacks allow]
+\label{prop:finite-tangent-lift-v28}
+Use the exact hypotheses and notation of
+Proposition~\ref{prop:tangent-sequential-v27}, and fix a tangent
+history $z_0=0,z_1,\ldots,z_N$, each $z_j$ minimizing
+$\|z-z_{j-1}\|_1$ over $D_j$. Let
+$s_{ji}=(b_j-A_jx_0)_i\ge0$ and
+$g_{ji}=(c_j-A_jz_j)_i$. Define
+\[
+ \varepsilon_* =\min_{j,i:g_{ji}<0}\frac{s_{ji}}{-g_{ji}},
+\]
+with the minimum of the empty set interpreted as $+\infty$.
+For every $\varepsilon>0$ with $\varepsilon\le\varepsilon_*$,
+$x_j=x_0+\varepsilon z_j$ is feasible at every stage and is a
+sequential L1 optimizer relative to $x_{j-1}$. If $\varepsilon_*=0$
+there is no such positive interval. For finitely many positive fixed
+coordinatewise deviation caps, also impose the corresponding explicit
+bounds $\varepsilon |(z_j-z_{j-1})_k|$ below each cap. The statement
+also holds for two selected histories on the common allowed interval.
+\end{proposition}
+\begin{proof}
+For every inequality, its lifted slack is exactly
+$s_{ji}+\varepsilon g_{ji}$. Thus the stated interval is equivalent
+to nonnegativity of all inequalities along this selected history;
+$Ez_j=Ex_0=0$ gives equality feasibility. Every feasible normalized
+competitor for the original stage lies in $D_j$, since its active
+inequalities reduce to those defining $D_j$. The selected $z_j$
+minimizes distance from $z_{j-1}$ on this larger set and is itself
+feasible after lifting, so it also minimizes over the original
+normalized set. The L1 objective scales by $\varepsilon$. The cap
+condition makes the selected deviation representation feasible; caps
+only remove competitors. No uniqueness or global uniform-radius
+assertion is required.
+\end{proof}
+This is a constructive local-to-finite bridge: exact tangent optimality
+and explicit slack calculations certify an actual sequence over its
+individual interval. Feasibility alone would not suffice without
+optimality on the \emph{true} tangent sets, and neither condition implies
+a physical trajectory. Conversely, crossing the first slack threshold
+invalidates this selected lift, not necessarily every other selected
+history or the full uniform theorem.
+
+\begin{remark}[Which finite constraints invalidate the selected model lift?]
+\label{rem:finite-tangent-slacks-v28}
+For the tolerance-classified tangent vectors in
+Remark~\ref{rem:tangent-model-v27}, evaluating the affine bound gaps
+identifies specific candidate-dependent crossings. For the selected
+sdhD--nuoG forward and reverse paths, the first lower-bound crossings
+are approximately $1.18\times10^{-5}$ and $1.16\times10^{-5}$,
+respectively, at GCALDD and MALS; their reference slack is about
+$2.36\times10^{-7}$. The PPPGO3 lower bound crosses around
+$9.83\times10^{-5}$ in the forward path and produces the much larger
+$0.249$-scale violation reported at depth $0.125$. For the selected
+zwf--gnd forward path, the first crossings are approximately $0.0150$;
+the selected reverse path's first reported crossing is about $0.184$.
+These are evaluated from the recorded floating-point vectors and affine
+bounds, not exact certificates. The $10^{-8}$ activity classification,
+near-zero slacks, nonzero reference mass residual, and approximate LP
+optimality mean the exact hypotheses of
+Proposition~\ref{prop:finite-tangent-lift-v28} have not been verified.
+In particular, a numerically lifted feasible vector is not thereby
+shown to optimize the true finite-depth problem.
+\end{remark}
+
+\begin{remark}[Conditional faces and sampled first-stage ties]
+\label{rem:face-selection-v28}
+We minimized and maximized the biomass coordinate on the second-stage
+L1 face, conditional on each \emph{specified} first-stage reference,
+allowing an absolute $10^{-8}$ slack above the numerical optimum.
+For the sdhD--nuoG tangent paths of
+Remark~\ref{rem:tangent-model-v27}, the forward conditional interval
+is approximately $[-0.461067754,-0.461067734]$ and the reverse
+interval $[-0.462831635,-0.462831627]$. Their difference is positive
+for these fixed references. At finite depth $0.125$, the corresponding
+conditional biomass intervals are approximately
+$[0.803191938,0.803191945]$ and $[0.813317220,0.813317459]$,
+respectively, giving a negative forward-minus-reverse interval.
+These are numerical near-optimal-face probes, not exact certified bounds.
+
+To examine sensitivity to the first-stage tie, we additionally solved
+six numerical first-stage probes per orientation, minimizing and
+maximizing biomass, PPPGO3, and MALS over a face with the same
+$10^{-8}$ objective allowance, plus the original selected reference.
+For this finite collection of seven references per orientation, the
+sampled tangent forward-minus-reverse biomass differences lie within
+approximately $[0.00176387,0.00176441]$ for sdhD--nuoG and
+$[-0.01230657,-0.01230635]$ for zwf--gnd, when combined with the
+second-stage near-face probes. This is a finite sensitivity analysis,
+not a global range over all first-stage optimal references or an exact
+bilevel certificate. It reinforces that the sign contrast does not
+vanish under these particular perturbations, while leaving broader
+selector sensitivity open. Solver tolerances and objective allowances
+are recorded with the scripts and results.
+\end{remark}

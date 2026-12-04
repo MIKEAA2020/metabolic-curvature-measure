@@ -1,0 +1,209 @@
+{
+  "baseline_residual": 3.836930773104541e-13,
+  "baseline_bound_violation": 0.0,
+  "active_tolerance": 1e-08,
+  "rows": [
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "reverse": false,
+      "radius_tolerance_classified": 2.2367436842765608e-10,
+      "details": [
+        {
+          "objective": 25.834125223407483,
+          "mass_residual": 1.865174681370263e-14,
+          "bound_violation": 0.0,
+          "R_bound": 25.834125223407497,
+          "conservative_radius": 9.146920561418104e-09,
+          "active_lower": 1788,
+          "active_upper": 2
+        },
+        {
+          "objective": 125.27993674244433,
+          "mass_residual": 1.7763568394002505e-13,
+          "bound_violation": 0.0,
+          "R_bound": 201.7179059069043,
+          "conservative_radius": 1.1714512409289694e-09,
+          "active_lower": 1788,
+          "active_upper": 4
+        },
+        {
+          "objective": 0.0,
+          "mass_residual": 1.3500311979441904e-13,
+          "bound_violation": 0.0,
+          "R_bound": 528.2292576779187,
+          "conservative_radius": 4.4734873685531215e-10,
+          "active_lower": 1788,
+          "active_upper": 3
+        },
+        {
+          "objective": 0.0,
+          "mass_residual": 1.3500311979441904e-13,
+          "bound_violation": 0.0,
+          "R_bound": 1056.4585153558373,
+          "conservative_radius": 2.2367436842765608e-10,
+          "active_lower": 1788,
+          "active_upper": 1
+        }
+      ]
+    },
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "reverse": true,
+      "radius_tolerance_classified": 1.4319514214575934e-10,
+      "details": [
+        {
+          "objective": 124.79344586411017,
+          "mass_residual": 3.197442310920451e-14,
+          "bound_violation": 0.0,
+          "R_bound": 124.79344586411011,
+          "conservative_radius": 1.893550495028004e-09,
+          "active_lower": 1788,
+          "active_upper": 3
+        },
+        {
+          "objective": 25.991404505921544,
+          "mass_residual": 7.105427357601002e-14,
+          "bound_violation": 0.0,
+          "R_bound": 399.6365471883095,
+          "conservative_radius": 5.912939966446308e-10,
+          "active_lower": 1788,
+          "active_upper": 4
+        },
+        {
+          "objective": 0.0,
+          "mass_residual": 1.4921397450962104e-13,
+          "bound_violation": 5.103231205672021e-15,
+          "R_bound": 825.1072196000265,
+          "conservative_radius": 2.863902842915187e-10,
+          "active_lower": 1788,
+          "active_upper": 2
+        },
+        {
+          "objective": 0.0,
+          "mass_residual": 1.4921397450962104e-13,
+          "bound_violation": 3.437896668734286e-15,
+          "R_bound": 1650.214439200053,
+          "conservative_radius": 1.4319514214575934e-10,
+          "active_lower": 1788,
+          "active_upper": 1
+        }
+      ]
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "reverse": false,
+      "radius_tolerance_classified": 5.683299943225215e-10,
+      "details": [
+        {
+          "objective": 27.937231587639914,
+          "mass_residual": 6.661338147750939e-15,
+          "bound_violation": 0.0,
+          "R_bound": 27.937231587639964,
+          "conservative_radius": 8.458343141515195e-09,
+          "active_lower": 1788,
+          "active_upper": 2
+        },
+        {
+          "objective": 27.758307344816828,
+          "mass_residual": 6.217248937900877e-15,
+          "bound_violation": 0.0,
+          "R_bound": 89.96873307174022,
+          "conservative_radius": 2.626497930162144e-09,
+          "active_lower": 1788,
+          "active_upper": 3
+        },
+        {
+          "objective": 0.0,
+          "mass_residual": 1.2673861959910937e-11,
+          "bound_violation": 0.0,
+          "R_bound": 207.89215205324598,
+          "conservative_radius": 1.136659988645043e-09,
+          "active_lower": 1788,
+          "active_upper": 2
+        },
+        {
+          "objective": 0.0,
+          "mass_residual": 1.2354561818028742e-12,
+          "bound_violation": 0.0,
+          "R_bound": 415.78430410649196,
+          "conservative_radius": 5.683299943225215e-10,
+          "active_lower": 1788,
+          "active_upper": 1
+        }
+      ]
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "reverse": true,
+      "radius_tolerance_classified": 5.681868818947626e-10,
+      "details": [
+        {
+          "objective": 27.95468590976545,
+          "mass_residual": 9.103828801926284e-15,
+          "bound_violation": 0.0,
+          "R_bound": 27.95468590976555,
+          "conservative_radius": 8.453061928686787e-09,
+          "active_lower": 1788,
+          "active_upper": 2
+        },
+        {
+          "objective": 9.013662455592414,
+          "mass_residual": 1.3322676295501878e-15,
+          "bound_violation": 0.0,
+          "R_bound": 90.00364171599139,
+          "conservative_radius": 2.625479221584109e-09,
+          "active_lower": 1788,
+          "active_upper": 3
+        },
+        {
+          "objective": 0.0,
+          "mass_residual": 5.417888360170764e-14,
+          "bound_violation": 0.0,
+          "R_bound": 207.94451501962274,
+          "conservative_radius": 1.1363737637895252e-09,
+          "active_lower": 1788,
+          "active_upper": 2
+        },
+        {
+          "objective": 0.0,
+          "mass_residual": 3.552713678800501e-15,
+          "bound_violation": 0.0,
+          "R_bound": 415.8890300392455,
+          "conservative_radius": 5.681868818947626e-10,
+          "active_lower": 1788,
+          "active_upper": 1
+        }
+      ]
+    }
+  ],
+  "order_coefficients": [
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "biomass": 0.0017638863325847298,
+      "l1": 1.6446319993901621
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "biomass": -0.012306391635460621,
+      "l1": 16.854055096368903
+    }
+  ]
+}

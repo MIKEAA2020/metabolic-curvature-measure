@@ -1,0 +1,48 @@
+=== Target 5 - n=4 non-abelian generalization of A-E ===
+
+Claim A: Held-out 3D margin erosion
+  Verdict: CONFIRMED
+  predicted: [0.18161498 0.05026246 0.10829817 0.20700781 0.09418523 0.22422301
+ 0.11974183 0.10075666 0.0966482  0.01418897 0.09877861 0.05701116
+ 0.01741912 0.08071154 0.00358639 0.17178533 0.01009199 0.19130033
+ 0.08011258 0.07027398]
+  observed: [0.18172234 0.04776542 0.10832294 0.20542617 0.09667554 0.21838511
+ 0.12453053 0.10300732 0.09604428 0.01327664 0.09601732 0.05871657
+ 0.01917332 0.0810833  0.00374241 0.17883344 0.00921478 0.19187989
+ 0.08216055 0.06924299]
+  slope: 0.9976409460295693
+  r_squared: 0.9982904722401273
+
+Claim B: Orientation reversal (n=4)
+  Verdict: CONFIRMED
+  predicted: 1.0
+  observed: 0.9991723014640731
+  rel_error: 0.0008276985359269018
+
+Claim C: Holonomy-area + non-abelian signature
+  Verdict: CONFIRMED
+  predicted: 3.141592653589793
+  observed: 3.1386213421118145
+  r_squared: 0.9999972389107025
+  c2_fit: 0.05257818815099741
+  rel_error: 0.000945797818371952
+  c_comm_fit: 13.334205248922977
+  c_comm_target: 13.957728399277759
+  rel_err_comm: 0.044672251280304734
+  r_squared_comm: 0.999576622208385
+  sameplane_max: 0.0
+
+Claim D: Repeated-loop fatigue (n=4, so(3))
+  Verdict: CONFIRMED
+  predicted: 29
+  observed: 30
+  rel_error: 0.034482758620689655
+
+Claim E: Total-variance (n=4, non-abelian)
+  Verdict: CONFIRMED
+  T_loop: 0.39591842009273415
+  T_control: 11.472526486186625
+  T_noncommute: 22.215622921408375
+
+Results CSV: /home/user/companion_v22/revised_figures/claims_ae_n4_results.csv
+Figure: /home/user/companion_v22/revised_figures/claims_ae_n4_nonabelian.png
