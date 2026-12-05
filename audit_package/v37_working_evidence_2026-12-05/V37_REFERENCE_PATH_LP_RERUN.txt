@@ -1,0 +1,45 @@
+V37 V6 reference-path LP rerun and comparison
+
+Fresh solver rerun command:
+  python audit_package/audit_v37_reference_path_segment_certificate.py
+  python audit_package/audit_v37_path_rerun_compare.py
+
+The rerun script is a staging copy of `certify_v6_reference_path_segments.py` with output redirected to V37-specific files under audit_package. It reran 8 anchors and 7 straight path intervals using the locked iJO1366 model assembly and LPEngine, seed 20240901, HiGHS 1.16.0 simplex, presolve off, primal/dual feasibility tolerances 1e-7, and stage tolerances 1e-9 hybrid. It writes a new certificate JSON and fresh primal/dual witness archive; original V6 artifacts were not overwritten.
+
+Certificate outcome:
+  - all stage certificates pass on all seven intervals;
+  - anchor-to-anchor convex primal/dual interpolation and stage-3 full-column-rank checks pass;
+  - midpoint checks reproduce stage-1 value, stage-2 value, and stage-3 flux (see JSON for maxima);
+  - this certifies the selected map on the fixed 1D reference path to solver tolerances, not on a 2D neighborhood or globally.
+
+Fresh witness comparison against the locked 57-point path and certified global K:
+  - 8 anchors, 2,583 reactions; reaction order checked against iJO1366 JSON and locked path;
+  - maximum absolute difference between fresh stage-3 anchor fluxes and locked path anchor fluxes: 5.418721027439233e-12;
+  - maximum absolute discrepancy of fresh path secants from certified K·Δq: 2.518429909059705e-12 per component; maximum segment L1 discrepancy 9.626855020249904e-12;
+  - offset b derived as v_fresh(q0) − K q0 gives maximum all-anchor affine reconstruction residual 2.9510838217561286e-12 (L1 norm of b = 17.49677219636647).
+  - reaction-level K columns and derived offset are saved in `V37_REGENERATED_AFFINE_MAP_BY_REACTION.csv`.
+
+Scope qualification: this is a fresh solver rerun using the same locked LPEngine/model assembly, not an independently reimplemented model builder. The K matrix is taken from the existing certified 2D witness archive and cross-checked against fresh path secants; the offset is freshly derived from an anchor. Thus the pathwise selected-flux/affine relation is strongly corroborated, while a separately rebuilt 2D Jacobian remains a distinct, stronger independence test.
+
+Artifacts and SHA-256:
+  audit_v37_reference_path_segment_certificate.py
+    a3ad89fd762f013f7aa4b5a7915672ce594c4c6fb5043d89b11da7331eaa02f1
+  V37_REFERENCE_PATH_SEGMENT_CERTIFICATES.json
+    3fe2a976e2b1d98b360af555939c736e1d7cb2fc45d291cf9ebc60155fc917a5
+  V37_REFERENCE_PATH_SEGMENT_WITNESSES.npz
+    d46b8c9174efe5b483271f79c61c88f042e13f79e4d48eb982f212b10df5931f
+  audit_v37_path_rerun_compare.py
+    d1dfe53a71543f70fbd500c066788d4e00aeb13c860fcfda11572b8e35d18e3d
+  V37_PATH_RERUN_COMPARISON.json
+    6fb336d4b0d8a3f330e052bf21e3d98e8aaa2854caef2fe2237c5467cc9dff66
+  V37_REGENERATED_AFFINE_MAP_BY_REACTION.csv
+    1e019a9ef37202310cf574c1c8cfbf27f3666ab43dcd7d491ffd883ea7b6cddd
+  V37_REFERENCE_PATH_SEGMENT_RERUN.stdout.log
+    53bad8f998b3fcddbc324feaeb316d440eee320578f1c525f1436e42af8df4fb
+
+Additional same-turn cross-check of the existing 16-triangle 2D witness archive:
+  Command: `python verify_v6_glc_o2_lshaped_global_certificate_v26.py`
+  Outcome: PASS on 16 triangles / 18 unique vertices; reconstructed bounds 0; max stationarity 1.71685e-11; max primal-dual gap 7.69205e-10; max cross-complementarity 4.54747e-10; max pairwise triangle K L1 difference 1.95635e-11; common affine-plane vertex error 5.60477e-12. This is a witness audit using the existing LPEngine/model assembly, not an independent model-builder implementation.
+  Captured output: `V37_V6_TRIANGLE_WITNESS_RECHECK.json` (SHA-256 adc2bcdb33a03ac42fe223f7ae3bc39072b9496bd3bdd58c3eff3b117a1c180c).
+
+This did not access Dropbox or modify the manuscript, PDF, release checksums, or freeze.

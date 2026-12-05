@@ -1,0 +1,63 @@
+{
+  "status": "Fresh solver rerun on the eight path anchors; comparison is against pinned path/certificate artifacts. Uses the same locked LPEngine and model assembly, so it is a fresh solve but not an independent model-builder implementation.",
+  "solver_settings": "HiGHS simplex, presolve off, primal/dual feasibility tolerances 1e-7; stage tolerances 1e-9 hybrid; seed 20240901 for fixed tie-break weights.",
+  "n_anchors": 8,
+  "n_reactions": 2583,
+  "reaction_order_matches_model_and_locked_path": true,
+  "max_abs_fresh_anchor_flux_vs_locked_path": 5.418721027439233e-12,
+  "max_abs_fresh_anchor_flux_vs_geometry_archive": 5.418721027439233e-12,
+  "max_secant_component_vs_certified_Kdq": 2.518429909059705e-12,
+  "max_secant_L1_vs_certified_Kdq": 9.626855020249904e-12,
+  "fresh_anchor_affine_offset_reconstruction_max_abs": 2.9510838217561286e-12,
+  "fresh_offset_l1": 17.49677219636647,
+  "segments": [
+    {
+      "segment_index": 0,
+      "secant_vs_certified_K_dq_max_abs": 8.462952560961412e-13,
+      "secant_vs_certified_K_dq_L1": 5.506839065144187e-12
+    },
+    {
+      "segment_index": 1,
+      "secant_vs_certified_K_dq_max_abs": 1.2771589341653566e-12,
+      "secant_vs_certified_K_dq_L1": 4.8830164224753485e-12
+    },
+    {
+      "segment_index": 2,
+      "secant_vs_certified_K_dq_max_abs": 2.518429909059705e-12,
+      "secant_vs_certified_K_dq_L1": 8.234687623179585e-12
+    },
+    {
+      "segment_index": 3,
+      "secant_vs_certified_K_dq_max_abs": 2.2419774370341372e-12,
+      "secant_vs_certified_K_dq_L1": 9.626855020249904e-12
+    },
+    {
+      "segment_index": 4,
+      "secant_vs_certified_K_dq_max_abs": 1.2805381754965595e-12,
+      "secant_vs_certified_K_dq_L1": 7.752662069811502e-12
+    },
+    {
+      "segment_index": 5,
+      "secant_vs_certified_K_dq_max_abs": 1.5826229216031606e-13,
+      "secant_vs_certified_K_dq_L1": 2.188735357467083e-12
+    },
+    {
+      "segment_index": 6,
+      "secant_vs_certified_K_dq_max_abs": 7.52588963370826e-13,
+      "secant_vs_certified_K_dq_L1": 3.693841342057719e-12
+    }
+  ],
+  "reaction_level_affine_map_csv": {
+    "path": "audit_package/V37_REGENERATED_AFFINE_MAP_BY_REACTION.csv",
+    "sha256": "1e019a9ef37202310cf574c1c8cfbf27f3666ab43dcd7d491ffd883ea7b6cddd"
+  },
+  "input_sha256": {
+    "revision_reproducibility/download/deepseek_bridge_rebuilt/v6_locked_path_fluxes.npz": "27acc2c6614896f08d21560a696b9deca9fcc7f5c812f01cfe86d6b425da4132",
+    "audit_package/V37_REFERENCE_PATH_SEGMENT_WITNESSES.npz": "d46b8c9174efe5b483271f79c61c88f042e13f79e4d48eb982f212b10df5931f",
+    "v6_path_geometry_locked_original_equal_segment_sampling.npz": "9d72d65c9305c58ae0120b1c1423b2ec939104639e6c8127c44414ccf5f0d6eb",
+    "v6_glc_o2_lshaped_global_witnesses.npz": "77dadc69a19873b0486af07984ecf3c4390144030faac3b6a89dd92ec7c4aa3d",
+    "revision_reproducibility/data/bigg_models/iJO1366.json": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+    "revision_reproducibility/scripts/lp_engine.py": "79157dd74f499199af83e7fe190fc8319847e6aff0779284a30566f33f075c0e"
+  },
+  "interpretation": "The fresh anchor LP solutions reproduce the locked path fluxes to about 5.42e-12 and their seven secants agree with the certified common affine Jacobian K applied to \u0394q to about 2.52e-12 max component error. Combined with the path-segment convex primal-dual certificates this is strong path-specific corroboration, not a broader 2D or independent-model-builder result."
+}

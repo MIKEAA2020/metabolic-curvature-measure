@@ -1,0 +1,28 @@
+V37 M3/MOMA: all-row rerun with explicit WT-bounds terminal solve
+
+Command (from /home/user/audit_package):
+  python audit_v37_m3_moma_wt_restoration_rerun.py
+
+The rerun reconstructed the WT pFBA reference and re-solved all 160 ordered records in the deposited `m3_path.csv` using the pinned iML1515 model and the M3 LP engine byte-identical to the pinned `scripts/lp_engine.py` at commit c796b8907a00f36f4e951e5ce749a48ad583b92a. It then explicitly performed a final L1-MOMA solve under WT bounds, using each terminal single-KO state as the MOMA reference.
+
+WT reference: biomass reaction `Ec_biomass_iML1515_core_75p37M`; growth `0.8769972144269699`; pFBA L1 `769.7902364345663`.
+
+WT-restoration result:
+  - All 320 terminal states were feasible within WT bounds.
+  - The added final solve changed terminal states by at most L1 `6.255e-7` (max single-reaction absolute change `9.141e-8`).
+  - This is the expected consequence of the problem definition: the terminal state is itself feasible under the relaxed WT bounds and is the reference, so it has zero attainable L1 movement (up to solver tolerance). Relaxing genotype bounds therefore leaves that state in place; it does not reset fluxes to the WT pFBA vector.
+  - The existing h quantities remain terminal-flux distances to the WT pFBA reference, not evidence that the flux state returned to WT. A final WT-bounds MOMA step with the prior terminal flux as reference is not an independent state-return test.
+
+Important rerun discrepancy: exact algorithm/model inputs did not reproduce every deposited MOMA value in this environment (Python 3.13.18, SciPy 1.17.1, HiGHS 1.16.0). Across the 160 rows, median differences were essentially zero, but maxima were `260.515` for chi, `18.856` for h_ifirst and `4.164` for h_jfirst. Thirty chi rows and 23 h_ifirst rows differed by more than 1e-6; nine chi rows and five h_ifirst rows differed by more than 1. The pinned MOMA LP is a single-stage L1 objective without a tie-break. This makes alternative optimal flux states/backend sensitivity plausible, but the precise cause is not yet established. Consequently, endpoint semantics are clarified, but the deposited MOMA row values are not fully independently reproduced; inspect discordant rows, alternate optima, and original solver/runtime before promoting those values.
+
+Input hashes (model, engine, deposited path/pair tables) are embedded in `V37_M3_MOMA_WT_RESTORATION_RERUN.json`.
+
+Artifacts and SHA-256:
+  audit_v37_m3_moma_wt_restoration_rerun.py
+    fa7d4199e22af22ebcf6f0c712c004d9eff43ecd90efc93b48feb21126117829
+  V37_M3_MOMA_WT_RESTORATION_RERUN.json
+    f51c0f3d0fba874a9b926031f2f956f196be9d7a5db4779c747476ca2d7b5469
+  V37_M3_MOMA_WT_RESTORATION_RERUN.csv
+    b9e2ecb6292730968645987f9ab392c0f1d30c19b6ceeecdff191ad1d2dbc5c3
+
+No manuscript, PDF, release checksum or freeze edits; Dropbox was not accessed.

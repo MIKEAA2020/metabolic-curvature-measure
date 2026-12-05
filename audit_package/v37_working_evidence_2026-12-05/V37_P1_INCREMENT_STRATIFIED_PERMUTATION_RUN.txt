@@ -1,0 +1,18 @@
+V37 P1 max-flux-stratified permutation sensitivity
+
+Command (from /home/user/audit_package):
+  python audit_v37_p1_increment_stratified_permutation.py
+
+50,000 permutations, seed 3. Among 426 positive-score genes, the observed log-kappa/log-max-flux partial correlation is `0.1980` (same statistic as the fresh P1 reproduction), ΔR²=`0.03655`. Permuting log-kappa within 10 equal-count max-flux deciles gives one-sided positive p=`0.00018`, two-sided p=`0.00670` (8 and 334/50,000 replicates, respectively).
+
+Operon-mean sensitivity: collapse to 277 operons by averaging response, log-kappa and log-max-flux within operon, then use 10 flux deciles. Partial r=`0.1618`, ΔR²=`0.02461`; stratified permutation p=`0.00858` one-sided and `0.05158` two-sided. This appears positive in a directional one-sided test but is borderline under a two-sided procedure. It differs from the earlier conventional cluster-sandwich p=`0.0123`, underscoring sensitivity to the inferential procedure.
+
+Interpretation: this reproduces a positive max-flux-adjusted P1 association under the original gene-level stratified-permutation idea, and shows some persistence in an operon-aggregated sensitivity. It is still exploratory: the one-sided directional family was not prespecified; the gene-level randomization does not preserve operon dependence; the operon permutation assumes exchangeability within bins and does not preserve regulon dependence; no growth covariate or multiplicity family was set. Do not promote as confirmatory.
+
+Artifacts and SHA-256:
+  audit_v37_p1_increment_stratified_permutation.py
+    aa340030e7a3d6c6c272c3848f35431f179503aea6281498b1e0050c31d02d0a
+  V37_P1_INCREMENT_STRATIFIED_PERMUTATION.json
+    cd5d69fe8b901fc1971727c27376aef0722989eac97d5d6803f57fcab88abba5
+
+No manuscript/PDF/checksum/freeze edits; Dropbox was not accessed.

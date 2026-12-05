@@ -1,0 +1,33 @@
+V37 GLPK all-stage KKT, convex-patch complementarity, and uniqueness-rank follow-up
+
+Purpose
+  Investigate the discrepancy between GLPK- and archived HiGHS-derived stage-3 positive-reduced-cost masks. The initial 18-vertex comparison showed large mask differences. This follow-up checks GLPK's own primal-dual certificates and rank construction instead of requiring equality to one solver's reduced-cost pattern.
+
+Command (from /home/user/audit_package):
+  python audit_v37_independent_glpk_kkt_rank.py
+
+Implementation
+  The audit independently reads the raw BiGG iJO1366 JSON, assembles the split-variable LP without Cobra or the project LPEngine, and re-solves stages 1, 2, and 3 with GLPK 5.0 at all 18 vertices. It independently checks stationarity, primal feasibility, dual signs, and primal-dual objective gaps for each solver result. For each of the 16 triangles, it also evaluates every vertex's dual multipliers against every other vertex's primal slacks (including each stage's varying bounds and, for stage 3, the pFBA cap). Finally, it builds the stage-3 equality-plus-positive-dual active constraint matrix from the GLPK dual masks and checks structural rank and sparse Gram/LU factorization.
+
+Results
+  - Vertex LPs: all 54 GLPK solves (18 vertices × 3 stages) are optimal.
+  - All three stages: every vertex passes the independent KKT check at `1e-7`; worst residuals (max over bound violation, row violation, stationarity, and primal-dual gap) are stage 1 `1.318e-8`, stage 2 `1.011e-8`, and stage 3 `1.306e-8`. No invalid finite-side column- or row-dual signs were found.
+  - Cross-vertex complementary slackness: all 16 triangles pass at `1e-7` for all three stages. The maximum product over every dual-vertex/primal-slack-vertex pairing is stage 1 `3.306e-9`, stage 2 `7.532e-9`, and stage 3 `6.956e-9`.
+  - GLPK-derived stage-3 uniqueness matrices: all 16 are structurally full column rank, and every sparse Gram/LU factorization succeeds. The minimum absolute LU pivot across triangles is `1.026261705279578e-05`. Each triangle includes one active pFBA-cap inequality row; free columns range from 4,027 to 4,179.
+  - The GLPK stage-3 reduced-cost masks still differ from archived masks by `1,994–2,093` columns per triangle. Yet GLPK's own duals pass KKT and all-stage cross-complementarity, and its distinct active-set matrix is full rank on every triangle. The mask itself is therefore solver-certificate dependent rather than canonical: equality to the archived mask is not required for a valid independent uniqueness check. This resolves the prior ambiguity without claiming the dual vectors or active sets are identical.
+  - The direct cross-backend comparisons remain as recorded in `V37_INDEPENDENT_GLPK_2D_CROSSCHECK_RUN.txt`: maximum stage-3 flux difference `5.733e-9`, triangle-K difference `7.486e-9`, and global affine-plane residual `4.492e-9`.
+
+Scope and limitations
+  - The checks are floating-point and tolerance based (GLPK simplex, `tol_bnd=tol_dj=1e-9`; audit acceptance threshold `1e-7`), not exact-rational proofs.
+  - Coverage is only the explicit two-rectangle L-shaped certificate domain. No claim is made for the full bounding rectangle or all exchange bounds.
+  - The conclusion concerns alternative valid GLPK/HiGHS dual certificates and their rank checks; it does not imply byte-for-byte or active-set identity between backends.
+
+Artifacts (SHA-256)
+  audit_v37_independent_glpk_kkt_rank.py
+    2be7ac8a2f27b05ab0fdef7d3f4e65342fcb22d5a969c53c759a5f0df0821dde
+  V37_INDEPENDENT_GLPK_KKT_RANK.json — per-vertex KKT and per-triangle cross-complementarity/rank results.
+    70d7d8367612d89c61318d4947c0aace12bfd787fc3dd8459abdc71882935d7d
+  V37_INDEPENDENT_GLPK_KKT_RANK.npz — GLPK stage-3 fluxes, reduced costs, row duals, bounds, per-triangle K, and affine coefficients.
+    275867b68aa17d21875b0c3127099d5511519cb73ad41409ca74880ff6749bfc
+
+No manuscript/PDF/release-checksum/freeze edits; Dropbox was not accessed.

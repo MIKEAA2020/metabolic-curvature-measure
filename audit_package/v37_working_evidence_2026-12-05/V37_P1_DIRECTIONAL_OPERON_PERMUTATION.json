@@ -1,0 +1,90 @@
+{
+  "status": "Exploratory block-level permutation; one record per operon, predictor residuals permuted within log-max-flux strata. The directional rule is post-hoc and the test is not confirmatory.",
+  "input_file": "audit_package/V37_P1_SIGNED_DIRECTIONAL_PER_GENE.csv",
+  "n_permutations": 50000,
+  "seed": 20261201,
+  "n_genes_used": 433,
+  "n_operon_units": 277,
+  "mean_genes_per_operon": 1.5379061371841156,
+  "operon_level_partial_correlation_signed_direction_given_logmaxflux": 0.17672359949879907,
+  "operon_level_OLS_beta": 0.024393458378250604,
+  "operon_level_OLS_t": 2.9720750037128996,
+  "operon_level_OLS_p_nominal": 0.0032206956069258884,
+  "flux_stratified_permutation_sensitivity": {
+    "5": {
+      "n_strata": 5,
+      "stratum_sizes": [
+        56,
+        56,
+        54,
+        55,
+        56
+      ],
+      "two_sided_permutation_p": 0.09861802763944721,
+      "permutation_r_95pct": [
+        -0.2238709201196596,
+        0.19505984301399645
+      ],
+      "permutation_r_mean": -0.009178463396779048
+    },
+    "10": {
+      "n_strata": 10,
+      "stratum_sizes": [
+        28,
+        28,
+        28,
+        28,
+        29,
+        25,
+        28,
+        27,
+        30,
+        26
+      ],
+      "two_sided_permutation_p": 0.0750184996300074,
+      "permutation_r_95pct": [
+        -0.1503343030140387,
+        0.22665850536571452
+      ],
+      "permutation_r_mean": 0.032037215365376584
+    },
+    "20": {
+      "n_strata": 20,
+      "stratum_sizes": [
+        22,
+        6,
+        22,
+        6,
+        16,
+        12,
+        17,
+        11,
+        13,
+        16,
+        14,
+        11,
+        16,
+        12,
+        14,
+        13,
+        14,
+        16,
+        14,
+        12
+      ],
+      "two_sided_permutation_p": 0.08417831643367132,
+      "permutation_r_95pct": [
+        -0.14161560479577684,
+        0.22513014261107095
+      ],
+      "permutation_r_mean": -0.007612240218583239
+    }
+  },
+  "caveats": [
+    "The procedure aggregates within operons then permutes residualized direction scores across operons within flux strata; it assumes residual exchangeability between operons within strata.",
+    "It does not control regulon or other cross-operon dependence.",
+    "The score/response contrast and per-gene reaction selector were explored after looking at data; no family correction.",
+    "The same model/engine and M3D expression data are used; not independent validation."
+  ],
+  "input_sha256": "4df513454b1dd936575944e4aa78107926bfe0740d727a1cc0f89bc33808ca14"
+}

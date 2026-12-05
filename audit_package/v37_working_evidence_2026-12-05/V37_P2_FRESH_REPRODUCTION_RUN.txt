@@ -1,0 +1,31 @@
+V37 P2 acetate-switch targeted reproduction
+
+Command (from /home/user/audit_package):
+  python audit_v37_p2_fresh_targeted_reproduction.py
+
+Pinned source commit: 484a9fdff051ecb4d8a3edb74c343a80d586b363. Used the exact pinned V7 P1/P2 LPEngine and 57-point P2 trajectory (8 anchors, 8 subdivisions per segment), iJO1366, seed 20240901. The matched response is the absolute M3D acetate-versus-glucose contrast in `fc_m3d_acetate`.
+
+Score reproduction:
+  - 433 genes in panel; 426 positive P2 kappa scores.
+  - Maximum absolute difference from pinned P2 per-gene score table: 2.522511977076647e-09; median absolute difference 3.6040614936894144e-14.
+
+Exploratory max-flux-adjusted analysis among 426 positive-score genes:
+  - Pearson r(log10 kappa, |acetate response|)=0.223395; Spearman=0.256037.
+  - In-sample R2 for response ~ log10(max absolute path flux)=0.047598; adding log10(kappa) raises it to 0.049997 (ΔR2=0.002399).
+  - Nominal OLS coefficient t=1.034, p=0.302; partial r(log kappa | log max flux)=0.05019, p=0.301.
+  - Operon-cluster sandwich t=0.989, p=0.323.
+  - Transform sensitivity: raw-kappa Pearson r=0.0150 (p=0.757), while log/rank transformations yield positive unadjusted correlations. Treat the transformation dependence as a scope/estimand sensitivity; do not use the unadjusted positive log/rank associations as evidence of incremental P2 signal.
+
+Interpretation: P2 scores reproduce, and the simple max-flux-adjusted analysis is a weak/null incremental control relative to P1. This is exploratory only, uses the same model/engine rather than an independent builder, and does not establish a path-general claim. P2 is outside the V6 certified domain in part; the tests are nominal and no confirmatory family or dependence-aware primary procedure was prespecified.
+
+Artifacts and SHA-256:
+  audit_v37_p2_fresh_targeted_reproduction.py
+    e34123a7acf1bccc191a214671028b57e81a3283dc6d5f87318e557ea842df03
+  V37_P2_FRESH_REPRODUCTION.json
+    18204da6d86a758ae177fe6439c04e86cade1710eed4366250ab6e899a3cabe9
+  V37_P2_FRESH_PER_GENE.csv
+    8aa8031dc6e30a0de1402487d7770a3f1b8a32f6957040cc573ad8a38645947f
+  V37_P2_FRESH_TRAJECTORY.npz
+    22aa8d2072bf7650dd2594a82f984f90cf22614ed4f7c2533e9317d14b8a30e4
+
+No manuscript/PDF/checksum/freeze changes; Dropbox was not accessed.

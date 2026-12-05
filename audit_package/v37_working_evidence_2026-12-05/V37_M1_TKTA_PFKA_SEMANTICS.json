@@ -1,0 +1,91 @@
+{
+  "status": "read-only source/model/trajectory inspection; no LP rerun performed",
+  "source_script": {
+    "path": "audit_package/m1_detector_inputs/scripts__m1_active_set_curvature.py",
+    "sha256": "39a300d0cf6e3e5483bca398607f88cac17cb210634f647111518eed7714cb3c"
+  },
+  "model_copies": [
+    {
+      "path": "audit_package/audit1_working/branch_reconstruction/source/data_iML1515.json",
+      "sha256": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+      "bytes": 990738
+    },
+    {
+      "path": "audit_package/m1_detector_inputs/data__bigg_models__iML1515.json",
+      "sha256": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+      "bytes": 990738
+    }
+  ],
+  "model_copies_identical": true,
+  "genes": {
+    "tktA": {
+      "gene_id": "b2935",
+      "associated_reactions": [
+        {
+          "reaction_id": "TKT1",
+          "gpr": "(b2935 or b2465)"
+        },
+        {
+          "reaction_id": "TKT2",
+          "gpr": "(b2935 or b2465)"
+        }
+      ]
+    },
+    "pfkA": {
+      "gene_id": "b3916",
+      "associated_reactions": [
+        {
+          "reaction_id": "PFK_3",
+          "gpr": "b3916"
+        },
+        {
+          "reaction_id": "PFK_2",
+          "gpr": "b3916"
+        },
+        {
+          "reaction_id": "PFK",
+          "gpr": "(b3916 or b1723)"
+        }
+      ]
+    }
+  },
+  "stored_sweeps": {
+    "tktA": {
+      "path": "audit_package/audit1_working/branch_reconstruction/source/download/m1_m3/m1_kd_tktA.npz",
+      "sha256": "934a145bc570b8737d59685c7cb22de7e6284057d02f1bcc68ea334182451b25",
+      "V_shape": [
+        121,
+        2719
+      ],
+      "t_shape": [
+        121
+      ],
+      "t_first": 0.02,
+      "t_last": 0.0,
+      "n_finite_flux_rows": 121,
+      "reaction_order_matches_model": true
+    },
+    "pfkA": {
+      "path": "audit_package/audit1_working/branch_reconstruction/source/download/m1_m3/m1_kd_pfkA.npz",
+      "sha256": "3d170d50f5b893e29e54e8783f320fd1c852957cbd0f9a809cbae85b7869ab56",
+      "V_shape": [
+        121,
+        2719
+      ],
+      "t_shape": [
+        121
+      ],
+      "t_first": 0.02,
+      "t_last": 0.0,
+      "n_finite_flux_rows": 121,
+      "reaction_order_matches_model": true
+    }
+  },
+  "operation_in_source": {
+    "gene_lookup": "by_name = {g.name: g for g in model.genes}; gene = by_name.get(name)",
+    "reaction_selection": "idxs = [eng.index[r.id] for r in gene.reactions]",
+    "bound_update": "for i in idxs: lb[i] = c * base_lb[i]; ub[i] = c * base_ub[i]",
+    "sweep": "np.linspace(0.02, 0.0, 121)"
+  },
+  "finding": "The stored M1 tktA/pfkA sweeps were generated under reaction-bound co-scaling for every reaction associated to the gene. In this iML1515 model, TKT1/TKT2 and PFK each have OR GPR alternatives; their shared reaction bounds are nevertheless scaled with the target gene. This is not the single-gene GPR-capacity semantics. PFK_2 and PFK_3 have b3916-only GPRs. No conclusion about a corrected GPR-aware sweep is made here."
+}

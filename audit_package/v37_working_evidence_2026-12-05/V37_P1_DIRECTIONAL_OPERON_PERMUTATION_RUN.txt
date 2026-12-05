@@ -1,0 +1,21 @@
+V37 P1 operon-level, flux-stratified directional permutation
+
+Command (from /home/user/audit_package):
+  python audit_v37_p1_directional_operon_permutation.py
+
+Method: collapse the 433 gene rows to 277 operon units by averaging the signed response, selected signed-flux predictor, and log maximum flux within operon; regress both directional predictor and response on an intercept plus log maximum flux; compute the partial correlation; then permute the residualized directional predictor among operons within equal-count log-flux strata. 50,000 permutations, seed 20261201. This is an exploratory conditional-exchangeability approximation, not a prespecified confirmatory test.
+
+Results:
+  - Operon-level partial r(signed direction | log max flux) = 0.1767; conventional OLS t=2.97, nominal p=0.00322.
+  - Two-sided flux-stratified permutation p-values were 0.0986 (5 strata), 0.0750 (10 strata), and 0.0842 (20 strata). The 20-stratum grouping is uneven due tied flux values.
+  - This differs from the gene-level cluster sandwich p=0.256; the apparent direction signal depends on the aggregation/inference procedure. It is not confirmatory evidence.
+
+Caveats: chosen reaction-per-gene directional predictor is post hoc; 10-stratum p≈0.075 does not cross 0.05; permutation assumes residual exchangeability across operons within flux strata and does not address shared regulons or all cross-operon dependence; no multiplicity family was defined; no growth covariate is available; same model/engine and response inputs; no causality or independent validation.
+
+Artifacts and SHA-256:
+  audit_v37_p1_directional_operon_permutation.py
+    4ebbecb42a4546615f518c8b11ab1e3e7cf20c378c1d63becbc501adc1aef66e
+  V37_P1_DIRECTIONAL_OPERON_PERMUTATION.json
+    4e5cd7e5b8d15aa0fcc35d2ae75f241402b729585951df516160b66cc5449617
+
+No manuscript/PDF/checksum/freeze edits; Dropbox was not accessed.

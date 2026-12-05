@@ -1,0 +1,28 @@
+V37 P1/P2 signed slope-jump test at max-curvature stencils
+
+Command (from /home/user/audit_package):
+  python audit_v37_p1p2_signed_slope_event_test.py
+
+For each gene, the script selects its associated reaction/stencil with largest absolute signed second difference (the local slope-jump proxy) on the fresh 57-point path, retaining the sign; the response is the matched signed contrast. P1 response is M3D anaerobic minus aerobic expression; P2 response is the deposited signed M3D acetate contrast. This approximates Agent B’s event-direction proposal, but selection and aggregation are post hoc.
+
+P1 (433 genes; 426 positive-score genes):
+  - Raw signed slope-jump Pearson r=`0.2584` (nominal p=`4.89e-8`), Spearman rho=`0.1282` (p=`0.00757`).
+  - Operon-cluster regression controlling log10(max path flux): beta=`0.01790`, t=`2.14`, p=`0.0329` (277 operons). Restricting to selected events with |jump|>1e-6 retains beta=`0.01759`, p=`0.0352` (417 genes, 273 operons).
+  - Sign concordance is 251/426 = 58.9%; Fisher exact p=`0.666` (no detectable binary sign alignment).
+
+P2 (433 genes; 426 positive-score genes):
+  - Raw Pearson r=`0.00130` (p=`0.978`), Spearman rho=`0.0931` (p=`0.0528`).
+  - Operon-cluster regression controlling log10(max path flux): beta=`0.000685`, t=`0.057`, p=`0.955` (277 operons).
+  - Sign concordance is 256/426 = 60.1%; Fisher exact p=`0.338`.
+
+Interpretation: this event-slope aggregation gives a modest continuous P1 association after the simple max-flux control, but the sign-concordance test is null; P2 is null. This disagreement across continuous and binary direction summaries, coupled with post-selection of the largest event, multiple paths, and nominal inference, prevents a confirmatory directional claim. Event/score thresholds and a primary sign estimand should be prespecified before further interpretation.
+
+Artifacts and SHA-256:
+  audit_v37_p1p2_signed_slope_event_test.py
+    061eebf9f99df9dce132c395752c71a3b88273125e69952603911b312ab20a8e
+  V37_P1P2_SIGNED_SLOPE_EVENT_TEST.json
+    494584918bc5c5d611b5046e78bec9c96e3a8736412008bc23bc7ac3a4bafa56
+  V37_P1P2_SIGNED_SLOPE_EVENT_PER_GENE.csv
+    783555a0c9fe85a32009e9a308475fc8d18f493c675de623a732e9044864b745
+
+No manuscript/PDF/checksum/freeze edits; Dropbox was not accessed.

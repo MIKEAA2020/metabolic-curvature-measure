@@ -1,0 +1,34 @@
+V37 P1 oxygen-limitation targeted reproduction
+
+Command (from /home/user/audit_package):
+  python audit_v37_p1_fresh_targeted_reproduction.py
+
+Pinned source commit: 484a9fdff051ecb4d8a3edb74c343a80d586b363.
+The script used the pinned `scripts/lp_engine.py` byte-for-byte (SHA-256 a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50) and the pinned V7 P1 path specification. It freshly solved all 57 path grid points (8 anchors; 8 subdivisions per segment) with iJO1366 and seed 20240901. The M3D anaerobic response was rebuilt from four M9_WT_anaerobic replicates versus three M9_WT aerobic replicates after probe-to-locus mapping and duplicate-locus averaging.
+
+Fresh score reproduction:
+  - 433 genes in panel; 426 with positive P1 kappa score.
+  - Maximum absolute difference from the pinned V7 P1 per-gene kappa table: 5.361755484045716e-10; median absolute difference: 4.579669976578771e-14.
+  - The matched-response reconstruction has 433 gene rows.
+
+Exploratory incrementality, among 426 positive-score genes:
+  - Pearson r(log10 kappa, |anaerobic response|) = 0.318293; Spearman = 0.241022.
+  - In-sample R2 of response ~ log10(max absolute path flux): 0.067750.
+  - Adding log10(kappa) raises in-sample R2 to 0.104304 (ΔR2=0.036554); nominal OLS coefficient t=4.155, p=3.94e-5.
+  - Partial correlation of log10(kappa) with response controlling log10(max flux): r=0.198016, nominal p=3.86e-5.
+  - Operon-cluster sandwich t=2.519 with 277 clusters, t reference df=276, p=0.01233.
+  - Simple transform checks remain positive: raw-kappa Pearson r=0.23296; rank-kappa Pearson r=0.31559.
+
+These numbers closely reproduce Agent B’s reported P1 partial correlation and operon-cluster result. They remain exploratory: P1 is mostly outside the certified V6 domain; this uses the same model/engine, not an independent builder; inference is nominal and has no prespecified confirmatory multiplicity/dependence family; M3D samples lack a growth-rate covariate; and an association does not establish a mechanism. The stratified permutation, matched-path advantage, event-level tests and full tie-break battery have not been independently rerun here.
+
+Artifacts and SHA-256:
+  audit_v37_p1_fresh_targeted_reproduction.py
+    eb024a2b90b7dd67fbfded4728539ce3e1068b6062f57bb8d82a9090abc4d5fd
+  V37_P1_FRESH_REPRODUCTION.json
+    7334a9eef0d61915618b6716e12aa8739d716cf53a0a18ae9342414b098fc018
+  V37_P1_FRESH_PER_GENE.csv
+    62bc3c1b165805300a02d35eea8517c7a7ce58f362fa900395ade87797adbe29
+  V37_P1_FRESH_TRAJECTORY.npz
+    cf2fa1a546dba7e650051beacec390183853129afb219cd78adfaf5611165b81
+
+Input SHA-256 values are embedded in the JSON. The pinned v7 source script, engine and deposited P1/P2 output tables are staged under `p1p2_inputs/pinned_484a9fd/` and individually hashed. No manuscript/PDF/checksum/freeze changes; Dropbox was not accessed.

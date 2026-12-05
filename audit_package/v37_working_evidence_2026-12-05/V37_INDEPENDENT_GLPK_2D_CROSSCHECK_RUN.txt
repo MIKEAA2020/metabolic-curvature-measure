@@ -1,0 +1,35 @@
+V37 independent GLPK cross-backend check of the V6 2D witnesses
+
+Command (from /home/user/audit_package):
+  python audit_v37_independent_glpk_2d_crosscheck.py
+
+The script is a separate raw BiGG JSON model builder and GLPK 5.0 simplex implementation. It imports neither COBRApy nor the project LPEngine. It constructs split-variable LPs from the raw reaction/metabolite records and solves all three lexicographic stages at all 18 unique certificate vertices (54 LPs total). It then reconstructs each of the 16 stage-3 affine Jacobians from its own GLPK-selected vertex fluxes and compares those to the archived K maps.
+
+Results:
+  - 18/18 vertex solves complete; all 54 GLPK LPs report optimal status.
+  - Max absolute stage-1 biomass objective difference from archived HiGHS witnesses: `6.704950483715777e-11`.
+  - Max absolute stage-2 pFBA objective difference: `5.063040475761227e-08`.
+  - Max stage-3 selected flux component difference: `5.73265346304197e-09`.
+  - Max stage-3 tie-break objective difference: `2.2095250074016803e-08`.
+  - Reconstructing each triangle K from GLPK stage-3 fluxes: max entrywise difference from archived K `7.485866149181675e-09`; max L1-column difference `1.196996301422896e-07`.
+  - Maximum pairwise triangle-K L1-column difference within the independent GLPK reconstruction: `2.1247529949142385e-07`.
+  - One global affine fit through all 18 GLPK vertex fluxes has maximum component residual `4.491855776223019e-09`.
+  - Stage-1/2 objective values agree despite large differences in their selected primal representatives (up to `1000.0` in stage 1 and `5.0` in stage 2); these intermediate representatives are not the final selected stage-3 flux.
+
+The threshold-derived GLPK stage-3 positive-bound reduced-cost masks do not match the archived masks on any of the 16 triangles. Their per-triangle symmetric-difference counts range from `1994` to `2093` columns. This mask disagreement prompted a dedicated follow-up, `V37_INDEPENDENT_GLPK_KKT_RANK_RUN.txt`: it checks GLPK KKT identities at all vertices and all-stage cross-vertex complementary slackness, and derives rank matrices from GLPK's own dual masks. The follow-up passes KKT and cross-complementarity at `1e-7` for all three stages; all 16 GLPK stage-3 uniqueness matrices are structurally full column rank and their Gram/LU factorizations succeed (minimum pivot `1.026e-5`). Thus the archived and GLPK reduced-cost masks are alternative valid dual-certificate selections rather than one required canonical mask; the mask inequality itself is not a failure of the uniqueness check. This conclusion is numerical and does not replace exact-rational verification.
+
+This is distinct-backend and distinct-model-builder numerical validation, but it is not an exact-rational proof. GLPK settings: simplex, `tol_bnd=tol_dj=1e-9`, presolve on. The coverage is only the explicit two-rectangle L-shaped domain; it says nothing about the entire bounding rectangle or all exchange bounds.
+
+Inputs:
+  iJO1366 raw JSON SHA-256 `2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f`.
+
+Artifacts and SHA-256:
+  audit_v37_independent_glpk_2d_crosscheck.py
+    5204a4cc2ed744167d08d09c209ca5c6aeaec9ad2a27f53927bf4ab858d0c3dd
+  V37_INDEPENDENT_GLPK_2D_CROSSCHECK.json
+    2e10a2af69e3cfe2773c57ab34e58f50ff08f2faaf17c8e19d9398545285a005
+  V37_INDEPENDENT_GLPK_2D_WITNESSES.npz
+    2c925c03f594168c30af2f4d7191997c6a96c8623b677b3a89868bbb2c9fae1b
+Run details are recorded in this text file.
+
+No manuscript/PDF/release-checksum/freeze edits; Dropbox was not accessed.

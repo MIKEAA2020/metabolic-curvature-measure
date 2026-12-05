@@ -1,0 +1,149 @@
+{
+  "status": "Exploratory signed slope-jump test at the per-gene maximum |D2 flux| stencil; responses are matched signed P1 and P2 contrasts. This re-implements the Agent B directional event predictor, but is post hoc and not confirmatory.",
+  "definition": "For each gene, select its associated reaction and stencil with largest absolute signed second difference (equivalent to local slope jump) along that path; retain its sign. Compare against signed response. Ties follow model reaction/stencil order.",
+  "results": {
+    "P1": {
+      "n_genes": 433,
+      "n_operons": 284,
+      "pearson_r": 0.2584453110924448,
+      "pearson_p_nominal": 4.8888239777468e-08,
+      "spearman_rho": 0.12818483331638134,
+      "spearman_p_nominal": 0.007570025737815931,
+      "sign_concordance": {
+        "same": 251,
+        "n_nonzero": 426,
+        "fraction": 0.5892018779342723,
+        "fisher_exact_p_nominal": 0.6657591703899497,
+        "odds_ratio": 1.1364205256570714,
+        "2x2": [
+          [
+            24,
+            34
+          ],
+          [
+            141,
+            227
+          ]
+        ]
+      },
+      "operon_cluster_model_unadjusted": {
+        "beta": 0.019660763080328415,
+        "cluster_t": 2.167400723669135,
+        "cluster_p_t_Gminus1": 0.03103817051801944,
+        "n_genes": 433,
+        "n_operons": 284
+      },
+      "operon_cluster_model_control_log_maxflux": {
+        "beta": 0.01790457003905335,
+        "cluster_t": 2.144318728884439,
+        "cluster_p_t_Gminus1": 0.03288072446830129,
+        "n_genes": 426,
+        "n_operons": 277
+      },
+      "operon_cluster_model_control_log_maxflux_kappa_gt_1e-6": {
+        "beta": 0.01758685664050563,
+        "cluster_t": 2.1165487236720724,
+        "cluster_p_t_Gminus1": 0.035206353373196324,
+        "n_genes": 417,
+        "n_operons": 273
+      },
+      "event_magnitude_threshold_sensitivity": {
+        "1e-12": {
+          "genes": 426,
+          "stencils": 6
+        },
+        "1e-09": {
+          "genes": 426,
+          "stencils": 6
+        },
+        "1e-06": {
+          "genes": 417,
+          "stencils": 6
+        },
+        "0.001": {
+          "genes": 314,
+          "stencils": 6
+        }
+      }
+    },
+    "P2": {
+      "n_genes": 433,
+      "n_operons": 284,
+      "pearson_r": 0.001303018908584683,
+      "pearson_p_nominal": 0.9784312595497732,
+      "spearman_rho": 0.093126290033345,
+      "spearman_p_nominal": 0.052813730789559324,
+      "sign_concordance": {
+        "same": 256,
+        "n_nonzero": 426,
+        "fraction": 0.6009389671361502,
+        "fisher_exact_p_nominal": 0.3379357437198889,
+        "odds_ratio": 1.3124003189792663,
+        "2x2": [
+          [
+            29,
+            38
+          ],
+          [
+            132,
+            227
+          ]
+        ]
+      },
+      "operon_cluster_model_unadjusted": {
+        "beta": 0.000268044891952933,
+        "cluster_t": 0.021049523085042002,
+        "cluster_p_t_Gminus1": 0.983220984055637,
+        "n_genes": 433,
+        "n_operons": 284
+      },
+      "operon_cluster_model_control_log_maxflux": {
+        "beta": 0.0006849244586003905,
+        "cluster_t": 0.057005953976317324,
+        "cluster_p_t_Gminus1": 0.9545816996635856,
+        "n_genes": 426,
+        "n_operons": 277
+      },
+      "operon_cluster_model_control_log_maxflux_kappa_gt_1e-6": {
+        "beta": 0.0008163885918492168,
+        "cluster_t": 0.0685926273886801,
+        "cluster_p_t_Gminus1": 0.9453642844932809,
+        "n_genes": 417,
+        "n_operons": 273
+      },
+      "event_magnitude_threshold_sensitivity": {
+        "1e-12": {
+          "genes": 426,
+          "stencils": 8
+        },
+        "1e-09": {
+          "genes": 426,
+          "stencils": 8
+        },
+        "1e-06": {
+          "genes": 417,
+          "stencils": 8
+        },
+        "0.001": {
+          "genes": 314,
+          "stencils": 8
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "revision_reproducibility/data/bigg_models/iJO1366.json": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+    "revision_reproducibility/download/novelty_v17_option_a_e24.csv": "63512771be377a9653a802bba6448c78bdee1fec63484f5cc68737f309436b12",
+    "revision_reproducibility/data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6_chips907probes4297.tab": "abca6ad10106d4f0201b6d4b67b2e19c7472f898cf28010284ecc34aad71e142",
+    "revision_reproducibility/data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6.probe_set_descriptions": "ae8f459529059b723fd9d158907c1c312c7bc9dc271ee782aaf9f0c806662e70",
+    "revision_reproducibility/data/precise/data/gene_info.csv": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d",
+    "audit_package/V37_P1_FRESH_TRAJECTORY.npz": "cf2fa1a546dba7e650051beacec390183853129afb219cd78adfaf5611165b81",
+    "audit_package/V37_P2_FRESH_TRAJECTORY.npz": "22aa8d2072bf7650dd2594a82f984f90cf22614ed4f7c2533e9317d14b8a30e4"
+  },
+  "caveats": [
+    "Argmax reaction/stencil is selected from the same data and is post hoc; weak-score and near-zero stencils can be noise.",
+    "The unadjusted Fisher/binomial and correlation p-values ignore dependence; operon-cluster regression is a basic dependence sensitivity only.",
+    "No predeclared primary directionality family or growth covariate; no mechanism/causality implied.",
+    "Same model/engine and M3D data; no independent validation."
+  ]
+}

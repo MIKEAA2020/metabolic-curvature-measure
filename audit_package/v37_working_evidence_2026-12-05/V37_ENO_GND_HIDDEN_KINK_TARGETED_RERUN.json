@@ -1,0 +1,71 @@
+{
+  "status": "Fresh three-point LP rerun using exact pinned M1 lp_engine.py and the original M1 model/weight/eno-bound-scaling semantics; not a full sweep rerun.",
+  "source_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+  "n_points_rerun": 3,
+  "n_reactions": 2719,
+  "inputs_sha256": {
+    "audit_package/m1_detector_inputs/data__bigg_models__iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+    "audit_package/m1_detector_inputs/PINNED_LP_ENGINE.PY": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+    "audit_package/m1_detector_inputs/PINNED_M1_ACTIVE_SET_CURVATURE.PY": "39a300d0cf6e3e5483bca398607f88cac17cb210634f647111518eed7714cb3c",
+    "audit_package/m1_detector_inputs/download__m1_m3__m1_kd_eno.npz": "cde1a653a6db2484125fd980f3849a036b202e2ebf6f311ae0b60481ec5aed56"
+  },
+  "points": [
+    {
+      "c": 0.0031666666666666683,
+      "archived_c": 0.0031666666666666683,
+      "growth": 0.821626382117295,
+      "s2": 790.956045214933,
+      "fresh_vs_archived_flux_max_abs": 3.023337136198734e-11,
+      "GND_flux_fresh": 3.0612441381805407e-06,
+      "GND_flux_archived": 3.0612216405288918e-06,
+      "ENO_flux_fresh": 3.1666666666666683,
+      "GND_support_at_1e-6": true,
+      "GND_support_at_1e-5": false
+    },
+    {
+      "c": 0.0030000000000000027,
+      "archived_c": 0.0030000000000000027,
+      "growth": 0.8208097145407028,
+      "s2": 792.0845170796466,
+      "fresh_vs_archived_flux_max_abs": 2.213873528944532e-11,
+      "GND_flux_fresh": 3.0612508901128872e-06,
+      "GND_flux_archived": 3.06125045659857e-06,
+      "ENO_flux_fresh": 3.0000000000000027,
+      "GND_support_at_1e-6": true,
+      "GND_support_at_1e-5": false
+    },
+    {
+      "c": 0.0028333333333333335,
+      "archived_c": 0.0028333333333333335,
+      "growth": 0.8199906967019064,
+      "s2": 793.1922542978169,
+      "fresh_vs_archived_flux_max_abs": 1.4346301924206273e-11,
+      "GND_flux_fresh": 0.007197733460500899,
+      "GND_flux_archived": 0.007197733460338862,
+      "ENO_flux_fresh": 2.8333333333333335,
+      "GND_support_at_1e-6": true,
+      "GND_support_at_1e-5": true
+    }
+  ],
+  "GND_three_point_signed_second_difference": 0.007194672202858854,
+  "GND_three_point_abs_second_difference": 0.007194672202858854,
+  "all_reaction_three_point_L1_D2": 0.08968547314226834,
+  "GND_fraction_of_three_point_L1_D2": 0.08022115456140733,
+  "GND_support_transition": {
+    "1e-06": {
+      "flank_supports": [
+        true,
+        true
+      ],
+      "event_at_center": false
+    },
+    "1e-05": {
+      "flank_supports": [
+        false,
+        true
+      ],
+      "event_at_center": true
+    }
+  },
+  "interpretation": "The fresh solves reproduce the archived fluxes around c\u22480.003 and show GND flux near 3.06e-6 on the first two points, then about 7.20e-3 at c\u22480.002833. Thus GND is above the 1e-6 support cutoff on both flanks but below the 1e-5 cutoff on one flank; the same sampled kink is not marked as a support event at 1e-6 but is marked at 1e-5. This reproduces the proposed threshold-sensitive GND marker mechanism locally. It does not establish an exhaustive event census, a continuum breakpoint location, or biological significance."
+}

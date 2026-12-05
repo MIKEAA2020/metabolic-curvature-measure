@@ -1,0 +1,20 @@
+V37 M3/MOMA denominators and endpoint semantics — rerun record
+
+Command (from /home/user):
+  python audit_package/audit_v37_m3_moma_denominators.py
+
+Pinned source inspected at commit c796b8907a00f36f4e951e5ce749a48ad583b92a:
+  https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/c796b8907a00f36f4e951e5ce749a48ad583b92a/scripts/m3_epistasis_path_dependence.py
+Source behavior: WT pFBA reference; MOMA under each single KO; MOMA under double-KO bounds from each single-KO reference; then MOMA under the other single-KO bounds from each corresponding double-KO result. The pinned generator does not perform a final MOMA solve under WT bounds. Therefore h_ifirst/h_jfirst compare the resulting single-KO terminal fluxes with WT, and h_loop_asym compares two different single-KO endpoints. The valid same-double-genotype-bounds order comparison is chi = L1(s_ij_i - s_ij_j).
+
+Read-only recomputation from pinned tables:
+  - `m3_pairs.csv`: 2,779 rows, 2,776 unique unordered gene pairs; 40 synthetic-lethal rows represent 39 unique unordered pairs (one repeated ordering).
+  - `m3_path.csv`: 160 ordered rows, 159 unique unordered pairs; b2465/b2935 appears twice in opposite orders. The path table contains 40 synthetic-lethal and 120 non-synthetic-lethal rows.
+  - Synthetic-lethal checks: all 40 rows have viable singles and double growth <=1e-6; both single-kappa values are <1e-12 for 39 rows. Thirty-nine double-kappa values lie within 1e-6 of their median 18414.902542344; one is 18884.133038133. All 40 rows/39 unique pairs are supported by OR-redundancy in the pinned iML1515 GPRs (this is model-protocol evidence, not biological interaction-strength validation).
+  - At chi > 1e-9: 31/160 = 19.375% across all path rows; 30/120 = exactly 25% among the 120 non-synthetic-lethal rows; 1/40 synthetic-lethal row. Thus the manuscript’s “25% of active pairs” is numerically compatible if “active” means non-SL, but that denominator should be explicit. The pinned V17 summary uses the all-row 19.375% fraction.
+  - h_ifirst > 1e-9: 106/160 = 66.25%, median 109.3382445. This reproduces the number but not the claimed WT-restored return interpretation: the final WT solve is absent.
+  - The construction-order association subset is 66 rows; recomputed P-vs-A Spearman rho 0.44168358, p 0.0002051823; 59/66 same signs (two-sided binomial p 2.38349e-11). This is separate from the 160-row footprint-overlap correlation.
+
+Input hashes are embedded in `V37_M3_MOMA_DENOMINATOR_AUDIT.json`.
+Machine-readable output: `audit_package/V37_M3_MOMA_DENOMINATOR_AUDIT.json`.
+No MOMA LP reruns or corrected WT-restoration solves were performed. No manuscript, PDF, release checksum or freeze edits; Dropbox not accessed.

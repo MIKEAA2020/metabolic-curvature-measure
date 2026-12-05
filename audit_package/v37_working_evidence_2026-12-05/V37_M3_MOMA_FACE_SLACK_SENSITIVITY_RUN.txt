@@ -1,0 +1,21 @@
+V37 M3/MOMA selected primary-objective slack sensitivity
+
+Command (from /home/user/audit_package):
+  python audit_v37_moma_face_slack_sensitivity.py
+
+For discordant pair b3738/b0721, I constrained the MOMA primary L1 objective to the returned optimum plus an explicit slack from 0 through 1e-7, then minimized/maximized MALt2_3pp flux.
+
+Results at nominal zero added slack:
+  - Single-KO b3738 stage: primary objective 272.9656969818407; MALt2_3pp spans 3.3882893883 to 69.3829079332, range 65.9946185449. Objective excess at the two endpoints is -1.7e-13 and +1.3e-12.
+  - Double-KO stage started from b3738: primary objective 150.01278892413643; MALt2_3pp spans 68.1083671619 to 69.3829079332, range 1.2745407713. Endpoint objective excess is below 2.3e-13.
+  - At added slack 1e-9 and 1e-7, ranges are essentially unchanged.
+
+This is stronger than the earlier positive-slack test: HiGHS accepts materially different flux vectors at the same reported primary L1 objective, to floating-point precision, for these two upstream MOMA stages. It is direct numerical evidence of nonunique optimal faces for this specific pair/stage under the current model, engine and solver tolerances. It does not prove the archived and fresh endpoints correspond to the same alternate face, explain every discrepancy, or generalize to all MOMA solves.
+
+Artifacts and SHA-256:
+  audit_v37_moma_face_slack_sensitivity.py
+    215b5f3cc2ee16de4ddf603809288c7614d912cc89f4257276bf35faf261efd8
+  V37_M3_MOMA_FACE_SLACK_SENSITIVITY.json
+    4e894fffab44ad301afd634be9678eff1ed171c99bc5f26f0bb90efa09407d78
+
+No manuscript/PDF/checksum/freeze edits; Dropbox was not accessed.

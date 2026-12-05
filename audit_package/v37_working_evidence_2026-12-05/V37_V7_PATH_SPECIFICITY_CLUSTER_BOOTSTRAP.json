@@ -1,0 +1,168 @@
+{
+  "status": "Exploratory cross-path/cross-response specificity check on the intersection with positive scores for all paths; 20k paired operon-cluster bootstrap replicates.",
+  "n_genes": 424,
+  "n_operons": 276,
+  "score_response_correlation_matrix": {
+    "P0": {
+      "carbon": {
+        "pearson_r_logscore": 0.3953508721724238,
+        "spearman_rho_rawscore": 0.4294854014749407
+      },
+      "anaerobic": {
+        "pearson_r_logscore": 0.25663739636889116,
+        "spearman_rho_rawscore": 0.19280113563290732
+      },
+      "acetate": {
+        "pearson_r_logscore": 0.1663782096975836,
+        "spearman_rho_rawscore": 0.23891857402193512
+      }
+    },
+    "P1": {
+      "carbon": {
+        "pearson_r_logscore": 0.3790600416168616,
+        "spearman_rho_rawscore": 0.4102552083945416
+      },
+      "anaerobic": {
+        "pearson_r_logscore": 0.31747233321927365,
+        "spearman_rho_rawscore": 0.2365251331536392
+      },
+      "acetate": {
+        "pearson_r_logscore": 0.20191853104954868,
+        "spearman_rho_rawscore": 0.26113829239088643
+      }
+    },
+    "P2": {
+      "carbon": {
+        "pearson_r_logscore": 0.39166785374496904,
+        "spearman_rho_rawscore": 0.4339044536036255
+      },
+      "anaerobic": {
+        "pearson_r_logscore": 0.2919497446061205,
+        "spearman_rho_rawscore": 0.23492160511941412
+      },
+      "acetate": {
+        "pearson_r_logscore": 0.2209516855365217,
+        "spearman_rho_rawscore": 0.25368704133710873
+      }
+    }
+  },
+  "matched_minus_mismatched_comparisons": [
+    {
+      "response": "carbon",
+      "matched_score": "P0",
+      "comparison_score": "P1",
+      "r_matched": 0.3953508721724238,
+      "r_other": 0.3790600416168616,
+      "r_difference": 0.01629083055556224,
+      "cluster_bootstrap": {
+        "B_valid": 20000,
+        "ci95": [
+          -0.007016394139854661,
+          0.043033509442313614
+        ],
+        "bootstrap_probability_diff_le_0": 0.0887,
+        "bootstrap_median": 0.01619028555190216
+      }
+    },
+    {
+      "response": "carbon",
+      "matched_score": "P0",
+      "comparison_score": "P2",
+      "r_matched": 0.3953508721724238,
+      "r_other": 0.39166785374496904,
+      "r_difference": 0.003683018427454776,
+      "cluster_bootstrap": {
+        "B_valid": 20000,
+        "ci95": [
+          -0.02142636169097053,
+          0.026043253015107515
+        ],
+        "bootstrap_probability_diff_le_0": 0.3914,
+        "bootstrap_median": 0.003292511010439758
+      }
+    },
+    {
+      "response": "anaerobic",
+      "matched_score": "P1",
+      "comparison_score": "P0",
+      "r_matched": 0.31747233321927365,
+      "r_other": 0.25663739636889116,
+      "r_difference": 0.06083493685038249,
+      "cluster_bootstrap": {
+        "B_valid": 20000,
+        "ci95": [
+          0.020749617434177955,
+          0.10348762241882681
+        ],
+        "bootstrap_probability_diff_le_0": 0.0003,
+        "bootstrap_median": 0.061410575069733964
+      }
+    },
+    {
+      "response": "anaerobic",
+      "matched_score": "P1",
+      "comparison_score": "P2",
+      "r_matched": 0.31747233321927365,
+      "r_other": 0.2919497446061205,
+      "r_difference": 0.025522588613153152,
+      "cluster_bootstrap": {
+        "B_valid": 20000,
+        "ci95": [
+          -0.0044235277082018245,
+          0.05417746005207906
+        ],
+        "bootstrap_probability_diff_le_0": 0.0437,
+        "bootstrap_median": 0.025031426864028816
+      }
+    },
+    {
+      "response": "acetate",
+      "matched_score": "P2",
+      "comparison_score": "P0",
+      "r_matched": 0.2209516855365217,
+      "r_other": 0.1663782096975836,
+      "r_difference": 0.054573475838938096,
+      "cluster_bootstrap": {
+        "B_valid": 20000,
+        "ci95": [
+          -0.007709933875368559,
+          0.12756706271638674
+        ],
+        "bootstrap_probability_diff_le_0": 0.0596,
+        "bootstrap_median": 0.05081211566950147
+      }
+    },
+    {
+      "response": "acetate",
+      "matched_score": "P2",
+      "comparison_score": "P1",
+      "r_matched": 0.2209516855365217,
+      "r_other": 0.20191853104954868,
+      "r_difference": 0.019033154486973014,
+      "cluster_bootstrap": {
+        "B_valid": 20000,
+        "ci95": [
+          -0.03653356993798412,
+          0.0816195066108079
+        ],
+        "bootstrap_probability_diff_le_0": 0.26775,
+        "bootstrap_median": 0.017926853525367215
+      }
+    }
+  ],
+  "bootstrap_seed": 7,
+  "bootstrap_replicates": 20000,
+  "caveats": [
+    "All comparisons are exploratory and unadjusted across paths/responses.",
+    "Cluster bootstrap preserves within-operon gene bundles, not shared regulons or all transcriptome dependence.",
+    "Score and response scales/aggregations differ by path; matching does not imply causal specificity.",
+    "P1 and P2 are outside the V6 certified domain in part; same model/engine, no independent builder."
+  ],
+  "inputs_sha256": {
+    "audit_package/regulon_score_join_inputs/kappa_mu_locked_P0.csv": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55",
+    "audit_package/V37_P1_FRESH_PER_GENE.csv": "62bc3c1b165805300a02d35eea8517c7a7ce58f362fa900395ade87797adbe29",
+    "audit_package/V37_P2_FRESH_PER_GENE.csv": "8aa8031dc6e30a0de1402487d7770a3f1b8a32f6957040cc573ad8a38645947f",
+    "revision_reproducibility/download/novelty_v17_option_a_e24.csv": "63512771be377a9653a802bba6448c78bdee1fec63484f5cc68737f309436b12",
+    "revision_reproducibility/data/precise/data/gene_info.csv": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d"
+  }
+}

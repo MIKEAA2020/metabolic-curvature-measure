@@ -1,0 +1,72 @@
+{
+  "status": "Fresh all-row source-faithful rerun of the 160 ordered deposited MOMA path records, plus explicit MOMA solve under restored WT bounds.",
+  "runtime_versions": {
+    "python": "3.13.18",
+    "scipy": "1.17.1",
+    "highs": "1.16.0"
+  },
+  "source_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+  "rows": 160,
+  "unique_unordered_pairs": 159,
+  "wt_reference": {
+    "biomass_reaction": "Ec_biomass_iML1515_core_75p37M",
+    "growth": 0.8769972144269699,
+    "pFBA_L1": 769.7902364345663,
+    "max_abs_flux_vs_wt_reference_saved_csv_only": "not applicable; WT vector freshly solved"
+  },
+  "reproduction_differences_vs_deposited_csv": {
+    "chi_fresh": 260.51476764961785,
+    "h_ifirst_fresh": 18.85560526478514,
+    "h_jfirst_fresh": 4.163503661486345,
+    "h_asym_fresh": 260.5147676496183
+  },
+  "reproduction_difference_counts": {
+    "chi_fresh": {
+      "n_gt_1e-6": 30,
+      "n_gt_1": 9,
+      "median_abs_diff": 0.0,
+      "p95_abs_diff": 1.165529796627109
+    },
+    "h_ifirst_fresh": {
+      "n_gt_1e-6": 23,
+      "n_gt_1": 5,
+      "median_abs_diff": 7.958078640513122e-13,
+      "p95_abs_diff": 0.001492037956893455
+    },
+    "h_jfirst_fresh": {
+      "n_gt_1e-6": 5,
+      "n_gt_1": 1,
+      "median_abs_diff": 8.526512829121202e-13,
+      "p95_abs_diff": 4.726046540781681e-07
+    },
+    "h_asym_fresh": {
+      "n_gt_1e-6": 30,
+      "n_gt_1": 9,
+      "median_abs_diff": 0.0,
+      "p95_abs_diff": 1.1655297966267586
+    }
+  },
+  "restoration_step": {
+    "all_terminal_states_within_wt_bounds": true,
+    "max_L1_change_i": 6.254948213400733e-07,
+    "max_L1_change_j": 6.254948213400733e-07,
+    "max_abs_flux_change_i": 9.140058425047282e-08,
+    "max_abs_flux_change_j": 9.140058425047282e-08,
+    "max_abs_difference_fresh_h_ifirst_vs_deposited": 18.85560526478514,
+    "max_abs_difference_fresh_h_jfirst_vs_deposited": 4.163503661486345,
+    "max_restored_state_L1_distance_from_WT_i": 388.8673736782815,
+    "max_restored_state_L1_distance_from_WT_j": 433.5735588520872,
+    "interpretation": "Each terminal single-KO state is feasible under the relaxed WT bounds. With that state as the L1-MOMA reference, it has objective zero and is retained exactly (up to solver numerical precision). Thus a final WT-genotype bounds solve does not move the state toward the WT pFBA flux; the existing h metric remains the terminal-state distance to WT. The genotype is restored, but flux-state return is not established."
+  },
+  "inputs_sha256": {
+    "audit_package/m1_detector_inputs/data__bigg_models__iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+    "audit_package/prediction_test/gse4706/model_source/lp_engine.py": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+    "audit_package/multiplicity_inputs/m1_m3/m3_path.csv": "d95025c700ca0bbc9b922f2f733e717d074f7c16e3f12cc2b1eee9acaa26c3aa",
+    "audit_package/multiplicity_inputs/m1_m3/m3_pairs.csv": "498b9df30619023961a1136ddc8391f0f97e82d96d8a5511b522841fa7cc984f"
+  },
+  "caveats": [
+    "Same pinned solver/model stack; this is a fresh reproducibility rerun, not independent solver/backend validation.",
+    "The restored-WT solve is mathematically degenerate in interpretation: the previous flux itself is feasible and is the unique zero-L1-distance flux, so the step preserves rather than resets state.",
+    "No manuscript, PDF, release checksum or freeze was edited; Dropbox was not accessed."
+  ]
+}

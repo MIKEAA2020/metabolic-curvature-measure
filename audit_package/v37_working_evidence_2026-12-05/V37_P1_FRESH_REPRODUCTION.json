@@ -1,0 +1,104 @@
+{
+  "status": "Fresh P1 solve from the pinned v7 path and exact pinned LP engine; matched response reconstructed from local processed M3D data. All inferential summaries are exploratory and unadjusted beyond stated controls.",
+  "source_commit": "484a9fdff051ecb4d8a3edb74c343a80d586b363",
+  "trajectory_anchors": {
+    "glucose": [
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "oxygen": [
+      22.0,
+      19.0,
+      16.0,
+      13.0,
+      10.0,
+      7.0,
+      4.0,
+      1.0
+    ],
+    "acetate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "refine_per_segment": 8,
+  "n_grid_points": 57,
+  "n_reactions": 2583,
+  "n_panel_genes": 433,
+  "n_positive_kappa_genes": 426,
+  "max_abs_fresh_kappa_vs_pinned_v7": 5.361755484045716e-10,
+  "median_abs_fresh_kappa_vs_pinned_v7": 4.579669976578771e-14,
+  "response_samples": {
+    "anaerobic": [
+      "M9_WT_anaerobic_r1",
+      "M9_WT_anaerobic_r2",
+      "M9_WT_anaerobic_r3",
+      "M9_WT_anaerobic_r4"
+    ],
+    "aerobic": [
+      "M9_WT_r1",
+      "M9_WT_r2",
+      "M9_WT_r3"
+    ]
+  },
+  "response_gene_rows": 433,
+  "positive_subset_models": {
+    "n": 426,
+    "n_operons": 277,
+    "pearson_log_kappa_vs_abs_response": 0.3182930363147099,
+    "spearman_kappa_vs_abs_response": 0.2410218364485596,
+    "maxflux_only_R2": 0.06775046279452523,
+    "maxflux_plus_kappa_R2": 0.10430429407224329,
+    "delta_R2": 0.036553831277718045,
+    "kappa_OLS_beta": 0.14156944560199522,
+    "kappa_OLS_t": 4.154859947033818,
+    "kappa_OLS_p_nominal": 3.940187166632092e-05,
+    "partial_r_logkappa_given_logmaxflux": 0.19801603642840185,
+    "partial_r_p_nominal": 3.858029654100929e-05,
+    "operon_cluster_t": 2.5190333334756136,
+    "operon_cluster_p_t_Gminus1": 0.012333054664149235
+  },
+  "transform_robustness": {
+    "log10_kappa": {
+      "pearson_r": 0.3182930363147099,
+      "p_nominal": 1.745062318186739e-11
+    },
+    "raw_kappa": {
+      "pearson_r": 0.23296057611405585,
+      "p_nominal": 1.1669540643483322e-06
+    },
+    "rank_kappa": {
+      "pearson_r": 0.3155852788902701,
+      "p_nominal": 2.63657070522762e-11
+    }
+  },
+  "inputs_sha256": {
+    "revision_reproducibility/data/bigg_models/iJO1366.json": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+    "audit_package/p1p2_inputs/pinned_484a9fd/lp_engine.py": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+    "audit_package/p1p2_inputs/pinned_484a9fd/v7_path_robustness.py": "065060c8013e001cd9221c8e10c12e86c7714957ae8d0b22f507d109a66ce1ae",
+    "revision_reproducibility/download/novelty_v17_option_a_e24.csv": "63512771be377a9653a802bba6448c78bdee1fec63484f5cc68737f309436b12",
+    "revision_reproducibility/data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6_chips907probes4297.tab": "abca6ad10106d4f0201b6d4b67b2e19c7472f898cf28010284ecc34aad71e142",
+    "revision_reproducibility/data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6.probe_set_descriptions": "ae8f459529059b723fd9d158907c1c312c7bc9dc271ee782aaf9f0c806662e70",
+    "revision_reproducibility/data/precise/data/gene_info.csv": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d",
+    "audit_package/p1p2_inputs/pinned_484a9fd/v7_P1_oxygen_limitation.csv": "dcfa33695642c6fad973ddfc23eba7881abbd69cbe9dbcb30e0c5cb4c8d4d4b5"
+  },
+  "caveats": [
+    "The P1 path is outside the certified V6 domain for most of its range.",
+    "The same model/LP engine is used; this is fresh reproduction, not independent model-builder validation.",
+    "Per-gene maximum-over-reactions is reused; p-values are nominal and no confirmatory multiplicity family or dependence-aware primary procedure was prespecified.",
+    "M3D response is a matched contrast but no growth covariate is available in these M3D samples.",
+    "No causal or biological mechanism is implied by this association."
+  ]
+}

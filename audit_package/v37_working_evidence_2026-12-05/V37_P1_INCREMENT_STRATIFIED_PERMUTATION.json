@@ -1,0 +1,69 @@
+{
+  "status": "Exploratory P1 max-flux-stratified permutation; runs both gene-level reproduction and operon-mean sensitivity. Not confirmatory.",
+  "n_permutations": 50000,
+  "seed": 3,
+  "gene_level": {
+    "unit": "gene",
+    "n_units": 426,
+    "n_strata": 10,
+    "stratum_sizes": [
+      43,
+      43,
+      42,
+      43,
+      42,
+      43,
+      42,
+      43,
+      42,
+      43
+    ],
+    "partial_r_logkappa_y_given_logmaxflux": 0.19801603642840399,
+    "permutation_p_one_sided_positive": 0.00017999640007199856,
+    "permutation_p_two_sided": 0.006699866002679946,
+    "permutation_r_quantiles": [
+      -0.1551904638084952,
+      0.007294128035134765,
+      0.13845099668381056
+    ],
+    "OLS_delta_R2": 0.03655383127771872,
+    "observed_permutation_replicates_ge": 8,
+    "observed_permutation_replicates_abs_ge": 334
+  },
+  "operon_mean_sensitivity": {
+    "unit": "operon",
+    "n_units": 277,
+    "n_strata": 10,
+    "stratum_sizes": [
+      28,
+      28,
+      27,
+      28,
+      28,
+      27,
+      28,
+      27,
+      28,
+      28
+    ],
+    "partial_r_logkappa_y_given_logmaxflux": 0.1617686668228827,
+    "permutation_p_one_sided_positive": 0.008579828403431931,
+    "permutation_p_two_sided": 0.05157896842063159,
+    "permutation_r_quantiles": [
+      -0.1894491304154585,
+      0.03608708824350784,
+      0.1426682836594178
+    ],
+    "OLS_delta_R2": 0.024606228199602606,
+    "observed_permutation_replicates_ge": 428,
+    "observed_permutation_replicates_abs_ge": 2578
+  },
+  "method_note": "Within each unit, residualize log kappa against log(max absolute path flux), then permute log-kappa values within deciles of log max flux and recompute the partial correlation. The exact strata and response are recorded. At operon level the gene predictors and response are averaged before the same procedure.",
+  "caveats": [
+    "Gene-level permutation does not preserve within-operon dependence; operon aggregation is a sensitivity rather than a definitive dependence model.",
+    "The randomization assumes exchangeability within flux strata and does not preserve regulon-level dependence.",
+    "The primary estimand and one-/two-sided family were not prespecified; results remain exploratory.",
+    "No growth covariate; the M3D response is not causal evidence."
+  ],
+  "input_sha256": "62bc3c1b165805300a02d35eea8517c7a7ce58f362fa900395ade87797adbe29"
+}

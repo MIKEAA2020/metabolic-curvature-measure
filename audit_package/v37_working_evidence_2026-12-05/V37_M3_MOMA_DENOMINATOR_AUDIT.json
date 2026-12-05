@@ -1,0 +1,85 @@
+{
+  "status": "Read-only recomputation from pinned pair/path tables; source semantics checked against m3_epistasis_path_dependence.py at pinned commit c796b8907a00f36f4e951e5ce749a48ad583b92a.",
+  "inputs": {
+    "audit_package/multiplicity_inputs/m1_m3/m3_pairs.csv": "498b9df30619023961a1136ddc8391f0f97e82d96d8a5511b522841fa7cc984f",
+    "audit_package/multiplicity_inputs/m1_m3/m3_path.csv": "d95025c700ca0bbc9b922f2f733e717d074f7c16e3f12cc2b1eee9acaa26c3aa",
+    "audit_package/multiplicity_inputs/v17_insight_substantiation.json": "24ea203afa7ef44a8f038105c28f04db54143419951cfb1a2a7895acf7ce7456",
+    "audit_package/m1_detector_inputs/data__bigg_models__iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+    "audit_package/prediction_test/gse4706/model_source/lp_engine.py": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50"
+  },
+  "pair_table": {
+    "rows": 2779,
+    "unique_unordered_pairs": 2776,
+    "synthetic_lethal_rows": 40,
+    "synthetic_lethal_unique_unordered_pairs": 39,
+    "duplicate_unordered_pair_rows": 3,
+    "sl_duplicate_pair_rows": 1
+  },
+  "synthetic_lethal_checks": {
+    "all_single_growth_above_1e-6": true,
+    "all_double_growth_at_or_below_1e-6": true,
+    "both_single_kappa_below_1e-12_rows": 39,
+    "kappa_ij_main_tie_cluster_center_median": 18414.902542344003,
+    "rows_within_1e-6_of_main_cluster": 39,
+    "outlier_kappa_ij_values": [
+      18884.133038132597
+    ],
+    "OR_redundancy_rows_checked": 40,
+    "OR_redundancy_rows_supported_by_iML1515_GPR": 40,
+    "OR_redundancy_unique_pairs_supported": 39,
+    "model_sha256": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+    "GPR_parser_sha256": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50"
+  },
+  "path_table": {
+    "rows": 160,
+    "unique_ordered_rows": 160,
+    "unique_unordered_pairs": 159,
+    "repeated_unordered_pairs": 1,
+    "repeated_pair_records": [
+      {
+        "pair": [
+          "b2465",
+          "b2935"
+        ],
+        "rows": 2
+      }
+    ],
+    "synthetic_lethal_rows": 40
+  },
+  "open_path_commutator_chi": {
+    "threshold": 1e-09,
+    "positive_all_path_rows": 31,
+    "fraction_all_160": 0.19375,
+    "positive_non_synthetic_lethal_rows": 30,
+    "non_synthetic_lethal_denominator": 120,
+    "fraction_non_synthetic_lethal": 0.25,
+    "positive_synthetic_lethal_rows": 1
+  },
+  "reported_loop_residual_column_h_ifirst": {
+    "threshold": 1e-09,
+    "rows_over_threshold": 106,
+    "fraction_of_160": 0.6625,
+    "median": 109.3382444846047,
+    "interpretation": "source code ends this branch at the j-only genotype and compares it to the WT pFBA vector; it is not a WT-restored return residual"
+  },
+  "construction_order_association": {
+    "eligible_rows": 66,
+    "spearman_P_vs_A_rho": 0.44168358149723885,
+    "spearman_P_vs_A_p": 0.00020518226027803533,
+    "same_sign": 59,
+    "binomial_two_sided_p": 2.3834933267526115e-11
+  },
+  "source_semantics": {
+    "source_url": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/c796b8907a00f36f4e951e5ce749a48ad583b92a/scripts/m3_epistasis_path_dependence.py",
+    "sequence": "WT-to-single MOMA s_i; double-genotype MOMA s_ij_i/s_ij_j; then solve under the other single-knockout bounds s3_i/s3_j. There is no fourth MOMA solve under WT bounds. h_i is L1(s3_i-v_WT), and h_loop_asym is L1(s3_i-s3_j). chi is L1(s_ij_i-s_ij_j), a same-double-genotype-bounds order comparison."
+  },
+  "crosscheck_against_pinned_v17_summary": {
+    "chi_fraction_all_rows": 0.19375,
+    "h_nonzero_fraction": 0.6625,
+    "h_median": 109.3382444846047,
+    "association_n": 66,
+    "association_rho": 0.44168358149723885,
+    "association_p": 0.00020518226027803555
+  },
+  "interpretation": "The manuscript\u2019s 25% commutator statement is numerically reproduced as 30/120 non-synthetic-lethal path rows; across all 160 path rows the source summary is 31/160=19.375% at chi>1e-9. Explicitly name the denominator. The 66.25% h_ifirst>1e-9 value is numerically reproducible but is not a closed-loop return statistic because the pinned generator omits WT restoration. The 40 synthetic-lethal rows are viable singles and zero-growth doubles under the recorded model protocol; the near-tied kappa_ij block and GPR OR-redundancy should be reported as model-specific endpoint behavior, not graded biological interaction strength."
+}

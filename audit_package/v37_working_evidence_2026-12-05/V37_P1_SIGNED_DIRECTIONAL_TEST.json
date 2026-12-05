@@ -1,0 +1,56 @@
+{
+  "status": "Exploratory signed P1 test from freshly solved oxygen-limitation trajectory and reconstructed matched M3D response; no confirmatory inference or permutation family prespecified.",
+  "directional_flux_definition": "For each gene, identify its associated reaction with the largest absolute endpoint difference v(P1 low-O2 endpoint)-v(P1 high-O2 endpoint); use that reaction difference with its sign. Ties follow model reaction order. This mirrors max-over-reactions selection but is a post-hoc descriptive aggregation.",
+  "response_definition": "Mean of four M9_WT_anaerobic replicates minus mean of three M9_WT aerobic replicates after probe-to-locus mapping and duplicate-locus averaging.",
+  "n_panel_genes": 433,
+  "n_positive_kappa_and_flux_genes": 426,
+  "n_operons": 277,
+  "positive_subset": {
+    "pearson_signed_flux_delta_vs_signed_expression": 0.2029729609840768,
+    "pearson_p_nominal": 2.4319630687248837e-05,
+    "spearman_rho": 0.15993547039993916,
+    "spearman_p_nominal": 0.0009240658063745697,
+    "sign_concordance_n": 420,
+    "sign_concordance_same": 258,
+    "sign_concordance_fraction": 0.6142857142857143,
+    "sign_concordance_binomial_p_nominal": 3.2441051219488055e-06,
+    "OLS_beta_direction_control_log_maxflux": 0.02095318615254296,
+    "OLS_t": 3.5466914623700916,
+    "OLS_p_nominal": 0.0004337236829235834,
+    "operon_cluster_t": 1.1390429236408939,
+    "operon_cluster_p_t_Gminus1": 0.25567289450543323,
+    "aggregation_sensitivity": {
+      "sum_signed_flux_delta": {
+        "pearson_r": 0.21250282193195477,
+        "p_nominal": 9.700358258429853e-06,
+        "spearman_rho": 0.17461524643634874,
+        "spearman_p_nominal": 0.0002931407050932635
+      },
+      "mean_signed_flux_delta": {
+        "pearson_r": 0.20361226620174463,
+        "p_nominal": 2.289559532209364e-05,
+        "spearman_rho": 0.15250419481788968,
+        "spearman_p_nominal": 0.0015946278696675061
+      }
+    }
+  },
+  "all_panel_pearson_signed_direction": {
+    "r": 0.20167990636597907,
+    "p_nominal": 2.356943417300991e-05
+  },
+  "caveats": [
+    "The signed gene-level predictor is a selected reaction maximum and may not represent a gene\u2019s net pathway effect.",
+    "Gene/operon dependence, post-selection and multiple testing make these nominal p-values exploratory.",
+    "The same model/engine and matched M3D data are used; this is not independent validation.",
+    "No growth covariate is available in these M3D samples; association does not imply causality."
+  ],
+  "inputs_sha256": {
+    "revision_reproducibility/data/bigg_models/iJO1366.json": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+    "revision_reproducibility/download/novelty_v17_option_a_e24.csv": "63512771be377a9653a802bba6448c78bdee1fec63484f5cc68737f309436b12",
+    "revision_reproducibility/data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6_chips907probes4297.tab": "abca6ad10106d4f0201b6d4b67b2e19c7472f898cf28010284ecc34aad71e142",
+    "revision_reproducibility/data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6.probe_set_descriptions": "ae8f459529059b723fd9d158907c1c312c7bc9dc271ee782aaf9f0c806662e70",
+    "revision_reproducibility/data/precise/data/gene_info.csv": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d",
+    "audit_package/V37_P1_FRESH_PER_GENE.csv": "62bc3c1b165805300a02d35eea8517c7a7ce58f362fa900395ade87797adbe29",
+    "audit_package/V37_P1_FRESH_TRAJECTORY.npz": "cf2fa1a546dba7e650051beacec390183853129afb219cd78adfaf5611165b81"
+  }
+}

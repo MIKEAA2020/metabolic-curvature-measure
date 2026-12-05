@@ -1,0 +1,87 @@
+{
+  "status": "Fresh P2 solve from the pinned v7 path and exact pinned LP engine; response is the deposited M3D acetate-vs-glucose contrast. All inferential summaries are exploratory/nominal.",
+  "source_commit": "484a9fdff051ecb4d8a3edb74c343a80d586b363",
+  "trajectory_anchors": {
+    "glucose": [
+      5.0,
+      4.2,
+      3.4,
+      2.7,
+      2.0,
+      1.4,
+      0.8,
+      0.0
+    ],
+    "oxygen": [
+      22.0,
+      22.0,
+      22.0,
+      22.0,
+      22.0,
+      22.0,
+      22.0,
+      22.0
+    ],
+    "acetate": [
+      0.0,
+      2.0,
+      4.0,
+      5.5,
+      7.0,
+      8.5,
+      9.5,
+      10.0
+    ]
+  },
+  "refine_per_segment": 8,
+  "n_grid_points": 57,
+  "n_reactions": 2583,
+  "n_panel_genes": 433,
+  "n_positive_kappa_genes": 426,
+  "max_abs_fresh_kappa_vs_pinned_v7": 2.522511977076647e-09,
+  "median_abs_fresh_kappa_vs_pinned_v7": 3.6040614936894144e-14,
+  "response_column": "fc_m3d_acetate, absolute value",
+  "positive_subset_models": {
+    "n": 426,
+    "n_operons": 277,
+    "pearson_log_kappa_vs_response": 0.22339503645150866,
+    "spearman_kappa_vs_response": 0.25603656939208813,
+    "maxflux_only_R2": 0.047597686514692206,
+    "maxflux_plus_kappa_R2": 0.049996759256540124,
+    "delta_R2": 0.0023990727418478717,
+    "kappa_OLS_t": 1.033544900351611,
+    "kappa_OLS_p_nominal": 0.3019395002765491,
+    "partial_r_logkappa_given_logmaxflux": 0.05018934030810365,
+    "partial_r_p_nominal": 0.30136807818934297,
+    "operon_cluster_t": 0.9894781707781553,
+    "operon_cluster_p_t_Gminus1": 0.3232958974719978
+  },
+  "transform_robustness": {
+    "log10_kappa": {
+      "pearson_r": 0.22339503645150866,
+      "p_nominal": 3.2202505564213986e-06
+    },
+    "raw_kappa": {
+      "pearson_r": 0.01504541055291234,
+      "p_nominal": 0.7568355873688827
+    },
+    "rank_kappa": {
+      "pearson_r": 0.22800398593818122,
+      "p_nominal": 1.9854944450241726e-06
+    }
+  },
+  "inputs_sha256": {
+    "revision_reproducibility/data/bigg_models/iJO1366.json": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+    "audit_package/p1p2_inputs/pinned_484a9fd/lp_engine.py": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+    "audit_package/p1p2_inputs/pinned_484a9fd/v7_path_robustness.py": "065060c8013e001cd9221c8e10c12e86c7714957ae8d0b22f507d109a66ce1ae",
+    "revision_reproducibility/download/novelty_v17_option_a_e24.csv": "63512771be377a9653a802bba6448c78bdee1fec63484f5cc68737f309436b12",
+    "revision_reproducibility/data/precise/data/gene_info.csv": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d",
+    "audit_package/p1p2_inputs/pinned_484a9fd/v7_P2_acetate_switch.csv": "828788a2f22aa4bba291604882463e07f2f63c3e991ca6abcab7fc360ff7d674"
+  },
+  "caveats": [
+    "P2 is outside the certified V6 domain for part of its range.",
+    "Fresh reproduction uses the same pinned model/engine, not an independent builder.",
+    "Nominal p-values are exploratory; no confirmatory multiplicity/dependence plan is set.",
+    "No causal or biological mechanism is implied."
+  ]
+}

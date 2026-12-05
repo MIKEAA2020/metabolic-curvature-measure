@@ -1,0 +1,335 @@
+{
+  "status": "Selected-coordinate optimal-face test for the deposited row with largest chi discrepancy; exploratory certificate under current solver tolerances.",
+  "pair": [
+    "b3738",
+    "b0721"
+  ],
+  "runtime_versions": {
+    "scipy": "1.17.1"
+  },
+  "stages": [
+    {
+      "stage": "single_b3738",
+      "primary_L1_objective": 272.9656969818407,
+      "objective_face_slack": 1e-09,
+      "tested_reactions": 8,
+      "largest_flux_ranges": [
+        {
+          "reaction": "MALt2_3pp",
+          "returned_flux": 69.38290793319794,
+          "min_on_primary_face": 3.388289385794141,
+          "max_on_primary_face": 69.38290794219681,
+          "range": 65.99461855640267,
+          "objective_excess_at_min": 9.997052075050306e-10,
+          "objective_excess_at_max": 9.996483640861697e-10
+        },
+        {
+          "reaction": "MALt3pp",
+          "returned_flux": 69.38290793319794,
+          "min_on_primary_face": 3.388289385796519,
+          "max_on_primary_face": 69.38290794219645,
+          "range": 65.99461855639993,
+          "objective_excess_at_min": 9.997620509238914e-10,
+          "objective_excess_at_max": 9.997052075050306e-10
+        },
+        {
+          "reaction": "CYTBO3_4pp",
+          "returned_flux": 44.1080570294071,
+          "min_on_primary_face": 6.3968464971694985,
+          "max_on_primary_face": 44.10805704140859,
+          "range": 37.711210544239094,
+          "objective_excess_at_min": 9.998188943427522e-10,
+          "objective_excess_at_max": 9.995346772484481e-10
+        },
+        {
+          "reaction": "NADH16pp",
+          "returned_flux": 37.71121052957251,
+          "min_on_primary_face": 0.0,
+          "max_on_primary_face": 37.71121053357385,
+          "range": 37.71121053357385,
+          "objective_excess_at_min": 4.296447286833427e-08,
+          "objective_excess_at_max": 9.994778338295873e-10
+        },
+        {
+          "reaction": "H2Otpp",
+          "returned_flux": -39.90141446173444,
+          "min_on_primary_face": -39.901414469739485,
+          "max_on_primary_face": -39.901414458335005,
+          "range": 1.1404480915189197e-08,
+          "objective_excess_at_min": 9.997620509238914e-10,
+          "objective_excess_at_max": 9.998188943427522e-10
+        }
+      ]
+    },
+    {
+      "stage": "single_b0721",
+      "primary_L1_objective": 178.92277038749202,
+      "objective_face_slack": 1e-09,
+      "tested_reactions": 8,
+      "largest_flux_ranges": [
+        {
+          "reaction": "NADH16pp",
+          "returned_flux": 36.921898762184014,
+          "min_on_primary_face": 36.92047269206813,
+          "max_on_primary_face": 36.92189881189958,
+          "range": 0.0014261198314500234,
+          "objective_excess_at_min": 9.999610028899042e-10,
+          "objective_excess_at_max": 9.99449412120157e-10
+        },
+        {
+          "reaction": "ATPS4rpp",
+          "returned_flux": 66.02113017561442,
+          "min_on_primary_face": 66.02113013426575,
+          "max_on_primary_face": 66.02113021096629,
+          "range": 7.67005445823088e-08,
+          "objective_excess_at_min": 9.996199423767393e-10,
+          "objective_excess_at_max": 9.997052075050306e-10
+        },
+        {
+          "reaction": "H2Otex",
+          "returned_flux": -42.69527418174384,
+          "min_on_primary_face": -42.69527420800919,
+          "max_on_primary_face": -42.69527414051533,
+          "range": 6.749385761395388e-08,
+          "objective_excess_at_min": 9.996483640861697e-10,
+          "objective_excess_at_max": 9.994209904107265e-10
+        },
+        {
+          "reaction": "EX_h2o_e",
+          "returned_flux": 42.69527418174384,
+          "min_on_primary_face": 42.69527414051533,
+          "max_on_primary_face": 42.69527420800919,
+          "range": 6.749385761395388e-08,
+          "objective_excess_at_min": 9.994209904107265e-10,
+          "objective_excess_at_max": 9.996483640861697e-10
+        },
+        {
+          "reaction": "H2Otpp",
+          "returned_flux": -42.88389676704723,
+          "min_on_primary_face": -42.88389679222032,
+          "max_on_primary_face": -42.88389672561906,
+          "range": 6.660125961843733e-08,
+          "objective_excess_at_min": 9.996199423767393e-10,
+          "objective_excess_at_max": 9.99733629214461e-10
+        }
+      ]
+    },
+    {
+      "stage": "double_from_b3738",
+      "primary_L1_objective": 150.01278892413643,
+      "objective_face_slack": 1e-09,
+      "tested_reactions": 8,
+      "largest_flux_ranges": [
+        {
+          "reaction": "MALt2_3pp",
+          "returned_flux": 68.10836716255979,
+          "min_on_primary_face": 68.10836617566501,
+          "max_on_primary_face": 69.38290793349832,
+          "range": 1.2745417578333047,
+          "objective_excess_at_min": 9.997904726333218e-10,
+          "objective_excess_at_max": 9.997904726333218e-10
+        },
+        {
+          "reaction": "NADH16pp",
+          "returned_flux": 37.757460894977676,
+          "min_on_primary_face": 37.75746042853101,
+          "max_on_primary_face": 39.032002186126235,
+          "range": 1.2745417575952231,
+          "objective_excess_at_min": 1.0005010153690819e-09,
+          "objective_excess_at_max": 1.0004157502407907e-09
+        },
+        {
+          "reaction": "CYTBO3_4pp",
+          "returned_flux": 43.69160041560118,
+          "min_on_primary_face": 43.691600097303386,
+          "max_on_primary_face": 43.6916004248739,
+          "range": 3.2757051116050206e-07,
+          "objective_excess_at_min": 9.997052075050306e-10,
+          "objective_excess_at_max": 1.0000462680181954e-09
+        },
+        {
+          "reaction": "H2Otpp",
+          "returned_flux": -34.747447038340454,
+          "min_on_primary_face": -34.7474472142197,
+          "max_on_primary_face": -34.747447033085614,
+          "range": 1.8113408373210405e-07,
+          "objective_excess_at_min": 1.0001031114370562e-09,
+          "objective_excess_at_max": 1.0001031114370562e-09
+        },
+        {
+          "reaction": "EX_h2o_e",
+          "returned_flux": 33.365324479502085,
+          "min_on_primary_face": 33.365324470493086,
+          "max_on_primary_face": 33.36532450462147,
+          "range": 3.412838367466975e-08,
+          "objective_excess_at_min": 1.000444171950221e-09,
+          "objective_excess_at_max": 1.0000462680181954e-09
+        }
+      ]
+    },
+    {
+      "stage": "double_from_b0721",
+      "primary_L1_objective": 297.8060682329038,
+      "objective_face_slack": 1e-09,
+      "tested_reactions": 8,
+      "largest_flux_ranges": [
+        {
+          "reaction": "H2Otex",
+          "returned_flux": -35.82221031196222,
+          "min_on_primary_face": -35.82221032582705,
+          "max_on_primary_face": -35.822210297833045,
+          "range": 2.7994005336040573e-08,
+          "objective_excess_at_min": 1.0000462680181954e-09,
+          "objective_excess_at_max": 1.0000462680181954e-09
+        },
+        {
+          "reaction": "EX_h2o_e",
+          "returned_flux": 35.82221031196222,
+          "min_on_primary_face": 35.822210297833045,
+          "max_on_primary_face": 35.82221032582705,
+          "range": 2.7994005336040573e-08,
+          "objective_excess_at_min": 1.0000462680181954e-09,
+          "objective_excess_at_max": 1.0000462680181954e-09
+        },
+        {
+          "reaction": "H2Otpp",
+          "returned_flux": -35.81536315621839,
+          "min_on_primary_face": -35.81536317008158,
+          "max_on_primary_face": -35.81536314209396,
+          "range": 2.7987624662273447e-08,
+          "objective_excess_at_min": 9.999325811804738e-10,
+          "objective_excess_at_max": 9.998188943427522e-10
+        },
+        {
+          "reaction": "EX_co2_e",
+          "returned_flux": 22.473891458248485,
+          "min_on_primary_face": 22.473891445126746,
+          "max_on_primary_face": 22.473891468538323,
+          "range": 2.3411576677290213e-08,
+          "objective_excess_at_min": 1.0000462680181954e-09,
+          "objective_excess_at_max": 9.999325811804738e-10
+        },
+        {
+          "reaction": "CO2tex",
+          "returned_flux": -22.473891458248485,
+          "min_on_primary_face": -22.473891468538323,
+          "max_on_primary_face": -22.473891445126746,
+          "range": 2.3411576677290213e-08,
+          "objective_excess_at_min": 9.999325811804738e-10,
+          "objective_excess_at_max": 1.0000462680181954e-09
+        }
+      ]
+    },
+    {
+      "stage": "terminal_from_b3738",
+      "primary_L1_objective": 7.394553719342056e-13,
+      "objective_face_slack": 1e-09,
+      "tested_reactions": 8,
+      "largest_flux_ranges": [
+        {
+          "reaction": "MALt3pp",
+          "returned_flux": 69.38290793319794,
+          "min_on_primary_face": 69.3829079321972,
+          "max_on_primary_face": 69.38290793419868,
+          "range": 2.0014851997984806e-09,
+          "objective_excess_at_min": 1.000003144527306e-09,
+          "objective_excess_at_max": 1.000003144527306e-09
+        },
+        {
+          "reaction": "MALt2_3pp",
+          "returned_flux": 68.10836716255979,
+          "min_on_primary_face": 68.10836716155904,
+          "max_on_primary_face": 68.10836716356053,
+          "range": 2.0014851997984806e-09,
+          "objective_excess_at_min": 1.000003144527306e-09,
+          "objective_excess_at_max": 1.000003144527306e-09
+        },
+        {
+          "reaction": "CYTBO3_4pp",
+          "returned_flux": 43.69160041560118,
+          "min_on_primary_face": 43.69160041460044,
+          "max_on_primary_face": 43.69160041660192,
+          "range": 2.0014851997984806e-09,
+          "objective_excess_at_min": 1.000003144527306e-09,
+          "objective_excess_at_max": 1.000003144527306e-09
+        },
+        {
+          "reaction": "NADH16pp",
+          "returned_flux": 37.757460894977676,
+          "min_on_primary_face": 37.75746089397693,
+          "max_on_primary_face": 37.75746089597842,
+          "range": 2.0014851997984806e-09,
+          "objective_excess_at_min": 1.000003144527306e-09,
+          "objective_excess_at_max": 1.000003144527306e-09
+        },
+        {
+          "reaction": "H2Otpp",
+          "returned_flux": -34.747447038340454,
+          "min_on_primary_face": -34.747447039341196,
+          "max_on_primary_face": -34.74744703733971,
+          "range": 2.0014851997984806e-09,
+          "objective_excess_at_min": 1.000003144527306e-09,
+          "objective_excess_at_max": 1.000003144527306e-09
+        }
+      ]
+    },
+    {
+      "stage": "terminal_from_b0721",
+      "primary_L1_objective": 1.0539541146391652e-13,
+      "objective_face_slack": 1e-09,
+      "tested_reactions": 8,
+      "largest_flux_ranges": [
+        {
+          "reaction": "EX_co2_e",
+          "returned_flux": 22.473891458248485,
+          "min_on_primary_face": 22.473891457248378,
+          "max_on_primary_face": 22.47389145924859,
+          "range": 2.00021332830147e-09,
+          "objective_excess_at_min": 1.0000028331444422e-09,
+          "objective_excess_at_max": 1.0000028331444422e-09
+        },
+        {
+          "reaction": "CO2tex",
+          "returned_flux": -22.473891458248485,
+          "min_on_primary_face": -22.47389145924859,
+          "max_on_primary_face": -22.473891457248378,
+          "range": 2.00021332830147e-09,
+          "objective_excess_at_min": 1.0000028331444422e-09,
+          "objective_excess_at_max": 1.0000028331444422e-09
+        },
+        {
+          "reaction": "O2tex",
+          "returned_flux": 22.131763282125583,
+          "min_on_primary_face": 22.131763281125476,
+          "max_on_primary_face": 22.13176328312569,
+          "range": 2.00021332830147e-09,
+          "objective_excess_at_min": 1.0000028331444422e-09,
+          "objective_excess_at_max": 1.0000028331444422e-09
+        },
+        {
+          "reaction": "EX_o2_e",
+          "returned_flux": -22.131763282125583,
+          "min_on_primary_face": -22.13176328312569,
+          "max_on_primary_face": -22.131763281125476,
+          "range": 2.00021332830147e-09,
+          "objective_excess_at_min": 1.0000028331444422e-09,
+          "objective_excess_at_max": 1.0000028331444422e-09
+        },
+        {
+          "reaction": "O2tpp",
+          "returned_flux": 22.128339704253666,
+          "min_on_primary_face": 22.12833970325356,
+          "max_on_primary_face": 22.128339705253772,
+          "range": 2.00021332830147e-09,
+          "objective_excess_at_min": 1.0000028331444422e-09,
+          "objective_excess_at_max": 1.0000028331444422e-09
+        }
+      ]
+    }
+  ],
+  "interpretation": "A nontrivial flux-coordinate range while keeping the primary L1 objective within stated slack demonstrates alternative flux vectors on/near that MOMA optimal face; it would support nonuniqueness as a source of endpoint sensitivity for this row, but not explain every archive discrepancy. A no-range result is limited to the tested coordinates and tolerance.",
+  "input_sha256": {
+    "audit_package/m1_detector_inputs/data__bigg_models__iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+    "audit_package/prediction_test/gse4706/model_source/lp_engine.py": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50"
+  }
+}

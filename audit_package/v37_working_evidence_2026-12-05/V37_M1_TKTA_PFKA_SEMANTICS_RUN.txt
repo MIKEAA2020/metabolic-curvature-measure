@@ -1,0 +1,34 @@
+V37 M1 tktA/pfkA perturbation-semantics audit
+
+Status: source and model semantics inspected; not an LP rerun. This establishes what the recorded generator does, not what results would follow from a corrected GPR-aware perturbation.
+
+Reproduction command (from /home/user):
+  python audit_package/audit_v37_m1_tktA_pfkA_semantics.py
+
+Source inspected:
+  audit_package/m1_detector_inputs/scripts__m1_active_set_curvature.py
+  SHA-256 39a300d0cf6e3e5483bca398607f88cac17cb210634f647111518eed7714cb3c
+  Relevant source logic: find gene by its model name; select every reaction in gene.reactions; for every selected reaction multiply both lower and upper bound by c; sweep c over 121 values from 0.02 down to 0.
+
+Model copies inspected (byte-identical; each SHA-256 009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256):
+  audit_package/audit1_working/branch_reconstruction/source/data_iML1515.json
+  audit_package/m1_detector_inputs/data__bigg_models__iML1515.json
+
+GPR findings from pinned iML1515 JSON:
+  tktA = b2935; associated reactions TKT1 and TKT2 each have GPR (b2935 or b2465).
+  pfkA = b3916; associated reactions PFK_3 and PFK_2 have GPR b3916; PFK has GPR (b3916 or b1723).
+
+Stored sweep files inspected (the script's documented output directory and exact reaction order, but not regenerated here):
+  m1_kd_tktA.npz SHA-256 934a145bc570b8737d59685c7cb22de7e6284057d02f1bcc68ea334182451b25; V shape 121 x 2719; 121 finite rows; 121 parameter values from 0.02 to 0; reaction order matches model.
+  m1_kd_pfkA.npz SHA-256 3d170d50f5b893e29e54e8783f320fd1c852957cbd0f9a809cbae85b7869ab56; V shape 121 x 2719; 121 finite rows; 121 parameter values from 0.02 to 0; reaction order matches model.
+
+Adjudicated source-level conclusion: the deposited sweep generator co-scales all bounds of every reaction associated with the named gene. That includes the OR-rule reactions TKT1/TKT2 when tktA is perturbed and PFK when pfkA is perturbed, despite the alternative genes in those GPRs. Thus these sweeps implement a reaction-bound co-scaling protocol, not single-gene GPR-capacity knockdown semantics. This does not invalidate the solver output for the protocol actually run; it limits the biological label and interpretation. PFK_2/PFK_3 are pfkA-only GPR reactions.
+
+Open decision / next gate: retain and accurately label the existing result as reaction-bound co-scaling, or select a GPR-aware gene-capacity definition and regenerate all affected trajectories and dependent event counts/tables. No corrected sweep, downstream count update, or manuscript change was made here.
+
+Machine-readable evidence: audit_package/V37_M1_TKTA_PFKA_SEMANTICS.json
+SHA-256 ab629734cf7c85ff70d0187a64892dab7529774750fcbe1d1b874151969c514e
+
+Audit script SHA-256: 1771d4264bd4c65e2640939a496e52cc9a6293a9c70dd455f7a5d22e49042c3b
+
+No Dropbox access. Manuscript/PDF/release checksums/freeze were not modified.

@@ -1,0 +1,25 @@
+V37 P1 signed-direction exploratory test
+
+Command (from /home/user/audit_package):
+  python audit_v37_p1_signed_directional_test.py
+
+Definition: for each gene, take the associated reaction with the largest absolute endpoint flux difference from the high-O2 start to low-O2 endpoint, retaining that reaction’s sign (ties follow model reaction order). Compare this signed predictor with the signed matched M3D response: mean of four M9_WT_anaerobic replicates minus mean of three M9_WT aerobic replicates, after probe-to-locus mapping and duplicate-locus averaging. This is an explicitly exploratory, post-hoc aggregation; it is not a preregistered gene-level directional estimand.
+
+Among 426 positive-kappa/positive-flux genes:
+  - Pearson r(signed selected-reaction flux difference, signed expression contrast)=0.2030 (nominal p=2.43e-5); Spearman rho=0.1599 (nominal p=9.24e-4).
+  - Sign concordance is 258/420 = 61.4% among nonzero pairs (naive binomial p=3.24e-6; ignores dependence).
+  - In OLS controlling log10(max absolute path flux), directional coefficient t=3.55, nominal p=4.34e-4.
+  - With operon-cluster sandwich uncertainty (277 clusters), t=1.14, p=0.256. The signed incremental association is therefore not robust to this dependence-aware control in this specification.
+  - Alternative per-gene aggregations (sum or mean signed reaction deltas) also yield positive gene-level nominal correlations; they are sensitivity analyses, not independent tests.
+
+Interpretation: this gives a preliminary positive signed-direction association at the gene level, but a simple dependence-aware operon-cluster analysis removes nominal significance. The predictor selects one reaction post hoc; response and model genes are dependent; there is no growth covariate, confirmatory family, or block-permutation procedure. It does not establish a mechanism or independent validation. The next statistical step should define a primary unit/aggregation and use dependence-preserving inference (e.g. operon-level or within-flux-stratum cluster permutation) before promoting this finding.
+
+Artifacts and SHA-256:
+  audit_v37_p1_signed_directional_test.py
+    6afc3e7c5d06e4a3b64aad23501f7425d09f581d426b7d7ed3b2fd6f2a35eddc
+  V37_P1_SIGNED_DIRECTIONAL_TEST.json
+    925cb1cc67e0c6e9622e8f9651dc7dddfc370068bb7f17e5908c364b344dc98a
+  V37_P1_SIGNED_DIRECTIONAL_PER_GENE.csv
+    4df513454b1dd936575944e4aa78107926bfe0740d727a1cc0f89bc33808ca14
+
+No manuscript/PDF/checksum/freeze edits; Dropbox was not accessed.

@@ -1,0 +1,23 @@
+V37 M3/MOMA deposited-versus-fresh row reconciliation
+
+Command (from /home/user/audit_package):
+  python audit_v37_moma_rerun_reconciliation.py
+
+This is a row-aligned comparison only; it performs no LP solves. All 160 ordered rows match by gene IDs (159 unique unordered pairs).
+
+Threshold labels:
+  - At chi > 1e-9, deposited: 31/160 (30/120 non-SL); fresh: 30/160 (29/120 non-SL). Exactly one label flips: row 134, b3011/b3733, with deposited chi `9.4521e-7` and fresh chi `9.5891e-13`.
+  - At chi > 1e-6 or any tested cutoff from 1e-6 through 1e-3, both runs give 30/160 total and 29/120 non-SL, with zero row-level label flips. At chi > 1, both give 27/160 total and 26/120 non-SL.
+  - For both h_ifirst and h_jfirst, positive counts are stable across deposited/fresh runs: 106/160 (66/120 non-SL) at all tested thresholds from 1e-9 through 1e-3; no row labels flip. At threshold 1, both give 105/160.
+
+So the prior 31/160 (or 30/120 non-SL) chi-positive count is driven by a single sub-micro-unit row near the numerical floor. A more conservative operational cutoff of 1e-6 gives a run-stable count of 30/160 overall and 29/120 non-SL in this comparison. This does not solve larger continuous-value discrepancies in other rows: deposited/fresh maxima remain 260.51 for chi, 18.86 for h_ifirst, and 4.16 for h_jfirst. It also does not independently validate either cutoff as biologically/materially meaningful; thresholds should be specified operationally and justified.
+
+Artifacts and SHA-256:
+  audit_v37_moma_rerun_reconciliation.py
+    7708f09e988fc5366eb05535840be8b0d67eb7554913579f45849b7c54db2c36
+  V37_M3_MOMA_RERUN_RECONCILIATION.json
+    ab531092ca4c448994c7b871756f4ceb50e1a4405c1aab89227b5b4d21174d5f
+  V37_M3_MOMA_RERUN_RECONCILIATION.csv
+    9a824876b7cf26016c4c17a3e78816f653ccf90deda18921ca3554aab9704d9b
+
+No manuscript/PDF/checksum/freeze edits; Dropbox was not accessed.

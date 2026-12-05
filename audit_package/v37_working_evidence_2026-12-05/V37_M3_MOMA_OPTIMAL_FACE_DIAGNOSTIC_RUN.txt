@@ -1,0 +1,18 @@
+V37 M3/MOMA selected near-optimal-face diagnostic
+
+Command (from /home/user/audit_package):
+  python audit_v37_moma_optimal_face_diagnostic.py
+
+Target: deposited row (b3738, b0721), which had the largest fresh-versus-deposited chi discrepancy. For each MOMA stage in this pair’s ordered sequence, the diagnostic held the primary L1 objective at no more than its returned value plus 1e-9, then minimized/maximized selected flux coordinates among the eight largest-magnitude reactions in the returned flux vector.
+
+For the single-KO b3738 MOMA stage, with primary objective 272.9656969818407, MALt2_3pp ranged from 3.3882894 to 69.3829079 (range 65.9946186) while the evaluated objective excess at either endpoint was approximately 1e-9. At the double-KO stage started from b3738, MALt2_3pp ranged by 1.2745418 at the same 1e-9 objective slack. The corresponding terminal MOMA stage had near-zero primary movement and only ~2e-9 tested coordinate ranges.
+
+This is evidence of very large *epsilon-optimal* flux variation under a 1e-9 objective allowance in upstream MOMA stages. It supports near-optimal-face/backend sensitivity as a plausible contributor to the row-level discrepancies, and contradicts treating the single-stage L1 MOMA output as automatically unique. It is not an exact proof of multiple mathematically equal optima (nor an explanation of every archive discrepancy); exact dual/reduced-cost and historical runtime checks remain open.
+
+Artifacts:
+  audit_v37_moma_optimal_face_diagnostic.py
+    0409d718193dfa81077e10bbd2ffeb39fbed1cdb15801c98284beea8605c3da2
+  V37_M3_MOMA_OPTIMAL_FACE_DIAGNOSTIC.json
+    04c948a5d24b9a4832a94cdea1b01b7b04971933bbf1a78400ba24e876a8f910
+
+No manuscript/PDF/checksum/freeze edits; Dropbox was not accessed.

@@ -1,0 +1,141 @@
+{
+  "status": "Selected-coordinate MOMA near-optimal range versus primary-objective slack for a deposited/fresh discordant pair.",
+  "pair": [
+    "b3738",
+    "b0721"
+  ],
+  "runtime_versions": {
+    "scipy": "1.17.1"
+  },
+  "stages": [
+    {
+      "stage": "single_KO_b3738",
+      "reaction": "MALt2_3pp",
+      "returned_flux": 69.38290793319794,
+      "primary_objective": 272.9656969818407,
+      "slack_curve": [
+        {
+          "slack": 0.0,
+          "status": "both feasible",
+          "min_flux": 3.388289388294158,
+          "max_flux": 69.38290793319672,
+          "range": 65.99461854490256,
+          "objective_excess_min": -1.7053025658242404e-13,
+          "objective_excess_max": 1.3073986337985843e-12
+        },
+        {
+          "slack": 1e-12,
+          "status": "both feasible",
+          "min_flux": 3.3882893882911023,
+          "max_flux": 69.38290793320662,
+          "range": 65.99461854491553,
+          "objective_excess_min": 8.526512829121202e-13,
+          "objective_excess_max": 6.252776074688882e-13
+        },
+        {
+          "slack": 1e-10,
+          "status": "both feasible",
+          "min_flux": 3.3882893880453016,
+          "max_flux": 69.38290793409652,
+          "range": 65.99461854605121,
+          "objective_excess_min": 9.976020010071807e-11,
+          "objective_excess_max": 9.976020010071807e-11
+        },
+        {
+          "slack": 1e-09,
+          "status": "both feasible",
+          "min_flux": 3.388289385794141,
+          "max_flux": 69.38290794219681,
+          "range": 65.99461855640267,
+          "objective_excess_min": 9.997052075050306e-10,
+          "objective_excess_max": 9.996483640861697e-10
+        },
+        {
+          "slack": 1e-08,
+          "status": "both feasible",
+          "min_flux": 3.388289363295637,
+          "max_flux": 69.3829080231975,
+          "range": 65.99461865990186,
+          "objective_excess_min": 9.999780559155624e-09,
+          "objective_excess_max": 9.999723715736764e-09
+        },
+        {
+          "slack": 1e-07,
+          "status": "both feasible",
+          "min_flux": 3.3882891382950295,
+          "max_flux": 69.38290883319786,
+          "range": 65.99461969490282,
+          "objective_excess_min": 9.999979511121637e-08,
+          "objective_excess_max": 9.999973826779751e-08
+        }
+      ]
+    },
+    {
+      "stage": "double_KO_from_b3738",
+      "reaction": "MALt2_3pp",
+      "returned_flux": 68.10836716255979,
+      "primary_objective": 150.01278892413643,
+      "slack_curve": [
+        {
+          "slack": 0.0,
+          "status": "both feasible",
+          "min_flux": 68.10836716190514,
+          "max_flux": 69.38290793319824,
+          "range": 1.274540771293104,
+          "objective_excess_min": 1.7053025658242404e-13,
+          "objective_excess_max": 2.2737367544323206e-13
+        },
+        {
+          "slack": 1e-12,
+          "status": "both feasible",
+          "min_flux": 68.1083671605495,
+          "max_flux": 69.38290793319834,
+          "range": 1.2745407726488338,
+          "objective_excess_min": 1.3073986337985843e-12,
+          "objective_excess_max": 9.663381206337363e-13
+        },
+        {
+          "slack": 1e-10,
+          "status": "both feasible",
+          "min_flux": 68.10836706304708,
+          "max_flux": 69.38290793322817,
+          "range": 1.2745408701810845,
+          "objective_excess_min": 9.973177839128766e-11,
+          "objective_excess_max": 1.0160761121369433e-10
+        },
+        {
+          "slack": 1e-09,
+          "status": "both feasible",
+          "min_flux": 68.10836617566501,
+          "max_flux": 69.38290793349832,
+          "range": 1.2745417578333047,
+          "objective_excess_min": 9.997904726333218e-10,
+          "objective_excess_max": 9.997904726333218e-10
+        },
+        {
+          "slack": 1e-08,
+          "status": "both feasible",
+          "min_flux": 68.1083573014633,
+          "max_flux": 69.38290793619822,
+          "range": 1.274550634734922,
+          "objective_excess_min": 9.999837402574485e-09,
+          "objective_excess_max": 1.0000064776249928e-08
+        },
+        {
+          "slack": 1e-07,
+          "status": "both feasible",
+          "min_flux": 68.10826856166123,
+          "max_flux": 69.38290796319838,
+          "range": 1.2746394015371436,
+          "objective_excess_min": 1.0000033512369555e-07,
+          "objective_excess_max": 9.999985195463523e-08
+        }
+      ]
+    }
+  ],
+  "interpretation": "Ranges at positive slack are epsilon-optimal, not exact equal-optimum certificates. Zero-slack results show what this current HiGHS feasibility tolerance accepts at the nominal optimum. Interpret objective excess together with the solver feasibility tolerance; this is a local diagnostic, not a census of all MOMA rows.",
+  "input_sha256": {
+    "audit_package/m1_detector_inputs/data__bigg_models__iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+    "audit_package/prediction_test/gse4706/model_source/lp_engine.py": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50"
+  }
+}

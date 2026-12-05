@@ -1,0 +1,22 @@
+V37 eno/GND threshold-sensitive kink — targeted fresh LP rerun
+
+Command (from /home/user/audit_package):
+  python audit_v37_eno_gnd_hidden_kink_targeted_rerun.py
+
+Scope: reran exactly three adjacent eno titration points around c≈0.003 using the pinned M1 LPEngine and original bound-scaling semantics; no full sweep rerun. Pinned files were fetched from repository commit c796b8907a00f36f4e951e5ce749a48ad583b92a. The local pinned M1 script hash matches the earlier inspected source-copy hash; pinned engine hash is recorded in the JSON output.
+
+Fresh LP results reproduce archived flux vectors with max absolute differences 3.02e-11, 2.21e-11, and 1.43e-11 at c=0.0031666667, 0.0030000000, and 0.0028333333 respectively.
+
+GND fluxes at those points are 3.0612441e-6, 3.0612509e-6, and 7.1977335e-3. For the detector’s two-flank support comparison around the center c=0.003:
+  - material threshold 1e-6: both flanks are supported; no support-change event is recorded;
+  - material threshold 1e-5: one flank is below threshold and the other above; a support-change event is recorded.
+
+The fresh three-point GND second difference is 0.0071946722, 8.02% of the all-reaction three-point L1 D2 (0.0896854731). Thus the proposed local mechanism is reproduced: a real sampled GND flux slope jump is hidden from the 1e-6 support-event label because the pre-jump flux is marginally above that cutoff, and becomes labeled at 1e-5. This does not establish an exhaustive event census, exact continuum breakpoint location, or biological significance.
+
+Artifacts and SHA-256:
+  audit_v37_eno_gnd_hidden_kink_targeted_rerun.py
+    54145a136e08d199f80cd5e380787508fe76d46cd69f2742d7aa86436cb6add5
+  V37_ENO_GND_HIDDEN_KINK_TARGETED_RERUN.json
+    a2b7ab78b961a0f9db73ddbf7a4f3d8a98f3b711684ae2dd563401c639d67475
+
+No manuscript, PDF, release checksum, or freeze changes; Dropbox was not accessed.
