@@ -1,0 +1,4 @@
+max |numeric - 4*sqrt2*sqrt(t(1-t))| over 3000 random (a,b): 4.441e-16
+a=b=0.01: ||[R1,R2]||_F=1.414202e-04   sqrt2*a^2=1.414214e-04   ratio=0.99999167
+a=b=0.005: ||[R1,R2]||_F=3.535527e-05   sqrt2*a^2=3.535534e-05   ratio=0.99999792
+sqrt2*pi^2 = 13.957728   (fig:n4 caption quotes 13.96)
