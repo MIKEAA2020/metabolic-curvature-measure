@@ -1,0 +1,34 @@
+V37 exact modular rank verification of GLPK-selected stage-3 active matrices
+
+Command (from /home/user/audit_package):
+  python audit_v37_independent_glpk_exact_modular_rank.py
+
+Substantive result
+  The prior GLPK follow-up established numerical stage-3 KKT/cross-vertex complementarity and floating-point full-rank matrices, but the rank decision itself was numerical. This audit now rebuilds the equality and active-inequality matrices over the rationals directly from decimal tokens in the locked raw iJO1366 JSON, using the GLPK-run reduced-cost/row-dual witnesses only to select the active sets. It then certifies full column rank with nonzero square minors modulo the verified prime 1,000,003.
+
+Coverage and results
+  - All 16 certificate triangles; all 112 nonempty relative faces: 48 vertices, 48 edges, and 16 triangle interiors.
+  - 46 unique active matrices after exact-mask caching.
+  - Every active matrix has full column rank over Q, conditional on its numerically selected GLPK positive-dual set. Every reported selected full-size minor has a nonzero determinant residue modulo 1,000,003; the smallest residue among the reported minors is 56,587.
+  - Free-column counts across the 46 unique matrices: 4,027–4,314.
+  - Runtime about 81.8 seconds.
+
+Interpretation
+  This upgrades the GLPK-derived uniqueness-matrix rank step from structural/numerical rank evidence to an exact algebraic rank proof for every declared face, including the vertices and edges. It also makes clear why the GLPK and archived HiGHS active-bound masks need not be identical: each yields its own valid numerical primal-dual patch certificate, and the rank of each resulting rational matrix is independently proven full.
+
+The proof is conditional in an important way: the active-set selection still comes from floating-point GLPK reduced costs and row duals thresholded at `1e-10`; the KKT and cross-vertex complementary-slackness checks pass numerically at `1e-7`. The modular minor proves the exact rational matrix rank *for that chosen set*, not exact dual positivity, exact LP optimality, or an exact rational whole-certificate proof. Scope remains the explicit two-rectangle L-shaped domain only.
+
+Inputs
+  - Raw model: `revision_reproducibility/data/bigg_models/iJO1366.json`, SHA-256 `2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f`.
+  - GLPK dual/primal witnesses: `V37_INDEPENDENT_GLPK_KKT_RANK.npz`, SHA-256 `275867b68aa17d21875b0c3127099d5511519cb73ad41409ca74880ff6749bfc`.
+  - Triangle geometry/certificate: `v6_glc_o2_lshaped_global_certificate.json`.
+
+Artifacts and SHA-256
+  audit_v37_independent_glpk_exact_modular_rank.py
+    51f8fefd41d84e4dcc6200cc11ecd80853f8600ce18ff0bcf8a65f7f43d928ac
+  V37_INDEPENDENT_GLPK_EXACT_MODULAR_RANK.json
+    39c597ebe449726486c93b5d0e8db10bee60cc7f65b0b2a3acfeab9392ea8a97
+  V37_INDEPENDENT_GLPK_EXACT_MODULAR_RANK_RUN.txt
+    see this report; generated after the numerical rank audit.
+
+No manuscript/PDF/release-checksum/freeze edits; Dropbox was not accessed.
