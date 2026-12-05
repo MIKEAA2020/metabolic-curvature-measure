@@ -1,0 +1,39 @@
+V37 M1 tktA/pfkA GPR-aware capacity counterfactual
+
+Purpose
+  Audit 1 identified a semantic problem in the deposited M1 perturbation implementation: it scales bounds of every reaction associated with a gene, even when that reaction's GPR has an alternative OR gene. This isolated rerun preserves the deposited reaction-bound co-scaling as a control, verifies it against saved trajectories, and compares an explicit GPR-aware partial-capacity rule. It is a sensitivity analysis, not a decision to replace the deposited protocol.
+
+Command (from /home/user/audit_package)
+  python audit_v37_m1_gpr_aware_counterfactual.py
+
+Pinned reproduction control
+  The original reaction-bound co-scaling implementation reproduced both saved trajectories to numerical precision:
+  - tktA: max absolute flux error `1.86e-11`; max row L1 error `2.29e-10`; max growth difference `9.66e-15`; S and B masks exactly match all saved grid points.
+  - pfkA: max absolute flux error `2.75e-11`; max row L1 error `1.12e-10`; max growth difference `3.11e-15`; S and B masks exactly match all saved grid points.
+  Thus the saved outputs are faithfully reproduced under the historical reaction-co-scaling protocol; the difference is interpretive semantics, not a failure to reproduce the old runs.
+
+Counterfactual semantics
+  For each reaction, capacity is `max` over its OR clauses of the `min` gene capacity within each AND clause; the target gene has capacity `c`, all non-target genes are held at 1, and a reaction with no GPR has capacity 1. Both reaction bounds are multiplied by this capacity. This fuzzy min/max mapping is one explicit, conventional partial-capacity rule, not uniquely entailed by Boolean GPRs and not asserted as the biological truth.
+
+Results on the fixed 121-point grid (`c` from 0.02 to 0)
+  - **tktA / b2935:** its only two associated reactions, TKT1 and TKT2, each have GPR `b2935 or b2465`. Under the fuzzy-GPR rule, the alternative b2465 remains at capacity 1, so both reactions remain at full capacity across this single-gene sweep. The counterfactual trajectory is consequently flat at the WT solution: zero S/B event centers at both material thresholds. The historical co-scaling trajectory instead has 3 S-or-B event centers (`[117, 118, 120]`, 1-based grid rows), with essentially all D2 mass at those centers. Maximum trajectory difference reaches flux `64.74`, grid-point L1 `725.42`, and growth `0.877`.
+  - **pfkA / b3916:** PFK_2 and PFK_3 have GPR `b3916` and are scaled in both protocols; PFK has GPR `b3916 or b1723`, so the counterfactual leaves PFK at full capacity via b1723. Historical co-scaling gives 8 S-or-B event centers at `1e-6` (`[86,87,88,102,103,110,111,120]`); fuzzy-GPR capacity gives 3 (`[117,118,120]`). Counts remain 8 versus 3 at `1e-5`. All detected D2 mass is concentrated at event centers for both variants (fractions about `0.9999999997` and `0.9999999973`, respectively). Maximum trajectory difference reaches flux `6.36`, grid-point L1 `73.79`, and growth `0.00577`; 35 of 121 points differ by more than `1e-6` in at least one flux.
+
+Adjudication / steelman
+  - The deposited run is valid evidence for the reaction-bound co-scaling protocol actually executed. Its numerical output is independently reproduced, so it should not be called a solver or transcription error.
+  - The audit criticism is substantively supported for single-gene biological interpretation: tktA-associated TKT reactions and pfkA-associated PFK can retain alternative enzyme capacity under their recorded OR rules. The co-scaled outputs therefore cannot be presented as unambiguous single-gene GPR-capacity knockdowns.
+  - The counterfactual shows the consequence can be large: tktA's event pattern disappears under the stated alternative; pfkA's material event count falls from 8 to 3. But this does not establish that fuzzy min/max is the uniquely correct biological dose-response model, does not rerun the other KD genes, and does not provide grounds to mechanically alter any manuscript-wide 11/9 or 11/6 event count. Those totals require a full, consistently defined event ledger and a chosen perturbation estimand.
+  - Decision remains open: retain the extant sweep and label it “reaction-bound co-scaling,” or select a GPR-aware capacity convention and regenerate all affected sweeps and downstream counts. No deposited outputs were overwritten.
+
+Reproduction inputs / artifacts
+  - model `m1_detector_inputs/data__bigg_models__iML1515.json`
+  - engine `m1_detector_inputs/PINNED_LP_ENGINE.PY`
+  - generator `m1_detector_inputs/scripts__m1_active_set_curvature.py`
+  - deposited sweeps `audit1_working/branch_reconstruction/source/download/m1_m3/m1_kd_tktA.npz` and `m1_kd_pfkA.npz`
+  - script `audit_v37_m1_gpr_aware_counterfactual.py`
+  - machine-readable result `V37_M1_TKTA_PFKA_GPR_AWARE_COUNTERFACTUAL.json`
+  - row-level grid comparison `V37_M1_TKTA_PFKA_GPR_AWARE_COUNTERFACTUAL.csv`
+  - saved counterfactual flux arrays `V37_M1_TKTA_PFKA_GPR_AWARE_COUNTERFACTUAL.npz`
+  Input and output SHA-256 hashes are recorded in the JSON and the separate evidence manifest.
+
+No manuscript/PDF/release-checksum/freeze edits; Dropbox was not accessed.

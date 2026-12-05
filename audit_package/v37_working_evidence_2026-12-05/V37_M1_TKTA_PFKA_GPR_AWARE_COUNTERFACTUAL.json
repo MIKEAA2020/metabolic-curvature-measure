@@ -1,0 +1,252 @@
+{
+  "status": "Isolated sensitivity/counterfactual; original reaction-bound co-scaling rerun is checked against deposited flux arrays; fuzzy GPR-aware capacity semantics are an explicitly defined alternative, not a replacement decision.",
+  "fuzzy_GPR_rule": "For each reaction, capacity = max over OR clauses of the min target/non-target gene capacities within the AND clause; target gene capacity is c and every other gene is 1. A reaction with no GPR has capacity 1. Scale both reaction bounds by this capacity.",
+  "thresholds": {
+    "material_flux_main": 1e-06,
+    "material_flux_robustness": 1e-05,
+    "binding_abs": 1e-07
+  },
+  "n_gridpoints": 121,
+  "parameter_grid": "linspace(0.02,0.0,121)",
+  "genes": {
+    "tktA": {
+      "gene_id": "b2935",
+      "gpr_reactions": {
+        "TKT2": "b2935 or b2465",
+        "TKT1": "b2935 or b2465"
+      },
+      "saved_output_sha256": "934a145bc570b8737d59685c7cb22de7e6284057d02f1bcc68ea334182451b25",
+      "baseline_reproduction": {
+        "max_abs_flux_error_vs_saved": 1.8604340290551136e-11,
+        "max_row_L1_flux_error_vs_saved": 2.283077482529136e-10,
+        "growth_max_abs_error_vs_saved": 9.658940314238862e-15,
+        "S_masks_exact": true,
+        "B_masks_exact": true,
+        "n_gridpoints_exact_flux": 0
+      },
+      "event_summaries": {
+        "reaction_bound_coscale": {
+          "1e-6": {
+            "n_events_S_or_B": 3,
+            "n_S_only": 0,
+            "n_B_only": 0,
+            "n_material_events_using_1e-5_flux": 3,
+            "D2_total": 740.7769977563014,
+            "D2_mass_fraction_events": 0.9999999999967515,
+            "D2_mass_fraction_material_events": 0.9999999999967515,
+            "event_centers_grid_index_1based": [
+              117,
+              118,
+              120
+            ],
+            "material_event_centers_grid_index_1based": [
+              117,
+              118,
+              120
+            ]
+          },
+          "1e-5": {
+            "n_events_S_or_B": 3,
+            "n_S_only": 0,
+            "n_B_only": 0,
+            "n_material_events_using_1e-5_flux": 3,
+            "D2_total": 740.7769977563014,
+            "D2_mass_fraction_events": 0.9999999999967515,
+            "D2_mass_fraction_material_events": 0.9999999999967515,
+            "event_centers_grid_index_1based": [
+              117,
+              118,
+              120
+            ],
+            "material_event_centers_grid_index_1based": [
+              117,
+              118,
+              120
+            ]
+          }
+        },
+        "fuzzy_gpr_capacity": {
+          "1e-6": {
+            "n_events_S_or_B": 0,
+            "n_S_only": 0,
+            "n_B_only": 0,
+            "n_material_events_using_1e-5_flux": 0,
+            "D2_total": 0.0,
+            "D2_mass_fraction_events": null,
+            "D2_mass_fraction_material_events": null,
+            "event_centers_grid_index_1based": [],
+            "material_event_centers_grid_index_1based": []
+          },
+          "1e-5": {
+            "n_events_S_or_B": 0,
+            "n_S_only": 0,
+            "n_B_only": 0,
+            "n_material_events_using_1e-5_flux": 0,
+            "D2_total": 0.0,
+            "D2_mass_fraction_events": null,
+            "D2_mass_fraction_material_events": null,
+            "event_centers_grid_index_1based": [],
+            "material_event_centers_grid_index_1based": []
+          }
+        }
+      },
+      "runtime_seconds": {
+        "reaction_bound_coscale": 228.35821104049683,
+        "fuzzy_gpr_capacity": 231.52481341362
+      },
+      "counterfactual_vs_current": {
+        "max_abs_flux_difference": 64.74015344209107,
+        "max_gridpoint_L1_difference": 725.4191737462229,
+        "median_gridpoint_L1_difference": 3.683359173223266e-12,
+        "n_gridpoints_with_any_flux_difference_gt_1e-6": 4,
+        "growth_max_abs_difference": 0.8769972144269699,
+        "n_gridpoints_growth_diff_gt_1e-8": 4
+      }
+    },
+    "pfkA": {
+      "gene_id": "b3916",
+      "gpr_reactions": {
+        "PFK": "b3916 or b1723",
+        "PFK_3": "b3916",
+        "PFK_2": "b3916"
+      },
+      "saved_output_sha256": "3d170d50f5b893e29e54e8783f320fd1c852957cbd0f9a809cbae85b7869ab56",
+      "baseline_reproduction": {
+        "max_abs_flux_error_vs_saved": 2.7494340137934614e-11,
+        "max_row_L1_flux_error_vs_saved": 1.1152281356760966e-10,
+        "growth_max_abs_error_vs_saved": 3.1086244689504383e-15,
+        "S_masks_exact": true,
+        "B_masks_exact": true,
+        "n_gridpoints_exact_flux": 0
+      },
+      "event_summaries": {
+        "reaction_bound_coscale": {
+          "1e-6": {
+            "n_events_S_or_B": 8,
+            "n_S_only": 3,
+            "n_B_only": 0,
+            "n_material_events_using_1e-5_flux": 8,
+            "D2_total": 13.934016932685338,
+            "D2_mass_fraction_events": 0.9999999997037723,
+            "D2_mass_fraction_material_events": 0.9999999997037723,
+            "event_centers_grid_index_1based": [
+              86,
+              87,
+              88,
+              102,
+              103,
+              110,
+              111,
+              120
+            ],
+            "material_event_centers_grid_index_1based": [
+              86,
+              87,
+              88,
+              102,
+              103,
+              110,
+              111,
+              120
+            ]
+          },
+          "1e-5": {
+            "n_events_S_or_B": 8,
+            "n_S_only": 3,
+            "n_B_only": 0,
+            "n_material_events_using_1e-5_flux": 8,
+            "D2_total": 13.934016932685338,
+            "D2_mass_fraction_events": 0.9999999997037723,
+            "D2_mass_fraction_material_events": 0.9999999997037723,
+            "event_centers_grid_index_1based": [
+              86,
+              87,
+              88,
+              102,
+              103,
+              110,
+              111,
+              120
+            ],
+            "material_event_centers_grid_index_1based": [
+              86,
+              87,
+              88,
+              102,
+              103,
+              110,
+              111,
+              120
+            ]
+          }
+        },
+        "fuzzy_gpr_capacity": {
+          "1e-6": {
+            "n_events_S_or_B": 3,
+            "n_S_only": 0,
+            "n_B_only": 0,
+            "n_material_events_using_1e-5_flux": 3,
+            "D2_total": 0.8333333362310243,
+            "D2_mass_fraction_events": 0.999999997255886,
+            "D2_mass_fraction_material_events": 0.999999997255886,
+            "event_centers_grid_index_1based": [
+              117,
+              118,
+              120
+            ],
+            "material_event_centers_grid_index_1based": [
+              117,
+              118,
+              120
+            ]
+          },
+          "1e-5": {
+            "n_events_S_or_B": 3,
+            "n_S_only": 0,
+            "n_B_only": 0,
+            "n_material_events_using_1e-5_flux": 3,
+            "D2_total": 0.8333333362310243,
+            "D2_mass_fraction_events": 0.999999997255886,
+            "D2_mass_fraction_material_events": 0.999999997255886,
+            "event_centers_grid_index_1based": [
+              117,
+              118,
+              120
+            ],
+            "material_event_centers_grid_index_1based": [
+              117,
+              118,
+              120
+            ]
+          }
+        }
+      },
+      "runtime_seconds": {
+        "reaction_bound_coscale": 226.07538414001465,
+        "fuzzy_gpr_capacity": 228.47834515571594
+      },
+      "counterfactual_vs_current": {
+        "max_abs_flux_difference": 6.357636390579477,
+        "max_gridpoint_L1_difference": 73.79387503846732,
+        "median_gridpoint_L1_difference": 0.0,
+        "n_gridpoints_with_any_flux_difference_gt_1e-6": 35,
+        "growth_max_abs_difference": 0.0057697703405823475,
+        "n_gridpoints_growth_diff_gt_1e-8": 19
+      }
+    }
+  },
+  "model_sha256": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+  "engine_sha256": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+  "generator_source_sha256": "39a300d0cf6e3e5483bca398607f88cac17cb210634f647111518eed7714cb3c",
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "seconds": 917.1659860610962
+  },
+  "limitations": [
+    "This tests only tktA and pfkA, not all 10 knockdown sweeps or all downstream cross-gene event analyses.",
+    "Fuzzy min/max GPR capacities are a declared partial-capacity convention, not uniquely dictated by Boolean GPRs; alternative enzyme-capacity models could differ.",
+    "No manuscript/PDF/checksum/freeze edits; no Dropbox access."
+  ]
+}
