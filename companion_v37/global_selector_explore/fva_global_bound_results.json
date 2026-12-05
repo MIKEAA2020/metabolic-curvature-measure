@@ -1,0 +1,29 @@
+{
+  "notes": "Exploratory numeric outer LP; not independently dual-certified. Covers all 1e-5-nearopt first and second selections in exact derivation, if inputs and LP bounds are certified.",
+  "results": [
+    {
+      "key": "b1852_b2029_eps0.125_rev0",
+      "direction": 1,
+      "outer_readout_upper_numeric": 0.87223128257528,
+      "max_anchor_distance_candidate": 0.032005211996195757,
+      "rho": 0.09402171136191237,
+      "z_sum": 3.473466774385013,
+      "competitor_distance_actual": 3.473269172412814,
+      "first_objective": 3.4923200942571784,
+      "solver_budget": 3.4923200942570505,
+      "seconds": 1.3888061046600342
+    },
+    {
+      "key": "b1852_b2029_eps0.125_rev1",
+      "direction": -1,
+      "outer_readout_upper_numeric": -0.8711421048691541,
+      "max_anchor_distance_candidate": 0.008350647799877268,
+      "rho": 0.4147109009079759,
+      "z_sum": 1.1308890952223858,
+      "competitor_distance_actual": 1.1300320672243298,
+      "first_objective": 3.494347521591323,
+      "solver_budget": 3.494347521591177,
+      "seconds": 0.8095791339874268
+    }
+  ]
+}
