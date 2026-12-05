@@ -1,5 +1,5 @@
-# Environment used for the current diagnostic replays (not verified as the historical output-generation environment)
-python==3.13.18
+# Diagnostic replay environment observed 2026-12-01; not established as the historical generation environment.
+# Python interpreter: 3.13.18
 numpy==2.3.5
 pandas==2.2.3
 scipy==1.17.1
