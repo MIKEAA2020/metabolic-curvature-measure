@@ -1,0 +1,22 @@
+[
+  {
+    "original_upload": "metabolic companion chat history.txt",
+    "original_sha256": "12d4ee7d43913c32ac007c2ea867ca7b55625789e014693d75f4d21b14e7965b",
+    "original_length": 370518,
+    "redacted_path": "unique_recovery/historical_conversation_redacted.txt",
+    "redacted_sha256": "97ce960d578ffc02120fbcafb350f660cc66e79263913533867bc64e6d4a9c9c",
+    "redacted_length": 370445,
+    "token_occurrences_in_original": 1,
+    "only_change_is_one_token_replacement": true
+  },
+  {
+    "original_upload": "Web Article - Line-Level Audit Report - 2026-12-04_05-59.txt",
+    "original_sha256": "81f3d5360f758d71fcd95798d9c8550d2955f1aaebe6110d7275257507e556d4",
+    "original_length": 1188759,
+    "redacted_path": "unique_recovery/extended_conversation_redacted.txt",
+    "redacted_sha256": "37525e0a56982c9aac3fbc44d4c7e71a5fbfc734d36ad22b7a19e99c25ea243a",
+    "redacted_length": 1188686,
+    "token_occurrences_in_original": 1,
+    "only_change_is_one_token_replacement": true
+  }
+]
