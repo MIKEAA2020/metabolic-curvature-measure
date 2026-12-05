@@ -1,26 +1,36 @@
-# M4c/V1 event-ledger reconciliation — replay finding
+# M4c/V1 event-ledger reconciliation — provenance adjudication
 
-**State: unresolved; this is evidence work, not manuscript integration.** Inputs are pinned to repository commit `c796b8907a00f36f4e951e5ce749a48ad583b92a`. No manuscript, PDF, release checksum, or freeze file was changed; Dropbox was not accessed.
+**State: partly adjudicated; joint audit gate remains open.** Inputs are pinned to repository commit `c796b8907a00f36f4e951e5ce749a48ad583b92a`. No manuscript, PDF, release checksum, or freeze file was changed; Dropbox was not accessed.
 
-## What was done
+## New source-level resolution: three data layers, not one combined flux ledger
 
-`audit_v37_m4c_v1_event_ledger_reconciliation.py` was compiled and run. It replays the AX-8c per-event probe construction on the pinned iML1515 model and LP engine, and joins the resulting records separately to the pinned AX-8c JSON and V1 value-function CSV/JSON. The run completed 55 lexicographic solves. Model JSON and LP-engine SHA-256 hashes match the copies in the earlier M1 audit; runtime was Python 3.13.18, NumPy 2.3.5, SciPy 1.17.1, COBRApy 0.30.0.
+Inspection of the pinned source scripts resolves why the V1 CSV and AX-8c JSON carry different per-event flux-jump values:
 
-The replay **fails the numerical replication gate**: maximum absolute per-event discrepancies versus pinned AX-8c are 15,784.34 for L1 flux-slope jump, 0.006439 for `cT_jump`, and 0.006439 for `delta_phi_slope`. The one replayed value atom is at `t=0.0358291626`, while the stored AX-8c atom is at `t=0.0358285522`. Thus “55 solves” is not evidence that the historical numerical result was reproduced. The repository's `revision_reproducibility/requirements-solver.txt` lists the same NumPy/SciPy/COBRApy/HiGHS versions as this replay, but it is not linked to the historical AX-8c generation run; matching it does not establish historical environment identity or explain the discrepancy. The cause remains unestablished. Do not report replay-derived event labels as adjudicated.
+1. **M4c event-census flux field.** `scripts/m4c_regime_dial.py` finds event locations by selected-signature-change bisection. It estimates a vector slope in each chamber by least squares on interior samples, then defines each event flux jump as the difference of adjacent fitted slopes. It writes these vector-jump norms to `download/m4/m4c_cut_events.csv` (`jump_L2`).
+2. **V1 (253 solves).** `scripts/deepseek_route_verify.py` reads that M4c CSV into `jump_norm` and writes each imported value unchanged as `jump_L2_flux`. Its 253-solve run computes the Phi/value function, value-slope estimates, and `res_floor`; it does **not** independently compute the eventwise flux-jump vectors in that column. A direct row-by-row check confirms the 12 V1 `jump_L2_flux` numbers exactly equal the 12 M4c `jump_L2` inputs.
+3. **AX-8c (55 solves).** `scripts/alexandrov_coupling_verify.py` independently estimates per-event flux slope jumps using one-sided local finite-difference probes around each event, then records L1/L2 norms of the resulting vector differences. This is a different operational estimator from M4c's segmentwise least-squares slopes.
 
-## Threshold counts and non-merging rule
+Therefore the earlier contrast was right that these numbers cannot be merged as one same-vector ledger, but the reason is now explicit: V1 inherits its flux field from the M4c event census, whereas AX-8c computes local-probe flux jumps. The 253-solve V1 count is not the number of solves that generated its flux-jump column. `res_floor` belongs with V1's value-slope estimates and is not documented as a flux-vector residual bound.
 
-- Stored AX-8c (55-solve artifact): 1 value atom, 11 non-atoms; among those 11, six have stored L1 flux-slope jump `>1e-3` and five are `<=1e-3`.
-- Current replay (same event coordinates and method, but failed numerical reproduction): 1 atom and 11 non-atoms; seven replay non-atoms exceed `1e-3` and four do not. This disagreement itself prevents using the replay as a correction.
-- V1 value-function CSV (253-solve artifact): 11 events designated “invisible” under that artifact's value-layer classification. Its `res_floor` accompanies value-slope estimates; no source evidence establishes it as a flux-vector residual bound.
-- Matched event coordinates do not make these per-event vectors one ledger. Across the AX-8c and V1 files, values differ substantially; for example at `t=0.0018685913`, AX-8c reports L2 `7.93` while V1 reports `jump_L2_flux` `1875.69`. These must remain separate computation records until the provenance and calculation difference is explained.
+## Counts that can and cannot be stated
 
-Consequently, **“11 invisible → 6 material flux events” is not adjudicated as a same-ledger correction**. The safe statement is only that the stored 55-solve AX-8c artifact has 6/11 non-atoms above the chosen `1e-3` L1 threshold, while the separate 253-solve V1 artifact has its own 11 value-invisible classifications. The threshold is operational, not universal. Per-event dual vectors are absent, so “dual-only” is not established.
+- The stored AX-8c artifact has 12 candidates, one value atom and 11 non-atoms. Among the 11 non-atoms, six have AX-8c local-probe L1 jump `>1e-3`, and five are `<=1e-3`. This is an operational threshold on AX-8c's estimator, not a universal materiality boundary.
+- The V1 value-layer record classifies 11 events as non-atoms under its value-slope rule. The V1 CSV's L2 flux values are inherited M4c segment-LS values; they are not flux jumps computed by the V1 253-solve loop.
+- The M4c CSV's 11/12 `kinked` marks use its own saved flag (`norm(jump)>1e-6`); that is yet another threshold/estimator.
+- Thus **“11 invisible → 6 material flux events” is not a valid same-ledger correction**. A defensible description keeps the value-layer classification, M4c segment-LS event jumps, and AX-8c local-probe flux jumps distinct. No universal 11-vs-6 adjudication follows from comparing those differently defined objects. The 1e-3 AX-8c L1 threshold is explicit but operational. Per-event dual vectors are absent; “dual-only” is not established.
+
+## Numerical replay remains an open issue
+
+`audit_v37_m4c_v1_event_ledger_reconciliation.py` was compiled and run against the pinned AX-8c local-probe method. It completed 55 lexicographic solves using hash-matching model and LP-engine files, but it **failed numerical replication** of stored AX-8c values: maximum eventwise differences were 15,784.34 for L1 flux-jump, 0.006439 for `cT_jump` and `delta_phi_slope`; its one atom was at `t=0.0358291626`, versus stored AX-8c's `t=0.0358285522`. The run's runtime was Python 3.13.18, NumPy 2.3.5, SciPy 1.17.1, COBRApy 0.30.0, HiGHS 1.16.0. The repository requirements file lists these same library versions but is not tied to the historical AX-8c invocation. Cause remains unestablished; do not treat replay-derived labels or 7/11 threshold count as a corrected result.
+
+The source-level estimator distinction explains why AX-8c and M4c/V1 flux norms are not interchangeable. We also replayed M4c's exact `build()`, `Solver`, and `cut_and_events()` source functions, limiting execution to event census (not the smoothing/dial analysis). This used 285 lex solves and reproduced all 12 stored event coordinates exactly and the 11/12 `>1e-6` kink-flag count. However, eventwise L2 jumps did not reproduce: maximum absolute discrepancy 1884.5843; only 1/12 rows matched within 1e-6. This is a second numerical reproduction failure, now with event coordinates/flags stable but flux jumps highly different. Do not substitute replay jumps for committed values. Matching package versions in the current requirements file does not establish the historical process; further environment/model-order/objective-selection provenance is needed. The AX-8c and M4c failed replays are separately recorded and should not be conflated.
 
 ## Artifacts and next tests
 
-- Script: `audit_v37_m4c_v1_event_ledger_reconciliation.py`
-- Full machine-readable rows and reproduction gate: `V37_M4C_V1_EVENT_LEDGER_RECONCILIATION.json`
+- Reconciliation script: `audit_v37_m4c_v1_event_ledger_reconciliation.py`
+- Full event rows, source-lineage checks and replay gate: `V37_M4C_V1_EVENT_LEDGER_RECONCILIATION.json`
 - Event table: `V37_M4C_V1_EVENT_LEDGER_RECONCILIATION.csv`
+- M4c event-only replay: `audit_v37_m4c_segment_ls_replay.py`, `V37_M4C_SEGMENT_LS_REPLAY.json`/`.csv`, and `V37_M4C_SEGMENT_LS_JUMP_VECTORS.npz`
+- Pinned source copies: `external_sources/alexandrov_coupling_verify_c796b.py`, `external_sources/deepseek_route_verify.py_c796b89.py`, `external_sources/m4c_regime_dial.py_c796b89.py`
 
-Next: trace the generation provenance of both pinned outputs (including the exact historical Python/NumPy/SciPy/HiGHS/COBRA versions, input hashes, and invocation), then reproduce each from its own source environment. Add checks for all 12 stored event rows and cluster rows, preserve any residual-floor semantics exactly as defined, and only then adjudicate thresholds, counts, and dual-only claims. Joint four-audit gate remains open; no manuscript integration is authorized yet.
+Next: independently replay M4c's segment-LS event census and confirm all 12 event vectors/norms against its CSV; separately trace and reproduce AX-8c from its historical runtime/environment. Then adjudicate any proposed common materiality count only after defining the estimand, vector construction, norm and threshold. No manuscript integration is authorized yet.

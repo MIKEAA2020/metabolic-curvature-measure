@@ -1,0 +1,7 @@
+# Environment used for the current diagnostic replays (not verified as the historical output-generation environment)
+python==3.13.18
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.1
+cobra==0.30.0
+highspy==1.16.0

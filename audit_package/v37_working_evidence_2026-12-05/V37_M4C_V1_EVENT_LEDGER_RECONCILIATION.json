@@ -13,7 +13,7 @@
   },
   "classification_coordinate_match": {
     "recomputed_atom_t": [
-      0.03582916259765622
+      0.0358291625976562
     ],
     "stored_ax8c_atom_t": [
       0.03582855224609372
@@ -25,7 +25,7 @@
     "L1_flux_jump_le_1e-3": 4
   },
   "n_clusters": 4,
-  "max_abs_recomputed_vs_ax8c_L1": 15784.341244247858,
+  "max_abs_recomputed_vs_ax8c_L1": 15784.34081804548,
   "max_abs_recomputed_vs_ax8c_cT": 0.006438659511191391,
   "max_abs_recomputed_vs_ax8c_delta_phi": 0.006438659511191391,
   "max_identity_error": 0.0,
@@ -33,7 +33,7 @@
     "n_events_where_ax8c_L1_is_less_than_v1_253_L2": 2,
     "examples": [
       {
-        "t": 0.0018685913085937519,
+        "t": 0.0018685913085937,
         "ax8c_L1": 41.818196244651475,
         "v1_253_L2": 1875.688042199689,
         "ax8c_L1_lt_v1_L2": true,
@@ -42,7 +42,7 @@
         "L2_abs_difference": 1867.7604884470784
       },
       {
-        "t": 0.03582855224609372,
+        "t": 0.0358285522460937,
         "ax8c_L1": 4170.428333804666,
         "v1_253_L2": 11.588829445425874,
         "ax8c_L1_lt_v1_L2": false,
@@ -51,7 +51,7 @@
         "L2_abs_difference": 1406.38097214468
       },
       {
-        "t": 0.0018692016601562517,
+        "t": 0.0018692016601562,
         "ax8c_L1": 15868.05348541656,
         "v1_253_L2": 1884.5843750663132,
         "ax8c_L1_lt_v1_L2": false,
@@ -60,7 +60,7 @@
         "L2_abs_difference": 1131.0618851742968
       },
       {
-        "t": 0.035178527832031216,
+        "t": 0.0351785278320312,
         "ax8c_L1": 2019.5534123748084,
         "v1_253_L2": 12.048707059361025,
         "ax8c_L1_lt_v1_L2": false,
@@ -69,7 +69,7 @@
         "L2_abs_difference": 386.487447187134
       },
       {
-        "t": 0.03517730712890622,
+        "t": 0.0351773071289062,
         "ax8c_L1": 8.822479270351202e-05,
         "v1_253_L2": 2.850140294269852,
         "ax8c_L1_lt_v1_L2": true,
@@ -79,8 +79,49 @@
       }
     ]
   },
+  "m4c_segment_ls_replay_status": {
+    "status": "Replay of exact M4c event-census and segmentwise least-squares functions from pinned source; smoothing/dial sections not executed.",
+    "source_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+    "method": "run pinned build(), Solver, and cut_and_events() definitions; signature-change bisection, interior samples, least-squares segment slopes, adjacent slope differences.",
+    "n_events_recomputed": 12,
+    "n_events_pinned": 12,
+    "n_lex_solves_event_pipeline": 285,
+    "max_abs_event_coordinate_difference": 0.0,
+    "max_abs_L2_difference": 1884.584302240401,
+    "exact_event_count_match": true,
+    "event_coordinate_match_within_1e-8": true,
+    "L2_match_within_1e-6_abs": false,
+    "kinked_count_pinned": 11,
+    "kinked_count_recomputed": 11,
+    "telescoping_residual_max_abs": 2.1274648709379562e-14,
+    "runtime_s": 552.5407283306122,
+    "runtime": {
+      "python": "3.13.18",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.1",
+      "cobra": "0.30.0",
+      "highs": "1.16.0"
+    },
+    "sha256": {
+      "external_sources/m4c_regime_dial.py_c796b89.py": "5fdc322695c66aabbea7f71fba4620b2117f6e96d05c54d764457dd036e879ea",
+      "m1_detector_inputs/data__bigg_models__iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+      "m1_detector_inputs/PINNED_LP_ENGINE.PY": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+      "external_sources/m4c_cut_events.csv": "b0bfa69e23aa78749d5ad5c8552c4ee80cb5af62cb686abfb88392fb5ca37302"
+    }
+  },
+  "flux_field_provenance": {
+    "v1_flux_jump_source": "scripts/deepseek_route_verify.py reads download/m4/m4c_cut_events.csv into jump_norm and writes each imported jn unchanged as `jump_L2_flux`; the 253-solve V1 computation solves Phi/value probes, not those flux-jump vectors.",
+    "m4c_flux_jump_method": "scripts/m4c_regime_dial.py obtains event locations by signature-change bisection and estimates one vector slope per chamber by least squares on interior samples; event jump vectors are adjacent differences of those fitted slopes.",
+    "ax8c_flux_jump_method": "scripts/alexandrov_coupling_verify.py independently probes one-sided local finite-difference slopes around each event and records L1/L2 of the resulting vector difference.",
+    "v1_m4c_exact_L2_rows": 12,
+    "v1_m4c_n_rows": 12,
+    "v1_m4c_all_rows_identical": true
+  },
   "adjudication_limits": [
-    "The 55-solve AX-8c and 253-solve V1 value-function outputs share event coordinates but are not the same per-event flux-slope dataset; L1< L2 at a matched coordinate proves a same-vector interpretation impossible for that row. Treat them as separate pinned computations, not one merged exact ledger.",
+    "The M4c source replay finds the exact 12 event coordinates and 11/12 >1e-6 kink flags, but its eventwise L2 jumps do not reproduce the committed M4c CSV: maximum absolute discrepancy 1884.5843 and only 1/12 within 1e-6. This is a separate numerical reproduction failure; do not substitute replay jumps for committed data.",
+    "The V1 253-solve CSV is a hybrid row set: its `jump_L2_flux` field is copied exactly from M4c event CSV; its value-slope and `res_floor` fields are computed by the V1 script. It is not an independent per-event flux-slope computation. AX-8c computes per-event flux jumps with a separate local finite-difference probe protocol. Do not merge those estimators or interpret `V1 jump_L2_flux` as calculated in the 253 solves.",
+    "AX-8c L1 and L2 are norms of its local-probe slope-jump vector. V1/M4c `jump_L2` is a norm of a difference between segmentwise least-squares slope estimates. They are different operational estimators; a norm comparison does not establish vector identity.",
     "The v1 CSV `res_floor` is a threshold accompanying the value-slope estimate; source artifact does not establish it as a flux-vector residual tolerance. Do not classify flux jumps against it without a defined flux residual bound.",
     "\u201c11 invisible\u201d is correctly the number of events classified as non-atoms by the 253-solve V1 value-function record; \u201c6 flux events\u201d is the count above L1 1e-3 in the 55-solve AX-8c list. The underlying vectors differ, so do not state 11\u21926 as a correction within one common event ledger.",
     "Dual-only status cannot be assigned from these outputs alone: per-event dual vectors are not in the joined source artifacts.",
@@ -92,18 +133,21 @@
     "audit_package/external_sources/m4c_cut_events.csv": "b0bfa69e23aa78749d5ad5c8552c4ee80cb5af62cb686abfb88392fb5ca37302",
     "audit_package/external_sources/coupling_results_c796b.json": "6f11f7bc97c677c50e922de1f5a4a1874bf47ca4415cd90ef95e66b8f3b3c7d7",
     "audit_package/multiplicity_inputs/deepseek_bridge/v1_value_function.csv": "8871cc4a6f1f6e594ccdbd0d8bfb78ed7d3a01f2901b8c9fa02494baa82f8c07",
-    "audit_package/multiplicity_inputs/deepseek_bridge/v1_value_function.json": "a220aabc2ab99119a4de09457111004d25a67ad0f29c5921b84d6a91b368f6ab"
+    "audit_package/multiplicity_inputs/deepseek_bridge/v1_value_function.json": "a220aabc2ab99119a4de09457111004d25a67ad0f29c5921b84d6a91b368f6ab",
+    "audit_package/external_sources/alexandrov_coupling_verify_c796b.py": "cea08f0d1af53f98eadbeddb3afbe166fc9af504ba3b6b66603b413040798b16",
+    "audit_package/external_sources/deepseek_route_verify.py_c796b89.py": "a973c2b301da1ca761804d995ab5365e901cd2c612a959ff720aad07606c2969",
+    "audit_package/external_sources/m4c_regime_dial.py_c796b89.py": "5fdc322695c66aabbea7f71fba4620b2117f6e96d05c54d764457dd036e879ea"
   },
   "runtime": {
     "python": "3.13.18",
     "numpy": "2.3.5",
     "scipy": "1.17.1",
     "cobra": "0.30.0",
-    "seconds": 106.22223854064941,
-    "highs": "1.16.0"
+    "highs": "1.16.0",
+    "seconds": 106.95664882659912
   },
   "reproduction_gate": {
-    "recomputed_eventwise_L1_max_abs_difference": 15784.341244247858,
+    "recomputed_eventwise_L1_max_abs_difference": 15784.34081804548,
     "recomputed_eventwise_cT_max_abs_difference": 0.006438659511191391,
     "recomputed_eventwise_delta_phi_max_abs_difference": 0.006438659511191391,
     "atom_event_coordinate_match": false,
@@ -112,10 +156,10 @@
   "rows": [
     {
       "event_index": 1,
-      "t_event": -0.09771331787109377,
+      "t_event": -0.0977133178710937,
       "probe_d_recomputed_55": 0.0002,
-      "flux_slope_jump_L1_recomputed_55": 5.824974510437353e-07,
-      "flux_slope_jump_L2_recomputed_55": 1.1087072799563585e-07,
+      "flux_slope_jump_L1_recomputed_55": 4.908958838557828e-07,
+      "flux_slope_jump_L2_recomputed_55": 9.347913858773476e-08,
       "cT_jump_recomputed_55": 0.0,
       "delta_phi_slope_recomputed_55": 0.0,
       "identity_error_recomputed_55": 0.0,
@@ -127,6 +171,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 8.492764610353774e-11,
+      "m4c_segment_LS_jump_L2": 8.492764610353774e-11,
+      "m4c_segment_LS_replay_current_L2": 1.3336430963826948e-10,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": 7.657069422961627e-11,
       "v1_probe_d": 0.0002,
       "v1_res_floor_field": 5e-10,
@@ -137,10 +184,10 @@
     },
     {
       "event_index": 2,
-      "t_event": 0.0018685913085937519,
+      "t_event": 0.0018685913085937,
       "probe_d_recomputed_55": 1.5258789062496964e-07,
-      "flux_slope_jump_L1_recomputed_55": 6.438713543604448,
-      "flux_slope_jump_L2_recomputed_55": 1.2205641206361026,
+      "flux_slope_jump_L1_recomputed_55": 6.438713526142149,
+      "flux_slope_jump_L2_recomputed_55": 1.2205641183337197,
       "cT_jump_recomputed_55": -2.0063453121110797e-07,
       "delta_phi_slope_recomputed_55": -2.0063453121110797e-07,
       "identity_error_recomputed_55": 0.0,
@@ -152,6 +199,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 1875.688042199689,
+      "m4c_segment_LS_jump_L2": 1875.688042199689,
+      "m4c_segment_LS_replay_current_L2": 8.900098631868639,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": -2.5102053768932823e-08,
       "v1_probe_d": 1.5258789062496964e-07,
       "v1_res_floor_field": 6.553600000001304e-07,
@@ -162,10 +212,10 @@
     },
     {
       "event_index": 3,
-      "t_event": 0.0018692016601562517,
+      "t_event": 0.0018692016601562,
       "probe_d_recomputed_55": 1.5258789062496964e-07,
-      "flux_slope_jump_L1_recomputed_55": 83.71224116870066,
-      "flux_slope_jump_L2_recomputed_55": 15.869486049629991,
+      "flux_slope_jump_L1_recomputed_55": 83.71266737107905,
+      "flux_slope_jump_L2_recomputed_55": 15.869568112601618,
       "cT_jump_recomputed_55": 0.0,
       "delta_phi_slope_recomputed_55": 0.0,
       "identity_error_recomputed_55": 0.0,
@@ -177,6 +227,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 1884.5843750663132,
+      "m4c_segment_LS_jump_L2": 1884.5843750663132,
+      "m4c_segment_LS_replay_current_L2": 7.282591210595016e-05,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": 0.0,
       "v1_probe_d": 1.5258789062496964e-07,
       "v1_res_floor_field": 6.553600000001304e-07,
@@ -187,7 +240,7 @@
     },
     {
       "event_index": 4,
-      "t_event": 0.0018710327148437518,
+      "t_event": 0.0018710327148437,
       "probe_d_recomputed_55": 4.5776367187501735e-07,
       "flux_slope_jump_L1_recomputed_55": 2.887124814414138e-05,
       "flux_slope_jump_L2_recomputed_55": 5.0691882459484475e-06,
@@ -202,6 +255,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 8.666587857616448e-05,
+      "m4c_segment_LS_jump_L2": 8.666587857616448e-05,
+      "m4c_segment_LS_replay_current_L2": 0.5094325372382696,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": -1.1156468342904402e-08,
       "v1_probe_d": 4.577636718750174e-07,
       "v1_res_floor_field": 2.1845333333332506e-07,
@@ -212,10 +268,10 @@
     },
     {
       "event_index": 5,
-      "t_event": 0.024296569824218718,
-      "probe_d_recomputed_55": 9.155273437491673e-07,
-      "flux_slope_jump_L1_recomputed_55": 3.1765289808650743,
-      "flux_slope_jump_L2_recomputed_55": 0.5756402137117932,
+      "t_event": 0.0242965698242187,
+      "probe_d_recomputed_55": 9.155273437500347e-07,
+      "flux_slope_jump_L1_recomputed_55": 3.176528700858963,
+      "flux_slope_jump_L2_recomputed_55": 0.5756401598648427,
       "cT_jump_recomputed_55": 0.0,
       "delta_phi_slope_recomputed_55": 0.0,
       "identity_error_recomputed_55": 0.0,
@@ -227,6 +283,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 0.5094322210194167,
+      "m4c_segment_LS_jump_L2": 0.5094322210194167,
+      "m4c_segment_LS_replay_current_L2": 0.813226137529803,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": 4.183675628155471e-09,
       "v1_probe_d": 9.155273437491672e-07,
       "v1_res_floor_field": 1.0922666666676601e-07,
@@ -237,10 +296,10 @@
     },
     {
       "event_index": 6,
-      "t_event": 0.024300231933593715,
-      "probe_d_recomputed_55": 9.155273437491673e-07,
-      "flux_slope_jump_L1_recomputed_55": 3.040803104736596,
-      "flux_slope_jump_L2_recomputed_55": 0.5949910008478679,
+      "t_event": 0.0243002319335937,
+      "probe_d_recomputed_55": 9.155273437500347e-07,
+      "flux_slope_jump_L1_recomputed_55": 3.0408031047337145,
+      "flux_slope_jump_L2_recomputed_55": 0.5949910008473039,
       "cT_jump_recomputed_55": 7.57912309301556e-12,
       "delta_phi_slope_recomputed_55": 7.57912309301556e-12,
       "identity_error_recomputed_55": 0.0,
@@ -252,6 +311,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 0.8132267811318262,
+      "m4c_segment_LS_jump_L2": 0.8132267811318262,
+      "m4c_segment_LS_replay_current_L2": 7.69079176225272e-05,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": 1.3945585432967311e-09,
       "v1_probe_d": 9.155273437491672e-07,
       "v1_res_floor_field": 1.0922666666676601e-07,
@@ -262,7 +324,7 @@
     },
     {
       "event_index": 7,
-      "t_event": 0.03517730712890622,
+      "t_event": 0.0351773071289062,
       "probe_d_recomputed_55": 3.0517578124972244e-07,
       "flux_slope_jump_L1_recomputed_55": 4.82572529592787e-05,
       "flux_slope_jump_L2_recomputed_55": 8.833745070635578e-06,
@@ -277,6 +339,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 2.850140294269852,
+      "m4c_segment_LS_jump_L2": 2.850140294269852,
+      "m4c_segment_LS_replay_current_L2": 13.38215632447206,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": 0.0,
       "v1_probe_d": 3.0517578124972244e-07,
       "v1_res_floor_field": 3.276800000002981e-07,
@@ -287,7 +352,7 @@
     },
     {
       "event_index": 8,
-      "t_event": 0.035178527832031216,
+      "t_event": 0.0351785278320312,
       "probe_d_recomputed_55": 3.0517578124972244e-07,
       "flux_slope_jump_L1_recomputed_55": 19.993681569107775,
       "flux_slope_jump_L2_recomputed_55": 3.9121452576691933,
@@ -302,6 +367,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 12.048707059361025,
+      "m4c_segment_LS_jump_L2": 12.048707059361025,
+      "m4c_segment_LS_replay_current_L2": 5.296585664731507e-05,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": 1.6727123389528864e-08,
       "v1_probe_d": 3.0517578124972244e-07,
       "v1_res_floor_field": 3.276800000002981e-07,
@@ -312,10 +380,10 @@
     },
     {
       "event_index": 9,
-      "t_event": 0.03543792724609373,
+      "t_event": 0.0354379272460937,
       "probe_d_recomputed_55": 1.5258789062486122e-07,
-      "flux_slope_jump_L1_recomputed_55": 6.830166961841553e-05,
-      "flux_slope_jump_L2_recomputed_55": 1.3304928166555538e-05,
+      "flux_slope_jump_L1_recomputed_55": 6.944965662165166e-05,
+      "flux_slope_jump_L2_recomputed_55": 1.3536312864388563e-05,
       "cT_jump_recomputed_55": 0.0,
       "delta_phi_slope_recomputed_55": 0.0,
       "identity_error_recomputed_55": 0.0,
@@ -327,6 +395,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 2.483786814233312e-05,
+      "m4c_segment_LS_jump_L2": 2.483786814233312e-05,
+      "m4c_segment_LS_replay_current_L2": 22.305192549660216,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": -8.382509500762247e-09,
       "v1_probe_d": 1.5258789062486122e-07,
       "v1_res_floor_field": 6.553600000005961e-07,
@@ -337,7 +408,7 @@
     },
     {
       "event_index": 10,
-      "t_event": 0.03543853759765623,
+      "t_event": 0.0354385375976562,
       "probe_d_recomputed_55": 1.5258789062486122e-07,
       "flux_slope_jump_L1_recomputed_55": 113.99429434188704,
       "flux_slope_jump_L2_recomputed_55": 22.305146513387406,
@@ -352,6 +423,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 22.305166943283645,
+      "m4c_segment_LS_jump_L2": 22.305166943283645,
+      "m4c_segment_LS_replay_current_L2": 855.185295663085,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": 8.382509500762247e-09,
       "v1_probe_d": 1.5258789062486122e-07,
       "v1_res_floor_field": 6.553600000005961e-07,
@@ -362,10 +436,10 @@
     },
     {
       "event_index": 11,
-      "t_event": 0.03582855224609372,
+      "t_event": 0.0358285522460937,
       "probe_d_recomputed_55": 1.5258789062486122e-07,
-      "flux_slope_jump_L1_recomputed_55": 4.666837202018529,
-      "flux_slope_jump_L2_recomputed_55": 2.6939050461550416,
+      "flux_slope_jump_L1_recomputed_55": 4.666828005935701,
+      "flux_slope_jump_L2_recomputed_55": 2.693900358073285,
       "cT_jump_recomputed_55": -7.007656677160412e-08,
       "delta_phi_slope_recomputed_55": -7.007656677160412e-08,
       "identity_error_recomputed_55": 0.0,
@@ -377,6 +451,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": true,
       "flux_jump_L2_v1_253solve": 11.588829445425874,
+      "m4c_segment_LS_jump_L2": 11.588829445425874,
+      "m4c_segment_LS_replay_current_L2": 855.1251183809518,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": -0.0064386793231152,
       "v1_probe_d": 1.5258789062486122e-07,
       "v1_res_floor_field": 6.553600000005961e-07,
@@ -387,7 +464,7 @@
     },
     {
       "event_index": 12,
-      "t_event": 0.03582916259765622,
+      "t_event": 0.0358291625976562,
       "probe_d_recomputed_55": 1.5258789062486122e-07,
       "flux_slope_jump_L1_recomputed_55": 2.272842996019882,
       "flux_slope_jump_L2_recomputed_55": 0.4993247660485544,
@@ -402,6 +479,9 @@
       "ax8c_identity_error": 0.0,
       "ax8c_atom_is_real": false,
       "flux_jump_L2_v1_253solve": 1.5596183846432528e-05,
+      "m4c_segment_LS_jump_L2": 1.5596183846432528e-05,
+      "m4c_segment_LS_replay_current_L2": 0.7841153405821752,
+      "v1_L2_exactly_inherited_from_m4c": true,
       "delta_phi_slope_v1_253solve": -9.231371222995222e-09,
       "v1_probe_d": 1.5258789062486122e-07,
       "v1_res_floor_field": 6.553600000005961e-07,
@@ -413,10 +493,10 @@
   ],
   "clusters": [
     {
-      "t_lo": -0.09771331787109377,
-      "t_hi": -0.09771331787109377,
+      "t_lo": -0.0977133178710937,
+      "t_hi": -0.0977133178710937,
       "n_events": 1,
-      "L1_flux_slope_jump": 5.824974510437353e-07,
+      "L1_flux_slope_jump": 4.908958838557828e-07,
       "cT_jump": 0.0,
       "delta_phi_slope": 0.0,
       "identity_error": 0.0,
@@ -424,10 +504,10 @@
       "c_orthogonal_abs_cT_lt_1e-6_L1_gt_1e-6": false
     },
     {
-      "t_lo": 0.0018685913085937519,
-      "t_hi": 0.0018710327148437518,
+      "t_lo": 0.0018685913085937,
+      "t_hi": 0.0018710327148437,
       "n_events": 3,
-      "L1_flux_slope_jump": 46.948324121131,
+      "L1_flux_slope_jump": 46.9483241418853,
       "cT_jump": 1.53106693989713e-10,
       "delta_phi_slope": 1.53106693989713e-10,
       "identity_error": 0.0,
@@ -435,8 +515,8 @@
       "c_orthogonal_abs_cT_lt_1e-6_L1_gt_1e-6": true
     },
     {
-      "t_lo": 0.024296569824218718,
-      "t_hi": 0.024300231933593715,
+      "t_lo": 0.0242965698242187,
+      "t_hi": 0.0243002319335937,
       "n_events": 2,
       "L1_flux_slope_jump": 2.9520026107705406,
       "cT_jump": -3.469446951953614e-14,
@@ -446,12 +526,12 @@
       "c_orthogonal_abs_cT_lt_1e-6_L1_gt_1e-6": true
     },
     {
-      "t_lo": 0.03517730712890622,
-      "t_hi": 0.03582916259765622,
+      "t_lo": 0.0351773071289062,
+      "t_hi": 0.0358291625976562,
       "n_events": 6,
-      "L1_flux_slope_jump": 51.76072670533118,
-      "cT_jump": -0.0064386856903023305,
-      "delta_phi_slope": -0.0064386856903023305,
+      "L1_flux_slope_jump": 51.76072671053599,
+      "cT_jump": -0.006438685690302398,
+      "delta_phi_slope": -0.006438685690302398,
       "identity_error": 0.0,
       "net_is_real_abs_dphi_gt_1e-9": true,
       "c_orthogonal_abs_cT_lt_1e-6_L1_gt_1e-6": false
