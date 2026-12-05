@@ -1,0 +1,24 @@
+
+ H integration True The solver successfully reached the end of the integration interval. nfev 5475
+t 100 natural_res 0.29179552328500336 at_cap 10 below.1 7
+t 250 natural_res 0.01979955182781623 at_cap 10 below.1 7
+t 500 natural_res 2.491383597202912e-06 at_cap 10 below.1 7
+t 1000 natural_res 1.00459374152706e-09 at_cap 10 below.1 7
+root True nfev 53 bound_violation 0.0 natural_res 1.0835776720341528e-13 free_res 1.0835776720341528e-13 min_cap_force 5.000531116884069 upper 10 below .1 [('G6P', np.float64(0.020089143)), ('FBP', np.float64(0.028284698)), ('PEP', np.float64(0.035963382)), ('AcCoA', np.float64(0.034402846)), ('ASP', np.float64(0.035777299)), ('Glycogen', np.float64(0.008230676)), ('PolyP', np.float64(0.017073529))]
+free face spectral abscissa -0.03614923921362076 capforce 5.000531116884069
+
+ I integration True The solver successfully reached the end of the integration interval. nfev 5706
+t 100 natural_res 0.14100089507812186 at_cap 8 below.1 7
+t 250 natural_res 0.07673298517450888 at_cap 10 below.1 7
+t 500 natural_res 0.003106287641031713 at_cap 10 below.1 7
+t 1000 natural_res 3.700094453051861e-09 at_cap 10 below.1 7
+root True nfev 105 bound_violation 0.0 natural_res 8.171241461241152e-14 free_res 8.171241461241152e-14 min_cap_force 4.999959534323338 upper 10 below .1 [('G6P', np.float64(0.02095993)), ('FBP', np.float64(0.029691518)), ('PEP', np.float64(0.037955295)), ('AcCoA', np.float64(0.037514686)), ('ASP', np.float64(0.039079853)), ('Glycogen', np.float64(0.00755194)), ('PolyP', np.float64(0.013878103))]
+free face spectral abscissa -0.035900983390131175 capforce 4.999959534323338
+
+ J integration True The solver successfully reached the end of the integration interval. nfev 8688
+t 100 natural_res 0.020979139268476388 at_cap 28 below.1 9
+t 250 natural_res 1.0822061783599679e-05 at_cap 28 below.1 9
+t 500 natural_res 1.6149730441838983e-09 at_cap 28 below.1 9
+t 1000 natural_res 1.482174383227175e-10 at_cap 28 below.1 9
+root True nfev 37 bound_violation 0.0 natural_res 1.9172857745886063e-13 free_res 1.9172554169277767e-13 min_cap_force 4.996610593061659 upper 28 below .1 [('G6P', np.float64(0.007424403)), ('FBP', np.float64(0.029473609)), ('PEP', np.float64(0.040540106)), ('AcCoA', np.float64(0.013055692)), ('ASP', np.float64(0.04608993)), ('Glycogen', np.float64(0.005213921)), ('PolyP', np.float64(0.093528371)), ('DHAP', np.float64(0.091243461)), ('G3P', np.float64(0.091243461))]
+free face spectral abscissa -0.049999999995196324 capforce 4.996610593061659

@@ -1,0 +1,7 @@
+# V31 label and availability correction
+
+The v31 manuscript had inherited a v21 source-header filename and a visible box calling it Version 22. Both have been corrected to v31. The data-and-code availability paragraph also incorrectly called the present revision v21 and referred to a v17 working directory as the accompanying evidence location; it now distinguishes the present v31 repository checkpoint, earlier v21 checks and evidence, the older Zenodo deposit and the absence of an established final version-specific v31 archival deposit. Historical comments referring to the separate v22 application paper and earlier revision history were retained because those refer to historical versions, not the present companion filename.
+
+This is a metadata/wording correction, not a new scientific version or a claim of submission readiness. The old v31 source and PDF remain available in repository history at commit `2920978ecaa7349d8de1cedc51e94f0c4ae3b308`, which was independently verified 108/108 files. The corrected v31 PDF was rebuilt with LaTeX and BibTeX; the final pass produced 147 pages with no detected undefined references or citations, duplicate labels, or overfull boxes.
+
+The local headroom cleanup record `LOCAL_HEADROOM_CLEANUP_2026_12_05.json` identifies nine older PDFs removed locally only after their hashes matched verified remote backups. Source files, v21/v22, and the recent v30 and v31 PDFs were retained.
