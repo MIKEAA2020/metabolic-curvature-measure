@@ -1,0 +1,60 @@
+{
+  "purpose": "Reclaim headroom by removing selected old local PDF duplicates only; source, reports, v21/v22 and the most recent two versions retained. Each removed file was checked against independently verified backup before deletion.",
+  "items": [
+    {
+      "path": "companion_v17/companion_categorical_v17.pdf",
+      "bytes": 4419957,
+      "sha256": "1a566aedc0a088aaebe9dc78a2d937b635610dee968f442cdc2d3f2e53da1846",
+      "verified_backup": "verified workspace rescue archive at 624f05c94b9b048fcc04446e689cca6b6c4a139c; restore_workspace_rescue.py --restore companion_v17/companion_categorical_v17.pdf"
+    },
+    {
+      "path": "companion_v20/companion_categorical_v20.pdf",
+      "bytes": 4334543,
+      "sha256": "70bf8f49e847542228064ddc8101d528ec090ba74e8e70705c56c3998dd2d668",
+      "verified_backup": "verified workspace rescue archive at 624f05c94b9b048fcc04446e689cca6b6c4a139c; restore_workspace_rescue.py --restore companion_v20/companion_categorical_v20.pdf"
+    },
+    {
+      "path": "companion_v23/companion_categorical_v23.pdf",
+      "bytes": 4591336,
+      "sha256": "fafa2fde4577929fa8533c04edb451ae8cabd84fb6376e26ea655f8dae950e1e",
+      "verified_backup": "verified workspace rescue archive at 624f05c94b9b048fcc04446e689cca6b6c4a139c; restore_workspace_rescue.py --restore companion_v23/companion_categorical_v23.pdf"
+    },
+    {
+      "path": "companion_v24/companion_categorical_v24.pdf",
+      "bytes": 4663858,
+      "sha256": "aaf9249d0e5cf0724cbdd9a8a39abb943362f88310c2a4c990710990d8a5a6b2",
+      "verified_backup": "verified workspace rescue archive at 624f05c94b9b048fcc04446e689cca6b6c4a139c; restore_workspace_rescue.py --restore companion_v24/companion_categorical_v24.pdf"
+    },
+    {
+      "path": "companion_v25/companion_categorical_v25.pdf",
+      "bytes": 4774830,
+      "sha256": "d6a7ee2854401714b806fb2bda73f473b5f2b8ea5e5cc61d89295fc57db13c3d",
+      "verified_backup": "verified workspace rescue archive at 624f05c94b9b048fcc04446e689cca6b6c4a139c; restore_workspace_rescue.py --restore companion_v25/companion_categorical_v25.pdf"
+    },
+    {
+      "path": "companion_v26/companion_categorical_v26.pdf",
+      "bytes": 4873313,
+      "sha256": "5b401c9abe73db53ca18e1dfd98e12c99907bf8cbb60778cfe75e61e609a2481",
+      "verified_backup": "verified workspace rescue archive at 624f05c94b9b048fcc04446e689cca6b6c4a139c; restore_workspace_rescue.py --restore companion_v26/companion_categorical_v26.pdf"
+    },
+    {
+      "path": "companion_v27/companion_categorical_v27.pdf",
+      "bytes": 4882938,
+      "sha256": "f66382facbd36872517397bbf1e070436536102a0927dbfea636ae1979dd6a98",
+      "verified_backup": "version-specific verified GitHub backup at 950b649a31b24ad26b5713ec5fa0206772092cb0"
+    },
+    {
+      "path": "companion_v28/companion_categorical_v28.pdf",
+      "bytes": 4889713,
+      "sha256": "4d071c550194deca630c88bad1f7f09602e52eb4c301f89d812f96a5b05bee57",
+      "verified_backup": "version-specific verified GitHub backup at c39f54232096eb236b51ecca6f412f5175180a1b"
+    },
+    {
+      "path": "companion_v29/companion_categorical_v29.pdf",
+      "bytes": 4896484,
+      "sha256": "bec93a97ddc3547d18a37335c1dc2105c6d6b2ca75477e0c10c85aca9f07875a",
+      "verified_backup": "version-specific verified GitHub backup at 7c0b6cb51c818eefbe8ab320e87bbe3258c9e351"
+    }
+  ],
+  "total_bytes": 42326972
+}
