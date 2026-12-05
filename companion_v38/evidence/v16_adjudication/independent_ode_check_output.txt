@@ -1,0 +1,18 @@
+
+NETWORK H rhs initial slope maxerror 6.926977214050112e-09
+BDF 1e-06 success True nfev 1487 t 25.0 min 0.0004048911896279228 max 2334.7603649863777 negative_count 0 above100 5 rhs_inf 138.3907570053797 PYR/AcCoA/ASP [np.float64(1620.55732574), np.float64(0.09117807), np.float64(0.03654037)]
+BDF 1e-08 success True nfev 3159 t 25.0 min 0.00040489116571178245 max 2334.760601488258 negative_count 0 above100 5 rhs_inf 138.39075832210273 PYR/AcCoA/ASP [np.float64(1620.5574839), np.float64(0.09117806), np.float64(0.03654037)]
+Radau 1e-07 success True nfev 4029 t 25.0 min 0.0004048911651079308 max 2334.760607318048 negative_count 0 above100 5 rhs_inf 138.39075832265922 PYR/AcCoA/ASP [np.float64(1620.55748772), np.float64(0.09117806), np.float64(0.03654037)]
+BDF tolerance endpoint maxdiff 0.00023650188040846842 Radau vs BDF tight maxdiff 5.829790097777732e-06
+
+NETWORK I rhs initial slope maxerror 8.69244232148958e-09
+BDF 1e-06 success True nfev 1514 t 25.0 min 0.0004528450796971551 max 2562.1449342001697 negative_count 0 above100 5 rhs_inf 158.36213863204728 PYR/AcCoA/ASP [np.float64(1874.5268605), np.float64(0.09751358), np.float64(0.03969965)]
+BDF 1e-08 success True nfev 3265 t 25.0 min 0.0004528450544896598 max 2562.1451989081374 negative_count 0 above100 5 rhs_inf 158.3621395209041 PYR/AcCoA/ASP [np.float64(1874.52705012), np.float64(0.09751357), np.float64(0.03969965)]
+Radau 1e-07 success True nfev 4211 t 25.0 min 0.0004528450537381818 max 2562.145205398427 negative_count 0 above100 5 rhs_inf 158.36213960383878 PYR/AcCoA/ASP [np.float64(1874.52705473), np.float64(0.09751357), np.float64(0.03969965)]
+BDF tolerance endpoint maxdiff 0.0002647079677444708 Radau vs BDF tight maxdiff 6.49028970656218e-06
+
+NETWORK J rhs initial slope maxerror 8.733319845077858e-09
+BDF 1e-06 success True nfev 2692 t 25.0 min 6.550628590396941e-05 max 10676.041693634816 negative_count 0 above100 20 rhs_inf 1117.6240253224223 PYR/AcCoA/ASP [np.float64(10676.04169363), np.float64(0.01655213), np.float64(0.03352489)]
+BDF 1e-08 success True nfev 5742 t 25.0 min 6.550628024867747e-05 max 10676.042876535597 negative_count 0 above100 20 rhs_inf 1117.6240932857265 PYR/AcCoA/ASP [np.float64(10676.04287654), np.float64(0.01655213), np.float64(0.03352489)]
+Radau 1e-07 success True nfev 7472 t 25.0 min 6.550628021960485e-05 max 10676.042897426836 negative_count 0 above100 20 rhs_inf 1117.624092873809 PYR/AcCoA/ASP [np.float64(10676.04289743), np.float64(0.01655213), np.float64(0.03352489)]
+BDF tolerance endpoint maxdiff 0.0011829007817141246 Radau vs BDF tight maxdiff 2.330508505110629e-05

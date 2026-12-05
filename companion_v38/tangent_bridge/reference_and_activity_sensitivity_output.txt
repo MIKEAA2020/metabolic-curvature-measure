@@ -1,0 +1,42 @@
+versions numpy scipy osqp 2.3.5 1.17.1 1.1.3
+iML1515 2719 1919 biomass reference 0.87699721342697 model cutoff 0.438498606713485
+SHA model,reference 009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256 23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a
+REFERENCE {"variant": "l1_balance_only", "targets_zero": [], "l1_change": 2.875903183131856e-14, "max_change": 3.58046925441613e-15, "mass_residual": 3.836930773104541e-13, "bound_violation": 0.0, "biomass_difference": 0.0, "changed_over_1e-9": 0, "objective": 0.0, "selected_fluxes": {"GCALDD": 2.3630268874974547e-07, "MALS": 2.363026925800149e-07, "PPPGO3": 0.0001955703785942143, "ADNK1": 0.0005902191246363508}}
+REFERENCE {"variant": "l1_balance_zero_small", "targets_zero": ["GCALDD", "MALS", "PPPGO3"], "l1_change": 0.0025379641039464016, "max_change": 0.0005633222422467554, "mass_residual": 1.83357689955869e-10, "bound_violation": 0.0, "biomass_difference": -7.334307598250156e-06, "changed_over_1e-9": 379, "objective": 0.002537964089274953, "selected_fluxes": {"GCALDD": 0.0, "MALS": 0.0, "PPPGO3": 0.0, "ADNK1": 0.0005902191246363508}}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 0.0, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0017638863325847298, "l1_coefficient": 1.6446319993901621}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 0.0, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.012306391635460621, "l1_coefficient": 16.854055096368903}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 1e-10, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0017638863325847298, "l1_coefficient": 1.6446319993901621}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 1e-10, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.012306391635460621, "l1_coefficient": 16.854055096368903}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 1e-08, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0017638863325847298, "l1_coefficient": 1.6446319993901621}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 1e-08, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.012306391635460621, "l1_coefficient": 16.854055096368903}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 1e-06, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0015792686540919698, "l1_coefficient": 1.711735989606965}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 1e-06, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.012306012759112618, "l1_coefficient": 16.84276710822097}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 0.0001, "pair": ["b0722", "b2283"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 0.0001, "pair": ["b1852", "b2029"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 0.001, "pair": ["b0722", "b2283"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "archived", "activity_tolerance": 0.001, "pair": ["b1852", "b2029"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 0.0, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0017638863325847298, "l1_coefficient": 1.6446319993901621}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 0.0, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.012306391635460621, "l1_coefficient": 16.854055096368903}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 1e-10, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0017638863325847298, "l1_coefficient": 1.6446319993901621}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 1e-10, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.012306391635460621, "l1_coefficient": 16.854055096368903}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 1e-08, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0017638863325847298, "l1_coefficient": 1.6446319993901621}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 1e-08, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.012306391635460621, "l1_coefficient": 16.854055096368903}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 1e-06, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0015792686540919698, "l1_coefficient": 1.711735989606965}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 1e-06, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.012306012759112618, "l1_coefficient": 16.84276710822097}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 0.0001, "pair": ["b0722", "b2283"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 0.0001, "pair": ["b1852", "b2029"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 0.001, "pair": ["b0722", "b2283"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "l1_balance_only", "activity_tolerance": 0.001, "pair": ["b1852", "b2029"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 0.0, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0, "l1_coefficient": 0.0906934561070982}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 0.0, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": 0.0, "l1_coefficient": 17.272686878094134}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 1e-10, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 0.0, "l1_coefficient": 0.0906934561070982}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 1e-10, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": 0.0, "l1_coefficient": 17.272686878094134}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 1e-08, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": 5.551115123125783e-16, "l1_coefficient": 0.045718283337515306}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 1e-08, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": 0.0, "l1_coefficient": 15.702442616449217}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 1e-06, "pair": ["b0722", "b2283"], "signed_biomass_coefficient": -4.440892098500626e-16, "l1_coefficient": 36.019196194256786}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 1e-06, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": -0.014517644936424524, "l1_coefficient": 24.076182222975042}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 0.0001, "pair": ["b0722", "b2283"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 0.0001, "pair": ["b1852", "b2029"], "signed_biomass_coefficient": 0.0, "l1_coefficient": 25.019225235542596}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 0.001, "pair": ["b0722", "b2283"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+SENSITIVITY {"reference": "l1_balance_zero_small", "activity_tolerance": 0.001, "pair": ["b1852", "b2029"], "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"}
+DONE
