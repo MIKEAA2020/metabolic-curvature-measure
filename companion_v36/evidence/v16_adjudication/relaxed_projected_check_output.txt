@@ -1,0 +1,27 @@
+
+ H RHS random slope max discrepancy 3.506440009459766e-07
+eps 0.01 BDF success True nfev 1509 samples max box violation 0.5304133913187457 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(7.5963173), 'ASP': np.float64(0.0372697)}
+eps 0.001 BDF success True nfev 1480 samples max box violation 0.05311348052582332 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(7.5963156), 'ASP': np.float64(0.0372697)}
+eps 0.0001 BDF success True nfev 1489 samples max box violation 0.005312069866562297 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(7.5963168), 'ASP': np.float64(0.0372697)}
+eps 0.0001 Radau success True nfev 2941 samples max box violation 0.005312069827354549 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(7.5963177), 'ASP': np.float64(0.0372697)}
+H 0.01:BDF vs .0001 BDF maxdiff 9.460567689245636e-07 ALA
+H 0.001:BDF vs .0001 BDF maxdiff 2.6681585616472603e-06 ALA
+H 0.0001:Radau vs .0001 BDF maxdiff 1.0061955677542755e-06 ALA
+
+ I RHS random slope max discrepancy 3.474555114735267e-07
+eps 0.01 BDF success True nfev 1734 samples max box violation 0.5454996936455103 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(7.1975466), 'ASP': np.float64(0.0400731)}
+eps 0.001 BDF success True nfev 1709 samples max box violation 0.054628417964636355 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(7.1975466), 'ASP': np.float64(0.0400731)}
+eps 0.0001 BDF success True nfev 1731 samples max box violation 0.005463626865989113 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(7.1975465), 'ASP': np.float64(0.0400731)}
+eps 0.0001 Radau success True nfev 3165 samples max box violation 0.005463626826397672 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(7.1975472), 'ASP': np.float64(0.0400731)}
+I 0.01:BDF vs .0001 BDF maxdiff 7.739003820006474e-07 ALA
+I 0.001:BDF vs .0001 BDF maxdiff 1.5980607344090458e-06 ALA
+I 0.0001:Radau vs .0001 BDF maxdiff 7.239410395598611e-07 AcCoA
+
+ J RHS random slope max discrepancy 3.486052264634054e-07
+eps 0.01 BDF success True nfev 1677 samples max box violation 0.5947619911376023 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(6.5467098), 'ASP': np.float64(0.0256239)}
+eps 0.001 BDF success True nfev 1691 samples max box violation 0.059663391723603354 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(6.5467092), 'ASP': np.float64(0.0256239)}
+eps 0.0001 BDF success True nfev 1666 samples max box violation 0.0059682177878386256 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(6.546711), 'ASP': np.float64(0.0256239)}
+eps 0.0001 Radau success True nfev 3217 samples max box violation 0.005968216006863258 endpoint {'GLU': np.float64(100.0), 'PYR': np.float64(100.0), 'AcCoA': np.float64(6.5467109), 'ASP': np.float64(0.0256239)}
+J 0.01:BDF vs .0001 BDF maxdiff 1.556334431462858e-05 ALA
+J 0.001:BDF vs .0001 BDF maxdiff 1.7168553389623753e-05 ALA
+J 0.0001:Radau vs .0001 BDF maxdiff 1.1759174768144476e-05 Pi

@@ -1,0 +1,93 @@
+
+ H 0.001 BDF success True nfev 3194 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 7.432579 f_inf 53.1215 normal_inf 53.1135 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(53.1135)), ('PYR', np.float64(32.2295)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 13.619436 f_inf 101.8905 normal_inf 101.8787 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(101.8787)), ('PYR', np.float64(70.0921)), ('NAD+', np.float64(0.0))]
+t 25 proj_resid 2.200216 f_inf 249.7073 normal_inf 249.7 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(249.7)), ('PYR', np.float64(172.2817)), ('OAA', np.float64(105.2495))]
+t 50 proj_resid 0.420701 f_inf 369.6497 normal_inf 369.6467 upper 8 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(369.6467)), ('PYR', np.float64(254.0138)), ('OAA', np.float64(222.981))]
+t 100 proj_resid 0.291796 f_inf 513.5605 normal_inf 513.5568 upper 10 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(513.5568)), ('PYR', np.float64(369.1547)), ('OAA', np.float64(355.3526))]
+
+ H 0.0001 BDF success True nfev 3349 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 7.432579 f_inf 53.1215 normal_inf 53.1207 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(53.1207)), ('PYR', np.float64(32.2346)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 13.619436 f_inf 101.8905 normal_inf 101.8893 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(101.8893)), ('PYR', np.float64(70.1004)), ('NAD+', np.float64(0.0))]
+t 25 proj_resid 2.200216 f_inf 249.7073 normal_inf 249.7065 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(249.7065)), ('PYR', np.float64(172.2862)), ('OAA', np.float64(105.2559))]
+t 50 proj_resid 0.420691 f_inf 369.6497 normal_inf 369.6494 upper 8 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(369.6494)), ('PYR', np.float64(254.0158)), ('OAA', np.float64(222.9835))]
+t 100 proj_resid 0.291796 f_inf 513.5604 normal_inf 513.56 upper 10 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(513.56)), ('PYR', np.float64(369.1574)), ('OAA', np.float64(355.3555))]
+
+ H 0.0001 Radau success True nfev 6964 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 7.432578 f_inf 53.1215 normal_inf 53.1207 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(53.1207)), ('PYR', np.float64(32.2346)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 13.619436 f_inf 101.8905 normal_inf 101.8893 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(101.8893)), ('PYR', np.float64(70.1004)), ('NAD+', np.float64(0.0))]
+t 25 proj_resid 2.200216 f_inf 249.7073 normal_inf 249.7066 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(249.7066)), ('PYR', np.float64(172.2862)), ('OAA', np.float64(105.2559))]
+t 50 proj_resid 0.420685 f_inf 369.6497 normal_inf 369.6494 upper 8 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(369.6494)), ('PYR', np.float64(254.0158)), ('OAA', np.float64(222.9835))]
+t 100 proj_resid 0.291795 f_inf 513.5602 normal_inf 513.5598 upper 10 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(513.5598)), ('PYR', np.float64(369.1573)), ('OAA', np.float64(355.3553))]
+comparison H 0.001:BDF t 5 maxdiff 2.696083853948039e-06 ALA
+comparison H 0.001:BDF t 10 maxdiff 3.1583057165107675e-06 ALA
+comparison H 0.001:BDF t 25 maxdiff 4.806168078630435e-06 TF
+comparison H 0.001:BDF t 50 maxdiff 8.033919129957212e-06 Pi
+comparison H 0.001:BDF t 100 maxdiff 9.803434807054145e-06 ALT3
+comparison H 0.0001:Radau t 5 maxdiff 1.177686354658647e-06 AcCoA
+comparison H 0.0001:Radau t 10 maxdiff 5.3179472878639444e-06 AcCoA
+comparison H 0.0001:Radau t 25 maxdiff 5.591833883045183e-06 TF
+comparison H 0.0001:Radau t 50 maxdiff 5.783814543747212e-06 Pi
+comparison H 0.0001:Radau t 100 maxdiff 1.2840647350742529e-05 ALT3
+
+ I 0.001 BDF success True nfev 3234 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 9.88222 f_inf 54.6371 normal_inf 54.6284 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(54.6284)), ('PYR', np.float64(35.139)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 7.245411 f_inf 107.1105 normal_inf 107.0979 upper 3 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(107.0979)), ('PYR', np.float64(77.277)), ('ALA', np.float64(17.9897))]
+t 25 proj_resid 1.931136 f_inf 280.9517 normal_inf 280.9432 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(280.9432)), ('PYR', np.float64(204.9231)), ('ALA', np.float64(106.7029))]
+t 50 proj_resid 0.75963 f_inf 421.0944 normal_inf 421.0911 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(421.0911)), ('PYR', np.float64(305.7033)), ('OAA', np.float64(224.2993))]
+t 100 proj_resid 0.141001 f_inf 500.566 normal_inf 500.5651 upper 8 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(500.5651)), ('PYR', np.float64(364.576)), ('OAA', np.float64(291.0866))]
+
+ I 0.0001 BDF success True nfev 3305 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 9.88222 f_inf 54.6371 normal_inf 54.6363 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(54.6363)), ('PYR', np.float64(35.1449)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 7.245411 f_inf 107.1105 normal_inf 107.1092 upper 3 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(107.1092)), ('PYR', np.float64(77.2863)), ('ALA', np.float64(17.9922))]
+t 25 proj_resid 1.931136 f_inf 280.9517 normal_inf 280.9508 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(280.9508)), ('PYR', np.float64(204.9286)), ('ALA', np.float64(106.7069))]
+t 50 proj_resid 0.75963 f_inf 421.0944 normal_inf 421.0941 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(421.0941)), ('PYR', np.float64(305.7055)), ('OAA', np.float64(224.3018))]
+t 100 proj_resid 0.141001 f_inf 500.566 normal_inf 500.566 upper 8 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(500.566)), ('PYR', np.float64(364.5767)), ('OAA', np.float64(291.0873))]
+
+ I 0.0001 Radau success True nfev 6631 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 9.88222 f_inf 54.6371 normal_inf 54.6363 upper 2 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(54.6363)), ('PYR', np.float64(35.1449)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 7.24541 f_inf 107.1105 normal_inf 107.1092 upper 3 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(107.1092)), ('PYR', np.float64(77.2863)), ('ALA', np.float64(17.9922))]
+t 25 proj_resid 1.931136 f_inf 280.9517 normal_inf 280.9508 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(280.9508)), ('PYR', np.float64(204.9286)), ('ALA', np.float64(106.7069))]
+t 50 proj_resid 0.75963 f_inf 421.0944 normal_inf 421.0941 upper 5 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(421.0941)), ('PYR', np.float64(305.7055)), ('OAA', np.float64(224.3018))]
+t 100 proj_resid 0.141001 f_inf 500.566 normal_inf 500.5659 upper 8 below_0.1_nonfood 7 normal_largest [('GLU', np.float64(500.5659)), ('PYR', np.float64(364.5767)), ('OAA', np.float64(291.0873))]
+comparison I 0.001:BDF t 5 maxdiff 1.584660942910432e-06 ALA
+comparison I 0.001:BDF t 10 maxdiff 3.0545750746568956e-06 MAL
+comparison I 0.001:BDF t 25 maxdiff 4.283363793433637e-06 TF
+comparison I 0.001:BDF t 50 maxdiff 2.0614183569023226e-06 ALT1
+comparison I 0.001:BDF t 100 maxdiff 1.3866803811879436e-06 Pi
+comparison I 0.0001:Radau t 5 maxdiff 7.484130248869292e-07 AcCoA
+comparison I 0.0001:Radau t 10 maxdiff 6.6072391131655195e-06 AcCoA
+comparison I 0.0001:Radau t 25 maxdiff 5.449132729040684e-06 TF
+comparison I 0.0001:Radau t 50 maxdiff 9.53677258053176e-07 TF
+comparison I 0.0001:Radau t 100 maxdiff 2.849477994004701e-06 Pi
+
+ J 0.001 BDF success True nfev 5886 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 18.207439 f_inf 59.6843 normal_inf 59.6634 upper 2 below_0.1_nonfood 4 normal_largest [('PYR', np.float64(59.6634)), ('GLU', np.float64(51.4379)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 13.821758 f_inf 312.9522 normal_inf 312.8787 upper 5 below_0.1_nonfood 5 normal_largest [('PYR', np.float64(312.8787)), ('GLU', np.float64(230.9884)), ('Pi', np.float64(175.755))]
+t 25 proj_resid 3.58199 f_inf 1819.9606 normal_inf 1819.9177 upper 28 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(1819.9177)), ('PYR', np.float64(1746.7675)), ('OAA', np.float64(1182.1742))]
+t 50 proj_resid 0.202218 f_inf 1869.5933 normal_inf 1869.5935 upper 28 below_0.1_nonfood 9 normal_largest [('GLU', np.float64(1869.5935)), ('PYR', np.float64(1686.3656)), ('OAA', np.float64(1280.7673))]
+t 100 proj_resid 0.020979 f_inf 1866.6963 normal_inf 1866.6963 upper 28 below_0.1_nonfood 9 normal_largest [('GLU', np.float64(1866.6963)), ('PYR', np.float64(1687.9964)), ('OAA', np.float64(1276.8129))]
+
+ J 0.0001 BDF success True nfev 5873 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 18.20744 f_inf 59.6843 normal_inf 59.6822 upper 2 below_0.1_nonfood 4 normal_largest [('PYR', np.float64(59.6822)), ('GLU', np.float64(51.4492)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 13.821759 f_inf 312.9522 normal_inf 312.9448 upper 5 below_0.1_nonfood 5 normal_largest [('PYR', np.float64(312.9448)), ('GLU', np.float64(231.0268)), ('Pi', np.float64(175.8156))]
+t 25 proj_resid 3.58199 f_inf 1819.9606 normal_inf 1819.9564 upper 28 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(1819.9564)), ('PYR', np.float64(1746.7246)), ('OAA', np.float64(1182.2469))]
+t 50 proj_resid 0.202218 f_inf 1869.5933 normal_inf 1869.5934 upper 28 below_0.1_nonfood 9 normal_largest [('GLU', np.float64(1869.5934)), ('PYR', np.float64(1686.3657)), ('OAA', np.float64(1280.7671))]
+t 100 proj_resid 0.020979 f_inf 1866.6963 normal_inf 1866.6963 upper 28 below_0.1_nonfood 9 normal_largest [('GLU', np.float64(1866.6963)), ('PYR', np.float64(1687.9964)), ('OAA', np.float64(1276.8129))]
+
+ J 0.0001 Radau success True nfev 12116 message The solver successfully reached the end of the integration interval.
+t 5 proj_resid 18.20744 f_inf 59.6842 normal_inf 59.6822 upper 2 below_0.1_nonfood 4 normal_largest [('PYR', np.float64(59.6822)), ('GLU', np.float64(51.4492)), ('NAD+', np.float64(0.0))]
+t 10 proj_resid 13.821757 f_inf 312.9522 normal_inf 312.9448 upper 5 below_0.1_nonfood 5 normal_largest [('PYR', np.float64(312.9448)), ('GLU', np.float64(231.0267)), ('Pi', np.float64(175.8155))]
+t 25 proj_resid 3.581991 f_inf 1819.9606 normal_inf 1819.9563 upper 28 below_0.1_nonfood 6 normal_largest [('GLU', np.float64(1819.9563)), ('PYR', np.float64(1746.7246)), ('OAA', np.float64(1182.2468))]
+t 50 proj_resid 0.202217 f_inf 1869.5933 normal_inf 1869.5934 upper 28 below_0.1_nonfood 9 normal_largest [('GLU', np.float64(1869.5934)), ('PYR', np.float64(1686.3657)), ('OAA', np.float64(1280.7671))]
+t 100 proj_resid 0.020979 f_inf 1866.6963 normal_inf 1866.6963 upper 28 below_0.1_nonfood 9 normal_largest [('GLU', np.float64(1866.6963)), ('PYR', np.float64(1687.9964)), ('OAA', np.float64(1276.8129))]
+comparison J 0.001:BDF t 5 maxdiff 2.6064760731969727e-06 Pi
+comparison J 0.001:BDF t 10 maxdiff 4.372092181625931e-06 PEP
+comparison J 0.001:BDF t 25 maxdiff 1.0828578922428278e-06 PYK1
+comparison J 0.001:BDF t 50 maxdiff 6.386095208199549e-07 PEPC1
+comparison J 0.001:BDF t 100 maxdiff 3.479217539847923e-06 HK1
+comparison J 0.0001:Radau t 5 maxdiff 6.6263157876278456e-06 OAA
+comparison J 0.0001:Radau t 10 maxdiff 9.920326576207117e-06 PEP
+comparison J 0.0001:Radau t 25 maxdiff 2.1739479620919155e-06 PYK1
+comparison J 0.0001:Radau t 50 maxdiff 1.9251935441388923e-06 PEPC1
+comparison J 0.0001:Radau t 100 maxdiff 7.319277216311093e-06 HK1

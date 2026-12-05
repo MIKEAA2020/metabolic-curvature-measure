@@ -1,0 +1,10 @@
+('b0722', 'b2283') epsilon 1/8 certified forward-minus-reverse upper -0.009921768792917845
+('b0722', 'b2283') epsilon 1/16 certified forward-minus-reverse upper -0.0049681193644948145
+('b0722', 'b2283') epsilon 1/32 certified forward-minus-reverse upper -0.002498057160511292
+('b1852', 'b2029') epsilon 1/8 certified forward-minus-reverse upper -0.0015223028418412765
+('b1852', 'b2029') epsilon 1/16 certified forward-minus-reverse upper -0.000755219041086138
+('b1852', 'b2029') epsilon 1/32 certified forward-minus-reverse upper -0.00037450190486798237
+PASS exact weak duality: 24 primal-dual gaps; maximum first-stage 5.0565690774382374e-06 maximum second-stage 3.137519363514324e-05
+PASS exact fixed-anchor near-optimal class: all six differences < -0.000374; joint boxes are nested in release sets.
+PASS K>=5 sign transfer for all fixed-anchor 1e-5-near-optimal joint selections; K>=88 also guarantees all-times positive margin.
+Selection independence is ONLY for joint-stage 1e-5-near-optimal points at the two specified repaired first-stage anchors. No universal first-stage claim.

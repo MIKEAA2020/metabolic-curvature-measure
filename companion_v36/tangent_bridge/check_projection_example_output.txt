@@ -1,0 +1,5 @@
+1.0 forward [1. 0.] reverse [1.  0.5] signed difference [-1.11022302e-16 -5.00000000e-01]
+0.1 forward [0.1 0. ] reverse [0.1  0.05] signed difference [ 1.38777878e-17 -5.00000000e-02]
+0.01 forward [0.01 0.  ] reverse [0.01  0.005] signed difference [ 0.    -0.005]
+0.001 forward [0.001 0.   ] reverse [0.001  0.0005] signed difference [ 0.     -0.0005]
+PASS: numerical check of the analytically derived unique Euclidean projections

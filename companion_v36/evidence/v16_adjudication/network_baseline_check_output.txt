@@ -1,0 +1,18 @@
+
+NETWORK H: baseline last-step max norm 100; below threshold among nonfood ['PYR']
+largest last-step changes: [(100.0, 'PYR', 100.0, 0.0), (100.0, 'OAA', 100.0, 0.0), (100.0, 'ASP', 0.0, 100.0)]
+PYR baseline 0.0 archived_baseline 0.0 ko500 0.0 archived_ko 0.0 recovery250 100.0 archived_recovery 100.0 baseline_vs_default_initial 0.1 tf_before_after 99.75 99.75 food_changed_count 8
+AcCoA baseline 13.320013320013324 archived_baseline 13.320013320013324 ko500 0.0 archived_ko 0.0 recovery250 13.286713286713292 archived_recovery 13.286713286713292 baseline_vs_default_initial 13.220013320013324 tf_before_after 99.75 99.75 food_changed_count 6
+ALA baseline 100.0 archived_baseline 100.0 ko500 0.0 archived_ko 0.0 recovery250 0.0 archived_recovery 0.0 baseline_vs_default_initial 99.9 tf_before_after 99.75 99.75 food_changed_count 8
+
+NETWORK I: baseline last-step max norm 100; below threshold among nonfood ['PYR']
+largest last-step changes: [(100.0, 'PYR', 100.0, 0.0), (100.0, 'OAA', 100.0, 0.0), (100.0, 'ASP', 0.0, 100.0)]
+PYR baseline 0.0 archived_baseline 0.0 ko500 0.0 archived_ko 0.0 recovery250 2.0982590024476764 archived_recovery 2.0982590024476764 baseline_vs_default_initial 0.1 tf_before_after 100.0 100.0 food_changed_count 7
+AcCoA baseline 13.320013320013324 archived_baseline 13.320013320013324 ko500 0.0 archived_ko 0.0 recovery250 100.0 archived_recovery 100.0 baseline_vs_default_initial 13.220013320013324 tf_before_after 99.75 99.75 food_changed_count 6
+FBP baseline 14.606174021670594 archived_baseline 14.606174021670594 ko500 0.0 archived_ko 0.0 recovery250 0.0 archived_recovery 0.0 baseline_vs_default_initial 14.506174021670594 tf_before_after 99.75 99.75 food_changed_count 4
+
+NETWORK J: baseline last-step max norm 70.36021; below threshold among nonfood ['G6P', 'AcCoA', 'ASP']
+largest last-step changes: [(70.36020972034957, 'alphaKG', 70.36020972034957, 0.0), (70.29000929235741, 'ATP', 70.29000929235741, 0.0), (59.88017976029965, 'ASP', 59.88017976029965, 0.0)]
+G6P baseline 0.0 archived_baseline 0.0 ko500 0.0 archived_ko 0.0 recovery250 7.973326660181925 archived_recovery 7.973326660181925 baseline_vs_default_initial 0.1 tf_before_after 100.0 100.0 food_changed_count 8
+AcCoA baseline 0.0 archived_baseline 0.0 ko500 0.0 archived_ko 0.0 recovery250 0.0 archived_recovery 0.0 baseline_vs_default_initial 0.1 tf_before_after 100.0 100.0 food_changed_count 7
+ASP baseline 0.0 archived_baseline 0.0 ko500 0.0 archived_ko 0.0 recovery250 100.0 archived_recovery 100.0 baseline_vs_default_initial 0.1 tf_before_after 100.0 100.0 food_changed_count 9

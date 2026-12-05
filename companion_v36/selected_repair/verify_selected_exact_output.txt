@@ -1,0 +1,11 @@
+('b0722', 'b2283') epsilon 1/8 exact repaired difference -0.0101255149719037 K=3 endpoint error upper 0.007318582301944445
+('b0722', 'b2283') epsilon 1/16 exact repaired difference -0.0050729122096274 K=3 endpoint error upper 0.003658762802986111
+('b0722', 'b2283') epsilon 1/32 exact repaired difference -0.0025529495072387 K=3 endpoint error upper 0.001828828173263889
+('b1852', 'b2029') epsilon 1/8 exact repaired difference -0.0015419672129857 K=3 endpoint error upper 0.0006964489500347222
+('b1852', 'b2029') epsilon 1/16 exact repaired difference -0.0007690862918956 K=3 endpoint error upper 0.00034823006055555557
+('b1852', 'b2029') epsilon 1/32 exact repaired difference -0.0003845204327656 K=3 endpoint error upper 0.0001741182840625
+PASS 24 rational selected-state replacements, exact 1919-row balance and control bounds; stage 2 is feasible for both releases.
+Every repaired stage (including identity releases) has exact L1 distance < 0.00005 to its archived binary64 state; max ~ 3.089656942702096e-05
+All reference biomass margins >0.36, all changing-stage L2 displacements <8; K>=34 ensures all-times positive margin.
+At K>=3 the certified tracking error is below each exact repaired endpoint difference, so all six endpoint signs remain negative.
+NO L1-optimality, selector-independence, archived exact feasibility or biological kinetics certified.
