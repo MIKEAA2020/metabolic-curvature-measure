@@ -83,6 +83,24 @@
       }
     ]
   },
+  "version_sensitivity_summary": {
+    "current_stack": "SciPy 1.17.1, scipy-bundled HiGHS 1.12.0, NumPy 2.3.5, COBRApy 0.30.0",
+    "candidate_stack": "SciPy 1.16.2, scipy-bundled HiGHS 1.8.0, NumPy 2.3.5, COBRApy 0.30.0; Python 3.13.18 held fixed",
+    "m4c_max_abs_L2_error_current": 1884.584302240401,
+    "m4c_max_abs_L2_error_candidate": 2.3643446735660376,
+    "candidate_m4c_rows_with_abs_error_lt_1e-4": 10,
+    "candidate_m4c_rows_total": 12,
+    "ax8c_max_abs_L1_error_candidate": 4094.3707591368893,
+    "ax8c_max_abs_delta_phi_error_candidate": 2.1314008336048573e-07,
+    "interpretation": "Strongly implicates SciPy-bundled HiGHS version in numerical sensitivity; historical version not recovered. NumPy 2.3.2 vs 2.3.5 and COBRApy 0.30.0 vs 0.32.1 did not change M4c candidate output.",
+    "scipy_1_16_3_exact_same_candidate_outputs": true
+  },
+  "repository_history_provenance": {
+    "ax8c_coupling_result_commit": "3cc5f8a99adc (2026-09-01T21:51:44Z)",
+    "m4c_v1_artifact_refresh_commit": "c6c05d1d63cf (2026-09-01T21:53:12Z)",
+    "current_requirements_file_commit": "2677800c1cde (2026-12-01T22:20:18Z)",
+    "interpretation": "The current solver requirements artifact postdates the archived M4c/V1/AX-8c outputs and cannot establish their generation environment."
+  },
   "m4c_segment_ls_replay_status": {
     "status": "Replay of exact M4c event-census and segmentwise least-squares functions from pinned source; smoothing/dial sections not executed.",
     "source_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
@@ -105,7 +123,7 @@
       "pandas": "2.2.3",
       "scipy": "1.17.1",
       "cobra": "0.30.0",
-      "highs": "1.16.0"
+      "scipy_linprog_highs": "1.12.0"
     },
     "sha256": {
       "external_sources/m4c_regime_dial.py_c796b89.py": "5fdc322695c66aabbea7f71fba4620b2117f6e96d05c54d764457dd036e879ea",
@@ -117,6 +135,7 @@
   "flux_field_provenance": {
     "v1_flux_jump_source": "scripts/deepseek_route_verify.py reads download/m4/m4c_cut_events.csv into jump_norm and writes each imported jn unchanged as `jump_L2_flux`; the 253-solve V1 computation solves Phi/value probes, not those flux-jump vectors.",
     "m4c_flux_jump_method": "scripts/m4c_regime_dial.py obtains event locations by signature-change bisection and estimates one vector slope per chamber by least squares on interior samples; event jump vectors are adjacent differences of those fitted slopes.",
+    "ax8c_output_generation_script_commit": "3cc5f8a99adc; compared output-commit script to pinned c796 script, computational section unchanged (diff is hard-coded BASE and plotting labels only).",
     "ax8c_flux_jump_method": "scripts/alexandrov_coupling_verify.py independently probes one-sided local finite-difference slopes around each event and records L1/L2 of the resulting vector difference.",
     "v1_m4c_exact_L2_rows": 12,
     "v1_m4c_n_rows": 12,
@@ -139,23 +158,25 @@
     "audit_package/multiplicity_inputs/deepseek_bridge/v1_value_function.csv": "8871cc4a6f1f6e594ccdbd0d8bfb78ed7d3a01f2901b8c9fa02494baa82f8c07",
     "audit_package/multiplicity_inputs/deepseek_bridge/v1_value_function.json": "a220aabc2ab99119a4de09457111004d25a67ad0f29c5921b84d6a91b368f6ab",
     "audit_package/external_sources/alexandrov_coupling_verify_c796b.py": "cea08f0d1af53f98eadbeddb3afbe166fc9af504ba3b6b66603b413040798b16",
+    "audit_package/external_sources/scripts_alexandrov_coupling_verify.py_at_3cc5.py": "2de6a40fc5523511782fcaf00c55c8bdb5de40892bd0df5db501752ae18b826e",
     "audit_package/external_sources/deepseek_route_verify.py_c796b89.py": "a973c2b301da1ca761804d995ab5365e901cd2c612a959ff720aad07606c2969",
-    "audit_package/external_sources/m4c_regime_dial.py_c796b89.py": "5fdc322695c66aabbea7f71fba4620b2117f6e96d05c54d764457dd036e879ea"
+    "audit_package/external_sources/m4c_regime_dial.py_c796b89.py": "5fdc322695c66aabbea7f71fba4620b2117f6e96d05c54d764457dd036e879ea",
+    "external_sources/scripts_alexandrov_coupling_verify.py_at_3cc5.py": "2de6a40fc5523511782fcaf00c55c8bdb5de40892bd0df5db501752ae18b826e"
   },
   "runtime": {
     "python": "3.13.18",
     "numpy": "2.3.5",
     "scipy": "1.17.1",
     "cobra": "0.30.0",
-    "seconds": 105.27174758911133,
-    "scipy_linprog_highs": "1.12.0"
+    "scipy_linprog_highs": "1.12.0",
+    "seconds": 103.91451048851013
   },
   "reproduction_gate": {
     "recomputed_eventwise_L1_max_abs_difference": 15784.34081804548,
     "recomputed_eventwise_cT_max_abs_difference": 0.006438659511191391,
     "recomputed_eventwise_delta_phi_max_abs_difference": 0.006438659511191391,
-    "passed": false,
-    "atom_event_coordinate_match_within_event_rounding": false
+    "atom_event_coordinate_match_within_event_rounding": false,
+    "passed": false
   },
   "rows": [
     {
@@ -552,22 +573,5 @@
       "net_is_real_abs_dphi_gt_1e-9": true,
       "c_orthogonal_abs_cT_lt_1e-6_L1_gt_1e-6": false
     }
-  ],
-  "repository_history_provenance": {
-    "ax8c_coupling_result_commit": "3cc5f8a99adc (2026-09-01T21:51:44Z)",
-    "m4c_v1_artifact_refresh_commit": "c6c05d1d63cf (2026-09-01T21:53:12Z)",
-    "current_requirements_file_commit": "2677800c1cde (2026-12-01T22:20:18Z)",
-    "interpretation": "The current solver requirements artifact postdates the archived M4c/V1/AX-8c outputs and cannot establish their generation environment."
-  },
-  "version_sensitivity_summary": {
-    "current_stack": "SciPy 1.17.1, scipy-bundled HiGHS 1.12.0, NumPy 2.3.5, COBRApy 0.30.0",
-    "candidate_stack": "SciPy 1.16.2, scipy-bundled HiGHS 1.8.0, NumPy 2.3.5, COBRApy 0.30.0; Python 3.13.18 held fixed",
-    "m4c_max_abs_L2_error_current": 1884.584302240401,
-    "m4c_max_abs_L2_error_candidate": 2.3643446735660376,
-    "candidate_m4c_rows_with_abs_error_lt_1e-4": 10,
-    "candidate_m4c_rows_total": 12,
-    "ax8c_max_abs_L1_error_candidate": 4094.3707591368893,
-    "ax8c_max_abs_delta_phi_error_candidate": 2.1314008336048573e-07,
-    "interpretation": "Strongly implicates SciPy-bundled HiGHS version in numerical sensitivity; historical version not recovered. NumPy 2.3.2 vs 2.3.5 and COBRApy 0.30.0 vs 0.32.1 did not change M4c candidate output."
-  }
+  ]
 }
