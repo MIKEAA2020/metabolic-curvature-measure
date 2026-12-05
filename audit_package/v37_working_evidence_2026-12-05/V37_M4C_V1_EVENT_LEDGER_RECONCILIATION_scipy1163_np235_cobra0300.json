@@ -85,7 +85,7 @@
   },
   "version_sensitivity_summary": {
     "current_stack": "SciPy 1.17.1, scipy-bundled HiGHS 1.12.0, NumPy 2.3.5, COBRApy 0.30.0",
-    "candidate_stack": "SciPy 1.16.2, scipy-bundled HiGHS 1.8.0, NumPy 2.3.5, COBRApy 0.30.0; Python 3.13.18 held fixed",
+    "candidate_stack": "SciPy 1.16.2/1.16.3/1.17.0, each scipy-bundled HiGHS 1.8.0, NumPy 2.3.5, COBRApy 0.30.0; Python 3.13.18 held fixed",
     "m4c_max_abs_L2_error_current": 1884.584302240401,
     "m4c_max_abs_L2_error_candidate": 2.3643446735660376,
     "candidate_m4c_rows_with_abs_error_lt_1e-4": 10,
@@ -93,13 +93,15 @@
     "ax8c_max_abs_L1_error_candidate": 4094.3707591368893,
     "ax8c_max_abs_delta_phi_error_candidate": 2.1314008336048573e-07,
     "interpretation": "Strongly implicates SciPy-bundled HiGHS version in numerical sensitivity; historical version not recovered. NumPy 2.3.2 vs 2.3.5 and COBRApy 0.30.0 vs 0.32.1 did not change M4c candidate output.",
-    "scipy_1_16_3_exact_same_candidate_outputs": true
+    "scipy_1_16_3_exact_same_candidate_outputs": true,
+    "scipy_1_17_0_exact_same_candidate_outputs": true
   },
   "repository_history_provenance": {
     "ax8c_coupling_result_commit": "3cc5f8a99adc (2026-09-01T21:51:44Z)",
     "m4c_v1_artifact_refresh_commit": "c6c05d1d63cf (2026-09-01T21:53:12Z)",
     "current_requirements_file_commit": "2677800c1cde (2026-12-01T22:20:18Z)",
-    "interpretation": "The current solver requirements artifact postdates the archived M4c/V1/AX-8c outputs and cannot establish their generation environment."
+    "interpretation": "The current solver requirements artifact postdates the archived M4c/V1/AX-8c outputs and cannot establish their generation environment.",
+    "python312_cpython_cache_clue": "scripts/__pycache__/alexandrov_bridge_verify.cpython-312.pyc in c6c05d1d63cf has header source timestamp 2026-09-01T20:19:41Z; it is a different verifier, circumstantial context only."
   },
   "m4c_segment_ls_replay_status": {
     "status": "Replay of exact M4c event-census and segmentwise least-squares functions from pinned source; smoothing/dial sections not executed.",
@@ -162,7 +164,9 @@
     "audit_package/external_sources/scripts_alexandrov_coupling_verify.py_at_3cc5.py": "2de6a40fc5523511782fcaf00c55c8bdb5de40892bd0df5db501752ae18b826e",
     "audit_package/external_sources/deepseek_route_verify.py_c796b89.py": "a973c2b301da1ca761804d995ab5365e901cd2c612a959ff720aad07606c2969",
     "audit_package/external_sources/m4c_regime_dial.py_c796b89.py": "5fdc322695c66aabbea7f71fba4620b2117f6e96d05c54d764457dd036e879ea",
-    "external_sources/scripts_alexandrov_coupling_verify.py_at_3cc5.py": "2de6a40fc5523511782fcaf00c55c8bdb5de40892bd0df5db501752ae18b826e"
+    "external_sources/scripts_alexandrov_coupling_verify.py_at_3cc5.py": "2de6a40fc5523511782fcaf00c55c8bdb5de40892bd0df5db501752ae18b826e",
+    "external_sources/c6___pycache___alexandrov_bridge_verify.cpython-312.pyc": "6b1096e0e90808c7a74f476dc3bc860307e990d4d3441adb7f7c711f43dacfcb",
+    "external_sources/c6_alexandrov_bridge_verify.py": "886b26ba6eae07a8972d9cd5ad951bbb0992d58df8c74835dabe83cb087ffe41"
   },
   "runtime": {
     "python": "3.13.18",
