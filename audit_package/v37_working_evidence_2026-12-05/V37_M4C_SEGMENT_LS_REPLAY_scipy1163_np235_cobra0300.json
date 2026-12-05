@@ -6,8 +6,6 @@
   "n_events_recomputed": 12,
   "n_events_pinned": 12,
   "n_lex_solves_event_pipeline": 288,
-  "max_abs_event_coordinate_difference": 0.0,
-  "max_abs_L2_difference": 2.3643446735660376,
   "exact_event_count_match": true,
   "event_coordinate_match_within_1e-8": true,
   "L2_match_within_1e-6_abs": false,
@@ -28,5 +26,21 @@
     "m1_detector_inputs/data__bigg_models__iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
     "m1_detector_inputs/PINNED_LP_ENGINE.PY": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
     "external_sources/m4c_cut_events.csv": "b0bfa69e23aa78749d5ad5c8552c4ee80cb5af62cb686abfb88392fb5ca37302"
-  }
+  },
+  "n_event_coordinates_within_1e-8": 12,
+  "max_abs_L2_difference_positional": 2.3643446735660376,
+  "n_jump_L2_values_within_1e-6_abs_positional": 1,
+  "jump_L2_differences_are_positional_and_require_coordinate_match": true,
+  "max_abs_event_coordinate_difference_positional": 6.938893903907228e-17,
+  "n_event_coordinates_matched_within_1e-8": 12,
+  "n_pinned_events_unmatched_within_1e-8": 0,
+  "n_recomputed_events_unmatched_within_1e-8": 0,
+  "unmatched_pinned_event_coordinates": [],
+  "unmatched_recomputed_events": [],
+  "max_abs_event_coordinate_difference_matched": 6.938893903907228e-17,
+  "n_matched_event_jump_L2_values_within_1e-4_abs": 10,
+  "max_abs_L2_difference_matched_coordinates": 2.3643446735660376,
+  "n_event_coordinates_within_1e-8_positional": 12,
+  "n_jump_L2_values_within_1e-6_abs_matched": 1,
+  "jump_L2_differences_positional_are_not_eventwise_unless_coordinate_matched": true
 }

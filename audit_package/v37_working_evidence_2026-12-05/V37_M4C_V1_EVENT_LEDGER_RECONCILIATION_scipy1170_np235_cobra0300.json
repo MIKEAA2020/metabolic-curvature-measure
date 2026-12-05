@@ -86,22 +86,28 @@
   "version_sensitivity_summary": {
     "current_stack": "SciPy 1.17.1, scipy-bundled HiGHS 1.12.0, NumPy 2.3.5, COBRApy 0.30.0",
     "candidate_stack": "SciPy 1.16.2/1.16.3/1.17.0, each scipy-bundled HiGHS 1.8.0, NumPy 2.3.5, COBRApy 0.30.0; Python 3.13.18 held fixed",
-    "m4c_max_abs_L2_error_current": 1884.584302240401,
-    "m4c_max_abs_L2_error_candidate": 2.3643446735660376,
     "candidate_m4c_rows_with_abs_error_lt_1e-4": 10,
     "candidate_m4c_rows_total": 12,
     "scipy_1_16_3_exact_same_candidate_outputs": true,
+    "scipy_1_17_0_exact_same_candidate_outputs": true,
     "ax8c_max_abs_L1_error_candidate": 4094.3707591368893,
     "ax8c_max_abs_delta_phi_error_candidate": 2.1314008336048573e-07,
-    "interpretation": "Strongly implicates SciPy-bundled HiGHS version in numerical sensitivity; historical version not recovered. NumPy 2.3.2 vs 2.3.5 and COBRApy 0.30.0 vs 0.32.1 did not change M4c candidate output.",
-    "scipy_1_17_0_exact_same_candidate_outputs": true
+    "interpretation": "HiGHS 1.12.0 replay shares 10/12 pinned event coordinates within 1e-8, with two pinned and two replay-only events. Its 1884.58 positional L2 difference is not eventwise aligned; among the 10 shared events the maximum difference is 1875.6843 (6/10 within 1e-4). HiGHS 1.8.0 candidate runs match all 12 coordinates and have a maximum aligned L2 difference of 2.3643 (10/12 within 1e-4). This demonstrates solver-stack sensitivity but does not recover historical versions.",
+    "m4c_scipy1171_positional_max_abs_L2_difference_not_eventwise_matched": 1884.584302240401,
+    "m4c_scipy1171_event_coordinate_count": 12,
+    "m4c_candidate_max_aligned_abs_L2_difference": 2.3643446735660376,
+    "m4c_scipy1171_coordinates_matched_within_1e-8": 10,
+    "m4c_scipy1171_unmatched_pinned_events": 2,
+    "m4c_scipy1171_unmatched_recomputed_events": 2,
+    "m4c_scipy1171_max_abs_L2_difference_on_matched_coordinates": 1875.6842764344447,
+    "m4c_scipy1171_matched_L2_values_within_1e-4": 6
   },
   "repository_history_provenance": {
     "ax8c_coupling_result_commit": "3cc5f8a99adc (2026-09-01T21:51:44Z)",
     "m4c_v1_artifact_refresh_commit": "c6c05d1d63cf (2026-09-01T21:53:12Z)",
     "current_requirements_file_commit": "2677800c1cde (2026-12-01T22:20:18Z)",
-    "interpretation": "The current solver requirements artifact postdates the archived M4c/V1/AX-8c outputs and cannot establish their generation environment.",
-    "python312_cpython_cache_clue": "scripts/__pycache__/alexandrov_bridge_verify.cpython-312.pyc in c6c05d1d63cf has header source timestamp 2026-09-01T20:19:41Z; it is a different verifier, circumstantial context only."
+    "python312_cpython_cache_clue": "scripts/__pycache__/alexandrov_bridge_verify.cpython-312.pyc in c6c05d1d63cf has header source timestamp 2026-09-01T20:19:41Z; it is a different verifier, only circumstantial context.",
+    "interpretation": "The current solver requirements artifact postdates the archived M4c/V1/AX-8c outputs and cannot establish their generation environment."
   },
   "m4c_segment_ls_replay_status": {
     "status": "Replay of exact M4c event-census and segmentwise least-squares functions from pinned source; smoothing/dial sections not executed.",
@@ -111,8 +117,6 @@
     "n_events_recomputed": 12,
     "n_events_pinned": 12,
     "n_lex_solves_event_pipeline": 288,
-    "max_abs_event_coordinate_difference": 0.0,
-    "max_abs_L2_difference": 2.3643446735660376,
     "exact_event_count_match": true,
     "event_coordinate_match_within_1e-8": true,
     "L2_match_within_1e-6_abs": false,
@@ -133,7 +137,23 @@
       "m1_detector_inputs/data__bigg_models__iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
       "m1_detector_inputs/PINNED_LP_ENGINE.PY": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
       "external_sources/m4c_cut_events.csv": "b0bfa69e23aa78749d5ad5c8552c4ee80cb5af62cb686abfb88392fb5ca37302"
-    }
+    },
+    "n_event_coordinates_within_1e-8": 12,
+    "max_abs_L2_difference_positional": 2.3643446735660376,
+    "n_jump_L2_values_within_1e-6_abs_positional": 1,
+    "jump_L2_differences_are_positional_and_require_coordinate_match": true,
+    "max_abs_event_coordinate_difference_positional": 6.938893903907228e-17,
+    "n_event_coordinates_matched_within_1e-8": 12,
+    "n_pinned_events_unmatched_within_1e-8": 0,
+    "n_recomputed_events_unmatched_within_1e-8": 0,
+    "unmatched_pinned_event_coordinates": [],
+    "unmatched_recomputed_events": [],
+    "max_abs_event_coordinate_difference_matched": 6.938893903907228e-17,
+    "n_matched_event_jump_L2_values_within_1e-4_abs": 10,
+    "max_abs_L2_difference_matched_coordinates": 2.3643446735660376,
+    "n_event_coordinates_within_1e-8_positional": 12,
+    "n_jump_L2_values_within_1e-6_abs_matched": 1,
+    "jump_L2_differences_positional_are_not_eventwise_unless_coordinate_matched": true
   },
   "flux_field_provenance": {
     "v1_flux_jump_source": "scripts/deepseek_route_verify.py reads download/m4/m4c_cut_events.csv into jump_norm and writes each imported jn unchanged as `jump_L2_flux`; the 253-solve V1 computation solves Phi/value probes, not those flux-jump vectors.",
@@ -145,7 +165,7 @@
     "v1_m4c_all_rows_identical": true
   },
   "adjudication_limits": [
-    "The M4c source replay finds the exact 12 event coordinates and 11/12 >1e-6 kink flags, but its eventwise L2 jumps do not reproduce the committed M4c CSV: maximum absolute discrepancy 1884.5843 and only 1/12 within 1e-6. This is a separate numerical reproduction failure; do not substitute replay jumps for committed data.",
+    "Before interpreting any M4c replay L2 jump against a pinned event row, match on recomputed coordinate (t_event_recomputed), not the positional CSV row. Under SciPy 1.17.1/HiGHS 1.12.0, two pinned events are missing and two replay-only events appear; the coordinate-matched subset has 10 rows. Positional L2 comparisons are not eventwise discrepancies. Do not substitute replay jumps for committed data.",
     "The V1 253-solve CSV is a hybrid row set: its `jump_L2_flux` field is copied exactly from M4c event CSV; its value-slope and `res_floor` fields are computed by the V1 script. It is not an independent per-event flux-slope computation. AX-8c computes per-event flux jumps with a separate local finite-difference probe protocol. Do not merge those estimators or interpret `V1 jump_L2_flux` as calculated in the 253 solves.",
     "AX-8c L1 and L2 are norms of its local-probe slope-jump vector. V1/M4c `jump_L2` is a norm of a difference between segmentwise least-squares slope estimates. They are different operational estimators; a norm comparison does not establish vector identity.",
     "The v1 CSV `res_floor` is a threshold accompanying the value-slope estimate; source artifact does not establish it as a flux-vector residual tolerance. Do not classify flux jumps against it without a defined flux residual bound.",
@@ -173,7 +193,7 @@
     "scipy": "1.17.0",
     "cobra": "0.30.0",
     "scipy_linprog_highs": "1.8.0",
-    "seconds": 20.246439218521118
+    "seconds": 20.28352665901184
   },
   "reproduction_gate": {
     "recomputed_eventwise_L1_max_abs_difference": 4094.3707591368893,
@@ -210,7 +230,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
-      "v1_l2_below_v1_res_floor": true
+      "v1_l2_below_v1_res_floor": true,
+      "m4c_segment_LS_replay_current_event_t": -0.0977133178710937,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 2,
@@ -239,7 +261,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0018685913085937,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 3,
@@ -268,7 +292,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0018692016601562,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 4,
@@ -297,7 +323,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0018710327148437,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 5,
@@ -326,7 +354,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0242965698242187,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 6,
@@ -355,7 +385,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0243002319335937,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 7,
@@ -384,7 +416,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0351773071289062,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 8,
@@ -413,7 +447,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0351785278320312,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 9,
@@ -442,7 +478,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0354379272460937,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 10,
@@ -471,7 +509,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0354385375976562,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 11,
@@ -500,7 +540,9 @@
       "v1_value_atom_from_pinned_json": true,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0358285522460937,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     },
     {
       "event_index": 12,
@@ -529,7 +571,9 @@
       "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
-      "v1_l2_below_v1_res_floor": false
+      "v1_l2_below_v1_res_floor": false,
+      "m4c_segment_LS_replay_current_event_t": 0.0358291625976562,
+      "m4c_segment_LS_replay_current_coordinate_matched": true
     }
   ],
   "clusters": [

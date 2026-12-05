@@ -1,19 +1,46 @@
 {
-  "status": "Replay of exact M4c event-census and segmentwise least-squares functions from pinned source; smoothing/dial sections not executed.",
+  "status": "Replay of exact M4c event-census and segmentwise least-squares functions from pinned source; smoothing/dial sections not executed. Coordinate-aware one-to-one matching uses a strict 1e-8 event-location tolerance; positional comparisons are retained only as diagnostics.",
   "source_commit": "c796b8907a00f36f4e951e5ce749a48ad583b92a",
+  "environment_tag": "default",
   "method": "run pinned build(), Solver, and cut_and_events() definitions; signature-change bisection, interior samples, least-squares segment slopes, adjacent slope differences.",
   "n_events_recomputed": 12,
   "n_events_pinned": 12,
   "n_lex_solves_event_pipeline": 285,
-  "max_abs_event_coordinate_difference": 0.0,
-  "max_abs_L2_difference": 1884.584302240401,
+  "max_abs_event_coordinate_difference_positional": 0.02242553710937502,
+  "n_event_coordinates_matched_within_1e-8": 10,
+  "n_pinned_events_unmatched_within_1e-8": 2,
+  "n_recomputed_events_unmatched_within_1e-8": 2,
+  "unmatched_pinned_event_coordinates": [
+    0.0018685913085937,
+    0.0351785278320312
+  ],
+  "unmatched_recomputed_events": [
+    {
+      "index": 6,
+      "t_event": 0.035177917480468716,
+      "jump_L2": 13.38215632447206
+    },
+    {
+      "index": 9,
+      "t_event": 0.03582794189453122,
+      "jump_L2": 855.1852956630848
+    }
+  ],
+  "max_abs_event_coordinate_difference_matched": 6.938893903907228e-17,
+  "n_matched_event_jump_L2_values_within_1e-4_abs": 6,
+  "max_abs_L2_difference_matched_coordinates": 1875.6842764344447,
+  "max_abs_L2_difference_positional": 1884.584302240401,
+  "n_event_coordinates_within_1e-8_positional": 3,
+  "n_jump_L2_values_within_1e-6_abs_matched": 3,
+  "n_jump_L2_values_within_1e-6_abs_positional": 1,
   "exact_event_count_match": true,
-  "event_coordinate_match_within_1e-8": true,
+  "event_coordinate_match_within_1e-8": false,
   "L2_match_within_1e-6_abs": false,
+  "jump_L2_differences_positional_are_not_eventwise_unless_coordinate_matched": true,
   "kinked_count_pinned": 11,
   "kinked_count_recomputed": 11,
   "telescoping_residual_max_abs": 2.1274648709379562e-14,
-  "runtime_s": 552.5407283306122,
+  "runtime_s": 568.5875537395477,
   "runtime": {
     "python": "3.13.18",
     "numpy": "2.3.5",
