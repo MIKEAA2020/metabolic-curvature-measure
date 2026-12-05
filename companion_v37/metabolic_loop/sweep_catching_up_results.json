@@ -1,0 +1,111 @@
+[
+  {
+    "pair": [
+      "b0722",
+      "b2283"
+    ],
+    "N_per_stage": 10,
+    "K": 3.0,
+    "max_mass_residual": 3.629023312412549e-08,
+    "max_box_violation": 8.72912347299052e-07,
+    "max_sampled_tracking_error": 2.9771268164929956,
+    "final_l2_error": 0.0018494176984723656,
+    "final_biomass": 0.8021631885217292,
+    "selected_final_biomass": 0.8031919406344361,
+    "statuses": {
+      "solved": 40
+    },
+    "seconds": 6.617794990539551
+  },
+  {
+    "pair": [
+      "b0722",
+      "b2283"
+    ],
+    "N_per_stage": 20,
+    "K": 3.0,
+    "max_mass_residual": 4.5210310918586405e-08,
+    "max_box_violation": 1.3395735319467618e-06,
+    "max_sampled_tracking_error": 2.8977036983964406,
+    "final_l2_error": 0.003418579250909886,
+    "final_biomass": 0.8013217522920894,
+    "selected_final_biomass": 0.8031919406344361,
+    "statuses": {
+      "solved": 80
+    },
+    "seconds": 8.891951322555542
+  },
+  {
+    "pair": [
+      "b0722",
+      "b2283"
+    ],
+    "N_per_stage": 40,
+    "K": 3.0,
+    "max_mass_residual": 3.1537457159486586e-08,
+    "max_box_violation": 1.428311924372186e-06,
+    "max_sampled_tracking_error": 2.861583694130311,
+    "final_l2_error": 0.005415804916418704,
+    "final_biomass": 0.8000161086363292,
+    "selected_final_biomass": 0.8031919406344361,
+    "statuses": {
+      "solved": 160
+    },
+    "seconds": 12.672623872756958
+  },
+  {
+    "pair": [
+      "b1852",
+      "b2029"
+    ],
+    "N_per_stage": 10,
+    "K": 3.0,
+    "max_mass_residual": 2.031769132104788e-08,
+    "max_box_violation": 6.384012106423956e-07,
+    "max_sampled_tracking_error": 0.3909593107602105,
+    "final_l2_error": 0.00034127946642279925,
+    "final_biomass": 0.8711438303351762,
+    "selected_final_biomass": 0.8713641888701928,
+    "statuses": {
+      "solved": 40
+    },
+    "seconds": 16.951035022735596
+  },
+  {
+    "pair": [
+      "b1852",
+      "b2029"
+    ],
+    "N_per_stage": 20,
+    "K": 3.0,
+    "max_mass_residual": 1.9353677569912743e-08,
+    "max_box_violation": 1.3370408758728952e-06,
+    "max_sampled_tracking_error": 0.38043445053175284,
+    "final_l2_error": 0.001899835972215867,
+    "final_biomass": 0.8700995303884709,
+    "selected_final_biomass": 0.8713641888701928,
+    "statuses": {
+      "solved": 80
+    },
+    "seconds": 11.558474063873291
+  },
+  {
+    "pair": [
+      "b1852",
+      "b2029"
+    ],
+    "N_per_stage": 40,
+    "K": 3.0,
+    "max_mass_residual": 6.864586349353274e-08,
+    "max_box_violation": 1.3759365759992302e-06,
+    "max_sampled_tracking_error": 0.3755609603174544,
+    "final_l2_error": 0.00019283333004923014,
+    "final_biomass": 0.8713618576170437,
+    "selected_final_biomass": 0.8713641888701928,
+    "statuses": {
+      "solved": 159,
+      "solved inaccurate": 1
+    },
+    "seconds": 20.87102770805359
+  }
+]

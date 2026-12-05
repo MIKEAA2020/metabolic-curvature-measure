@@ -1,0 +1,6 @@
+H CERTIFIED rad 1e-08 nfree 45 K_maxabs 7.540083632663734e-10 max_preconditioned_jacobian_row_sum_upper 0.07540062011200017 cap_min_lower 5.0005066343673175 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP']
+H LYAPUNOV P_LDL (True, 45, 1.767953223307767e-05) H_LDL (True, 45, 0.9731509486912496)
+I CERTIFIED rad 1e-08 nfree 47 K_maxabs 7.814509718294672e-10 max_preconditioned_jacobian_row_sum_upper 0.07814355366394703 cap_min_lower 4.999937726556518 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP']
+I LYAPUNOV P_LDL (True, 47, 2.0417491708803612e-05) H_LDL (True, 47, 0.9690125178153778)
+J CERTIFIED rad 1e-08 nfree 33 K_maxabs 2.0843533315764764e-10 max_preconditioned_jacobian_row_sum_upper 0.02084147911658368 cap_min_lower 4.996578656292833 strictly_below_0.1 ['G6P', 'FBP', 'PEP', 'AcCoA', 'ASP', 'Glycogen', 'PolyP', 'DHAP', 'G3P']
+J LYAPUNOV P_LDL (True, 33, 1.2055995544802544e-05) H_LDL (True, 33, 0.9921846447106362)

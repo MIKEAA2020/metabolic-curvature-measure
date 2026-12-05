@@ -1,0 +1,1544 @@
+{
+  "references": [
+    {
+      "variant": "l1_balance_only",
+      "targets_zero": [],
+      "l1_change": 2.875903183131856e-14,
+      "max_change": 3.58046925441613e-15,
+      "mass_residual": 3.836930773104541e-13,
+      "bound_violation": 0.0,
+      "biomass_difference": 0.0,
+      "changed_over_1e-9": 0,
+      "objective": 0.0,
+      "selected_fluxes": {
+        "GCALDD": 2.3630268874974547e-07,
+        "MALS": 2.363026925800149e-07,
+        "PPPGO3": 0.0001955703785942143,
+        "ADNK1": 0.0005902191246363508
+      }
+    },
+    {
+      "variant": "l1_balance_zero_small",
+      "targets_zero": [
+        "GCALDD",
+        "MALS",
+        "PPPGO3"
+      ],
+      "l1_change": 0.0025379641039464016,
+      "max_change": 0.0005633222422467554,
+      "mass_residual": 1.83357689955869e-10,
+      "bound_violation": 0.0,
+      "biomass_difference": -7.334307598250156e-06,
+      "changed_over_1e-9": 379,
+      "objective": 0.002537964089274953,
+      "selected_fluxes": {
+        "GCALDD": 0.0,
+        "MALS": 0.0,
+        "PPPGO3": 0.0,
+        "ADNK1": 0.0005902191246363508
+      }
+    }
+  ],
+  "rows": [
+    {
+      "reference": "archived",
+      "activity_tolerance": 0.0,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0017638863325847298,
+      "l1_coefficient": 1.6446319993901621,
+      "stage_metrics": [
+        [
+          {
+            "objective": 25.834125223407483,
+            "mass_residual": 1.865174681370263e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 125.27993674244433,
+            "mass_residual": 1.7763568394002505e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.79344586411017,
+            "mass_residual": 3.197442310920451e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.991404505921544,
+            "mass_residual": 7.105427357601002e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 5.103231205672021e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 3.437896668734286e-15
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 0.0,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.012306391635460621,
+      "l1_coefficient": 16.854055096368903,
+      "stage_metrics": [
+        [
+          {
+            "objective": 27.937231587639914,
+            "mass_residual": 6.661338147750939e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 27.758307344816828,
+            "mass_residual": 6.217248937900877e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2673861959910937e-11,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2354561818028742e-12,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 27.95468590976545,
+            "mass_residual": 9.103828801926284e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 9.013662455592414,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.417888360170764e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.552713678800501e-15,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 1e-10,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0017638863325847298,
+      "l1_coefficient": 1.6446319993901621,
+      "stage_metrics": [
+        [
+          {
+            "objective": 25.834125223407483,
+            "mass_residual": 1.865174681370263e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 125.27993674244433,
+            "mass_residual": 1.7763568394002505e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.79344586411017,
+            "mass_residual": 3.197442310920451e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.991404505921544,
+            "mass_residual": 7.105427357601002e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 5.103231205672021e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 3.437896668734286e-15
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 1e-10,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.012306391635460621,
+      "l1_coefficient": 16.854055096368903,
+      "stage_metrics": [
+        [
+          {
+            "objective": 27.937231587639914,
+            "mass_residual": 6.661338147750939e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 27.758307344816828,
+            "mass_residual": 6.217248937900877e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2673861959910937e-11,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2354561818028742e-12,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 27.95468590976545,
+            "mass_residual": 9.103828801926284e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 9.013662455592414,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.417888360170764e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.552713678800501e-15,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 1e-08,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0017638863325847298,
+      "l1_coefficient": 1.6446319993901621,
+      "stage_metrics": [
+        [
+          {
+            "objective": 25.834125223407483,
+            "mass_residual": 1.865174681370263e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 125.27993674244433,
+            "mass_residual": 1.7763568394002505e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.79344586411017,
+            "mass_residual": 3.197442310920451e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.991404505921544,
+            "mass_residual": 7.105427357601002e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 5.103231205672021e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 3.437896668734286e-15
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 1e-08,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.012306391635460621,
+      "l1_coefficient": 16.854055096368903,
+      "stage_metrics": [
+        [
+          {
+            "objective": 27.937231587639914,
+            "mass_residual": 6.661338147750939e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 27.758307344816828,
+            "mass_residual": 6.217248937900877e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2673861959910937e-11,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2354561818028742e-12,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 27.95468590976545,
+            "mass_residual": 9.103828801926284e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 9.013662455592414,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.417888360170764e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.552713678800501e-15,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 1e-06,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0015792686540919698,
+      "l1_coefficient": 1.711735989606965,
+      "stage_metrics": [
+        [
+          {
+            "objective": 25.83412522340745,
+            "mass_residual": 1.3322676295501878e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 125.30135177103341,
+            "mass_residual": 7.815970093361102e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.684341886080802e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.684341886080802e-14,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.8145545288068,
+            "mass_residual": 1.4210854715202004e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.991542102550756,
+            "mass_residual": 2.0605739337042905e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.1368683772161603e-13,
+            "bound_violation": 4.919892618304722e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.6342482922482304e-13,
+            "bound_violation": 4.920461824445277e-15
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 1e-06,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.012306012759112618,
+      "l1_coefficient": 16.84276710822097,
+      "stage_metrics": [
+        [
+          {
+            "objective": 27.93724057195495,
+            "mass_residual": 4.440892098500626e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 27.75755907581808,
+            "mass_residual": 1.0658141036401503e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.2665425919731206e-11,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 7.922107414515267e-12,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 27.954685909765438,
+            "mass_residual": 1.2656542480726785e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 9.01366245559239,
+            "mass_residual": 1.021405182655144e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.127986593019159e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.021405182655144e-14,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 0.0001,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 0.0001,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 0.001,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "archived",
+      "activity_tolerance": 0.001,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 0.0,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0017638863325847298,
+      "l1_coefficient": 1.6446319993901621,
+      "stage_metrics": [
+        [
+          {
+            "objective": 25.834125223407483,
+            "mass_residual": 1.865174681370263e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 125.27993674244433,
+            "mass_residual": 1.7763568394002505e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.79344586411017,
+            "mass_residual": 3.197442310920451e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.991404505921544,
+            "mass_residual": 7.105427357601002e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 5.103231205672021e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 3.437896668734286e-15
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 0.0,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.012306391635460621,
+      "l1_coefficient": 16.854055096368903,
+      "stage_metrics": [
+        [
+          {
+            "objective": 27.937231587639914,
+            "mass_residual": 6.661338147750939e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 27.758307344816828,
+            "mass_residual": 6.217248937900877e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2673861959910937e-11,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2354561818028742e-12,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 27.95468590976545,
+            "mass_residual": 9.103828801926284e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 9.013662455592414,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.417888360170764e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.552713678800501e-15,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 1e-10,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0017638863325847298,
+      "l1_coefficient": 1.6446319993901621,
+      "stage_metrics": [
+        [
+          {
+            "objective": 25.834125223407483,
+            "mass_residual": 1.865174681370263e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 125.27993674244433,
+            "mass_residual": 1.7763568394002505e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.79344586411017,
+            "mass_residual": 3.197442310920451e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.991404505921544,
+            "mass_residual": 7.105427357601002e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 5.103231205672021e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 3.437896668734286e-15
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 1e-10,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.012306391635460621,
+      "l1_coefficient": 16.854055096368903,
+      "stage_metrics": [
+        [
+          {
+            "objective": 27.937231587639914,
+            "mass_residual": 6.661338147750939e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 27.758307344816828,
+            "mass_residual": 6.217248937900877e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2673861959910937e-11,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2354561818028742e-12,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 27.95468590976545,
+            "mass_residual": 9.103828801926284e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 9.013662455592414,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.417888360170764e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.552713678800501e-15,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 1e-08,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0017638863325847298,
+      "l1_coefficient": 1.6446319993901621,
+      "stage_metrics": [
+        [
+          {
+            "objective": 25.834125223407483,
+            "mass_residual": 1.865174681370263e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 125.27993674244433,
+            "mass_residual": 1.7763568394002505e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3500311979441904e-13,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.79344586411017,
+            "mass_residual": 3.197442310920451e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.991404505921544,
+            "mass_residual": 7.105427357601002e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 5.103231205672021e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4921397450962104e-13,
+            "bound_violation": 3.437896668734286e-15
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 1e-08,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.012306391635460621,
+      "l1_coefficient": 16.854055096368903,
+      "stage_metrics": [
+        [
+          {
+            "objective": 27.937231587639914,
+            "mass_residual": 6.661338147750939e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 27.758307344816828,
+            "mass_residual": 6.217248937900877e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2673861959910937e-11,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2354561818028742e-12,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 27.95468590976545,
+            "mass_residual": 9.103828801926284e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 9.013662455592414,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.417888360170764e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.552713678800501e-15,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 1e-06,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0015792686540919698,
+      "l1_coefficient": 1.711735989606965,
+      "stage_metrics": [
+        [
+          {
+            "objective": 25.83412522340745,
+            "mass_residual": 1.3322676295501878e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 125.30135177103341,
+            "mass_residual": 7.815970093361102e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.684341886080802e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 5.684341886080802e-14,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.8145545288068,
+            "mass_residual": 1.4210854715202004e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.991542102550756,
+            "mass_residual": 2.0605739337042905e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.1368683772161603e-13,
+            "bound_violation": 4.919892618304722e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.6342482922482304e-13,
+            "bound_violation": 4.920461824445277e-15
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 1e-06,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.012306012759112618,
+      "l1_coefficient": 16.84276710822097,
+      "stage_metrics": [
+        [
+          {
+            "objective": 27.93724057195495,
+            "mass_residual": 4.440892098500626e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 27.75755907581808,
+            "mass_residual": 1.0658141036401503e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.2665425919731206e-11,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 7.922107414515267e-12,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 27.954685909765438,
+            "mass_residual": 1.2656542480726785e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 9.01366245559239,
+            "mass_residual": 1.021405182655144e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.127986593019159e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.021405182655144e-14,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 0.0001,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 0.0001,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 0.001,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "l1_balance_only",
+      "activity_tolerance": 0.001,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 0.0,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0,
+      "l1_coefficient": 0.0906934561070982,
+      "stage_metrics": [
+        [
+          {
+            "objective": 17.909999777097806,
+            "mass_residual": 0.0,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 124.6766831834722,
+            "mass_residual": 5.684341886080802e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 6.039613253960852e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 6.039613253960852e-14,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.6766831834724,
+            "mass_residual": 1.1368683772161603e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 17.909999777097806,
+            "mass_residual": 1.2789769243681803e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2789769243681803e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3145040611561853e-13,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 0.0,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": 0.0,
+      "l1_coefficient": 17.272686878094134,
+      "stage_metrics": [
+        [
+          {
+            "objective": 23.553663924673817,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.12390818631874,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 25.123908186318737,
+            "mass_residual": 2.220446049250313e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 7.851221308224611,
+            "mass_residual": 1.1102230246251565e-15,
+            "bound_violation": 8.881784197001252e-16
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.1102230246251565e-15,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 1e-10,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 0.0,
+      "l1_coefficient": 0.0906934561070982,
+      "stage_metrics": [
+        [
+          {
+            "objective": 17.909999777097806,
+            "mass_residual": 0.0,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 124.6766831834722,
+            "mass_residual": 5.684341886080802e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 6.039613253960852e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 6.039613253960852e-14,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.6766831834724,
+            "mass_residual": 1.1368683772161603e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 17.909999777097806,
+            "mass_residual": 1.2789769243681803e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2789769243681803e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3145040611561853e-13,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 1e-10,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": 0.0,
+      "l1_coefficient": 17.272686878094134,
+      "stage_metrics": [
+        [
+          {
+            "objective": 23.553663924673817,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.12390818631874,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 25.123908186318737,
+            "mass_residual": 2.220446049250313e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 7.851221308224611,
+            "mass_residual": 1.1102230246251565e-15,
+            "bound_violation": 8.881784197001252e-16
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.1102230246251565e-15,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 1e-08,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": 5.551115123125783e-16,
+      "l1_coefficient": 0.045718283337515306,
+      "stage_metrics": [
+        [
+          {
+            "objective": 17.909999777097806,
+            "mass_residual": 0.0,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 124.67668318347208,
+            "mass_residual": 2.842170943040401e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.197442310920451e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 2.842170943040401e-14,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.67668318347235,
+            "mass_residual": 1.2434497875801753e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 17.909999777097806,
+            "mass_residual": 1.0658141036401503e-12,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2079226507921703e-13,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.2079226507921703e-13,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 1e-08,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": 0.0,
+      "l1_coefficient": 15.702442616449217,
+      "stage_metrics": [
+        [
+          {
+            "objective": 23.553663924673817,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 25.123908186318737,
+            "mass_residual": 1.3322676295501878e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4432899320127035e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.4432899320127035e-15,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 25.123908186318737,
+            "mass_residual": 6.661338147750939e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 7.851221308224607,
+            "mass_residual": 6.661338147750939e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 6.661338147750939e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 6.661338147750939e-16,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 1e-06,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "signed_biomass_coefficient": -4.440892098500626e-16,
+      "l1_coefficient": 36.019196194256786,
+      "stage_metrics": [
+        [
+          {
+            "objective": 23.879999702797075,
+            "mass_residual": 0.0,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 124.77094845464913,
+            "mass_residual": 4.263256414560601e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 4.618527782440651e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 4.618527782440651e-14,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 124.770948454649,
+            "mass_residual": 3.197442310920451e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 23.879999702797065,
+            "mass_residual": 2.9984903449076228e-12,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.907985046680551e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 2.1316282072803006e-14,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 1e-06,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": -0.014517644936424524,
+      "l1_coefficient": 24.076182222975042,
+      "stage_metrics": [
+        [
+          {
+            "objective": 26.191073846614447,
+            "mass_residual": 5.773159728050814e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 24.809868484806703,
+            "mass_residual": 5.773159728050814e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 1.1972645097557688e-12,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 7.993605777301127e-15,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 25.12390818631874,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 8.461493129812167,
+            "mass_residual": 1.887379141862766e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 2.9976021664879227e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 3.008704396734174e-14,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 0.0001,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 0.0001,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "signed_biomass_coefficient": 0.0,
+      "l1_coefficient": 25.019225235542596,
+      "stage_metrics": [
+        [
+          {
+            "objective": 31.40488523289842,
+            "mass_residual": 4.440892098500626e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 28.52610408654941,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 8.881784197001252e-16,
+            "bound_violation": 0.0
+          }
+        ],
+        [
+          {
+            "objective": 29.57293359431267,
+            "mass_residual": 1.7763568394002505e-15,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 10.049563274527564,
+            "mass_residual": 2.1649348980190553e-14,
+            "bound_violation": 2.9976021664879227e-15
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 2.7644553313166398e-14,
+            "bound_violation": 0.0
+          },
+          {
+            "objective": 0.0,
+            "mass_residual": 2.7644553313166398e-14,
+            "bound_violation": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 0.001,
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "reference": "l1_balance_zero_small",
+      "activity_tolerance": 0.001,
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    }
+  ],
+  "notes": "Candidate references and active sets are floating-point assumptions; solver-selected tangent histories are not selector-independent."
+}

@@ -1,0 +1,680 @@
+[
+  {
+    "path": "/home/user/companion_v34/companion_categorical_v34.pdf",
+    "sha256": "d1afafbb87203d9e5a96148e208bbb46116e7870b6ad4e4c0ad42c241fe44474",
+    "bytes": 4938686,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/41781e8110c4aef0c5023ff437bc987ac0073663/companion_v34/companion_categorical_v34.pdf"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/tracking_dynamics_results.json",
+    "sha256": "c5a4caca15741385b6bfc654a466c6f69123699a5ca7a3edfc3e90e67041fff7",
+    "bytes": 24630,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/tracking_dynamics_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/metabolic_loop_results.json",
+    "sha256": "82ef5aee95075881d9cc9ce5ec72da5ed0fc05565b0d0f1cbddb75a2da7bbb40",
+    "bytes": 35529,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/metabolic_loop_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/sweep_toy_convergence_results.json",
+    "sha256": "d72e6f4e078e890d4d2a1c9128985730d01c048081859b8bd35ea3a5ec3645c4",
+    "bytes": 626,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/sweep_toy_convergence_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/metabolic_loop_tight_results.json",
+    "sha256": "7e4c03af5db1bc77a9b05014e9aa07662b8b2c076ce52816c01522a8f4e9d114",
+    "bytes": 7287,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/metabolic_loop_tight_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/continuous_loop_selected_states.npz",
+    "sha256": "855195f0e7769970b16a1280bfccb8cb3c618f6941eae8330a61564fbf109323",
+    "bytes": 142850,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/continuous_loop_selected_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/continuous_loop_results.json",
+    "sha256": "c37ef0e3d05f50077c8f5da20aa6cc62439372ea835dac557d08c86338bc5cd5",
+    "bytes": 5375,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/continuous_loop_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/endpoint_convolution_results.json",
+    "sha256": "4188b1b0692ed3a95e867a5134684aa17d17efa55150492e68e175cd0bab82a3",
+    "bytes": 3342,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/endpoint_convolution_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/sweep_catching_up_results.json",
+    "sha256": "69bc006ef657ced4a43d9eb75af57cab0189a3fc2eca0dde6d4946f4279376ec",
+    "bytes": 2796,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/sweep_catching_up_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/tangent_bridge/reference_sensitivity_states.npz",
+    "sha256": "fb9c24369aa226a79d992a56fc21ddc3f57a48d9f80c1549eaed3929a71d6b8f",
+    "bytes": 10154,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/reference_sensitivity_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v31/tangent_bridge/tangent_states.npz",
+    "sha256": "807533ab81b655f046eb6ceac507ab1d067a1c70c31bb9acec6bbaa1e2325b3b",
+    "bytes": 31475,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/tangent_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v31/tangent_bridge/order_face_and_slack_results.json",
+    "sha256": "b7eb6f33da2047921e550e3551c1fbe4cc323b547eada844a560d68316dc5e54",
+    "bytes": 20603,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/order_face_and_slack_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/tangent_bridge/reference_and_activity_sensitivity_results.json",
+    "sha256": "cd4684c49440b2462f6b7b2ac687ceab4820c03a69de9f552eecc62dd89801c8",
+    "bytes": 42159,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/reference_and_activity_sensitivity_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/tangent_bridge/tangent_experiment.json",
+    "sha256": "cc9e5ae2e8b9d7e69aaff6dae97b30c4e30d5ac0bf633777e772e2d485081953",
+    "bytes": 5964,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/tangent_experiment.json"
+  },
+  {
+    "path": "/home/user/companion_v31/tangent_bridge/global_outer_face_bound_results.json",
+    "sha256": "8f0926c4c29845d5160002acdc816936fe5db5c7b42f81f38376c23c1ee279c0",
+    "bytes": 3496,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/global_outer_face_bound_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/tangent_bridge/first_stage_face_sampling_results.json",
+    "sha256": "939b42ac16f65a41401fa11542266b03865d3e3d50a79e15856e678d5fcafcd5",
+    "bytes": 11038,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/first_stage_face_sampling_results.json"
+  },
+  {
+    "path": "/home/user/companion_v31/metabolic_loop/model_data/m1_wt_reference.npy",
+    "sha256": "23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a",
+    "bytes": 21880,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/model_data/m1_wt_reference.npy"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/tracking_dynamics_results.json",
+    "sha256": "c5a4caca15741385b6bfc654a466c6f69123699a5ca7a3edfc3e90e67041fff7",
+    "bytes": 24630,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/tracking_dynamics_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/metabolic_loop_results.json",
+    "sha256": "82ef5aee95075881d9cc9ce5ec72da5ed0fc05565b0d0f1cbddb75a2da7bbb40",
+    "bytes": 35529,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/metabolic_loop_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/sweep_toy_convergence_results.json",
+    "sha256": "d72e6f4e078e890d4d2a1c9128985730d01c048081859b8bd35ea3a5ec3645c4",
+    "bytes": 626,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/sweep_toy_convergence_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/metabolic_loop_tight_results.json",
+    "sha256": "7e4c03af5db1bc77a9b05014e9aa07662b8b2c076ce52816c01522a8f4e9d114",
+    "bytes": 7287,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/metabolic_loop_tight_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/continuous_loop_selected_states.npz",
+    "sha256": "855195f0e7769970b16a1280bfccb8cb3c618f6941eae8330a61564fbf109323",
+    "bytes": 142850,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/continuous_loop_selected_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/continuous_loop_results.json",
+    "sha256": "c37ef0e3d05f50077c8f5da20aa6cc62439372ea835dac557d08c86338bc5cd5",
+    "bytes": 5375,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/continuous_loop_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/endpoint_convolution_results.json",
+    "sha256": "4188b1b0692ed3a95e867a5134684aa17d17efa55150492e68e175cd0bab82a3",
+    "bytes": 3342,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/endpoint_convolution_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/sweep_catching_up_results.json",
+    "sha256": "69bc006ef657ced4a43d9eb75af57cab0189a3fc2eca0dde6d4946f4279376ec",
+    "bytes": 2796,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/sweep_catching_up_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/audit_review/structural_audit_v32_output.json",
+    "sha256": "5fd54558f7db36f652cea7e0d7b7d94c60fa12970807046889634f9a910cd48c",
+    "bytes": 2788,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/audit_review/structural_audit_v32_output.json"
+  },
+  {
+    "path": "/home/user/companion_v32/evidence/novelty_keio_validation_e12_results.json",
+    "sha256": "cf1c68085e1655d922505892963023b404c742a1c96ede3493178089d8df5e84",
+    "bytes": 2286,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/novelty_keio_validation_e12_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/evidence/novelty_keio_direct_e15_results.json",
+    "sha256": "8a8020509fc5f0a25bc3f7206829db399173a04e9dd38a6d33ef0b6321e8fdcd",
+    "bytes": 5746,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/novelty_keio_direct_e15_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/tangent_bridge/reference_sensitivity_states.npz",
+    "sha256": "fb9c24369aa226a79d992a56fc21ddc3f57a48d9f80c1549eaed3929a71d6b8f",
+    "bytes": 10154,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/reference_sensitivity_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v32/tangent_bridge/tangent_states.npz",
+    "sha256": "807533ab81b655f046eb6ceac507ab1d067a1c70c31bb9acec6bbaa1e2325b3b",
+    "bytes": 31475,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/tangent_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v32/tangent_bridge/order_face_and_slack_results.json",
+    "sha256": "b7eb6f33da2047921e550e3551c1fbe4cc323b547eada844a560d68316dc5e54",
+    "bytes": 20603,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/order_face_and_slack_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/tangent_bridge/reference_and_activity_sensitivity_results.json",
+    "sha256": "cd4684c49440b2462f6b7b2ac687ceab4820c03a69de9f552eecc62dd89801c8",
+    "bytes": 42159,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/reference_and_activity_sensitivity_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/tangent_bridge/tangent_experiment.json",
+    "sha256": "cc9e5ae2e8b9d7e69aaff6dae97b30c4e30d5ac0bf633777e772e2d485081953",
+    "bytes": 5964,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/tangent_experiment.json"
+  },
+  {
+    "path": "/home/user/companion_v32/tangent_bridge/global_outer_face_bound_results.json",
+    "sha256": "8f0926c4c29845d5160002acdc816936fe5db5c7b42f81f38376c23c1ee279c0",
+    "bytes": 3496,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/global_outer_face_bound_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/tangent_bridge/first_stage_face_sampling_results.json",
+    "sha256": "939b42ac16f65a41401fa11542266b03865d3e3d50a79e15856e678d5fcafcd5",
+    "bytes": 11038,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/first_stage_face_sampling_results.json"
+  },
+  {
+    "path": "/home/user/companion_v32/evidence/v16_adjudication/relaxed_projected_states.json",
+    "sha256": "667055249aa8adfa05642fb7607260b95ad6a77e42f84b98a969b46bbfeda5dd",
+    "bytes": 21939,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/relaxed_projected_states.json"
+  },
+  {
+    "path": "/home/user/companion_v32/evidence/v16_adjudication/long_projected_states.json",
+    "sha256": "2f7f5abf4bcb0cd21b4005a5d5cac943023b175fb19328282707e4e176749a86",
+    "bytes": 83428,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/long_projected_states.json"
+  },
+  {
+    "path": "/home/user/companion_v32/evidence/v16_adjudication/projected_refinement_states.json",
+    "sha256": "e427d87d16fb4ad608e6a083fc70456588339a67491088081523f997ea7e2131",
+    "bytes": 14607,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/projected_refinement_states.json"
+  },
+  {
+    "path": "/home/user/companion_v32/evidence/v16_adjudication/active_equilibrium_candidates.json",
+    "sha256": "89559aee5ac8d4c558a1d1a3f5de2ebb2b778390ee91cdad6f3503266722a054",
+    "bytes": 7479,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/active_equilibrium_candidates.json"
+  },
+  {
+    "path": "/home/user/companion_v32/evidence/v16_adjudication/repo_tree.json",
+    "sha256": "0e494ce8a8f0ab0429b5b616f868ab4ad7f0be62ee4f3f6e947030b5549d7754",
+    "bytes": 731984,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/repo_tree.json"
+  },
+  {
+    "path": "/home/user/companion_v32/evidence/v16_adjudication/late_equilibrium_candidates.json",
+    "sha256": "ddc14d07ac0a3e6c95f75de013c35b6d88e70244a7a221fae9482155944928eb",
+    "bytes": 7500,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/late_equilibrium_candidates.json"
+  },
+  {
+    "path": "/home/user/companion_v32/metabolic_loop/model_data/m1_wt_reference.npy",
+    "sha256": "23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a",
+    "bytes": 21880,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/model_data/m1_wt_reference.npy"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/tracking_dynamics_results.json",
+    "sha256": "c5a4caca15741385b6bfc654a466c6f69123699a5ca7a3edfc3e90e67041fff7",
+    "bytes": 24630,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/tracking_dynamics_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/metabolic_loop_results.json",
+    "sha256": "82ef5aee95075881d9cc9ce5ec72da5ed0fc05565b0d0f1cbddb75a2da7bbb40",
+    "bytes": 35529,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/metabolic_loop_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/sweep_toy_convergence_results.json",
+    "sha256": "d72e6f4e078e890d4d2a1c9128985730d01c048081859b8bd35ea3a5ec3645c4",
+    "bytes": 626,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/sweep_toy_convergence_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/metabolic_loop_tight_results.json",
+    "sha256": "7e4c03af5db1bc77a9b05014e9aa07662b8b2c076ce52816c01522a8f4e9d114",
+    "bytes": 7287,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/metabolic_loop_tight_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/continuous_loop_selected_states.npz",
+    "sha256": "855195f0e7769970b16a1280bfccb8cb3c618f6941eae8330a61564fbf109323",
+    "bytes": 142850,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/continuous_loop_selected_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/continuous_loop_results.json",
+    "sha256": "c37ef0e3d05f50077c8f5da20aa6cc62439372ea835dac557d08c86338bc5cd5",
+    "bytes": 5375,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/continuous_loop_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/endpoint_convolution_results.json",
+    "sha256": "4188b1b0692ed3a95e867a5134684aa17d17efa55150492e68e175cd0bab82a3",
+    "bytes": 3342,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/endpoint_convolution_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/sweep_catching_up_results.json",
+    "sha256": "69bc006ef657ced4a43d9eb75af57cab0189a3fc2eca0dde6d4946f4279376ec",
+    "bytes": 2796,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/sweep_catching_up_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/audit_review/structural_audit_v32_output.json",
+    "sha256": "5fd54558f7db36f652cea7e0d7b7d94c60fa12970807046889634f9a910cd48c",
+    "bytes": 2788,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/audit_review/structural_audit_v32_output.json"
+  },
+  {
+    "path": "/home/user/companion_v33/audit_review/structural_audit_v33_output.json",
+    "sha256": "2e8dccf855ee1a716d253cd168c72d184d5dc3be7abddbaea3869bcfefe8cfca",
+    "bytes": 2909,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/audit_review/structural_audit_v33_output.json"
+  },
+  {
+    "path": "/home/user/companion_v33/evidence/novelty_keio_validation_e12_results.json",
+    "sha256": "cf1c68085e1655d922505892963023b404c742a1c96ede3493178089d8df5e84",
+    "bytes": 2286,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/novelty_keio_validation_e12_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/evidence/novelty_keio_direct_e15_results.json",
+    "sha256": "8a8020509fc5f0a25bc3f7206829db399173a04e9dd38a6d33ef0b6321e8fdcd",
+    "bytes": 5746,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/novelty_keio_direct_e15_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/tangent_bridge/reference_sensitivity_states.npz",
+    "sha256": "fb9c24369aa226a79d992a56fc21ddc3f57a48d9f80c1549eaed3929a71d6b8f",
+    "bytes": 10154,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/reference_sensitivity_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v33/tangent_bridge/tangent_states.npz",
+    "sha256": "807533ab81b655f046eb6ceac507ab1d067a1c70c31bb9acec6bbaa1e2325b3b",
+    "bytes": 31475,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/tangent_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v33/tangent_bridge/order_face_and_slack_results.json",
+    "sha256": "b7eb6f33da2047921e550e3551c1fbe4cc323b547eada844a560d68316dc5e54",
+    "bytes": 20603,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/order_face_and_slack_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/tangent_bridge/reference_and_activity_sensitivity_results.json",
+    "sha256": "cd4684c49440b2462f6b7b2ac687ceab4820c03a69de9f552eecc62dd89801c8",
+    "bytes": 42159,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/reference_and_activity_sensitivity_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/tangent_bridge/tangent_experiment.json",
+    "sha256": "cc9e5ae2e8b9d7e69aaff6dae97b30c4e30d5ac0bf633777e772e2d485081953",
+    "bytes": 5964,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/tangent_experiment.json"
+  },
+  {
+    "path": "/home/user/companion_v33/tangent_bridge/global_outer_face_bound_results.json",
+    "sha256": "8f0926c4c29845d5160002acdc816936fe5db5c7b42f81f38376c23c1ee279c0",
+    "bytes": 3496,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/global_outer_face_bound_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/tangent_bridge/first_stage_face_sampling_results.json",
+    "sha256": "939b42ac16f65a41401fa11542266b03865d3e3d50a79e15856e678d5fcafcd5",
+    "bytes": 11038,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/first_stage_face_sampling_results.json"
+  },
+  {
+    "path": "/home/user/companion_v33/evidence/v16_adjudication/relaxed_projected_states.json",
+    "sha256": "667055249aa8adfa05642fb7607260b95ad6a77e42f84b98a969b46bbfeda5dd",
+    "bytes": 21939,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/relaxed_projected_states.json"
+  },
+  {
+    "path": "/home/user/companion_v33/evidence/v16_adjudication/long_projected_states.json",
+    "sha256": "2f7f5abf4bcb0cd21b4005a5d5cac943023b175fb19328282707e4e176749a86",
+    "bytes": 83428,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/long_projected_states.json"
+  },
+  {
+    "path": "/home/user/companion_v33/evidence/v16_adjudication/projected_refinement_states.json",
+    "sha256": "e427d87d16fb4ad608e6a083fc70456588339a67491088081523f997ea7e2131",
+    "bytes": 14607,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/projected_refinement_states.json"
+  },
+  {
+    "path": "/home/user/companion_v33/evidence/v16_adjudication/active_equilibrium_candidates.json",
+    "sha256": "89559aee5ac8d4c558a1d1a3f5de2ebb2b778390ee91cdad6f3503266722a054",
+    "bytes": 7479,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/active_equilibrium_candidates.json"
+  },
+  {
+    "path": "/home/user/companion_v33/evidence/v16_adjudication/repo_tree.json",
+    "sha256": "0e494ce8a8f0ab0429b5b616f868ab4ad7f0be62ee4f3f6e947030b5549d7754",
+    "bytes": 731984,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/repo_tree.json"
+  },
+  {
+    "path": "/home/user/companion_v33/evidence/v16_adjudication/late_equilibrium_candidates.json",
+    "sha256": "ddc14d07ac0a3e6c95f75de013c35b6d88e70244a7a221fae9482155944928eb",
+    "bytes": 7500,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/late_equilibrium_candidates.json"
+  },
+  {
+    "path": "/home/user/companion_v33/metabolic_loop/model_data/m1_wt_reference.npy",
+    "sha256": "23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a",
+    "bytes": 21880,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/model_data/m1_wt_reference.npy"
+  },
+  {
+    "path": "/home/user/companion_v34/lipschitz_constants_per_optic.png",
+    "sha256": "33b0fea2a694598fe85663958ca69370f02cfba3d9ab7bfe8b3d50f960b76517",
+    "bytes": 64559,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/lipschitz_constants_per_optic.png"
+  },
+  {
+    "path": "/home/user/companion_v34/stochastic_area_v17.png",
+    "sha256": "021202929d3e8625e1f51ab5a3bbba23e9341f086844e29d0c44067d00bc10ec",
+    "bytes": 118731,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/stochastic_area_v17.png"
+  },
+  {
+    "path": "/home/user/companion_v34/claim_f_holonomy_plot.png",
+    "sha256": "1492f897f061b3e75de8a42198f2f19600b26cd7e00a650c0a138285a647ac9a",
+    "bytes": 171384,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/claim_f_holonomy_plot.png"
+  },
+  {
+    "path": "/home/user/companion_v34/t_iteration_convergence_plot.png",
+    "sha256": "372f0fe551868cdad17eb7feb2a5757f1e8a88e1909ec1b6f730c7ee1e0bce08",
+    "bytes": 384524,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/t_iteration_convergence_plot.png"
+  },
+  {
+    "path": "/home/user/companion_v34/claims_ae_n4_nonabelian.png",
+    "sha256": "0fb02923d65ce3d90a6c865552fc8b1cb3e227496c7c13b772b20f4a3c87015b",
+    "bytes": 395294,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/claims_ae_n4_nonabelian.png"
+  },
+  {
+    "path": "/home/user/companion_v34/claim_d_heavytail_stress.png",
+    "sha256": "0e2402d4afde05f9a29926b91c10a1fca7b699f8a72e1b3666e7f7aaeacb4cce",
+    "bytes": 214313,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/claim_d_heavytail_stress.png"
+  },
+  {
+    "path": "/home/user/companion_v34/inverse_limit_raf_extended_hasse.png",
+    "sha256": "b16710e31e17daaa218833564669b45044fc1b9f18bc9056ceb7df112805cb8d",
+    "bytes": 111481,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/inverse_limit_raf_extended_hasse.png"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_continuous_path_v26.png",
+    "sha256": "5bf9ee2b50770f3206a1f4263928c25d993d821574a0449bf2361361e2301579",
+    "bytes": 118569,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_continuous_path_v26.png"
+  },
+  {
+    "path": "/home/user/companion_v34/cptc_zeno_contraction.png",
+    "sha256": "69ea7060b6db993fb5e82eecd3ab05e6486f159ace5325dc13b2c6abbb53ffb8",
+    "bytes": 59578,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/cptc_zeno_contraction.png"
+  },
+  {
+    "path": "/home/user/companion_v34/kinetic_fisher_loop_v24.png",
+    "sha256": "a58a44343be34e50c8632f6a15091acf53af72af233e45b54a395ead4476f92e",
+    "bytes": 80090,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/kinetic_fisher_loop_v24.png"
+  },
+  {
+    "path": "/home/user/companion_v34/inverse_limit_raf_hasse.png",
+    "sha256": "01f77f00ab17bab637075a892bf6fbcf08adb7fa5139665a4ebe7cf2499e6c0d",
+    "bytes": 94391,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/inverse_limit_raf_hasse.png"
+  },
+  {
+    "path": "/home/user/companion_v34/claim_g_zeno_plot_v16.png",
+    "sha256": "d2e03a6592b9997b2d425ee295bff11366101e317467a779d28ea3e1b8989331",
+    "bytes": 122199,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/claim_g_zeno_plot_v16.png"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_closed_loop_v25.png",
+    "sha256": "0ece672e3b51dce8dec770f3ffe62796dcdaa503b6e236a019e4115d2d7ac99f",
+    "bytes": 136657,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_closed_loop_v25.png"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/tracking_dynamics_results.json",
+    "sha256": "c5a4caca15741385b6bfc654a466c6f69123699a5ca7a3edfc3e90e67041fff7",
+    "bytes": 24630,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/tracking_dynamics_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/metabolic_loop_results.json",
+    "sha256": "82ef5aee95075881d9cc9ce5ec72da5ed0fc05565b0d0f1cbddb75a2da7bbb40",
+    "bytes": 35529,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/metabolic_loop_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/sweep_toy_convergence_results.json",
+    "sha256": "d72e6f4e078e890d4d2a1c9128985730d01c048081859b8bd35ea3a5ec3645c4",
+    "bytes": 626,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/sweep_toy_convergence_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/metabolic_loop_tight_results.json",
+    "sha256": "7e4c03af5db1bc77a9b05014e9aa07662b8b2c076ce52816c01522a8f4e9d114",
+    "bytes": 7287,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/metabolic_loop_tight_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/continuous_loop_selected_states.npz",
+    "sha256": "855195f0e7769970b16a1280bfccb8cb3c618f6941eae8330a61564fbf109323",
+    "bytes": 142850,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/continuous_loop_selected_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/continuous_loop_results.json",
+    "sha256": "c37ef0e3d05f50077c8f5da20aa6cc62439372ea835dac557d08c86338bc5cd5",
+    "bytes": 5375,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/continuous_loop_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/endpoint_convolution_results.json",
+    "sha256": "4188b1b0692ed3a95e867a5134684aa17d17efa55150492e68e175cd0bab82a3",
+    "bytes": 3342,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/endpoint_convolution_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/sweep_catching_up_results.json",
+    "sha256": "69bc006ef657ced4a43d9eb75af57cab0189a3fc2eca0dde6d4946f4279376ec",
+    "bytes": 2796,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/sweep_catching_up_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/audit_review/structural_audit_v32_output.json",
+    "sha256": "5fd54558f7db36f652cea7e0d7b7d94c60fa12970807046889634f9a910cd48c",
+    "bytes": 2788,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/audit_review/structural_audit_v32_output.json"
+  },
+  {
+    "path": "/home/user/companion_v34/audit_review/structural_audit_v33_output.json",
+    "sha256": "2e8dccf855ee1a716d253cd168c72d184d5dc3be7abddbaea3869bcfefe8cfca",
+    "bytes": 2909,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/audit_review/structural_audit_v33_output.json"
+  },
+  {
+    "path": "/home/user/companion_v34/audit_review/structural_audit_v34_output.json",
+    "sha256": "8eabac87ca17204f22a444f4b5ba0aaf2348adecf006c987e91335141e9e78ac",
+    "bytes": 3027,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/audit_review/structural_audit_v34_output.json"
+  },
+  {
+    "path": "/home/user/companion_v34/revised_figures/claims_ae_n4_nonabelian.png",
+    "sha256": "5a3e324cb7594711f11c3f4330c8f735aca39cf646f9e8c3bbe832009c1241b3",
+    "bytes": 407782,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/revised_figures/claims_ae_n4_nonabelian.png"
+  },
+  {
+    "path": "/home/user/companion_v34/revised_figures/claim_d_heavytail_stress.png",
+    "sha256": "cc7c9e72309083bcf5ff78bc299a20a0331507189499a97e32adc20fb3e20c62",
+    "bytes": 238834,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/revised_figures/claim_d_heavytail_stress.png"
+  },
+  {
+    "path": "/home/user/companion_v34/evidence/novelty_keio_validation_e12_results.json",
+    "sha256": "cf1c68085e1655d922505892963023b404c742a1c96ede3493178089d8df5e84",
+    "bytes": 2286,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/novelty_keio_validation_e12_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/evidence/novelty_keio_direct_e15_results.json",
+    "sha256": "8a8020509fc5f0a25bc3f7206829db399173a04e9dd38a6d33ef0b6321e8fdcd",
+    "bytes": 5746,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/novelty_keio_direct_e15_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/tangent_bridge/reference_sensitivity_states.npz",
+    "sha256": "fb9c24369aa226a79d992a56fc21ddc3f57a48d9f80c1549eaed3929a71d6b8f",
+    "bytes": 10154,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/reference_sensitivity_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v34/tangent_bridge/tangent_states.npz",
+    "sha256": "807533ab81b655f046eb6ceac507ab1d067a1c70c31bb9acec6bbaa1e2325b3b",
+    "bytes": 31475,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/tangent_states.npz"
+  },
+  {
+    "path": "/home/user/companion_v34/tangent_bridge/order_face_and_slack_results.json",
+    "sha256": "b7eb6f33da2047921e550e3551c1fbe4cc323b547eada844a560d68316dc5e54",
+    "bytes": 20603,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/order_face_and_slack_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/tangent_bridge/reference_and_activity_sensitivity_results.json",
+    "sha256": "cd4684c49440b2462f6b7b2ac687ceab4820c03a69de9f552eecc62dd89801c8",
+    "bytes": 42159,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/reference_and_activity_sensitivity_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/tangent_bridge/tangent_experiment.json",
+    "sha256": "cc9e5ae2e8b9d7e69aaff6dae97b30c4e30d5ac0bf633777e772e2d485081953",
+    "bytes": 5964,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/tangent_experiment.json"
+  },
+  {
+    "path": "/home/user/companion_v34/tangent_bridge/global_outer_face_bound_results.json",
+    "sha256": "8f0926c4c29845d5160002acdc816936fe5db5c7b42f81f38376c23c1ee279c0",
+    "bytes": 3496,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/global_outer_face_bound_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/tangent_bridge/first_stage_face_sampling_results.json",
+    "sha256": "939b42ac16f65a41401fa11542266b03865d3e3d50a79e15856e678d5fcafcd5",
+    "bytes": 11038,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/tangent_bridge/first_stage_face_sampling_results.json"
+  },
+  {
+    "path": "/home/user/companion_v34/exact_reference/wt_rational_reconstruction.json",
+    "sha256": "6f5159bca8bd125fcdb9377b1f6252911c0f4355722ec2040983e34874f0ed39",
+    "bytes": 32299,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/exact_reference/wt_rational_reconstruction.json"
+  },
+  {
+    "path": "/home/user/companion_v34/exact_reference/HEADROOM_V34_CLEANUP.json",
+    "sha256": "0472c9a494dc5049e1136fac3432072fe6149e82da5483ef0053cace11cddc77",
+    "bytes": 824,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/exact_reference/HEADROOM_V34_CLEANUP.json"
+  },
+  {
+    "path": "/home/user/companion_v34/exact_reference/joint_control_witnesses.json",
+    "sha256": "8bd4815339e2e8cbfe7ed767c8ed227ffed11955c82f48fe7f851bd97ff4e4ed",
+    "bytes": 170852,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/exact_reference/joint_control_witnesses.json"
+  },
+  {
+    "path": "/home/user/companion_v34/evidence/v16_adjudication/relaxed_projected_states.json",
+    "sha256": "667055249aa8adfa05642fb7607260b95ad6a77e42f84b98a969b46bbfeda5dd",
+    "bytes": 21939,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/relaxed_projected_states.json"
+  },
+  {
+    "path": "/home/user/companion_v34/evidence/v16_adjudication/long_projected_states.json",
+    "sha256": "2f7f5abf4bcb0cd21b4005a5d5cac943023b175fb19328282707e4e176749a86",
+    "bytes": 83428,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/long_projected_states.json"
+  },
+  {
+    "path": "/home/user/companion_v34/evidence/v16_adjudication/projected_refinement_states.json",
+    "sha256": "e427d87d16fb4ad608e6a083fc70456588339a67491088081523f997ea7e2131",
+    "bytes": 14607,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/projected_refinement_states.json"
+  },
+  {
+    "path": "/home/user/companion_v34/evidence/v16_adjudication/active_equilibrium_candidates.json",
+    "sha256": "89559aee5ac8d4c558a1d1a3f5de2ebb2b778390ee91cdad6f3503266722a054",
+    "bytes": 7479,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/active_equilibrium_candidates.json"
+  },
+  {
+    "path": "/home/user/companion_v34/evidence/v16_adjudication/repo_tree.json",
+    "sha256": "0e494ce8a8f0ab0429b5b616f868ab4ad7f0be62ee4f3f6e947030b5549d7754",
+    "bytes": 731984,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/repo_tree.json"
+  },
+  {
+    "path": "/home/user/companion_v34/evidence/v16_adjudication/late_equilibrium_candidates.json",
+    "sha256": "ddc14d07ac0a3e6c95f75de013c35b6d88e70244a7a221fae9482155944928eb",
+    "bytes": 7500,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/evidence/v16_adjudication/late_equilibrium_candidates.json"
+  },
+  {
+    "path": "/home/user/companion_v34/metabolic_loop/model_data/m1_wt_reference.npy",
+    "sha256": "23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a",
+    "bytes": 21880,
+    "verified_backup": "https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/f20046d747b8d4535083da8346eb9d23af2532d2/companion_v36/metabolic_loop/model_data/m1_wt_reference.npy"
+  }
+]

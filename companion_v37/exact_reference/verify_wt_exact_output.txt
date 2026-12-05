@@ -1,0 +1,4 @@
+PASS: exact rational stoichiometric balance for 1919 metabolites and all 2719 original model bounds.
+Exact comparison against archived IEEE-754 input: L1 < 4e-12, Linf < 4e-13; approximate 3.801505282883652e-12 3.6473974654907834e-13
+Biomass 0.8769972134269649 exceeds half archived reference biomass 0.438498606713485 exactly.
+Model decimal tokens interpreted as exact rationals; no optimality, original exact state identity, or biological validation certified.
