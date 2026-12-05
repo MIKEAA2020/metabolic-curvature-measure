@@ -9,7 +9,7 @@ Command (from /home/user/audit_package)
 Numerical safeguards
   - GLPK automatic matrix scaling was enabled and simplex presolve disabled; bound and reduced-cost tolerances were set to 1e-9.
   - A first exploratory GLPK configuration (presolve on, no explicit scaling) returned auxiliary MOMA variables below their zero lower bounds and objective/flux-L1 inconsistencies. That run was rejected and is not the result analyzed below. The corrected configuration's all-row record has maximum GLPK stoichiometric residual `7.34e-10`, maximum flux-bound violation `1.57e-9`, maximum linking-row reconstructed residual `1.43e-9`, maximum positive-part cone violation `6.60e-9`, and maximum GLPK objective versus reconstructed flux L1 discrepancy `1.04e-7`.
-  - The HiGHS and GLPK MOMA primary objective values differ by at most `8.49e-6` over the 960 stage solutions (4 exceed `1e-6`; 40 exceed `1e-9`). The agreement is numerical, not exact.
+  - The HiGHS and GLPK MOMA primary objective values differ by at most `8.49e-6` across the 960 per-row stage records (4 exceed `1e-6`; 40 exceed `1e-9`; single-KO solutions are cached by gene). The agreement is numerical, not exact.
 
 All-row comparison with deposited CSV
   Metric            Backend   Median abs err   95th pct abs err   Max abs err   Rows >1e-6   Rows >1
