@@ -1,0 +1,23 @@
+direction 0 targets ['NADH16pp', 'FACOAL160t2pp']
+coord NADH16pp direction 1 numerical 37.71775463849846 cert 37.71775463855328 excess 5.481837206389173e-11
+coord NADH16pp direction -1 numerical -37.715801164726585 cert -37.715801164636474 excess 9.01110297490959e-11
+coord FACOAL160t2pp direction 1 numerical 0.00035211033163660006 cert 0.0003521103608291546 excess 2.9192554515215796e-11
+coord FACOAL160t2pp direction -1 numerical -0.0 cert 0.0 excess 0.0
+direction 1 targets ['GMPS', 'EX_xtsn_e', 'MLDCP2App', 'MDDCP5pp', 'NTD10', 'EX_h_e', 'Htex', 'DASYN161']
+coord GMPS direction 1 numerical 0.21307322732201014 cert 0.21307322737449177 excess 5.248163015281193e-11
+coord GMPS direction -1 numerical -0.21277320885322 cert -0.21277320884974263 excess 3.477385046579684e-12
+coord EX_xtsn_e direction 1 numerical 0.0005375920060097794 cert 0.0005375920089400482 excess 2.9302687663476656e-12
+coord EX_xtsn_e direction -1 numerical -0.00023762425265139164 cert -0.00023762421320572895 excess 3.944566269215195e-11
+coord MLDCP2App direction 1 numerical 6.992313100778573e-05 cert 6.992313267704816e-05 excess 1.6692624252257968e-12
+coord MLDCP2App direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord MDDCP5pp direction 1 numerical 6.99231313674737e-05 cert 6.992313306456496e-05 excess 1.6970912522507042e-12
+coord MDDCP5pp direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord NTD10 direction 1 numerical 0.0005375920060691763 cert 0.0005375920082232267 excess 2.1540503755690388e-12
+coord NTD10 direction -1 numerical -0.0002376242591049238 cert -0.0002376241698468791 excess 8.925804469454499e-11
+coord EX_h_e direction 1 numerical 8.062916825599151 cert 8.062916825690914 excess 9.176304160973814e-11
+coord EX_h_e direction -1 numerical -8.062657601015644 cert -8.062657601011006 excess 4.638067707674054e-12
+coord Htex direction 1 numerical -8.062657601015644 cert -8.062657601011006 excess 4.638067707674054e-12
+coord Htex direction -1 numerical 8.062916825628177 cert 8.0629168256629 excess 3.4722447139756696e-11
+coord DASYN161 direction 1 numerical 0.06596835984637554 cert 0.06596835984729386 excess 9.183209748186982e-13
+coord DASYN161 direction -1 numerical -0.06576908667488779 cert -0.06576908667466687 excess 2.2092050411259834e-13
+DONE candidate exact bounds; independent verification required
