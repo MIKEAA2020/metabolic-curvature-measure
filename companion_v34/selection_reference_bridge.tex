@@ -1,0 +1,101 @@
+\section{Reference sensitivity and selector-independent outer bounds}
+\label{sec:selection-reference-v29}
+The numerical comparison in Remark~\ref{rem:face-selection-v28} leaves
+open both the active reference state and selection over the entire
+first-stage optimal face. The following estimate bounds \emph{all}
+second-stage selections without asserting a single canonical optimizer.
+
+\begin{proposition}[A convex outer relaxation of two-stage selection]
+\label{prop:selection-outer-v29}
+Let $C_1,C_2$ be nonempty closed sets in finite-dimensional normed
+space, let $a_0\in C_1$, and define
+\[
+ x\in\operatorname*{argmin}_{a\in C_1}\|a\|,\qquad
+ y\in\operatorname*{argmin}_{b\in C_2}\|b-x\|.
+\]
+Then every such $y$ belongs to
+\[
+ Q=\bigl\{b\in C_2:\ \|b-a_0\|\le d(a_0,C_2)+4\|a_0\|\bigr\}.
+\]
+More generally, if a certified $D$ satisfies $\|x-a_0\|\le D$ for
+all first-stage minimizers, replace $4\|a_0\|$ by $2D$. When $C_2$
+is polyhedral, the norm is L1, and $f$ is affine, the minimum and
+maximum of $f$ on $Q$ are linear programs that bound every achievable
+second-stage readout. For two protocols, subtracting the opposite
+outer endpoints gives an outer interval for their readout difference.
+A difference interval excluding zero proves the sign, provided the
+sets and LP bounds are exact or rigorously certified. An interval
+containing zero is inconclusive: its endpoints need not be attainable
+by sequential optimizers.
+\end{proposition}
+\begin{proof}
+Since $a_0$ is feasible, $\|x\|\le\|a_0\|$, hence
+$\|x-a_0\|\le2\|a_0\|$. The distance-to-set function is
+1-Lipschitz, so
+$d(x,C_2)\le d(a_0,C_2)+\|x-a_0\|$. As $y$ is a nearest point,
+\[
+ \|y-a_0\|\le\|y-x\|+\|x-a_0\|
+ =d(x,C_2)+\|x-a_0\|
+ \le d(a_0,C_2)+2\|x-a_0\|.
+\]
+This gives both bounds. For polyhedral $C_2$ and L1 norm, introduce
+positive and negative deviation variables to represent the norm bound;
+minimizing or maximizing an affine readout is then an LP. Applying
+the inequalities independently to the two orientations gives the
+stated outer difference interval. The relaxation includes states not
+necessarily produced by sequential optimization, so the converse is
+not valid.
+\end{proof}
+The bound applies to the second-stage readout. If later release sets
+contain the selected state and the objective is distance from that
+state, those release updates are identities in exact arithmetic. This
+additional nesting must be checked for each protocol; it is not a
+consequence of the outer relaxation alone.
+
+\begin{remark}[Global outer bounds in the tolerance-classified tangent model]
+\label{rem:global-outer-v29}
+For the selected tangent anchors from
+Remark~\ref{rem:face-selection-v28}, numerical LPs for the outer
+relaxation give forward-minus-reverse biomass coefficient intervals
+approximately $[-1.270,4.466]$ for sdhD--nuoG and
+$[-1.018,1.018]$ for zwf--gnd. Both include zero by a wide margin.
+These intervals are much broader than the seven-probe conditional
+ranges; they do not establish that either sign is actually attained.
+They show that this inexpensive global relaxation does \emph{not}
+certify a sign. The finite-precision model, $10^{-8}$ active-set
+classification and numerical optima also preclude treating the
+reported endpoints as exact certificates. Sharper certified bounds on
+the first-stage L1 radius $D$, or a verified global bilevel method,
+would be needed for an informative selection-independent conclusion.
+\end{remark}
+
+\begin{remark}[Sensitivity to the reference and activity rule]
+\label{rem:reference-activity-v29}
+The archived WT is retained unchanged. An L1 projection onto the
+original steady-state constraints returned an L1 difference of only
+$2.88\times10^{-14}$ and the same mass residual
+$3.84\times10^{-13}$; at the numerical tolerances used this does not
+establish exact equality or a new exact feasible reference. A separate
+illustrative perturbation minimized L1 change while forcing GCALDD,
+MALS and PPPGO3 to zero. It changed the reference by $0.00254$ in L1,
+changed biomass by $-7.33\times10^{-6}$, and had mass residual
+$1.83\times10^{-10}$. It is a sensitivity scenario, not a corrected
+historical or biologically preferred WT.
+
+Using the archived reference, selected tangent biomass coefficients
+were unchanged at activity tolerances $0$, $10^{-10}$ and $10^{-8}$;
+at $10^{-6}$ they were approximately $+0.00158$ and $-0.01231$ for
+the two pairs. At $10^{-4}$ and $10^{-3}$ the numerical tangent LPs
+were infeasible for these pairs under that classification. With the
+zero-forced scenario, the selected tangent biomass differences were
+numerically zero for both pairs at tolerances $0$, $10^{-10}$ and
+$10^{-8}$, although their selected L1 vector differences were nonzero.
+At $10^{-6}$ the second pair gave approximately $-0.01452$; other
+classifications include infeasible cases. These are separately selected
+numerical LP solutions: they do not establish global bounds, exact
+feasibility, or a unique mechanism for the changed coefficients.
+They demonstrate that the previous selected tangent signs cannot be
+asserted to be robust to the examined reference and activity choices.
+Treating a small positive slack as active changes the mathematical
+problem; it is not an exact active-set certificate.
+\end{remark}

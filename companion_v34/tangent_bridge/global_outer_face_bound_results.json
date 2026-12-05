@@ -1,0 +1,113 @@
+{
+  "notes": "Floating point, tolerant active classification; exact set-inclusion proof requires exact input and solved optima. Bounds are intentionally conservative.",
+  "results": [
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "reverse": false,
+      "first_reference_l1": 25.834125223407497,
+      "first_reference_difference_upper": 51.668250446814994,
+      "face_allowance": 103.33650090362998,
+      "joint_opt_at_anchor": 125.27993674244433,
+      "outer_biomass_min": -1.34391477035365,
+      "outer_biomass_max": -0.15961418574154138,
+      "lower_residual": {
+        "biomass": -1.34391477035365,
+        "objective": 228.61643764607456,
+        "mass": 1.9895196601282805e-13,
+        "lower_violation": 0.0,
+        "upper_violation": 0.0
+      },
+      "upper_residual": {
+        "biomass": -0.15961418574154138,
+        "objective": 228.6164376460743,
+        "mass": 1.936228954946273e-13,
+        "lower_violation": 0.0,
+        "upper_violation": 0.0
+      }
+    },
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "reverse": true,
+      "first_reference_l1": 124.79344586411011,
+      "first_reference_difference_upper": 249.58689172822022,
+      "face_allowance": 499.17378346644045,
+      "joint_opt_at_anchor": 25.991404505921544,
+      "outer_biomass_min": -4.626052878628638,
+      "outer_biomass_max": -0.0740417623025684,
+      "lower_residual": {
+        "biomass": -4.626052878628638,
+        "objective": 525.1651879723627,
+        "mass": 3.410605131648481e-13,
+        "lower_violation": 0.0,
+        "upper_violation": 0.0
+      },
+      "upper_residual": {
+        "biomass": -0.0740417623025684,
+        "objective": 525.1651879723602,
+        "mass": 2.602362769721367e-13,
+        "lower_violation": 0.0,
+        "upper_violation": 0.0
+      }
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "reverse": false,
+      "first_reference_l1": 27.937231587639964,
+      "first_reference_difference_upper": 55.87446317527993,
+      "face_allowance": 111.74892636055985,
+      "joint_opt_at_anchor": 27.758307344816828,
+      "outer_biomass_min": -1.0027282056360376,
+      "outer_biomass_max": 0.015640657940917825,
+      "lower_residual": {
+        "biomass": -1.0027282056360376,
+        "objective": 139.50723370537722,
+        "mass": 5.684341886080802e-14,
+        "lower_violation": 0.0,
+        "upper_violation": 0.0
+      },
+      "upper_residual": {
+        "biomass": 0.015640657940917825,
+        "objective": 139.50723370537673,
+        "mass": 8.060219158778636e-14,
+        "lower_violation": 0.0,
+        "upper_violation": 0.0
+      }
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "reverse": true,
+      "first_reference_l1": 27.95468590976555,
+      "first_reference_difference_upper": 55.9093718195311,
+      "face_allowance": 111.8187436490622,
+      "joint_opt_at_anchor": 9.013662455592414,
+      "outer_biomass_min": -1.0021859364711736,
+      "outer_biomass_max": 0.015614619416035723,
+      "lower_residual": {
+        "biomass": -1.0021859364711736,
+        "objective": 120.83240610465442,
+        "mass": 9.947598300641403e-14,
+        "lower_violation": 0.0,
+        "upper_violation": 0.0
+      },
+      "upper_residual": {
+        "biomass": 0.015614619416035723,
+        "objective": 120.83240610465441,
+        "mass": 1.8340884366807586e-13,
+        "lower_violation": 0.0,
+        "upper_violation": 0.0
+      }
+    }
+  ]
+}
