@@ -22,7 +22,7 @@
     "stored_ax8c_atom_t": [
       0.03582855224609372
     ],
-    "exact_match": false
+    "match_after_rounding_12dp": false
   },
   "among_value_invisible": {
     "L1_flux_jump_gt_1e-3": 7,
@@ -147,15 +147,15 @@
     "numpy": "2.3.5",
     "scipy": "1.17.1",
     "cobra": "0.30.0",
-    "highs": "1.16.0",
-    "seconds": 105.27174758911133
+    "seconds": 105.27174758911133,
+    "scipy_linprog_highs": "1.12.0"
   },
   "reproduction_gate": {
     "recomputed_eventwise_L1_max_abs_difference": 15784.34081804548,
     "recomputed_eventwise_cT_max_abs_difference": 0.006438659511191391,
     "recomputed_eventwise_delta_phi_max_abs_difference": 0.006438659511191391,
-    "atom_event_coordinate_match": false,
-    "passed": false
+    "passed": false,
+    "atom_event_coordinate_match_within_event_rounding": false
   },
   "rows": [
     {
@@ -558,5 +558,16 @@
     "m4c_v1_artifact_refresh_commit": "c6c05d1d63cf (2026-09-01T21:53:12Z)",
     "current_requirements_file_commit": "2677800c1cde (2026-12-01T22:20:18Z)",
     "interpretation": "The current solver requirements artifact postdates the archived M4c/V1/AX-8c outputs and cannot establish their generation environment."
+  },
+  "version_sensitivity_summary": {
+    "current_stack": "SciPy 1.17.1, scipy-bundled HiGHS 1.12.0, NumPy 2.3.5, COBRApy 0.30.0",
+    "candidate_stack": "SciPy 1.16.2, scipy-bundled HiGHS 1.8.0, NumPy 2.3.5, COBRApy 0.30.0; Python 3.13.18 held fixed",
+    "m4c_max_abs_L2_error_current": 1884.584302240401,
+    "m4c_max_abs_L2_error_candidate": 2.3643446735660376,
+    "candidate_m4c_rows_with_abs_error_lt_1e-4": 10,
+    "candidate_m4c_rows_total": 12,
+    "ax8c_max_abs_L1_error_candidate": 4094.3707591368893,
+    "ax8c_max_abs_delta_phi_error_candidate": 2.1314008336048573e-07,
+    "interpretation": "Strongly implicates SciPy-bundled HiGHS version in numerical sensitivity; historical version not recovered. NumPy 2.3.2 vs 2.3.5 and COBRApy 0.30.0 vs 0.32.1 did not change M4c candidate output."
   }
 }

@@ -1,7 +1,7 @@
-# Diagnostic replay environment observed 2026-12-01; not established as the historical generation environment.
+# Diagnostic current environment observed 2026-12-01; not established as historical.
 # Python interpreter: 3.13.18
+# scipy.optimize.linprog bundles HiGHS: this environment reports 1.12.0.
 numpy==2.3.5
 pandas==2.2.3
 scipy==1.17.1
 cobra==0.30.0
-highspy==1.16.0

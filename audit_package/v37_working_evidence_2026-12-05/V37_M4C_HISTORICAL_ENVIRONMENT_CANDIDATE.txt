@@ -1,0 +1,11 @@
+# Environment-sensitivity test candidate; NOT a recovered historical environment
+
+Tested under Python 3.13.18, NumPy 2.3.5, pandas 2.2.3, SciPy 1.16.2, COBRApy 0.30.0. SciPy's `linprog(method="highs")` reports bundled HiGHS 1.8.0. This exact stack reproduced 10/12 saved M4c segment-LS flux-jump L2 values within 1e-4 and reduced the maximum absolute discrepancy from 1884.5843 under SciPy 1.17.1 / bundled HiGHS 1.12.0 to 2.3643.
+
+Additional controlled M4c tests found identical jump outputs with NumPy 2.3.2 instead of 2.3.5 and COBRApy 0.32.1 instead of 0.30.0, when SciPy 1.16.2 remained fixed. Thus the SciPy-bundled HiGHS version is a strong candidate driver of the numerical mismatch. It is not proved that this candidate was used for the archived September 2026 outputs; two M4c rows and several AX-8c local-probe flux values remain discrepant.
+
+Reproduce the M4c candidate run from the working-evidence directory with:
+
+`V37_M4C_REPLAY_SUFFIX=scipy1162_np235_cobra0300 python audit_v37_m4c_segment_ls_replay.py`
+
+The AX-8c candidate run uses the same environment with `V37_M4C_LEDGER_SUFFIX=scipy1162_np235_cobra0300` and sets `V37_M4C_REPLAY_JSON` / `V37_M4C_REPLAY_CSV` to the candidate M4c replay artifacts. Exact source inputs are listed in `V37_M4C_INPUT_SHA256.txt`.
