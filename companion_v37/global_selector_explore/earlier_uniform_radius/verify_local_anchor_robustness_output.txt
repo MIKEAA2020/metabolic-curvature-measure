@@ -1,0 +1,8 @@
+('b0722', 'b2283') 1/8 robust difference upper -0.008877084910895562 K5 error upper 0.0005331046123259239
+('b0722', 'b2283') 1/16 robust difference upper -0.003923435482472655 K5 error upper 0.00026776409460813944
+('b0722', 'b2283') 1/32 robust difference upper -0.0021161224600052186 K5 error upper 0.000135056190261572
+('b1852', 'b2029') 1/8 robust difference upper -0.0005048376173014999 K5 error upper 7.167674797849877e-05
+('b1852', 'b2029') 1/16 robust difference upper -0.0003124411473657249 K5 error upper 3.7204039160886324e-05
+('b1852', 'b2029') 1/32 robust difference upper -8.062900523363035e-05 K5 error upper 1.9967534663166466e-05
+PASS: all feasible first-stage anchors within L1 radius 0.001; all 1e-5-near-optimal joint selections; strict sign and K>=5 tracking transfer.
+K>=95 also ensures all-times margin >0; bounds apply only inside local anchor balls, not all first-stage selections.
