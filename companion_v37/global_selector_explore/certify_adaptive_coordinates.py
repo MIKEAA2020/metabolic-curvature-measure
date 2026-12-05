@@ -3,7 +3,7 @@ Output requires independent verify_branch_coordinates.py validation.
 """
 from pathlib import Path
 from fractions import Fraction as F
-import json,gzip,time
+import json,gzip,lzma,time
 import numpy as np,highspy as hs
 from scipy.sparse import csr_matrix,vstack,hstack,eye
 P=Path(__file__).resolve().parent;ROOT=P.parent;ns={'__file__':str(ROOT/'optimality_certificates/build_dual_gaps.py')};src=(ROOT/'optimality_certificates/build_dual_gaps.py').read_text().split('\nresults=[];keys=')[0];exec(compile(src,'model_setup','exec'),ns)
@@ -23,4 +23,4 @@ for rev in (0,1):
   for direction in (1,-1):
    h.changeColCost(j,-direction);h.run();assert h.getModelStatus()==hs.HighsModelStatus.kOptimal;sol=h.getSolution();row=np.asarray(sol.row_dual);pi=row[:M];mu=row[M:M+2*R];rho=F(str(round(float(max(0,-row[-1])),12)));hr=-mu[:R]+mu[R:];hh=[max(-rho,min(rho,F(str(round(float(v),12))))) for v in hr];lam=[F(str(round(float(v),12))) for v in pi];p=[(F(direction) if i==j else F(0))-hh[i]+sum((lam[k]*c for k,c in cols[i]),F(0)) for i in range(R)];cert=rho*U+sum((max(p[i]*L[i],p[i]*H[i])+hh[i]*x0[i] for i in range(R)),F(0));solver=-float(h.getObjectiveValue());print('coord',ids[j],'direction',direction,'numerical',solver,'cert',float(cert),'excess',float(cert)-solver,flush=True)
    out.append({'key':key,'coordinate':ids[j],'direction':direction,'upper':str(cert),'numerical_upper':solver,'rho':str(rho),'dual_h':{ids[i]:str(v) for i,v in enumerate(hh) if v},'dual_lambda':{met[i]:str(v) for i,v in enumerate(lam) if v}});h.changeColCost(j,0.)
-(P/'adaptive_coordinate_duals.json.gz').write_bytes(gzip.compress((json.dumps(out)+'\n').encode(),9,mtime=0));print('DONE candidate exact bounds; independent verification required')
+(P/'adaptive_coordinate_duals.json.xz').write_bytes(lzma.compress((json.dumps(out)+'\n').encode(),preset=6));print('DONE candidate exact bounds; independent verification required')

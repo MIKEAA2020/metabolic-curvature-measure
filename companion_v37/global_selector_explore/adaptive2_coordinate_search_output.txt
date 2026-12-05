@@ -1,0 +1,31 @@
+direction 0 targets ['NTPP4', 'MLDCP1App', 'MLTGY2pp', 'AGM3PApp', 'EX_alaala_e', 'EX_LalaDgluMdap_e', 'FEROpp', 'EX_fad_e', 'FADt']
+coord NTPP4 direction 1 numerical 0.0004420900974562869 cert 0.00044209135742073725 excess 1.2599644503728455e-09
+coord NTPP4 direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord MLDCP1App direction 1 numerical 6.235452238104857e-05 cert 6.23547845093247e-05 excess 2.621282761298494e-10
+coord MLDCP1App direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord MLTGY2pp direction 1 numerical 6.242136617918426e-05 cert 6.242164589782453e-05 excess 2.797186402723464e-10
+coord MLTGY2pp direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord AGM3PApp direction 1 numerical 6.598406829664376e-05 cert 6.598441763015839e-05 excess 3.493335146300498e-10
+coord AGM3PApp direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord EX_alaala_e direction 1 numerical 6.598406796908781e-05 cert 6.598445811540502e-05 excess 3.9014631721687523e-10
+coord EX_alaala_e direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord EX_LalaDgluMdap_e direction 1 numerical 6.598406784507426e-05 cert 6.598448615998034e-05 excess 4.183149060840328e-10
+coord EX_LalaDgluMdap_e direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord FEROpp direction 1 numerical 1.9000851965054414e-05 cert 1.9001578953104245e-05 excess 7.269880498308556e-10
+coord FEROpp direction -1 numerical -1.593530418157003e-05 cert -1.593461839459626e-05 excess 6.857869737716829e-10
+coord EX_fad_e direction 1 numerical 4.591555934745583e-06 cert 4.591871447126685e-06 excess 3.155123811023221e-10
+coord EX_fad_e direction -1 numerical -8.072028265884513e-07 cert -8.057365164927202e-07 excess 1.4663100957311154e-09
+coord FADt direction 1 numerical 4.591556045552129e-06 cert 4.59187142140772e-06 excess 3.1537585559072984e-10
+coord FADt direction -1 numerical -8.072028030670431e-07 cert -8.056221734422614e-07 excess 1.5806296247816103e-09
+direction 1 targets ['CDAPPA160', 'PHEMEtiex', 'EX_pheme_e', 'PHEMEabcpp', 'EX_4abzglu_e']
+coord CDAPPA160 direction 1 numerical 0.00016977667580143213 cert 0.0001697769984034827 excess 3.2260205056898646e-10
+coord CDAPPA160 direction -1 numerical -0.0 cert 0.0 excess 0.0
+coord PHEMEtiex direction 1 numerical 1.4659385952285847e-06 cert 1.4662250746456292e-06 excess 2.8647941704450386e-10
+coord PHEMEtiex direction -1 numerical -6.380087763809752e-07 cert -6.36890989654136e-07 excess 1.1177867268391988e-09
+coord EX_pheme_e direction 1 numerical 1.4659385900135994e-06 cert 1.466186636134209e-06 excess 2.480461206096812e-10
+coord EX_pheme_e direction -1 numerical -6.380088570736774e-07 cert -6.367660317376253e-07 excess 1.2428253360520703e-09
+coord PHEMEabcpp direction 1 numerical 1.4659385909485882e-06 cert 1.4661691645222195e-06 excess 2.3057357363131538e-10
+coord PHEMEabcpp direction -1 numerical -6.380088589558172e-07 cert -6.366856830545263e-07 excess 1.3231759012909042e-09
+coord EX_4abzglu_e direction 1 numerical 1.0268989138466356e-05 cert 1.0270774694885132e-05 excess 1.785556418776733e-09
+coord EX_4abzglu_e direction -1 numerical -0.0 cert 0.0 excess 0.0
+DONE candidate exact bounds; independent verification required

@@ -18,7 +18,7 @@ Using **only** the 107 distinct verified coordinate/order pairs (outward-rounded
 
 ## Exact verification
 
-`certify_ranked_coordinates.py` uses HiGHS to propose coordinate duals, rounds candidate multipliers to rational decimals, and constructs conservative exact upper bounds. `verify_ranked_coordinates.py` separately invokes the prior independent exact base verifier, reconstructs the conservative gap-based interval box, and verifies each inequality using rational arithmetic. It does not trust solver status or the heuristic score. The exact certificate vectors are in `ranked_coordinate_duals.json.gz`; exact values are in `verified_ranked_coordinate_summary.json`.
+`certify_ranked_coordinates.py` uses HiGHS to propose coordinate duals, rounds candidate multipliers to rational decimals, and constructs conservative exact upper bounds. `verify_ranked_coordinates.py` separately invokes the prior independent exact base verifier, reconstructs the conservative gap-based interval box, and verifies each inequality using rational arithmetic. It does not trust solver status or the heuristic score. The exact certificate vectors are in `ranked_coordinate_duals.json.xz`; exact values are in `verified_ranked_coordinate_summary.json`.
 
 From the manuscript root:
 

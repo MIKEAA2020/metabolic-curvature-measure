@@ -1,0 +1,4 @@
+PASS: 200 exact rational FVA bounds for 100 first-stage reaction-coordinate/order pairs, 50 per order; inputs and base duals separately verified.
+b1852_b2029_eps0.125_rev0 coordinates 50
+b1852_b2029_eps0.125_rev1 coordinates 50
+Bounds apply to all first-stage selections with objective <= repaired objective + 1e-5. This does not certify all 1,991 screened coordinates or the global branch search.

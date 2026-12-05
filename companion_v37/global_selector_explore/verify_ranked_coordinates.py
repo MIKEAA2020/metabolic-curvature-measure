@@ -4,11 +4,11 @@ using the AST/Fraction verifier. Does not certify whole FVA or branch tree.
 """
 from pathlib import Path
 from fractions import Fraction as F
-import json,gzip,subprocess,sys
+import json,gzip,lzma,subprocess,sys
 P=Path(__file__).resolve().parent;ROOT=P.parent
 subprocess.run([sys.executable,str(ROOT/'optimality_certificates/verify_certificates.py')],stdout=subprocess.DEVNULL,check=True)
 s=(ROOT/'optimality_certificates/verify_certificates.py').read_text().split('\nstats=[];computed=')[0];N={'__file__':str(ROOT/'optimality_certificates/verify_certificates.py')};exec(compile(s,'independent_base','exec'),N)
-ids=N['ids'];cols=N['column'];ref=N['x0'];duals=N['duals'];parse=N['parse_dual'];bounds=N['bounds'];certs=json.loads(gzip.decompress((P/'ranked_coordinate_duals.json.gz').read_bytes()));assert len(certs)==200;interval_cache={};out=[]
+ids=N['ids'];cols=N['column'];ref=N['x0'];duals=N['duals'];parse=N['parse_dual'];bounds=N['bounds'];certs=json.loads(lzma.decompress((P/'ranked_coordinate_duals.json.xz').read_bytes()));assert len(certs)==200;interval_cache={};out=[]
 for rec in certs:
  key=rec['key'];rev=int(key[-1]);pair=key.split('_')[:2]
  if key not in interval_cache:

@@ -17,7 +17,7 @@ The reduced numerical value indicates progress, but it remains positive. The out
 
 ## Method and verification
 
-`rank_adaptive_fva_targets.py` builds the conservative-plus-certified numerical relaxation, uses its LP marginals and secant coefficients to score remaining candidate interval refinements, and selects 50 per order. These scores are heuristics evaluated at the current numerical solution, not rigorous estimates of objective improvement. `certify_adaptive_coordinates.py` generates exact rational coordinate dual inequalities; `verify_adaptive_coordinates.py` independently reconstructs and checks all 200 of them after invoking the existing exact base-certificate verifier. Data are in `adaptive_coordinate_duals.json.gz` and `verified_adaptive_coordinate_summary.json`.
+`rank_adaptive_fva_targets.py` builds the conservative-plus-certified numerical relaxation, uses its LP marginals and secant coefficients to score remaining candidate interval refinements, and selects 50 per order. These scores are heuristics evaluated at the current numerical solution, not rigorous estimates of objective improvement. `certify_adaptive_coordinates.py` generates exact rational coordinate dual inequalities; `verify_adaptive_coordinates.py` independently reconstructs and checks all 200 of them after invoking the existing exact base-certificate verifier. Data are in `adaptive_coordinate_duals.json.xz` and `verified_adaptive_coordinate_summary.json`.
 
 From the manuscript root:
 
