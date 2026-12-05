@@ -552,5 +552,11 @@
       "net_is_real_abs_dphi_gt_1e-9": true,
       "c_orthogonal_abs_cT_lt_1e-6_L1_gt_1e-6": false
     }
-  ]
+  ],
+  "repository_history_provenance": {
+    "ax8c_coupling_result_commit": "3cc5f8a99adc (2026-09-01T21:51:44Z)",
+    "m4c_v1_artifact_refresh_commit": "c6c05d1d63cf (2026-09-01T21:53:12Z)",
+    "current_requirements_file_commit": "2677800c1cde (2026-12-01T22:20:18Z)",
+    "interpretation": "The current solver requirements artifact postdates the archived M4c/V1/AX-8c outputs and cannot establish their generation environment."
+  }
 }
