@@ -1,0 +1,672 @@
+{
+  "status": "Probe-row objective/feasibility diagnostic.",
+  "n_ordered_rows": 3,
+  "n_unique_unordered_pairs": 3,
+  "n_cached_single_gene_solutions": 6,
+  "summary_vs_deposited": {
+    "chi": {
+      "deposited_median": 177.16540080371055,
+      "backend": {
+        "highs": {
+          "median_abs_error": 207.4310404214189,
+          "p95_abs_error": 255.20639492679794,
+          "max_abs_error": 260.51476764961785,
+          "n_error_gt_1e-6": 2,
+          "n_error_gt_1": 2,
+          "pearson_with_deposited": 0.34625130393178655
+        },
+        "glpk": {
+          "median_abs_error": 1.501934243498937,
+          "p95_abs_error": 186.8381298029119,
+          "max_abs_error": 207.4310404206245,
+          "n_error_gt_1e-6": 2,
+          "n_error_gt_1": 2,
+          "pearson_with_deposited": 0.4007124140977221
+        }
+      },
+      "threshold_counts": {
+        "1e-09": {
+          "deposited": 2,
+          "highs": 2,
+          "glpk": 2,
+          "label_flips_vs_deposited": {
+            "highs": 0,
+            "glpk": 0
+          }
+        },
+        "1e-06": {
+          "deposited": 2,
+          "highs": 2,
+          "glpk": 2,
+          "label_flips_vs_deposited": {
+            "highs": 0,
+            "glpk": 0
+          }
+        },
+        "1e-05": {
+          "deposited": 2,
+          "highs": 2,
+          "glpk": 2,
+          "label_flips_vs_deposited": {
+            "highs": 0,
+            "glpk": 0
+          }
+        },
+        "0.001": {
+          "deposited": 2,
+          "highs": 2,
+          "glpk": 2,
+          "label_flips_vs_deposited": {
+            "highs": 0,
+            "glpk": 0
+          }
+        },
+        "1.0": {
+          "deposited": 2,
+          "highs": 2,
+          "glpk": 2,
+          "label_flips_vs_deposited": {
+            "highs": 0,
+            "glpk": 0
+          }
+        }
+      }
+    },
+    "h_ifirst": {
+      "deposited_median": 272.96569698184186,
+      "backend": {
+        "highs": {
+          "median_abs_error": 1.659124820656757,
+          "p95_abs_error": 17.1359572203723,
+          "max_abs_error": 18.85560526478514,
+          "n_error_gt_1e-6": 2,
+          "n_error_gt_1": 2,
+          "pearson_with_deposited": 0.9974592137257157
+        },
+        "glpk": {
+          "median_abs_error": 1.6591248218600185,
+          "p95_abs_error": 17.135957221414053,
+          "max_abs_error": 18.855605265808947,
+          "n_error_gt_1e-6": 2,
+          "n_error_gt_1": 2,
+          "pearson_with_deposited": 0.9974592137258297
+        }
+      }
+    },
+    "h_jfirst": {
+      "deposited_median": 295.15464379674967,
+      "backend": {
+        "highs": {
+          "median_abs_error": 8.526512829121202e-13,
+          "p95_abs_error": 1.6200374375330284e-12,
+          "max_abs_error": 1.7053025658242404e-12,
+          "n_error_gt_1e-6": 0,
+          "n_error_gt_1": 0,
+          "pearson_with_deposited": 1.0
+        },
+        "glpk": {
+          "median_abs_error": 9.84471171250334e-10,
+          "p95_abs_error": 1.4751890375919174e-09,
+          "max_abs_error": 1.5297132449632045e-09,
+          "n_error_gt_1e-6": 0,
+          "n_error_gt_1": 0,
+          "pearson_with_deposited": 1.0
+        }
+      }
+    },
+    "h_asym": {
+      "deposited_median": 177.16540080371064,
+      "backend": {
+        "highs": {
+          "median_abs_error": 207.43104042141886,
+          "p95_abs_error": 255.20639492679837,
+          "max_abs_error": 260.5147676496183,
+          "n_error_gt_1e-6": 2,
+          "n_error_gt_1": 2,
+          "pearson_with_deposited": 0.34625130393178694
+        },
+        "glpk": {
+          "median_abs_error": 207.43104041899207,
+          "p95_abs_error": 255.20639492880116,
+          "max_abs_error": 260.5147676521133,
+          "n_error_gt_1e-6": 2,
+          "n_error_gt_1": 2,
+          "pearson_with_deposited": 0.3462513039282324
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "g1": "b0048",
+      "g2": "b1606",
+      "stages": [
+        {
+          "stage": "single_b0048",
+          "objective_highs": 1.2790610029761072e-13,
+          "objective_glpk": -1.7956563621289162e-11,
+          "objective_absdiff": 1.8084469721586773e-11,
+          "flux_l1_between_solvers": 2.839558003739121e-09,
+          "flux_maxabs_between_solvers": 5.979083894658288e-11,
+          "highs_ref_distance": 1.2790610029761072e-13,
+          "glpk_ref_distance": -1.7956563621289162e-11,
+          "glpk_objective_vs_flux_l1_absdiff": 2.85746918962241e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 2.1445853175613615e-11,
+            "reconstructed_residual": 2.1445853175613618e-11,
+            "cone_violation": 1.1950382876740465e-10,
+            "direct_cost": -1.7956563621289107e-11,
+            "min_positive_aux": -5.971298982082177e-11,
+            "max_positive_aux": 5.090111913629584e-11
+          },
+          "highs_stoich_residual_inf": 5.991648086322622e-14,
+          "glpk_stoich_residual_inf": 4.3386298334184386e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 2.1693960465550167e-11
+        },
+        {
+          "stage": "single_b1606",
+          "objective_highs": 1.2790610029761072e-13,
+          "objective_glpk": -9.674719495470701e-11,
+          "objective_absdiff": 9.687510105500462e-11,
+          "flux_l1_between_solvers": 3.2635279854999552e-09,
+          "flux_maxabs_between_solvers": 1.558060388740393e-10,
+          "highs_ref_distance": 1.2790610029761072e-13,
+          "glpk_ref_distance": -9.674719495470701e-11,
+          "glpk_objective_vs_flux_l1_absdiff": 3.3601915503292934e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 1.5567160996150914e-10,
+            "reconstructed_residual": 1.5567160996150914e-10,
+            "cone_violation": 3.116120777480786e-10,
+            "direct_cost": -9.67471949547071e-11,
+            "min_positive_aux": -1.5580603887403934e-10,
+            "max_positive_aux": 1.5562204802211278e-10
+          },
+          "highs_stoich_residual_inf": 5.991648086322622e-14,
+          "glpk_stoich_residual_inf": 1.5567160996150914e-10,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 1.558060388740393e-10
+        },
+        {
+          "stage": "double_from_b0048",
+          "objective_highs": 105.57447796433263,
+          "objective_glpk": 105.57447796815491,
+          "objective_absdiff": 3.822279381893168e-09,
+          "flux_l1_between_solvers": 120.35610645471571,
+          "flux_maxabs_between_solvers": 57.96750080520125,
+          "highs_ref_distance": 105.57447796433263,
+          "glpk_ref_distance": 105.57447796815491,
+          "glpk_objective_vs_flux_l1_absdiff": 2.1820767415192677e-10,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 6.206812058368943e-12,
+            "reconstructed_residual": 6.206812058368943e-12,
+            "cone_violation": 6.685133349527645e-11,
+            "direct_cost": 105.5744779681547,
+            "min_positive_aux": -3.342566674763823e-11,
+            "max_positive_aux": 28.969608214419846
+          },
+          "highs_stoich_residual_inf": 1.8652676855878715e-13,
+          "glpk_stoich_residual_inf": 1.3919748712645216e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 3.342566674763823e-11
+        },
+        {
+          "stage": "double_from_b1606",
+          "objective_highs": 105.57447796433263,
+          "objective_glpk": 105.57447796815491,
+          "objective_absdiff": 3.822279381893168e-09,
+          "flux_l1_between_solvers": 120.35610645471571,
+          "flux_maxabs_between_solvers": 57.96750080520125,
+          "highs_ref_distance": 105.57447796433263,
+          "glpk_ref_distance": 105.57447796815491,
+          "glpk_objective_vs_flux_l1_absdiff": 2.1820767415192677e-10,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 6.206812058368943e-12,
+            "reconstructed_residual": 6.206812058368943e-12,
+            "cone_violation": 6.685133349527645e-11,
+            "direct_cost": 105.5744779681547,
+            "min_positive_aux": -3.342566674763823e-11,
+            "max_positive_aux": 28.969608214419846
+          },
+          "highs_stoich_residual_inf": 1.8652676855878715e-13,
+          "glpk_stoich_residual_inf": 1.3919748712645216e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 3.342566674763823e-11
+        },
+        {
+          "stage": "terminal_g2_bounds_from_b0048",
+          "objective_highs": 1.9255052467834904e-13,
+          "objective_glpk": 6.936117300130322e-11,
+          "objective_absdiff": 6.916862247662487e-11,
+          "flux_l1_between_solvers": 2.999841880184869e-09,
+          "flux_maxabs_between_solvers": 9.202555127396612e-11,
+          "highs_ref_distance": 1.9255052467834904e-13,
+          "glpk_ref_distance": 6.936117300130322e-11,
+          "glpk_objective_vs_flux_l1_absdiff": 2.93045914602088e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 9.202555127396612e-11,
+            "reconstructed_residual": 9.202555127396612e-11,
+            "cone_violation": 1.8404321569060502e-10,
+            "direct_cost": 6.936117300130325e-11,
+            "min_positive_aux": -9.202160784530251e-11,
+            "max_positive_aux": 9.199542596325493e-11
+          },
+          "highs_stoich_residual_inf": 9.856127212667411e-14,
+          "glpk_stoich_residual_inf": 1.0609707470651537e-10,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 9.202160784530251e-11
+        },
+        {
+          "stage": "terminal_g1_bounds_from_b1606",
+          "objective_highs": 1.9255052467834904e-13,
+          "objective_glpk": 1.8230364732870022e-10,
+          "objective_absdiff": 1.8211109680402187e-10,
+          "flux_l1_between_solvers": 2.24574825679052e-09,
+          "flux_maxabs_between_solvers": 5.494626975632855e-11,
+          "highs_ref_distance": 1.9255052467834904e-13,
+          "glpk_ref_distance": 1.8230364732870022e-10,
+          "glpk_objective_vs_flux_l1_absdiff": 2.0633804886746894e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 2.0682749094685123e-11,
+            "reconstructed_residual": 2.0682749094685123e-11,
+            "cone_violation": 8.888072648748682e-11,
+            "direct_cost": 1.8230364732870027e-10,
+            "min_positive_aux": -4.444036324374341e-11,
+            "max_positive_aux": 5.492251517262924e-11
+          },
+          "highs_stoich_residual_inf": 9.856127212667411e-14,
+          "glpk_stoich_residual_inf": 2.0037442479888005e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 2.0682749094685126e-11
+        }
+      ],
+      "metrics": {
+        "chi_between_double_states_highs": 0.0,
+        "chi_between_double_states_glpk": 0.0,
+        "h_ifirst_highs": 105.57447796433279,
+        "h_ifirst_glpk": 105.57447796619701,
+        "h_jfirst_highs": 105.57447796433279,
+        "h_jfirst_glpk": 105.57447796586335,
+        "h_asym_highs": 0.0,
+        "h_asym_glpk": 4.3423504834679056e-09,
+        "terminal_i_solver_distance": 2.999841880184869e-09,
+        "terminal_j_solver_distance": 2.24574825679052e-09
+      },
+      "deposited_metrics": {
+        "chi": 0.0,
+        "h_ifirst": 105.57447796433364,
+        "h_jfirst": 105.57447796433364,
+        "h_asym": 0.0
+      },
+      "backend_delta_vs_deposited": {
+        "chi_highs": 0.0,
+        "chi_glpk": 0.0,
+        "h_ifirst_highs": -8.526512829121202e-13,
+        "h_ifirst_glpk": 1.8633699028214323e-09,
+        "h_jfirst_highs": -8.526512829121202e-13,
+        "h_jfirst_glpk": 1.5297132449632045e-09,
+        "h_asym_highs": 0.0,
+        "h_asym_glpk": 4.3423504834679056e-09
+      }
+    },
+    {
+      "g1": "b3738",
+      "g2": "b0721",
+      "stages": [
+        {
+          "stage": "single_b3738",
+          "objective_highs": 272.9656969818407,
+          "objective_glpk": 272.96569698168713,
+          "objective_absdiff": 1.5359091776190326e-10,
+          "flux_l1_between_solvers": 264.2684508585412,
+          "flux_maxabs_between_solvers": 65.9946185449019,
+          "highs_ref_distance": 272.9656969818407,
+          "glpk_ref_distance": 272.96569698168713,
+          "glpk_objective_vs_flux_l1_absdiff": 4.700950739788823e-11,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 6.990073922299491e-13,
+            "reconstructed_residual": 2.716493696652833e-12,
+            "cone_violation": 2.716493696652833e-12,
+            "direct_cost": 272.9656969816872,
+            "min_positive_aux": -1.1368683772161603e-12,
+            "max_positive_aux": 70.43249381865661
+          },
+          "highs_stoich_residual_inf": 1.456970869363576e-14,
+          "glpk_stoich_residual_inf": 2.4003925316422064e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 3.5813658387212027e-12
+        },
+        {
+          "stage": "single_b0721",
+          "objective_highs": 178.92277038749202,
+          "objective_glpk": 178.9227703875946,
+          "objective_absdiff": 1.0257394933432806e-10,
+          "flux_l1_between_solvers": 0.4447357023035673,
+          "flux_maxabs_between_solvers": 0.0572900567031612,
+          "highs_ref_distance": 178.92277038749202,
+          "glpk_ref_distance": 178.9227703875946,
+          "glpk_objective_vs_flux_l1_absdiff": 4.220623850414995e-11,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 8.31198527635823e-13,
+            "reconstructed_residual": 1.3722356584366935e-12,
+            "cone_violation": 1.6623970552716463e-12,
+            "direct_cost": 178.92277038759448,
+            "min_positive_aux": -8.311985276358231e-13,
+            "max_positive_aux": 5.97056324794142
+          },
+          "highs_stoich_residual_inf": 2.1257668112831013e-13,
+          "glpk_stoich_residual_inf": 3.3483703243014066e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 8.311985276358231e-13
+        },
+        {
+          "stage": "double_from_b3738",
+          "objective_highs": 150.01278892413643,
+          "objective_glpk": 150.01278892415317,
+          "objective_absdiff": 1.674038685450796e-11,
+          "flux_l1_between_solvers": 1.298760854013189,
+          "flux_maxabs_between_solvers": 0.1629712675197652,
+          "highs_ref_distance": 150.01278892413643,
+          "glpk_ref_distance": 150.01278892415317,
+          "glpk_objective_vs_flux_l1_absdiff": 1.8977175386680756e-10,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 4.863457184012819e-12,
+            "reconstructed_residual": 4.863457184012819e-12,
+            "cone_violation": 9.996906244712032e-12,
+            "direct_cost": 150.01278892415314,
+            "min_positive_aux": -4.998453122356016e-12,
+            "max_positive_aux": 6.542937138040088
+          },
+          "highs_stoich_residual_inf": 4.9835369798955156e-14,
+          "glpk_stoich_residual_inf": 2.5984549726664135e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 4.998453122356016e-12
+        },
+        {
+          "stage": "double_from_b0721",
+          "objective_highs": 297.8060682329038,
+          "objective_glpk": 297.8060682329931,
+          "objective_absdiff": 8.930101103032939e-11,
+          "flux_l1_between_solvers": 258.92905942107075,
+          "flux_maxabs_between_solvers": 64.61332283382757,
+          "highs_ref_distance": 297.8060682329038,
+          "glpk_ref_distance": 297.8060682329931,
+          "glpk_objective_vs_flux_l1_absdiff": 1.333546606474556e-10,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 7.403037947254493e-12,
+            "reconstructed_residual": 7.403037947254495e-12,
+            "cone_violation": 1.5089565667052098e-11,
+            "direct_cost": 297.8060682329923,
+            "min_positive_aux": -7.586234377425439e-12,
+            "max_positive_aux": 66.02113017561442
+          },
+          "highs_stoich_residual_inf": 9.056557587205916e-15,
+          "glpk_stoich_residual_inf": 1.659780047226338e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 7.476720500164619e-12
+        },
+        {
+          "stage": "terminal_g2_bounds_from_b3738",
+          "objective_highs": 7.394553719342056e-13,
+          "objective_glpk": -4.529754350262531e-12,
+          "objective_absdiff": 5.269209722196737e-12,
+          "flux_l1_between_solvers": 3.040286513387826e-09,
+          "flux_maxabs_between_solvers": 9.981704351957887e-11,
+          "highs_ref_distance": 7.394553719342056e-13,
+          "glpk_ref_distance": -4.529754350262531e-12,
+          "glpk_objective_vs_flux_l1_absdiff": 3.044711929325232e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 9.981704351957887e-11,
+            "reconstructed_residual": 9.981704351957887e-11,
+            "cone_violation": 1.9953928875954026e-10,
+            "direct_cost": -4.5297543502626345e-12,
+            "min_positive_aux": -9.976964437977013e-11,
+            "max_positive_aux": 5.634252126171603e-11
+          },
+          "highs_stoich_residual_inf": 1.2064221149854504e-13,
+          "glpk_stoich_residual_inf": 9.981704351957887e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 9.976964437977013e-11
+        },
+        {
+          "stage": "terminal_g1_bounds_from_b0721",
+          "objective_highs": 1.0539541146391652e-13,
+          "objective_glpk": 6.907703392666556e-11,
+          "objective_absdiff": 6.897163851520164e-11,
+          "flux_l1_between_solvers": 1.990435822597441e-09,
+          "flux_maxabs_between_solvers": 4.134552422652149e-11,
+          "highs_ref_distance": 1.0539541146391652e-13,
+          "glpk_ref_distance": 6.907703392666556e-11,
+          "glpk_objective_vs_flux_l1_absdiff": 1.9213426413669665e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 1.9396066119921255e-11,
+            "reconstructed_residual": 1.9396066119921255e-11,
+            "cone_violation": 7.726366761162009e-11,
+            "direct_cost": 6.907703392666554e-11,
+            "min_positive_aux": -3.8631833768614246e-11,
+            "max_positive_aux": 4.134553427587844e-11
+          },
+          "highs_stoich_residual_inf": 7.976258542541359e-15,
+          "glpk_stoich_residual_inf": 6.167241894071205e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 1.9404866870596166e-11
+        }
+      ],
+      "metrics": {
+        "chi_between_double_states_highs": 437.6801684533284,
+        "chi_between_double_states_glpk": 178.6673350472095,
+        "h_ifirst_highs": 388.86737367828107,
+        "h_ifirst_glpk": 388.86737367948433,
+        "h_jfirst_highs": 433.5735588520872,
+        "h_jfirst_glpk": 433.5735588527327,
+        "h_asym_highs": 437.6801684533289,
+        "h_asym_glpk": 437.68016845582395,
+        "terminal_i_solver_distance": 3.040286513387826e-09,
+        "terminal_j_solver_distance": 1.990435822597441e-09
+      },
+      "deposited_metrics": {
+        "chi": 177.16540080371055,
+        "h_ifirst": 387.2082488576243,
+        "h_jfirst": 433.5735588520876,
+        "h_asym": 177.16540080371064
+      },
+      "backend_delta_vs_deposited": {
+        "chi_highs": 260.51476764961785,
+        "chi_glpk": 1.501934243498937,
+        "h_ifirst_highs": 1.659124820656757,
+        "h_ifirst_glpk": 1.6591248218600185,
+        "h_jfirst_highs": -3.979039320256561e-13,
+        "h_jfirst_glpk": 6.450591172324494e-10,
+        "h_asym_highs": 260.5147676496183,
+        "h_asym_glpk": 260.5147676521133
+      }
+    },
+    {
+      "g1": "b3731",
+      "g2": "b2277",
+      "stages": [
+        {
+          "stage": "single_b3731",
+          "objective_highs": 272.9656969818407,
+          "objective_glpk": 272.96569698168713,
+          "objective_absdiff": 1.5359091776190326e-10,
+          "flux_l1_between_solvers": 264.2684508585412,
+          "flux_maxabs_between_solvers": 65.9946185449019,
+          "highs_ref_distance": 272.9656969818407,
+          "glpk_ref_distance": 272.96569698168713,
+          "glpk_objective_vs_flux_l1_absdiff": 4.700950739788823e-11,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 6.990073922299491e-13,
+            "reconstructed_residual": 2.716493696652833e-12,
+            "cone_violation": 2.716493696652833e-12,
+            "direct_cost": 272.9656969816872,
+            "min_positive_aux": -1.1368683772161603e-12,
+            "max_positive_aux": 70.43249381865661
+          },
+          "highs_stoich_residual_inf": 1.456970869363576e-14,
+          "glpk_stoich_residual_inf": 2.4003925316422064e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 3.5813658387212027e-12
+        },
+        {
+          "stage": "single_b2277",
+          "objective_highs": 124.8167629404316,
+          "objective_glpk": 124.81676294073311,
+          "objective_absdiff": 3.015117044924409e-10,
+          "flux_l1_between_solvers": 0.14934332738600442,
+          "flux_maxabs_between_solvers": 0.022790535530424816,
+          "highs_ref_distance": 124.8167629404316,
+          "glpk_ref_distance": 124.81676294073311,
+          "glpk_objective_vs_flux_l1_absdiff": 7.288747383427108e-11,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 7.124558808307055e-13,
+            "reconstructed_residual": 7.124558808307055e-13,
+            "cone_violation": 1.8189894035458565e-12,
+            "direct_cost": 124.81676294073324,
+            "min_positive_aux": -9.094947017729282e-13,
+            "max_positive_aux": 38.21433808596096
+          },
+          "highs_stoich_residual_inf": 6.645390846694746e-14,
+          "glpk_stoich_residual_inf": 4.853273689574607e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 9.094947017729282e-13
+        },
+        {
+          "stage": "double_from_b3731",
+          "objective_highs": 131.98923685350388,
+          "objective_glpk": 131.9892368535733,
+          "objective_absdiff": 6.940581442904659e-11,
+          "flux_l1_between_solvers": 1.5098239845241163e-09,
+          "flux_maxabs_between_solvers": 3.377630645876994e-11,
+          "highs_ref_distance": 131.98923685350388,
+          "glpk_ref_distance": 131.9892368535733,
+          "glpk_objective_vs_flux_l1_absdiff": 1.4086367627896834e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 2.6784740133339992e-11,
+            "reconstructed_residual": 2.6784740133339992e-11,
+            "cone_violation": 6.755261291753988e-11,
+            "direct_cost": 131.98923685357326,
+            "min_positive_aux": -3.377630645876994e-11,
+            "max_positive_aux": 37.71121052959683
+          },
+          "highs_stoich_residual_inf": 2.828269777123242e-14,
+          "glpk_stoich_residual_inf": 6.681687170845607e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 3.377630645876994e-11
+        },
+        {
+          "stage": "double_from_b2277",
+          "objective_highs": 171.68268922878673,
+          "objective_glpk": 171.68268922881222,
+          "objective_absdiff": 2.5494273359072395e-11,
+          "flux_l1_between_solvers": 0.010234488365378904,
+          "flux_maxabs_between_solvers": 0.002558621846230175,
+          "highs_ref_distance": 171.68268922878673,
+          "glpk_ref_distance": 171.68268922881222,
+          "glpk_objective_vs_flux_l1_absdiff": 8.495248948747758e-11,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 5.0898050650453766e-12,
+            "reconstructed_residual": 5.0898050650453766e-12,
+            "cone_violation": 9.988468589421175e-12,
+            "direct_cost": 171.68268922881254,
+            "min_positive_aux": -4.98624772967007e-12,
+            "max_positive_aux": 42.135881226994336
+          },
+          "highs_stoich_residual_inf": 4.509040134271971e-14,
+          "glpk_stoich_residual_inf": 3.4899925127455736e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 4.98624772967007e-12
+        },
+        {
+          "stage": "terminal_g2_bounds_from_b3731",
+          "objective_highs": 2.189416183073778e-13,
+          "objective_glpk": -2.1314692749108236e-12,
+          "objective_absdiff": 2.3504108932182014e-12,
+          "flux_l1_between_solvers": 1.1957253419874436e-09,
+          "flux_maxabs_between_solvers": 8.09160516368479e-11,
+          "highs_ref_distance": 2.189416183073778e-13,
+          "glpk_ref_distance": -2.1314692749108236e-12,
+          "glpk_objective_vs_flux_l1_absdiff": 1.1978672226390293e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 7.2433014551121726e-12,
+            "reconstructed_residual": 1.3741896509600338e-11,
+            "cone_violation": 1.561017736670465e-10,
+            "direct_cost": -2.131469274910709e-12,
+            "min_positive_aux": -7.805087458984875e-11,
+            "max_positive_aux": 8.085018122976532e-11
+          },
+          "highs_stoich_residual_inf": 1.0249156598830626e-13,
+          "glpk_stoich_residual_inf": 2.7277615401252427e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 2.0815329120514988e-11
+        },
+        {
+          "stage": "terminal_g1_bounds_from_b2277",
+          "objective_highs": 2.0241620879435374e-13,
+          "objective_glpk": 1.5348873847525643e-10,
+          "objective_absdiff": 1.5328632226646207e-10,
+          "flux_l1_between_solvers": 2.399530652284195e-09,
+          "flux_maxabs_between_solvers": 6.0992988437647e-11,
+          "highs_ref_distance": 2.0241620879435374e-13,
+          "glpk_ref_distance": 1.5348873847525643e-10,
+          "glpk_objective_vs_flux_l1_absdiff": 2.246032907124704e-09,
+          "glpk_primal_auxiliary_checks": {
+            "row_residual": 2.8370735407626123e-11,
+            "reconstructed_residual": 2.8370735407626123e-11,
+            "cone_violation": 1.2199399543196343e-10,
+            "direct_cost": 1.5348873847525645e-10,
+            "min_positive_aux": -6.100811242167403e-11,
+            "max_positive_aux": 2.988074658656448e-11
+          },
+          "highs_stoich_residual_inf": 5.85466513458718e-14,
+          "glpk_stoich_residual_inf": 9.692482830257456e-11,
+          "highs_bound_violation": 0.0,
+          "glpk_bound_violation": 2.7678207996708698e-11
+        }
+      ],
+      "metrics": {
+        "chi_between_double_states_highs": 19.051489023936696,
+        "chi_between_double_states_glpk": 19.051489024731094,
+        "h_ifirst_highs": 291.821302246627,
+        "h_ifirst_glpk": 291.8213022476508,
+        "h_jfirst_highs": 295.15464379674796,
+        "h_jfirst_glpk": 295.15464379773414,
+        "h_asym_highs": 19.05148902393674,
+        "h_asym_glpk": 19.05148902636353,
+        "terminal_i_solver_distance": 1.1957253419874436e-09,
+        "terminal_j_solver_distance": 2.399530652284195e-09
+      },
+      "deposited_metrics": {
+        "chi": 226.4825294453556,
+        "h_ifirst": 272.96569698184186,
+        "h_jfirst": 295.15464379674967,
+        "h_asym": 226.4825294453556
+      },
+      "backend_delta_vs_deposited": {
+        "chi_highs": -207.4310404214189,
+        "chi_glpk": -207.4310404206245,
+        "h_ifirst_highs": 18.85560526478514,
+        "h_ifirst_glpk": 18.855605265808947,
+        "h_jfirst_highs": -1.7053025658242404e-12,
+        "h_jfirst_glpk": 9.84471171250334e-10,
+        "h_asym_highs": -207.43104042141886,
+        "h_asym_glpk": -207.43104041899207
+      }
+    }
+  ],
+  "solver": "GLPK 5.0 simplex, tol_bnd=tol_dj=1e-9; pinned LPEngine via SciPy/HiGHS for the comparison backend.",
+  "wt_reference": {
+    "biomass": 0.8769972144269699,
+    "pFBA_L1": 769.7902364345663
+  },
+  "model_sha256": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+  "engine_sha256": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+  "path_sha256": "d95025c700ca0bbc9b922f2f733e717d074f7c16e3f12cc2b1eee9acaa26c3aa",
+  "runtime_seconds": 28.68440294265747,
+  "caveats": [
+    "Backend agreement on optimal objectives is numerical, not an exact rational certificate.",
+    "Backend differences under flat MOMA objectives demonstrate solver-sensitive returned flux vectors, not proof that the archive used either backend.",
+    "This checks all ordered rows against the deposited table using one WT reference freshly reconstructed by the pinned HiGHS engine; archival WT-reference/runtime provenance is not identified.",
+    "No manuscript, PDF, checksums or freeze edited; Dropbox not accessed."
+  ]
+}

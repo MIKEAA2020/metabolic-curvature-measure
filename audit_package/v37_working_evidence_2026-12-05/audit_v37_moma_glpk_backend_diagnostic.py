@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Independent raw-JSON/GLPK check of selected discordant MOMA path rows.
+"""All-row raw-JSON GLPK versus pinned HiGHS MOMA path backend audit.
 
-Tests whether the deposited-vs-fresh HiGHS discrepancies on selected rows
-are solver/backend sensitive. Uses the pinned model and gene-bound semantics,
-solves each L1-MOMA LP independently with GLPK 5.0, and reports per-stage
-optimal objective, flux-vector distances, and row metrics. Not a full 160-row
-reproduction or proof of exact optimal-face multiplicity.
+Tests solver sensitivity across every deposited ordered path row. Uses the
+pinned model and gene-bound semantics, solves each L1-MOMA LP independently
+with GLPK 5.0, applies automatic matrix scaling with presolve disabled, and
+reports per-stage objective/feasibility checks, flux-vector distances, and
+row metrics. This is not an exact rational optimal-face proof or historical
+solver identification.
 """
 from pathlib import Path
 import json, hashlib, time, sys
@@ -20,6 +21,7 @@ ENGINE=A/'prediction_test/gse4706/model_source/lp_engine.py'
 PATH=A/'multiplicity_inputs/m1_m3/m3_path.csv'
 DEP=A/'V37_M3_MOMA_WT_RESTORATION_RERUN.csv'
 OUT=A/'V37_M3_MOMA_GLPK_BACKEND_DIAGNOSTIC.json'
+PROBE_OUT=A/'V37_M3_MOMA_GLPK_BACKEND_PROBE.json'
 
 # Precisely reproduce the pinned HiGHS model/order, WT reference and KO semantics.
 loader=importlib.machinery.SourceFileLoader('pinned_engine',str(ENGINE));spec=importlib.util.spec_from_loader(loader.name,loader);mod=importlib.util.module_from_spec(spec);loader.exec_module(mod)
@@ -79,23 +81,44 @@ def glpk_moma(lb,ub,ref):
  for k in range(R):
   row=M+k+1;glp.glp_set_row_bnds(p,row,glp.GLP_FX,float(ref[k]),float(ref[k]))
   set_row(p,row,[(k+1,1.),(R+k+1,-1.),(2*R+k+1,1.)])
- parm=glp.glp_smcp();glp.glp_init_smcp(parm);parm.msg_lev=glp.GLP_MSG_OFF;parm.presolve=glp.GLP_ON;parm.tol_bnd=1e-9;parm.tol_dj=1e-9
+ glp.glp_scale_prob(p,glp.GLP_SF_AUTO)
+ parm=glp.glp_smcp();glp.glp_init_smcp(parm);parm.msg_lev=glp.GLP_MSG_OFF;parm.presolve=glp.GLP_OFF;parm.tol_bnd=1e-9;parm.tol_dj=1e-9
  rc=glp.glp_simplex(p,parm);status=glp.glp_get_status(p)
  if rc!=0 or status!=glp.GLP_OPT:
   glp.glp_delete_prob(p);raise RuntimeError(f'GLPK MOMA failed rc={rc} status={status}')
- v=np.array([glp.glp_get_col_prim(p,j+1) for j in range(R)]);obj=glp.glp_get_obj_val(p)
- glp.glp_delete_prob(p);return v,float(obj)
+ v=np.array([glp.glp_get_col_prim(p,j+1) for j in range(R)]);pv=np.array([glp.glp_get_col_prim(p,R+j+1) for j in range(R)]);mv=np.array([glp.glp_get_col_prim(p,2*R+j+1) for j in range(R)]);obj=glp.glp_get_obj_val(p)
+ link_res=max(abs(glp.glp_get_row_prim(p,M+k+1)-float(ref[k])) for k in range(R))
+ link_reconstructed=float(np.max(np.abs(v-pv+mv-np.asarray(ref))))
+ cone_violation=float(np.max(np.abs(v-np.asarray(ref))-pv-mv))
+ direct_cost=float(pv.sum()+mv.sum())
+ glp.glp_delete_prob(p);return v,float(obj),{'row_residual':float(link_res),'reconstructed_residual':link_reconstructed,'cone_violation':cone_violation,'direct_cost':direct_cost,'min_positive_aux':float(min(pv.min(),mv.min())),'max_positive_aux':float(max(pv.max(),mv.max()))}
+
+def primal_residuals(v,lb,ub):
+ sr=max((abs(sum(c*float(v[j]) for j,c in row)) for row in Srows),default=0.)
+ bv=max(float(np.max(np.maximum(lb-v,0.))),float(np.max(np.maximum(v-ub,0.))))
+ return float(sr),float(bv)
 
 def highs_moma(lb,ub,ref):
  v=eng.solve_moma(lb,ub,ref)
  if v is None:raise RuntimeError('HiGHS MOMA failed')
  return v,float(np.abs(v-ref).sum())
 
+single_solution_cache={}
 def run_pair(g1,g2):
  seq=[]
  def both(label,genes,ref):
-  lb,ub=ko_bounds(genes); vh,oh=highs_moma(lb,ub,ref); vg,og=glpk_moma(lb,ub,ref)
-  rec={'stage':label,'objective_highs':oh,'objective_glpk':og,'objective_absdiff':abs(oh-og),'flux_l1_between_solvers':float(np.abs(vh-vg).sum()),'flux_maxabs_between_solvers':float(np.max(np.abs(vh-vg))),'highs_ref_distance':oh,'glpk_ref_distance':og}
+  lb,ub=ko_bounds(genes)
+  if label.startswith('single_'):
+   gene=next(iter(genes))
+   if gene in single_solution_cache:
+    vh,oh,vg,og,glpkdiag=single_solution_cache[gene]
+   else:
+    vh,oh=highs_moma(lb,ub,ref); vg,og,glpkdiag=glpk_moma(lb,ub,ref)
+    single_solution_cache[gene]=(vh.copy(),oh,vg.copy(),og,glpkdiag)
+  else:
+   vh,oh=highs_moma(lb,ub,ref); vg,og,glpkdiag=glpk_moma(lb,ub,ref)
+  srh,bvh=primal_residuals(vh,lb,ub);srg,bvg=primal_residuals(vg,lb,ub)
+  rec={'stage':label,'objective_highs':oh,'objective_glpk':og,'objective_absdiff':abs(oh-og),'flux_l1_between_solvers':float(np.abs(vh-vg).sum()),'flux_maxabs_between_solvers':float(np.max(np.abs(vh-vg))),'highs_ref_distance':oh,'glpk_ref_distance':og,'glpk_objective_vs_flux_l1_absdiff':float(abs(og-np.abs(vg-ref).sum())),'glpk_primal_auxiliary_checks':glpkdiag,'highs_stoich_residual_inf':srh,'glpk_stoich_residual_inf':srg,'highs_bound_violation':bvh,'glpk_bound_violation':bvg}
   seq.append(rec);return vh,vg
  hi1,gl1=both('single_'+g1,{g1},v_wt);hi2,gl2=both('single_'+g2,{g2},v_wt)
  # double KO started from each single
@@ -110,19 +133,31 @@ def run_pair(g1,g2):
   'terminal_i_solver_distance':float(np.abs(hit1-glt1).sum()),'terminal_j_solver_distance':float(np.abs(hit2-glt2).sum())}
  return {'g1':g1,'g2':g2,'stages':seq,'metrics':metrics}
 
-# All unique high-discordance rows plus one near-identical control; strict exact IDs.
-dep=pd.read_csv(DEP); discord=[('b3738','b0721'),('b3731','b2277'),('b3736','b2286'),('b0116','b3731'),('b3738','b0721')]
-# Include a row with almost zero reported discrepancies as a control.
-rec=dep.assign(score=dep.absdiff_chi_fresh+dep.absdiff_h_ifirst_fresh+dep.absdiff_h_jfirst_fresh).sort_values('score')
-ctrl=next((str(r.g1),str(r.g2)) for r in rec.itertuples() if (str(r.g1),str(r.g2)) not in discord)
-selected=list(dict.fromkeys(discord+[ctrl])); t0=time.time();results=[]
-for pair in selected:
- print('solving',pair,flush=True);results.append(run_pair(*pair))
-arch=pd.read_csv(PATH); by={(str(r.g1),str(r.g2)):r for r in arch.itertuples()}
+# By default process all deposited ordered rows. A narrow probe mode is only
+# for follow-up diagnostics and writes a separate result file.
+arch=pd.read_csv(PATH); pairs=list(zip(arch.g1.astype(str),arch.g2.astype(str)))
+if '--probe' in sys.argv:
+ pairs=[('b0048','b1606'),('b3738','b0721'),('b3731','b2277')]
+t0=time.time();results=[]
+for k,pair in enumerate(pairs,1):
+ if k%10==0: print(f'solving ordered row {k}/{len(pairs)}',flush=True)
+ results.append(run_pair(*pair))
+by={(str(r.g1),str(r.g2)):r for r in arch.itertuples()}
 for x in results:
  d=by[(x['g1'],x['g2'])]
  x['deposited_metrics']={'chi':float(d.chi),'h_ifirst':float(d.h_loop_ifirst),'h_jfirst':float(d.h_loop_jfirst),'h_asym':float(d.h_loop_asym)}
- x['fresh_highs_metrics']={k:v for k,v in x['metrics'].items() if k.endswith('_highs')}
  x['backend_delta_vs_deposited']={'chi_highs':x['metrics']['chi_between_double_states_highs']-float(d.chi),'chi_glpk':x['metrics']['chi_between_double_states_glpk']-float(d.chi),'h_ifirst_highs':x['metrics']['h_ifirst_highs']-float(d.h_loop_ifirst),'h_ifirst_glpk':x['metrics']['h_ifirst_glpk']-float(d.h_loop_ifirst),'h_jfirst_highs':x['metrics']['h_jfirst_highs']-float(d.h_loop_jfirst),'h_jfirst_glpk':x['metrics']['h_jfirst_glpk']-float(d.h_loop_jfirst),'h_asym_highs':x['metrics']['h_asym_highs']-float(d.h_loop_asym),'h_asym_glpk':x['metrics']['h_asym_glpk']-float(d.h_loop_asym)}
-out={'status':'Selected-row independent raw-JSON GLPK 5.0 backend comparison for the MOMA sequence; raw-JSON stoichiometry, pinned gene-bound logic, same freshly computed WT pFBA reference.','n_selected_pairs':len(results),'rows':results,'solver':'GLPK 5.0 simplex, tol_bnd=tol_dj=1e-9; source HiGHS with pinned LPEngine, SciPy/HiGHS versions recorded in prior rerun JSON.','wt_reference':{'biomass':float(mu_wt),'pFBA_L1':float(s2_wt)},'model_sha256':hashlib.sha256(MODEL.read_bytes()).hexdigest(),'engine_sha256':hashlib.sha256(ENGINE.read_bytes()).hexdigest(),'path_sha256':hashlib.sha256(PATH.read_bytes()).hexdigest(),'runtime_seconds':time.time()-t0,'caveats':['Selected diagnostic only, not the full 160-row rerun.','Backend differences under near-degenerate LPs are evidence of numerical/backend sensitivity, not proof of exact non-unique optima.','No manuscript, PDF, checksums or freeze edited; Dropbox not accessed.']}
-OUT.write_text(json.dumps(out,indent=2)+'\n');print('WROTE',OUT);print(json.dumps(out,indent=2))
+summary={}
+for field,depcol in [('chi','chi'),('h_ifirst','h_ifirst'),('h_jfirst','h_jfirst'),('h_asym','h_asym')]:
+ if field=='chi': arr={b:np.array([r['metrics']['chi_between_double_states_'+b] for r in results],float) for b in ['highs','glpk']}
+ else: arr={b:np.array([r['metrics'][field+'_'+b] for r in results],float) for b in ['highs','glpk']}
+ target=np.array([r['deposited_metrics'][depcol] for r in results],float)
+ summary[field]={'deposited_median':float(np.median(target)),'backend':{}}
+ for backend,x in arr.items():
+  delta=np.abs(x-target);summary[field]['backend'][backend]={'median_abs_error':float(np.median(delta)),'p95_abs_error':float(np.quantile(delta,.95)),'max_abs_error':float(delta.max()),'n_error_gt_1e-6':int(np.sum(delta>1e-6)),'n_error_gt_1':int(np.sum(delta>1)),'pearson_with_deposited':float(np.corrcoef(x,target)[0,1]) if np.std(x)>0 and np.std(target)>0 else None}
+ if field=='chi':
+  for cutoff in [1e-9,1e-6,1e-5,1e-3,1.0]:
+   pos=target>cutoff;summary[field].setdefault('threshold_counts',{})[str(cutoff)]={'deposited':int(pos.sum()),**{b:int(np.sum(x>cutoff)) for b,x in arr.items()},'label_flips_vs_deposited':{b:int(np.sum((x>cutoff)!=pos)) for b,x in arr.items()}}
+out={'status':'Probe-row objective/feasibility diagnostic.' if '--probe' in sys.argv else 'All-row independent raw-JSON GLPK 5.0 versus pinned HiGHS backend comparison for the ordered MOMA path sequence; raw-JSON stoichiometry, pinned gene-bound logic, same freshly computed WT pFBA reference.','n_ordered_rows':len(results),'n_unique_unordered_pairs':int(pd.Series([tuple(sorted((x['g1'],x['g2']))) for x in results]).nunique()),'n_cached_single_gene_solutions':len(single_solution_cache),'summary_vs_deposited':summary,'rows':results,'solver':'GLPK 5.0 simplex with automatic matrix scaling, presolve off, tol_bnd=tol_dj=1e-9; pinned LPEngine via SciPy/HiGHS for comparison.','wt_reference':{'biomass':float(mu_wt),'pFBA_L1':float(s2_wt)},'model_sha256':hashlib.sha256(MODEL.read_bytes()).hexdigest(),'engine_sha256':hashlib.sha256(ENGINE.read_bytes()).hexdigest(),'path_sha256':hashlib.sha256(PATH.read_bytes()).hexdigest(),'runtime_seconds':time.time()-t0,'caveats':['Backend agreement on optimal objectives is numerical, not an exact rational certificate.','Backend differences under flat MOMA objectives demonstrate solver-sensitive returned flux vectors, not proof that the archive used either backend.','This checks all ordered rows against the deposited table using one WT reference freshly reconstructed by the pinned HiGHS engine; archival WT-reference/runtime provenance is not identified.','No manuscript, PDF, checksums or freeze edited; Dropbox not accessed.']}
+target=PROBE_OUT if '--probe' in sys.argv else OUT
+target.write_text(json.dumps(out,indent=2)+'\n');print('WROTE',target);print('SUMMARY',json.dumps(summary,indent=2))

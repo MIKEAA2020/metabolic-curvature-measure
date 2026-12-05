@@ -1,37 +1,44 @@
-V37 selected-row MOMA cross-backend diagnostic (raw-JSON GLPK)
+V37 all-row MOMA backend-sensitivity audit (raw-JSON GLPK vs pinned HiGHS)
 
-Purpose
-  Fresh SciPy/HiGHS and deposited MOMA path values disagree for some rows. This audit independently rebuilt the pinned iML1515 stoichiometric matrix from raw BiGG JSON and solved selected MOMA LPs using GLPK 5.0, retaining the pinned generator's GPR knockout semantics, reaction order, and a freshly reconstructed WT pFBA reference. It targets four discrepant ordered pairs plus one near-zero control; it is not a full-table rerun.
+Purpose and method
+  The fresh pinned SciPy/HiGHS rerun differs from deposited MOMA outputs on a subset of rows. This audit rebuilt iML1515 stoichiometry from raw BiGG JSON and independently ran the full ordered MOMA path table through GLPK 5.0 while retaining the pinned generator's GPR knockout semantics, reaction order, and a WT pFBA reference freshly reconstructed by the pinned HiGHS engine. Single-KO solutions are cached by gene within backend; every ordered row still gets its own two double-KO solves and two terminal single-KO solves. All 160 ordered rows (159 unique unordered pairs) are compared against deposited metrics.
 
 Command (from /home/user/audit_package)
   python audit_v37_moma_glpk_backend_diagnostic.py
 
-Core results
-  - On every tested MOMA stage, GLPK and HiGHS objective values differed by at most 6.46e-10. This verifies both backends are attaining essentially the same primary L1 optima at the reported solver tolerances.
-  - Despite that agreement, some primal flux solutions differed drastically along the flat/degenerate optimal faces. For b3738/b0721, the double-KO solve started from b0721 had objective difference 7.69e-11 but flux-vector L1 distance 258.93 (maximum single-reaction difference 64.61). The resulting GLPK path metric chi was 179.156, versus 437.680 for the HiGHS fresh rerun and 177.165 in the deposited table. The GLPK-derived value is close to the deposited value, but this is only one row and does not identify the original solver or establish exact equality with the archived primal vector.
-  - For b0116/b3731, one double-KO stage had objective difference 7.69e-11 while backend flux vectors differed by L1 196.47 (maximum 48.90); chi was 78.330 (GLPK) versus 270.605 (HiGHS). This is direct evidence that the MOMA objective can leave material primal latitude on selected path stages.
-  - A counterexample to a blanket “solver/backend explains the archive mismatch” account is b3731/b2277: both HiGHS and GLPK independently give chi 19.051489 (difference about 8e-10 between backends), while the deposited value is 226.483. Both endpoint-distance h values agree across the two new backends to about 1e-9, but the archive has h_ifirst 272.966 and h_jfirst 295.155. The discrepancy for this row remains unexplained by the tested backends and current pinned inputs.
-  - On the b3738/b0721, b3731/b2277, b3736/b2286, and b0116/b3731 examples, the terminal endpoint h metrics were nearly identical across GLPK and HiGHS (typically ≤5.2e-9 L1), even where intermediate double-KO states, and hence chi, varied substantially. Thus the source's sequential endpoint metrics may be more stable than the intermediate same-double-bounds order contrast on these examples; this is not established for all 160 rows.
-  - The control b2464/b0008 gave zero chi and effectively zero endpoint distances in both backends.
+Numerical safeguards
+  - GLPK automatic matrix scaling was enabled and simplex presolve disabled; bound and reduced-cost tolerances were set to 1e-9.
+  - A first exploratory GLPK configuration (presolve on, no explicit scaling) returned auxiliary MOMA variables below their zero lower bounds and objective/flux-L1 inconsistencies. That run was rejected and is not the result analyzed below. The corrected configuration's all-row record has maximum GLPK stoichiometric residual `7.34e-10`, maximum flux-bound violation `1.57e-9`, maximum linking-row reconstructed residual `1.43e-9`, maximum positive-part cone violation `6.60e-9`, and maximum GLPK objective versus reconstructed flux L1 discrepancy `1.04e-7`.
+  - The HiGHS and GLPK MOMA primary objective values differ by at most `8.49e-6` over the 960 stage solutions (4 exceed `1e-6`; 40 exceed `1e-9`). The agreement is numerical, not exact.
 
-Interpretation and adjudication
-  This strengthens the optimal-face/backend-sensitivity explanation for some large discrepancies: independent solvers agree on objective values but can select highly different optimal flux vectors, and one tested GLPK chi is close to the archived value while HiGHS is far away. It simultaneously weakens any claim that this mechanism explains all discrepancies: the b3731/b2277 archive value is not reproduced by either independent backend, which closely agree with one another. The archived MOMA table therefore remains only partially reproducible; do not choose between the stored and fresh values by selecting whichever solver matches a given row. The data do not establish which backend/version or tie-breaking path generated the deposited values.
+All-row comparison with deposited CSV
+  Metric            Backend   Median abs err   95th pct abs err   Max abs err   Rows >1e-6   Rows >1
+  chi               HiGHS       0                  1.16553          260.515       30          9
+  chi               GLPK        0                  1.18457          207.431       36         11
+  h_ifirst          HiGHS       8.0e-13            0.001492         18.8556       23          5
+  h_ifirst          GLPK        1.89e-9            0.001492         18.8556       22          5
+  h_jfirst          HiGHS       8.5e-13            4.73e-7           4.16350       5          1
+  h_jfirst          GLPK        1.89e-9            4.73e-7           4.16350       4          1
+  h_asym            HiGHS       0                  1.16553          260.515       30          9
+  h_asym            GLPK        0                  1.16553          260.515       30          9
 
-Scope limits
-  - Five selected pairs only, not all 160 rows.
-  - Primary LP objective agreement is numerical (≤6.46e-10), not an exact rational certificate.
-  - The fresh WT reference uses the pinned HiGHS engine; this isolates the MOMA-stage backend comparison conditional on that reference, but does not rule out an archive WT-reference difference.
-  - No exact optimal-face proof, historical runtime identification, broad MOMA statistics refresh, or manuscript revision is implied.
+  At chi cutoff 1e-6, the deposited table has 30 positives, fresh HiGHS has 30 with no row-label flips, and GLPK has 36 with 6 flips. At cutoff 1e-9, counts are 31 deposited, 30 HiGHS, and 61 GLPK; this very low threshold is especially sensitive to numerical/backend choices. These are operational threshold counts, not biological validation.
 
-Inputs
-  - model `m1_detector_inputs/data__bigg_models__iML1515.json`
-  - generator engine `prediction_test/gse4706/model_source/lp_engine.py`
-  - path table `multiplicity_inputs/m1_m3/m3_path.csv`
-  - fresh all-row comparator `V37_M3_MOMA_WT_RESTORATION_RERUN.csv`
-  Their SHA-256 hashes are embedded in the JSON result.
+Backend sensitivity and counterevidence
+  - For 32/160 ordered rows, GLPK and HiGHS chi values differ by more than 1e-6; for 4 rows the difference exceeds 1. The maximum backend difference is `259.013` on b3738/b0721: deposited chi `177.165`, HiGHS `437.680`, GLPK `178.667`. This independently demonstrates that the same sequence of L1 objectives can return materially different intermediate optimal flux vectors and chi contrasts, while some GLPK chi values happen to be near the deposited value.
+  - For that b3738/b0721 row, the maximum stagewise primal flux L1 difference between backends is `264.27`; nonetheless terminal endpoint h metrics are nearly backend-invariant. Across all rows, HiGHS-vs-GLPK h_ifirst and h_jfirst differences have maxima `2.86e-6`; h_asym differs by at most `3.69e-8`. Terminal-state vector L1 differences have maxima `1.04e-5` and 95th percentiles below `1.3e-8`. The large chi sensitivity is therefore concentrated in selected intermediate states rather than a broad divergence of terminal endpoint metrics.
+  - This does **not** establish that the deposited table came from GLPK or that backend variation explains all differences. For b3731/b2277, both fresh backends give chi `19.051489` while the deposited value is `226.483`. Conversely, other row pairs have GLPK closer than HiGHS, and the full GLPK run has more chi threshold flips and more >1 errors than the HiGHS run. Do not pick a backend row-by-row to match the archive.
+  - Across all 160 rows, median absolute discrepancy from deposited values is zero for chi under both new backends, which shows substantial exact numerical agreement on the large majority; the discrepancies are concentrated in a smaller set of high-leverage rows. Historical model/reference/runtime provenance remains open.
 
-Artifacts
-  `audit_v37_moma_glpk_backend_diagnostic.py`
-  `V37_M3_MOMA_GLPK_BACKEND_DIAGNOSTIC.json`
+Adjudication
+  Supported: L1-MOMA endpoint selection can be solver-sensitive even when primary objectives agree closely; the independent all-row experiment supports that explanation for some intermediate-state and chi discrepancies. Also supported: terminal h metrics are highly stable between these two newly run backends on this dataset.
+  Not supported: the broad claim that solver differences explain every deposited/fresh discrepancy, that GLPK is the archived backend, that either returned primal solution is uniquely determined, or that the full historical table has been reproduced. Archive reconciliation remains open.
+  Interpretation of h remains the terminal flux distance from the WT pFBA reference; the added WT-bounds MOMA step leaves the terminal state in place and is not a flux reset. No physical “memory” carrier is inferred.
+
+Inputs and artifacts
+  Inputs: `m1_detector_inputs/data__bigg_models__iML1515.json`, `prediction_test/gse4706/model_source/lp_engine.py`, `multiplicity_inputs/m1_m3/m3_path.csv`. SHA-256 hashes and per-row/per-stage diagnostics are embedded in `V37_M3_MOMA_GLPK_BACKEND_DIAGNOSTIC.json`.
+  Script: `audit_v37_moma_glpk_backend_diagnostic.py`
+  Result: `V37_M3_MOMA_GLPK_BACKEND_DIAGNOSTIC.json`
+  A separate 3-row feasibility probe is retained as `V37_M3_MOMA_GLPK_BACKEND_PROBE.json`; it is diagnostic only and not the all-row result.
 
 No manuscript, PDF, release checksum, freeze, or main-branch edits; Dropbox was not accessed.
