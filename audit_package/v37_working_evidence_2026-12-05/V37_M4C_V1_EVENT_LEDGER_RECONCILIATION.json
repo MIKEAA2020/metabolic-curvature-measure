@@ -11,6 +11,10 @@
     "non_atoms_L1_gt_1e-3": 6,
     "non_atoms_L1_le_1e-3": 5
   },
+  "m4c_segment_ls_threshold_counts_on_v1_nonatoms": {
+    "L2_gt_1e-3": 7,
+    "L2_le_1e-3": 4
+  },
   "classification_coordinate_match": {
     "recomputed_atom_t": [
       0.0358291625976562
@@ -144,7 +148,7 @@
     "scipy": "1.17.1",
     "cobra": "0.30.0",
     "highs": "1.16.0",
-    "seconds": 106.95664882659912
+    "seconds": 105.27174758911133
   },
   "reproduction_gate": {
     "recomputed_eventwise_L1_max_abs_difference": 15784.34081804548,
@@ -178,6 +182,7 @@
       "v1_probe_d": 0.0002,
       "v1_res_floor_field": 5e-10,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
       "v1_l2_below_v1_res_floor": true
@@ -206,6 +211,7 @@
       "v1_probe_d": 1.5258789062496964e-07,
       "v1_res_floor_field": 6.553600000001304e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
       "v1_l2_below_v1_res_floor": false
@@ -234,6 +240,7 @@
       "v1_probe_d": 1.5258789062496964e-07,
       "v1_res_floor_field": 6.553600000001304e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
       "v1_l2_below_v1_res_floor": false
@@ -262,6 +269,7 @@
       "v1_probe_d": 4.577636718750174e-07,
       "v1_res_floor_field": 2.1845333333332506e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
       "v1_l2_below_v1_res_floor": false
@@ -290,6 +298,7 @@
       "v1_probe_d": 9.155273437491672e-07,
       "v1_res_floor_field": 1.0922666666676601e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
       "v1_l2_below_v1_res_floor": false
@@ -318,6 +327,7 @@
       "v1_probe_d": 9.155273437491672e-07,
       "v1_res_floor_field": 1.0922666666676601e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
       "v1_l2_below_v1_res_floor": false
@@ -346,6 +356,7 @@
       "v1_probe_d": 3.0517578124972244e-07,
       "v1_res_floor_field": 3.276800000002981e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
       "v1_l2_below_v1_res_floor": false
@@ -374,6 +385,7 @@
       "v1_probe_d": 3.0517578124972244e-07,
       "v1_res_floor_field": 3.276800000002981e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
       "v1_l2_below_v1_res_floor": false
@@ -402,6 +414,7 @@
       "v1_probe_d": 1.5258789062486122e-07,
       "v1_res_floor_field": 6.553600000005961e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": false,
       "l1_below_1e-3_55solve": true,
       "v1_l2_below_v1_res_floor": false
@@ -430,6 +443,7 @@
       "v1_probe_d": 1.5258789062486122e-07,
       "v1_res_floor_field": 6.553600000005961e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
       "v1_l2_below_v1_res_floor": false
@@ -458,6 +472,7 @@
       "v1_probe_d": 1.5258789062486122e-07,
       "v1_res_floor_field": 6.553600000005961e-07,
       "v1_abs_dphi_below_res_floor": false,
+      "v1_value_atom_from_pinned_json": true,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
       "v1_l2_below_v1_res_floor": false
@@ -486,6 +501,7 @@
       "v1_probe_d": 1.5258789062486122e-07,
       "v1_res_floor_field": 6.553600000005961e-07,
       "v1_abs_dphi_below_res_floor": true,
+      "v1_value_atom_from_pinned_json": false,
       "l1_material_gt_1e-3_55solve": true,
       "l1_below_1e-3_55solve": false,
       "v1_l2_below_v1_res_floor": false

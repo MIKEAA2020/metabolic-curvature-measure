@@ -16,7 +16,7 @@ Therefore the earlier contrast was right that these numbers cannot be merged as 
 
 - The stored AX-8c artifact has 12 candidates, one value atom and 11 non-atoms. Among the 11 non-atoms, six have AX-8c local-probe L1 jump `>1e-3`, and five are `<=1e-3`. This is an operational threshold on AX-8c's estimator, not a universal materiality boundary.
 - The V1 value-layer record classifies 11 events as non-atoms under its value-slope rule. The V1 CSV's L2 flux values are inherited M4c segment-LS values; they are not flux jumps computed by the V1 253-solve loop.
-- The M4c CSV's 11/12 `kinked` marks use its own saved flag (`norm(jump)>1e-6`); that is yet another threshold/estimator.
+- The M4c CSV's 11/12 `kinked` marks use its own saved flag (`norm(jump)>1e-6`). If the same numerical cutoff `1e-3` is separately applied to the M4c/V1 inherited L2 norms and the V1 value atom is excluded, 7/11 V1 non-atom rows exceed it and 4/11 do not. This is an L2 threshold on segment-LS values, not the AX-8c L1 threshold.
 - Thus **“11 invisible → 6 material flux events” is not a valid same-ledger correction**. A defensible description keeps the value-layer classification, M4c segment-LS event jumps, and AX-8c local-probe flux jumps distinct. No universal 11-vs-6 adjudication follows from comparing those differently defined objects. The 1e-3 AX-8c L1 threshold is explicit but operational. Per-event dual vectors are absent; “dual-only” is not established.
 
 ## Numerical replay remains an open issue
