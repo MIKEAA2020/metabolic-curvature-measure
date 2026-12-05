@@ -1,0 +1,520 @@
+{
+  "status": "Selected-row independent raw-JSON GLPK 5.0 backend comparison for the MOMA sequence; raw-JSON stoichiometry, pinned gene-bound logic, same freshly computed WT pFBA reference.",
+  "n_selected_pairs": 5,
+  "rows": [
+    {
+      "g1": "b3738",
+      "g2": "b0721",
+      "stages": [
+        {
+          "stage": "single_b3738",
+          "objective_highs": 272.9656969818407,
+          "objective_glpk": 272.9656969822401,
+          "objective_absdiff": 3.993818609160371e-10,
+          "flux_l1_between_solvers": 0.2933342976734536,
+          "flux_maxabs_between_solvers": 0.07190734019023282,
+          "highs_ref_distance": 272.9656969818407,
+          "glpk_ref_distance": 272.9656969822401
+        },
+        {
+          "stage": "single_b0721",
+          "objective_highs": 178.92277038749202,
+          "objective_glpk": 178.92277038741307,
+          "objective_absdiff": 7.895550879766233e-11,
+          "flux_l1_between_solvers": 0.5982328412251747,
+          "flux_maxabs_between_solvers": 0.07944630762676108,
+          "highs_ref_distance": 178.92277038749202,
+          "glpk_ref_distance": 178.92277038741307
+        },
+        {
+          "stage": "double_from_b3738",
+          "objective_highs": 150.01278892413643,
+          "objective_glpk": 150.01278892408408,
+          "objective_absdiff": 5.235278877080418e-11,
+          "flux_l1_between_solvers": 0.8069949207716017,
+          "flux_maxabs_between_solvers": 0.26715878412915117,
+          "highs_ref_distance": 150.01278892413643,
+          "glpk_ref_distance": 150.01278892408408
+        },
+        {
+          "stage": "double_from_b0721",
+          "objective_highs": 297.8060682329038,
+          "objective_glpk": 297.8060682329807,
+          "objective_absdiff": 7.690914571867324e-11,
+          "flux_l1_between_solvers": 258.9290594208055,
+          "flux_maxabs_between_solvers": 64.61332283383274,
+          "highs_ref_distance": 297.8060682329038,
+          "glpk_ref_distance": 297.8060682329807
+        },
+        {
+          "stage": "terminal_g2_bounds_from_b3738",
+          "objective_highs": 7.394553719342056e-13,
+          "objective_glpk": -2.6402031525839598e-11,
+          "objective_absdiff": 2.7141486897773803e-11,
+          "flux_l1_between_solvers": 1.2562095622786837e-09,
+          "flux_maxabs_between_solvers": 2.972129486966679e-11,
+          "highs_ref_distance": 7.394553719342056e-13,
+          "glpk_ref_distance": -2.6402031525839598e-11
+        },
+        {
+          "stage": "terminal_g1_bounds_from_b0721",
+          "objective_highs": 1.0539541146391652e-13,
+          "objective_glpk": -1.541998190385781e-10,
+          "objective_absdiff": 1.54305214450042e-10,
+          "flux_l1_between_solvers": 5.1744342389412164e-09,
+          "flux_maxabs_between_solvers": 8.654724683706964e-11,
+          "highs_ref_distance": 1.0539541146391652e-13,
+          "glpk_ref_distance": -1.541998190385781e-10
+        }
+      ],
+      "metrics": {
+        "chi_between_double_states_highs": 437.6801684533284,
+        "chi_between_double_states_glpk": 179.15575759771295,
+        "h_ifirst_highs": 388.86737367828107,
+        "h_ifirst_glpk": 388.86737367905937,
+        "h_jfirst_highs": 433.5735588520872,
+        "h_jfirst_glpk": 433.5735588549484,
+        "h_asym_highs": 437.6801684533289,
+        "h_asym_glpk": 437.680168456443,
+        "terminal_i_solver_distance": 1.2562095622786837e-09,
+        "terminal_j_solver_distance": 5.1744342389412164e-09
+      },
+      "deposited_metrics": {
+        "chi": 177.16540080371055,
+        "h_ifirst": 387.2082488576243,
+        "h_jfirst": 433.5735588520876,
+        "h_asym": 177.16540080371064
+      },
+      "fresh_highs_metrics": {
+        "chi_between_double_states_highs": 437.6801684533284,
+        "h_ifirst_highs": 388.86737367828107,
+        "h_jfirst_highs": 433.5735588520872,
+        "h_asym_highs": 437.6801684533289
+      },
+      "backend_delta_vs_deposited": {
+        "chi_highs": 260.51476764961785,
+        "chi_glpk": 1.9903567940023947,
+        "h_ifirst_highs": 1.659124820656757,
+        "h_ifirst_glpk": 1.6591248214350571,
+        "h_jfirst_highs": -3.979039320256561e-13,
+        "h_jfirst_glpk": 2.860758741007885e-09,
+        "h_asym_highs": 260.5147676496183,
+        "h_asym_glpk": 260.5147676527324
+      }
+    },
+    {
+      "g1": "b3731",
+      "g2": "b2277",
+      "stages": [
+        {
+          "stage": "single_b3731",
+          "objective_highs": 272.9656969818407,
+          "objective_glpk": 272.9656969822401,
+          "objective_absdiff": 3.993818609160371e-10,
+          "flux_l1_between_solvers": 0.2933342976734536,
+          "flux_maxabs_between_solvers": 0.07190734019023282,
+          "highs_ref_distance": 272.9656969818407,
+          "glpk_ref_distance": 272.9656969822401
+        },
+        {
+          "stage": "single_b2277",
+          "objective_highs": 124.8167629404316,
+          "objective_glpk": 124.81676294067894,
+          "objective_absdiff": 2.473399263180909e-10,
+          "flux_l1_between_solvers": 0.10150221389523709,
+          "flux_maxabs_between_solvers": 0.005276885544744902,
+          "highs_ref_distance": 124.8167629404316,
+          "glpk_ref_distance": 124.81676294067894
+        },
+        {
+          "stage": "double_from_b3731",
+          "objective_highs": 131.98923685350388,
+          "objective_glpk": 131.98923685341123,
+          "objective_absdiff": 9.265477274311706e-11,
+          "flux_l1_between_solvers": 2.3421339390455194e-09,
+          "flux_maxabs_between_solvers": 4.8618886694384855e-11,
+          "highs_ref_distance": 131.98923685350388,
+          "glpk_ref_distance": 131.98923685341123
+        },
+        {
+          "stage": "double_from_b2277",
+          "objective_highs": 171.68268922878673,
+          "objective_glpk": 171.6826892288521,
+          "objective_absdiff": 6.536993168992922e-11,
+          "flux_l1_between_solvers": 0.010234488041254767,
+          "flux_maxabs_between_solvers": 0.0025586218498499583,
+          "highs_ref_distance": 171.68268922878673,
+          "glpk_ref_distance": 171.6826892288521
+        },
+        {
+          "stage": "terminal_g2_bounds_from_b3731",
+          "objective_highs": 2.189416183073778e-13,
+          "objective_glpk": -6.292838596533936e-11,
+          "objective_absdiff": 6.314732758364673e-11,
+          "flux_l1_between_solvers": 1.2699066851630876e-09,
+          "flux_maxabs_between_solvers": 1.70325975545893e-11,
+          "highs_ref_distance": 2.189416183073778e-13,
+          "glpk_ref_distance": -6.292838596533936e-11
+        },
+        {
+          "stage": "terminal_g1_bounds_from_b2277",
+          "objective_highs": 2.0241620879435374e-13,
+          "objective_glpk": -2.911509416202444e-11,
+          "objective_absdiff": 2.931751037081879e-11,
+          "flux_l1_between_solvers": 8.016419777183438e-10,
+          "flux_maxabs_between_solvers": 1.460055351372996e-11,
+          "highs_ref_distance": 2.0241620879435374e-13,
+          "glpk_ref_distance": -2.911509416202444e-11
+        }
+      ],
+      "metrics": {
+        "chi_between_double_states_highs": 19.051489023936696,
+        "chi_between_double_states_glpk": 19.051489024703827,
+        "h_ifirst_highs": 291.821302246627,
+        "h_ifirst_glpk": 291.8213022475493,
+        "h_jfirst_highs": 295.15464379674796,
+        "h_jfirst_glpk": 295.15464379707396,
+        "h_asym_highs": 19.05148902393674,
+        "h_asym_glpk": 19.05148902470882,
+        "terminal_i_solver_distance": 1.2699066851630876e-09,
+        "terminal_j_solver_distance": 8.016419777183438e-10
+      },
+      "deposited_metrics": {
+        "chi": 226.4825294453556,
+        "h_ifirst": 272.96569698184186,
+        "h_jfirst": 295.15464379674967,
+        "h_asym": 226.4825294453556
+      },
+      "fresh_highs_metrics": {
+        "chi_between_double_states_highs": 19.051489023936696,
+        "h_ifirst_highs": 291.821302246627,
+        "h_jfirst_highs": 295.15464379674796,
+        "h_asym_highs": 19.05148902393674
+      },
+      "backend_delta_vs_deposited": {
+        "chi_highs": -207.4310404214189,
+        "chi_glpk": -207.43104042065175,
+        "h_ifirst_highs": 18.85560526478514,
+        "h_ifirst_glpk": 18.855605265707425,
+        "h_jfirst_highs": -1.7053025658242404e-12,
+        "h_jfirst_glpk": 3.242917046009097e-10,
+        "h_asym_highs": -207.43104042141886,
+        "h_asym_glpk": -207.43104042064678
+      }
+    },
+    {
+      "g1": "b3736",
+      "g2": "b2286",
+      "stages": [
+        {
+          "stage": "single_b3736",
+          "objective_highs": 272.9656969818407,
+          "objective_glpk": 272.9656969822401,
+          "objective_absdiff": 3.993818609160371e-10,
+          "flux_l1_between_solvers": 0.2933342976734536,
+          "flux_maxabs_between_solvers": 0.07190734019023282,
+          "highs_ref_distance": 272.9656969818407,
+          "glpk_ref_distance": 272.9656969822401
+        },
+        {
+          "stage": "single_b2286",
+          "objective_highs": 124.8167629404316,
+          "objective_glpk": 124.81676294067894,
+          "objective_absdiff": 2.473399263180909e-10,
+          "flux_l1_between_solvers": 0.10150221389523709,
+          "flux_maxabs_between_solvers": 0.005276885544744902,
+          "highs_ref_distance": 124.8167629404316,
+          "glpk_ref_distance": 124.81676294067894
+        },
+        {
+          "stage": "double_from_b3736",
+          "objective_highs": 131.98923685350388,
+          "objective_glpk": 131.98923685341123,
+          "objective_absdiff": 9.265477274311706e-11,
+          "flux_l1_between_solvers": 2.3421339390455194e-09,
+          "flux_maxabs_between_solvers": 4.8618886694384855e-11,
+          "highs_ref_distance": 131.98923685350388,
+          "glpk_ref_distance": 131.98923685341123
+        },
+        {
+          "stage": "double_from_b2286",
+          "objective_highs": 171.68268922878673,
+          "objective_glpk": 171.6826892288521,
+          "objective_absdiff": 6.536993168992922e-11,
+          "flux_l1_between_solvers": 0.010234488041254767,
+          "flux_maxabs_between_solvers": 0.0025586218498499583,
+          "highs_ref_distance": 171.68268922878673,
+          "glpk_ref_distance": 171.6826892288521
+        },
+        {
+          "stage": "terminal_g2_bounds_from_b3736",
+          "objective_highs": 2.189416183073778e-13,
+          "objective_glpk": -6.292838596533936e-11,
+          "objective_absdiff": 6.314732758364673e-11,
+          "flux_l1_between_solvers": 1.2699066851630876e-09,
+          "flux_maxabs_between_solvers": 1.70325975545893e-11,
+          "highs_ref_distance": 2.189416183073778e-13,
+          "glpk_ref_distance": -6.292838596533936e-11
+        },
+        {
+          "stage": "terminal_g1_bounds_from_b2286",
+          "objective_highs": 2.0241620879435374e-13,
+          "objective_glpk": -2.911509416202444e-11,
+          "objective_absdiff": 2.931751037081879e-11,
+          "flux_l1_between_solvers": 8.016419777183438e-10,
+          "flux_maxabs_between_solvers": 1.460055351372996e-11,
+          "highs_ref_distance": 2.0241620879435374e-13,
+          "glpk_ref_distance": -2.911509416202444e-11
+        }
+      ],
+      "metrics": {
+        "chi_between_double_states_highs": 19.051489023936696,
+        "chi_between_double_states_glpk": 19.051489024703827,
+        "h_ifirst_highs": 291.821302246627,
+        "h_ifirst_glpk": 291.8213022475493,
+        "h_jfirst_highs": 295.15464379674796,
+        "h_jfirst_glpk": 295.15464379707396,
+        "h_asym_highs": 19.05148902393674,
+        "h_asym_glpk": 19.05148902470882,
+        "terminal_i_solver_distance": 1.2699066851630876e-09,
+        "terminal_j_solver_distance": 8.016419777183438e-10
+      },
+      "deposited_metrics": {
+        "chi": 226.4825294453556,
+        "h_ifirst": 272.96569698184186,
+        "h_jfirst": 295.15464379674967,
+        "h_asym": 226.4825294453556
+      },
+      "fresh_highs_metrics": {
+        "chi_between_double_states_highs": 19.051489023936696,
+        "h_ifirst_highs": 291.821302246627,
+        "h_jfirst_highs": 295.15464379674796,
+        "h_asym_highs": 19.05148902393674
+      },
+      "backend_delta_vs_deposited": {
+        "chi_highs": -207.4310404214189,
+        "chi_glpk": -207.43104042065175,
+        "h_ifirst_highs": 18.85560526478514,
+        "h_ifirst_glpk": 18.855605265707425,
+        "h_jfirst_highs": -1.7053025658242404e-12,
+        "h_jfirst_glpk": 3.242917046009097e-10,
+        "h_asym_highs": -207.43104042141886,
+        "h_asym_glpk": -207.43104042064678
+      }
+    },
+    {
+      "g1": "b0116",
+      "g2": "b3731",
+      "stages": [
+        {
+          "stage": "single_b0116",
+          "objective_highs": 100.42549287096969,
+          "objective_glpk": 100.42549287069457,
+          "objective_absdiff": 2.751221472863108e-10,
+          "flux_l1_between_solvers": 0.06452010775610881,
+          "flux_maxabs_between_solvers": 0.00449231435856845,
+          "highs_ref_distance": 100.42549287096969,
+          "glpk_ref_distance": 100.42549287069457
+        },
+        {
+          "stage": "single_b3731",
+          "objective_highs": 272.9656969818407,
+          "objective_glpk": 272.9656969822401,
+          "objective_absdiff": 3.993818609160371e-10,
+          "flux_l1_between_solvers": 0.2933342976734536,
+          "flux_maxabs_between_solvers": 0.07190734019023282,
+          "highs_ref_distance": 272.9656969818407,
+          "glpk_ref_distance": 272.9656969822401
+        },
+        {
+          "stage": "double_from_b0116",
+          "objective_highs": 285.2361193812596,
+          "objective_glpk": 285.23611938118273,
+          "objective_absdiff": 7.685230229981244e-11,
+          "flux_l1_between_solvers": 196.4727554278248,
+          "flux_maxabs_between_solvers": 48.90029265866472,
+          "highs_ref_distance": 285.2361193812596,
+          "glpk_ref_distance": 285.23611938118273
+        },
+        {
+          "stage": "double_from_b3731",
+          "objective_highs": 126.34703273678514,
+          "objective_glpk": 126.34703273677844,
+          "objective_absdiff": 6.693312570860144e-12,
+          "flux_l1_between_solvers": 5.692838898621587,
+          "flux_maxabs_between_solvers": 0.4343994828580282,
+          "highs_ref_distance": 126.34703273678514,
+          "glpk_ref_distance": 126.34703273677844
+        },
+        {
+          "stage": "terminal_g2_bounds_from_b0116",
+          "objective_highs": 1.0281155809511999e-13,
+          "objective_glpk": -5.5122603842039564e-11,
+          "objective_absdiff": 5.5225415400134684e-11,
+          "flux_l1_between_solvers": 2.9939396106124113e-09,
+          "flux_maxabs_between_solvers": 6.567065264745694e-11,
+          "highs_ref_distance": 1.0281155809511999e-13,
+          "glpk_ref_distance": -5.5122603842039564e-11
+        },
+        {
+          "stage": "terminal_g1_bounds_from_b3731",
+          "objective_highs": 7.903139948028937e-14,
+          "objective_glpk": -8.221330753907629e-11,
+          "objective_absdiff": 8.229233893855658e-11,
+          "flux_l1_between_solvers": 4.2129284398083744e-09,
+          "flux_maxabs_between_solvers": 8.969891496235505e-11,
+          "highs_ref_distance": 7.903139948028937e-14,
+          "glpk_ref_distance": -8.221330753907629e-11
+        }
+      ],
+      "metrics": {
+        "chi_between_double_states_highs": 270.60515841148845,
+        "chi_between_double_states_glpk": 78.32956152118959,
+        "h_ifirst_highs": 383.38728793343637,
+        "h_ifirst_glpk": 383.38728793546295,
+        "h_jfirst_highs": 390.13629866723494,
+        "h_jfirst_glpk": 390.13629866935923,
+        "h_asym_highs": 270.60515841148845,
+        "h_asym_glpk": 270.60515841545043,
+        "terminal_i_solver_distance": 2.9939396106124113e-09,
+        "terminal_j_solver_distance": 4.2129284398083744e-09
+      },
+      "deposited_metrics": {
+        "chi": 119.43664006550162,
+        "h_ifirst": 383.386062103771,
+        "h_jfirst": 394.2998023287213,
+        "h_asym": 119.43664006550162
+      },
+      "fresh_highs_metrics": {
+        "chi_between_double_states_highs": 270.60515841148845,
+        "h_ifirst_highs": 383.38728793343637,
+        "h_jfirst_highs": 390.13629866723494,
+        "h_asym_highs": 270.60515841148845
+      },
+      "backend_delta_vs_deposited": {
+        "chi_highs": 151.16851834598683,
+        "chi_glpk": -41.10707854431203,
+        "h_ifirst_highs": 0.0012258296653726575,
+        "h_ifirst_glpk": 0.0012258316919542267,
+        "h_jfirst_highs": -4.163503661486345,
+        "h_jfirst_glpk": -4.16350365936205,
+        "h_asym_highs": 151.16851834598683,
+        "h_asym_glpk": 151.1685183499488
+      }
+    },
+    {
+      "g1": "b2464",
+      "g2": "b0008",
+      "stages": [
+        {
+          "stage": "single_b2464",
+          "objective_highs": 1.2790610029761072e-13,
+          "objective_glpk": 6.457575597536516e-10,
+          "objective_absdiff": 6.45629653653354e-10,
+          "flux_l1_between_solvers": 9.878086280795269e-09,
+          "flux_maxabs_between_solvers": 3.680735716216077e-10,
+          "highs_ref_distance": 1.2790610029761072e-13,
+          "glpk_ref_distance": 6.457575597536516e-10
+        },
+        {
+          "stage": "single_b0008",
+          "objective_highs": 1.2790610029761072e-13,
+          "objective_glpk": 6.457575597536516e-10,
+          "objective_absdiff": 6.45629653653354e-10,
+          "flux_l1_between_solvers": 9.878086280795269e-09,
+          "flux_maxabs_between_solvers": 3.680735716216077e-10,
+          "highs_ref_distance": 1.2790610029761072e-13,
+          "glpk_ref_distance": 6.457575597536516e-10
+        },
+        {
+          "stage": "double_from_b2464",
+          "objective_highs": 2.9687714223061907e-13,
+          "objective_glpk": -3.8445325418047993e-10,
+          "objective_absdiff": 3.8475013132271055e-10,
+          "flux_l1_between_solvers": 4.240305785765747e-09,
+          "flux_maxabs_between_solvers": 5.983635809059251e-11,
+          "highs_ref_distance": 2.9687714223061907e-13,
+          "glpk_ref_distance": -3.8445325418047993e-10
+        },
+        {
+          "stage": "double_from_b0008",
+          "objective_highs": 2.9687714223061907e-13,
+          "objective_glpk": -3.8445325418047993e-10,
+          "objective_absdiff": 3.8475013132271055e-10,
+          "flux_l1_between_solvers": 4.240305785765747e-09,
+          "flux_maxabs_between_solvers": 5.983635809059251e-11,
+          "highs_ref_distance": 2.9687714223061907e-13,
+          "glpk_ref_distance": -3.8445325418047993e-10
+        },
+        {
+          "stage": "terminal_g2_bounds_from_b2464",
+          "objective_highs": 2.6591384162055157e-13,
+          "objective_glpk": 3.017642774500706e-11,
+          "objective_absdiff": 2.991051390338651e-11,
+          "flux_l1_between_solvers": 8.868322657967131e-10,
+          "flux_maxabs_between_solvers": 1.8436696613832737e-11,
+          "highs_ref_distance": 2.6591384162055157e-13,
+          "glpk_ref_distance": 3.017642774500706e-11
+        },
+        {
+          "stage": "terminal_g1_bounds_from_b0008",
+          "objective_highs": 2.6591384162055157e-13,
+          "objective_glpk": 3.017642774500706e-11,
+          "objective_absdiff": 2.991051390338651e-11,
+          "flux_l1_between_solvers": 8.868322657967131e-10,
+          "flux_maxabs_between_solvers": 1.8436696613832737e-11,
+          "highs_ref_distance": 2.6591384162055157e-13,
+          "glpk_ref_distance": 3.017642774500706e-11
+        }
+      ],
+      "metrics": {
+        "chi_between_double_states_highs": 0.0,
+        "chi_between_double_states_glpk": 0.0,
+        "h_ifirst_highs": 1.3489301991083608e-13,
+        "h_ifirst_glpk": 8.868634022484335e-10,
+        "h_jfirst_highs": 1.3489301991083608e-13,
+        "h_jfirst_glpk": 8.868634022484335e-10,
+        "h_asym_highs": 0.0,
+        "h_asym_glpk": 0.0,
+        "terminal_i_solver_distance": 8.868322657967131e-10,
+        "terminal_j_solver_distance": 8.868322657967131e-10
+      },
+      "deposited_metrics": {
+        "chi": 0.0,
+        "h_ifirst": 1.0012428444830881e-13,
+        "h_jfirst": 1.0012428444830881e-13,
+        "h_asym": 0.0
+      },
+      "fresh_highs_metrics": {
+        "chi_between_double_states_highs": 0.0,
+        "h_ifirst_highs": 1.3489301991083608e-13,
+        "h_jfirst_highs": 1.3489301991083608e-13,
+        "h_asym_highs": 0.0
+      },
+      "backend_delta_vs_deposited": {
+        "chi_highs": 0.0,
+        "chi_glpk": 0.0,
+        "h_ifirst_highs": 3.476873546252727e-14,
+        "h_ifirst_glpk": 8.867632779639852e-10,
+        "h_jfirst_highs": 3.476873546252727e-14,
+        "h_jfirst_glpk": 8.867632779639852e-10,
+        "h_asym_highs": 0.0,
+        "h_asym_glpk": 0.0
+      }
+    }
+  ],
+  "solver": "GLPK 5.0 simplex, tol_bnd=tol_dj=1e-9; source HiGHS with pinned LPEngine, SciPy/HiGHS versions recorded in prior rerun JSON.",
+  "wt_reference": {
+    "biomass": 0.8769972144269699,
+    "pFBA_L1": 769.7902364345663
+  },
+  "model_sha256": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+  "engine_sha256": "a064a2bbadf8991799b80aa0b7c3c6d8f17cd44ca02d319ba75a01b6cb8feb50",
+  "path_sha256": "d95025c700ca0bbc9b922f2f733e717d074f7c16e3f12cc2b1eee9acaa26c3aa",
+  "runtime_seconds": 19.71115016937256,
+  "caveats": [
+    "Selected diagnostic only, not the full 160-row rerun.",
+    "Backend differences under near-degenerate LPs are evidence of numerical/backend sensitivity, not proof of exact non-unique optima.",
+    "No manuscript, PDF, checksums or freeze edited; Dropbox not accessed."
+  ]
+}
