@@ -1,0 +1,18 @@
+PASS leaf 0 order 0 pruned False deductions 251
+PASS leaf 1 order 0 pruned False deductions 251
+PASS leaf 2 order 0 pruned False deductions 496
+PASS leaf 3 order 0 pruned False deductions 511
+PASS leaf 4 order 1 pruned False deductions 19
+PASS leaf 5 order 1 pruned False deductions 15
+PASS leaf 6 order 1 pruned False deductions 18
+PASS leaf 7 order 1 pruned True deductions 4
+PASS exact 6-split coverage, seven surviving boxes and one rational row-contradiction pruning.
+leaf 0 b1852_b2029_eps0.125_rev0 exact certified component upper 435872617345897/500000000000000 ~ 0.871745234691794
+leaf 1 b1852_b2029_eps0.125_rev0 exact certified component upper 435866791408551/500000000000000 ~ 0.871733582817102
+leaf 2 b1852_b2029_eps0.125_rev0 exact certified component upper 174346839275249/200000000000000 ~ 0.871734196376245
+leaf 3 b1852_b2029_eps0.125_rev0 exact certified component upper 871728855547373/1000000000000000 ~ 0.871728855547373
+leaf 4 b1852_b2029_eps0.125_rev1 exact certified component upper -871782874297151/1000000000000000 ~ -0.871782874297151
+leaf 5 b1852_b2029_eps0.125_rev1 exact certified component upper -27243783951581/31250000000000 ~ -0.871801086450592
+leaf 6 b1852_b2029_eps0.125_rev1 exact certified component upper -87176671046053/100000000000000 ~ -0.87176671046053
+EXACT exhaustive branch difference upper -671117773/31250000000000 ~ -2.1475768736e-05
+PASS strict negative sign over all 7.5e-7-near-optimal first-stage choices and all 1e-5-near-optimal joint selections.
