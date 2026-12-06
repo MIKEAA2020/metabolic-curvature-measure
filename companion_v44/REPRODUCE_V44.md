@@ -1,0 +1,7 @@
+# Reproducing v44
+
+The compact package contains the main source and its TeX inputs, figures, bibliography, PDFs, structural scan and integrity inventory. Use pdflatex, bibtex, then two pdflatex passes for `companion_categorical_v44.tex`; run pdflatex twice on the supplement. The manifest excludes itself and transient build outputs.
+
+The scientific inputs are separately versioned: restore `companion_v41/` from immutable GitHub commit `da6ecab42d676d4e478bb947845a636b61554f59` and `selector_gap_work/` from `917c922fc81a734b47e0570c5b440e04c6b4cdc6` in the same `/home/user/` layout. Script paths are absolute and must be adapted for a different layout. With NumPy and SciPy installed, run `OPENBLAS_NUM_THREADS=1 python3 /home/user/selector_gap_work/verify_asymmetric_optimal_segments.py`. It replays the first-stage exact optimality, endpoint membership and prior local sign/tracking certificates and independently checks the asymmetric inequality, margin and sharper rational tracking inequalities. The global bound remains as checked by `verify_round2_branch_global_bound.py`; the latter takes several minutes.
+
+The v43 integration report is preserved at the v43 checkpoint. Its suggested test of containment in the original reverse ball is now resolved negatively by an exact witness: the reverse optimal face is not contained in that ball. This is not a sign counterexample. A version-specific independent archival deposit and full scientific review remain outstanding.

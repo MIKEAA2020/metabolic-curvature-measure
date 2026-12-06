@@ -1,0 +1,45 @@
+\section{A certified neighborhood of first-stage selections}\label{sec:anchor-robustness-v37}
+The fixed-anchor result of Section~\ref{sec:certified-nearoptimal-v36} leaves the first selection sensitive. We extend it to a nonzero, explicitly certified neighborhood of \emph{every} repaired first-stage anchor. The extension covers first-stage points whether or not they are themselves optimal, provided they are feasible and lie in the declared ball; it still does not cover the entire first-stage optimal face.
+
+\begin{lemma}[Transfer of near-optimal L1 selections across anchors]\label{lem:anchor-transfer-v37}
+Let $C$ be nonempty and closed in finite-dimensional normed space, let $a,a_0$ satisfy $\|a-a_0\|\le R$, let $y_0\in C$ with $U=\|y_0-a_0\|$, and let $y\in C$ obey $\|y-a\|\le\operatorname{dist}(a,C)+\delta$, where $R,\delta\ge0$. Then
+\[
+ \|y-a_0\|\le U+\delta+2R,\qquad
+ \|y-a\|\le U+\delta+R.
+\]
+\end{lemma}
+\begin{proof}
+Distance to a nonempty set is 1-Lipschitz, so $\operatorname{dist}(a,C)\le\operatorname{dist}(a_0,C)+R\le U+R$. The second bound follows, and the first follows by the triangle inequality.
+\end{proof}
+
+\begin{computationalresult}[First-anchor neighborhood and all near-optimal joint choices]\label{result:anchor-robustness-v37}
+In each of the six pair/depth comparisons of Computational result~\ref{result:nearoptimal-selection-v36}, allow each order's first-stage anchor to be \emph{any} exactly feasible point within the case-specific L1 distance $R$ in Table~\ref{tab:anchor-robustness-v37} of its specified repaired first-stage anchor. Each radius is at least $10^{-3}$. At that perturbed anchor, allow \emph{any} feasible joint-stage selection within $\delta=10^{-5}$ of its exact L1 optimum. Then every forward--reverse combination has negative endpoint biomass difference. Case-specific exact rational upper bounds are in Table~\ref{tab:anchor-robustness-v37}; the least negative is $<-8.0629\cdot10^{-5}$. All such joint states are feasible under both subsequent release boxes and baseline, so exact L1 releases are identities.
+\end{computationalresult}
+\begin{proof}
+For each order let $a_0$ be its repaired first anchor and let $y_0$ be its repaired feasible joint endpoint, with $U=\|y_0-a_0\|_1$. Every allowed joint state lies in the $a_0$-centered sublevel of radius $U+\delta+2R$ by Lemma~\ref{lem:anchor-transfer-v37}. The rational certificates of Section~\ref{sec:certified-nearoptimal-v36} bound that sublevel's biomass readouts: replacing its previous radius $U+\delta$ by $U+\delta+2R$ increases each dual upper bound by exactly $2\rho R$. The supplied independent rational verifier checks the resulting forward-plus-negative-reverse bounds are all strictly negative and verifies the required box inclusions. Rounded table entries do not determine the comparisons.
+\end{proof}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}\hline
+Pair & $\varepsilon$ & $R$ & Reference $\Delta$ upper & $K=5$ error upper\\\hline
+sdhD--nuoG & $1/8$ & $0.008$ & $-0.0015642$ & $0.0005334$\\
+ & $1/16$ & $0.004$ & $-0.0007893$ & $0.0002679$\\
+ & $1/32$ & $0.0055$ & $-0.0003974$ & $0.0001352$\\
+zwf--gnd & $1/8$ & $0.0012$ & $-0.0003013$ & $0.0000717$\\
+ & $1/16$ & $0.0014$ & $-0.0001353$ & $0.0000373$\\
+ & $1/32$ & $0.001$ & $-0.00008062$ & $0.00001997$\\\hline
+\end{tabular}
+\caption{Bounds are rounded upward. The final column bounds the sum of both endpoint tracking errors for the whole declared anchor/selection class.}\label{tab:anchor-robustness-v37}
+\end{table}
+
+\begin{corollary}[Dynamical transfer over the anchor neighborhood]\label{cor:anchor-tracking-v37}
+For any choices in Computational result~\ref{result:anchor-robustness-v37}, construct four-stage smoothstep references from the same exact initial state, the chosen first anchor, the chosen joint endpoint, and identity releases, with common duration $T>0$. With zero disturbance and initial error, the corresponding uniquely defined constrained tracking trajectories retain the negative forward-minus-reverse final biomass sign whenever $K=kT\ge5$. At $K\ge95$ they additionally maintain positive biomass margin throughout.
+\end{corollary}
+\begin{proof}
+Feasibility, smoothness and uniqueness follow as in Corollary~\ref{cor:nearoptimal-tracking-v36}. The first changing displacement has L2 norm $<9$ by the previous $<8$ bound and $R\le0.008$; the second is at most $U+\delta+R<22$ by the lemma and the certified fixed-anchor sublevels. The rational lower biomass bounds, inflated by $2\rho R$, show every permitted endpoint margin exceeds $0.35$, including the perturbed first anchor. At $K=5$, the bounds $e^{-5}<1/100$ and $J(5)<3/20$ give the uniform two-order endpoint error bound
+\[
+ \frac3{20}\left(\frac{18}{10^6}+\frac{L_{\rm F}+L_{\rm R}+2R}{10^4}\right),\qquad L_i=U_i+\delta.
+\]
+The exact verifier checks it is smaller than the absolute worst-case reference difference for every case; monotonicity of the convolution bound extends this to all $K\ge5$. The reference speed is $<33/T$; at $K\ge95$, the tracking error is $<33/95<0.35$, proving all-times positive margin.
+\end{proof}
+Because the repaired first anchor is within $6\cdot10^{-6}$ of its first-stage optimum, the objective at any allowed first anchor is within $0.008006$ of that optimum by L1 Lipschitz continuity. The radius is a model-unit sufficient condition, not a claimed radius for every first-stage minimizer. Numerical random-face probes and a loose secant relaxation are supplied in \texttt{global\_selector\_explore/}; neither certifies global robustness. Some sampled first-stage vectors lie outside this ball, so the global first-stage problem remains substantive; these numerical observations are not exact counterexamples. As before, the controller is an idealized mathematical law, not identified biological kinetics.
