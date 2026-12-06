@@ -1,0 +1,28 @@
+PASS leaf 0 order 0 pruned False deductions 436
+PASS leaf 1 order 0 pruned False deductions 705
+PASS leaf 2 order 0 pruned False deductions 390
+PASS leaf 3 order 0 pruned False deductions 911
+PASS leaf 4 order 0 pruned False deductions 498
+PASS leaf 5 order 0 pruned False deductions 355
+PASS leaf 6 order 0 pruned False deductions 767
+PASS leaf 7 order 1 pruned False deductions 14
+PASS leaf 8 order 1 pruned False deductions 19
+PASS leaf 9 order 1 pruned False deductions 19
+PASS leaf 10 order 1 pruned False deductions 21
+PASS leaf 11 order 1 pruned False deductions 21
+PASS leaf 12 order 1 pruned True deductions 4
+PASS exact 11-split coverage, twelve surviving boxes and one rational row-contradiction pruning.
+leaf 0 b1852_b2029_eps0.125_rev0 exact certified component upper 34869424987367/40000000000000 ~ 0.871735624684175
+leaf 1 b1852_b2029_eps0.125_rev0 exact certified component upper 871717683618799/1000000000000000 ~ 0.871717683618799
+leaf 2 b1852_b2029_eps0.125_rev0 exact certified component upper 174341633663013/200000000000000 ~ 0.871708168315065
+leaf 3 b1852_b2029_eps0.125_rev0 exact certified component upper 435848339223469/500000000000000 ~ 0.871696678446938
+leaf 4 b1852_b2029_eps0.125_rev0 exact certified component upper 34867757367539/40000000000000 ~ 0.871693934188475
+leaf 5 b1852_b2029_eps0.125_rev0 exact certified component upper 435847158212631/500000000000000 ~ 0.871694316425262
+leaf 6 b1852_b2029_eps0.125_rev0 exact certified component upper 871696220234697/1000000000000000 ~ 0.871696220234697
+leaf 7 b1852_b2029_eps0.125_rev1 exact certified component upper -871753749789967/1000000000000000 ~ -0.871753749789967
+leaf 8 b1852_b2029_eps0.125_rev1 exact certified component upper -108968378749973/125000000000000 ~ -0.871747029999784
+leaf 9 b1852_b2029_eps0.125_rev1 exact certified component upper -435869880878893/500000000000000 ~ -0.871739761757786
+leaf 10 b1852_b2029_eps0.125_rev1 exact certified component upper -108977131433629/125000000000000 ~ -0.871817051469032
+leaf 11 b1852_b2029_eps0.125_rev1 exact certified component upper -174363707156089/200000000000000 ~ -0.871818535780445
+EXACT exhaustive branch difference upper -4137073611/1000000000000000 ~ -4.137073611e-06
+PASS strict negative sign over all 1e-6-near-optimal first-stage choices and all 1e-5-near-optimal joint selections.
