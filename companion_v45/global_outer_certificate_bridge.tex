@@ -1,0 +1,33 @@
+\section{A certified global near-optimal selector bound}\label{sec:global-selector-bound-v38}
+The preceding neighborhood theorem proves a sign only locally in the first anchor. We now give a \emph{global quantitative bound}, over the first-stage near-optimal sublevels, for one previously studied pair and depth. It does not prove a global sign.
+
+\begin{lemma}[Competitor--secant outer relaxation]\label{lem:competitor-secant-v38}
+Let $X,C$ be nonempty bounded polyhedra, $a\in\mathbb R^n$, and suppose every $x\in X$ under consideration has $\|x-a\|_1\le U$ and coordinate bounds $L_j\le x_j\le H_j$. Let $y^1,\ldots,y^m\in C$. For each $j,k$ let $\phi^k_j$ be the secant of $t\mapsto|t-y^k_j|$ on $[L_j,H_j]$, interpreted as the constant $|L_j-y^k_j|$ when the interval is a singleton. Introduce variables satisfying
+\begin{align*}
+ &t_j\ge |x_j-a_j|,\quad \sum_jt_j\le U,\\
+ &0\le z^k_j\le\phi^k_j(x_j),\quad z^k_j\le t_j+|a_j-y^k_j|,\quad 0\le s\le\sum_jz^k_j\quad(k=1,\ldots,m).
+\end{align*}
+Every admissible $x$ has a representation with $s=\min_k\|x-y^k\|_1$, and $\operatorname{dist}_1(x,C)\le s$. Moreover one may impose $0\le t_j\le U$, $0\le z^k_j\le M^k_j$, and $0\le s\le\min_k\sum_jM^k_j$, where $M^k_j=\max\{|L_j-y^k_j|,|H_j-y^k_j|\}$, without losing any admissible $x$.
+\end{lemma}
+\begin{proof}
+Take $t_j=|x_j-a_j|$, $z^k_j=|x_j-y^k_j|$, and $s=\min_k\|x-y^k\|_1$. Convexity gives the secant inequality, the triangle inequality gives the second upper bound, and the coordinate bounds give $z^k_j\le M^k_j$. The competitor feasibility implies $\operatorname{dist}_1(x,C)\le s$.
+\end{proof}
+
+\begin{computationalresult}[Global upper bound without a global sign claim]\label{result:global-selector-v38}
+For the exact iML1515 setup and binary64-reference intervention semantics of Section~\ref{sec:certified-nearoptimal-v36}, take zwf--gnd, $\varepsilon=1/8$, and $\delta=10^{-5}$. In each order let the first anchor be \emph{any} exactly feasible point whose first-stage L1 objective is at most $U_1+\delta$, with $U_1$ the objective of that order's specified repaired feasible first-stage point. Let the joint endpoint be \emph{any} exactly feasible point within $\delta$ of its joint-stage L1 optimum at that anchor. Then every forward--reverse combination satisfies
+\[
+ \Delta_{\mathrm{biomass}}\le\frac{10154697963703}{500000000000000}<0.021.
+\]
+In particular the class includes every $\delta$-near-optimal first-stage choice. The upper bound is positive: it neither proves a negative sign for all selectors nor supplies a counterexample.
+\end{computationalresult}
+\begin{proof}
+The inclusion follows because the exact first-stage optimum is at most $U_1$. The independent rational verifier checks the repaired first-stage points and the first-stage primal--dual bounds, then verifies 321 distinct coordinate/order intervals from rational dual inequalities and the feasibility of nine joint competitors per order. It applies Lemma~\ref{lem:competitor-secant-v38} to the corresponding sublevel. The joint biomass readout is bounded using the box-dual inequality of Section~\ref{sec:certified-nearoptimal-v36}, with joint-distance level at most $s+\delta$.
+
+For the resulting bounded LP, arbitrary multipliers $\lambda\ge0$ on inequalities and $\nu$ on equalities give an upper bound by adding the maximum, over the explicit finite variable box, of the coefficient residual $c-A^T\lambda-E^T\nu$. Thus exact dual feasibility is unnecessary. The supplied verifier reads numerical candidate multipliers only as exact binary rationals, clips inequality multipliers to the nonnegative half-line, reconstructs all coefficients independently from exact model data and verified intervals, and bounds every residual contribution rationally. It rounds interval endpoints outward to a $10^{-10}$ grid and each final summand upward to a $10^{-15}$ grid. The resulting verified component bounds are
+\[
+ c_{\rm F}\le\frac{438016292612009}{500000000000000},\qquad
+ -c_{\rm R}\le-\frac{213930797324153}{250000000000000}.
+\]
+Adding these inequalities gives the displayed bound. No numerical LP optimum or rounded table value is assumed exact. The checker and certificate data are supplied in \texttt{global\_selector\_explore/verify\_global\_outer\_bound.py} and its companion files.
+\end{proof}
+This globally quantified, near-optimal-sublevel result is complementary to the negative local-anchor result: it does not replace that result, and it is not a statement about biological dynamics. For this pair, a later result extends the negative bound to all $5\cdot10^{-7}$-near-optimal first-stage selectors (Computational result~\ref{result:global-sign-v45}); the $10^{-5}$ first-stage class remains open.

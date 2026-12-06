@@ -1,0 +1,32 @@
+\section{A selection-complete sign certificate near the exact first-stage faces}\label{sec:global-sign-v45}
+The fixed-dual gap identity of Lemma~\ref{lem:dual-face-v43} lets us replace a single exact optimizer by an entire quantified near-optimal first-stage sublevel. It also gives safe coordinate restrictions for interval propagation, without assuming that a near-optimal point lies near any particular optimizer in norm.
+
+\begin{lemma}[Coordinate restrictions from a dual-gap budget]\label{lem:gap-coordinates-v45}
+Under the hypotheses and notation of Lemma~\ref{lem:dual-face-v43}, suppose the dual bound $D$ is attained and $x\in C$ has $\|x-a\|_1\le D+\eta$ for $\eta\ge0$. Then
+\[
+\begin{array}{ll}
+q_j>0\ \Rightarrow\ x_j\le \ell_j+\eta/q_j,&
+q_j<0\ \Rightarrow\ x_j\ge u_j-\eta/(-q_j),\\
+1+h_j>0\ \Rightarrow\ x_j\ge a_j-\eta/(1+h_j),&
+1-h_j>0\ \Rightarrow\ x_j\le a_j+\eta/(1-h_j).
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The exact gap identity expresses the objective excess as a sum of nonnegative coordinate terms, so each individual term is at most $\eta$. The two $q$-bounds follow from the appropriate endpoint minimum. For $x_j<a_j$, the absolute-value term is $(1+h_j)(a_j-x_j)$, giving the lower restriction; it is automatic when $x_j\ge a_j$. The upper restriction is analogous. No assertion of closeness to a chosen optimizer is used.
+\end{proof}
+
+\begin{computationalresult}[Global first-stage selector robustness at an explicit tolerance]\label{result:global-sign-v45}
+In the pinned iML1515 zwf--gnd case at $\varepsilon=1/8$, allow \emph{every} exactly feasible first-stage flux in each order whose $L^1$ distance to the pinned wild-type reference is at most $5\cdot10^{-7}$ above that order's exact first-stage optimum. At each such anchor allow \emph{every} exactly feasible joint-stage choice within $10^{-5}$ of its joint-stage $L^1$ optimum. Then every forward--reverse combination satisfies the strict bound
+\[
+ \Delta_{\rm biomass}\le -\frac{81877301117}{10^{15}}
+ =-0.000081877301117<0.
+\]
+Exact first-stage and exact joint-stage optimizers are included. The result applies to this one model, pair, intervention depth and declared tolerances; it is not a claim for the larger $10^{-5}$ first-stage tolerance, other cases, or physiological kinetics.
+\end{computationalresult}
+\begin{proof}
+The independent first-stage primal--dual checker verifies that the two exact bounds in Computational result~\ref{result:exact-first-optima-v42} are attained. With $\eta=5\cdot10^{-7}$, Lemma~\ref{lem:gap-coordinates-v45} and the previously checked first-stage outer boxes yield outward-rounded rational coordinate boxes containing the whole declared sublevels. An independent checker replays the exact stoichiometric interval deductions. Six closed binary splits cover both orders; one of the eight terminal boxes is infeasible by a separately replayed rational row contradiction, leaving four forward and three reverse boxes.
+
+For each surviving box, an independent rational verifier checks the relevant exactly feasible joint competitors and residual-corrected dual readout bound, using finite box bounds and upward-rounded rational sums. The largest forward component is $217933452773977/250000000000000$; the largest negative-reverse component is $-34872627535881/40000000000000$. Their sum is the stated negative bound. Numerical LPs supply multipliers only; numerical solver status and numerical branch infeasibility do not establish the result. The complete certificate and replay program are supplied under \texttt{selector\_gap\_work/}.
+\end{proof}
+For the narrower exact first-stage faces, a separate replay gives the upper bound $-52907694699/(2\cdot10^{14})\approx-0.000264538473495$ with the same joint tolerance. These are global over the corresponding first-stage selector classes, not just the local anchor neighborhoods of Section~\ref{sec:asymmetric-v44}. The older positive bound in Computational result~\ref{result:global-extended-v42} still describes a wider $10^{-5}$ first-stage sublevel; it remains inconclusive about sign on that wider class. We do not infer a global tracking result for the newly enlarged selector class without separately verifying its trajectory and margin hypotheses.
