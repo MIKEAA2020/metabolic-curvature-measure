@@ -1,0 +1,6 @@
+PASS b1852_b2029_eps0.125_rev0 exact primal = dual = 678001233379454578083832100449093588380695730073/194141303912913711341198376960000000000000000000 ~ 3.4923080236629436
+PASS b1852_b2029_eps0.125_rev1 exact primal = dual = 131729287701976384559547613862771585026467798000097/37697948208664119720159687475200000000000000000000 ~ 3.494335738720683
+PASS exact first-stage objective optimality for both orders; no uniqueness or second-stage sign claim.
+PASS b1852_b2029_eps0.125_rev0 exact optimal and L1 distance to repaired anchor 2.185583838858937e-06 <0.0012
+PASS b1852_b2029_eps0.125_rev1 exact optimal and L1 distance to repaired anchor 2.542128847146969e-06 <0.0012
+PASS a pair of exact first-stage optimizers satisfies both v37 anchor-radius assumptions; subsequent sign and tracking claims require the independently certified v37 hypotheses.

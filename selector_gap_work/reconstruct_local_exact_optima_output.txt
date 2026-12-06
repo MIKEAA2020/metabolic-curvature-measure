@@ -1,0 +1,8 @@
+greedy 0 accepted 171 rejected 19 [('DM_amob_c', 'upper'), ('DBTS', 'upper'), ('EX_meoh_e', 'upper'), ('AMAOTr', 'upper'), ('MALCOAMT', 'upper'), ('OGMEACPS', 'upper'), ('OGMEACPR', 'upper'), ('OPMEACPS', 'upper')]
+construct 0 (684, 554) active 553 fixed 190
+rref 0 time 0.0747995376586914 rank 553 inconsistent False
+{"key": "b1852_b2029_eps0.125_rev0", "status": "candidate", "bad_first": [], "bad_count": 0, "objective_approx": 3.4923080236629436, "gap_to_saved_dual_lower": 1.1195671413089314e-09, "free": 0}
+greedy 1 accepted 138 rejected 19 [('DM_amob_c', 'upper'), ('DBTS', 'upper'), ('EX_meoh_e', 'upper'), ('AMAOTr', 'upper'), ('MALCOAMT', 'upper'), ('OGMEACPS', 'upper'), ('OGMEACPR', 'upper'), ('OPMEACPS', 'upper')]
+construct 1 (648, 545) active 544 fixed 157
+rref 1 time 0.0598604679107666 rank 544 inconsistent False
+{"key": "b1852_b2029_eps0.125_rev1", "status": "candidate", "bad_first": [], "bad_count": 0, "objective_approx": 3.494335738720683, "gap_to_saved_dual_lower": 7.488284633922938e-10, "free": 0}

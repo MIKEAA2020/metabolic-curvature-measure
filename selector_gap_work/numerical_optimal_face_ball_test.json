@@ -1,0 +1,15 @@
+{
+  "status": "numerical diagnostic only; exact certification required",
+  "results": [
+    {
+      "key": "b1852_b2029_eps0.125_rev0",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "minimum_distance_numeric": 2.174730663322788e-06
+    },
+    {
+      "key": "b1852_b2029_eps0.125_rev1",
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "minimum_distance_numeric": 2.509755938146956e-06
+    }
+  ]
+}
