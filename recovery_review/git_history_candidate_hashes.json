@@ -1,0 +1,436 @@
+{
+  "commits": 425,
+  "distinct_candidates": 45,
+  "targets": 34,
+  "matches": [
+    {
+      "git_blob": "d6e2fe81e88339edc1a95bf1bc45fed8fca2f837",
+      "bytes": 397307,
+      "sha256": "b4f635df46221f32d498895b62ac81328209abaaf900964428b5d828cc9dab99",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v20_pass3/companion_categorical_v20.tex"
+      ],
+      "matches_missing": true
+    },
+    {
+      "git_blob": "9ea84310d1d5576f848e1ff2cf51b46994b2319a",
+      "bytes": 35388,
+      "sha256": "5f30807fce3875c85fdb42b20a5fa9be4b969dc4161231b2d0f7bc837f8305ca",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v20_pass3/illustrative_supplement.tex"
+      ],
+      "matches_missing": true
+    }
+  ],
+  "results": [
+    {
+      "git_blob": "8344f68b934dc814018f926d88f7ea67eaa111d4",
+      "bytes": 347120,
+      "sha256": "c5f31df5323abce0d7947e38601d993f637d698e3a6364574cfa0602ed86ca27",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v17_checkpoints/companion_categorical_v17_checkpoint1.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "799c2a6c545362c73548228e2ea5fd64d0f3dc7a",
+      "bytes": 342336,
+      "sha256": "72e11361f24d7292fb0e658e556757d11cb96ffce8c46b33947dfb1562078b06",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v17_checkpoints/companion_categorical_v17_checkpoint2.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "aea051e1c3361b35eafd998cacb3227e38b97b66",
+      "bytes": 335667,
+      "sha256": "0ec8ec785aae52431e0e8c6bf50c3a6246c68820e438a46bb5c1fdd15c74962c",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v17_checkpoints/companion_categorical_v17_checkpoint3.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "d6e2fe81e88339edc1a95bf1bc45fed8fca2f837",
+      "bytes": 397307,
+      "sha256": "b4f635df46221f32d498895b62ac81328209abaaf900964428b5d828cc9dab99",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v20_pass3/companion_categorical_v20.tex"
+      ],
+      "matches_missing": true
+    },
+    {
+      "git_blob": "9baab3413031ac05d078b77a73f4c65f2edba837",
+      "bytes": 4335911,
+      "sha256": "71f584fe7482e4f5300f3f14b17621e8e0a523510b17991056bfd5e1244ba987",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v20_pass3/companion_categorical_v20_rebuilt.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "9ea84310d1d5576f848e1ff2cf51b46994b2319a",
+      "bytes": 35388,
+      "sha256": "5f30807fce3875c85fdb42b20a5fa9be4b969dc4161231b2d0f7bc837f8305ca",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v20_pass3/illustrative_supplement.tex"
+      ],
+      "matches_missing": true
+    },
+    {
+      "git_blob": "39b7f99f10c0e4494cf19dc5cd89f0b70cfbcd18",
+      "bytes": 270665,
+      "sha256": "3123708b2050743f8804435a820fabcafe0793dba6bf81866e46d352ae758e0d",
+      "paths": [
+        "arena agent companion workspace/history_recovery_2026-12-01/v20_pass3/illustrative_supplement_rebuilt.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "74c224627cd86f9d82c0b4c1f7ceb84b37961f44",
+      "bytes": 4419957,
+      "sha256": "1a566aedc0a088aaebe9dc78a2d937b635610dee968f442cdc2d3f2e53da1846",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/companion_categorical_v17.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "bdd2b24029d68e53f5084fe564286b6c765216fe",
+      "bytes": 422578,
+      "sha256": "0073b399993cf8417bc23619779bb03848f12b238bb9a454c11388baaaf66edf",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/companion_categorical_v17.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "16f386667f32d04cd32303e1d8e8049f8cdf91c0",
+      "bytes": 4335628,
+      "sha256": "35f8c8ea1e3e21e544cb419a5f68d40e353bc3d4dbd22ceef3d3a820e6fcf2eb",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/companion_categorical_v17_checkpoint1.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "f01dc904e8cd26c49a13a24efb7e3a2e09eeccd6",
+      "bytes": 4336963,
+      "sha256": "2feba66f8d070fa48d7a61806be64b68ff0fbefbe793f9a46020da39ce0da547",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/companion_categorical_v17_checkpoint2.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "17fe83f42fc12b9771f15a7df931f1026c158296",
+      "bytes": 4316839,
+      "sha256": "33e0834060885721114b6b1ddc43e1c2eaea8f96dddf8b7b4cf8be3dcbb7ef47",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/companion_categorical_v17_checkpoint3.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "37d69450b051ded9dde57538ca9e150977846fa4",
+      "bytes": 1350478,
+      "sha256": "a4c1cd7c8cedc54bb2c0d0843bc244098804a91d2ede82480b9c4ba94fb27722",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/evidence/journal_manuscript_v22.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "0d90467092c2052e53c0451750797873bd96835e",
+      "bytes": 3955,
+      "sha256": "0ba44e94999d52690d47a0a2e7cc9dd40f0f3ab2eff8ad1369a2297719ea3a08",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/hott_repair.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "41e94a0704638341993a8cae132d890b37d80481",
+      "bytes": 3290,
+      "sha256": "9fe927fa076be305877bb7f494db953edb611f71d86795cc089bd034b3d8cb92",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/local_gluing.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "135c89c2569f891fb4684e9d9efbc328cf774146",
+      "bytes": 2851,
+      "sha256": "3c6b236768a8df7e8ad9af6967982c8131290c15812fa468ff9b7463f1af0830",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/optic_normal_form.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "fd86de40c173a297599fa55abeae0bd6f71ceebf",
+      "bytes": 1689,
+      "sha256": "fef56540b2ff4bc89c9647877557c5353ef8454f3a3659053d7957805f43fe68",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/periodic_adapter.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "859fc69b6f2b11aede7a40820a7e1b31b4f55a60",
+      "bytes": 6452,
+      "sha256": "e67803a57b31b047d298d9d7e99dc07994f3182fd3f212a222cbeded8f1747b2",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/phase3_rewrite.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "d21ef59196335aeb86c6a78a3d5a7e807b9b7cb6",
+      "bytes": 7102,
+      "sha256": "8e8b7acfa0e7c80e24e2e5c61d7d62b834098ac3bc47daadd1c747756e0062fe",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/prior_numerical_integration.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "847c80f6b3a9fc5fd0a3c53355036a25cd24a01f",
+      "bytes": 4395,
+      "sha256": "36781def994d37af402fef45987ef18f7bc866f70136578594bf6c01244a0354",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/projected_insert.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "ddd5faddfb09d814f128aab7faf43837a9434d3f",
+      "bytes": 1564,
+      "sha256": "995634d20e4e9ceaa4bbc1125c59f5bf0b8f26d663fff62745f2b15fad98cef7",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/quantum_effect_optic.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "7ab06c76640ee54352f43b3f672497ec4a0c6554",
+      "bytes": 1613,
+      "sha256": "5b4746d6dcaa13cd002c74aaadb08320b0538f1d987a6afdba6430faf4fa81c0",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/raf_adapter_insert.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "b5b4d1c5e55d22e54aeb5feb15b987ced2a84722",
+      "bytes": 2081,
+      "sha256": "c59d8da9e20a32128404611d5fd6e89cd49104155d4b40c821cb37e5c68e99f9",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/raf_channel_dynamics.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "e8ca39f0eafc8ee4e49def4f40a19b79a39e8f42",
+      "bytes": 5386,
+      "sha256": "be20ee16f527c08e4df90b50d47e5ef2bdd73360a3f6ea81e6e42dbd26faf545",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/raf_closure_lift.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "e85fc330c95cc02a4b9dadb00b6703a0306e6843",
+      "bytes": 1808,
+      "sha256": "675d755de12e4920df93e241ade7678e775efd7566023da850434e99306c7953",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/raf_coend_optic.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "4f15e3c7b102a4d20fc5e497c3f48d1e9b10b0bd",
+      "bytes": 2066,
+      "sha256": "383e8345c97ca2e70d8a1ec67500ff68009d56f88f1fce99cf69baeb0745c240",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/raf_zeno_insert.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "22e8a56a76019577ba74783d7bd2079d248a6c8b",
+      "bytes": 8518,
+      "sha256": "b688de11494751ef5e50c6d2f8dfc39a05ddfd66e6a3caeb157d0eb0b802620a",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v17/smooth_section_step3.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "8f9cfdd8d5cdb05846ab6d6c59c820e29b6bb052",
+      "bytes": 4334543,
+      "sha256": "70bf8f49e847542228064ddc8101d528ec090ba74e8e70705c56c3998dd2d668",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v20/companion_categorical_v20.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "5eb6a9bff0542bedd7d5fa32ba12075c668d8b89",
+      "bytes": 396178,
+      "sha256": "197b0c1a066297b9a9cd46cadf91a29e5282fcfef7edd192ec8864ff9ad09bb1",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v20/companion_categorical_v20.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "9e491903fe3f227358b08d25805672e3639951f8",
+      "bytes": 5729,
+      "sha256": "1ae6a4f5e82ee83f1291eb6fbc48662806e8ed0d81c0f0c0263cc98be0854de4",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v20/illustrative_supplement.aux"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "c15e924ca3c538140a35679e12be27bd86eef799",
+      "bytes": 18335,
+      "sha256": "a7cf04c117f2b9d16dbb9af46529967138412b9a87dfb14ade0ae52a1edca26d",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v20/illustrative_supplement.log"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "68e3e06a71bf7a5cc76c280e98c6c2efcaedd593",
+      "bytes": 1721,
+      "sha256": "4e20b25983a190f1af945825094eaaa471f0828a71dbd0df99b3d6921c8e1e36",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v20/illustrative_supplement.out"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "b646e908aaedf2ae602923f6e4a4e23fe220bafc",
+      "bytes": 284682,
+      "sha256": "61cfa200a5bd1b13a8c8866ee663aac4f4a1903364fbf9cb40567df35b937317",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v20/illustrative_supplement.pdf"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "a868e3ac85d434b9a37541d3cd3eef3512f46fbc",
+      "bytes": 37886,
+      "sha256": "b90698bf6551bde149dcfabfd496387d2dc8883154719f8b8962c6a21956f45f",
+      "paths": [
+        "arena agent companion workspace/workspace_backup_2026-12-01/companion_v20/illustrative_supplement.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "bf45e74b21325a9e2395874673006ec85efd3f98",
+      "bytes": 831143,
+      "sha256": "9d7247c24a5bd6c7e4e0dc4e369b3fa8f1ae962a18c1179289187371d51f7e60",
+      "paths": [
+        "arena agent companion workspace/workspace_deep_recovery_2026_12_04/recovery_deep/branch_baseline_recovered/baseline/v6_glc_o2_lshaped_glpk_crosscheck_v26.json",
+        "arena agent main workspace/v6_glc_o2_lshaped_glpk_crosscheck_v26.json"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "acc7db118450a5eca3f661f20185dfcba9dbb257",
+      "bytes": 13492,
+      "sha256": "cc5ba19a7c201ab100562171debfc661f9231cf73cd643fbcc83018d17fb6c0f",
+      "paths": [
+        "arena agent main workspace/certify_v6_glc_o2_lshaped_region.py"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "ff5386b8ce4129132dff3adcd33267eaea334790",
+      "bytes": 55023,
+      "sha256": "8607ae7900f7bf40475e1361b39f48225766f2e2389a65bac797c57fe6e0259e",
+      "paths": [
+        "arena agent main workspace/v6_glc_o2_lshaped_global_certificate.json",
+        "audit_package/v37_release/value_audit_inputs/v6_glc_o2_lshaped_global_certificate.json"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "17969d12cf5206f4eaee13ea1a2bb7c283aeaa04",
+      "bytes": 2061,
+      "sha256": "02443cf4924f1a3b6c0c734fe51fa508d452805f26e5cdadb2b034b56bfcbd5b",
+      "paths": [
+        "arena agent main workspace/v6_glc_o2_lshaped_global_certification.log"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "5edaff5c455cfd3aa35a0184968a255124aee510",
+      "bytes": 31401,
+      "sha256": "1a534530f4617a817e458aeeb19df1939220fd0e631f17c54ce724b8d29f0a75",
+      "paths": [
+        "arena agent main workspace/v6_glc_o2_lshaped_global_independent_check.json"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "aac06115e0017d8d74063f3c042398bf5194fa00",
+      "bytes": 31770,
+      "sha256": "adc2bcdb33a03ac42fe223f7ae3bc39072b9496bd3bdd58c3eff3b117a1c180c",
+      "paths": [
+        "arena agent main workspace/v6_glc_o2_lshaped_global_independent_check_v26.json"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "83cfd45d568cc54a0a7beca69c967e901520e640",
+      "bytes": 1377778,
+      "sha256": "77dadc69a19873b0486af07984ecf3c4390144030faac3b6a89dd92ec7c4aa3d",
+      "paths": [
+        "arena agent main workspace/v6_glc_o2_lshaped_global_witnesses.npz",
+        "audit_package/v37_release/value_audit_inputs/v6_glc_o2_lshaped_global_witnesses.npz"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "3c8d26cea2122263837e5c0cf4d1e377cd944626",
+      "bytes": 9456,
+      "sha256": "8288e641b17980d0c34d72e11bc15df43f25aa37a84f8e581358b872bf86810c",
+      "paths": [
+        "arena agent main workspace/verify_v6_glc_o2_lshaped_global_certificate.py"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "7a14fd3546a0fd63ed9993b34b5a6eb4b15b5b8e",
+      "bytes": 10773,
+      "sha256": "8cfb6a0c03b9d8c0a33f51b8f639d3bbc3397971f42083dcccb8cb08b42773f7",
+      "paths": [
+        "arena agent main workspace/verify_v6_glc_o2_lshaped_global_certificate_v26.py"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "7d1dedcd8400907b8d7659d7c19692a9f095dd9b",
+      "bytes": 314661,
+      "sha256": "2735f8170f4b9a03c43c566f6297efa078ad35a6aa3ca84ef75595eb5cd9ce35",
+      "paths": [
+        "scripts/overleaf_stage_v20/companion/companion_categorical_v10.tex",
+        "scripts/zipcheck_v20/companion/companion_categorical_v10.tex"
+      ],
+      "matches_missing": false
+    },
+    {
+      "git_blob": "14f43536bab5e38ff8d112ae1daa02286d6cb3d2",
+      "bytes": 4759480,
+      "sha256": "160892c7f49a1f81133dea593920350231ea77829e25e32b544b782151030c95",
+      "paths": [
+        "scripts/zipcheck_v20/companion/companion_categorical_v10.pdf"
+      ],
+      "matches_missing": false
+    }
+  ]
+}
