@@ -1,0 +1,9 @@
+{"key": "b1852_b2029_eps0.125_rev0", "iteration": 0, "cuts": 1, "outer_upper_numeric": 0.8720162184048885, "extreme_readout_numeric": 0.8713228302637706, "candidate_rho": 0.09402171136191423, "seconds": 23.88}
+{"key": "b1852_b2029_eps0.125_rev0", "iteration": 1, "cuts": 2, "outer_upper_numeric": 0.8719889902431343, "extreme_readout_numeric": 0.8713256127372677, "candidate_rho": 0.09402171136191323, "seconds": 46.12}
+{"key": "b1852_b2029_eps0.125_rev0", "iteration": 2, "cuts": 3, "outer_upper_numeric": 0.8719889902203193, "extreme_readout_numeric": 0.8713256127400729, "candidate_rho": 0.09402171136191657, "seconds": 68.44}
+EARLY STOP: negligible numerical objective change b1852_b2029_eps0.125_rev0 iteration 3
+{"key": "b1852_b2029_eps0.125_rev1", "iteration": 0, "cuts": 1, "outer_upper_numeric": -0.8709373974507215, "extreme_readout_numeric": -0.8729034011640047, "candidate_rho": 0.4147109009079817, "seconds": 119.19}
+{"key": "b1852_b2029_eps0.125_rev1", "iteration": 1, "cuts": 2, "outer_upper_numeric": -0.8709518201799348, "extreme_readout_numeric": -0.8729034011643181, "candidate_rho": 0.4147109009079742, "seconds": 150.72}
+{"key": "b1852_b2029_eps0.125_rev1", "iteration": 2, "cuts": 3, "outer_upper_numeric": -0.8709518201749408, "extreme_readout_numeric": -0.8729034011653023, "candidate_rho": 0.41471090090797263, "seconds": 183.09}
+EARLY STOP: negligible numerical objective change b1852_b2029_eps0.125_rev1 iteration 3
+All numerical; a rigorous outer-LP dual certificate and exact readout cuts are required.
