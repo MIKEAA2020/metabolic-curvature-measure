@@ -1,0 +1,5 @@
+Var G        = 1.2430   (theory 1.25)
+Var G_chord  = 1.9904   (theory 2)
+Var X2       = 0.2483   (theory 0.25)
+Cov(G,X2)    = -0.0008   (theory 0)
+Cov(Gchord,X2)= -0.0019   (theory 0)

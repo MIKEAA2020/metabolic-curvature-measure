@@ -1,0 +1,75 @@
+{
+  "state_sha256": "855195f0e7769970b16a1280bfccb8cb3c618f6941eae8330a61564fbf109323",
+  "max_L1_distance_upper": "1/20000",
+  "max_L1_distance_approx": 3.089656942702096e-05,
+  "exact_tracking_comparison": [
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "epsilon": "1/8",
+      "exact_reference_difference": "-101255149719037/10000000000000000",
+      "difference_approx": -0.0101255149719037,
+      "certified_K3_tracking_error_upper": "26346896287/3600000000000",
+      "upper_approx": 0.007318582301944445
+    },
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "epsilon": "1/16",
+      "exact_reference_difference": "-25364561048137/5000000000000000",
+      "difference_approx": -0.0050729122096274,
+      "certified_K3_tracking_error_upper": "52686184363/14400000000000",
+      "upper_approx": 0.003658762802986111
+    },
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "epsilon": "1/32",
+      "exact_reference_difference": "-25529495072387/10000000000000000",
+      "difference_approx": -0.0025529495072387,
+      "certified_K3_tracking_error_upper": "5267025139/2880000000000",
+      "upper_approx": 0.001828828173263889
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "epsilon": "1/8",
+      "exact_reference_difference": "-15419672129857/10000000000000000",
+      "difference_approx": -0.0015419672129857,
+      "certified_K3_tracking_error_upper": "20057729761/28800000000000",
+      "upper_approx": 0.0006964489500347222
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "epsilon": "1/16",
+      "exact_reference_difference": "-1922715729739/2500000000000000",
+      "difference_approx": -0.0007690862918956,
+      "certified_K3_tracking_error_upper": "626814109/1800000000000",
+      "upper_approx": 0.00034823006055555557
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "epsilon": "1/32",
+      "exact_reference_difference": "-480650540957/1250000000000000",
+      "difference_approx": -0.0003845204327656,
+      "certified_K3_tracking_error_upper": "557178509/3200000000000",
+      "upper_approx": 0.0001741182840625
+    }
+  ],
+  "all_times_gain_sufficient": "K >= 34",
+  "endpoint_order_gain_sufficient": "K >= 3"
+}
