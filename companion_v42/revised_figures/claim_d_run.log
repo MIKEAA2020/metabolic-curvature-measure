@@ -1,0 +1,71 @@
+=== Claim D heavy-tail index eta_k stress test ===
+  a = 0.3, C_fatigue = 0.05, K_max = 200, N_runs = 200 per cell
+  df_axis = [1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 7.0, 10.0, 20.0, 50.0, inf]
+  sigma_axis = [0.005, 0.01, 0.02, 0.05, 0.1]
+
+  df= 1.5  sigma=0.005  K_pred= 29.70  K_obs= 28.68  rel_err=0.027  frac_conf=0.980  -> ROBUST
+  df= 1.5  sigma=0.010  K_pred= 30.27  K_obs= 28.90  rel_err=0.043  frac_conf=0.960  -> ROBUST
+  df= 1.5  sigma=0.020  K_pred= 32.30  K_obs= 29.30  rel_err=0.073  frac_conf=0.895  -> ACCEPTABLE
+  df= 1.5  sigma=0.050  K_pred= 33.21  K_obs= 25.95  rel_err=0.151  frac_conf=0.670  -> DEGRADED
+  df= 1.5  sigma=0.100  K_pred= 30.98  K_obs= 19.04  rel_err=0.246  frac_conf=0.470  -> BROKEN
+  df= 2.0  sigma=0.005  K_pred= 28.73  K_obs= 28.18  rel_err=0.020  frac_conf=1.000  -> ROBUST
+  df= 2.0  sigma=0.010  K_pred= 28.63  K_obs= 27.91  rel_err=0.025  frac_conf=0.990  -> ROBUST
+  df= 2.0  sigma=0.020  K_pred= 29.66  K_obs= 27.89  rel_err=0.051  frac_conf=0.945  -> ACCEPTABLE
+  df= 2.0  sigma=0.050  K_pred= 33.45  K_obs= 26.75  rel_err=0.152  frac_conf=0.695  -> DEGRADED
+  df= 2.0  sigma=0.100  K_pred= 37.36  K_obs= 22.23  rel_err=0.283  frac_conf=0.425  -> BROKEN
+  df= 2.5  sigma=0.005  K_pred= 29.23  K_obs= 28.77  rel_err=0.016  frac_conf=1.000  -> ROBUST
+  df= 2.5  sigma=0.010  K_pred= 28.98  K_obs= 28.34  rel_err=0.021  frac_conf=0.995  -> ROBUST
+  df= 2.5  sigma=0.020  K_pred= 29.23  K_obs= 28.09  rel_err=0.039  frac_conf=0.985  -> ROBUST
+  df= 2.5  sigma=0.050  K_pred= 31.08  K_obs= 27.48  rel_err=0.101  frac_conf=0.780  -> DEGRADED
+  df= 2.5  sigma=0.100  K_pred= 31.14  K_obs= 22.85  rel_err=0.198  frac_conf=0.550  -> DEGRADED
+  df= 3.0  sigma=0.005  K_pred= 28.95  K_obs= 28.46  rel_err=0.017  frac_conf=1.000  -> ROBUST
+  df= 3.0  sigma=0.010  K_pred= 28.90  K_obs= 28.30  rel_err=0.021  frac_conf=1.000  -> ROBUST
+  df= 3.0  sigma=0.020  K_pred= 29.48  K_obs= 28.38  rel_err=0.039  frac_conf=0.965  -> ROBUST
+  df= 3.0  sigma=0.050  K_pred= 30.80  K_obs= 27.86  rel_err=0.087  frac_conf=0.825  -> ACCEPTABLE
+  df= 3.0  sigma=0.100  K_pred= 31.38  K_obs= 23.12  rel_err=0.201  frac_conf=0.510  -> DEGRADED
+  df= 4.0  sigma=0.005  K_pred= 28.88  K_obs= 28.36  rel_err=0.018  frac_conf=1.000  -> ROBUST
+  df= 4.0  sigma=0.010  K_pred= 28.89  K_obs= 28.32  rel_err=0.020  frac_conf=1.000  -> ROBUST
+  df= 4.0  sigma=0.020  K_pred= 29.77  K_obs= 28.93  rel_err=0.028  frac_conf=0.990  -> ROBUST
+  df= 4.0  sigma=0.050  K_pred= 29.93  K_obs= 27.84  rel_err=0.065  frac_conf=0.890  -> ACCEPTABLE
+  df= 4.0  sigma=0.100  K_pred= 30.22  K_obs= 23.35  rel_err=0.176  frac_conf=0.565  -> DEGRADED
+  df= 5.0  sigma=0.005  K_pred= 28.93  K_obs= 28.44  rel_err=0.017  frac_conf=1.000  -> ROBUST
+  df= 5.0  sigma=0.010  K_pred= 28.82  K_obs= 28.22  rel_err=0.021  frac_conf=1.000  -> ROBUST
+  df= 5.0  sigma=0.020  K_pred= 28.69  K_obs= 27.93  rel_err=0.027  frac_conf=0.995  -> ROBUST
+  df= 5.0  sigma=0.050  K_pred= 30.05  K_obs= 28.04  rel_err=0.064  frac_conf=0.905  -> ACCEPTABLE
+  df= 5.0  sigma=0.100  K_pred= 32.43  K_obs= 26.34  rel_err=0.154  frac_conf=0.615  -> DEGRADED
+  df= 7.0  sigma=0.005  K_pred= 28.91  K_obs= 28.45  rel_err=0.016  frac_conf=1.000  -> ROBUST
+  df= 7.0  sigma=0.010  K_pred= 29.13  K_obs= 28.55  rel_err=0.020  frac_conf=1.000  -> ROBUST
+  df= 7.0  sigma=0.020  K_pred= 29.30  K_obs= 28.55  rel_err=0.026  frac_conf=1.000  -> ROBUST
+  df= 7.0  sigma=0.050  K_pred= 30.20  K_obs= 28.07  rel_err=0.068  frac_conf=0.900  -> ACCEPTABLE
+  df= 7.0  sigma=0.100  K_pred= 32.00  K_obs= 25.65  rel_err=0.166  frac_conf=0.620  -> DEGRADED
+  df=10.0  sigma=0.005  K_pred= 28.89  K_obs= 28.38  rel_err=0.018  frac_conf=1.000  -> ROBUST
+  df=10.0  sigma=0.010  K_pred= 29.00  K_obs= 28.43  rel_err=0.020  frac_conf=1.000  -> ROBUST
+  df=10.0  sigma=0.020  K_pred= 29.15  K_obs= 28.39  rel_err=0.026  frac_conf=1.000  -> ROBUST
+  df=10.0  sigma=0.050  K_pred= 29.20  K_obs= 27.59  rel_err=0.053  frac_conf=0.930  -> ACCEPTABLE
+  df=10.0  sigma=0.100  K_pred= 32.16  K_obs= 27.34  rel_err=0.136  frac_conf=0.680  -> DEGRADED
+  df=20.0  sigma=0.005  K_pred= 28.80  K_obs= 28.32  rel_err=0.017  frac_conf=1.000  -> ROBUST
+  df=20.0  sigma=0.010  K_pred= 29.03  K_obs= 28.52  rel_err=0.018  frac_conf=1.000  -> ROBUST
+  df=20.0  sigma=0.020  K_pred= 28.92  K_obs= 28.27  rel_err=0.022  frac_conf=1.000  -> ROBUST
+  df=20.0  sigma=0.050  K_pred= 29.48  K_obs= 27.86  rel_err=0.054  frac_conf=0.935  -> ACCEPTABLE
+  df=20.0  sigma=0.100  K_pred= 29.75  K_obs= 24.77  rel_err=0.139  frac_conf=0.715  -> DEGRADED
+  df=50.0  sigma=0.005  K_pred= 28.96  K_obs= 28.43  rel_err=0.018  frac_conf=1.000  -> ROBUST
+  df=50.0  sigma=0.010  K_pred= 28.84  K_obs= 28.23  rel_err=0.021  frac_conf=1.000  -> ROBUST
+  df=50.0  sigma=0.020  K_pred= 29.14  K_obs= 28.52  rel_err=0.021  frac_conf=1.000  -> ROBUST
+  df=50.0  sigma=0.050  K_pred= 29.79  K_obs= 28.20  rel_err=0.052  frac_conf=0.950  -> ROBUST
+  df=50.0  sigma=0.100  K_pred= 31.83  K_obs= 27.46  rel_err=0.130  frac_conf=0.680  -> DEGRADED
+  df= inf  sigma=0.005  K_pred= 28.99  K_obs= 28.50  rel_err=0.017  frac_conf=1.000  -> ROBUST
+  df= inf  sigma=0.010  K_pred= 28.95  K_obs= 28.41  rel_err=0.019  frac_conf=1.000  -> ROBUST
+  df= inf  sigma=0.020  K_pred= 29.15  K_obs= 28.39  rel_err=0.026  frac_conf=1.000  -> ROBUST
+  df= inf  sigma=0.050  K_pred= 29.59  K_obs= 27.98  rel_err=0.054  frac_conf=0.925  -> ACCEPTABLE
+  df= inf  sigma=0.100  K_pred= 32.16  K_obs= 28.07  rel_err=0.111  frac_conf=0.750  -> DEGRADED
+
+Reference cell (original Claim D config, df=3, sigma=0.01):
+  K_pred_mean = 28.900
+  K_obs_mean  = 28.305
+  rel_err_mean = 0.0209
+  frac_confirmed = 1.000  (N_runs=200)
+  K_obs_std = 2.708
+  verdict: ROBUST
+
+Results CSV: /home/user/companion_v22/revised_figures/claim_d_heavytail_stress.csv
+Figure: /home/user/companion_v22/revised_figures/claim_d_heavytail_stress.png

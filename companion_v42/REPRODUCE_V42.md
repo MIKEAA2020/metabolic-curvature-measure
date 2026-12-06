@@ -1,0 +1,7 @@
+# v42 reproduction and scope
+
+The v42 manuscript integrates the exact first-stage optimality result and the second-round global bound. Compile `companion_categorical_v42.tex` with pdflatex, bibtex, then two pdflatex passes; compile `illustrative_supplement.tex` twice with pdflatex. `release_manifest_v42.json` lists hashes of this compact source/PDF package, excluding itself and transient build products.
+
+This compact manuscript package deliberately references, rather than duplicates, its scientific verification inputs. Retrieve `companion_v41/` at immutable repository commit `da6ecab42d676d4e478bb947845a636b61554f59` and `selector_gap_work/` at commit `8d824748014a89c5fe57bca34f9a86f93f6d7ac8` in the same `/home/user/` layout. The latter commit contains the v42 exact primal/dual certificates and second-round global verifier, along with their inputs. Run `OPENBLAS_NUM_THREADS=1 python3 /home/user/selector_gap_work/verify_exact_first_stage_optima.py` and `OPENBLAS_NUM_THREADS=1 python3 /home/user/selector_gap_work/verify_round2_branch_global_bound.py`. Python requires NumPy and SciPy. Paths are currently absolute and must be adapted if another checkout location is used. The replay invokes prior model/branch verifiers and takes several minutes.
+
+The exact-optimum proof applies to two individual first-stage L1 programs only; uniqueness is not asserted. The global upper bound is positive and cannot establish a global sign or a positive counterexample. The version-specific archival DOI remains unresolved.

@@ -1,0 +1,22 @@
+\section{Exact first-stage optima and a stronger global bound}\label{sec:exact-optima-v42}
+For the pinned zwf--gnd instance at $\varepsilon=1/8$, the small first-stage objective gaps previously reported can be closed completely, without assuming uniqueness.
+
+\begin{computationalresult}[Exact first-stage optimality]\label{result:exact-first-optima-v42}
+For the two single-intervention first-stage $L^1$ programs in the order comparison of Computational result~\ref{result:exact-branch-v41}, there are explicitly supplied rational feasible fluxes and dual vectors with exactly equal primal and dual objectives. The forward and reverse minimum distances from the pinned rational wild-type reference are respectively approximately $3.4923080236629436$ and $3.494335738720683$. These displayed decimals are approximations, not definitions of the exact optima. The rational values, primal fluxes and dual vectors are supplied with the verifier. Exact objective optimality for these two instances does not imply uniqueness of either optimizer or proximity of all near-optimal optimizers.
+\end{computationalresult}
+\begin{proof}
+The independently implemented checker parses the gene rules as Boolean expressions, checks all stoichiometric balances and intervention bounds in rational arithmetic, and checks $|h_j|\le1$. For $q=h+S^T\lambda$, weak duality gives the lower bound $\sum_j\min\{q_j\ell_j,q_ju_j\}-h^Ta$ for the distance to reference $a$. In each case the checked lower bound is exactly equal to the distance of the supplied rational feasible flux. Thus both the lower and upper bound are attained at the same exact rational value. Neither the numerical LP status nor the active-set reconstruction is used in this final check.
+\end{proof}
+
+\begin{computationalresult}[Refined selection-complete bound]\label{result:global-extended-v42}
+Under the same model, first-stage and joint-stage tolerances, and global selection scope as Computational result~\ref{result:exact-branch-v41}, every forward--reverse biomass difference satisfies
+\[
+ \Delta_{\mathrm{biomass}}\le \frac{23936455451}{25000000000000}
+ =0.00095745821804<0.000958.
+\]
+This upper bound is positive: it proves neither a negative global sign nor an attainable positive difference.
+\end{computationalresult}
+\begin{proof}
+The first-stage witnesses of the preceding result give valid first-stage objective sublevel limits after adding the tolerance. Independently checked feasible joint competitors, obtained by rational reconstruction of numerical exchange candidates, strengthen the competitor--secant relaxation. On nine surviving leaves the checker verifies new exact residual-corrected dual bounds using 24 competitors per order; on each leaf it takes the smaller of the previous and new certified bounds, retaining previous bounds on the other leaves. The original tree and exact leaf boxes cover the larger prior sublevels, and therefore also cover the refined ones. The largest certified forward component is $435970379613703/(5\cdot10^{14})$, and the largest certified negative-reverse component is $-435491650504683/(5\cdot10^{14})$. Their sum is the claimed bound. Infeasible-branch decisions, feasible competitors, dual residuals, and finite-box corrections are checked by exact arithmetic; numerical solutions supply candidates only.
+\end{proof}
+The independent primal--dual verifier and the global replay, together with their rational inputs, are preserved in \texttt{selector\_gap\_work/}; they use the pinned v41 model and branch-tree inputs. In particular, exact first-stage optimality for two individual witnesses does not resolve the global first-stage selection question, and the positive global relaxation bound does not establish a counterexample.
