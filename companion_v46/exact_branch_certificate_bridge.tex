@@ -1,0 +1,30 @@
+\section{An exact exhaustive branch certificate}\label{sec:exact-branch-v41}
+The preceding global bounds were obtained from a single unbranched relaxation. A finite branch tree can strengthen such a bound without discarding any feasible selector, provided both branch coverage and every infeasibility or readout bound are independently verified.
+
+\begin{lemma}[Box-residual infeasibility certificate]\label{lem:box-farkas-v41}
+Let $B=\prod_j[\ell_j,u_j]$ be a nonempty finite box, and consider $Az\le b$, $Ez=0$, $z\in B$. If there are $\lambda\ge0$ and arbitrary $\nu$ with
+\[
+ \sum_j\min\{r_j\ell_j,r_ju_j\}>\lambda^Tb,
+ \qquad r=A^T\lambda+E^T\nu,
+\]
+then the constrained system is infeasible.
+\end{lemma}
+\begin{proof}
+Any feasible $z$ would satisfy $r^Tz=\lambda^TAz+\nu^TEz\le\lambda^Tb$, whereas the box lower bound gives $r^Tz\ge\sum_j\min\{r_j\ell_j,r_ju_j\}>\lambda^Tb$, a contradiction. No stationarity assumption is needed.
+\end{proof}
+
+\begin{computationalresult}[Verified exhaustive branching over near-optimal first choices]\label{result:exact-branch-v41}
+For the same iML1515 model, zwf--gnd intervention, $\varepsilon=1/8$, first-stage sublevels and $10^{-5}$ joint-stage tolerance as Computational result~\ref{result:global-selector-v40}, every forward--reverse combination satisfies
+\[
+ \Delta_{\mathrm{biomass}}\le
+ \frac{1078820995141}{1000000000000000}
+ =0.001078820995141<0.00108.
+\]
+The bound is positive. It does not certify a global negative sign and does not exhibit an attainable positive difference.
+\end{computationalresult}
+\begin{proof}
+An independently checked tree contains 20 binary splits in the two separate first-stage domains. Each split uses the two closed halfspaces $x_j\le q$ and $x_j\ge q$ with the same exact binary-rational threshold $q$; their union covers the parent. Six terminal branches are proved infeasible: four by two verified global coordinate bounds and two by Lemma~\ref{lem:box-farkas-v41}, using exact coefficient residuals and finite first-stage boxes. In particular, floating-point reports of infeasibility are not used as proof. The remaining 16 leaves comprise five forward and eleven reverse boxes. After outward rounding of split endpoints, exact stoichiometric interval deductions are independently replayed on each leaf.
+
+For each leaf the checker verifies a rational dual-residual upper bound for the competitor--secant relaxation of Section~\ref{sec:global-selector-bound-v38}. Candidate LP multipliers are interpreted as exact binary rationals and checked with finite-box residual correction; the optimizer's status and reported objective are not taken as a proof. The maximum certified forward bound across its five leaves is $872016218417359/10^{15}$; the maximum certified bound for negative reverse biomass across its eleven leaves is $-435468698711109/(5\cdot10^{14})$. Since the verified tree covers every permitted first anchor or proves its branch infeasible, adding these maxima gives the stated universal bound. The tree, exact interval traces, pruning certificates, readout multipliers and independent verifier are supplied under \texttt{global\_selector\_explore/adaptive\_global\_search/}.
+\end{proof}
+This is an exact instance-specific exhaustive certificate, not a complexity guarantee for branch search. The abstract box-residual argument applies to any finite boxes and linear systems, whereas the checked tree and numerical bounds depend on the pinned model and intervention. The global sign at the wider $10^{-5}$ first-stage tolerance and physiological validation remain open; the narrower first-stage class is resolved in Computational result~\ref{result:global-sign-v46}.

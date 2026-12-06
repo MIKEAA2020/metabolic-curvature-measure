@@ -1,0 +1,32 @@
+\section{Asymmetric anchor robustness beyond the original local ball}\label{sec:asymmetric-v44}
+The local-ball containment route suggested by Section~\ref{sec:optimal-face-v43} is already impossible for the reverse exact optimal face in the declared zwf--gnd case: the exact optimizer in Computational result~\ref{result:local-optima-v43} lies outside the $0.0012$ ball. This is a counterexample to \emph{that containment}, not to the negative order sign. We instead allow different radii in the two orders.
+
+\begin{proposition}[Asymmetric anchor-transfer region]\label{prop:asymmetric-v44}
+Suppose fixed-anchor joint-stage upper certificates for forward and negative reverse biomass have bounds $B_F,B_R$ and nonnegative distance multipliers $\rho_F,\rho_R$, respectively, at joint tolerance $\delta$. If the two first-stage anchors are feasible and lie within $L^1$ radii $R_F,R_R$ of their respective fixed anchors, then all $\delta$-near-optimal joint choices obey
+\[
+ \Delta_{\rm biomass}\le B_F+B_R+2\rho_F R_F+2\rho_R R_R.
+\]
+In particular, the open halfspace where the right-hand side is negative is an asymmetric sufficient sign region; no first-stage optimality or uniqueness is required for this implication.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:anchor-transfer-v37} separately in each order. Its $2R_i$ enlargement of the fixed-anchor joint sublevel increases the corresponding box-dual readout bound by $2\rho_iR_i$. Add the two inequalities. The construction of the two fixed-anchor dual certificates and their joint tolerances is as in Computational result~\ref{result:anchor-robustness-v37}.
+\end{proof}
+
+\begin{computationalresult}[Sign beyond the symmetric local balls]\label{result:asymmetric-v44}
+For the pinned zwf--gnd case at $\varepsilon=1/8$, take $R_F=0.001090013$ and $R_R=0.0015037$. Any exactly feasible first-stage anchors inside these respective closed balls, and any exactly feasible joint choices within $10^{-5}$ of the corresponding joint optima, satisfy
+\[
+ \Delta_{\rm biomass} < -0.00007013.
+\]
+The two explicitly supplied exact first-stage optima for each order from Computational results~\ref{result:local-optima-v43} and~\ref{result:exact-optima-local-sign-v43} lie in these respective balls. Each line segment joining its two optima consists entirely of exact first-stage optima; the above sign bound therefore holds simultaneously for every combination of anchors on the two segments and all permitted joint-stage choices. The reverse segment has an endpoint outside the earlier $0.0012$ ball, so the sign certificate covers a genuine region outside that ball.
+\end{computationalresult}
+\begin{proof}
+The independent rational checker verifies the four endpoint fluxes and their exact first-stage optimum objectives, the distances from the fixed repaired anchors, the joint-stage multipliers, and Proposition~\ref{prop:asymmetric-v44}. It obtains a strict upper bound approximately $-0.0000701315031$. The $L^1$ ball is convex, and the line segment joining two minimizers of the convex $L^1$ objective over a convex feasible set is again comprised of minimizers. The reverse outside-ball assertion follows from the exact distance comparison already checked in Computational result~\ref{result:local-optima-v43}. The two segments do not exhaust either optimal face.
+\end{proof}
+
+\begin{corollary}[Tracking transfer over the enlarged region]\label{cor:asymmetric-tracking-v44}
+Under the same exact moving-polyhedron, zero-disturbance, initial-condition, smoothstep and equal-stage-duration hypotheses as Corollary~\ref{cor:anchor-tracking-v37}, all choices in Computational result~\ref{result:asymmetric-v44} retain the negative final biomass-order sign for $K\ge5$, and retain the stated positive all-times margin guarantee for $K\ge95$.
+\end{corollary}
+\begin{proof}
+The exact checker verifies the joint and first-anchor biomass margins exceed $0.35$, the first changing-stage lengths are below $9$, and the second are bounded by $L_i+R_i<22$, in the notation of Corollary~\ref{cor:anchor-tracking-v37}. The coarse $e^{-5}<1/100$, $J(5)<3/20$ estimate is insufficient for this enlarged region. Instead the finite Taylor sum through degree 10 proves $e^{-5}<7/1000$. Using $J(5)=6(3+7e^{-5})/125$, the endpoint error summed over orders is strictly below $0.000033885$, smaller than the certified sign margin. The convolution bound decreases with $K$, giving the sign for $K\ge5$. The reference-speed bound remains $<33/T$, so $K\ge95$ implies tracking error $<33/95<0.35$ and the all-times margin. The checker \texttt{verify\_asymmetric\_optimal\_segments.py} records the rational inequalities; the result is an ideal-controller theorem, not a physiological claim.
+\end{proof}
+The reverse face's failure of containment shows why proving a small symmetric neighborhood cannot settle global selector independence. This larger asymmetric result likewise does not establish the sign for all exact first-stage optima or all near-optimal first-stage choices; Computational result~\ref{result:global-sign-v46} subsequently proves a global sign on a narrower near-optimal first-stage class, while the positive bound in Computational result~\ref{result:global-extended-v42} remains inconclusive for the wider class.
