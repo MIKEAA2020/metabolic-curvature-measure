@@ -1,0 +1,91 @@
+{
+  "status": "exact rational optimal-face exhaustive branch sign certificate",
+  "first_tolerance": "1/1000000000",
+  "joint_tolerance": "1/100000",
+  "epsilon": "1/8",
+  "pair": [
+    "b1852",
+    "b2029"
+  ],
+  "leaves": [
+    {
+      "leaf": 0,
+      "order": 0,
+      "key": "b1852_b2029_eps0.125_rev0",
+      "certified_upper": "174339801988411/200000000000000",
+      "upper_approx": 0.871699009942055,
+      "coordinate_intervals": 160,
+      "competitors": 24,
+      "upper_rounding_tick": "1/1000000000000000"
+    },
+    {
+      "leaf": 1,
+      "order": 0,
+      "key": "b1852_b2029_eps0.125_rev0",
+      "certified_upper": "435849460659389/500000000000000",
+      "upper_approx": 0.871698921318778,
+      "coordinate_intervals": 160,
+      "competitors": 24,
+      "upper_rounding_tick": "1/1000000000000000"
+    },
+    {
+      "leaf": 2,
+      "order": 0,
+      "key": "b1852_b2029_eps0.125_rev0",
+      "certified_upper": "871695165213201/1000000000000000",
+      "upper_approx": 0.871695165213201,
+      "coordinate_intervals": 160,
+      "competitors": 24,
+      "upper_rounding_tick": "1/1000000000000000"
+    },
+    {
+      "leaf": 3,
+      "order": 0,
+      "key": "b1852_b2029_eps0.125_rev0",
+      "certified_upper": "54480946232681/62500000000000",
+      "upper_approx": 0.871695139722896,
+      "coordinate_intervals": 160,
+      "competitors": 24,
+      "upper_rounding_tick": "1/1000000000000000"
+    },
+    {
+      "leaf": 4,
+      "order": 1,
+      "key": "b1852_b2029_eps0.125_rev1",
+      "certified_upper": "-43598213534081/50000000000000",
+      "upper_approx": -0.87196427068162,
+      "coordinate_intervals": 161,
+      "competitors": 28,
+      "upper_rounding_tick": "1/1000000000000000"
+    },
+    {
+      "leaf": 5,
+      "order": 1,
+      "key": "b1852_b2029_eps0.125_rev1",
+      "certified_upper": "-871992985310963/1000000000000000",
+      "upper_approx": -0.871992985310963,
+      "coordinate_intervals": 161,
+      "competitors": 28,
+      "upper_rounding_tick": "1/1000000000000000"
+    },
+    {
+      "leaf": 6,
+      "order": 1,
+      "key": "b1852_b2029_eps0.125_rev1",
+      "certified_upper": "-108994511735103/125000000000000",
+      "upper_approx": -0.871956093880824,
+      "coordinate_intervals": 161,
+      "competitors": 28,
+      "upper_rounding_tick": "1/1000000000000000"
+    }
+  ],
+  "order_upper": [
+    "174339801988411/200000000000000",
+    "-108994511735103/125000000000000"
+  ],
+  "difference_upper": "-257083938769/1000000000000000",
+  "difference_upper_approx": -0.000257083938769,
+  "rounded_up_conclusion": "strictly negative",
+  "global_sign_proved_for_first_stage_tolerance_1e-9": true,
+  "global_sign_proved_for_first_stage_tolerance_1e-5": false
+}

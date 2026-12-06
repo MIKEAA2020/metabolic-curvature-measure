@@ -1,0 +1,7 @@
+PASS order 0 exact optimal-face interval deductions 2214
+PASS order 1 exact optimal-face interval deductions 2350
+PASS exact optimal-face and propagated-box coverage; no sign conclusion.
+leaf 0 b1852_b2029_eps0.125_rev0 exact certified component upper 871843295561043/1000000000000000 ~ 0.871843295561043
+leaf 1 b1852_b2029_eps0.125_rev1 exact certified component upper -87175331746417/100000000000000 ~ -0.87175331746417
+EXACT exhaustive branch difference upper 89978096873/1000000000000000 ~ 8.9978096873e-05
+PASS < 0.000091 over all exact optimal first-stage choices and joint tolerance. Not a global sign proof.

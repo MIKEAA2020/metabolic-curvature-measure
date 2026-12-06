@@ -1,0 +1,17 @@
+PASS leaf 0 order 0 pruned False deductions 537
+PASS leaf 1 order 0 pruned False deductions 537
+PASS leaf 2 order 0 pruned False deductions 768
+PASS leaf 3 order 0 pruned False deductions 789
+PASS leaf 4 order 1 pruned False deductions 19
+PASS leaf 5 order 1 pruned False deductions 19
+PASS leaf 6 order 1 pruned False deductions 18
+PASS leaf 7 order 1 pruned True deductions 4
+PASS exact 6-split coverage, seven surviving boxes and one rational row-contradiction pruning.
+leaf 0 b1852_b2029_eps0.125_rev0 exact certified component upper 871773428022141/1000000000000000 ~ 0.871773428022141
+leaf 1 b1852_b2029_eps0.125_rev0 exact certified component upper 871724393726411/1000000000000000 ~ 0.871724393726411
+leaf 2 b1852_b2029_eps0.125_rev0 exact certified component upper 27241927198529/31250000000000 ~ 0.871741670352928
+leaf 3 b1852_b2029_eps0.125_rev0 exact certified component upper 435866924283333/500000000000000 ~ 0.871733848566666
+leaf 4 b1852_b2029_eps0.125_rev1 exact certified component upper -108974452889383/125000000000000 ~ -0.871795623115064
+leaf 5 b1852_b2029_eps0.125_rev1 exact certified component upper -871769454080177/1000000000000000 ~ -0.871769454080177
+leaf 6 b1852_b2029_eps0.125_rev1 exact certified component upper -87176185832661/100000000000000 ~ -0.87176185832661
+EXACT exhaustive branch difference upper 11569695531/1000000000000000 ~ 1.1569695531e-05

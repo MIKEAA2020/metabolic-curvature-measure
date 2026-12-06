@@ -1,0 +1,23 @@
+root 0 upper 0.871843294885831 candidate (0.0009448892174654944, 2228, 0, 37.71695394549954)
+root 1 upper -0.8715446177578752 candidate (0.00010919720267574262, 2558, 0, 0.1584318660057199)
+step 0 bounds [0.871843294885831, -0.8715446177578752] difference upper 0.00029867712795583756 leaves [1, 1]
+ child 0 NADH16pp L point 37.71695394549954 status optimal upper 0.871806213915914
+ child 0 NADH16pp R point 37.71695394549954 status optimal upper 0.8718010296911971
+step 1 bounds [0.871806213915914, -0.8715446177578752] difference upper 0.00026159615803877934 leaves [2, 1]
+ child 0 NH4tex L point 9.470979872383484 status optimal upper 0.8716982712943286
+ child 0 NH4tex R point 9.470979872383484 status optimal upper 0.8716982070245547
+step 2 bounds [0.8718010296911971, -0.8715446177578752] difference upper 0.0002564119333219317 leaves [3, 1]
+ child 0 EX_nh4_e L point -9.470979872383484 status optimal upper 0.8716946145592106
+ child 0 EX_nh4_e R point -9.470979872383484 status optimal upper 0.8716945981293267
+step 3 bounds [0.8716982712943286, -0.8715446177578752] difference upper 0.00015365353645346858 leaves [4, 1]
+ child 1 PYK2 L point 0.1584318660057199 status optimal upper -0.8716210235680109
+ child 1 PYK2 R point 0.1584318660057199 status optimal upper -0.8717554304445407
+step 4 bounds [0.8716982712943286, -0.8716210235680109] difference upper 7.72477263177862e-05 leaves [4, 2]
+ child 1 G3PAT161 L point 0.06565486529031737 status interval-infeasible upper None
+ child 1 G3PAT161 R point 0.06565486529031737 status optimal upper -0.8716912082819839
+step 5 bounds [0.8716982712943286, -0.8716912082819839] difference upper 7.063012344765696e-06 leaves [4, 2]
+ child 1 DASYN160 L point 0.055876843059581106 status optimal upper -0.8717525884419786
+ child 1 DASYN160 R point 0.055876843059581106 status optimal upper -0.8717527779805021
+step 6 bounds [0.8716982712943286, -0.8717525884419786] difference upper -5.431714764991824e-05 leaves [4, 3]
+NUMERIC SIGN CLOSED (not certified)
+DONE no valid scientific certificate until FVA bounds, branch LP duals, infeasibility and candidate split coverage are exact.
