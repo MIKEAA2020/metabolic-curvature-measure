@@ -1,0 +1,6 @@
+PASS b1852_b2029_eps0.125_rev0 exact primal = dual = 678001233379454578083832100449093588380695730073/194141303912913711341198376960000000000000000000 ~ 3.4923080236629436
+PASS b1852_b2029_eps0.125_rev1 exact primal = dual = 131729287701976384559547613862771585026467798000097/37697948208664119720159687475200000000000000000000 ~ 3.494335738720683
+PASS exact first-stage objective optimality for both orders; no uniqueness or second-stage sign claim.
+b1852_b2029_eps0.125_rev0 L1 distance 0.0010900125368158901 inside radius? True h interior 235 nonzero q 580
+b1852_b2029_eps0.125_rev1 L1 distance 0.0015036993575844883 inside radius? False h interior 244 nonzero q 581
+PASS: these two witnesses have the stated ball memberships; no claim about other optima.
