@@ -1,0 +1,5 @@
+PASS: two exact rational coordinate bounds for the reverse-order first-stage sublevel; inputs and base duals separately verified.
+b1852_b2029_eps0.125_rev1 distinct coordinates 2 directional bounds 2
+Bounds apply to all first-stage selections with objective <= repaired objective + 1e-5. This does not certify all 1,991 screened coordinates or the global branch search.
+PASS exact infeasibility of four numerically pruned first-stage branches: [0, 8, 9, 17]
+The other two numerical infeasibility reports require verify_branch_farkas.py; leaf objectives require separate checking.

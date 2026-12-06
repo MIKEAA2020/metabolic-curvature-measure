@@ -1,0 +1,223 @@
+{
+ "lines": 11875,
+ "labels": 465,
+ "refs": 668,
+ "missing_refs": [],
+ "orphan_labels": 185,
+ "orphan_by_kind": {
+  "con": 2,
+  "cor": 3,
+  "def": 7,
+  "eq": 39,
+  "fig": 2,
+  "prop": 30,
+  "rem": 76,
+  "result": 5,
+  "sec": 18,
+  "tab": 2,
+  "thm": 1
+ },
+ "orphan_examples": [
+  "con:iJO1366-external-essentiality",
+  "con:matched-nonabelian-wall",
+  "cor:equivariant-minimum-norm-selection",
+  "cor:l1moma-tangent",
+  "cor:stoich-sweeping",
+  "def:ard-surrogate",
+  "def:deflationary",
+  "def:hott-optic",
+  "def:kappa-closure",
+  "def:lindbladian",
+  "def:persistent-homology-contractibility",
+  "def:smooth-envelope",
+  "eq:D-def",
+  "eq:DV",
+  "eq:H-expand"
+ ],
+ "env_counts": {
+  "definition": 22,
+  "remark": 123,
+  "theorem": 47,
+  "corollary": 13,
+  "proposition": 90,
+  "construction": 8,
+  "computationalresult": 11,
+  "lemma": 3,
+  "conjecture": 3
+ },
+ "label_type_mismatch": [
+  [
+   748,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   873,
+   "remark",
+   "eq:halpha",
+   "expects rem: "
+  ],
+  [
+   1584,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   1798,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   2955,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   3367,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   3638,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   3652,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   4094,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   4547,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   5721,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   5815,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   6734,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   6894,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   6944,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   7285,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   7442,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   8033,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   8095,
+   "remark",
+   "NO LABEL"
+  ]
+ ],
+ "label_not_on_begin_line": 281,
+ "wrong_type_refs": [],
+ "theorem_like_without_proof": [],
+ "proof_deferred": [
+  [
+   7385,
+   "theorem",
+   "thm:maxraf-terminal"
+  ]
+ ],
+ "cited_not_in_bib": [],
+ "bib_not_cited": [
+  "bartels2004higher",
+  "bhattacharya2007",
+  "bhattacharyya1943",
+  "bousfield1972",
+  "breen1994classification",
+  "breen2005gerbes",
+  "cisinski2019",
+  "clarke1975",
+  "clarke1990",
+  "giraud1971cohomologie",
+  "guckenheimer1983",
+  "milgromsegal2002",
+  "misner1973",
+  "riley2023",
+  "rutten2000",
+  "sandersverhulst2007"
+ ],
+ "figures_missing": [],
+ "appendix_line": 11764,
+ "level1_in_appendix_region": [
+  {
+   "title": "Proof of the Terminal-Coalgebra Theorem",
+   "starred": false
+  },
+  {
+   "title": "Declarations",
+   "starred": true
+  },
+  {
+   "title": "From feasible flux paths to conditional dynamical track",
+   "via": "dynamical_tracking_bridge.tex"
+  },
+  {
+   "title": "Well-posed constrained tracking for moving polyhedra}\\l",
+   "via": "sweeping_wellposed_bridge.tex"
+  },
+  {
+   "title": "Exact selection-complete analysis of sequential L1 adju",
+   "via": "selector_complete_bridge.tex"
+  },
+  {
+   "title": "Exact rational feasibility witnesses for selected contr",
+   "via": "exact_feasible_bridge.tex"
+  },
+  {
+   "title": "Certified repair and order transfer for the selected pa",
+   "via": "selected_path_certificate.tex"
+  },
+  {
+   "title": "Exact near-optimality and conditional selection robustn",
+   "via": "nearoptimal_selection_certificate.tex"
+  },
+  {
+   "title": "A certified neighborhood of first-stage selections}\\lab",
+   "via": "anchor_robustness_bridge.tex"
+  },
+  {
+   "title": "A certified global near-optimal selector bound}\\label{s",
+   "via": "global_outer_certificate_bridge.tex"
+  },
+  {
+   "title": "Exact propagation of selector intervals}\\label{sec:stoi",
+   "via": "stoichiometric_propagation_bridge.tex"
+  }
+ ]
+}

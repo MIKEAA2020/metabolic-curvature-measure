@@ -1,0 +1,42 @@
+PASS b1852_b2029_eps0.125_rev0 exact one-row implication replay, steps 4101 tightened coordinates 2015
+PASS b1852_b2029_eps0.125_rev1 exact one-row implication replay, steps 4063 tightened coordinates 2007
+PASS independent replay: every stored interval covers the entire certified initial sublevel.
+rev 0 exact iteration 0 updates 2208
+rev 0 exact iteration 1 updates 1046
+rev 0 exact iteration 2 updates 449
+rev 0 exact iteration 3 updates 268
+rev 0 exact iteration 4 updates 157
+rev 0 exact iteration 5 updates 101
+rev 0 exact iteration 6 updates 59
+rev 0 exact iteration 7 updates 38
+rev 0 exact iteration 8 updates 30
+rev 0 exact iteration 9 updates 29
+rev 0 exact iteration 10 updates 14
+rev 0 exact iteration 11 updates 12
+rev 0 exact iteration 12 updates 8
+rev 0 exact iteration 13 updates 6
+rev 0 exact iteration 14 updates 5
+rev 0 exact iteration 15 updates 5
+rev 0 exact iteration 16 updates 5
+rev 0 exact iteration 17 updates 5
+rev 0 exact iteration 18 updates 5
+rev 0 exact iteration 19 updates 1
+rev 0 exact iteration 20 updates 0
+b1852_b2029_eps0.125_rev0 exact certified component upper 34888309929003/40000000000000 ~ 0.872207748225075
+rev 1 exact iteration 0 updates 2195
+rev 1 exact iteration 1 updates 1067
+rev 1 exact iteration 2 updates 509
+rev 1 exact iteration 3 updates 302
+rev 1 exact iteration 4 updates 177
+rev 1 exact iteration 5 updates 95
+rev 1 exact iteration 6 updates 46
+rev 1 exact iteration 7 updates 26
+rev 1 exact iteration 8 updates 14
+rev 1 exact iteration 9 updates 13
+rev 1 exact iteration 10 updates 8
+rev 1 exact iteration 11 updates 4
+rev 1 exact iteration 12 updates 1
+rev 1 exact iteration 13 updates 0
+b1852_b2029_eps0.125_rev1 exact certified component upper -87039565214231/100000000000000 ~ -0.87039565214231
+EXACT global forward-minus-reverse upper 362419216553/200000000000000 ~ 0.001812096082765
+PASS < 0.002 for all exactly feasible first-stage choices in declared sublevels and all 1e-5-near-optimal joint selections. Not a sign proof.

@@ -1,0 +1,31 @@
+{
+  "status": "exact rational certificate",
+  "first_and_joint_tolerance": "1/100000",
+  "epsilon": "1/8",
+  "pair": [
+    "b1852",
+    "b2029"
+  ],
+  "components": [
+    {
+      "key": "b1852_b2029_eps0.125_rev0",
+      "certified_upper": "34888309929003/40000000000000",
+      "upper_approx": 0.872207748225075,
+      "coordinate_intervals": 160,
+      "competitors": 9,
+      "upper_rounding_tick": "1/1000000000000000"
+    },
+    {
+      "key": "b1852_b2029_eps0.125_rev1",
+      "certified_upper": "-87039565214231/100000000000000",
+      "upper_approx": -0.87039565214231,
+      "coordinate_intervals": 161,
+      "competitors": 9,
+      "upper_rounding_tick": "1/1000000000000000"
+    }
+  ],
+  "difference_upper": "362419216553/200000000000000",
+  "difference_upper_approx": 0.001812096082765,
+  "rounded_up_conclusion": "1/500",
+  "global_sign_proved": false
+}
