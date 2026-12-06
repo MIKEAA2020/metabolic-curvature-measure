@@ -1,0 +1,17 @@
+PASS leaf 0 order 0 trace updates 11
+PASS leaf 1 order 0 trace updates 11
+PASS leaf 2 order 0 trace updates 3
+PASS leaf 3 order 0 trace updates 7
+PASS leaf 4 order 0 trace updates 7
+PASS leaf 5 order 1 trace updates 11
+PASS leaf 6 order 1 trace updates 7
+PASS leaf 7 order 1 trace updates 21
+PASS leaf 8 order 1 trace updates 24
+PASS leaf 9 order 1 trace updates 11
+PASS leaf 10 order 1 trace updates 11
+PASS leaf 11 order 1 trace updates 12
+PASS leaf 12 order 1 trace updates 26
+PASS leaf 13 order 1 trace updates 25
+PASS leaf 14 order 1 trace updates 23
+PASS leaf 15 order 1 trace updates 24
+PASS exact binary branch coverage, six pruned-branch infeasibility certificates, and all 16 leaf boxes; no leaf readout bound certified here.
