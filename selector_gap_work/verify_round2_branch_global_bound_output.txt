@@ -1,0 +1,28 @@
+PASS leaf 0 order 0 trace updates 11
+PASS leaf 1 order 0 trace updates 11
+PASS leaf 2 order 0 trace updates 3
+PASS leaf 3 order 0 trace updates 7
+PASS leaf 4 order 0 trace updates 7
+PASS leaf 5 order 1 trace updates 11
+PASS leaf 6 order 1 trace updates 7
+PASS leaf 7 order 1 trace updates 21
+PASS leaf 8 order 1 trace updates 24
+PASS leaf 9 order 1 trace updates 11
+PASS leaf 10 order 1 trace updates 11
+PASS leaf 11 order 1 trace updates 12
+PASS leaf 12 order 1 trace updates 26
+PASS leaf 13 order 1 trace updates 25
+PASS leaf 14 order 1 trace updates 23
+PASS leaf 15 order 1 trace updates 24
+PASS exact binary branch coverage, six pruned-branch infeasibility certificates, and all 16 leaf boxes; no leaf readout bound certified here.
+leaf 0 b1852_b2029_eps0.125_rev0 exact certified component upper 435954128763969/500000000000000 ~ 0.871908257527938
+leaf 1 b1852_b2029_eps0.125_rev0 exact certified component upper 871904897782327/1000000000000000 ~ 0.871904897782327
+leaf 3 b1852_b2029_eps0.125_rev0 exact certified component upper 54495341169571/62500000000000 ~ 0.871925458713136
+leaf 4 b1852_b2029_eps0.125_rev0 exact certified component upper 435970379613703/500000000000000 ~ 0.871940759227406
+leaf 5 b1852_b2029_eps0.125_rev1 exact certified component upper -54438047714819/62500000000000 ~ -0.871008763437104
+leaf 6 b1852_b2029_eps0.125_rev1 exact certified component upper -871015636650427/1000000000000000 ~ -0.871015636650427
+leaf 7 b1852_b2029_eps0.125_rev1 exact certified component upper -871005474414767/1000000000000000 ~ -0.871005474414767
+leaf 8 b1852_b2029_eps0.125_rev1 exact certified component upper -435491650504683/500000000000000 ~ -0.870983301009366
+leaf 15 b1852_b2029_eps0.125_rev1 exact certified component upper -870987024742199/1000000000000000 ~ -0.870987024742199
+EXACT exhaustive branch difference upper 23936455451/25000000000000 ~ 0.00095745821804
+PASS < 0.000958 over all declared near-optimal choices. Not a global sign proof.
