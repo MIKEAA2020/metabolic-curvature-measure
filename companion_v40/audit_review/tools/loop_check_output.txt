@@ -1,0 +1,12 @@
+
+rem:fisher-invisible-curvature: base (x,y)=(0.333333,0.333333), published coefficient 0.750000
+  a=0.02   [+12] dy/a^2 = +0.725123   [+21] dy/a^2 = -0.725135   mean = +0.725129
+  a=0.01   [+12] dy/a^2 = +0.737228   [+21] dy/a^2 = -0.737229   mean = +0.737228
+  formula y(1-x-y)/(x(1-x)^2) = 0.750000
+  (sign flips between the two loop orders: orientation convention is load-bearing)
+
+ex:fisher-readout-v23: base (x,y)=(0.25,0.1), published coefficient 0.462222
+  a=0.02   [+12] dy/a^2 = +0.448027   [+21] dy/a^2 = -0.447354   mean = +0.447690
+  a=0.01   [+12] dy/a^2 = +0.454831   [+21] dy/a^2 = -0.454657   mean = +0.454744
+  formula y(1-x-y)/(x(1-x)^2) = 0.462222
+  (sign flips between the two loop orders: orientation convention is load-bearing)

@@ -1,0 +1,14 @@
+\subsection{A selected RAF--channel--effect bridge}\label{sec:raf-channel-effect-main}
+The illustrative supplement constructs a food-anchored reachability channel and a residual-dependent optic; we state their exact comparison in the main text so that the abstract's bridge is independently typed. It is an engineered encoding, not a claim that biochemical catalysts are quantum channels.
+
+\begin{proposition}[Event and effect readouts of selected RAF pruning]\label{prop:raf-effect-main}
+Let $X$ be a finite molecule set and $U$ a finite reaction set equipped with specified reactant and product subsets of $X$ and catalyst subsets of $X$. Let $\varnothing\ne F\subseteq X$, $f_0\in F$, and define $D(A)$ to retain precisely those reactions in $A$ whose reactants and at least one catalyst lie in the food-generated closure $C_A=\operatorname{cl}_A(F)$. This pruning map is monotone and deflationary. For $A\subseteq U$, define $q_A:X\to C_A$ by $q_A(x)=x$ on $C_A$ and $q_A(x)=f_0$ otherwise. On $\mathcal H=\mathbb C^X$, let
+\[\mathcal E_A(\rho)=\sum_{x\in X}|q_A(x)\rangle\langle x|\rho|x\rangle\langle q_A(x)|.\]
+Then $\mathcal E_A$ is CPTP and idempotent. With $M=2^U$ and $C=2^U\times\operatorname{Eff}(\mathcal H)$, the maps $f(S,A)=D(S\cap A)$ and $g(A,E)=((A,\mathcal E_A^*(E)),A)$ form a Set coend-optic representative on $(M,C)$ with residual $2^U$. The adjoint decoder preserves effects and satisfies
+\[\operatorname{tr}(E\mathcal E_A(\rho))=\operatorname{tr}(\mathcal E_A^*(E)\rho),\qquad \mathcal E_A^*(\Pi_B)=\Pi_{q_A^{-1}(B)}.\]
+For the externally selected slice $A=S$, the forward output is $D(S)$ and the event decoder is exactly the pullback along $q_S$. The optic is a non-adapter exactly when $D(U)\ne\varnothing$.
+\end{proposition}
+\begin{proof}
+The Kraus operators $K_x=|q_A(x)\rangle\langle x|$ satisfy $\sum_xK_x^\dagger K_x=I$. Since $q_A$ fixes its image, the channel is idempotent. Its adjoint is unital and positive, hence maps $0\le E\le I$ to an effect; the displayed trace identity and event pullback follow directly. The declared types give the Set optic normal form $u(S,(A,E))=D(S\cap A)$ and $v(A,E)=(A,\mathcal E_A^*(E))$. If $D(U)\ne\varnothing$, taking $S=U$ and $A=\varnothing,U$ gives distinct outputs, so $u$ cannot factor through $S$. If $D(U)=\varnothing$, monotonicity makes $D(S\cap A)=\varnothing$ for all $S,A$, so it does factor. The supplementary treatment additionally distinguishes this fixed-residual optic from repeated reselection.
+\end{proof}
+The choice $A=S$ is external feedback selection, not a canonical operation on an arbitrary coend class. The channel erases coherence and redirects unreachable labels to a chosen food element; neither a physical reset nor a seven-domain or metabolic identification follows. The supplement supplies the coupled finite-iteration example and additional scope conditions.
