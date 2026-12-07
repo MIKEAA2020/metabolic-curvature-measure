@@ -1,7 +1,7 @@
 {
- "lines": 11893,
- "labels": 482,
- "refs": 724,
+ "lines": 12015,
+ "labels": 486,
+ "refs": 735,
  "missing_refs": [],
  "orphan_labels": 186,
  "orphan_by_kind": {
@@ -37,108 +37,108 @@
  "env_counts": {
   "definition": 22,
   "remark": 123,
-  "theorem": 47,
-  "corollary": 13,
-  "proposition": 90,
+  "theorem": 48,
+  "corollary": 19,
+  "proposition": 95,
   "construction": 8,
-  "computationalresult": 11,
-  "lemma": 3,
+  "computationalresult": 26,
+  "lemma": 10,
   "conjecture": 3
  },
  "label_type_mismatch": [
   [
-   754,
+   756,
    "remark",
    "NO LABEL"
   ],
   [
-   879,
+   881,
    "remark",
    "eq:halpha",
    "expects rem: "
   ],
   [
-   1590,
+   1592,
    "remark",
    "NO LABEL"
   ],
   [
-   1804,
+   1806,
    "remark",
    "NO LABEL"
   ],
   [
-   2961,
+   2963,
    "remark",
    "NO LABEL"
   ],
   [
-   3373,
+   3375,
    "remark",
    "NO LABEL"
   ],
   [
-   3644,
+   3646,
    "remark",
    "NO LABEL"
   ],
   [
-   3658,
+   3660,
    "remark",
    "NO LABEL"
   ],
   [
-   4100,
+   4102,
    "remark",
    "NO LABEL"
   ],
   [
-   4553,
+   4555,
    "remark",
    "NO LABEL"
   ],
   [
-   5727,
+   5729,
    "remark",
    "NO LABEL"
   ],
   [
-   5821,
+   5823,
    "remark",
    "NO LABEL"
   ],
   [
-   6740,
+   6742,
    "remark",
    "NO LABEL"
   ],
   [
-   6900,
+   6902,
    "remark",
    "NO LABEL"
   ],
   [
-   6950,
+   6952,
    "remark",
    "NO LABEL"
   ],
   [
-   7291,
+   7293,
    "remark",
    "NO LABEL"
   ],
   [
-   7448,
+   7450,
    "remark",
    "NO LABEL"
   ],
   [
-   8039,
+   8041,
    "remark",
    "NO LABEL"
   ],
   [
-   8101,
+   8103,
    "remark",
    "NO LABEL"
   ]
@@ -148,7 +148,7 @@
  "theorem_like_without_proof": [],
  "proof_deferred": [
   [
-   7391,
+   7393,
    "theorem",
    "thm:maxraf-terminal"
   ]
@@ -173,7 +173,7 @@
   "sandersverhulst2007"
  ],
  "figures_missing": [],
- "appendix_line": 11782,
+ "appendix_line": 11904,
  "level1_in_appendix_region": [
   {
    "title": "Proof of the Terminal-Coalgebra Theorem",
@@ -238,6 +238,14 @@
   {
    "title": "A selection-complete sign certificate near the exact fi",
    "via": "global_selector_sign_bridge.tex"
+  },
+  {
+   "title": "A direct endpoint certificate closes the wider selector",
+   "via": "direct_endpoint_sign_v47.tex"
+  },
+  {
+   "title": "A wider conditional joint-stage tolerance}\\label{sec:jo",
+   "via": "joint_tolerance_sign_v48.tex"
   }
  ]
 }

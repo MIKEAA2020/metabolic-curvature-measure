@@ -211,7 +211,7 @@
 \begin{center}
 \begin{minipage}{0.92\textwidth}
 \small
-\textbf{Abstract.} Adaptive systems may lose viability when successive environmental changes induce order-dependent adjustments. We distinguish proved results from conditional constructions. On a simplex stratum with fixed active constraints, we derive a Fisher-metric minimal horizontal lift and viability-weighted curvature, distinguishing frame transitions from physical resets. General stratified descent remains open. For finite catalytic networks, we characterize the maximal reflexively autocatalytic and food-generated set, allowing the empty set, as a fixed point, prove a universal inclusion property, and construct a coupled network and information-channel model. A clipped-simulator limit yields computer-assisted local stability certificates for three equilibria on upper constraint faces, not validation of the historical causal benchmark.
+\textbf{Abstract.} Adaptive systems may lose viability when successive environmental changes induce order-dependent adjustments. We distinguish proved results from conditional constructions. On a simplex stratum with fixed active constraints, we derive a Fisher-metric minimal horizontal lift and viability-weighted curvature, distinguishing frame transitions from physical resets. For a common-frame piecewise connection, a quantitative small-loop estimate yields conditional endpoint and pathwise margin certificates; constructing such a frame from general stratified data remains open. For finite catalytic networks, we characterize the maximal reflexively autocatalytic and food-generated set, allowing the empty set, as a fixed point, prove a universal inclusion property, and construct a coupled network and information-channel model. A clipped-simulator limit yields computer-assisted local stability certificates for three equilibria on upper constraint faces, not validation of the historical causal benchmark.
 For sequential flux adjustments, we represent the complete two-stage selection relation under the sum-of-absolute-deviations objective as a finite union of polyhedra and construct a nested intervention where different selections give both order signs. In a specified metabolic model, rational certificates establish negative forward-minus-reverse biomass differences for two intervention pairs and all near-optimal joint selections at anchors in certified neighborhoods, including a pair of exact first-stage optima in one case. An ideal constrained tracking law conditionally preserves those signs. For one pair and depth, the v46 certificate proves a global sign for first-stage and conditional joint-stage objective gaps $10^{-6}$ and $10^{-5}$; a v47 direct endpoint LP certificate proves the same sign for both gaps at $10^{-5}$. A v48 exact replay widens the conditional joint-stage gap to $10^{-2}$ while retaining the $10^{-5}$ first-stage gap. The tracking law does not identify physiological kinetics, and historical numerical batteries are not independent biological validation. Higher-categorical composition and cross-model connections remain open.\par
 \vspace{0.5em}
 
@@ -223,7 +223,7 @@ viability theory\\[0.3em]
 \end{minipage}
 \end{center}
 
-\begin{center}\fbox{\parbox{0.9\textwidth}{\textbf{Research checkpoint (v46 source with v47--v48 selector-certificate addenda; not submission-ready).} This revision integrates selected external-audit corrections and subsequent theoretical and computational developments. Several historical numerical claims and application interfaces remain under verification.}}
+\begin{center}\fbox{\parbox{0.9\textwidth}{\textbf{Research checkpoint (v46 source with v47--v48 selector-certificate addenda and a conditional common-frame multiwall extension; not submission-ready).} This revision integrates selected external-audit corrections and subsequent theoretical and computational developments. Several historical numerical claims and application interfaces remain under verification.}}
 \end{center}
 
 \tableofcontents
@@ -259,13 +259,16 @@ realizes a geometric loop.
 \paragraph{Approach and scope.}
 We develop a stratified geometric program with a typed local
 viability-weighted curvature and explicitly distinguish matched wall
-transitions from physical resets. We prove local wall results, a
-simplex-constrained Fisher lift, and several conditional fixed-point
-and finite-network results. The seven-domain semantic optic, the global
-stratified descent construction and the bridge to application data
-remain open; a selected synthetic contraction and the explicitly
-conditional feedback--Zeno family do not by themselves establish that
-those constructions describe the same system.
+transitions from physical resets. We prove local wall results,
+including a quantitative multiwall holonomy bound and conditional
+margin certificates when a common-frame realization is supplied, as
+well as a simplex-constrained Fisher lift and several conditional
+fixed-point and finite-network results. Constructing the required
+common frame from general incidence data, the seven-domain semantic
+optic, and the bridge to application data remain open; a selected
+synthetic contraction and the explicitly conditional feedback--Zeno
+family do not by themselves establish that those constructions
+describe the same system.
 
 \paragraph{Contributions.}
 Our core contributions are organized as follows:
@@ -281,6 +284,12 @@ associated-bundle realization remain to be constructed.
 (Definition~\ref{def:stcon}), their one-wall clutching theorem
 (Theorem~\ref{thm:2cat-gluing}), and the piecewise holonomy formula
 (Theorem~\ref{thm:stratified-holonomy}), which distinguishes matched frame transitions from physical resets.
+For a compatible piecewise connection already realized in a common
+frame, a quantitative multiwall holonomy estimate and a conditional
+endpoint/pathwise margin certificate are given in
+Theorem~\ref{thm:common-frame-multiwall} and
+Corollary~\ref{cor:multiwall-margin}; the incidence-coherent descent
+needed to supply that frame remains Conjecture~\ref{conj:incidence-common-frame}.
 The historical numerical examples require reassessment because their
 matching hypotheses fail. A separate conditional theorem relates
 smooth near-identity adjustment order to a closed comparison loop
@@ -294,7 +303,10 @@ viability--holonomy theorem} (Theorem~\ref{thm:smallloop}): endpoint
 erosion of a viability margin is bounded, to leading order, by the
 viability-weighted curvature (Definition~\ref{def:kv}). An independent
 auxiliary-variation bound gives a prospective sufficient certificate
-(Corollary~\ref{cor:prospective-loop-certificate}).
+(Corollary~\ref{cor:prospective-loop-certificate}). Under the stronger
+common-frame and derivative hypotheses, the multiwall certificate
+(Corollary~\ref{cor:multiwall-margin}) gives quadratic endpoint and
+length-linear pathwise loss bounds.
 \item \textbf{Conservation laws via information geometry}
 (Section~\ref{sec:noether}): the Bregman--Hessian Noether
 correspondence (Proposition~\ref{prop:noether}) with its
@@ -1110,6 +1122,208 @@ $O(\varepsilon^2)$, by the ordered-exponential expansion. Thus the
 first-order term cancels even in the noncommutative case.
 \end{proof}
 
+The one-wall estimate extends analytically to multiple interfaces when
+the stratified data already admit a common local frame. This is a
+conditional transport result, not a construction of the missing global
+descent data; the latter is isolated as Conjecture~\ref{conj:incidence-common-frame}
+below. The next proposition verifies the weak Stokes premise for a
+finite regular cell decomposition with matched tangential traces.
+
+\begin{proposition}[Tangential matching gives weak Stokes on a finite cell decomposition]
+\label{prop:tangential-stokes-finite}
+Let $U\subset\mathbb R^d$ be a convex ball partitioned into finitely
+many full-dimensional Lipschitz cells whose codimension-one faces are
+piecewise-$C^1$, with lower-dimensional strata given by their finite
+incidences. On the closure of each
+full-dimensional cell $\Omega_j$, let $A_j$ be a matrix-valued $C^1$
+one-form with uniformly bounded coefficients and first derivatives.
+Suppose the tangential traces of $A_j$ and $A_k$ agree on every shared
+codimension-one face. Let $\Sigma$ be a compact oriented Lipschitz
+$2$-chain, piecewise $C^1$ and in general position with respect to
+the cell decomposition: its intersections with faces are piecewise
+Lipschitz curves and its intersections with lower-dimensional strata
+have zero one-dimensional measure. Assume no two-dimensional piece of
+$\Sigma$ lies in a cell interface. Define $A$ piecewise by the $A_j$
+and use their common tangential trace on any boundary segment lying in
+a face. Then
+\[
+ \int_{\partial\Sigma}A=
+ \sum_j\int_{\Sigma\cap\Omega_j}dA_j.
+\]
+In particular, if $\|dA_j\|\le M_1$ on every cell, then
+$\|\int_{\partial\Sigma}A\|\le M_1\operatorname{Area}(\Sigma)$.
+In the distributional sense, $dA$ is the piecewise $dA_j$: there is
+no interface-supported term and no additional term on lower-dimensional
+strata.
+\end{proposition}
+\begin{proof}
+Apply ordinary Stokes to each piece $\Sigma\cap\overline{\Omega_j}$
+and sum. The outer boundary pieces assemble to $\partial\Sigma$.
+Every internal face is counted with opposite orientations in its two
+incident cells, and its integrals cancel because the tangential traces
+of $A_j$ agree. The lower-stratum intersections have zero one-dimensional
+measure and add no boundary integral. For the distributional
+statement, integration by parts cell by cell gives the interface
+measure $\nu^\flat\wedge(A_j-A_k)$, where $\nu$ is a conormal to the
+face. Tangential matching makes $A_j-A_k$ conormal-valued, so this
+wedge vanishes. The finitely many bounded one-sided derivatives give
+the stated piecewise $L^\infty$ derivative, while lower-dimensional
+strata have zero codimension-one measure.
+\end{proof}
+
+\begin{theorem}[Small-loop holonomy from a common-frame derivative bound]
+\label{thm:common-frame-multiwall}
+Let $U\subset\mathbb R^d$ be a convex coordinate ball and let $G$ be
+a matrix Lie group. In one local trivialization, suppose a
+matrix-valued connection one-form $A$ satisfies
+\[
+ \|A\|_{L^\infty(U)}\le M_0,\qquad
+ dA\in L^\infty(U;\Lambda^2T^*U\otimes\mathfrak g),\qquad
+ \|dA\|_{L^\infty(U)}\le M_1,
+\]
+where $dA$ is the distributional exterior derivative, the matrix
+norm is submultiplicative, and the form norms are the induced operator
+norms. Whenever the loop runs along a face, use the common tangential
+trace to define $A(\dot\gamma)$; on a lower stratum traversed by the
+loop, use the compatible restriction of those traces. Let
+$\gamma_\varepsilon$ be an absolutely continuous based loop at $x_0$,
+of length $\ell_\varepsilon\le L\varepsilon$, contained in
+$B(x_0,R\varepsilon)$. Suppose it bounds
+a Lipschitz $2$-chain $\Sigma_\varepsilon\subset U$ with
+\[
+ \operatorname{Area}(\Sigma_\varepsilon)\le
+ A_\Sigma\varepsilon^2,
+\]
+and the weak Stokes identity for $A$ holds on this filling. For
+$0<\varepsilon\le\varepsilon_0$, the holonomy defined by
+$\dot U=-A(\dot\gamma_\varepsilon)U$, $U(0)=I$, obeys
+\begin{equation}\label{eq:common-frame-multiwall-bound}
+ \|H_\varepsilon-I\|
+ \le \left(M_1A_\Sigma+
+ \frac12(M_0L)^2e^{M_0L\varepsilon_0}\right)\varepsilon^2.
+\end{equation}
+For finite Lipschitz cell decompositions of the kind in
+Proposition~\ref{prop:tangential-stokes-finite}, represented in a common
+frame, that proposition verifies weak Stokes and
+shows that matched tangential traces remove interface terms. If
+$\|A_j\|_{L^\infty}\le M_0$ and $\|dA_j\|_{L^\infty}\le M_1$ on every
+cell, its bound supplies the theorem's derivative hypotheses for
+general-position fillings. In a convex chart the cone
+filling gives $A_\Sigma\le RL/2$.
+\end{theorem}
+\begin{proof}
+The first term of the ordered-integral expansion is
+$-\int_{\gamma_\varepsilon}A$. Weak Stokes and the $L^\infty$ bound
+on $dA$ give
+\[
+ \left\|\int_{\gamma_\varepsilon}A\right\|
+ =\left\|\int_{\Sigma_\varepsilon}dA\right\|
+ \le M_1A_\Sigma\varepsilon^2.
+\]
+Put $q=M_0\ell_\varepsilon\le M_0L\varepsilon$. By submultiplicativity,
+the norm of the $k$th ordered term is at most $q^k/k!$. Therefore the
+sum of all terms from $k=2$ onward is at most
+$e^q-1-q\le q^2e^q/2$. Using $\varepsilon\le\varepsilon_0$ yields
+\eqref{eq:common-frame-multiwall-bound}. This estimate does not
+assume that finite-loop transports commute.
+\end{proof}
+
+\begin{remark}[Status of the common-frame derivative bound]
+The $dA$ in Theorem~\ref{thm:common-frame-multiwall} is the ordinary
+exterior derivative in the chosen frame, not the gauge-covariant
+curvature $F=dA+A\wedge A$ and not a gauge-invariant scalar. It bounds
+the first ordered-integral term; the remaining commutator contribution
+is controlled separately by the Dyson-series tail. A fixed $C^2$ frame
+change with bounded derivatives preserves the $O(\varepsilon^2)$ order
+but changes the constants. The theorem is therefore a conditional
+analytic complement to, not a replacement for, the
+viability-weighted curvature definition.
+\end{remark}
+
+\begin{corollary}[Multiwall endpoint and pathwise margin certificate]
+\label{cor:multiwall-margin}
+In Theorem~\ref{thm:common-frame-multiwall}, suppose $G$ acts smoothly
+on a policy fiber $\mathcal P$ with a local metric, and let
+$p_\varepsilon(t)$ be the associated horizontal lift from $p_0$. Write
+the endpoint in the common frame as
+$p_{\mathrm{end}}=p_\varepsilon(1)=H_\varepsilon\cdot p_0$. On a compact set containing the initial policy and its small-loop
+endpoints, choose $C_{\mathrm{act}}$ so that
+\[
+ d_{\mathcal P}(H\cdot p,p)\le C_{\mathrm{act}}\|H-I\|
+\]
+for $H$ near the identity. Let $h_\alpha$ be a finite family of positive-initial $C^1$ scalar
+margins on the associated policy bundle (and auxiliary-state space),
+so their coordinate representations agree under frame changes; assume
+there is no physical reset at an interface. Along the piecewise horizontal lift,
+assume the covector $u\mapsto D h_\alpha(\operatorname{Hor}(u))$ has
+norm at most $M_\alpha$ in the base norm used for
+$\ell_\varepsilon$, while $\|D_ph_\alpha\|\le K_\alpha$ and
+$\|D_\zeta h_\alpha\|\le N_\alpha$ on the relevant path and endpoint
+comparison segments. The auxiliary state $\zeta_\varepsilon$ may be
+absolutely continuous; write
+$V_\varepsilon(t)=\operatorname{Var}_{[0,t]}(\zeta_\varepsilon)$ in
+the metric used for $D_\zeta h_\alpha$, and let
+$\ell_\varepsilon(t)$ denote accumulated base length. Set
+\[
+ C_A=M_1A_\Sigma+\frac12(M_0L)^2e^{M_0L\varepsilon_0},
+ \qquad h_{\alpha,0}=h_\alpha(x_0,p_0,\zeta_\varepsilon(0)).
+\]
+Write $h_\alpha(t)=h_\alpha(\gamma_\varepsilon(t),
+ p_\varepsilon(t),\zeta_\varepsilon(t))$ and
+$h_{\alpha,\mathrm{end}}=h_\alpha(x_0,p_{\mathrm{end}},
+ \zeta_\varepsilon(1))$. Then
+\begin{align}
+ h_\alpha(t)&\ge h_{\alpha,0}
+       -M_\alpha\ell_\varepsilon(t)
+       -N_\alpha V_\varepsilon(t),\label{eq:multiwall-path-margin}\\
+ h_{\alpha,\mathrm{end}}&\ge h_{\alpha,0}
+       -K_\alpha C_{\mathrm{act}}C_A\varepsilon^2
+       -N_\alpha V_\varepsilon(1).
+       \label{eq:multiwall-end-margin}
+\end{align}
+Thus positivity of the respective right-hand sides certifies
+pathwise or endpoint positivity of every declared margin. With fixed auxiliary
+state, the endpoint loss is $O(\varepsilon^2)$ and the pathwise loss
+is bounded by $M_\alpha\ell_\varepsilon=O(\varepsilon)$.
+\end{corollary}
+\begin{proof}
+Smoothness of the group action on a compact set gives the stated local
+constant $C_{\mathrm{act}}$. Theorem~\ref{thm:common-frame-multiwall}
+therefore bounds the endpoint policy displacement by
+$C_{\mathrm{act}}C_A\varepsilon^2$. On each stratum, the chain rule
+bounds the absolute margin change along the horizontal lift by
+$M_\alpha$ times base speed and the auxiliary contribution by
+$N_\alpha$ times auxiliary speed. Since each margin is a well-defined
+scalar on the associated bundle, its coordinate representations agree
+across frame changes and no jump term is introduced at an interface. Integration gives~\eqref{eq:multiwall-path-margin}.
+At the returned base point, the vertical and auxiliary derivative
+bounds along the comparison segments give~\eqref{eq:multiwall-end-margin}.
+These are positivity bounds along the specified lift; without a
+separate dynamics-and-controls invariance argument they are not a
+viability-kernel certificate.
+\end{proof}
+
+\begin{conjecture}[Incidence-coherent descent to a common frame]
+\label{conj:incidence-common-frame}
+Let $U$ be a sufficiently small ball with a finite Whitney
+stratification. Suppose stratumwise principal-bundle and piecewise-$C^1$
+connection data have uniformly bounded one-sided coefficients and
+first derivatives. Assume the transition maps are changes of frame,
+satisfy tangential matching on every codimension-one incidence, and
+obey the full cocycle and coherence identities on all lower-dimensional
+incidences. Assume also that the transition cocycle on every
+sufficiently small stratified link is trivializable and that no
+independent reset map is assigned on a lower stratum. Then the data
+admit, after shrinking $U$ and applying compatible
+changes of frame, a common local trivialization in which the connection
+is a bounded distributional one-form with $dA\in L^\infty$ and no
+singular derivative supported on lower-dimensional strata, with the
+weak Stokes identity holding on Lipschitz fillings. Hence
+Theorem~\ref{thm:common-frame-multiwall} applies to loops with
+area-$O(\varepsilon^2)$ fillings. This conjecture does not assert that
+such incidence data have already been constructed for the seven
+application domains.
+\end{conjecture}
 
 \begin{theorem}[Nonabelian second-order coefficient at a matched wall]
 \label{thm:nonabelian-wall-coefficient}
