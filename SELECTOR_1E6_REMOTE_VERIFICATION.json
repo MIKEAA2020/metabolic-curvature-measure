@@ -1,0 +1,178 @@
+{
+  "commit": "ac73f778d19be2d4952249720b537e1762a2a888",
+  "files": [
+    {
+      "path": "build_near6b_face_branch_duals.py",
+      "sha256": "b54ddda31d6e9672a9d8176db8d58d94329e8228bf048384156b06edd64d6122"
+    },
+    {
+      "path": "build_near6b_face_branch_duals_output.txt",
+      "sha256": "7e79147d8f92ad8c7f13dbac4aea1cee6a2160472f1b9415a36d4c9107cde17f"
+    },
+    {
+      "path": "build_near6b_face_branch_intervals.py",
+      "sha256": "4f055820fd8983775281bce321e6cc1825aa3a08638d107f598ec7e8dd057045"
+    },
+    {
+      "path": "build_near6b_face_branch_intervals_output.txt",
+      "sha256": "af88b60ddc42f776d2db8037ef645dcf94beba44c3963db86bba4b136901e390"
+    },
+    {
+      "path": "near6_leaf1_children_probe.json",
+      "sha256": "be78a5b451297d00fcab6ab9d60f09c8ed41b4c62b8a4825384eed7feb62d845"
+    },
+    {
+      "path": "near6_leaf1_probe.json",
+      "sha256": "1ccaac1ea4b27bf3729c2f0b669145fa7370f7002788fa1900aecda13915a720"
+    },
+    {
+      "path": "near6_next_children_probe.json",
+      "sha256": "36d9e4645ad2eb834c9a3c28fb3502f33583c6b24f4eca06659001f46c2d0ce7"
+    },
+    {
+      "path": "near6_next_leaf_probe.json",
+      "sha256": "58936ab71018161db6674a7ac04a0b8fdd52deba8f57ee56c1cc431844eb2631"
+    },
+    {
+      "path": "near6_split_children_probe.json",
+      "sha256": "1b124597088a180cd96e1ef10764f9ad0c2d8e7a31e8bfd47a87c1b3be3c54bc"
+    },
+    {
+      "path": "near6_worst_leaf_probe.json",
+      "sha256": "726a9eeccf7736b9f83cea42d1495fde75b1b6da50f246e08f080928ae3cd397"
+    },
+    {
+      "path": "near6b_face_branch_dual_0.npz",
+      "sha256": "041deb15308df646bf7c72679dc72f3ac56904f4c97b05a5c457c0013806966a"
+    },
+    {
+      "path": "near6b_face_branch_dual_1.npz",
+      "sha256": "dcfb4c1c5a4aa689c5440709d814e18a904ea35fb5bb9e70a530f359a551fdb6"
+    },
+    {
+      "path": "near6b_face_branch_dual_10.npz",
+      "sha256": "9413738b6f026464a1a3b91f4b5274a3872a722c21bb37cab12113359ff5f96f"
+    },
+    {
+      "path": "near6b_face_branch_dual_11.npz",
+      "sha256": "7685334b439376f095b03cda5c1971700397a70469616a87adec6cd35defc152"
+    },
+    {
+      "path": "near6b_face_branch_dual_2.npz",
+      "sha256": "7a33c79f5f7008bb5266fb276003c9d98259570371cb3a00a8e2f87f897513d4"
+    },
+    {
+      "path": "near6b_face_branch_dual_3.npz",
+      "sha256": "579bdc3abf5ea0c2c38bdaeecdb3be0fcc7332d77fbbc6ac9b415267cafe61aa"
+    },
+    {
+      "path": "near6b_face_branch_dual_4.npz",
+      "sha256": "ccf6d7f993c046341228c0bdd68d38a29b45a2816414dfaa57ec45dc8e05810c"
+    },
+    {
+      "path": "near6b_face_branch_dual_5.npz",
+      "sha256": "9676734e4ea6ccd7443d02fe27d1953f53754c8e0a9387c3c4cda4621abe60ff"
+    },
+    {
+      "path": "near6b_face_branch_dual_6.npz",
+      "sha256": "3ffef6cbf9bc922faca4db60455a73a5c48d48b93d79e71b72073393f9a88011"
+    },
+    {
+      "path": "near6b_face_branch_dual_7.npz",
+      "sha256": "00634d7bc6e3023e440b86cf44eb6fa277bf2fff7990504ea811640b78d33afa"
+    },
+    {
+      "path": "near6b_face_branch_dual_8.npz",
+      "sha256": "99bc34e474541545f067f3cfd6237f8d30abb5c84bfd0fac7762a1584ecfae54"
+    },
+    {
+      "path": "near6b_face_branch_dual_9.npz",
+      "sha256": "74431968fbd112b611d440cee34db5f11cbe1b40ca52c38bca9bfd64085c8dd5"
+    },
+    {
+      "path": "near6b_face_branch_dual_numeric_results.json",
+      "sha256": "54dac6d66101109eb4df36286c991e84fa7b01b7130c936b62dc3eabebf34668"
+    },
+    {
+      "path": "near6b_face_branch_intervals.json",
+      "sha256": "c6b1a94c1fcea4b44e346325ff7c5b4d57dbe7b226bd877de54e2b000c123edc"
+    },
+    {
+      "path": "near6b_face_branch_results.json",
+      "sha256": "c504e7f3051349cbc1aa21018668d9890e5c65193c9538b968cbb94e195a3ff6"
+    },
+    {
+      "path": "probe_near6_leaf1.py",
+      "sha256": "bcd959cf41ecb8d90610e2b3bd17cc0315bfa3a030e43fc8cf41d2ad79263b94"
+    },
+    {
+      "path": "probe_near6_leaf1_children.py",
+      "sha256": "379bff882de5a100655928f1bb1a74bb687a6c0af2a55d4b57fa71c4e7eef417"
+    },
+    {
+      "path": "probe_near6_leaf1_children_output.txt",
+      "sha256": "8479eb288cade70332d02aa20fec0c8ff2211c5688dc08d3e725ae9fe1124219"
+    },
+    {
+      "path": "probe_near6_leaf1_output.txt",
+      "sha256": "cb5238b2967ffeb46c941b0b9fbfff1c947228ce87bfee2f5eace68044c3cba8"
+    },
+    {
+      "path": "probe_near6_next_children.py",
+      "sha256": "407a913df363a13729bc3b06327eebd2393fe4c9d570d502d4f8d050b1b437a8"
+    },
+    {
+      "path": "probe_near6_next_children_output.txt",
+      "sha256": "6a12128b9f2f2393a60b050ef640bf7c834f5ac2d5a7b8ee421b0d5c06c5ca03"
+    },
+    {
+      "path": "probe_near6_next_leaf.py",
+      "sha256": "bb9bc605d8ac9ab1ffa35f92beca41b4525b79370f160e2f8a3642fe07ad0995"
+    },
+    {
+      "path": "probe_near6_next_leaf_output.txt",
+      "sha256": "bdf6e172f7d7089a66b1173bf244bfb3eb9c22583506e4171483873470d7507e"
+    },
+    {
+      "path": "probe_near6_split_children.py",
+      "sha256": "93d466197589c8502077f3145a818ab01f35ad1024e167e60c8c5e294c9526c6"
+    },
+    {
+      "path": "probe_near6_split_children_output.txt",
+      "sha256": "0c62451e87d0a07498da6c260070b57ca37da29aaf110b3d11dafc127a0faadc"
+    },
+    {
+      "path": "probe_near6_worst_leaf.py",
+      "sha256": "70721e0595e38cb21d83ce920a29fe7c9e5b3beac593865fccffdb85bd012eff"
+    },
+    {
+      "path": "probe_near6_worst_leaf_output.txt",
+      "sha256": "118ad03e757aef7f8f9f10478c7e1fe9bff449f23730fdad529f4a711f7bdca7"
+    },
+    {
+      "path": "verified_near6b_face_sign_bound.json",
+      "sha256": "04b9d7740887ee0643e0f472f9ae513fb43bffabd5b76109a2c50016f72027c3"
+    },
+    {
+      "path": "verify_near6b_face_branch_intervals.py",
+      "sha256": "66588fb019f23f063d628e5c4dd288fbb149f816524ab668a93014cceaae0f0a"
+    },
+    {
+      "path": "verify_near6b_face_branch_intervals_output.txt",
+      "sha256": "9871936cf052ee7a0fe341eddcdaf0efd337c25ceb5447a76e9dbbf176be7f5b"
+    },
+    {
+      "path": "verify_near6b_face_sign_new_duals.py",
+      "sha256": "5efab7b9a7936b0fde647ec897256839d6cbc8d6187cd2555d4b3d7dc1b67caa"
+    },
+    {
+      "path": "verify_near6b_face_sign_new_duals_output.txt",
+      "sha256": "807f476f696e14aa8b49a49272da3a519a4a33f90364ff63d2e1af803222a11a"
+    },
+    {
+      "path": "verify_near6b_face_sign_new_duals_replay.txt",
+      "sha256": "807f476f696e14aa8b49a49272da3a519a4a33f90364ff63d2e1af803222a11a"
+    }
+  ],
+  "checked": 43
+}
