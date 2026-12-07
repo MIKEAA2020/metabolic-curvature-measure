@@ -21,7 +21,7 @@
 
 ## 1. v46 global selector sign certificate
 
-The claim in `global_selector_sign_bridge.tex` (`result:global-sign-v46`) is that, for the pinned iML1515 `zwf--gnd` case at \(\varepsilon=1/8\), every exactly feasible first-stage choice within \(10^{-6}\) of its order-specific optimum and every exactly feasible conditional joint-stage choice within \(10^{-5}\) of its optimum satisfy
+The claim in `global_selector_sign_bridge.tex` (`result:global-sign-v46`) is that, for the pinned iML1515 `zwf--gnd` case at \(\varepsilon=1/8\), all feasible pairs for each order \(\omega\in\{\mathrm F,\mathrm R\}\) satisfying \(\|x_\omega-a_\omega\|_1\le d_{1,\omega}^*+10^{-6}\) and \(\|y_\omega-x_\omega\|_1\le d_{2,\omega}^*(x_\omega)+10^{-5}\) obey
 
 \[
 \Delta_{\rm biomass}\le -\frac{4137073611}{10^{15}}=-0.000004137073611<0.
@@ -37,7 +37,7 @@ I replayed `verify_near6b_face_sign_new_duals.py` using temporary copies of the 
 
 The verifier rechecks the exact first-stage primal–dual certificates through its nested replay and performs the branch and readout arithmetic with rational numbers and outward rounding. The floating-point LP multipliers are suggestions; the checked bound uses rational residual corrections. This is strong, executable certificate evidence, but **not** proof-assistant verification or a wholly independent reimplementation: the replay uses the released model parsers, certificates and prerequisite verification code. The conclusion remains limited to the declared model, pair, depth and tolerances; the wider \(10^{-5}\) first-stage class and global tracking are not proved.
 
-**Statement wording to tighten:** in the computational-result paragraph, “distance … is at most \(10^{-6}\) above … optimum” should be written explicitly as an objective-gap inequality, e.g. \(\|x-a\|_1\le d_1^*+10^{-6}\), with the joint-stage objective similarly bounded by its anchor-dependent optimum plus \(10^{-5}\). The README and verifier make the intended meaning clear, so this is an exposition issue, not a failure of the replay.
+**Tolerance wording clarified in this revision:** the computational-result paragraph now defines the order-specific first-stage optimum $d_{1,\omega}^*$ and conditional joint-stage optimum $d_{2,\omega}^*(x_\omega)$, then states the quantified inequalities explicitly. This makes the anchor dependence of the second-stage optimum unambiguous.
 
 ## 2. Other proof families reviewed
 
@@ -52,7 +52,7 @@ The verifier rechecks the exact first-stage primal–dual certificates through i
 
 ## 3. Rigor and scope findings
 
-1. **Higher-feedback coherence expanded in this revision.** The proof of `thm:general-selected-higher-feedback` now specifies the ordered $n$-stage forward and backward composites, the recursive selected residual, and transport under residual equivalences. It explains descent to homotopy-sum mapping spaces, gives the block-cut identity and the three-stage selector as a concrete associativity check, and identifies all higher associativity and unit coherences with the canonical product and composition coherences in $\mathcal C$. This closes the exposition gap identified in the earlier audit; the argument remains a hand proof, not a formalization. The fixed-object descent theorem (`thm:global-feedback-cech-descent`) is separate and relies on the standard realization result for associative algebras in quivers; its fixed-object and colimit-preservation hypotheses should remain prominent.
+1. **Higher-feedback coherence expanded in this revision.** The proof of `thm:general-selected-higher-feedback` now specifies the ordered $n$-stage forward and backward composites, the recursive selected residual, and transport under residual equivalences. It explains descent to homotopy-sum mapping spaces, gives the block-cut identity and the three-stage selector as a concrete associativity check, and explicitly forms the associated Segal space from the hom-quiver and its $n$-ary composition maps. The higher associativity and unit coherences are identified with the canonical product and composition coherences in $\mathcal C$. This closes the exposition gap identified in the earlier audit; the argument remains a hand proof, not a formalization. The fixed-object descent theorem (`thm:global-feedback-cech-descent`) is separate and relies on the standard realization result for associative algebras in quivers; its fixed-object and colimit-preservation hypotheses should remain prominent.
 2. **Certificate reproducibility is path-sensitive.** `REPRODUCE_V46.md` accurately notes that the verifier expects absolute paths. A clean checkout at another location needs path edits or equivalent links before the documented commands run. No TeX engine was available in this environment, so the current edited source was not rebuilt; the older PDF is not evidence about those edits.
 3. **Computational certification is not empirical validation.** The exact v46 sign proof certifies a static optimization statement for its pinned inputs. It does not establish physiological kinetics, an identified controller, or a global tracking result. The manuscript generally states this distinction correctly.
 

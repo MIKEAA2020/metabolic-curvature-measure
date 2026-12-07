@@ -8381,27 +8381,32 @@ residual equivalence groupoid, and its homotopy colimit retains both
 representatives and all residual-equivalence paths.
 
 Consider a composable $n$-chain $(R_i,f_i,g_i,r_i)$, with
-$f_i:M_{i-1}\times R_i\to M_i$ and
-$g_i:R_i\times C_i\to C_{i-1}$. Choose the ordered product
-$R_{[1,n]}=R_1\times\cdots\times R_n$ (with any fixed bracketing).
-Writing $\rho_i$ for a point in the $i$th residual factor, define
+$f_i:M_{i-1}\times R_i\to M_i$,
+$g_i:R_i\times C_i\to C_{i-1}$, and, in the selected case,
+$r_i:C_i\to R_i$. Put $P_{[i,j]}=R_i\times\cdots\times R_j$ with
+its canonical product projections. The forward and backward composite
+maps $F_n:M_0\times P_{[1,n]}\to M_n$ and
+$G_n:P_{[1,n]}\times C_n\to C_0$ are determined by
 \begin{align*}
  F_n(m,\rho_1,\ldots,\rho_n)
    &= f_n(\cdots f_2(f_1(m,\rho_1),\rho_2)\cdots,\rho_n),\\
  G_n(\rho_1,\ldots,\rho_n,c_n)
    &= g_1(\rho_1,g_2(\rho_2,\ldots g_n(\rho_n,c_n)\ldots)).
 \end{align*}
-For selected data, set $c_n^\#=c_n$ and recursively, for
-$i=n,n-1,\ldots,1$, set
+These are generalized-element formulas for maps in $\mathcal C$, formed
+using the product projections and associators. For selected data define
+$v_i:C_i\to C_{i-1}$ by
+$v_i=g_i\circ\langle r_i,\mathrm{id}_{C_i}\rangle$. The composite
+selector $s_n:C_n\to P_{[1,n]}$ is the product map whose components are
 \[
- r_i^\#=r_i(c_i^\#),\qquad
- c_{i-1}^\#=g_i(r_i^\#,c_i^\#).
+ r_1\circ v_2\circ\cdots\circ v_n,\quad
+ r_2\circ v_3\circ\cdots\circ v_n,\quad\ldots,\quad
+ r_{n-1}\circ v_n,\quad r_n.
 \]
-Then $s_n(c_n)=(r_1^\#,\ldots,r_n^\#)$ is a map
-$C_n\to R_{[1,n]}$. These same formulas for $F_n,G_n$ define
-unselected composition; selected composition uses $s_n$ to choose its
-residual. All displayed formulas are shorthand for composites with the
-product projections and the evaluation maps in $\mathcal C$.
+Equivalently, it evaluates the selectors successively from the final
+feedback input toward the initial stage. The maps $F_n,G_n$ define
+unselected composition; the selected composite uses $s_n$ to choose
+its residual.
 
 These operations are natural in the residuals. A tuple of residual
 equivalences $(e_1,\ldots,e_n)$ acts by
@@ -8424,13 +8429,14 @@ The product functor on residuals and these natural maps therefore
 induce composition maps on the homotopy-sum mapping spaces, not merely
 on a choice of representatives.
 
-For coherence, split an $n$-chain after stage $k$. The backward
-recursion through stages $n,n-1,\ldots,k+1$ first gives the feedback
-value $c_k^\#$ for the initial block. Applying the recursion to that
-block then gives
+For coherence, split an $n$-chain after stage $k$ and write
+$v_{k+1:n}=v_{k+1}\circ\cdots\circ v_n:C_n\to C_k$ for the
+backward map of the terminal block. The selector recursion gives the
+block-cut identity
 \[
- s_n(c_n)\simeq
- \bigl(s_{1:k}(c_k^\#),s_{k+1:n}(c_n)\bigr)
+ s_n\simeq
+ \bigl\langle s_{1:k}\circ v_{k+1:n},\;s_{k+1:n}\bigr\rangle
+ :C_n\longrightarrow P_{[1,k]}\times P_{[k+1,n]},
 \]
 under the canonical product associator. The same cut decomposes
 $F_n$ and $G_n$ by ordinary composition. Thus every binary
@@ -8438,25 +8444,49 @@ parenthesization of a chain yields the same ordered $n$-stage maps and
 selector, up to the canonical equivalence between the corresponding
 parenthesized products. For three stages the common selector is
 \[
- \bigl(r_1(v_2(v_3(c_3))),\;r_2(v_3(c_3)),\;r_3(c_3)\bigr),
- \qquad v_i(c_i)=g_i(r_i(c_i),c_i),
+ \bigl\langle r_1\circ v_2\circ v_3,\;r_2\circ v_3,\;r_3\bigr\rangle,
+ \qquad v_i=g_i\circ\langle r_i,\mathrm{id}_{C_i}\rangle,
 \]
-which makes the associativity comparison explicit. More generally,
-composition of blocks is compatible with every refinement of a
-partition into consecutive stages. The associators and unitors of the
-cartesian product, their naturality, and the coherent associativity of
-composition in $\mathcal C$ give the compatible homotopies for these
-refinements; their coherence diagrams commute because both routes are
-the comparison to the same ordered $n$-stage composites. Equivalently,
-$F_n,G_n,s_n$ define the operations of the associative operad on the
-quiver of interface objects, and the cut identities verify its
-composition laws and all higher associativity coherences. The terminal
-object $1$ supplies the unit residual: its forward and backward maps
-are the canonical product unitors $M\times1\simeq M$ and
-$1\times C\simeq C$, and its selector is the unique map $C\to1$.
-These unitors and the terminal-object universal property give both
-unit laws and their compatibility with the associativity maps. This
-constructs the asserted unselected and selected $\infty$-categories.
+which makes the associativity comparison explicit. For every ordered
+partition into consecutive blocks, the cut identity identifies direct
+$n$-fold composition with composition of the block composites. These
+identifications are compatible under further refinements: each
+comparison is induced by the same ordered product cone and the
+coherent composition maps of $\mathcal C$. Consequently the
+associativity pentagon and all higher associahedral diagrams commute.
+
+For completeness, let $\mathsf O$ be the small set of interface pairs
+and put $Q(A,B)=X_{A,B}$ for the selected construction, or its
+unselected analogue. The formulas above induce, for every composable
+string $A_0,\ldots,A_n$, maps
+\[
+ \mu_n:\prod_{i=1}^n Q(A_{i-1},A_i)\longrightarrow Q(A_0,A_n).
+\]
+On representative tuples, $\mu_n$ sends $(R_i,f_i,g_i,r_i)_{i=1}^n$
+to $(P_{[1,n]},F_n,G_n,s_n)$ in the selected case and to
+$(P_{[1,n]},F_n,G_n)$ in the unselected case; the map on homotopy
+sums is the descended map described above. The block-cut identities say that these maps, including the coherent
+comparison maps just described, obey substitution for the non-symmetric
+associative $\infty$-operad. The terminal object $1$ supplies the unit
+residual: its forward and backward maps are the canonical product
+unitors $M\times1\simeq M$ and $1\times C\simeq C$, and its selector
+is the unique map $C\to1$. They define unit maps
+$*\to Q(A,A)$; the product unitors and terminal-object universal
+property make them compatible with every block substitution.
+
+Equivalently, these operations define a Segal space $N_\bullet$ with
+\[
+ N_0=\mathsf O,\qquad
+ N_n=\coprod_{A_0,\ldots,A_n\in\mathsf O}
+       \prod_{i=1}^n Q(A_{i-1},A_i).
+\]
+The inner face maps use $\mu_2$, the outer faces omit the first or last
+arrow, and degeneracies insert the unit maps. The operadic substitution
+and unit identities give the simplicial identities; the Segal maps are
+equivalences by the displayed description of $N_n$ as composable
+strings. Hence $N_\bullet$ presents an $\infty$-category whose mapping
+spaces are exactly the stated homotopy sums. This constructs both the
+unselected and selected $\infty$-categories.
 
 Finally, evaluation at the selector gives
 $u(m,c')=f(m,r(c'))$ and $v(c')=g(r(c'),c')$. For two stages the

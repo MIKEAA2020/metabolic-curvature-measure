@@ -17,7 +17,21 @@ The exact gap identity expresses the objective excess as a sum of nonnegative co
 \end{proof}
 
 \begin{computationalresult}[Global first-stage selector robustness at an explicit tolerance]\label{result:global-sign-v46}
-In the pinned iML1515 zwf--gnd case at $\varepsilon=1/8$, allow \emph{every} exactly feasible first-stage flux in each order whose $L^1$ distance to the pinned wild-type reference is at most $10^{-6}$ above that order's exact first-stage optimum. At each such anchor allow \emph{every} exactly feasible joint-stage choice within $10^{-5}$ of its joint-stage $L^1$ optimum. Then every forward--reverse combination satisfies the strict bound
+In the pinned iML1515 zwf--gnd case at $\varepsilon=1/8$, let $\omega\in\{\mathrm F,\mathrm R\}$ index the two orders. Write $C_{1,\omega}$ for the exact first-stage feasible set, $a_\omega$ for its pinned wild-type reference, and
+\[
+ d_{1,\omega}^*=\min_{x\in C_{1,\omega}}\|x-a_\omega\|_1.
+\]
+Write $C_{2,\omega}$ for the exact joint-stage feasible set. Its optimum depends on the preceding anchor: for each $x_\omega\in C_{1,\omega}$, set
+\[
+ d_{2,\omega}^*(x_\omega)=\min_{y\in C_{2,\omega}}\|y-x_\omega\|_1.
+\]
+Allow every pair of exactly feasible choices $(x_\omega,y_\omega)$ satisfying
+\[
+ \|x_\omega-a_\omega\|_1\le d_{1,\omega}^*+10^{-6},\qquad
+ \|y_\omega-x_\omega\|_1\le d_{2,\omega}^*(x_\omega)+10^{-5}
+ \quad(\omega\in\{\mathrm F,\mathrm R\}).
+\]
+Then every forward--reverse combination satisfies the strict bound
 \[
  \Delta_{\rm biomass}\le -\frac{4137073611}{10^{15}}
  =-0.000004137073611<0.
