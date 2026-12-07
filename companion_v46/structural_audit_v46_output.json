@@ -1,7 +1,7 @@
 {
- "lines": 12015,
- "labels": 486,
- "refs": 735,
+ "lines": 12345,
+ "labels": 494,
+ "refs": 757,
  "missing_refs": [],
  "orphan_labels": 186,
  "orphan_by_kind": {
@@ -36,119 +36,129 @@
  ],
  "env_counts": {
   "definition": 22,
-  "remark": 123,
-  "theorem": 48,
-  "corollary": 19,
-  "proposition": 95,
+  "remark": 125,
+  "theorem": 50,
+  "corollary": 20,
+  "proposition": 96,
+  "conjecture": 4,
   "construction": 8,
   "computationalresult": 26,
-  "lemma": 10,
-  "conjecture": 3
+  "lemma": 10
  },
  "label_type_mismatch": [
   [
-   756,
+   778,
    "remark",
    "NO LABEL"
   ],
   [
-   881,
+   903,
    "remark",
    "eq:halpha",
    "expects rem: "
   ],
   [
-   1592,
+   1241,
    "remark",
    "NO LABEL"
   ],
   [
-   1806,
+   1816,
    "remark",
    "NO LABEL"
   ],
   [
-   2963,
+   2030,
    "remark",
    "NO LABEL"
   ],
   [
-   3375,
+   3187,
    "remark",
    "NO LABEL"
   ],
   [
-   3646,
+   3599,
    "remark",
    "NO LABEL"
   ],
   [
-   3660,
+   3870,
    "remark",
    "NO LABEL"
   ],
   [
-   4102,
+   3884,
    "remark",
    "NO LABEL"
   ],
   [
-   4555,
+   4326,
    "remark",
    "NO LABEL"
   ],
   [
-   5729,
+   4779,
    "remark",
    "NO LABEL"
   ],
   [
-   5823,
+   5953,
    "remark",
    "NO LABEL"
   ],
   [
-   6742,
+   6047,
    "remark",
    "NO LABEL"
   ],
   [
-   6902,
+   6966,
    "remark",
    "NO LABEL"
   ],
   [
-   6952,
+   7126,
    "remark",
    "NO LABEL"
   ],
   [
-   7293,
+   7176,
    "remark",
    "NO LABEL"
   ],
   [
-   7450,
+   7517,
    "remark",
    "NO LABEL"
   ],
   [
-   8041,
+   7674,
    "remark",
    "NO LABEL"
   ],
   [
-   8103,
+   8265,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   8327,
+   "remark",
+   "NO LABEL"
+  ],
+  [
+   8576,
    "remark",
    "NO LABEL"
   ]
  ],
- "label_not_on_begin_line": 281,
+ "label_not_on_begin_line": 286,
  "wrong_type_refs": [],
  "theorem_like_without_proof": [],
  "proof_deferred": [
   [
-   7393,
+   7617,
    "theorem",
    "thm:maxraf-terminal"
   ]
@@ -173,7 +183,7 @@
   "sandersverhulst2007"
  ],
  "figures_missing": [],
- "appendix_line": 11904,
+ "appendix_line": 12234,
  "level1_in_appendix_region": [
   {
    "title": "Proof of the Terminal-Coalgebra Theorem",
