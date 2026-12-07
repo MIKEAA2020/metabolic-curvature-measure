@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Read-only structural audit of companion_categorical_v31.tex and its \\input files.
+"""Read-only structural audit of companion_categorical_v46.tex and its \\input files.
 
-Run INSIDE the manuscript directory:
+Run from this directory:
 
-    cd "arena agent companion workspace/v31_sweeping_wellposed_bridge"
-    python3 "../../../audit round 2/tools/structural_audit.py"
+    python3 structural_audit_v46.py
 
 Reports: label/reference resolution, label-vs-environment coherence, wrong-type
 `\\ref`s, citation coverage against the .bib, missing figure files, and level-1
