@@ -1,6 +1,8 @@
 # Version 45: exact global selector sign
 
-Version 45 adds `global_selector_sign_bridge.tex`, and preserves earlier results and their scope. The result is specific to the pinned iML1515 zwf–gnd model at epsilon 1/8. It quantifies over both entire first-stage L1 objective sublevels at gap 5e-7 and over joint choices at gap 1e-5. The exact combined upper bound is -81877301117/10^15. A separate, narrower exact-face certificate gives -52907694699/(2*10^14). The wider first-stage gap 1e-5 remains unresolved. The numerical solver is used to propose certificates, never as a proof.
+**Historical status note:** the $10^{-5}$ first-stage gap was unresolved in v45. The later v47 direct-endpoint certificate closes it for the pinned case; see [`REPRODUCE_V47.md`](REPRODUCE_V47.md).
+
+Version 45 adds `global_selector_sign_bridge.tex`, and preserves earlier results and their scope. The result is specific to the pinned iML1515 zwf–gnd model at epsilon 1/8. It quantifies over both entire first-stage L1 objective sublevels at gap 5e-7 and over joint choices at gap 1e-5. The exact combined upper bound is -81877301117/10^15. A separate, narrower exact-face certificate gives -52907694699/(2*10^14). The wider first-stage gap 1e-5 remained unresolved at v45 and is closed for the pinned case by v47. The numerical solver is used to propose certificates, never as a proof.
 
 ## Evidence and replay
 

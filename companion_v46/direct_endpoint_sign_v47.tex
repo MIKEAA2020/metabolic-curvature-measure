@@ -1,0 +1,49 @@
+\section{A direct endpoint certificate closes the wider selector gap}\label{sec:direct-endpoint-sign-v47}
+The v46 proof above bounded the joint-stage biomass by a fixed readout dual and therefore left the $10^{-5}$ first-stage sublevel inconclusive. We now retain the joint endpoint as an explicit LP variable. This avoids that fixed-readout relaxation and closes the wider gap for the same pinned case.
+
+\begin{computationalresult}[Global sign for the $10^{-5}$ first-stage selector class]\label{result:global-sign-v47}
+Use the exact iML1515 $\mathrm{zwf}\text{--}\mathrm{gnd}$ setup at $\varepsilon=1/8$. For each order $\omega\in\{\mathrm F,\mathrm R\}$, let $C_{1,\omega}$ and $C_{2,\omega}$ be the exact first- and joint-stage feasible sets, let $a_\omega$ be the pinned wild-type reference, and define
+\[
+ d_{1,\omega}^*=\min_{x\in C_{1,\omega}}\|x-a_\omega\|_1,
+ \qquad
+ d_{2,\omega}^*(x)=\min_{y\in C_{2,\omega}}\|y-x\|_1.
+\]
+Allow every exactly feasible pair $(x_\omega,y_\omega)\in C_{1,\omega}\times C_{2,\omega}$ satisfying
+\[
+ \|x_\omega-a_\omega\|_1\le d_{1,\omega}^*+10^{-5},
+ \qquad
+ \|y_\omega-x_\omega\|_1\le d_{2,\omega}^*(x_\omega)+10^{-5}
+ \quad(\omega\in\{\mathrm F,\mathrm R\}).
+\]
+Then every forward--reverse combination obeys the strict global bound
+\[
+ \Delta_{\rm biomass}\le -\frac{457787154037}{500000000000000}
+ =-0.000915574308074<0.
+\]
+The result is for this pinned model, pair, intervention depth and tolerance pair; it is not a statement about physiological kinetics or a global tracking law.
+\end{computationalresult}
+\begin{proof}
+We describe the exact outer relaxation certified by the accompanying verifier. Write $Sx=0$ for the rational mass balances, $a_\omega$ for the reference, and $w_\omega\in C_{1,\omega}$ for the exact repaired first-stage witness. Set
+\[
+ U_\omega=\|w_\omega-a_\omega\|_1+10^{-5}.
+\]
+Since $d_{1,\omega}^*\le\|w_\omega-a_\omega\|_1$, every first-stage choice in the theorem satisfies $\|x-a_\omega\|_1\le U_\omega$. The exact interval branch certificate covers this whole sublevel by sixteen rational boxes, five forward and eleven reverse.
+
+In one such box $\ell_j\le x_j\le u_j$, take the exactly feasible joint competitors $y^1,\ldots,y^m\in C_{2,\omega}$ supplied with the certificate ($m=34$ forward and $m=30$ reverse). Let $\phi^k_j$ be the affine secant of $r\mapsto|r-y^k_j|$ on $[\ell_j,u_j]$. The direct LP uses variables $x,t,z^1,\ldots,z^m,s,y,v$, with $y$ in the exact joint-stage box, and imposes
+\begin{align*}
+&Sx=0,\quad Sy=0,\quad \ell_j\le x_j\le u_j,\\
+&x_j-t_j\le a_j,\quad -x_j-t_j\le-a_j,\quad \sum_jt_j\le U_\omega,\\
+&0\le z^k_j\le\phi^k_j(x_j),\quad z^k_j\le t_j+|a_j-y^k_j|,\quad 0\le s\le\sum_jz^k_j\quad(k=1,\ldots,m),\\
+&v_j\ge y_j-x_j,\quad v_j\ge x_j-y_j,\quad \sum_jv_j\le s+10^{-5},\quad t_j,v_j\ge0.
+\end{align*}
+All variables are given finite rational box bounds. In particular, $z^k_j$ is capped by the larger endpoint value of $|x_j-y^k_j|$, $s$ by the minimum of the resulting competitor distance caps, and $v_j$ by the largest difference over the first- and joint-stage coordinate boxes.
+
+Every admissible selector pair embeds in this LP: set $t_j=|x_j-a_j|$, $z^k_j=|x_j-y^k_j|$, $s=d_{2,\omega}^*(x)$ and $v_j=|y_j-x_j|$. Convexity places $|x_j-y^k_j|$ below its secant, the triangle inequality gives the other upper bound on $z^k_j$, and feasibility of each competitor gives $d_{2,\omega}^*(x)\le\|x-y^k\|_1$. The selector's conditional near-optimality inequality is exactly the required bound on $\sum_jv_j$. Thus maximizing $+y_{\rm bio}$ forward and $-y_{\rm bio}$ reverse over this LP gives safe component upper bounds.
+
+The numerical LP supplies multipliers only. The exact verifier rebuilds every rational row from the pinned model, the outward-rounded branch boxes and the exactly checked competitors. It treats the saved binary64 multipliers as exact binary rationals, clips inequality multipliers to be nonnegative, and uses rational weak duality with a finite-box residual correction: for $Au\le b$, $Eu=0$, and $r=c-A^T\lambda-E^T\nu$,
+\[
+ c^Tu\le\lambda^Tb+\sum_i\max\{r_i\underline u_i,r_i\overline u_i\}.
+\]
+Each summand is rounded upward on a $10^{-15}$ rational grid. One multiplier vector per order, proposed at forward leaf 4 and reverse leaf 7, is independently re-evaluated on every leaf. The maximum certified forward component is $43586928788797/50000000000000$; the maximum certified reverse signed component is $-436327075042007/500000000000000$. Their sum is the displayed negative bound. The replay also checks the exact first-stage witnesses, all 34/30 joint competitors, the complete branch cover and the exact interval-propagation traces. No numerical solver status, rounded optimum or sampled endpoint is used as proof.
+\end{proof}
+The result closes the $10^{-5}$ first-stage sign gap left open by Computational result~\ref{result:global-sign-v46}. It strengthens that static selector statement only; the trajectory and margin hypotheses needed for global tracking remain separate.

@@ -1,0 +1,200 @@
+{
+  "status": "exact rational exhaustive direct-endpoint LP certificate",
+  "first_stage_tolerance": "1/100000",
+  "joint_stage_tolerance": "1/100000",
+  "epsilon": "1/8",
+  "pair": [
+    "b1852",
+    "b2029"
+  ],
+  "competitors_by_order": {
+    "0": 34,
+    "1": 30
+  },
+  "leaves": [
+    {
+      "leaf": 0,
+      "order": 0,
+      "competitors": 34,
+      "variables": 103323,
+      "inequalities": 195804,
+      "smax": "1056401723080150279889707/300000000000000000000000",
+      "certified_upper": "435844719166547/500000000000000",
+      "upper_approx": 0.871689438333094,
+      "multiplier_source_leaf": 4
+    },
+    {
+      "leaf": 1,
+      "order": 0,
+      "competitors": 34,
+      "variables": 103323,
+      "inequalities": 195804,
+      "smax": "70435081238668975810977/20000000000000000000000",
+      "certified_upper": "871634332499461/1000000000000000",
+      "upper_approx": 0.871634332499461,
+      "multiplier_source_leaf": 4
+    },
+    {
+      "leaf": 2,
+      "order": 0,
+      "competitors": 34,
+      "variables": 103323,
+      "inequalities": 195804,
+      "smax": "1057070529630198616008247/300000000000000000000000",
+      "certified_upper": "43586928788797/50000000000000",
+      "upper_approx": 0.87173857577594,
+      "multiplier_source_leaf": 4
+    },
+    {
+      "leaf": 3,
+      "order": 0,
+      "competitors": 34,
+      "variables": 103323,
+      "inequalities": 195804,
+      "smax": "1056767325002158498756613/300000000000000000000000",
+      "certified_upper": "435825571349501/500000000000000",
+      "upper_approx": 0.871651142699002,
+      "multiplier_source_leaf": 4
+    },
+    {
+      "leaf": 4,
+      "order": 0,
+      "competitors": 34,
+      "variables": 103323,
+      "inequalities": 195804,
+      "smax": "88067847358882490758729/25000000000000000000000",
+      "certified_upper": "108948840739381/125000000000000",
+      "upper_approx": 0.871590725915048,
+      "multiplier_source_leaf": 4
+    },
+    {
+      "leaf": 5,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "577548177124891557549/500000000000000000000",
+      "certified_upper": "-436327075042007/500000000000000",
+      "upper_approx": -0.872654150084014,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 6,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "5774737104289735980613/5000000000000000000000",
+      "certified_upper": "-218175135011247/250000000000000",
+      "upper_approx": -0.872700540044988,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 7,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "28870000014794754223/25000000000000000000",
+      "certified_upper": "-872716258075479/1000000000000000",
+      "upper_approx": -0.872716258075479,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 8,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "5774333880250341047671/5000000000000000000000",
+      "certified_upper": "-54544081001959/62500000000000",
+      "upper_approx": -0.872705296031344,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 9,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "2886140455878904377173/2500000000000000000000",
+      "certified_upper": "-872657871317503/1000000000000000",
+      "upper_approx": -0.872657871317503,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 10,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "1442988681634353422851/1250000000000000000000",
+      "certified_upper": "-872657871317503/1000000000000000",
+      "upper_approx": -0.872657871317503,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 11,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "2886420973317128872191/2500000000000000000000",
+      "certified_upper": "-872674877217011/1000000000000000",
+      "upper_approx": -0.872674877217011,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 12,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "23097772036526533590111/20000000000000000000000",
+      "certified_upper": "-872665112128143/1000000000000000",
+      "upper_approx": -0.872665112128143,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 13,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "23098145348915577207853/20000000000000000000000",
+      "certified_upper": "-174530830016803/200000000000000",
+      "upper_approx": -0.872654150084015,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 14,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "4619291773829021478591/4000000000000000000000",
+      "certified_upper": "-109088937761139/125000000000000",
+      "upper_approx": -0.872711502089112,
+      "multiplier_source_leaf": 7
+    },
+    {
+      "leaf": 15,
+      "order": 1,
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "smax": "2887312797506590928969/2500000000000000000000",
+      "certified_upper": "-872700540044989/1000000000000000",
+      "upper_approx": -0.872700540044989,
+      "multiplier_source_leaf": 7
+    }
+  ],
+  "order_upper": [
+    "43586928788797/50000000000000",
+    "-436327075042007/500000000000000"
+  ],
+  "difference_upper": "-457787154037/500000000000000",
+  "difference_upper_approx": -0.000915574308074,
+  "global_sign_proved": true,
+  "exact_method": "rational weak duality plus finite-box residual correction"
+}

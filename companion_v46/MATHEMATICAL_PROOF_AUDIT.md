@@ -1,11 +1,12 @@
-# Mathematical proof audit — companion v46
+# Mathematical proof audit — v46 source with v47 selector addendum
 
 **Date:** 2026-12-07
 **Scope:** Targeted review of the v46 global selector certificate and representative load-bearing proof families in `companion_categorical_v46.tex` and its included bridges. This is not a line-by-line verification of every result in the manuscript, and it is not a proof-assistant formalization.
 
 ## Executive verdict
 
-- **v46 global-sign certificate: PASS on replay.** The exact-rational verifier completed successfully for the stated iML1515 `zwf--gnd` case, intervention depth, and tolerances.
+- **v46 global-sign certificate: PASS on replay.** The exact-rational verifier completed successfully for the stated iML1515 `zwf--gnd` case, intervention depth, and narrower tolerances.
+- **v47 direct-endpoint certificate: PASS on exact-rational replay.** The former $10^{-5}$ first-stage gap is closed for the same pinned case, with both first-stage and conditional joint-stage gaps at $10^{-5}$.
 - **Representative analytic and finite-category proofs reviewed: no blocking algebraic or logical defect found** under their stated hypotheses. They remain conditional results; they do not prove the application-specific identifications that the manuscript itself leaves open.
 - **Higher-categorical construction: expanded hand proof.** The general selected-feedback theorem's coherence argument has now been expanded with explicit multi-stage composites, descent through residual equivalences, block-cut identities, associativity and unit coherence. This remains a hand proof using standard $\infty$-categorical product/composition coherence, not a formalization.
 - The manuscript's historical and model-specific numerical findings are not thereby independently validated as biological claims.
@@ -15,9 +16,9 @@
 | Status | What the audit supports | What it does not support |
 |---|---|---|
 | **Hand arguments, spot-checked** | The exact dual-gap and finite-complementarity arguments; the local connection/curvature calculations; the Bregman--Noether implication; representative Set-optic/RAF proofs; and the displayed Brownian/Zeno expansions are internally consistent under their stated assumptions. | A formal proof check of every theorem or every cited external result. |
-| **Computational certificate, replayed** | The v46 exact-rational selector-sign result for the pinned case and declared tolerances (details below). | Independent implementation, empirical validity of the model, the wider first-stage tolerance, or trajectory tracking. |
+| **Computational certificate, replayed** | The v46 result and the v47 exact-rational direct-endpoint sign result for the pinned case and their declared tolerances (details below). | A proof-assistant formalization, a wholly independent reimplementation, empirical validity of the model, or global trajectory tracking. |
 | **Conditional theorem / transfer** | Banach fixed-point, local endpoint-sign, pathwise-margin, and optic-composition conclusions follow when their explicit completeness, contraction, regularity, margin, interface, and closure hypotheses hold. | That those hypotheses have been verified for the seven proposed semantic domains, archived biological data, or a physical controller. |
-| **Open or not independently verified here** | The text itself leaves the \(10^{-5}\) first-stage class and application-specific global tracking unresolved; the seven semantic optics and a general stratified descent are not constructed. The expanded higher-feedback argument is not formalized and still uses standard higher-categorical coherence results. | This targeted audit does not settle the remaining unreviewed proofs or independently replay every other certificate. In particular, the separate tighter exact-first-stage-face bound and the local tracking transfer in `optimal_face_connection.tex` were not separately replayed. |
+| **Open or not independently verified here** | The v47 $10^{-5}$ selector-sign result is now proved for the pinned case; application-specific global tracking remains unresolved. The seven semantic optics and a general stratified descent are not constructed. The expanded higher-feedback argument is not formalized and still uses standard higher-categorical coherence results. | This targeted audit does not settle the remaining unreviewed proofs or independently replay every other certificate. In particular, the separate tighter exact-first-stage-face bound and the local tracking transfer in `optimal_face_connection.tex` were not separately replayed. |
 
 ## 1. v46 global selector sign certificate
 
@@ -35,9 +36,23 @@ I replayed `verify_near6b_face_sign_new_duals.py` using temporary copies of the 
 - maximum negative reverse contribution: \(-435869880878893/500000000000000\);
 - exact combined upper bound: \(-4137073611/10^{15}\), followed by `PASS` for the stated sign claim.
 
-The verifier rechecks the exact first-stage primal–dual certificates through its nested replay and performs the branch and readout arithmetic with rational numbers and outward rounding. The floating-point LP multipliers are suggestions; the checked bound uses rational residual corrections. This is strong, executable certificate evidence, but **not** proof-assistant verification or a wholly independent reimplementation: the replay uses the released model parsers, certificates and prerequisite verification code. The conclusion remains limited to the declared model, pair, depth and tolerances; the wider \(10^{-5}\) first-stage class and global tracking are not proved.
+The verifier rechecks the exact first-stage primal–dual certificates through its nested replay and performs the branch and readout arithmetic with rational numbers and outward rounding. The floating-point LP multipliers are suggestions; the checked bound uses rational residual corrections. This is strong, executable certificate evidence, but **not** proof-assistant verification or a wholly independent reimplementation: the replay uses the released model parsers, certificates and prerequisite verification code. The conclusion remains limited to the declared model, pair and depth; the wider $10^{-5}$ first-stage class is now proved by v47 below, while global tracking is not proved.
 
 **Tolerance wording clarified in this revision:** the computational-result paragraph now defines the order-specific first-stage optimum $d_{1,\omega}^*$ and conditional joint-stage optimum $d_{2,\omega}^*(x_\omega)$, then states the quantified inequalities explicitly. This makes the anchor dependence of the second-stage optimum unambiguous.
+
+## 1b. v47 direct endpoint certificate
+
+The new claim is `result:global-sign-v47` in `direct_endpoint_sign_v47.tex`: for the same pinned iML1515 `zwf--gnd` case at \(\varepsilon=1/8\), every exactly feasible first-stage choice within \(10^{-5}\) of its order-specific L1 optimum and every conditional joint-stage choice within \(10^{-5}\) of its anchor-dependent L1 optimum satisfy
+
+\[
+\Delta_{\rm biomass}\le-\frac{457787154037}{500000000000000}=-0.000915574308074<0.
+\]
+
+I ran `OPENBLAS_NUM_THREADS=1 python3 selector_gap_work/verify_direct_selector_lp.py`; it completed successfully. The replay checked the exact first-stage witness and dual lower bounds, all 34 forward and 30 reverse rational joint competitors, the root interval-propagation trace, the complete 16-leaf branch cover, and the leaf boxes. It then rebuilt the direct endpoint LP rows exactly and used one multiplier vector per order (proposed at forward leaf 4 and reverse leaf 7) across all leaves. The exact component maxima are \(43586928788797/50000000000000\) forward and \(-436327075042007/500000000000000\) for the reverse signed biomass, whose sum is the stated negative bound.
+
+The substantive change is to keep the joint endpoint \(y\) as an LP variable rather than replacing its biomass by a fixed global range-dual readout. The LP bounds \(\|y-x\|_1\) by a common variable \(s+10^{-5}\), with \(s\) constrained below exact-feasible competitor distances using secant and triangle upper bounds. Every admissible selector embeds in this relaxation by taking \(s=d_2^*(x)\). The verifier treats solver multipliers only as exact binary-rational suggestions, clips inequality multipliers to nonnegative values, reconstructs all rational coefficients, and applies finite-box residual correction with upward rounding to \(10^{-15}\). Thus solver optimality is not assumed.
+
+This is an exact executable certificate using the repository's model parser and prerequisite interval verifiers, not a proof-assistant formalization or a wholly independent reimplementation. The result remains limited to this model, pair, depth and tolerances; global trajectory tracking and biological validation remain unproved. No TeX engine was available, so the manuscript PDF was not rebuilt after adding the source section.
 
 ## 2. Other proof families reviewed
 
@@ -54,8 +69,8 @@ The verifier rechecks the exact first-stage primal–dual certificates through i
 
 1. **Higher-feedback coherence expanded in this revision.** The proof of `thm:general-selected-higher-feedback` now specifies the ordered $n$-stage forward and backward composites, the recursive selected residual, and transport under residual equivalences. It explains descent to homotopy-sum mapping spaces, gives the block-cut identity and the three-stage selector as a concrete associativity check, and explicitly forms the associated Segal space from the hom-quiver and its $n$-ary composition maps. The higher associativity and unit coherences are identified with the canonical product and composition coherences in $\mathcal C$. This closes the exposition gap identified in the earlier audit; the argument remains a hand proof, not a formalization. The fixed-object descent theorem (`thm:global-feedback-cech-descent`) is separate and relies on the standard realization result for associative algebras in quivers; its fixed-object and colimit-preservation hypotheses should remain prominent.
 2. **Certificate reproducibility is path-sensitive.** `REPRODUCE_V46.md` accurately notes that the verifier expects absolute paths. A clean checkout at another location needs path edits or equivalent links before the documented commands run. No TeX engine was available in this environment, so the current edited source was not rebuilt; the older PDF is not evidence about those edits.
-3. **Computational certification is not empirical validation.** The exact v46 sign proof certifies a static optimization statement for its pinned inputs. It does not establish physiological kinetics, an identified controller, or a global tracking result. The manuscript generally states this distinction correctly.
+3. **Computational certification is not empirical validation.** The exact v46 and v47 sign proofs certify static optimization statements for their pinned inputs. They do not establish physiological kinetics, an identified controller, or a global tracking result. The manuscript generally states this distinction correctly.
 
 ## Bottom line
 
-I found no counterexample or blocking proof error in the v46 exact sign certificate or the representative analytic/Set-level proofs listed above. The v46 certificate passes an exact-rational replay. The expanded selected higher-feedback proof now makes its composition and coherence mechanism explicit at the level of a hand proof; it has not been machine-formalized. The principal remaining communication item is to state the objective-gap inequalities explicitly. A full certification would require line-by-line checking of the remaining theorem proofs and separate provenance audits for computational claims.
+The v46 and v47 exact selector-sign certificates pass their stated rational replays, including the previously open $10^{-5}$ first-stage class for the pinned case. The representative analytic/Set-level arguments remain spot-checked, not fully audited. The expanded selected higher-feedback proof is still a hand proof and has not been machine-formalized. Global tracking, biological validity, the remaining unreviewed theorem proofs and separate provenance audits remain outside this targeted certificate review.

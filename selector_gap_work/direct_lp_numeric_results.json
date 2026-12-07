@@ -1,0 +1,27 @@
+{
+  "status": "numerical direct-endpoint LP candidates only",
+  "results": [
+    {
+      "leaf": 4,
+      "order": 0,
+      "key": "b1852_b2029_eps0.125_rev0",
+      "competitors": 34,
+      "variables": 103323,
+      "inequalities": 195804,
+      "equalities": 3838,
+      "numerical_upper": 0.8715907258567379,
+      "candidate_file": "direct_dual_4.npz"
+    },
+    {
+      "leaf": 7,
+      "order": 1,
+      "key": "b1852_b2029_eps0.125_rev1",
+      "competitors": 30,
+      "variables": 92447,
+      "inequalities": 174048,
+      "equalities": 3838,
+      "numerical_upper": -0.8727162586535104,
+      "candidate_file": "direct_dual_7.npz"
+    }
+  ]
+}

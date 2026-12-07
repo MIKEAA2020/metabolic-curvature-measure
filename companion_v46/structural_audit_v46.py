@@ -12,7 +12,7 @@ sections that land in the \\appendix region. Prints JSON; writes nothing.
 import re, os, json, collections
 
 TEX    = 'companion_categorical_v46.tex'
-INPUTS = ['dynamical_tracking_bridge.tex', 'sweeping_wellposed_bridge.tex', 'raf_channel_bridge.tex', 'selector_complete_bridge.tex', 'exact_feasible_bridge.tex', 'selected_path_certificate.tex', 'nearoptimal_selection_certificate.tex', 'anchor_robustness_bridge.tex', 'global_outer_certificate_bridge.tex', 'stoichiometric_propagation_bridge.tex', 'exact_branch_certificate_bridge.tex', 'exact_first_optima_bridge.tex', 'optimal_face_connection.tex', 'asymmetric_optimal_face_bridge.tex', 'global_selector_sign_bridge.tex']
+INPUTS = ['dynamical_tracking_bridge.tex', 'sweeping_wellposed_bridge.tex', 'raf_channel_bridge.tex', 'selector_complete_bridge.tex', 'exact_feasible_bridge.tex', 'selected_path_certificate.tex', 'nearoptimal_selection_certificate.tex', 'anchor_robustness_bridge.tex', 'global_outer_certificate_bridge.tex', 'stoichiometric_propagation_bridge.tex', 'exact_branch_certificate_bridge.tex', 'exact_first_optima_bridge.tex', 'optimal_face_connection.tex', 'asymmetric_optimal_face_bridge.tex', 'global_selector_sign_bridge.tex', 'direct_endpoint_sign_v47.tex']
 BIB    = 'companion_refs_v46.bib'
 PREF   = {'theorem':'thm','proposition':'prop','lemma':'lem','corollary':'cor',
           'definition':'def','construction':'con','conjecture':'conj',
@@ -46,6 +46,7 @@ def main():
     inc = {f: nocomment(open(f, encoding='utf-8').read())
            for f in INPUTS if os.path.exists(f)}
     allsrc = src + '\n' + '\n'.join(inc.values())
+    all_lines = allsrc.split('\n')
     R = collections.OrderedDict()
 
     labs = {}
@@ -67,7 +68,7 @@ def main():
     R['orphan_by_kind'] = dict(collections.Counter(k.split(':')[0] for k in orph))
     R['orphan_examples'] = orph[:15]
 
-    E = [e for e in parse_envs(src) if e['env'] in PREF]
+    E = [e for e in parse_envs(allsrc) if e['env'] in PREF]
     R['env_counts'] = dict(collections.Counter(e['env'] for e in E))
     mism, late = [], 0
     for e in E:
@@ -84,7 +85,7 @@ def main():
 
     envof = {e['label']: e['env'] for e in E if e['label']}
     wrong = []
-    for i, l in enumerate(L, 1):
+    for i, l in enumerate(all_lines, 1):
         for m in re.finditer(r'\b(Theorem|Proposition|Lemma|Corollary|Definition|Construction|'
                              r'Conjecture|Remark|Assumption)s?\s*(?:~|\\,)?\s*\\ref\{([^}]+)\}', l):
             w, lab = m.group(1), m.group(2).strip()
@@ -97,12 +98,12 @@ def main():
         if e['env'] not in ('theorem', 'proposition', 'lemma', 'corollary'):
             continue
         j = e['end']
-        while j < len(L) and L[j].strip() == '':
+        while j < len(all_lines) and all_lines[j].strip() == '':
             j += 1
-        nxt = L[j] if j < len(L) else ''
+        nxt = all_lines[j] if j < len(all_lines) else ''
         if nxt.lstrip().startswith('\\begin{proof}'):
             continue
-        ctx = '\n'.join(L[j:j+3])
+        ctx = '\n'.join(all_lines[j:j+3])
         if 'deferred' in ctx.lower() and 'Appendix' in ctx:
             deferred.append((e['begin'], e['env'], e['label']))
         else:

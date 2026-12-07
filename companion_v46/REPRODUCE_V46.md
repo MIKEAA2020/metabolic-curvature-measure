@@ -1,5 +1,7 @@
 # Version 46: global sign at a first-stage gap of 1e-6
 
+**Historical status note:** v46's wider $10^{-5}$ first-stage gap was open at that version. The later direct-endpoint certificate closes it for this pinned case; see [`REPRODUCE_V47.md`](REPRODUCE_V47.md).
+
 This supersedes the narrower certificate in v45 for the same pinned iML1515 zwf–gnd case at epsilon 1/8. For every feasible first-stage choice within 1e-6 of the exact L1 optimum in each order, and every feasible joint-stage choice within 1e-5 of its L1 optimum, the exact forward-minus-reverse biomass bound is -4137073611/10^15. This is a strict static sign result; neither 1e-5 first-stage tolerance nor any new global tracking result is established. Prior versions remain preserved.
 
 The new branch and dual files are stored in repository commit `ac73f778d19be2d4952249720b537e1762a2a888` under `selector_gap_work/`; the broader prerequisite files are in its earlier history, including `selector_gap_work/` and `companion_v41/global_selector_explore/`. The scripts currently use absolute paths `/home/user/selector_gap_work` and `/home/user/companion_v41`; place them there, or edit the path constants consistently. Python 3 and NumPy are needed to replay; numerical candidate regeneration additionally needs SciPy/HiGHS. The rational verifier does not rely on numerical solver optimality.
