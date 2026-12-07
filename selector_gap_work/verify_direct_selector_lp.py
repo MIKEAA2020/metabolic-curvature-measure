@@ -5,11 +5,13 @@ coefficient from exact model data, interprets numerical LP multipliers as exact
 binary rationals, clips inequality multipliers to the nonnegative half-line,
 and applies a finite-variable-box residual correction. One multiplier vector
 per order is reused across every leaf of that order; the secants and all box
-residuals are rebuilt separately on each exact leaf.
+residuals are rebuilt separately on each exact leaf. The first-stage tolerance
+and its branch cover stay fixed at 1e-5; --joint-stage-tolerance changes only
+the conditional endpoint-gap row, and --output selects the JSON summary path.
 """
 from pathlib import Path
 from fractions import Fraction as F
-import json, math, subprocess, sys
+import argparse, json, math, subprocess, sys
 import numpy as np
 
 WORK = Path(__file__).resolve().parent
@@ -19,7 +21,20 @@ ROOT = P.parent
 SCALE = 10**15
 ZERO = F(0)
 EPSILON = F(1, 8)
-DELTA = F(1, 100000)
+FIRST_STAGE_TOLERANCE = F(1, 100000)
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--joint-stage-tolerance", default="1/100000",
+                    help="exact rational tolerance (default: 1/100000)")
+parser.add_argument("--output", default="verified_direct_selector_lp.json",
+                    help="JSON output path, relative to this script's directory")
+args = parser.parse_args()
+JOINT_STAGE_TOLERANCE = F(args.joint_stage_tolerance)
+if JOINT_STAGE_TOLERANCE < 0:
+    parser.error("joint-stage tolerance must be nonnegative")
+OUTPUT_PATH = Path(args.output)
+if not OUTPUT_PATH.is_absolute():
+    OUTPUT_PATH = WORK / OUTPUT_PATH
 
 
 def run(script):
@@ -79,7 +94,7 @@ for rev, gene in enumerate(("b1852", "b2029")):
                       for qj, (lo, hi), hj, a
                       in zip(q, first_box, h, reference)), ZERO)
     assert lower <= dual_value <= distance
-    witness_data[key] = {"distance": distance, "budget": distance + DELTA}
+    witness_data[key] = {"distance": distance, "budget": distance + FIRST_STAGE_TOLERANCE}
     print("PASS exact first-stage witness", key, str(distance), flush=True)
 
 ys_by_order = {}
@@ -169,7 +184,7 @@ def exact_upper(leaf, ys, raw_ineq, raw_eq):
     for j in range(R):
         use_row(((ix+j, F(-1)), (iy+j, F(1)), (iv+j, F(-1))), ZERO)
         use_row(((ix+j, F(1)), (iy+j, F(-1)), (iv+j, F(-1))), ZERO)
-    use_row(tuple([(is_, F(-1))] + [(iv+j, F(1)) for j in range(R)]), DELTA)
+    use_row(tuple([(is_, F(-1))] + [(iv+j, F(1)) for j in range(R)]), JOINT_STAGE_TOLERANCE)
     assert row_index == len(lam), (row_index, len(lam))
 
     # Equality residuals for Sx=0 and Sy=0.
@@ -218,8 +233,8 @@ print("EXACT exhaustive direct-LP difference upper", str(total), "~", float(tota
 print("Result:", "strictly negative" if total < 0 else "positive bound remains inconclusive")
 summary = {
     "status": "exact rational exhaustive direct-endpoint LP certificate",
-    "first_stage_tolerance": "1/100000",
-    "joint_stage_tolerance": "1/100000",
+    "first_stage_tolerance": str(FIRST_STAGE_TOLERANCE),
+    "joint_stage_tolerance": str(JOINT_STAGE_TOLERANCE),
     "epsilon": "1/8",
     "pair": ["b1852", "b2029"],
     "competitors_by_order": {str(k): len(v) for k, v in ys_by_order.items()},
@@ -230,4 +245,4 @@ summary = {
     "global_sign_proved": total < 0,
     "exact_method": "rational weak duality plus finite-box residual correction",
 }
-(WORK / "verified_direct_selector_lp.json").write_text(json.dumps(summary, indent=2) + "\n")
+OUTPUT_PATH.write_text(json.dumps(summary, indent=2) + "\n")

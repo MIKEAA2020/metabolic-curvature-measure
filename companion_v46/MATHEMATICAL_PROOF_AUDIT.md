@@ -1,12 +1,13 @@
-# Mathematical proof audit — v46 source with v47 selector addendum
+# Mathematical proof audit — v46 source with v47–v48 selector addenda
 
 **Date:** 2026-12-07
-**Scope:** Targeted review of the v46 global selector certificate and representative load-bearing proof families in `companion_categorical_v46.tex` and its included bridges. This is not a line-by-line verification of every result in the manuscript, and it is not a proof-assistant formalization.
+**Scope:** Targeted review of the v46–v48 global selector certificates and representative load-bearing proof families in `companion_categorical_v46.tex` and its included bridges. This is not a line-by-line verification of every result in the manuscript, and it is not a proof-assistant formalization.
 
 ## Executive verdict
 
 - **v46 global-sign certificate: PASS on replay.** The exact-rational verifier completed successfully for the stated iML1515 `zwf--gnd` case, intervention depth, and narrower tolerances.
-- **v47 direct-endpoint certificate: PASS on exact-rational replay.** The former $10^{-5}$ first-stage gap is closed for the same pinned case, with both first-stage and conditional joint-stage gaps at $10^{-5}$.
+- **v47 direct-endpoint certificate: PASS on exact-rational replay.** The former $10^{-5}$ first-stage gap is closed for the same pinned case, with both gaps at $10^{-5}$.
+- **v48 joint-tolerance extension: PASS on exact-rational replay.** Keeping the first-stage gap at $10^{-5}$, the conditional joint-stage tolerance is widened to $10^{-2}$ and the sign remains strict.
 - **Representative analytic and finite-category proofs reviewed: no blocking algebraic or logical defect found** under their stated hypotheses. They remain conditional results; they do not prove the application-specific identifications that the manuscript itself leaves open.
 - **Higher-categorical construction: expanded hand proof.** The general selected-feedback theorem's coherence argument has now been expanded with explicit multi-stage composites, descent through residual equivalences, block-cut identities, associativity and unit coherence. This remains a hand proof using standard $\infty$-categorical product/composition coherence, not a formalization.
 - The manuscript's historical and model-specific numerical findings are not thereby independently validated as biological claims.
@@ -16,9 +17,9 @@
 | Status | What the audit supports | What it does not support |
 |---|---|---|
 | **Hand arguments, spot-checked** | The exact dual-gap and finite-complementarity arguments; the local connection/curvature calculations; the Bregman--Noether implication; representative Set-optic/RAF proofs; and the displayed Brownian/Zeno expansions are internally consistent under their stated assumptions. | A formal proof check of every theorem or every cited external result. |
-| **Computational certificate, replayed** | The v46 result and the v47 exact-rational direct-endpoint sign result for the pinned case and their declared tolerances (details below). | A proof-assistant formalization, a wholly independent reimplementation, empirical validity of the model, or global trajectory tracking. |
+| **Computational certificate, replayed** | The v46 result and v47–v48 exact-rational direct-endpoint sign results for the pinned case and their declared tolerances (details below). | A proof-assistant formalization, a wholly independent reimplementation, empirical validity of the model, or global trajectory tracking. |
 | **Conditional theorem / transfer** | Banach fixed-point, local endpoint-sign, pathwise-margin, and optic-composition conclusions follow when their explicit completeness, contraction, regularity, margin, interface, and closure hypotheses hold. | That those hypotheses have been verified for the seven proposed semantic domains, archived biological data, or a physical controller. |
-| **Open or not independently verified here** | The v47 $10^{-5}$ selector-sign result is now proved for the pinned case; application-specific global tracking remains unresolved. The seven semantic optics and a general stratified descent are not constructed. The expanded higher-feedback argument is not formalized and still uses standard higher-categorical coherence results. | This targeted audit does not settle the remaining unreviewed proofs or independently replay every other certificate. In particular, the separate tighter exact-first-stage-face bound and the local tracking transfer in `optimal_face_connection.tex` were not separately replayed. |
+| **Open or not independently verified here** | The v47–v48 selector-sign results are proved for the pinned case and stated tolerances; application-specific global tracking remains unresolved. The seven semantic optics and a general stratified descent are not constructed. The expanded higher-feedback argument is not formalized and still uses standard higher-categorical coherence results. | This targeted audit does not settle the remaining unreviewed proofs or independently replay every other certificate. In particular, the separate tighter exact-first-stage-face bound and the local tracking transfer in `optimal_face_connection.tex` were not separately replayed. |
 
 ## 1. v46 global selector sign certificate
 
@@ -54,6 +55,18 @@ The substantive change is to keep the joint endpoint \(y\) as an LP variable rat
 
 This is an exact executable certificate using the repository's model parser and prerequisite interval verifiers, not a proof-assistant formalization or a wholly independent reimplementation. The result remains limited to this model, pair, depth and tolerances; global trajectory tracking and biological validation remain unproved. No TeX engine was available, so the manuscript PDF was not rebuilt after adding the source section.
 
+## 1c. v48 enlarged conditional joint-stage tolerance
+
+The v48 claim is `result:global-joint-tolerance-v48` in `joint_tolerance_sign_v48.tex`. It holds the first-stage tolerance fixed at $10^{-5}$ and increases the conditional joint-stage tolerance to $10^{-2}$, a factor of 1,000 wider than v47. The exact global bound is
+
+\[
+\Delta_{\rm biomass}\le-\frac{358296402177}{10^{15}}=-0.000358296402177<0.
+\]
+
+I ran `OPENBLAS_NUM_THREADS=1 python3 selector_gap_work/verify_direct_selector_lp.py --joint-stage-tolerance 1/100 --output verified_direct_selector_lp_joint_1e-2.json`; the exact rational replay passed. It repeated the propagation and branch-cover checks, verified all 34 forward and 30 reverse joint competitors, and evaluated the saved order-specific dual suggestions against the enlarged joint-stage RHS on all 16 leaves. The certified forward component maximum is `872041425751853/1000000000000000`; the reverse signed maximum is `-87239972215403/100000000000000`; their sum is the bound above. The JSON summary is `selector_gap_work/verified_direct_selector_lp_joint_1e-2.json`.
+
+This uses the v47 first-stage cover, so it proves no larger first-stage tolerance. It remains an executable static certificate, not a biological or tracking validation. The v48 manuscript PDF was not built because no TeX engine is available.
+
 ## 2. Other proof families reviewed
 
 | Area | Result(s) checked | Audit assessment |
@@ -69,8 +82,8 @@ This is an exact executable certificate using the repository's model parser and 
 
 1. **Higher-feedback coherence expanded in this revision.** The proof of `thm:general-selected-higher-feedback` now specifies the ordered $n$-stage forward and backward composites, the recursive selected residual, and transport under residual equivalences. It explains descent to homotopy-sum mapping spaces, gives the block-cut identity and the three-stage selector as a concrete associativity check, and explicitly forms the associated Segal space from the hom-quiver and its $n$-ary composition maps. The higher associativity and unit coherences are identified with the canonical product and composition coherences in $\mathcal C$. This closes the exposition gap identified in the earlier audit; the argument remains a hand proof, not a formalization. The fixed-object descent theorem (`thm:global-feedback-cech-descent`) is separate and relies on the standard realization result for associative algebras in quivers; its fixed-object and colimit-preservation hypotheses should remain prominent.
 2. **Certificate reproducibility is path-sensitive.** `REPRODUCE_V46.md` accurately notes that the verifier expects absolute paths. A clean checkout at another location needs path edits or equivalent links before the documented commands run. No TeX engine was available in this environment, so the current edited source was not rebuilt; the older PDF is not evidence about those edits.
-3. **Computational certification is not empirical validation.** The exact v46 and v47 sign proofs certify static optimization statements for their pinned inputs. They do not establish physiological kinetics, an identified controller, or a global tracking result. The manuscript generally states this distinction correctly.
+3. **Computational certification is not empirical validation.** The exact v46–v48 sign proofs certify static optimization statements for their pinned inputs. They do not establish physiological kinetics, an identified controller, or a global tracking result. The manuscript generally states this distinction correctly.
 
 ## Bottom line
 
-The v46 and v47 exact selector-sign certificates pass their stated rational replays, including the previously open $10^{-5}$ first-stage class for the pinned case. The representative analytic/Set-level arguments remain spot-checked, not fully audited. The expanded selected higher-feedback proof is still a hand proof and has not been machine-formalized. Global tracking, biological validity, the remaining unreviewed theorem proofs and separate provenance audits remain outside this targeted certificate review.
+The v46–v48 exact selector-sign certificates pass their stated rational replays, including the $10^{-2}$ conditional joint-stage gap with the first-stage tolerance fixed at $10^{-5}$ for the pinned case. The representative analytic/Set-level arguments remain spot-checked, not fully audited. The expanded selected higher-feedback proof is still a hand proof and has not been machine-formalized. Global tracking, biological validity, the remaining unreviewed theorem proofs and separate provenance audits remain outside this targeted certificate review.

@@ -12,7 +12,7 @@ sections that land in the \\appendix region. Prints JSON; writes nothing.
 import re, os, json, collections
 
 TEX    = 'companion_categorical_v46.tex'
-INPUTS = ['dynamical_tracking_bridge.tex', 'sweeping_wellposed_bridge.tex', 'raf_channel_bridge.tex', 'selector_complete_bridge.tex', 'exact_feasible_bridge.tex', 'selected_path_certificate.tex', 'nearoptimal_selection_certificate.tex', 'anchor_robustness_bridge.tex', 'global_outer_certificate_bridge.tex', 'stoichiometric_propagation_bridge.tex', 'exact_branch_certificate_bridge.tex', 'exact_first_optima_bridge.tex', 'optimal_face_connection.tex', 'asymmetric_optimal_face_bridge.tex', 'global_selector_sign_bridge.tex', 'direct_endpoint_sign_v47.tex']
+INPUTS = ['dynamical_tracking_bridge.tex', 'sweeping_wellposed_bridge.tex', 'raf_channel_bridge.tex', 'selector_complete_bridge.tex', 'exact_feasible_bridge.tex', 'selected_path_certificate.tex', 'nearoptimal_selection_certificate.tex', 'anchor_robustness_bridge.tex', 'global_outer_certificate_bridge.tex', 'stoichiometric_propagation_bridge.tex', 'exact_branch_certificate_bridge.tex', 'exact_first_optima_bridge.tex', 'optimal_face_connection.tex', 'asymmetric_optimal_face_bridge.tex', 'global_selector_sign_bridge.tex', 'direct_endpoint_sign_v47.tex', 'joint_tolerance_sign_v48.tex']
 BIB    = 'companion_refs_v46.bib'
 PREF   = {'theorem':'thm','proposition':'prop','lemma':'lem','corollary':'cor',
           'definition':'def','construction':'con','conjecture':'conj',
