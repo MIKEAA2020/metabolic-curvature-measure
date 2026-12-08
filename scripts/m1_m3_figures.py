@@ -2,17 +2,20 @@
 """Figures for M1 (active-set curvature) and M3 (epistasis + path
 dependence). English labels (manuscript language). All data from
 download/m1_m3/."""
+import argparse
 import json
 import os
+from pathlib import Path
 
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import csv
+from matplotlib.patches import Patch
 
-BASE = "/home/z/my-project"
-OUT = os.path.join(BASE, "download", "m1_m3")
+BASE = Path(__file__).resolve().parents[1]
+OUT = BASE / "download" / "m1_m3"
 
 plt.rcParams.update({
     "font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
@@ -154,8 +157,9 @@ def summary_figure():
     ax.set_xticklabels([str(S["sweeps"][t]["n_events"]) for t in tags],
                        fontsize=7)
     ax.set_xlabel("sweep (x = #events)")
-    ax.set_ylabel("$D_2$ distribution")
-    ax.set_title("off-event (grey) vs event (red)")
+    ax.set_ylabel("sampled $D_2$ (grid-point L1 norm)")
+    ax.set_title("(a) event (red) vs off-event (gray)")
+    ax.set_xlabel("run (ticks = detected event count; same order as panels b--c)")
     ax = axes[1]
     ax.bar(range(len(tags)), mass, color=C_MAIN, alpha=0.85)
     ax.set_ylim(0.9, 1.0000001)
@@ -163,8 +167,8 @@ def summary_figure():
     ax.set_xticklabels([l.replace("iml ", "").replace("kd ", "")
                         for l in labels], rotation=60, ha="right",
                        fontsize=6.5)
-    ax.set_ylabel("fraction of $D_2$ mass on events")
-    ax.set_title("curvature mass concentration")
+    ax.set_ylabel("fraction of summed sampled $D_2$ at events")
+    ax.set_title("(b) event-point share of sampled $D_2$")
     ax = axes[2]
     ax.bar(range(len(tags)), auc, color="#ff7f0e", alpha=0.9)
     ax.set_ylim(0.5, 1.02)
@@ -172,8 +176,8 @@ def summary_figure():
     ax.set_xticklabels([l.replace("iml ", "").replace("kd ", "")
                         for l in labels], rotation=60, ha="right",
                        fontsize=6.5)
-    ax.set_ylabel("rank AUC")
-    ax.set_title("D$_2$ ranks vs event labels")
+    ax.set_ylabel("rank AUC (event vs non-event)")
+    ax.set_title("(c) $D_2$ ranking of event labels")
     fig.savefig(os.path.join(OUT, "fig_m1_summary.png"))
     plt.close(fig)
     print("saved fig_m1_summary.png")
@@ -289,16 +293,23 @@ def path_figure():
 
 
 if __name__ == "__main__":
-    sweep_figure("iml_glucose",
-                 "M1 - iML1515 glucose sweep (250 pts)",
-                 "fig_m1_glucose.png",
-                 "glucose uptake bound (mmol gDW$^{-1}$ h$^{-1}$)")
-    sweep_figure("iml_o2",
-                 "M1 - iML1515 oxygen sweep (250 pts, glucose 10)",
-                 "fig_m1_o2.png",
-                 "O$_2$ uptake bound (mmol gDW$^{-1}$ h$^{-1}$)")
-    knockdown_figure()
-    summary_figure()
-    epistasis_figure()
-    path_figure()
-    print("all figures done")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--summary-only", action="store_true",
+                        help="rebuild only the M1 summary figure")
+    args = parser.parse_args()
+    if args.summary_only:
+        summary_figure()
+    else:
+        sweep_figure("iml_glucose",
+                     "M1 - iML1515 glucose sweep (250 pts)",
+                     "fig_m1_glucose.png",
+                     "glucose uptake bound (mmol gDW$^{-1}$ h$^{-1}$)")
+        sweep_figure("iml_o2",
+                     "M1 - iML1515 oxygen sweep (250 pts, glucose 10)",
+                     "fig_m1_o2.png",
+                     "O$_2$ uptake bound (mmol gDW$^{-1}$ h$^{-1}$)")
+        knockdown_figure()
+        summary_figure()
+        epistasis_figure()
+        path_figure()
+        print("all figures done")

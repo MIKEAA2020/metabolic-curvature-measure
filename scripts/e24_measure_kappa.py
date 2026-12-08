@@ -54,11 +54,21 @@ from scipy import stats
 
 warnings.filterwarnings("ignore")
 
-BASE = "/home/z/my-project"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "download", "deepseek_bridge")
 os.makedirs(OUT, exist_ok=True)
 DL = os.path.join(BASE, "download")
+# The checked-out matrix and its metadata are stored separately.
 M3D = os.path.join(BASE, "data", "m3d", "E_coli_v4_Build_6")
+M3D_MATRIX = os.path.join(
+    BASE, "arena agent main workspace", "revision_reproducibility",
+    "data", "m3d", "E_coli_v4_Build_6",
+    "E_coli_v4_Build_6_chips907probes4297.tab")
+for required_input in (
+        M3D_MATRIX,
+        os.path.join(M3D, "E_coli_v4_Build_6.probe_set_descriptions")):
+    if not os.path.exists(required_input):
+        raise FileNotFoundError(f"Required M3D input not found: {required_input}")
 
 t0 = time.time()
 
@@ -130,8 +140,7 @@ print(f"[V5] E24 panel loaded: {len(e24)} genes with M3D response; "
 
 # M3D reference level (identical to E24's confound control)
 expr = pd.read_csv(
-    os.path.join(M3D, "E_coli_v4_Build_6_chips907probes4297.tab"),
-    sep="\t", index_col=0)
+    M3D_MATRIX, sep="\t", index_col=0)
 psd = pd.read_csv(os.path.join(M3D, "E_coli_v4_Build_6.probe_set_descriptions"),
                   sep="\t")
 locus_of = dict(zip(psd["probe_set_name"], psd["locus"].astype(str)))

@@ -1,0 +1,109 @@
+{
+  "title": "M3D regulon/iModulon overlap and influence diagnostics",
+  "analysis_commit": "c41775aad0a078ac5e6da6ffa969668b848b1610",
+  "analysis_script_sha256": "d5502601ba3e6d6a4acc5d4df4fc960492d92eee91a255eb3b2b9a572dfd03cd",
+  "working_tree_dirty_at_run": true,
+  "n_genes": 424,
+  "primary_association": {
+    "estimand": "gene-weighted Pearson correlation of log10(kappa_mu) with the M3D four-timepoint maximum absolute response",
+    "n": 424,
+    "pearson_r": 0.3953508721724237,
+    "gene_row_p_value": null,
+    "gene_row_p_value_note": "Not computed/reported: gene rows are dependent and this audit does not supply a valid overlap-aware null."
+  },
+  "operon_annotation": {
+    "n_operons_in_panel": 276,
+    "method_note": "Operon-only resampling is a sensitivity analysis and does not account for overlapping regulator/iModulon/pathway dependence."
+  },
+  "regulon_annotation": {
+    "n_regulators": 237,
+    "n_genes_with_any_target_annotation": 359,
+    "n_genes_with_multiple_regulator_memberships": 296,
+    "n_groups_in_leaveout_n_ge_8": 31,
+    "leave_one_group_out_r_min_max": [
+      0.16886285164961962,
+      0.41375121614226285
+    ],
+    "lowest_r_group": {
+      "group": "rpoD",
+      "n_targets_in_panel": 274,
+      "n_remaining": 150,
+      "pearson_r": 0.16886285164961962,
+      "delta_r_vs_full": -0.2264880205228041
+    },
+    "highest_r_group": {
+      "group": "metJ",
+      "n_targets_in_panel": 8,
+      "n_remaining": 416,
+      "pearson_r": 0.41375121614226285,
+      "delta_r_vs_full": 0.01840034396983914
+    }
+  },
+  "imodulon_annotation": {
+    "n_imodulons": 92,
+    "n_genes_with_any_membership": 166,
+    "n_genes_with_multiple_imodulon_memberships": 32,
+    "n_groups_in_leaveout_n_ge_8": 8,
+    "leave_one_group_out_r_min_max": [
+      0.36987416273000623,
+      0.40300478595853373
+    ],
+    "lowest_r_group": {
+      "group": "ArcA-1",
+      "n_targets_in_panel": 13,
+      "n_remaining": 411,
+      "pearson_r": 0.36987416273000623,
+      "delta_r_vs_full": -0.025476709442417478
+    },
+    "highest_r_group": {
+      "group": "CysB",
+      "n_targets_in_panel": 13,
+      "n_remaining": 411,
+      "pearson_r": 0.40300478595853373,
+      "delta_r_vs_full": 0.007653913786110023
+    }
+  },
+  "overlap_component_diagnostic": {
+    "annotation_sources": [
+      "PRECISE TRN regulator-target edges",
+      "PRECISE iModulon memberships"
+    ],
+    "n_connected_components": 64,
+    "largest_component_n": 361,
+    "largest_component_fraction": 0.8514150943396226,
+    "component_size_counts": {
+      "1": 63,
+      "361": 1
+    },
+    "interpretation": "Overlapping memberships connect most genes into one component; a component bootstrap would have one dominant block and is not a credible basis for an overlap-robust population interval."
+  },
+  "pathway_dependence": {
+    "status": "not modeled",
+    "reason": "The current annotation inputs do not provide a frozen multi-membership pathway map aligned to this gene panel."
+  },
+  "response_reconstruction_check": {
+    "n_matched": 433,
+    "max_abs_difference": 3.552713678800501e-15,
+    "mean_abs_difference": 9.136263724008288e-16,
+    "note": "The E27 outcome is used for the full-precision association; E24 CSV contrasts provide an independent response-construction check and may be rounded for display."
+  },
+  "leave_one_group_out_threshold": {
+    "n_panel_genes": 8,
+    "status": "descriptive convenience threshold; not preregistered and not inferential"
+  },
+  "input_sha256": {
+    "locked_scores": "894fa4a2afe82295a146e9bd1021639741db5c9b2edd76e39d8d0da3a998ed70",
+    "m3d_outcomes": "cd065b12e7aad118026ce120391189cbebd3acbd9ea8a24f87642b1901a2908a",
+    "e24_response_check": "63512771be377a9653a802bba6448c78bdee1fec63484f5cc68737f309436b12",
+    "trn": "5442befe3771ea39ddc25b4f1f998a9eeaf5f40cbe1076e764465c975adedf3c",
+    "imodulon_membership": "5a0a18076e38d97cda1f3bbd07333c15c49b1ae39f6ee40ddefcd40be1ed773a",
+    "gene_info": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d"
+  },
+  "limitations": [
+    "Leave-one-regulator/iModulon-out correlations are overlapping influence diagnostics, not independent-cluster inference.",
+    "Operon-block intervals do not account for dependencies across regulons, iModulons, pathways, or shared network context.",
+    "The annotation-overlap graph is a diagnostic, not a generative dependence model; it does not prove that every connected gene pair is statistically dependent.",
+    "No overlap-robust confidence interval, cluster-level p-value, or causal effect is estimated.",
+    "The result remains a descriptive, protocol-specific association in this M3D panel; no matched independent-cohort validation is available here."
+  ]
+}

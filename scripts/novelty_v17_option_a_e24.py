@@ -46,13 +46,25 @@ from pathlib import Path
 from scipy import stats
 
 RNG = np.random.default_rng(20260831)
-DL = Path("/home/z/my-project/download")
-M3D = Path("/home/z/my-project/data/m3d/E_coli_v4_Build_6")
-PREC = Path("/home/z/my-project/data/precise")
+ROOT = Path(__file__).resolve().parents[1]
+DL = ROOT / "download"
+# The checked-out repository stores the expression matrix and its annotation
+# metadata in separate directories; resolve each required input explicitly.
+M3D = ROOT / "data" / "m3d" / "E_coli_v4_Build_6"
+M3D_MATRIX = (ROOT / "arena agent main workspace" / "revision_reproducibility"
+              / "data" / "m3d" / "E_coli_v4_Build_6"
+              / "E_coli_v4_Build_6_chips907probes4297.tab")
+for required_input in (
+        M3D_MATRIX,
+        M3D / "E_coli_v4_Build_6.probe_set_descriptions",
+        M3D / "E_coli_v4_Build_6.experiment_descriptions",
+        M3D / "E_coli_v4_Build_6.experiment_feature_descriptions"):
+    if not required_input.exists():
+        raise FileNotFoundError(f"Required M3D input not found: {required_input}")
+PREC = ROOT / "data" / "precise"
 
 # ----------------------------------------------------------------- load M3D
-expr = pd.read_csv(M3D / "E_coli_v4_Build_6_chips907probes4297.tab",
-                   sep="\t", index_col=0)
+expr = pd.read_csv(M3D_MATRIX, sep="\t", index_col=0)
 psd = pd.read_csv(M3D / "E_coli_v4_Build_6.probe_set_descriptions", sep="\t")
 locus_of = dict(zip(psd["probe_set_name"], psd["locus"].astype(str)))
 expr.index = [locus_of.get(p, p) for p in expr.index]
@@ -406,7 +418,7 @@ print(burden.to_string(index=False) if len(burden) else "  (none found)")
 try:
     import cobra
     model = cobra.io.load_json_model(
-        "/home/z/my-project/data/bigg_models/iJO1366.json")
+        str(ROOT / "data" / "bigg_models" / "iJO1366.json"))
     model_genes = {g.id for g in model.genes}
     zero_genes = sorted(model_genes - set(panel_kv.index))
     zero_in_m3d = [g for g in zero_genes if g in fc_m3d.index]

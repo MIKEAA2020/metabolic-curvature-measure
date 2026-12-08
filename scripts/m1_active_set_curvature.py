@@ -29,7 +29,7 @@ second derivative is a measure supported on those changes -- the
 discrete analogue of curvature singular at stratum boundaries (mpLP
 critical-region picture).
 
-Outputs -> /home/z/my-project/download/m1_m3/ :
+Outputs -> <repository-root>/download/m1_m3/ :
   m1_<tag>.npz            raw sweep data (V, S, B, S5, B5, growth, t)
   m1_points_<tag>.csv     per-grid-point diagnostics
   m1_summary.json         aggregate statistics (part 'stats')
@@ -54,7 +54,7 @@ from lp_engine import LPEngine
 
 warnings.filterwarnings("ignore")
 
-BASE = "/home/z/my-project"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "download", "m1_m3")
 os.makedirs(OUT, exist_ok=True)
 

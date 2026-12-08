@@ -43,9 +43,9 @@
     "n_design_corners": 4,
     "n_chamber_crossings": 0,
     "classification_rule": "design corner = kink at a trajectory anchor with uptake shadow prices continuous (jump <= 1e-9); chamber crossing = uptake shadow prices jump (the parameters are the uptake bounds, so grad Phi = (y_glc, y_o2, y_ac))",
-    "value_strain_total": 0.4180835073792539,
-    "flux_strain_total": 288.76892303855567,
-    "value_over_flux_mass_ratio": 0.001447813369181117,
+    "value_strain_total": 0.4180835073797047,
+    "flux_strain_total": 288.76892300891205,
+    "value_over_flux_mass_ratio": 0.0014478133693313032,
     "kinks": [
      {
       "grid_index": 16,
@@ -58,31 +58,31 @@
       "is_design_corner": true,
       "is_chamber_crossing": false,
       "is_at_anchor_position": true,
-      "uptake_dual_jump_max": 0.0,
-      "delta_phi_slope": 0.06968058456318049,
-      "flux_L1_slope_jump": 48.12815382916069,
-      "cT_jump": 0.06968058456318049,
+      "uptake_dual_jump_max": 1.3877787807814457e-17,
+      "delta_phi_slope": 0.06968058456335768,
+      "flux_L1_slope_jump": 48.12815382938611,
+      "cT_jump": 0.06968058456335768,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 71,
+      "n_reactions_in_dual_jump": 107,
       "dual_uptake_jump": [
+       -1.3877787807814457e-17,
        0.0,
-       0.0,
-       0.0
+       -6.938893903907228e-18
       ],
-      "dual_jump_L1": 0.3371323775621531,
+      "dual_jump_L1": 0.5418095234871068,
       "dual_jump_rxn_ids": [
        "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_fum_e",
+       "EX_cit_e",
+       "EX_etha_e",
+       "EX_g3pe_e",
+       "EX_hdca_e",
        "EX_hdcea_e",
-       "EX_succ_e",
-       "EX_tartr__D_e",
-       "EX_tartr__L_e",
+       "EX_ocdca_e",
+       "2AGPEAT140",
+       "2AGPEAT160",
        "2AGPEAT161",
        "2AGPEAT180",
-       "2AGPEAT181",
-       "2AGPGAT161",
-       "2AGPGAT180",
-       "2AGPGAT181"
+       "2AGPEAT181"
       ]
      },
      {
@@ -96,32 +96,19 @@
       "is_design_corner": true,
       "is_chamber_crossing": false,
       "is_at_anchor_position": true,
-      "uptake_dual_jump_max": 2.7755575615628914e-17,
-      "delta_phi_slope": 0.13936116912751428,
-      "flux_L1_slope_jump": 96.25630765963028,
-      "cT_jump": 0.13936116912751428,
+      "uptake_dual_jump_max": 0.0,
+      "delta_phi_slope": 0.1393611691267138,
+      "flux_L1_slope_jump": 96.25630765886976,
+      "cT_jump": 0.1393611691267138,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 185,
+      "n_reactions_in_dual_jump": 0,
       "dual_uptake_jump": [
-       2.7755575615628914e-17,
        0.0,
-       2.42861286636753e-17
+       0.0,
+       0.0
       ],
-      "dual_jump_L1": 1.5783260091901568,
-      "dual_jump_rxn_ids": [
-       "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_12ppd__S_e",
-       "EX_LalaDgluMdap_e",
-       "EX_alaala_e",
-       "EX_butso3_e",
-       "EX_cit_e",
-       "EX_cpgn_e",
-       "EX_cpgn_un_e",
-       "EX_enter_e",
-       "EX_ethso3_e",
-       "EX_feenter_e",
-       "EX_fuc__L_e"
-      ]
+      "dual_jump_L1": 0.0,
+      "dual_jump_rxn_ids": []
      },
      {
       "grid_index": 40,
@@ -135,30 +122,30 @@
       "is_chamber_crossing": false,
       "is_at_anchor_position": true,
       "uptake_dual_jump_max": 0.0,
-      "delta_phi_slope": 0.1393611691263812,
-      "flux_L1_slope_jump": 96.25630765870393,
-      "cT_jump": 0.1393611691263812,
+      "delta_phi_slope": 0.13936116912671537,
+      "flux_L1_slope_jump": 96.25630765891214,
+      "cT_jump": 0.13936116912671537,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 197,
+      "n_reactions_in_dual_jump": 37,
       "dual_uptake_jump": [
        0.0,
        0.0,
        0.0
       ],
-      "dual_jump_L1": 1.7192911501971428,
+      "dual_jump_L1": 0.18824237190594484,
       "dual_jump_rxn_ids": [
        "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_12ppd__S_e",
-       "EX_LalaDgluMdap_e",
-       "EX_alaala_e",
-       "EX_butso3_e",
-       "EX_cit_e",
-       "EX_cpgn_e",
-       "EX_cpgn_un_e",
-       "EX_dimp_e",
-       "EX_din_e",
-       "EX_enter_e",
-       "EX_ethso3_e"
+       "EX_hdcea_e",
+       "2AGPEAT161",
+       "2AGPEAT181",
+       "2AGPGAT120",
+       "2AGPGAT161",
+       "2AGPGAT181",
+       "CFAS160G",
+       "CFAS180E",
+       "CFAS180G",
+       "DAGK161",
+       "EAR181x"
       ]
      },
      {
@@ -173,31 +160,18 @@
       "is_chamber_crossing": false,
       "is_at_anchor_position": true,
       "uptake_dual_jump_max": 0.0,
-      "delta_phi_slope": 0.06968058456217796,
-      "flux_L1_slope_jump": 48.12815382846422,
-      "cT_jump": 0.06968058456217796,
+      "delta_phi_slope": 0.06968058456291781,
+      "flux_L1_slope_jump": 48.12815382906258,
+      "cT_jump": 0.06968058456291781,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 129,
+      "n_reactions_in_dual_jump": 0,
       "dual_uptake_jump": [
        0.0,
        0.0,
        0.0
       ],
-      "dual_jump_L1": 0.7634033074853819,
-      "dual_jump_rxn_ids": [
-       "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_LalaDgluMdap_e",
-       "EX_cpgn_e",
-       "EX_cpgn_un_e",
-       "EX_g3pe_e",
-       "EX_hdca_e",
-       "EX_hdcea_e",
-       "EX_mal__L_e",
-       "EX_ocdca_e",
-       "2AGPEAT160",
-       "2AGPEAT161",
-       "2AGPEAT180"
-      ]
+      "dual_jump_L1": 0.0,
+      "dual_jump_rxn_ids": []
      }
     ]
    },
@@ -208,9 +182,9 @@
       "label": "A kappa_mu (flux, all events) [nonzero]",
       "n": 424,
       "pearson_r": 0.3954,
-      "pearson_p": 2.5828973740050062e-17,
-      "spearman_r": 0.4295,
-      "spearman_p": 1.8487148371088967e-20,
+      "pearson_p": 2.5828973745429403e-17,
+      "spearman_r": 0.4296,
+      "spearman_p": 1.808767604617385e-20,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.3199,
@@ -224,9 +198,9 @@
       "label": "B1 kappa_vg (value-gated, all kinks) [nonzero]",
       "n": 424,
       "pearson_r": 0.3954,
-      "pearson_p": 2.5828973740050062e-17,
-      "spearman_r": 0.4295,
-      "spearman_p": 1.8487148371088967e-20,
+      "pearson_p": 2.5828973745429403e-17,
+      "spearman_r": 0.4296,
+      "spearman_p": 1.808767604617385e-20,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.3199,
@@ -266,14 +240,14 @@
      "nonzero": {
       "label": "B3all kappa_dual (all kinks, V6-comparable) [nonzero]",
       "n": 51,
-      "pearson_r": 0.0319,
-      "pearson_p": 0.8241752789858927,
-      "spearman_r": -0.0623,
-      "spearman_p": 0.6641744842717441,
-      "perm_p_mc": 0.82649,
+      "pearson_r": -0.2187,
+      "pearson_p": 0.12317494356894435,
+      "spearman_r": -0.2463,
+      "spearman_p": 0.08145086714979467,
+      "perm_p_mc": 0.12373,
       "boot_ci95": [
-       -0.2718,
-       0.3159
+       -0.4238,
+       0.0237
       ]
      }
     },
@@ -283,9 +257,9 @@
       "label": "kappa_V_lex (engine control) [nonzero]",
       "n": 424,
       "pearson_r": 0.3954,
-      "pearson_p": 2.5828973744263975e-17,
-      "spearman_r": 0.4297,
-      "spearman_p": 1.7468869094262445e-20,
+      "pearson_p": 2.5828973744316792e-17,
+      "spearman_r": 0.4295,
+      "spearman_p": 1.8489264450228004e-20,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.3199,
@@ -339,9 +313,9 @@
     "n_design_corners": 0,
     "n_chamber_crossings": 3,
     "classification_rule": "design corner = kink at a trajectory anchor with uptake shadow prices continuous (jump <= 1e-9); chamber crossing = uptake shadow prices jump (the parameters are the uptake bounds, so grad Phi = (y_glc, y_o2, y_ac))",
-    "value_strain_total": 1.047373539682371,
-    "flux_strain_total": 4406.753668026505,
-    "value_over_flux_mass_ratio": 0.0002376746282147921,
+    "value_strain_total": 1.0473735396815222,
+    "flux_strain_total": 4406.753668014821,
+    "value_over_flux_mass_ratio": 0.00023767462821522965,
     "kinks": [
      {
       "grid_index": 34,
@@ -354,18 +328,18 @@
       "is_design_corner": false,
       "is_chamber_crossing": true,
       "is_at_anchor_position": false,
-      "uptake_dual_jump_max": 0.05488058327270463,
-      "delta_phi_slope": -0.6773904859017561,
-      "flux_L1_slope_jump": 831.3321507413825,
-      "cT_jump": -0.6773904859017561,
+      "uptake_dual_jump_max": 0.05488058327270461,
+      "delta_phi_slope": -0.6773904859016038,
+      "flux_L1_slope_jump": 831.3321507411189,
+      "cT_jump": -0.6773904859016038,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 819,
+      "n_reactions_in_dual_jump": 807,
       "dual_uptake_jump": [
-       -0.05488058327270463,
-       0.032256689804845175,
-       -0.0269597499798411
+       -0.05488058327270461,
+       0.03225668980484517,
+       -0.026959749979841113
       ],
-      "dual_jump_L1": 33.16454053390508,
+      "dual_jump_L1": 33.4835643987321,
       "dual_jump_rxn_ids": [
        "DM_aacald_c",
        "BIOMASS_Ec_iJO1366_WT_53p95M",
@@ -392,18 +366,18 @@
       "is_design_corner": false,
       "is_chamber_crossing": true,
       "is_at_anchor_position": true,
-      "uptake_dual_jump_max": 0.012761659980126822,
-      "delta_phi_slope": -0.21585008555077545,
-      "flux_L1_slope_jump": 854.3853928399,
-      "cT_jump": -0.21585008555077545,
+      "uptake_dual_jump_max": 0.012761659980126856,
+      "delta_phi_slope": -0.2158500855506511,
+      "flux_L1_slope_jump": 854.3853928395708,
+      "cT_jump": -0.2158500855506511,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 805,
+      "n_reactions_in_dual_jump": 798,
       "dual_uptake_jump": [
-       -0.012761659980126822,
-       0.010278575502392286,
+       -0.012761659980126856,
+       0.010278575502392223,
        0.0
       ],
-      "dual_jump_L1": 7.156914092184545,
+      "dual_jump_L1": 7.018084516824295,
       "dual_jump_rxn_ids": [
        "DM_aacald_c",
        "BIOMASS_Ec_iJO1366_WT_53p95M",
@@ -430,18 +404,18 @@
       "is_design_corner": false,
       "is_chamber_crossing": true,
       "is_at_anchor_position": false,
-      "uptake_dual_jump_max": 0.0073396651537749324,
-      "delta_phi_slope": -0.15413296822983935,
-      "flux_L1_slope_jump": 988.1471379861332,
-      "cT_jump": -0.15413296822983935,
+      "uptake_dual_jump_max": 0.007339665153774953,
+      "delta_phi_slope": -0.15413296822926736,
+      "flux_L1_slope_jump": 988.1471379821011,
+      "cT_jump": -0.15413296822926736,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 794,
+      "n_reactions_in_dual_jump": 790,
       "dual_uptake_jump": [
-       -0.004193154279865621,
-       0.0073396651537749324,
+       -0.004193154279865614,
+       0.007339665153774953,
        0.0
       ],
-      "dual_jump_L1": 4.047048099689681,
+      "dual_jump_L1": 4.31969201638544,
       "dual_jump_rxn_ids": [
        "DM_aacald_c",
        "BIOMASS_Ec_iJO1366_WT_53p95M",
@@ -466,9 +440,9 @@
       "label": "A kappa_mu (flux, all events) [nonzero]",
       "n": 426,
       "pearson_r": 0.3183,
-      "pearson_p": 1.745059566512658e-11,
-      "spearman_r": 0.2408,
-      "spearman_p": 4.887094726956698e-07,
+      "pearson_p": 1.745062318186739e-11,
+      "spearman_r": 0.241,
+      "spearman_p": 4.79283199435686e-07,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.2488,
@@ -482,9 +456,9 @@
       "label": "B1 kappa_vg (value-gated, all kinks) [nonzero]",
       "n": 426,
       "pearson_r": 0.3181,
-      "pearson_p": 1.789236889321275e-11,
-      "spearman_r": 0.2406,
-      "spearman_p": 5.018592767514405e-07,
+      "pearson_p": 1.7892397119878352e-11,
+      "spearman_r": 0.2408,
+      "spearman_p": 4.921892299901736e-07,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.2486,
@@ -498,9 +472,9 @@
       "label": "B1b kappa_vg (interior kinks only) [nonzero]",
       "n": 426,
       "pearson_r": 0.3181,
-      "pearson_p": 1.789236889321275e-11,
-      "spearman_r": 0.2406,
-      "spearman_p": 5.018592767514405e-07,
+      "pearson_p": 1.7892397119878352e-11,
+      "spearman_r": 0.2408,
+      "spearman_p": 4.921892299901736e-07,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.2486,
@@ -518,34 +492,34 @@
      }
     },
     "B3int kappa_dual (interior kinks)": {
-     "n_nonzero": 68,
+     "n_nonzero": 67,
      "nonzero": {
       "label": "B3int kappa_dual (interior kinks) [nonzero]",
-      "n": 68,
-      "pearson_r": -0.1698,
-      "pearson_p": 0.1661340466337405,
-      "spearman_r": -0.2662,
-      "spearman_p": 0.02820649422916331,
-      "perm_p_mc": 0.15529,
+      "n": 67,
+      "pearson_r": -0.1696,
+      "pearson_p": 0.16995371766816586,
+      "spearman_r": -0.246,
+      "spearman_p": 0.044765499773988734,
+      "perm_p_mc": 0.16275,
       "boot_ci95": [
-       -0.3349,
-       -0.0478
+       -0.3325,
+       -0.0487
       ]
      }
     },
     "B3all kappa_dual (all kinks, V6-comparable)": {
-     "n_nonzero": 68,
+     "n_nonzero": 67,
      "nonzero": {
       "label": "B3all kappa_dual (all kinks, V6-comparable) [nonzero]",
-      "n": 68,
-      "pearson_r": -0.1698,
-      "pearson_p": 0.1661340466337405,
-      "spearman_r": -0.2662,
-      "spearman_p": 0.02820649422916331,
-      "perm_p_mc": 0.15529,
+      "n": 67,
+      "pearson_r": -0.1696,
+      "pearson_p": 0.16995371766816586,
+      "spearman_r": -0.246,
+      "spearman_p": 0.044765499773988734,
+      "perm_p_mc": 0.16275,
       "boot_ci95": [
-       -0.3349,
-       -0.0478
+       -0.3325,
+       -0.0487
       ]
      }
     },
@@ -555,9 +529,9 @@
       "label": "kappa_V_lex (engine control) [nonzero]",
       "n": 426,
       "pearson_r": 0.2806,
-      "pearson_p": 3.782908080934825e-09,
-      "spearman_r": 0.2276,
-      "spearman_p": 2.0765437670312364e-06,
+      "pearson_p": 3.782909540977926e-09,
+      "spearman_r": 0.2282,
+      "spearman_p": 1.945754706460287e-06,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.211,
@@ -571,9 +545,9 @@
       "label": "cross-response [nonzero]",
       "n": 426,
       "pearson_r": 0.3783,
-      "pearson_p": 6.094314390789976e-16,
-      "spearman_r": 0.4098,
-      "spearman_p": 1.0960734078449576e-18,
+      "pearson_p": 6.094354470359213e-16,
+      "spearman_r": 0.4101,
+      "spearman_p": 1.0360657276661776e-18,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.3033,
@@ -585,7 +559,7 @@
    "partial_r_given_ref_level": {
     "A kappa_mu": 0.2583,
     "B1b kappa_vg_int": 0.2582,
-    "B3int kappa_dual": -0.1813
+    "B3int kappa_dual": -0.1849
    }
   },
   "P2_acetate_switch": {
@@ -629,9 +603,9 @@
     "n_design_corners": 3,
     "n_chamber_crossings": 4,
     "classification_rule": "design corner = kink at a trajectory anchor with uptake shadow prices continuous (jump <= 1e-9); chamber crossing = uptake shadow prices jump (the parameters are the uptake bounds, so grad Phi = (y_glc, y_o2, y_ac))",
-    "value_strain_total": 0.47415047668737453,
-    "flux_strain_total": 857.3513435361084,
-    "value_over_flux_mass_ratio": 0.0005530410376821263,
+    "value_strain_total": 0.47415047668693777,
+    "flux_strain_total": 857.3513430090793,
+    "value_over_flux_mass_ratio": 0.000553041038021581,
     "kinks": [
      {
       "grid_index": 11,
@@ -644,21 +618,20 @@
       "is_design_corner": false,
       "is_chamber_crossing": true,
       "is_at_anchor_position": false,
-      "uptake_dual_jump_max": 0.00016410843947958428,
-      "delta_phi_slope": -0.0026930982027262296,
-      "flux_L1_slope_jump": 21.040491428469693,
-      "cT_jump": -0.0026930982027262296,
+      "uptake_dual_jump_max": 0.0001641084394796051,
+      "delta_phi_slope": -0.0026930982028443573,
+      "flux_L1_slope_jump": 21.04049142494218,
+      "cT_jump": -0.0026930982028443573,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 781,
+      "n_reactions_in_dual_jump": 782,
       "dual_uptake_jump": [
-       7.063929464934393e-05,
+       7.063929464931618e-05,
        0.0,
-       -0.00016410843947958428
+       -0.0001641084394796051
       ],
-      "dual_jump_L1": 0.6328768680929182,
+      "dual_jump_L1": 0.6232520397644017,
       "dual_jump_rxn_ids": [
        "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_12ppd__R_e",
        "EX_12ppd__S_e",
        "EX_14glucan_e",
        "EX_23camp_e",
@@ -668,7 +641,8 @@
        "EX_23dappa_e",
        "EX_26dap__M_e",
        "EX_2ddglcn_e",
-       "EX_3amp_e"
+       "EX_3amp_e",
+       "EX_3cmp_e"
       ]
      },
      {
@@ -683,30 +657,30 @@
       "is_chamber_crossing": false,
       "is_at_anchor_position": true,
       "uptake_dual_jump_max": 0.0,
-      "delta_phi_slope": -0.024054713321997045,
-      "flux_L1_slope_jump": 88.43624555034988,
-      "cT_jump": -0.024054713321997045,
+      "delta_phi_slope": -0.0240547133216924,
+      "flux_L1_slope_jump": 88.43624553514111,
+      "cT_jump": -0.0240547133216924,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 95,
+      "n_reactions_in_dual_jump": 20,
       "dual_uptake_jump": [
        0.0,
        0.0,
        0.0
       ],
-      "dual_jump_L1": 0.48339376509540205,
+      "dual_jump_L1": 0.06758543216013979,
       "dual_jump_rxn_ids": [
        "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_g3pc_e",
-       "EX_g3pg_e",
-       "EX_g3pi_e",
-       "EX_g3ps_e",
-       "EX_glyc3p_e",
-       "EX_hdca_e",
-       "EX_hdcea_e",
-       "2AGPEAT140",
-       "2AGPEAT141",
-       "2AGPEAT160",
-       "2AGPEAT161"
+       "2AGPGAT181",
+       "AGPAT181",
+       "CDAPPA181",
+       "CFAS180E",
+       "CFAS180G",
+       "DASYN181",
+       "EAR181x",
+       "EAR181y",
+       "FACOAE181",
+       "LPLIPAL2A181",
+       "LPLIPAL2ATE181"
       ]
      },
      {
@@ -720,21 +694,20 @@
       "is_design_corner": false,
       "is_chamber_crossing": true,
       "is_at_anchor_position": true,
-      "uptake_dual_jump_max": 0.00014766769327188844,
-      "delta_phi_slope": -0.0013043461456243577,
-      "flux_L1_slope_jump": 110.00948193321157,
-      "cT_jump": -0.0013043461456243577,
+      "uptake_dual_jump_max": 0.00014766769327190232,
+      "delta_phi_slope": -0.0013043461453290384,
+      "flux_L1_slope_jump": 110.00948190823439,
+      "cT_jump": -0.0013043461453290384,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 767,
+      "n_reactions_in_dual_jump": 785,
       "dual_uptake_jump": [
-       0.00014766769327188844,
+       0.00014766769327190232,
        0.0,
-       -5.531185220996118e-05
+       -5.5311852209982e-05
       ],
-      "dual_jump_L1": 0.11900018399811332,
+      "dual_jump_L1": 0.30142954755313134,
       "dual_jump_rxn_ids": [
        "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_12ppd__R_e",
        "EX_12ppd__S_e",
        "EX_14glucan_e",
        "EX_23camp_e",
@@ -744,7 +717,8 @@
        "EX_23dappa_e",
        "EX_26dap__M_e",
        "EX_2ddglcn_e",
-       "EX_3amp_e"
+       "EX_3amp_e",
+       "EX_3cmp_e"
       ]
      },
      {
@@ -758,19 +732,32 @@
       "is_design_corner": true,
       "is_chamber_crossing": false,
       "is_at_anchor_position": true,
-      "uptake_dual_jump_max": 0.0,
-      "delta_phi_slope": 0.06983339945475109,
-      "flux_L1_slope_jump": 51.15534859471293,
-      "cT_jump": 0.06983339945475109,
+      "uptake_dual_jump_max": 4.163336342344337e-17,
+      "delta_phi_slope": 0.06983339945619349,
+      "flux_L1_slope_jump": 51.15534868348809,
+      "cT_jump": 0.06983339945619349,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 0,
+      "n_reactions_in_dual_jump": 31,
       "dual_uptake_jump": [
+       -4.163336342344337e-17,
        0.0,
-       0.0,
-       0.0
+       -1.3877787807814457e-17
       ],
-      "dual_jump_L1": 0.0,
-      "dual_jump_rxn_ids": []
+      "dual_jump_L1": 0.1877947030201252,
+      "dual_jump_rxn_ids": [
+       "BIOMASS_Ec_iJO1366_WT_53p95M",
+       "EX_hdcea_e",
+       "2AGPEAT161",
+       "AGPAT120",
+       "APG3PAT120",
+       "ARBTNR1",
+       "ARBTNR2",
+       "ARBTNtpp",
+       "CFAS160G",
+       "CPGNR3",
+       "DAGK161",
+       "FACOAL161t2pp"
+      ]
      },
      {
       "grid_index": 40,
@@ -783,31 +770,31 @@
       "is_design_corner": true,
       "is_chamber_crossing": false,
       "is_at_anchor_position": true,
-      "uptake_dual_jump_max": 9.71445146547012e-17,
-      "delta_phi_slope": -0.09288051614903248,
-      "flux_L1_slope_jump": 144.4957687067198,
-      "cT_jump": -0.09288051614903248,
+      "uptake_dual_jump_max": 5.551115123125783e-17,
+      "delta_phi_slope": -0.09288051614800041,
+      "flux_L1_slope_jump": 144.49576870155255,
+      "cT_jump": -0.09288051614800041,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 87,
+      "n_reactions_in_dual_jump": 21,
       "dual_uptake_jump": [
-       -9.71445146547012e-17,
+       1.3877787807814457e-17,
        0.0,
-       -3.469446951953614e-18
+       5.551115123125783e-17
       ],
-      "dual_jump_L1": 0.3928279039000703,
+      "dual_jump_L1": 0.15348684738621812,
       "dual_jump_rxn_ids": [
        "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_etha_e",
-       "EX_g3pe_e",
        "EX_hdcea_e",
        "2AGPEAT161",
-       "2AGPEAT180",
-       "2AGPEAT181",
-       "2AGPGAT161",
-       "2AGPGAT180",
-       "2AGPGAT181",
-       "APG3PAT140",
-       "APG3PAT180"
+       "AGPAT120",
+       "APG3PAT120",
+       "CFAS160G",
+       "DAGK161",
+       "FACOAL161t2pp",
+       "G3PAT120",
+       "LPLIPAL2A161",
+       "LPLIPAL2ATE161",
+       "LPLIPAL2E161"
       ]
      },
      {
@@ -821,21 +808,20 @@
       "is_design_corner": false,
       "is_chamber_crossing": true,
       "is_at_anchor_position": true,
-      "uptake_dual_jump_max": 0.004709856988052014,
-      "delta_phi_slope": -0.26187143260274093,
-      "flux_L1_slope_jump": 267.9155206348552,
-      "cT_jump": -0.26187143260274093,
+      "uptake_dual_jump_max": 0.004709856988052097,
+      "delta_phi_slope": -0.26187143260275025,
+      "flux_L1_slope_jump": 267.9155206375036,
+      "cT_jump": -0.26187143260275025,
       "coupling_err": 0.0,
-      "n_reactions_in_dual_jump": 759,
+      "n_reactions_in_dual_jump": 745,
       "dual_uptake_jump": [
-       0.004709856988052014,
+       0.004709856988052097,
        0.0,
-       -0.00041066650759187875
+       -0.00041066650759180937
       ],
-      "dual_jump_L1": 1.8159941410211857,
+      "dual_jump_L1": 1.4465288398472127,
       "dual_jump_rxn_ids": [
        "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_12ppd__R_e",
        "EX_12ppd__S_e",
        "EX_14glucan_e",
        "EX_23camp_e",
@@ -845,7 +831,8 @@
        "EX_23dappa_e",
        "EX_26dap__M_e",
        "EX_2ddglcn_e",
-       "EX_3amp_e"
+       "EX_3amp_e",
+       "EX_3cmp_e"
       ]
      },
      {
@@ -860,20 +847,19 @@
       "is_chamber_crossing": true,
       "is_at_anchor_position": false,
       "uptake_dual_jump_max": 0.003782396007121866,
-      "delta_phi_slope": -0.021512970810502408,
-      "flux_L1_slope_jump": 31.227913171867122,
-      "cT_jump": -0.021512970810500853,
+      "delta_phi_slope": -0.02151297081012782,
+      "flux_L1_slope_jump": 31.22791317055272,
+      "cT_jump": -0.021512970810126264,
       "coupling_err": 1.5543122344752192e-15,
-      "n_reactions_in_dual_jump": 774,
+      "n_reactions_in_dual_jump": 779,
       "dual_uptake_jump": [
        0.003782396007121866,
        0.0,
-       -9.472947717747981e-05
+       -9.472947717754227e-05
       ],
-      "dual_jump_L1": 1.6301146248229574,
+      "dual_jump_L1": 5.290385954479383,
       "dual_jump_rxn_ids": [
        "BIOMASS_Ec_iJO1366_WT_53p95M",
-       "EX_12ppd__R_e",
        "EX_12ppd__S_e",
        "EX_14glucan_e",
        "EX_23camp_e",
@@ -883,7 +869,8 @@
        "EX_23dappa_e",
        "EX_26dap__M_e",
        "EX_2ddglcn_e",
-       "EX_3amp_e"
+       "EX_3amp_e",
+       "EX_3cmp_e"
       ]
      }
     ]
@@ -895,9 +882,9 @@
       "label": "A kappa_mu (flux, all events) [nonzero]",
       "n": 426,
       "pearson_r": 0.2234,
-      "pearson_p": 3.220250567521773e-06,
-      "spearman_r": 0.2561,
-      "spearman_p": 8.366508380422115e-08,
+      "pearson_p": 3.2202505564213986e-06,
+      "spearman_r": 0.256,
+      "spearman_p": 8.387557398782829e-08,
       "perm_p_mc": 2e-05,
       "boot_ci95": [
        0.1319,
@@ -911,9 +898,9 @@
       "label": "B1 kappa_vg (value-gated, all kinks) [nonzero]",
       "n": 426,
       "pearson_r": 0.2234,
-      "pearson_p": 3.220250567521773e-06,
-      "spearman_r": 0.2561,
-      "spearman_p": 8.366508380422115e-08,
+      "pearson_p": 3.2202505564213986e-06,
+      "spearman_r": 0.256,
+      "spearman_p": 8.387557398782829e-08,
       "perm_p_mc": 2e-05,
       "boot_ci95": [
        0.1319,
@@ -927,9 +914,9 @@
       "label": "B1b kappa_vg (interior kinks only) [nonzero]",
       "n": 426,
       "pearson_r": 0.2252,
-      "pearson_p": 2.6794895903769916e-06,
-      "spearman_r": 0.2603,
-      "spearman_p": 4.999719340681181e-08,
+      "pearson_p": 2.679489581154522e-06,
+      "spearman_r": 0.2604,
+      "spearman_p": 4.92108480058072e-08,
       "perm_p_mc": 2e-05,
       "boot_ci95": [
        0.1336,
@@ -947,34 +934,34 @@
      }
     },
     "B3int kappa_dual (interior kinks)": {
-     "n_nonzero": 71,
+     "n_nonzero": 69,
      "nonzero": {
       "label": "B3int kappa_dual (interior kinks) [nonzero]",
-      "n": 71,
-      "pearson_r": 0.0321,
-      "pearson_p": 0.7904739077338613,
-      "spearman_r": -0.0419,
-      "spearman_p": 0.7285427757153171,
-      "perm_p_mc": 0.7928,
+      "n": 69,
+      "pearson_r": -0.0084,
+      "pearson_p": 0.9453899949153328,
+      "spearman_r": -0.0993,
+      "spearman_p": 0.41672920778945255,
+      "perm_p_mc": 0.94428,
       "boot_ci95": [
-       -0.1663,
-       0.2083
+       -0.2079,
+       0.17
       ]
      }
     },
     "B3all kappa_dual (all kinks, V6-comparable)": {
-     "n_nonzero": 71,
+     "n_nonzero": 69,
      "nonzero": {
       "label": "B3all kappa_dual (all kinks, V6-comparable) [nonzero]",
-      "n": 71,
-      "pearson_r": -0.0095,
-      "pearson_p": 0.9376305042602782,
-      "spearman_r": -0.0809,
-      "spearman_p": 0.502195192047542,
-      "perm_p_mc": 0.93938,
+      "n": 69,
+      "pearson_r": -0.0286,
+      "pearson_p": 0.8153098090537733,
+      "spearman_r": -0.1137,
+      "spearman_p": 0.3522467175409669,
+      "perm_p_mc": 0.8161,
       "boot_ci95": [
-       -0.2053,
-       0.1636
+       -0.2229,
+       0.1506
       ]
      }
     },
@@ -984,9 +971,9 @@
       "label": "kappa_V_lex (engine control) [nonzero]",
       "n": 426,
       "pearson_r": 0.2387,
-      "pearson_p": 6.18953401134357e-07,
-      "spearman_r": 0.2834,
-      "spearman_p": 2.5987661317310368e-09,
+      "pearson_p": 6.189534011557449e-07,
+      "spearman_r": 0.2839,
+      "spearman_p": 2.447790229755376e-09,
       "perm_p_mc": 2e-05,
       "boot_ci95": [
        0.1466,
@@ -1000,9 +987,9 @@
       "label": "cross-response [nonzero]",
       "n": 426,
       "pearson_r": 0.391,
-      "pearson_p": 5.155676219046933e-17,
-      "spearman_r": 0.4334,
-      "spearman_p": 6.2531656766860745e-21,
+      "pearson_p": 5.1556761668007136e-17,
+      "spearman_r": 0.4335,
+      "spearman_p": 6.055502076372257e-21,
       "perm_p_mc": 1e-05,
       "boot_ci95": [
        0.3189,
@@ -1014,7 +1001,7 @@
    "partial_r_given_ref_level": {
     "A kappa_mu": 0.1598,
     "B1b kappa_vg_int": 0.1604,
-    "B3int kappa_dual": 0.0075
+    "B3int kappa_dual": -0.0256
    }
   }
  }

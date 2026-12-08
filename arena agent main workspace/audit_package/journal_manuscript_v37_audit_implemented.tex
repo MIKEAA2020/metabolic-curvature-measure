@@ -608,9 +608,10 @@ proves the formula under the stated resolution condition. \qed
 
 \begin{remark}[Interpretation and resolution]
 For a piecewise-affine flux map on a piecewise-linear path, second
-differences can occur at active-set crossings or path corners. Total
-mass is stable between the 4-fold and 8-fold refinements (288.7689230
-to the reported precision). This establishes refinement stability only
+differences can occur at active-set crossings or path corners. The
+sum of $\Delta t$-normalized absolute flux second differences is
+stable between the 4-fold and 8-fold refinements (288.7689230 to the
+reported precision). This establishes refinement stability only
 for this path and implementation; it does not establish
 parameterization-invariance or boundary-only support. We therefore
 call the empirical quantity a pathwise flux-response score.
@@ -729,12 +730,12 @@ The phenotype phase planes of Edwards--Ibarra--Palsson
 \citep{edwards2001, ibarra2002} describe chambers of the optimal-value
 function; their sector corners correspond to atoms of the
 Monge--Amp\`ere layer. In a controlled follower-variable LP, the value
-layer is invariant under the tested tie-breaks while selected-flux
-second-difference mass changes from $10^{-2}$ to $10^{-13}$, a factor
-of $10^{11}$, under the two tested tie-breaks
-(\S\ref{sec:v1}). This illustrates selection sensitivity of ambient
-flux curvature, but does not identify the sampled pathwise gene score with
-that measure. The conditional identity in Theorem~\ref{thm:coupling}
+layer is invariant under the tested tie-breaks while the selected-flux
+sampled finite-difference total changes from $10^{-2}$ to $10^{-13}$,
+a factor of $10^{11}$, under the two tested tie-breaks
+(\S\ref{sec:v1}). This illustrates sensitivity of this sampled
+flux-response diagnostic to selection; it does not identify the
+pathwise gene score with the ambient Hessian measure. The conditional identity in Theorem~\ref{thm:coupling}
 concerns ambient distributional Hessians under Assumption~\ref{ass:lex}.
 \end{remark}
 
@@ -1043,108 +1044,134 @@ additional thirteenth iML1515 run. All use the three-stage
 lexicographic parsimonious FBA (pFBA) engine, with deterministic
 optima and fixed seeded tie-break weights resolving the vertex
 degeneracy of plain pFBA. Eleven iML1515 runs crossed detected
-active-set boundaries; in these, $93.4$--$100.0\%$ of total
-second-order response mass fell on detected event points, with ten
+active-set boundaries; in these, $93.4$--$100.0\%$ of the summed sampled
+second-difference magnitude fell on detected event points, with ten
 runs at $1.000000$ (event-versus-nonevent rank AUC
 $0.83$--$1.00$, defined as $U/(n_{\rm event}n_{\rm nonevent})$;
 Mann--Whitney $p \le 2 \times 10^{-3}$, with seven of eleven at
-$p \le 10^{-4}$). The iJO1366 glucose replication is reported
+$p \le 10^{-4}$). Here each grid-point $D_2$ is the unscaled
+$\ell_1$ norm of the flux-vector second difference; the reported event
+fractions are ratios of sums of these sampled values, not masses of
+the distributional Hessian or a continuum measure. The iJO1366 glucose
+replication is reported
 separately: it had two detected events but only $0.00995$ of its
-measured $D_2$ mass on event points. The aceA control had no detected
-boundary crossings; its total $D_2$ was $5.19\times10^{-11}$, at
+summed sampled $D_2$ at event points. The aceA control had no detected
+boundary crossings; its total sampled $D_2$ was $5.19\times10^{-11}$, at
 the numerical-noise scale. Between detected events, the paths are
 piecewise affine to solver precision (event-free segment residuals
 $\le 1.2 \times 10^{-10}$, with $8 \times 10^{-14}$ on the iML1515
 glucose sweep). For the eno titration, the point-level artifact
 (\texttt{download/m1\_m3/m1\_points\_kd\_eno.csv}) reports an
-event-point mass fraction of $0.934488$ (so $0.065512$ is off-event).
+event-point share of $0.934488$ (so $0.065512$ is off-event).
 The 19 consecutive off-event rows (points 92--110 in the saved table)
-sum to $1.336375$ in $D_2$, accounting for essentially all of the
-off-event total $1.336379$. This is the sub-threshold segment that
-accounts for the remaining off-event curvature mass.
+sum to $1.336375$ in sampled $D_2$, accounting for essentially all of
+the off-event total $1.336375$. This finite off-event block is not at
+the $10^{-11}$ numerical-noise floor, even though the event-point
+share is high.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{m1_m3/fig_m1_summary.png}
-\caption{Active-set curvature verification (iML1515). Second-order
-response $D_2$ (log scale) along the glucose and oxygen sweeps with the
-operational active-set event markers: the $D_2$ mass concentrates on
-the event points; off-event $D_2$ sits at the $10^{-11}$ noise floor.
-The engine is the three-stage lexicographic pFBA solver of
-\S\ref{sec:methods}; all sweeps are cold-started and deterministic.}
+\caption{M1 finite-difference diagnostics across the 12 runs with
+detected events (11 iML1515 sweeps and the iJO1366 replication; the
+no-event aceA control is excluded). (a) Log-scale distributions of the
+grid-point $D_2$ norm at event (red) and off-event (gray) stencils; the
+first panel's ticks give event counts, and its run order matches the
+labeled runs in (b)--(c). (b) Fraction of the summed sampled $D_2$ at
+event stencils. (c) Rank AUC for distinguishing event from off-event
+stencils using $D_2$. The $D_2$ values are sampled $\ell_1$ norms of
+flux second differences, not masses of the distributional Hessian.
+Off-event values are generally small but not uniformly at numerical
+noise: the eno run has 19 consecutive off-event stencils with summed
+$D_2=1.336375$ (6.55\% of that run's total). The engine is the
+three-stage lexicographic pFBA solver of \S\ref{sec:methods}; all
+sweeps are cold-started and deterministic.}
 \label{fig:m1}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{alexandrov_bridge/coupling_figures.png}
-\caption{Machine verification of the value--flux crease coupling (Theorem~\ref{thm:coupling}). The controlled follower-variable LPs:
-the value function $\Phi$ stays affine and identical under two
-lexicographic tie-breaks while the follower's second-difference mass
-flips; the coupling identity $\Delta\Phi' = c^\top \Delta v'$ holds to
-$0.0$ on the toys, $1.1 \times 10^{-13}$ on $150$ random dense-objective
-LPs, and $2.0 \times 10^{-13}$ on the $60/60$ degenerate follower
-family; on the iML1515 cut the identity error is $0.0$ at all $12$
-events and all $4$ clusters.}
+\caption{Value--flux coupling and related atom-law diagnostics. (a)
+The iML1515 M4c cut: 12 detected flux-slope-jump events, of which 11
+are approximately $c$-orthogonal and invisible to the value layer; one
+resolved value atom remains. The dashed line marks the $10^{-6}$
+visibility threshold used in the panel. (b) For 400 convex
+three-fan examples, the product-of-jump-norms approximation divided
+by the exact two-dimensional Monge--Amp\`ere atom follows
+$2/\sin(\alpha)$ and is at least 2; the determinant/fan-area identity
+is the correct atom formula. (c) For the plotted continuous piecewise-
+affine example, the largest violating scale $h$ for the proposed
+semiconvexity correction follows $1/(2\lambda)$ until numerical
+resolution is reached, illustrating that a nonconvex piecewise-affine
+function has no finite semiconvexity constant. The controlled
+follower-variable examples, mixed-difference checks, and random-LP
+coupling residuals are separate numerical tests reported in the text;
+they are not the panels shown here.}
 \label{fig:coupling}
 \end{figure}
 
 \subsection{The chemical coordinates of the walls}\label{sec:walls}
 
-Where, chemically, does the curvature mass sit? The eleven
-boundary-crossing sweeps of \S\ref{sec:m1} answer directly: each
-sweep's per-reaction curvature masses, normalized by that sweep's
-own total, aggregate to a per-reaction distribution over the
-network, and the distribution is strikingly concentrated. Fifty
-reactions --- $1.8\%$ of the network --- carry $85.9\%$ of all
-curvature mass, and twenty-three of the twenty-five heaviest
-reactions participate in every one of the eleven sweeps. The
-heaviest are the enzymes of central carbon metabolism:
-glucose-6-phosphate isomerase ($3.7\%$ of all mass), ATP synthase
-($3.5\%$), phosphofructokinase and fructose-bisphosphate aldolase
-($3.3\%$ each), and the pentose-phosphate entry block
-(glucose-6-phosphate dehydrogenase,
-6-phosphogluconolactonase, phosphogluconate dehydrogenase; $3.2\%$
-each).
+Where, chemically, are the sampled per-reaction second-difference
+totals concentrated? The eleven boundary-crossing sweeps of
+\S\ref{sec:m1} answer directly: per-reaction sampled totals are
+normalized within each sweep before aggregation across the network.
+These are grid-based path-response contributions, not masses of the
+ambient distributional Hessian. The pooled normalized contribution is
+concentrated: fifty reactions --- $1.8\%$ of the network --- carry
+$85.9\%$ of the total, and twenty-three of the twenty-five heaviest
+reactions participate in every one of the eleven sweeps. The heaviest
+are enzymes of central carbon metabolism: glucose-6-phosphate
+isomerase ($3.7\%$ of the pooled total), ATP synthase ($3.5\%$),
+phosphofructokinase and fructose-bisphosphate aldolase ($3.3\%$ each),
+and the pentose-phosphate entry block (glucose-6-phosphate
+dehydrogenase, 6-phosphogluconolactonase, phosphogluconate
+dehydrogenase; $3.2\%$ each).
 
-Rolling the per-reaction mass up to the metabolites those
-reactions share gives the wall coordinates of
-Table~\ref{tab:walls}: the forks of central carbon. The
-hexose-phosphate pool, the triose-phosphate pool, the PEP/pyruvate
-energy fork, the anaplerotic tricarboxylic-acid-cycle (TCA) forks, and coenzyme A are the
-heaviest coordinates; together the top twenty branch metabolites
-carry $59.7\%$ of the total mass. Including the energy and redox
-currency layer (ATP, NAD(P)(H), ubiquinone, protons) brings
-branch- and currency-adjacent reactions to $98.6\%$ of the mass.
-Most of the measured mass is associated with reactions at the chemical
-coupling layer, where a metabolite connects to multiple reactions.
+Rolling the sampled per-reaction contributions up to their connected
+metabolites gives the wall coordinates in Table~\ref{tab:walls}: the
+forks of central carbon. The hexose-phosphate pool, triose-phosphate
+pool, phosphoenolpyruvate (PEP)/pyruvate energy fork, anaplerotic
+tricarboxylic-acid-cycle (TCA) forks, and coenzyme A are the heaviest
+coordinates; together the top twenty branch metabolites carry
+$59.7\%$ of the pooled normalized sampled total. Including the energy
+and redox currency layer (ATP, NAD(P)(H), ubiquinone, protons) brings
+branch- and currency-adjacent reactions to $98.6\%$ of that total.
+Most of the measured sampled contribution is associated with reactions
+at the chemical coupling layer, where a metabolite connects to multiple
+reactions.
 
-Two qualifications are relevant. First, the reaction-level
-enrichment is a concentration effect, not a distributional shift:
-$46.3\%$ of reactions are branch-adjacent and carry $60.9\%$ of
-the mass (permutation $p = 0.017$; under a tighter branch-degree
-threshold, $28.1\%$ of reactions carry $50.6\%$, $p = 0.002$),
-while the rank AUC is $\sim 0.5$ --- branch degree alone does not
-predict a reaction's mass. The supported conclusion is narrower:
-curvature mass is concentrated in branch-associated chemistry, with a
-small number of forks carrying a large share. Second, of the
-fifty heaviest reactions, $56\%$ are branch-adjacent against the
-$46.3\%$ baseline: the concentration is on central branch-point
-chemistry, not on branching as such.
+Two qualifications are relevant. First, the reaction-level enrichment
+is a concentration effect, not a distributional shift: $46.3\%$ of
+reactions are branch-adjacent and carry $60.9\%$ of the normalized
+sampled contribution (permutation $p=0.017$; under a tighter
+branch-degree threshold, $28.1\%$ of reactions carry $50.6\%$,
+$p=0.002$), while the rank AUC is $\sim0.5$ --- branch degree alone
+does not predict a reaction's sampled contribution. The supported
+conclusion is narrower: sampled path-response contribution is
+concentrated in branch-associated chemistry, with a small number of
+forks carrying a large share. Second, of the fifty heaviest reactions,
+$56\%$ are branch-adjacent against the $46.3\%$ baseline: the
+concentration is on central branch-point chemistry, not on branching
+as such.
 
 \begin{table}[t]
 \centering
 \caption{Wall coordinates: the ten branch metabolites carrying the
-most curvature mass over the eleven boundary-crossing M1 sweeps
-(each sweep normalized by its own total mass; each reaction's mass
-split over the branch metabolites it connects). The full top-twenty
-list carries $59.7\%$ of all curvature mass. Degree is the number
-of reactions the metabolite participates in.}
+largest shares of the normalized sampled per-reaction
+second-difference totals across the eleven boundary-crossing M1 sweeps.
+Each sweep is normalized by its own total, and each reaction's sampled
+contribution is divided among the branch metabolites it connects. The
+full top-twenty list carries $59.7\%$ of the pooled normalized sampled
+total. These are path/grid statistics, not ambient Hessian-measure
+masses. Degree is the number of reactions in which the metabolite
+participates.}
 \label{tab:walls}
 \small
 \begin{tabular}{llrl}
 \toprule
-metabolite & role & degree & mass share \\
+metabolite & role & degree & sampled-D2 share \\
 \midrule
 fructose-6-phosphate & carbon branch point & 18 & $8.1\%$ \\
 glyceraldehyde-3-phosphate & carbon branch point & 15 & $6.9\%$ \\
@@ -1172,30 +1199,29 @@ A natural expectation is that the walls sit at the network's
 boundary with its environment --- at the exchange and transport
 reactions, where nutrients enter and leave. The sweeps say
 otherwise. Exchange reactions are $12.4\%$ of the network but
-carry $3.9\%$ of the curvature mass, and $92.6\%$ of them stay
-flat across every sweep; transport reactions are $32.7\%$ and
-carry $20.7\%$ ($90.4\%$ flat); internal reactions are $54.9\%$ of
-the network and carry $75.4\%$ of the mass ($74.3\%$ flat;
-permutation $p = 0.0012$). The interface with the environment is
-flat; the walls sit on internal chemistry. The split is stable
-across sweep families --- nutrient sweeps place $74.1\%$ of the
-mass on internal reactions, enzyme-knockdown sweeps $75.7\%$ --- so
-it is not an artifact of perturbing uptake bounds rather than
-internal capacities.
+carry $3.9\%$ of the normalized sampled D2 contribution, and
+$92.6\%$ of them stay flat across every sweep; transport reactions
+are $32.7\%$ and carry $20.7\%$ ($90.4\%$ flat); internal reactions
+are $54.9\%$ of the network and carry $75.4\%$ of the contribution
+($74.3\%$ flat; permutation $p=0.0012$). The interface with the
+environment is comparatively flat; the largest sampled contributions
+are on internal chemistry. The split is stable across sweep families
+--- nutrient sweeps place $74.1\%$ of the normalized contribution on
+internal reactions, enzyme-knockdown sweeps $75.7\%$ --- so it is not
+an artifact of perturbing uptake bounds rather than internal capacities.
 
-The subsystem rollup names the walls: glycolysis and
-gluconeogenesis ($23.4\%$ of all curvature mass), the pentose
+The subsystem rollup names the walls: glycolysis and gluconeogenesis
+($23.4\%$ of the pooled normalized sampled total), the pentose
 phosphate pathway ($19.7\%$), the citric acid cycle ($13.9\%$),
 oxidative phosphorylation ($11.6\%$), and anaplerosis ($4.7\%$)
---- $73.3\%$ of the mass in five central subsystems, with
-branch-point chemistry carrying $74.4\%$ of the internal mass.
-The iJO1366 glucose sweep completes the picture from the other
-side: its total second-difference mass is $6.5 \times 10^{-9}$
-across all $2{,}583$ reactions --- an entire trajectory traversing
-a single chamber, every kink an anchor corner of the trajectory
-design --- while its active-reaction support moves between $421$
-and $440$ reactions, bracketing the endpoint census of $438$
-(\S\ref{sec:e22}).
+--- $73.3\%$ of that sampled total in five central subsystems, with
+branch-point chemistry carrying $74.4\%$ of the internal contribution.
+The iJO1366 glucose sweep completes the picture from the other side:
+its total sampled second-difference magnitude is $6.5\times10^{-9}$
+across all $2{,}583$ reactions --- an entire trajectory traversing a
+single chamber, every kink an anchor corner of the trajectory design
+--- while its active-reaction support moves between $421$ and $440$
+reactions, bracketing the endpoint census of $438$ (\S\ref{sec:e22}).
 
 The architectural reading inverts the interface picture. The walls
 of the flux geometry sit at the conserved, internal, branch-point
@@ -1210,15 +1236,16 @@ This motivates the following cross-species conjecture, consistent
 with the present single-species results but not proved by them.
 \begin{conjecture}[Conserved branch localization, divergent regulatory pricing]
 Across independently curated reconstructions of related bacteria,
-curvature mass under matched perturbation families will remain
-concentrated near homologous central-carbon branch metabolites, while
+normalized sampled second-difference contributions under matched
+perturbation families will remain concentrated near homologous
+central-carbon branch metabolites, while
 regulator membership and expression response of wall-adjacent genes
 will vary with species-specific regulatory architecture.
 \end{conjecture}
 This is testable with matched model reconstructions and
 condition-specific regulatory data; it predicts conservation of
-chemical localization, not equality of reaction-level mass or of
-transcriptional response.
+chemical localization, not equality of per-reaction sampled shares or
+of transcriptional response.
 \subsection{Double-knockout epistasis and path dependence}
 Epistasis --- the interaction between two knockouts beyond the sum of
 their individual effects --- provides a combinatorial test of the
@@ -1290,8 +1317,9 @@ independent testing.
 Active-set footprint overlap did not show the same association with
 order asymmetry ($\rho = 0.07$, $p = 0.38$), although footprint overlap
 was associated with epistasis magnitude ($\rho_S = 0.865$). In these
-analyses, overlap and curvature mass relate to different outcomes; this
-is an exploratory distinction specific to the simulated panels.
+analyses, footprint overlap and the single-knockout score magnitude
+relate to different outcomes; this is an exploratory distinction
+specific to the simulated panels.
 \subsection{Crossover between discrete and smoothed regimes}
 \label{sec:m4}
 The discrete and smooth regimes of Appendix~\ref{sec:theoremB} can be
@@ -1314,12 +1342,12 @@ compare layers. $\Phi = c_{\mathrm{bio}}^\top v^*$ is single-valued
 with no tie-breaking; it is piecewise affine at $4.2 \times 10^{-13}$
 on the flux-event partition, carries one real atom
 $\Delta\Phi' = -0.006439$ at $t = 0.0358286$, and decouples from the
-flux-jump hierarchy (value/flux mass ratio $1.7 \times 10^{-6}$).
+flux-jump hierarchy: the absolute value-slope jump ($0.0064387$) divided by the sum of the 12 eventwise $\ell_2$ flux-slope-jump norms ($3810.4$) is $1.69\times10^{-6}$.
 Finite-difference shadow prices match Danskin envelope marginals to
 $6$--$7$ digits. A controlled follower-variable LP reproduces the
 same structure: the value function stays affine and identical under
-two lexicographic tie-breaks while the follower's second-difference
-mass flips $0.0100 \leftrightarrow 10^{-13}$ --- the value layer is
+two lexicographic tie-breaks while the follower's sampled
+finite-difference total changes from $0.0100$ to $10^{-13}$ --- the value layer is
 canonical (Proposition~\ref{prop:alex}), the flux-strain layer is not
 (Remark~\ref{cor:valueflux}). The coupling identity of
 Theorem~\ref{thm:coupling} is machine-verified on this same cut:
@@ -1402,12 +1430,37 @@ for the M3D log-phase reference level, the partial correlation was
 $r=+0.269$ (nominal $p=1.8\times10^{-8}$). The top-versus-bottom
 score-decile mean responses were 1.92 and 0.89 (one-sided Mann--Whitney
 $p=1.3\times10^{-7}$). Operon-block resampling gives a 95\% interval
-$[0.281,0.503]$ for the primary gene-weighted correlation; giving each
-operon equal weight yields $r=+0.344$ with interval $[0.250,0.435]$.
-These sensitivities support a positive within-panel association at the
-operon level, but do not account for dependence across regulons or
-pathways. Baseline-expression adjustment does not control for growth
-response or all network covariates.
+$[0.281,0.503]$ for the primary gene-weighted correlation under the
+assumption that operons are independent resampling blocks; giving each
+operon equal weight yields $r=+0.344$ with a corresponding interval
+$[0.250,0.435]$. These are operon-only sensitivity summaries, not
+joint dependence-adjusted confidence intervals. An overlap audit of
+the 424-gene panel found 237 PRECISE regulator groups (359 genes with
+at least one target annotation) and 92 iModulons (166 genes with at
+least one membership); the combined membership graph has 64 connected
+components, with one component containing 361 genes (85.1\%).
+Descriptive leave-one-group-out correlations range from $+0.169$ to
+$+0.414$ across the 31 regulator groups with at least eight panel
+genes, and from $+0.370$ to $+0.403$ across the eight iModulons meeting
+that descriptive size threshold. The minimum regulator leave-out is
+$r=+0.169$ after removing the $rpoD$ target set. A new active-branch
+audit rejoined the locked score and outcome tables, reproducing
+$r=+0.395351$ on the 424 positive-score genes; rebuilding the four-timepoint
+E24 maximum from the stored contrast columns agreed with the outcome
+endpoint to a maximum absolute difference of $3.6\times10^{-15}$ across
+433 matched genes. This is an implementation-consistency check within
+the same M3D compendium, not independent validation. The checksummed
+inputs and gene-level response/leave-out tables are mapped in
+Table~\ref{tab:artifact-map}. These overlapping leave-outs are
+influence diagnostics, not independent-cluster inference; an
+overlap-component bootstrap would be dominated by the single 361-gene
+component and would not provide informative between-component
+uncertainty, and pathway memberships are not jointly modeled.
+Accordingly, the gene-level association is reported as a within-panel
+descriptive result; neither the nominal gene-row $p$-value nor the
+operon-only interval establishes population-level precision.
+Baseline-expression adjustment does not control for growth response or
+all network covariates.
 
 \paragraph{What the score adds beyond flux burden.} The predictor
 rank agrees closely with the engine-matched lexicographic squared-displacement comparator
@@ -1454,16 +1507,20 @@ ranking. We therefore retain the primary score--response association
 while treating incremental signal beyond flux burden, and any
 active-set-specific interpretation, as unresolved.
 
-\paragraph{Other conditions and platforms.} On the same M3D
-platform, the locked-score carbon-switch magnitude associations are
-positive (glycerol $+0.195$, acetate $+0.166$, proline $+0.175$,
-switch-MAX $+0.206$; $n=424$). The PRECISE RNA-seq carbon-switch MAX
-remains near zero ($r=-0.044$),
-while the separate GSE64021 RNA-seq carbon-starvation MAX is positive
-($r=+0.231$, $n=239$) and its heat-shock MAX is $+0.362$. This
-combination weakens a simple microarray-only account but leaves
-substantial cohort/condition heterogeneity; neither same-platform
-contrasts nor max-selected cross-study responses constitute independent
+\paragraph{Other conditions and platforms.} Here ``platform'' means
+the assay/data-generation technology, not an independent cohort. Within
+the M3D microarray compendium, the locked-score carbon-switch magnitude
+associations are positive (glycerol $+0.195$, acetate $+0.166$,
+proline $+0.175$, switch-MAX $+0.206$; $n=424$). The PRECISE RNA-seq
+carbon-switch MAX remains near zero ($r=-0.044$), while the separate
+GSE64021 RNA-seq carbon-starvation MAX is positive ($r=+0.231$,
+$n=239$) and its heat-shock MAX is $+0.362$. This combination weakens
+a simple microarray-only account but leaves substantial
+cohort/condition heterogeneity. The cross-study results are
+retrospective, max-selected response summaries; no matched independent
+cohort with a measured uptake trajectory aligned to the modeled path
+and the same response definition is analyzed. Neither same-compendium
+contrasts nor these cross-study summaries constitute independent
 replicate-level validation or establish general predictive performance.
 
 \subsection{Construct checks and robustness}
@@ -1475,14 +1532,15 @@ regulatory annotations, and value-layer diagnostics under the
 reference protocol; these analyses do not decompose the primary
 correlation into causal components.
 
-\emph{Flux changes in central carbon metabolism.} The curvature mass of the sweeps
-concentrates on the forks of central carbon
-(\S\ref{sec:walls}), and the reactions carrying the largest mass
-are the enzymes of those forks: glucose-6-phosphate isomerase,
-phosphofructokinase, fructose-bisphosphate aldolase, and the
-pentose-phosphate entry block. The highest-mass reactions map to the hexose-phosphate and
-triose-phosphate pools, the PEP/pyruvate fork, and anaplerotic
-TCA branches in the model. These are model-based
+\emph{Flux changes in central carbon metabolism.} The normalized
+sampled per-reaction second-difference contributions concentrate on
+the central-carbon forks (\S\ref{sec:walls}). The largest sampled
+contributions are associated with the enzymes of those forks:
+glucose-6-phosphate isomerase, phosphofructokinase,
+fructose-bisphosphate aldolase, and the pentose-phosphate entry block.
+The highest-contribution reactions map to the hexose-phosphate and
+triose-phosphate pools, the phosphoenolpyruvate/pyruvate fork, and
+anaplerotic TCA branches in the model. These are model-based
 flux-response locations, not direct measurements of intracellular
 rerouting.
 
@@ -1564,9 +1622,10 @@ transcript response. The certified value-slope kinks are now reconstructed at
 the same path corners as $c^\top K\Delta\tau$, but the shadow-price
 proxy and gene-level peak statistic still do not share a validated
 gene-level event estimand. The present comparison therefore does not
-establish that the transcript association is carried by
-growth-invisible ambient wall mass; that would require a matched
-value/flux/event analysis beyond the certified affine domain.
+establish that the transcript association is carried by ambient
+flux-map curvature in directions annihilated by the biomass objective;
+that would require a matched value/flux/event analysis beyond the
+certified affine domain.
 
 The enrichment and metabolite-coordinate analyses suggest candidate
 links between regulation and central-carbon branches, but they are
@@ -1581,9 +1640,10 @@ result of the present data.
 correlational design and expression-level confounding of the parent
 association (\S\ref{sec:v5}). The activation/repression split partly
 controls for effect direction, but expression-matched per-gene controls
-remain future work. The PRECISE RNA-seq arms show only weak replication
-(\S\ref{sec:v5}), so enrichment magnitude is platform-dependent even
-where the sign is consistent.
+remain future work. The PRECISE RNA-seq arm is weak (\S\ref{sec:v5}), but because the
+M3D and PRECISE cohorts and conditions differ, the contrast cannot
+isolate an assay-platform effect; at most, it shows heterogeneity
+across these compendium/condition combinations.
 \subsubsection{Value-layer diagnostics alongside the pathwise score}
 \label{sec:v6}
 Under the reference-path protocol of \S\ref{sec:v5}, the locked
@@ -1595,7 +1655,7 @@ has no GPR). The custom shadow-price-jump proxy is supported on 51
 genes; its nonzero-support Pearson association is $r=-0.219$
 ($p=0.123$), full-panel Spearman is $-0.096$, and baseline-adjusted
 partial $r=-0.247$ ($p=0.081$). It is a distinct, limited-support
-diagnostic, not a validated MA mass or biological predictor.
+diagnostic, not a validated Monge--Amp\`ere-measure estimator or biological predictor.
 
 We independently reran the locked lexicographic pFBA solver with the
 same seed, model, and physiology. The per-gene $\kmu$ and
@@ -1607,17 +1667,19 @@ feasibility tolerances ($10^{-9}$ rather than $10^{-7}$) changes the
 maximum per-gene $\kmu$ by only $5.8\times10^{-11}$ and the selected
 reaction-flux path by at most $2.4\times10^{-12}$; the positive-score
 Pearson correlation across tolerance settings is numerically one.
-The 4-fold and 8-fold paths have total reaction-level absolute
-second-difference mass $288.768923$ at both resolutions. At each
-resolution, all four centers above $10^{-7}$ are anchor corners; the
-interior residual mass is $8.3\times10^{-9}$ (4-fold) and
-$3.0\times10^{-8}$ (8-fold), below $1.1\times10^{-10}$ of total.
+The 4-fold and 8-fold paths have the same reaction-level total of
+$\Delta t$-normalized absolute second differences, $288.768923$, to
+the reported precision. At each resolution, all four centers above
+$10^{-7}$ are anchor corners; the summed interior residual is
+$8.3\times10^{-9}$ (4-fold) and $3.0\times10^{-8}$ (8-fold), below
+$1.1\times10^{-10}$ of the corresponding total.
 Within each straight anchor interval the sampled fluxes are affine to
 at most $4.9\times10^{-12}$ residual, and anchor-only recomputation
 reproduces all 433 peak-score values to machine precision. The
 independent rerun also finds four value-objective kinks, all at design
-corners, no interior value kink, and a value/flux strain-mass ratio
-$1.45\times10^{-3}$. The common Jacobian from the 16-triangle certificate
+corners, no interior value kink, and a ratio of summed absolute
+value-slope jumps to the $\Delta t$-normalized summed flux
+second-difference magnitude of $1.45\times10^{-3}$. The common Jacobian from the 16-triangle certificate
 predicts the biomass-value slope on each of the seven path segments as
 $c^\top K\tau$; these slopes match the observed anchor-to-anchor slopes
 to $3.3\times10^{-14}$. It predicts the six corner slope jumps as
@@ -1725,10 +1787,10 @@ other exchange bounds or environments.
 
 The triangle-vertex Jacobians have glucose-column $L^1$ norm
 $68.75450547$, oxygen-column norm at most $1.11\times10^{-10}$, and
-$\|K_+-K_-\|_1\le3.30\times10^{-10}$. The symmetric split assigns
-reaction-level mass $288.768923$ to path-tangent changes and
-$8.0\times10^{-9}$ to map changes, with maximum event reconstruction
-error $4.5\times10^{-10}$. Under the actual peak/gene aggregation,
+$\|K_+-K_-\|_1\le3.30\times10^{-10}$. The symmetric split assigns a reaction-level summed
+$\Delta t$-normalized second-difference magnitude of $288.768923$ to
+path-tangent changes and $8.0\times10^{-9}$ to map changes, with
+maximum event reconstruction error $4.5\times10^{-10}$. Under the actual peak/gene aggregation,
 path-only scores match all 433 locked gene scores within
 $4.6\times10^{-10}$; map-only peaks are below $4.6\times10^{-10}$
 for every gene. Thus, along the reference path in $\mathcal D$, the
@@ -1750,12 +1812,13 @@ step. For the two polyline paths, the 415 genes with resolved scores
 as each other (Pearson $r=0.415$, baseline-adjusted $r=0.278$), and
 among these resolved genes the score rank agrees with the locked
 trajectory at $\rho_S>0.9999$.
-However, equal-arclength parameterization reduces total reaction
-second-difference mass from $288.77$ to about $127.1$ and the median
-gene-score ratio to about $0.61$, showing that score magnitude is
-parameterization-dependent. On the straight chord, the largest gene
-score is only $3.1\times10^{-10}$ and total second-difference mass is
-$3.7\times10^{-8}$; all scores fall below the $10^{-6}$ numerical
+However, equal-arclength parameterization reduces the summed,
+$\Delta t$-normalized absolute reaction second differences from
+$288.77$ to about $127.1$ and the median gene-score ratio to about
+$0.61$, showing that score magnitude is parameterization-dependent.
+On the straight chord, the largest gene score is only
+$3.1\times10^{-10}$ and the corresponding summed second differences
+are $3.7\times10^{-8}$; all scores fall below the $10^{-6}$ numerical
 resolution floor, chosen well above the measured $5.8\times10^{-11}$
 solver-tolerance sensitivity (not a formal error bound). Projecting each sampled flux onto the common Jacobian estimated from
 the eight certified corner triangles assigns the polyline and rounded
@@ -1804,20 +1867,26 @@ and a \emph{chamber crossing} iff they jump.
       the reported samples ($r=-0.17$, $n=68$ on P1; $r=+0.032$,
       $n=71$ on P2). These are separate diagnostics and do not
       establish a shared event-level estimand.
-\item The path-specific score is associated with matched responses: against the matched
-      oxygen response (M3D WT anaerobic vs aerobic contrast) P1 gives
-      $r = +0.318$ (partial $+0.258$, $p = 6 \times 10^{-8}$,
-      $n = 426$); against the matched acetate-switch response P2
-      gives $r = +0.223$ (partial $+0.160$, $p = 9 \times
-      10^{-4}$); and the P1/P2 predictors correlate with the
-      primary-panel carbon response at $r = +0.378$ / $+0.391$ ---
-      these results are exploratory associations across matched conditions.
-      The observed per-gene rankings agree across these tested paths: the
-      direct rank correlations with the reference-path score are
-      $\rho=+0.92$ (P1) and $+0.96$ (P2), among 424 genes nonzero on
-      both paths. This does not establish invariance to path design.
-\item The pointwise coupling calculation was numerically checked at the reported kinks (identity error $0$; worst case $1.6 \times 10^{-15}$), conditional on the regularity assumption. Value/flux strain-mass ratios: $1.5 \times 10^{-3}$ (P0),
-      $2.4 \times 10^{-4}$ (P1), $5.5 \times 10^{-4}$ (P2).
+\item The path-specific score is associated with the matched
+      condition responses: against the M3D WT anaerobic-versus-aerobic
+      oxygen contrast, P1 gives $r=+0.318$ (partial $+0.258$; nominal
+      gene-row $p=6\times10^{-8}$; $n=426$); against the M3D
+      glucose-versus-acetate switch, P2 gives $r=+0.223$ (partial
+      $+0.160$; nominal gene-row $p=9\times10^{-4}$; $n=426$).
+      Separately, the secondary cross-response diagnostic correlates
+      the P1/P2 flux scores with the primary E24 carbon-depletion
+      response, not with their matched oxygen/acetate outcomes; those
+      correlations are $r=+0.378$ and $+0.391$, respectively. All
+      three contrasts come from the same M3D compendium, and the
+      gene-row $p$-values do not adjust for overlapping regulator or
+      pathway memberships. These condition-matched associations are
+      exploratory sensitivity analyses, not independent-cohort
+      validation. The observed per-gene rankings agree across these
+      tested paths: direct rank correlations with the reference-path
+      score are $\rho=+0.92$ (P1) and $+0.96$ (P2), among 424 genes
+      nonzero on both paths. This does not establish invariance to path
+design.
+\item The pointwise coupling calculation was numerically checked at the reported kinks (identity error $0$; worst case $1.6 \times 10^{-15}$), conditional on the regularity assumption. Ratios of the summed absolute value-slope jumps to the $\Delta t$-normalized sum of absolute flux second differences are $1.5 \times 10^{-3}$ (P0), $2.4 \times 10^{-4}$ (P1), and $5.5 \times 10^{-4}$ (P2); these are sampled path-strain ratios, not ratios of ambient measure masses.
 \end{enumerate}
 
 \subsubsection{Sensitivity to alternative tie-break protocols}\label{sec:v8}
@@ -1890,7 +1959,7 @@ $\kmu$ scale (max absolute change $9.3 \times 10^{-5}$); the TB1
 deviation of $0.009$ traces to two boundary genes entering the
 nonzero support ($n: 424 \to 426$), not to a reshaping of the metric.
 (iii) \emph{The value layer is exactly invariant:} stage-1 biomass
-$\mu$ and stage-2 $\ell_1$ mass agree across variants to $0.0$ ---
+$\mu$ and the stage-2 $\ell_1$ norm agree across variants to $0.0$ ---
 Proposition~\ref{prop:alex} (tie-break-freeness of the value layer)
 measured on the full trajectory. These results show stability across the five tested rules on this
 protocol. They do not establish invariance over the full optimal face,
@@ -1935,13 +2004,13 @@ the population (Fig.~\ref{fig:e32}).
       stabilizes at $r \approx +0.39$ with the Fisher standard error
       $1/\sqrt{m-3}$.
 \item \emph{Designed panels stabilize exactly, not statistically.}
-      The deposited trajectory analysis reports mass concentrated at four physiology-anchor locations ($288.77$ total at the reported precision). Because the empirical score uses second differences along a piecewise-linear path, this location pattern requires explicit separation of path-tangent changes from active-set Jacobian jumps before it is interpreted as a pure active-set event measure.
+      The deposited trajectory analysis reports a summed $\Delta t$-normalized second-difference value of $288.77$ concentrated at four physiology-anchor locations. Because the empirical score uses second differences along a piecewise-linear path, this location pattern requires explicit separation of path-tangent changes from active-set Jacobian jumps before it is interpreted as a pure active-set event measure.
       Anchor-preserving thinning reproduces it \emph{exactly} at every
       panel size $m \ge 8$ (shape distance $0$ to machine precision,
-      $\le 7 \times 10^{-13}$; total-mass error $\le 2 \times
+      $\le 7 \times 10^{-13}$; total-sum error $\le 2 \times
       10^{-12}$; value-kink census $\equiv 4$); uniform random
       thinning decays by corner censoring (shape distance
-      $0.12 \to 0.005$ by $m = 43$, mass error $26\% \to 0.13\%$ by
+      $0.12 \to 0.005$ by $m = 43$, sampled-total error $26\% \to 0.13\%$ by
       $m = 29$, machine-zero ($\le 3 \times 10^{-12}$) from
       $m = 43$, and exactly $0$ at the full panel $m = 57$) --- a
       resolution effect in the sense of Theorem~\ref{thm:Bprime}(iv),
@@ -1963,19 +2032,33 @@ $\log_{10}\kmu$ (sampled pathwise score; maximum over associated
 reactions) versus M3D carbon-depletion response
 ($\max|\log_2\mathrm{FC}|$, four stationary contrasts); (b) comparison
 with the plain-FBA and lexicographic squared-displacement scores; (c)
-predictor rank agreement. The plotted statistics are associational and
-are not corrected for dependence among genes.}
+Spearman rank agreement ($\rho_S=+0.932$) between $\kappa^\mu$ and the
+precursor plain-FBA $\kappa_V$ across the 424 genes with nonzero
+$\kappa^\mu$. The plotted statistics are associational and are not
+corrected for dependence among genes.}
 \label{fig:v5}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.86\textwidth]{association_robustness/v7_path_robustness.png}
-\caption{Trajectory sensitivity. Three paths through the same
-LP (P0 glucose decline, P1 oxygen limitation, P2 acetate switch) with
-matched M3D responses: the one-chamber property is path-dependent
-(P1: 3 chamber crossings; P2: 4), while the value-layer comparison and path-specific score associations are
-reported for each path; the P1/P2 predictors correlate with the primary-panel carbon response at $r = +0.378$/$+0.391$.}
+\caption{Trajectory sensitivity under the same iJO1366 lexicographic
+pFBA protocol. Left: objective value along P0 glucose decline, P1
+oxygen limitation, and P2 acetate switch; red marks denote chamber
+crossings and gray dotted marks denote design-corner kinks (0, 3, and
+4 crossings, respectively; P2 has seven kinks total, including three
+design corners). Right: Pearson correlations between each nonzero
+path-specific score and its matched-condition M3D response for the
+plotted arms A ($\kappa^\mu$), B1b (interior-kink-gated flux score),
+B3int (interior-kink dual score), and B2 ($c$-attribution). The $n$
+labels count genes with nonzero score. A blank bar labelled “not
+estimable (n=0)” is not a zero correlation: P0 has no interior-kink
+B1b/B3int support, and B2 is empty on all three paths. The correlations
+are gene-weighted, within-panel descriptive associations; all matched
+responses are from the same M3D compendium, not independent-cohort
+validation. The separate P1/P2 cross-response correlations with the
+primary E24 carbon response are reported in the text and are not shown
+in this figure.}
 \label{fig:v7}
 \end{figure}
 
@@ -2119,9 +2202,9 @@ an effect size pooled across them.}
 \toprule
 Protocol & Event-identity term & Evidence and scope \\
 \midrule
-iML1515 straight nutrient/enzyme sweeps & $\Delta\tau=0$, hence the path term is zero; resolved slope jumps are map changes & Across 11 sweeps crossing active-set boundaries, 93.4--100\% of second-order response mass lies at detected boundaries. This is an operational sweep result, not a certificate over the full model parameter space. \\
+iML1515 straight nutrient/enzyme sweeps & $\Delta\tau=0$, hence the path term is zero; resolved slope jumps are map changes & Across 11 sweeps crossing detected active-set boundaries, 93.4--100\% of the summed sampled second-difference magnitude lies at detected event points. This is an operational grid-based result, not a measure-mass statement or a certificate over the full model parameter space. \\
 Certified iJO1366 reference path in $\mathcal D$ & $K_+\approx K_-$, hence the map term is negligible; nonzero tangent changes produce the path term & The 16-triangle Jacobians agree within $1.96\times10^{-11}$ in L1; path-only scores reproduce all 433 locked gene scores within $4.6\times10^{-10}$. This is scoped to the certified domain, selector, and path. \\
-aceA negative-control sweep & No detected map event and no path corner; both terms are zero to numerical resolution & The unused-pathway control has zero detected boundary crossings and zero curvature mass under the stated protocol. \\
+aceA negative-control sweep & No detected map event and no path corner; both terms are zero to numerical resolution & The unused-pathway control has zero detected boundary crossings; its sampled $D_2$ total is $5.19\times10^{-11}$, at the stated numerical-noise scale. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2407,8 +2490,9 @@ matched M3D response data, and $424$ with nonzero $\kmu$; the nine
 zero-score genes remain in the rank analysis but not the log-score
 Pearson analysis. The remaining near-colliding counts are distinct quantities: $435$ genes with at
 least one active reaction, $438$ distinct reactions active on the reference physiology,
-and $440$ distinct reactions whose per-reaction second-difference mass exceeds
-$10^{-8}$ on the reference trajectory. Specifically, for each reaction $r$,
+and $440$ distinct reactions whose per-reaction sampled second-difference
+statistic exceeds $10^{-8}$ on the reference trajectory. Specifically,
+for each reaction $r$,
 $D_{2,r}=\Delta t^{-1}\sum_{j=1}^{N-2}|v_r(t_{j+1})-2v_r(t_j)+v_r(t_{j-1})|$;
 the detector counts $D_{2,r}>10^{-8}$ on the $8\times$ refined, 57-point path
 ($\Delta t=1/56$). The generating script reports the same count at $4\times$
@@ -2450,12 +2534,12 @@ these labels do not imply prospective preregistration or confirmatory
 status. Cross-study, enrichment, protein, and construction-order
 analyses are secondary/exploratory unless a section specifies
 otherwise. Reported $p$-values are nominal unless a correction family
-is explicitly named. The wall-coordinate, class-share, and
-order-rule statistics of \S\S\ref{sec:walls}--\ref{sec:order}
-aggregate the deposited per-reaction curvature masses of the eleven
-boundary-crossing M1 sweeps (each normalized by its own total) and
-the deposited M3 double-mutant panels, with $10^4$-fold class-label
-permutation for the class shares. The worked example of
+is explicitly named. The wall-coordinate and class-share statistics of
+\S\ref{sec:walls}, and the order-rule statistics of
+\S\ref{sec:order}, use normalized sampled per-reaction
+second-difference contributions from the eleven boundary-crossing M1
+sweeps and the deposited M3 double-mutant score panels, respectively;
+class shares use $10^4$-fold label permutation. The worked example of
 \S\ref{sec:example} is machine-verified by LP re-solves at
 wall-straddling parameter values under both tie-break variants.
 The repository contains generating scripts, source data, and selected
@@ -2469,9 +2553,15 @@ has already been re-derived from a single versioned release.
 \label{sec:artifact-map}
 Table~\ref{tab:artifact-map} maps principal empirical units to current
 repository anchors. It is a navigation aid, not the complete
-number-level crosswalk required for a frozen release. Workspace paths
-are relative to the \texttt{arena agent main workspace/} tree; all paths
-must be resolved against the version-specific snapshot before submission.
+number-level crosswalk required for a frozen release. Paths beginning
+with \texttt{scripts/}, \texttt{download/}, or \texttt{data/} are
+repository-root relative; paths beginning with \texttt{audit\_package/},
+\texttt{revision\_reproducibility/}, or other workspace artifact names
+are relative to \texttt{arena agent main workspace/}. The active branch
+contains the main and companion papers and working analysis sources;
+\texttt{audit\_package/v37\_release/} is absent and is not part of this
+paper package. Resolve and checksum all listed paths against the frozen
+source snapshot before submission.
 
 \begin{table}[t]
 \centering
@@ -2487,11 +2577,13 @@ Figure/table or result & Model / protocol & Current repository anchors \\
 Fig.~\ref{fig:m1}, Tab.~\ref{tab:walls} & iML1515 nutrient and gene-capacity sweeps; iJO1366 glucose replication & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{download/m1_m3/m1_points_kd_eno.csv}; \url{download/m1_m3/fig_m1_summary.png} \\
 Text: 440-reaction census & 57-point locked reference path; four certified event vectors & \url{scripts/e24_measure_kappa.py}; \url{download/deepseek_bridge/v5_e24_recalibration.json}; \url{audit_package/reaction_D2_event_ledger_8x.csv} \\
 Text: M3 epistasis / order & Five double-knockout panels and sequential MOMA protocol & \url{scripts/m3_epistasis_path_dependence.py}; \url{download/m1_m3/m3_pairs.csv}; \url{download/m1_m3/m3_path.csv}; \url{download/m1_m3/m3_summary.json} \\
-Fig.~\ref{fig:coupling}, Tab.~\ref{tab:event-regimes} & iJO1366 glucose--oxygen domain $\mathcal D$ & \url{verify_v6_glc_o2_lshaped_global_certificate.py}; \url{v6_glc_o2_lshaped_global_certificate.json}; \url{v6_reference_path_segment_certificates.json}; \url{download/alexandrov_bridge/coupling_figures.png} \\
+Fig.~\ref{fig:coupling} & iML1515 M4c cut plus two-dimensional PWL atom and semiconvexity examples & \url{scripts/alexandrov_coupling_verify.py}; \url{download/alexandrov_bridge/coupling_results.json}; \url{download/alexandrov_bridge/coupling_figures.png} \\
+Tab.~\ref{tab:event-regimes} & iML1515 M1 sweeps and certified iJO1366 reference path in $\mathcal D$ & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{verify_v6_glc_o2_lshaped_global_certificate.py}; \url{v6_glc_o2_lshaped_global_certificate.json}; \url{v6_reference_path_segment_certificates.json} \\
 Fig.~\ref{fig:v5} & E.~coli expression panel; locked reference-path score & \url{scripts/audit_v5_numbers.py}; \url{download/deepseek_bridge/v5_number_audit.json}; M3D data and score-join artifacts under \url{revision_reproducibility/}; \url{download/association_robustness/v5_e24_recalibration.png} \\
+Text: M3D overlap-dependence audit & Locked M3D E24 score-response panel; TRN/iModulon influence diagnostics & \url{audit_package/v37_m3d_annotation_dependence.py}; \url{audit_package/V37_M3D_ANNOTATION_DEPENDENCE_AUDIT.json}; \url{audit_package/V37_M3D_RESPONSE_PER_GENE.csv}; \url{audit_package/V37_M3D_ANNOTATION_LEAVEOUT.csv}; \url{download/deepseek_bridge/v6_layer_decision.csv}; \url{download/novelty_v20_e27_schmidt_replication.csv}; \url{download/novelty_v17_option_a_e24.csv}; \url{data/precise/data/TRN.csv}; \url{data/precise/data/imodulon_gene_bnumbers.txt}; \url{data/precise/data/gene_info.csv} \\
 Fig.~\ref{fig:conceptual-map} & Three-object conceptual schematic & \url{audit_package/figures/conceptual_map.py}; \url{audit_package/figures/conceptual_map.pdf} \\
 Tab.~\ref{tab:regulons} & Top-quartile PRECISE regulon enrichment & \url{scripts/v17_frag_anatomy.tex}; \url{data/precise/data/TRN.csv}; score-join/output crosswalk remains to be frozen \\
-Fig.~\ref{fig:v7} & Alternate-path robustness & \url{scripts/v7_path_robustness.py}; \url{download/deepseek_bridge/v7_path_robustness.json}; \url{download/deepseek_bridge/v7_path_robustness.csv}; \url{download/deepseek_bridge/v7_path_robustness.png} \\
+Fig.~\ref{fig:v7} & Alternate-path robustness; condition-matched responses within M3D & \url{scripts/v7_path_robustness.py}; \url{download/deepseek_bridge/v7_path_robustness.json}; \url{download/deepseek_bridge/v7_path_robustness.csv}; \url{download/deepseek_bridge/v7_path_robustness.png}; \url{download/association_robustness/v7_path_robustness.png} \\
 Fig.~\ref{fig:v8}, Tab.~\ref{tab:v8} & Tie-break robustness & \url{scripts/v8_tiebreak_robustness.py}; \url{download/deepseek_bridge/v8_tiebreak_robustness.json}; \url{download/deepseek_bridge/v8_tiebreak_robustness.csv}; \url{download/deepseek_bridge/v8_tiebreak_robustness.png} \\
 Fig.~\ref{fig:e32} & Event-measure stabilization & \url{scripts/e32_event_measure_stabilization.py}; \url{download/deepseek_bridge/e32_event_measure_stabilization.json}; \url{download/deepseek_bridge/e32_event_measure_stabilization.csv}; \url{download/deepseek_bridge/e32_event_measure_stabilization.png} \\
 \bottomrule
@@ -3367,15 +3459,18 @@ public repository at
 The 440-reaction count is generated by
 \texttt{scripts/e24\_measure\_kappa.py} and summarized in
 \texttt{download/deepseek\_bridge/v5\_e24\_recalibration.json}; both
-fourfold and eightfold path refinements report 440. The current main
-branch contains working v36 materials under
-\texttt{arena agent main workspace/audit\_package/}, including the
-reaction-resolved \texttt{reaction\_D2\_event\_ledger\_8x.csv}; this
-revision adds the v37 source and a compact principal-analysis map.
-Neither directory is a curated, version-tagged, or archival release.
-Completeness of the frozen v37 package, byte identity of every input,
-and successful execution of the full 372-check suite have not yet been
-verified. Before submission, complete the v37 number-to-artifact
+fourfold and eightfold path refinements report 440. The active branch \texttt{arena/c19b87ca-metabolic-curvature-measure}
+contains the main and companion papers and working manuscript sources
+under \texttt{arena agent main workspace/audit\_package/}, including the
+reaction-resolved \texttt{reaction\_D2\_event\_ledger\_8x.csv}, this
+v37 working source, and its principal-analysis map. The path
+\texttt{audit\_package/v37\_release/} is absent from this active branch
+and is not part of the two-paper package; a similarly named bundle on a
+separate remote audit branch is a distinct source and is not used here.
+These working files are not a curated, version-tagged, or archival
+release. Completeness of the frozen v37 package, byte identity of every
+input, and successful execution of the full 372-check suite have not
+yet been verified. Before submission, complete the v37 number-to-artifact
 crosswalk; freeze and checksum all sources; run, log, and inspect the
 full verification suite and LaTeX build on that source; and issue the
 version-specific release with updated figures/tables, ledger, source

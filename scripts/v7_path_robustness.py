@@ -44,6 +44,7 @@ import os
 import sys
 import time
 import warnings
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -52,11 +53,20 @@ from scipy.optimize import linprog
 
 warnings.filterwarnings("ignore")
 
-BASE = "/home/z/my-project/metabolic-curvature-measure"
-OUT = os.path.join(BASE, "download", "deepseek_bridge")
-os.makedirs(OUT, exist_ok=True)
-DL = os.path.join(BASE, "download")
-M3D = os.path.join(BASE, "data", "m3d", "E_coli_v4_Build_6")
+BASE = Path(__file__).resolve().parents[1]
+OUT = BASE / "download" / "deepseek_bridge"
+OUT.mkdir(parents=True, exist_ok=True)
+DL = BASE / "download"
+M3D_MATRIX = (BASE / "arena agent main workspace" / "revision_reproducibility"
+              / "data" / "m3d" / "E_coli_v4_Build_6"
+              / "E_coli_v4_Build_6_chips907probes4297.tab")
+M3D_ANNOTATIONS = BASE / "data" / "m3d" / "E_coli_v4_Build_6"
+M3D_PROBE_DESCRIPTIONS = (
+    M3D_ANNOTATIONS / "E_coli_v4_Build_6.probe_set_descriptions")
+for required_input in (M3D_MATRIX, M3D_PROBE_DESCRIPTIONS):
+    if not required_input.exists():
+        raise FileNotFoundError(
+            f"Required M3D input not found: {required_input}")
 
 t0 = time.time()
 
@@ -117,11 +127,8 @@ stat_cols = ["fc_m3d_stationary_135min", "fc_m3d_stationary_330min",
 y_carbon = e24[stat_cols].abs().max(axis=1).values          # E24 response
 y_acetate = e24["fc_m3d_acetate"].abs().values              # P2 response
 
-expr = pd.read_csv(
-    os.path.join(M3D, "E_coli_v4_Build_6_chips907probes4297.tab"),
-    sep="\t", index_col=0)
-psd = pd.read_csv(os.path.join(M3D, "E_coli_v4_Build_6.probe_set_descriptions"),
-                  sep="\t")
+expr = pd.read_csv(M3D_MATRIX, sep="\t", index_col=0)
+psd = pd.read_csv(M3D_PROBE_DESCRIPTIONS, sep="\t")
 locus_of = dict(zip(psd["probe_set_name"], psd["locus"].astype(str)))
 expr.index = [locus_of.get(p, p) for p in expr.index]
 if expr.index.duplicated(keep=False).sum():
@@ -520,25 +527,38 @@ for row, pname in enumerate(PATHS):
         else:
             rr_ = np.nan
         rs_.append(rr_)
-    ax.bar(range(4), rs_, color=["#1f4e79", "#548235", "#bf9000",
-                                 "#7f7f7f"])
+    colors = ["#1f4e79", "#548235", "#bf9000", "#7f7f7f"]
+    finite_i = [i for i, value in enumerate(rs_)
+                if np.isfinite(value)]
+    ax.bar(finite_i, [rs_[i] for i in finite_i],
+           color=[colors[i] for i in finite_i])
     for i, (r_, c) in enumerate(zip(rs_, cols)):
-        nz = (fd["df"][c].values > 0).sum()
-        ax.text(i, 0.02 if not np.isfinite(r_) else r_ + 0.015,
-                f"{'nan' if not np.isfinite(r_) else f'{r_:+.3f}'}\n"
-                f"(n={int(nz)})", ha="center", fontsize=8.5)
+        nz = int((fd["df"][c].values > 0).sum())
+        if np.isfinite(r_):
+            y_text = r_ + (0.015 if r_ >= 0 else -0.025)
+            va = "bottom" if r_ >= 0 else "top"
+            ax.text(i, y_text, f"{r_:+.3f}\n(n={nz})",
+                    ha="center", va=va, fontsize=8.0)
+        else:
+            ax.text(i, 0.02, "not estimable\n(n=0)", ha="center",
+                    va="bottom", fontsize=7.0, color="#555555")
     ax.axhline(0, color="k", lw=0.6)
     ax.set_xticks(range(4))
     ax.set_xticklabels(names, fontsize=8.5)
     ax.set_ylabel("Pearson r (matched response)")
     ax.set_title(f"({chr(97 + row)}2) layer arms")
-    # headroom so the two-line annotations stay inside the axes
     finite_rs = [r_ for r_ in rs_ if np.isfinite(r_)]
-    top = max(finite_rs + [0.0])
-    ax.set_ylim(min(finite_rs + [0.0]) - 0.10, top + 0.16)
-fig.suptitle("Path robustness: value-kink census and layer arms "
-             "across three trajectories", fontsize=11)
-fig.savefig(os.path.join(OUT, "v7_path_robustness.png"), dpi=170)
+    bottom = min(finite_rs + [0.0]) - 0.12
+    top = max(finite_rs + [0.0]) + 0.20
+    ax.set_ylim(bottom, top)
+fig.suptitle("Path robustness: value-kink census and matched-response "
+             "layer arms across three trajectories", fontsize=11)
+figure_path = OUT / "v7_path_robustness.png"
+fig.savefig(figure_path, dpi=170)
+association_copy = BASE / "download" / "association_robustness" \
+    / "v7_path_robustness.png"
+if association_copy.parent.exists():
+    association_copy.write_bytes(figure_path.read_bytes())
 plt.close(fig)
 
 pd.DataFrame(summary_rows).to_csv(

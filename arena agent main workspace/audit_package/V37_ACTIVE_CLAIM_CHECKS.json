@@ -1,0 +1,104 @@
+{
+  "title": "Active-branch v37 key-result and artifact checks",
+  "branch": "arena/c19b87ca-metabolic-curvature-measure",
+  "head_at_run": "c41775aad0a078ac5e6da6ffa969668b848b1610",
+  "working_tree_dirty_at_run": true,
+  "active_manuscript": "arena agent main workspace/audit_package/journal_manuscript_v37_audit_implemented.tex",
+  "active_manuscript_sha256": "c81f4528e84058a1af51fa343af983633361fc05146578e3070f10eeae5b530d",
+  "artifact_sha256": {
+    "arena agent main workspace/audit_package/journal_manuscript_v37_audit_implemented.tex": "c81f4528e84058a1af51fa343af983633361fc05146578e3070f10eeae5b530d",
+    "arena agent main workspace/audit_package/verify_v37_structure.py": "6fa73316ca9cfa622c7ffd262634700d99c43e6fda7faabbe5f798c7e8390f1b",
+    "arena agent main workspace/audit_package/verify_v37_build_inputs.py": "d6f340ac69c42d7ba2e06f1e8050d6d9fa9d96871f78cbe5f798de86f5765f95",
+    "arena agent main workspace/audit_package/v37_m3d_annotation_dependence.py": "d5502601ba3e6d6a4acc5d4df4fc960492d92eee91a255eb3b2b9a572dfd03cd",
+    "arena agent main workspace/audit_package/verify_v37_key_results.py": "0a1b71a18498c2ee3492e77399498553c9a486424af90cb88391d81f48fc9236",
+    "arena agent main workspace/audit_package/V37_ACTIVE_CLAIM_ARTIFACT_CROSSWALK.md": "94b5cfa1d6ee4e8f33026c60155c18e1ff300d1232430809a8bb74ae6028b23b",
+    "arena agent main workspace/audit_package/V37_M3D_ANNOTATION_DEPENDENCE_AUDIT.json": "a0d78ab9868de3d8f3485c428e3625b853fd973413d9f26e1b9e970061af79e8",
+    "arena agent main workspace/audit_package/V37_M3D_RESPONSE_PER_GENE.csv": "f1a866d07aa123340be1d26db3d322d41bef1484211297d8dacf0d6132cd9e22",
+    "arena agent main workspace/audit_package/V37_M3D_ANNOTATION_LEAVEOUT.csv": "08d9d75338f0241c0d677a227d90af0b8714e2b43bf377b501f81a441c6b6611",
+    "download/m1_m3/m1_summary.json": "f3523a9d8da413b28745dd47f13ededfece2583f9f78e1144bbd51c097d08b4f",
+    "download/m1_m3/fig_m1_summary.png": "f76396298fb57e2128ac85f669c5a133e7f4ada39df4339320738d52e087c42e",
+    "download/deepseek_bridge/v7_path_robustness.json": "6d909194344408a4d686eb14d8b76b2fcc496f02511fd0781f68e4fba0809583",
+    "download/deepseek_bridge/v7_path_robustness.png": "599ec85d8bf8e0435d7bbebb1fa64eaf12ca0021565dfc61d5df6a8ddf1a0179",
+    "download/association_robustness/v7_path_robustness.png": "599ec85d8bf8e0435d7bbebb1fa64eaf12ca0021565dfc61d5df6a8ddf1a0179",
+    "scripts/v7_path_robustness.py": "b5dfec7eae6dd583ea0ad3258d6b7b517961cd838af4e7fed2af8db75310befe",
+    "download/alexandrov_bridge/coupling_figures.png": "a34efa1a9a3ffd1a1cc406b2c22dac70d2755d2882f6a85a2eba8687320aa42e",
+    "arena agent main workspace/operon_dependence_sensitivity.json": "e7dd4f7afd0d6818fac8e008187dc8d2386eaa0ae7f51b73cf60e9175bdec3b8"
+  },
+  "scope_note": "Scoped checks only; not the historical 372-check suite, not a complete number-level audit of every manuscript claim, not an independent proof audit, and not a LaTeX build.",
+  "checks": [
+    {
+      "name": "active branch",
+      "status": "PASS",
+      "evidence": "branch=arena/c19b87ca-metabolic-curvature-measure; expected=arena/c19b87ca-metabolic-curvature-measure"
+    },
+    {
+      "name": "v37_release branch boundary",
+      "status": "PASS",
+      "evidence": "No audit_package/v37_release directory exists at the active repo root or under the workspace. The similarly named path on the separate audit branch is a supporting bundle for the same two papers, not a third paper, and is not used by this check."
+    },
+    {
+      "name": "M1 crossing-sweep range",
+      "status": "PASS",
+      "evidence": "11 event-bearing iML1515 sweeps; event-share range [0.93448765362, 0.999999999996]"
+    },
+    {
+      "name": "M1 iJO1366 and aceA controls",
+      "status": "PASS",
+      "evidence": "iJO1366: 2 events, event share 0.00995417; aceA: 0 events, sampled D2 total 5.19131e-11"
+    },
+    {
+      "name": "M1 eno event/off-event accounting",
+      "status": "PASS",
+      "evidence": "eno event share=0.934487654; rows 92\u2013110 sum=1.336375022; total=20.398888514"
+    },
+    {
+      "name": "M1 finite-difference figure/caption",
+      "status": "PASS",
+      "evidence": "regenerated summary figure exists and its caption covers the 12 plotted runs (11 event-bearing iML1515 sweeps plus the iJO1366 control), panels, and sampled-D2 scope"
+    },
+    {
+      "name": "V7 matched-response coefficients",
+      "status": "PASS",
+      "evidence": "matched within-M3D A-arm r values={\"P0_glucose_decline\": 0.3954, \"P1_oxygen_limitation\": 0.3183, \"P2_acetate_switch\": 0.2234}; P0/P1/P2 crossing census and empty B2 arms agree"
+    },
+    {
+      "name": "V7 non-estimable figure labels",
+      "status": "PASS",
+      "evidence": "figure/copy exist and match; source uses a real line break and labels empty arms as not estimable (n=0)"
+    },
+    {
+      "name": "V7 validation boundary stated",
+      "status": "PASS",
+      "evidence": "matched P1/P2 and separate E24 cross-response analyses are not described as independent-cohort validation"
+    },
+    {
+      "name": "M3D association and response reconstruction",
+      "status": "PASS",
+      "evidence": "n=424, r=0.395350872172, no gene-row p; E24 reconstruction n=433, max |difference|=3.55e-15"
+    },
+    {
+      "name": "M3D overlapping annotation components",
+      "status": "PASS",
+      "evidence": "237 TRN groups; 92 iModulons; 64 components, largest 361/424; 39 leave-outs; audit code hash matches output"
+    },
+    {
+      "name": "M3D leave-out influence ranges",
+      "status": "PASS",
+      "evidence": "regulon r range=[0.168863, 0.413751]; iModulon range=[0.369874, 0.403005]; manuscript calls these influence checks"
+    },
+    {
+      "name": "M3D operon sensitivity",
+      "status": "PASS",
+      "evidence": "gene-weighted r=0.395351; equal-operon r=0.343963; operon block is explicitly not the joint-dependence solution"
+    },
+    {
+      "name": "mapped headline artifacts exist",
+      "status": "PASS",
+      "evidence": "all scoped code/result/figure inputs exist"
+    }
+  ],
+  "summary": {
+    "passed": 14,
+    "failed": 0
+  }
+}

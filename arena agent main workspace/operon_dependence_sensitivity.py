@@ -13,8 +13,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-R=Path(__file__).parent/'revision_reproducibility'
-OUT=Path('/home/user')
+WORK=Path(__file__).resolve().parent
+ROOT=WORK.parent
+R=ROOT
+OUT=WORK
 SEED=20261201
 B=5000
 

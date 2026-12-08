@@ -42,9 +42,19 @@ from pathlib import Path
 from scipy import stats
 
 RNG = np.random.default_rng(20260831)
-DL = Path("/home/z/my-project/download")
-M3D = Path("/home/z/my-project/data/m3d/E_coli_v4_Build_6")
-GSE = Path("/home/z/my-project/data/gse64021")
+ROOT = Path(__file__).resolve().parents[1]
+DL = ROOT / "download"
+# The expression matrix and probe annotations are checked in separately.
+M3D = ROOT / "data" / "m3d" / "E_coli_v4_Build_6"
+M3D_MATRIX = (ROOT / "arena agent main workspace" / "revision_reproducibility"
+              / "data" / "m3d" / "E_coli_v4_Build_6"
+              / "E_coli_v4_Build_6_chips907probes4297.tab")
+for required_input in (
+        M3D_MATRIX,
+        M3D / "E_coli_v4_Build_6.probe_set_descriptions"):
+    if not required_input.exists():
+        raise FileNotFoundError(f"Required M3D input not found: {required_input}")
+GSE = ROOT / "data" / "gse64021"
 
 # ==================================================================== stats
 def corr_stats(x, y, n_perm=100_000, n_boot=10_000, label=""):
@@ -103,8 +113,7 @@ logkv_panel = np.log10(panel_kv)
 panel_gpr = e22["dominant_gpr_class"].astype(str)
 
 # ====================================================== load M3D (as E24)
-expr = pd.read_csv(M3D / "E_coli_v4_Build_6_chips907probes4297.tab",
-                   sep="\t", index_col=0)
+expr = pd.read_csv(M3D_MATRIX, sep="\t", index_col=0)
 psd = pd.read_csv(M3D / "E_coli_v4_Build_6.probe_set_descriptions", sep="\t")
 locus_of = dict(zip(psd["probe_set_name"], psd["locus"].astype(str)))
 expr.index = [locus_of.get(p, p) for p in expr.index]
@@ -157,7 +166,7 @@ gse_files = {
     "HS_1h": "HS_1h.csv", "HS_2h": "HS_2h.csv", "HS_4h": "HS_4h.csv",
 }
 # gene-name -> b-number map (PRECISE gene_info; local, b-number index)
-gi = pd.read_csv("/home/z/my-project/data/precise/data/gene_info.csv",
+gi = pd.read_csv(ROOT / "data" / "precise" / "data" / "gene_info.csv",
                  index_col=0)
 name_to_b = {}
 for bnum, row in gi.iterrows():
@@ -166,7 +175,7 @@ for bnum, row in gi.iterrows():
 try:
     import cobra
     model = cobra.io.load_json_model(
-        "/home/z/my-project/data/bigg_models/iJO1366.json")
+        str(ROOT / "data" / "bigg_models" / "iJO1366.json"))
     for g in model.genes:
         if g.name:
             name_to_b.setdefault(str(g.name).strip(), g.id)
@@ -413,9 +422,9 @@ c_seq_depl = report("common-RNAseq-DEPLETION",
                                fc_gse.loc[common, "seq_carbonstarve_max"],
                                label="common seq depletion"))
 # PRECISE switch (RNA-seq) on the common set: recompute from PRECISE
-lt = pd.read_csv("/home/z/my-project/data/precise/data/log_tpm.csv",
+lt = pd.read_csv(ROOT / "data" / "precise" / "data" / "log_tpm.csv",
                  index_col=0)
-md = pd.read_csv("/home/z/my-project/data/precise/data/metadata.csv"
+md = pd.read_csv(ROOT / "data" / "precise" / "data" / "metadata.csv"
                  ).set_index("Sample ID")
 md["Carbon Source (g/L)"] = md["Carbon Source (g/L)"].astype(str)
 md["Condition ID"] = md["Condition ID"].astype(str)
@@ -502,7 +511,7 @@ if not zero_genes:
     try:
         import cobra
         model = cobra.io.load_json_model(
-            "/home/z/my-project/data/bigg_models/iJO1366.json")
+            str(ROOT / "data" / "bigg_models" / "iJO1366.json"))
         all_model_genes = {g.id for g in model.genes}
     except Exception:
         pass

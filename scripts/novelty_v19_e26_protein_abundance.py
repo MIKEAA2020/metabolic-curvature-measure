@@ -43,9 +43,19 @@ import pandas as pd
 from pathlib import Path
 from scipy import stats
 
-DL = Path("/home/z/my-project/download")
-M3D = Path("/home/z/my-project/data/m3d/E_coli_v4_Build_6")
-GSE = Path("/home/z/my-project/data/gse64021")
+ROOT = Path(__file__).resolve().parents[1]
+DL = ROOT / "download"
+# The expression matrix and probe annotations are checked in separately.
+M3D = ROOT / "data" / "m3d" / "E_coli_v4_Build_6"
+M3D_MATRIX = (ROOT / "arena agent main workspace" / "revision_reproducibility"
+              / "data" / "m3d" / "E_coli_v4_Build_6"
+              / "E_coli_v4_Build_6_chips907probes4297.tab")
+for required_input in (
+        M3D_MATRIX,
+        M3D / "E_coli_v4_Build_6.probe_set_descriptions"):
+    if not required_input.exists():
+        raise FileNotFoundError(f"Required M3D input not found: {required_input}")
+GSE = ROOT / "data" / "gse64021"
 
 # ==================================================================== stats
 def corr_stats(x, y, n_perm=100_000, n_boot=10_000, label=""):
@@ -108,8 +118,7 @@ panel_kv = e22["kappa_V_max"].astype(float)
 logkv_panel = np.log10(panel_kv)
 
 # ================================= transcript metric 1: E24 M3D exhaustion
-expr = pd.read_csv(M3D / "E_coli_v4_Build_6_chips907probes4297.tab",
-                   sep="\t", index_col=0)
+expr = pd.read_csv(M3D_MATRIX, sep="\t", index_col=0)
 psd = pd.read_csv(M3D / "E_coli_v4_Build_6.probe_set_descriptions", sep="\t")
 locus_of = dict(zip(psd["probe_set_name"], psd["locus"].astype(str)))
 expr.index = [locus_of.get(p, p) for p in expr.index]
@@ -128,13 +137,13 @@ exh_max = pd.concat(
     axis=1).abs().max(axis=1)
 
 # ================================= transcript metric 2: E25 GSE starvation
-gi = pd.read_csv("/home/z/my-project/data/precise/data/gene_info.csv",
+gi = pd.read_csv(ROOT / "data" / "precise" / "data" / "gene_info.csv",
                  index_col=0)
 name_to_b = {str(r["gene_name"]).strip(): b for b, r in gi.iterrows()}
 try:
     import cobra
     model = cobra.io.load_json_model(
-        "/home/z/my-project/data/bigg_models/iJO1366.json")
+        str(ROOT / "data" / "bigg_models" / "iJO1366.json"))
     for g in model.genes:
         if g.name:
             name_to_b.setdefault(str(g.name).strip(), g.id)
@@ -164,8 +173,8 @@ fcP = pd.DataFrame({t: log2p[f"MC_{t}"] - log2p[f"MOPS_{t}"]
 fcP_max = fcP.abs().max(axis=1, skipna=True)
 
 # ================================================================== PaxDB
-pax = pd.read_csv("/home/z/my-project/data/paxdb/"
-                  "511145-WHOLE_ORGANISM-integrated.txt", sep="\t",
+pax = pd.read_csv(ROOT / "data" / "paxdb"
+                  / "511145-WHOLE_ORGANISM-integrated.txt", sep="\t",
                   comment="#", names=["gene_name", "string_id", "abundance"])
 pax["bnum"] = pax["string_id"].str.split(".").str[-1]
 pax = pax.set_index("bnum")["abundance"].astype(float)

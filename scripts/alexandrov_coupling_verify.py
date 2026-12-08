@@ -68,7 +68,7 @@ import numpy as np
 from scipy.optimize import linprog
 
 RNG = np.random.default_rng(20260902)
-BASE = "/home/z/my-project/metabolic-curvature-measure"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "download", "alexandrov_bridge")
 os.makedirs(OUT, exist_ok=True)
 
