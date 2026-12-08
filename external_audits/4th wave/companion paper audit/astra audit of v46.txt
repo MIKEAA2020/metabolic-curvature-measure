@@ -1,0 +1,390 @@
+## Overall Assessment
+
+The v46 text is substantially more careful than earlier versions about conditionality and solver dependence. The main remaining problems are:
+
+- several asymptotic claims require stronger smoothness than stated;
+- at least one proposed optic is not type-correct;
+- computational certificates are asserted in the main text but delegated to external files;
+- finite numerical experiments are sometimes summarized with global or causal language;
+- exact mathematical results and solver-generated trajectories are still too easy to conflate.
+
+The findings below ignore LaTeX and formatting.
+
+## Major Mathematical Issues
+
+### 1. The small-loop remainder is too strong for the stated regularity
+
+**Location:** lines 2993–3040.
+
+The theorem assumes that the horizontal lifts are `C^2` but concludes
+
+\[
+p_{\mathrm{end}}-p_0
+=
+\varepsilon^2 F_{12}+O(\varepsilon^3).
+\]
+
+A `C^2` vector field generally supports a second-order expansion with an `o(\varepsilon^2)` remainder. It does not automatically provide an \(O(\varepsilon^3)\) remainder. The proof says “smoothness gives” the cubic bound, but the theorem only assumes `C^2`.
+
+This affects the subsequent margin estimate
+
+\[
+H_{\mathrm{end}}-H_0
+=
+\varepsilon^2D_pH(F_{12})
++O(\varepsilon^3)
++\Delta^{\mathrm{other}},
+\]
+
+and every later bound derived from it.
+
+**Fix:** Either:
+
+- assume `C^3` or `C^{2,1}` regularity with locally bounded third-order control; or
+- weaken the result to
+  \[
+  p_{\mathrm{end}}-p_0
+  =
+  \varepsilon^2F_{12}+o(\varepsilon^2),
+  \]
+  and replace every \(O(\varepsilon^3)\) and \(O(a^{3/2})\) consequence accordingly.
+
+This is the most important pure mathematical correction.
+
+### 2. The \(O(a^{3/2})\) erosion result inherits the same unsupported estimate
+
+**Location:** approximately lines 3105–3129 and later uses of the small-loop theorem.
+
+The text converts \(\varepsilon^2\) into loop area \(a\) and claims a remainder of order \(O(a^{3/2})\). That conversion is valid only if the cubic \(O(\varepsilon^3)\) estimate has been established.
+
+Under the current `C^2` assumption, the safe conclusion is generally only
+
+\[
+\text{erosion}
+=
+a\,(\text{curvature term})+o(a).
+\]
+
+**Fix:** Strengthen the regularity assumptions consistently in the theorem, proposition, and every corollary, or weaken all downstream remainder estimates.
+
+### 3. The viability depth functional is not defined for the stated generality
+
+**Location:** lines 254–264.
+
+The definition assumes
+
+\[
+V_{\max}=\max_M V
+\]
+
+for an arbitrary smooth state manifold \(M\) and smooth function \(V\). A maximum need not exist on a noncompact manifold, and \(V\) may be unbounded. The normalization also fails for a constant loop with zero length.
+
+**Fix:** Add:
+
+- compactness of \(M\), or explicitly assume \(V\) is bounded above and attains its maximum;
+- \(|\gamma_a|>0\), or a separate definition for constant loops.
+
+### 4. The RAF optic residual is not well typed
+
+**Location:** lines 3884–3895.
+
+The proposed residual is
+
+\[
+D_\varphi(\operatorname{dist}_D(R),
+                 \operatorname{dist}_D(R_0)).
+\]
+
+But the defined algorithmic rate-distortion distance can be an integer or \(+\infty\). The Bregman divergence was defined for arguments in the domain of a strictly convex differentiable real-valued generator. No generator domain containing these values, especially \(+\infty\), is supplied.
+
+Thus the proposed residual is not currently a defined mathematical object.
+
+**Fix:** Choose one:
+
+- embed the algorithmic distance into a declared finite real domain;
+- define an extended-valued Bregman-like divergence and prove the required properties;
+- label this as a candidate interface whose residual remains to be constructed.
+
+The same issue should be checked for every other proposed residual in the seven-domain construction.
+
+### 5. The operational closure criterion is not connected to the stated nonlinear dynamics
+
+**Location:** approximately lines 3290–3315.
+
+The closure criterion uses a static “flux feasibility linear program” requiring a strictly positive flux. Later, the system is described by state-dependent nonlinear dynamics of the form
+
+\[
+\dot x=Nv(x)-Dx+u_{\mathrm{food}}.
+\]
+
+A feasible static flux vector does not, by itself, imply that the nonlinear system has a positive steady state or even that the flux vector can be realized by \(v(x)\).
+
+**Fix:** Either call the criterion purely static, or add assumptions such as:
+
+\[
+v(x^\ast)=v^\ast,\qquad
+Nv^\ast-Dx^\ast+u_{\mathrm{food}}=0,
+\]
+
+together with \(x^\ast>0\), admissible inputs, and the kinetic assumptions needed to realize \(v^\ast\).
+
+### 6. The \(\omega\)-limit conclusion needs a precompactness assumption
+
+**Location:** approximately lines 3405–3444.
+
+A lower bound such as
+
+\[
+\liminf_{t\to\infty}x_i^-(t)>\theta
+\]
+
+does not ensure that the trajectory is bounded or that its \(\omega\)-limit set is nonempty. The text acknowledges this partially, but the result should state the condition directly.
+
+**Fix:** Use wording of the form:
+
+> If the trajectory is precompact, then its nonempty \(\omega\)-limit set is contained in the viability region.
+
+This makes the result a genuine persistence statement rather than one that may be vacuous.
+
+## Optimization And Certificate Issues
+
+### 7. The main text does not contain enough information to verify the “exact” and “global” certificates
+
+**Location:** lines 11686–11706.
+
+The main file imports external bridge files and then concludes that it has:
+
+- exact first-stage optima;
+- global signs;
+- strict bounds over tolerance classes;
+- exact outer LP certificates.
+
+The text does not include the actual rational data, primal witnesses, dual witnesses, interval bounds, branch conditions, or verification equations. A reader with only this file cannot independently check those claims.
+
+This is not necessarily a flaw in the underlying computations, but it is a reproducibility and evidentiary gap.
+
+**Fix:** For every “exact” or “global” result, provide either:
+
+- the certificate object and all verification conditions in the paper or supplement; or
+- a precise artifact manifest containing hashes, input data, scripts, exact arithmetic conventions, and a one-command verifier.
+
+The conclusions should say “certified by the deposited bridge artifact” unless the certificate is actually inspectable from the paper package.
+
+### 8. “Exact first-stage optima” is potentially ambiguous given approximate archived inputs
+
+**Location:** lines 11427–11456, 11634–11662, and 11698–11706.
+
+The document states that:
+
+- the stored wild type has a nonzero mass residual;
+- active sets are classified by tolerance;
+- tangent coefficients are not exact certificates;
+- the archived reference is not known to be exactly feasible.
+
+Against that background, “exact first-stage optima” can be misread as exact optima of the archived biological or numerical instance. It may instead mean exact optima of a separately repaired rational instance.
+
+**Fix:** Name the object precisely:
+
+> exact optimum of the repaired rational LP instance defined in Appendix X
+
+and separately state that this does not establish exact optimality for the archived floating-point instance.
+
+### 9. The tangent theorem does not justify the finite-depth experiment at \(\varepsilon=0.125\)
+
+**Location:** lines 11317–11351, 11442–11456, and 11509–11528.
+
+The tangent proposition is local and asserts the existence of an unspecified \(\varepsilon_0\). The finite experiment uses depth \(0.125\), while the text explicitly says that the required numerical hypotheses have not been verified.
+
+Therefore the finite-depth sign cannot be described as a consequence of the tangent theorem.
+
+**Fix:** Either provide a certified admissible radius satisfying
+
+\[
+0.125\leq\varepsilon_0,
+\]
+
+or describe the finite-depth result as an independent computation or diagnostic.
+
+### 10. The tangent proposition is set-valued, while the numerical experiment is selector-valued
+
+**Location:** lines 11317–11349 and the later numerical application.
+
+The theorem allows any minimizer at every stage and explicitly makes the result set-valued. A reported trajectory requires a particular selector, tie-break, solver, and tolerance policy.
+
+The existence of the set-valued scaling theorem does not prove that the solver-selected trajectory corresponds to a particular tangent history, especially under degeneracy.
+
+**Fix:** Separate the claims into:
+
+- exact set-valued tangent behavior;
+- deterministic selected trajectory under a specified algorithm;
+- robustness of that selected trajectory under tolerances and alternative solvers.
+
+A numerical active-set classification should be reported as evidence about a solver output, not as proof that the output is the exact optimizer.
+
+### 11. The deterministic tie-break does not establish global uniqueness or stability
+
+**Location:** approximately lines 10695–10736.
+
+The text correctly says that a fixed seed does not prove uniqueness, but then reports a 105-gene sample and describes the tie-break rule as sufficient at every measured level.
+
+Agreement on a sample does not establish:
+
+- uniqueness for all genome-wide cases;
+- stability under objective perturbations;
+- stability under active-set tolerance changes;
+- equivalence across all nutrient and knockout conditions.
+
+**Fix:** Replace broad wording with:
+
+> The declared tie-break reproduced the reported outputs on the tested cases.
+
+For stronger claims, add uniqueness certificates or a tolerance-stability analysis for every optimization instance.
+
+### 12. The global-sign conclusions need explicit quantifiers
+
+**Location:** lines 11698–11703.
+
+“Global sign” could mean several different things:
+
+- all exact feasible first-stage solutions;
+- all solutions within an objective-gap sublevel;
+- all solver outputs;
+- an outer LP relaxation;
+- all joint-stage choices within a second tolerance;
+- only a pinned repaired model.
+
+The conclusion does not consistently restate these quantifiers.
+
+**Fix:** State each result in a form like:
+
+> For every point in the certified outer set \(S_{\delta_1,\delta_2}\), defined by [constraints], the exact rational endpoint functional satisfies \(L(x)>0\).
+
+Also state whether the set is exact, relaxed, sampled, or floating-point.
+
+## Computational And Interpretive Overstatements
+
+### 13. Cross-engine agreement is not independent validation unless the preprocessing is independent
+
+**Location:** approximately lines 10367–10373, 10738–10744, and 10848–10866.
+
+Agreement between two engines can reproduce a shared parsing or preprocessing error. This is especially relevant for:
+
+- GPR Boolean interpretation;
+- model parsing;
+- reaction reversibility;
+- tolerances;
+- biomass objective definitions;
+- returned LP bases.
+
+**Fix:** Describe what was independently varied:
+
+- parser;
+- solver;
+- model representation;
+- objective construction;
+- GPR evaluator;
+- tolerances;
+- postprocessing.
+
+Use “cross-implementation agreement under the declared pipeline” rather than “integrity proof,” “corrected,” or “closed.”
+
+### 14. AUCs are in-silico ranking statistics, not biological validation
+
+**Location:** approximately lines 9770–9785, 10208–10216, and 10435–10449.
+
+The labels and scores are generated from the same knockout model and selection protocol. The AUC measures ranking agreement with those model-derived labels. It does not establish:
+
+- biological prediction;
+- independent validation;
+- causal mechanism;
+- generalization outside the tested model and medium.
+
+**Fix:** Replace “restores the association” with:
+
+> restores the in-silico score ranking under the declared selection protocol.
+
+If biological language is retained, it should be supported by an external validation set not used to define the labels or score.
+
+### 15. Finite nutrient sweeps do not establish nutrient-class invariance
+
+**Location:** approximately lines 10113–10151, 10219–10254, 10300–10320, and 10376–10398.
+
+“No changes were observed at the tested levels” is supported by finite sweeps. “Closes across all five nutrient classes” can be read as a universal statement over the classes or their full concentration ranges.
+
+**Fix:** State:
+
+> No label changes were observed at the sampled levels under the declared model, solver, and tolerances.
+
+Then report the tested concentration grid explicitly.
+
+### 16. Degeneracy is an interpretation, not yet a demonstrated causal explanation
+
+**Location:** approximately lines 10200–10216 and 10485–10511.
+
+The data are compatible with solver-vertex sensitivity caused by degeneracy. They do not establish that degeneracy is:
+
+- necessary for the association collapse;
+- sufficient to cause it;
+- the only mechanism;
+- a biological mechanism.
+
+**Fix:** Run a controlled intervention holding the medium and labels fixed while changing only the selection rule or perturbing the objective. Present the result as a solver-statistic sensitivity experiment.
+
+### 17. Low-growth endpoints need a formal uncertainty policy
+
+**Location:** approximately lines 10054–10070, 10367–10373, and 10848–10885.
+
+The text identifies degenerate low-growth endpoints, but later aggregates them with ordinary labels and reports summary statistics. If the baseline or knockout growth lies within the numerical error band, the label is not a stable binary fact.
+
+**Fix:** Define a formal policy:
+
+- exclude numerically unresolved endpoints;
+- report them as a third “indeterminate” class;
+- or propagate interval uncertainty into \(\kappa\), gain/loss, and enrichment calculations.
+
+Do not combine adjudicated and unresolved calls without showing how that uncertainty is handled.
+
+## Additional Structural Improvements
+
+### 18. The finite-depth proposition should state attainment conditions explicitly
+
+The sequential L1 proposition assumes “any minimizer.” In finite-dimensional LP-like polyhedral problems, attainment is usually available when the feasible set is nonempty and closed and the objective is coercive in the relevant directions, but those conditions should be stated.
+
+Add explicit assumptions that each \(D_j\) and \(C_j(\varepsilon)\) is nonempty and closed and that the objective attains its minimum. If bounded deviation variables are present, state their bounds and how they affect the admissible radius.
+
+### 19. The “weighted finite nodes” smoothing statement needs a precise measure
+
+**Location:** approximately lines 2062–2092.
+
+The claim that replacing the Gaussian by a finite weighted set of nodes gives a piecewise-affine surrogate is correct only for a fixed discrete measure
+
+\[
+\mu=\sum_{\ell=1}^{m}w_\ell\delta_{\xi_\ell}
+\]
+
+with fixed nodes and weights. It is not automatically true for adaptive quadrature whose nodes depend on the parameter being differentiated.
+
+State the discrete measure explicitly.
+
+### 20. The genericity argument for the lexicographic LP selector should expose the polyhedral lemma
+
+**Location:** approximately lines 1722–1773.
+
+The argument moves from circuit directions to output variations on optimal faces. It should explicitly state:
+
+> If a linear map is nonconstant on a polytope face, then it is nonconstant on at least one edge of that face.
+
+Then connect those edge directions to the finite circuit set. This would make the finite-union-of-hyperplanes argument complete and easier to verify.
+
+## Recommended Revision Order
+
+1. Correct the `C^2` versus \(O(\varepsilon^3)\) mismatch.
+2. Remove or repair the ill-typed RAF Bregman residual.
+3. Rewrite every exact/global certificate statement with explicit set definitions and quantifiers.
+4. Separate repaired rational instances from archived floating-point instances.
+5. Separate exact set-valued optimization theorems from solver-selected numerical paths.
+6. Narrow AUC, nutrient-sweep, degeneracy, and cross-engine conclusions to the evidence actually supplied.
+7. Add a formal policy for unresolved low-growth endpoints.
+8. Add the missing dynamical assumptions connecting static flux feasibility to nonlinear steady states.
+
+The strongest defensible results currently are the conditional local polyhedral scaling theorem, the matched-wall/reset distinction, the typed curvature definition under its explicit equivariance assumptions, and the outer-relaxation framework when its external certificates are supplied and independently verifiable.
