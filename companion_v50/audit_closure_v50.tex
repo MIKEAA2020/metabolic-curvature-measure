@@ -1,0 +1,195 @@
+\section{Audit integration: quantifiers, realizations, and finite-depth handoff}
+\label{sec:audit-integration-v50}
+
+This section records the distinctions needed to use the exact results
+without inflating them. It adds no assumption to the deposited
+certificates; it states their quantifiers and the additional checks
+required for a numerical realization.
+
+\subsection{Certificate quantifiers}
+
+\begin{definition}[Certificate-scoped meaning of ``global'']
+\label{def:global-scope-v50}
+An exact/global endpoint claim consists of
+\[
+ \bigl(M,\mathcal P,\mathcal D,C_1,C_2,d_1^*,d_2^*,Q,\delta_1,\delta_2\bigr),
+\]
+where $M$ is the exact pinned model, $\mathcal P$ the ordered intervention
+protocol, $\mathcal D$ the common reference, $C_1,C_2$ the exact feasible
+sets, $d_1^*,d_2^*$ the exact stagewise distance minima, $Q$ a declared
+scalar endpoint functional, and $\delta_1,\delta_2$ the objective-gap
+tolerances. The claim is
+\[
+ Q(x,y)\quad\text{has the stated sign for every}
+ \quad (x,y)\in\mathcal S(\delta_1,\delta_2),
+\]
+with $\mathcal S$ the order-resolved class of
+Definition~\ref{def:selector-class-v49}. An outer-LP certificate proves
+the claim for a stated outer set $\widehat{\mathcal S}\supseteq
+\mathcal S$; it does not silently enlarge the biological or numerical
+scope. Solver outputs form a further, separately specified subset or
+realization and are not additional exact quantifiers.
+\end{definition}
+
+\begin{proposition}[Quantifier soundness of the v46--v49 pinned claims]
+\label{prop:quantifier-soundness-v50}
+For the pinned v46, v47, v48, and v49 endpoint claims, the quantifier
+of Definition~\ref{def:global-scope-v50} is the near-optimal class
+explicitly constructed in the corresponding bridge, with
+$\delta_1=10^{-6}$ in v46 and $\delta_1=10^{-5}$ in v47--v49, and
+$\delta_2=10^{-5}$ in v46--v47, $\delta_2=10^{-2}$ in v48--v49, and the
+v49 controller transfer. The v49 tracking bound quantifies over the
+same v48 class and then over the unique tracking trajectories generated
+from those references. None of these statements quantifies over other
+models, gene pairs, intervention depths, solver implementations, or
+physiological rate laws.
+\end{proposition}
+\begin{proof}
+The v46--v48 bridges define their first-stage branch boxes and
+joint-stage constraints before applying exact weak duality; the v49
+bridge uses the same saved leaf cover and exact first- and second-stage
+budgets. These are precisely the classes in
+Definition~\ref{def:selector-class-v49}. The tracking step then uses
+the unique solution operator of
+Proposition~\ref{prop:polyhedral-sweeping} for each selected reference.
+The model, pair, depth, and tolerances are fixed throughout.
+\end{proof}
+
+\subsection{Exact selection versus numerical realization}
+
+\begin{definition}[Exact selector certificate and numerical realization]
+\label{def:selector-realization-v50}
+An \emph{exact selector certificate} for a lexicographic rule consists
+of exact feasible data, exact stage objectives, a declared tie-break,
+and a proof that the selected output exists and is unique for the
+claimed parameter set. For the generic linear tie-break of
+Theorem~\ref{thm:uniform-lex-lp-selector}, uniqueness may instead be
+checked on the relevant optimal face by exhibiting no edge direction
+$g$ of that face with $Lg\ne0$ and $\theta^TLg=0$.
+A \emph{numerical realization} additionally records the solver and
+version, model parser, GPR semantics, preprocessing, objective
+construction, feasibility and optimality tolerances, active-set rule,
+returned basis or vertex, and postprocessing. Its output is a
+solver-realized representative unless an independent exact certificate
+verifies feasibility, optimality, and the declared tie-break.
+\end{definition}
+
+\begin{proposition}[Exact uniqueness is not inferred from a seed]
+\label{prop:seed-not-uniqueness-v50}
+Fixing a random seed in the weight vector of a generic tie-break does
+not by itself prove uniqueness, tolerance stability, or independence
+from preprocessing. Under the exact hypotheses of
+Theorem~\ref{thm:uniform-lex-lp-selector}, the exact selected output is
+unique for every weight outside the stated finite hyperplane
+arrangement. A finite collection of numerical runs establishes only
+the reported realizations. A claim covering every genome-wide,
+medium, or knockout instance therefore requires the uniqueness or
+stability check of Definition~\ref{def:selector-realization-v50} for
+every such instance.
+\end{proposition}
+\begin{proof}
+The genericity theorem is an exact statement about the arrangement
+complement. A seed supplies one vector and does not establish that it
+misses every forbidden hyperplane. Likewise, two numerical runs can
+agree because they share a parser, objective, or active-set decision.
+The exact face/edge criterion proves uniqueness; sampled agreement
+proves only the sampled outputs.
+\end{proof}
+
+\subsection{Finite-depth tangent handoff}
+
+\begin{definition}[Certified tangent-to-finite-depth handoff]
+\label{def:finite-depth-handoff-v50}
+For a sequential $L^1$ instance, a \emph{finite-depth handoff
+certificate at depth $\bar\varepsilon$} consists of the exact data in
+Proposition~\ref{prop:tangent-sequential-v27}, a positive lower bound
+$\varepsilon_{\mathrm{lb}}$ for the explicit radius
+$\varepsilon_{\mathrm{in}}$, a proof that
+$\bar\varepsilon\le\varepsilon_{\mathrm{lb}}$, and certified activity
+and cap conditions at the base point. The certificate is exact if all
+slacks, matrix rows, competitor bounds, and cap conditions are checked
+in exact or interval arithmetic.
+\end{definition}
+
+\begin{proposition}[When the tangent theorem applies at finite depth]
+\label{prop:finite-depth-handoff-v50}
+If a handoff certificate exists at $\bar\varepsilon$, then the complete
+set-valued stage-history equality of
+Proposition~\ref{prop:tangent-sequential-v27} holds at
+$\bar\varepsilon$, and the finite-depth sign is a consequence of the
+exact tangent theorem. Without that certificate, an archived
+floating-point active set or a nonzero feasibility residual prevents
+such an implication. The depth-$0.125$ metabolic experiment is
+therefore an independent numerical realization unless and until its
+exact handoff data are supplied; it is not a hidden extra hypothesis
+of the tangent theorem.
+\end{proposition}
+\begin{proof}
+The radius in Proposition~\ref{prop:tangent-sequential-v27} is explicit,
+so the inequality $\bar\varepsilon\le\varepsilon_{\mathrm{in}}$ is the
+only missing analytic condition for specializing the set-valued
+history equality to $\bar\varepsilon$. The certificate supplies it.
+If exact activity or feasibility is unavailable, the hypotheses of
+the exact proposition have not been verified, and no logical
+implication to the archived solver output follows.
+\end{proof}
+
+For the pinned $\mathrm{zwf}\text{--}\mathrm{gnd}$ pair, the direct v48
+endpoint certificate and the v49 tracking error budget independently
+cover the same depth $\varepsilon=1/8$. The exact finite-depth
+conclusion in that one case therefore does not depend on a tangent
+handoff. This does not retroactively certify other archived trajectories
+or make an unverified active-set calculation exact.
+
+\subsection{Independence and controlled algorithmic interventions}
+
+\begin{definition}[Pipeline-independence manifest]
+\label{def:pipeline-independence-v50}
+For two computational runs, a \emph{pipeline-independence manifest} marks
+each of the following stages as either independently varied or shared:
+model acquisition, model parsing, GPR evaluation, medium construction,
+objective construction, solver, solver tolerances, active-set
+classification, tie-break, and postprocessing. A claim of independent
+validation must name at least one independently varied stage whose
+error the comparison is designed to detect and must justify that the
+remaining shared stages cannot generate the same discrepancy.
+\end{definition}
+
+\begin{proposition}[Scope of cross-engine agreement]
+\label{prop:cross-engine-scope-v50}
+Agreement between two runs with shared preprocessing is evidence about
+the stages marked independent in
+Definition~\ref{def:pipeline-independence-v50}; it is not independent
+evidence against a defect in any shared stage. In particular, two LP
+engines fed the same parsed model, GPR truth table, and objective can
+reproduce the same parser or biological-semantics error while agreeing
+on every returned flux. Such agreement is a solver-realization check,
+not independent biological validation.
+\end{proposition}
+\begin{proof}
+A shared stage is a common deterministic input to both runs, so its
+error is common to the two outputs. Varying only the solver cannot
+distinguish that error from a correct common input. The conclusion
+about independence is therefore stage-relative and does not depend on
+the number of agreeing engines.
+\end{proof}
+
+\begin{definition}[Controlled selector intervention]
+\label{def:selector-intervention-v50}
+A \emph{controlled selector intervention} holds the exact model,
+medium, labels, preprocessing, and evaluation metric fixed and changes
+only the selection rule or a declared objective perturbation. The
+resulting change in AUC, correlation, $\kappa$, or gain/loss counts is
+an algorithmic effect of that selection rule. It is a causal statement
+about the numerical pipeline, not about a biological mechanism.
+\end{definition}
+
+The nitrogen, phosphate, iron, and trace-metal comparisons can be
+reported as controlled selector interventions when their manifests
+verify the fixed-stage conditions of
+Definition~\ref{def:selector-intervention-v50}. Under that
+interpretation, the supported conclusion is that the declared
+selection rule changes the in-silico ranking at the sampled levels.
+Degeneracy is a candidate explanation to be tested by objective
+perturbations and exact face certificates; it is not asserted to be
+necessary, sufficient, or biological.

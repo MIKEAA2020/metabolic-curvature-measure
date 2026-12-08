@@ -1,0 +1,33 @@
+\section{Certified repair and order transfer for the selected paths}\label{sec:selected-repair-v35}
+The preceding witnesses prove nonemptiness but deliberately yield zero order difference. We now return to the \emph{archived selected paths} and construct different exact states close to them. The result establishes exact feasibility and tracking consequences for these repaired references, while leaving the L1-optimality and selection robustness questions open.
+
+\begin{computationalresult}[Exact repairs of the twelve archived paths]\label{result:selected-repair-v35}
+Under the exact model and intervention interpretation of Computational result~\ref{result:exact-flux-witnesses-v34}, the accompanying rational certificates give first- and joint-stage replacements for both orders, both gene pairs and all three intervention depths: $24$ noninitial rational vectors in total. Each satisfies all $1919$ mass-balance equations and the appropriate $2719$ reaction bounds exactly. Every joint-stage replacement also satisfies the ensuing single-intervention and baseline bounds, so the two releases can be exact identities. Combined with the rational initial reference $v^0$, the five repaired endpoints of each path lie within L1 distance $1/20000=5\cdot10^{-5}$ of the corresponding archived binary64 vectors, with a largest observed exact distance approximately $3.090\cdot10^{-5}$. Every repaired endpoint has biomass margin $>0.36$ above the fixed half-archived-WT cutoff, and every changing-stage displacement has Euclidean norm $<8$. The exact final forward-minus-reverse biomass differences are strictly negative in all six pair/depth cases; their decimal approximations and certified tracking-error bounds are in Table~\ref{tab:selected-repair-v35}.
+\end{computationalresult}
+The independent verifier evaluates all displayed feasibility, distance, sign and margin inequalities using rational arithmetic and a Boolean-AST gene-rule interpreter. The constructions use numerical LP searches within exact nullspaces, but solver statuses are not used to certify the result. Full rational vectors, input hash and separate construction and verification programs are in \texttt{selected\_repair/}. These are feasible replacements close to the selected states, not proofs that the replacements are L1 minimizers for either the original or the repaired anchor. Section~\ref{sec:certified-nearoptimal-v36} establishes quantitative suboptimality bounds for the repaired anchors, without claiming exact optimality. The exact decimal/binary input interpretation and potential last-bit bound differences remain as stated in Section~\ref{sec:exact-feasibility-v34}.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}\hline
+Pair & $\varepsilon$ & Repaired $\Delta$ & Upper bound at $K=3$\\\hline
+sdhD--nuoG & $1/8$ & $-0.010125515$ & $0.007318583$\\
+ & $1/16$ & $-0.005072912$ & $0.003658763$\\
+ & $1/32$ & $-0.002552950$ & $0.001828829$\\
+zwf--gnd & $1/8$ & $-0.001541967$ & $0.000696449$\\
+ & $1/16$ & $-0.000769086$ & $0.000348231$\\
+ & $1/32$ & $-0.000384520$ & $0.000174119$\\\hline
+\end{tabular}
+\caption{Rounded display only; strict comparisons are checked with exact rational quantities. The last column bounds the sum of the two endpoint tracking errors, not a measured error.}\label{tab:selected-repair-v35}
+\end{table}
+
+\begin{corollary}[Exactly feasible constrained tracking preserves the repaired signs]\label{cor:selected-order-transfer-v35}
+For each of the twelve repaired endpoint sequences of Computational result~\ref{result:selected-repair-v35}, interpolate state and control bounds with common smoothstep weights across four equal stages of duration $T>0$. Starting at $v^0$, the ideal constrained tracking process of Proposition~\ref{prop:polyhedral-sweeping} exists uniquely. With zero disturbance and normalized gain $K=kT\ge3$, its final forward-minus-reverse biomass difference is strictly negative in each of the six pair/depth comparisons. For $K\ge34$, both this endpoint-sign conclusion and positive biomass margin throughout each trajectory hold.
+\end{corollary}
+\begin{proof}
+The exact endpoint feasibility and common convex interpolation imply a nonempty Lipschitz moving polyhedron, and the repaired reference is feasible and $C^1$. Thus Proposition~\ref{prop:polyhedral-sweeping} applies. For a path let $d_0,d_1$ be the first two reference displacement norms. Both release displacements vanish exactly. The tracking estimate, integrated over the smoothstep stages, gives at the final time
+\[
+ E_4\le J(K)\bigl(e^{-3K}d_0+e^{-2K}d_1\bigr),\qquad
+ J(K)=6\int_0^1 e^{-K(1-s)}s(1-s)\,ds.
+\]
+At $K=3$, writing $q=e^{-3}$ gives $J(3)=\frac29(1+5q)$. The positive Taylor sum through degree eight proves $e^3>20$, hence $q<1/20$ and $J(3)<5/18$. The verifier uses rational upper bounds on each $d_j$ and checks that the sum of the two corresponding $E_4$ bounds is strictly below the absolute exact biomass difference in every row of Table~\ref{tab:selected-repair-v35}. The same conclusion holds for all larger $K$, because the convolution integrands decrease pointwise. For the all-times condition, the reference speed is less than $12/T$ and its biomass margin is $>0.36$. At $K\ge34$, the tracking bound with zero initial error is less than $12/34<0.36$, which preserves positive biomass margin by the unit-norm biomass readout.
+\end{proof}
+These conclusions apply to the specified repaired paths and idealized controller, not to all admissible L1 selections, the unmodified floating-point trajectories, or biological measurements. In particular, closeness and preserved sign do not certify that the repaired endpoints are sequential L1 optima. The rational inequalities replace the earlier floating-point endpoint-root diagnostic for this selected-reference transfer, but they do not certify the optimizer or identify a physiological relaxation gain.

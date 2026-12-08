@@ -1,0 +1,46 @@
+\section{A selection-complete sign certificate near the exact first-stage faces}\label{sec:global-sign-v46}
+The fixed-dual gap identity of Lemma~\ref{lem:dual-face-v43} lets us replace a single exact optimizer by an entire quantified near-optimal first-stage sublevel. It also gives safe coordinate restrictions for interval propagation, without assuming that a near-optimal point lies near any particular optimizer in norm.
+
+\begin{lemma}[Coordinate restrictions from a dual-gap budget]\label{lem:gap-coordinates-v45}
+Under the hypotheses and notation of Lemma~\ref{lem:dual-face-v43}, suppose the dual bound $D$ is attained and $x\in C$ has $\|x-a\|_1\le D+\eta$ for $\eta\ge0$. Then
+\[
+\begin{array}{ll}
+q_j>0\ \Rightarrow\ x_j\le \ell_j+\eta/q_j,&
+q_j<0\ \Rightarrow\ x_j\ge u_j-\eta/(-q_j),\\
+1+h_j>0\ \Rightarrow\ x_j\ge a_j-\eta/(1+h_j),&
+1-h_j>0\ \Rightarrow\ x_j\le a_j+\eta/(1-h_j).
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The exact gap identity expresses the objective excess as a sum of nonnegative coordinate terms, so each individual term is at most $\eta$. The two $q$-bounds follow from the appropriate endpoint minimum. For $x_j<a_j$, the absolute-value term is $(1+h_j)(a_j-x_j)$, giving the lower restriction; it is automatic when $x_j\ge a_j$. The upper restriction is analogous. No assertion of closeness to a chosen optimizer is used.
+\end{proof}
+
+\begin{computationalresult}[Global first-stage selector robustness at an explicit tolerance]\label{result:global-sign-v46}
+In the pinned iML1515 zwf--gnd case at $\varepsilon=1/8$, let $\omega\in\{\mathrm F,\mathrm R\}$ index the two orders. Write $C_{1,\omega}$ for the exact first-stage feasible set, $a_\omega$ for its pinned wild-type reference, and
+\[
+ d_{1,\omega}^*=\min_{x\in C_{1,\omega}}\|x-a_\omega\|_1.
+\]
+Write $C_{2,\omega}$ for the exact joint-stage feasible set. Its optimum depends on the preceding anchor: for each $x_\omega\in C_{1,\omega}$, set
+\[
+ d_{2,\omega}^*(x_\omega)=\min_{y\in C_{2,\omega}}\|y-x_\omega\|_1.
+\]
+Allow every pair of exactly feasible choices $(x_\omega,y_\omega)$ satisfying
+\[
+ \|x_\omega-a_\omega\|_1\le d_{1,\omega}^*+10^{-6},\qquad
+ \|y_\omega-x_\omega\|_1\le d_{2,\omega}^*(x_\omega)+10^{-5}
+ \quad(\omega\in\{\mathrm F,\mathrm R\}).
+\]
+Then every forward--reverse combination satisfies the strict bound
+\[
+ \Delta_{\rm biomass}\le -\frac{4137073611}{10^{15}}
+ =-0.000004137073611<0.
+\]
+Exact first-stage and exact joint-stage optimizers are included. The result applies to this one model, pair, intervention depth and declared tolerances; it is not a claim for the larger $10^{-5}$ first-stage tolerance, other cases, or physiological kinetics.
+\end{computationalresult}
+\begin{proof}
+The independent first-stage primal--dual checker verifies that the two exact bounds in Computational result~\ref{result:exact-first-optima-v42} are attained. With $\eta=10^{-6}$, Lemma~\ref{lem:gap-coordinates-v45} and the previously checked first-stage outer boxes yield outward-rounded rational coordinate boxes containing the whole declared sublevels. An independent checker replays the exact stoichiometric interval deductions. Eleven closed binary splits cover both orders; one of the thirteen terminal boxes is infeasible by a separately replayed rational row contradiction, leaving seven forward and five reverse boxes.
+
+For each surviving box, an independent rational verifier checks the relevant exactly feasible joint competitors and residual-corrected dual readout bound, using finite box bounds and upward-rounded rational sums. The forward contribution is bounded above by $34869424987367/40000000000000$; the negative reverse contribution is bounded above by $-435869880878893/500000000000000$. Their sum is the stated negative bound. Numerical LPs supply multipliers only; numerical solver status and numerical branch infeasibility do not establish the result. The complete certificate and replay program are supplied under \texttt{selector\_gap\_work/}.
+\end{proof}
+For the exact first-stage optimal faces, a separate replay gives the upper bound $-52907694699/(2\cdot10^{14})\approx-0.000264538473495$ with the same joint tolerance. These are global over the corresponding first-stage selector classes, not just the local anchor neighborhoods of Section~\ref{sec:asymmetric-v44}. The older positive bound in Computational result~\ref{result:global-extended-v42} remains a valid but inconclusive outer bound for the wider $10^{-5}$ first-stage sublevel; the direct endpoint certificate in Section~\ref{sec:direct-endpoint-sign-v47} resolves its sign gap. No global tracking result is inferred without separately verifying the enlarged class's trajectory and margin hypotheses.
