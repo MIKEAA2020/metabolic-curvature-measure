@@ -1,0 +1,81 @@
+# Independent proof audit of the general-dimension arguments in manuscript_v37L
+
+Where I say "verified", I re-derived the algebra by hand.
+
+**Bottom line.** Most of the general-p machinery is sound. Two points matter beyond repair-level gaps:
+- The continuity hypothesis (Assumption 1) appears to follow from uniqueness for the engine as described.
+- The quadratic-exactness step in Theorem B′(iv) is justified by a non sequitur and is only checked for p=2.
+
+## Substantive findings
+
+**1. Boundary matching follows from uniqueness (Prop. lexpwa, Assumption 1, the "genuine hypothesis" remark).** In the class the proposition covers, I believe uniqueness on all of Θ already forces the selector to be Lipschitz. The class has fixed functionals c_k, θ only in right-hand sides, and Lipschitz cutoffs.
+
+The argument is by Hoffman's lemma. For fixed M, the sets P(q) = {x : Mx ≤ q} satisfy d_H(P(q), P(q′)) ≤ κ|q − q′| whenever both are nonempty. Induct over stages:
+- F₀ has right-hand side b + Bθ, which is affine.
+- φ₁ = max c₁ᵀx over F₀(θ) is Lipschitz.
+- F₁ = F₀ ∩ {c₁ᵀx ≥ g₁(θ)}, where g₁ = φ₁ or max{ℓ, φ₁ − δ·max(1,|φ₁|)}. This is a fixed system matrix with a Lipschitz right-hand side, so F₁ is Hausdorff-Lipschitz.
+- Continue to the last stage. A singleton F_K then gives a Lipschitz selector.
+
+The engine's tolerances, max{ℓ_bio, ·} and the split caps max{u,0} are all Lipschitz, so it falls in this class. Four consequences:
+- The remark's counterexample ("maximize θx") puts θ in the stage-1 objective, so it lies outside the class.
+- "Piecewise affinity does not imply continuity" is therefore not true for the class Prop. lexpwa covers.
+- Assumption 1 reduces to all-parameter uniqueness. The boundary-matching half of the 16-triangle certificate becomes redundant, and the open item outside 𝒟 is uniqueness only.
+- The closed-cell induction in Appendix C silently uses that φ_j equals its cell-wise affine extension on cell boundaries. That is continuity of φ_j, which Hoffman supplies.
+
+**2. Hypothesis and genericity mismatch for split variables (needs checking).** Prop. lexpwa asks for a singleton in x = (v,f,r), but the final objective wᵀv acts on v only. The stage-3 budget has positive slack, δ_s·max(1,|s₂*|) ≥ 10⁻⁹.
+
+If the budget is slack at an optimum, then (f_r, r_r) → (f_r+ε, r_r+ε) leaves v and the objective unchanged. The face is then not a singleton in x even when v* is unique. The sufficient condition "wᵀd ≠ 0 for every nonzero d ∈ 𝒟" also cannot hold for any d with d_v = 0. For such d, {w : wᵀd = 0} is all of w-space rather than a hyperplane, so the probability-one argument is vacuous there.
+
+The fix costs nothing. State the hypothesis for the v-projection. Lipschitz continuity survives linear images, and v-components of basic solutions are affine on basis cells. Genericity then only needs wᵀd_v ≠ 0 for edge directions with d_v ≠ 0. I can't tell from the text whether the budget is slack at the actual optima.
+
+**3. Theorem B′(iv), quadratic exactness (Appendix C, step (a)).** "Scaling homogeneity gives S_C(q_H) = c(P)h^p H with a dimensionless constant" does not follow. Homogeneity and linearity give S_C(q_H) = h^p L_P(H) for some linear map L_P on symmetric matrices. Nothing forces L_P to be a scalar multiple of the identity. The identity c(P)h^p = |C| is then only checked for the p=2 right-triangle lattice.
+
+I re-derived that case. For the (1,−1) diagonal the atoms are b·h²·𝟏𝟏ᵀ, (a−b)h²·e_x e_xᵀ and (c−b)h²·e_y e_yᵀ, and they sum to h²H. For the (1,1) diagonal they are −b·h²·(1,−1)(1,−1)ᵀ, (a+b)h²·e_x e_xᵀ and (b+c)h²·e_y e_yᵀ, which also sum to h²H.
+
+A rigorous argument for any periodic simplicial complex in any dimension:
+- For quadratic q and a lattice translation τ_a, q∘τ_a − q is affine, and P1 interpolation reproduces affine functions.
+- So ∇q_h − ∇q is lattice-periodic.
+- On a fundamental domain Q, ∫_Q D²q_h = |Q|H, because the boundary fluxes of a periodic field cancel on opposite faces.
+- This requires the facet-to-cell assignment to pick exactly one representative per lattice orbit. State that explicitly.
+
+Two smaller points in the same proof:
+- Boundary cells have incomplete facet sums, so ρ_h(C) = D²u(x_C) + O(h) fails there. The count is h^{−(p−1)} cells of volume h^p with O(1) error, which is O(h) in total. The rate stands, but it needs a line.
+- The remainder estimates in (b) are needed on the patch of cells carrying C's assigned facets, not on C alone.
+
+**4. Theorem B′(ii), flat-norm convergence.** The ε-net argument uses weak convergence for net elements that are Lipschitz on the compact Ω and need not vanish on ∂Ω. Weak convergence was proved only for C_c^∞(Ω). The global TV bound does not control a boundary strip.
+
+The step also relies on (iii)'s mass bound, which is stated under quasi-uniformity, while (ii) is stated for shape-regular families. I believe local shape regularity suffices: Σ_F |F|·|[∇u_h]_F| ≲ Σ_τ h_τ^p |u|_{C²}. The same bound localizes to a strip of width δ, giving ≲ max(δ,h). The claim is true, but the proof as written has a gap.
+
+**5. Proposition alex and Proposition dualface.**
+- "Optimum attained at one of finitely many vertices" fails whenever S has dependent rows. The dual set D then contains the lineality space {(y,0,0) : Sᵀy = 0} and has no vertices. Dependent rows (conserved moieties) are typical at genome scale. The conclusion survives after quotienting y by ker Sᵀ.
+- The "max rule" in the dual-face proof is applied over the non-compact index set D. After the quotient, g is a finite max of affine functions. Rays r in D*(θ_v) satisfy T(r) = 0 only if θ_v lies in the interior of dom Φ, because an affine function that is ≤ 0 on the domain and vanishes at an interior point is identically zero. That hypothesis is missing. At a boundary point, ∂g is unbounded.
+
+**6. Theorem B′(iii), one-dimensional TV convergence.** It is proved for u ∈ C², but it is advertised for LP value functions, which are piecewise affine and not C². The extension is short. The interpolant of a concave function is concave, μ_h has total mass |slope(last cell) − slope(first cell)|, and the end-cell secant slopes converge to the one-sided derivatives. Add it as a lemma.
+
+I'd also state the real reason one-signedness is special. In the paper's 2x² − xy + 2y² example, b = −1, so the diagonal atom b·𝟏𝟏ᵀ is negative semidefinite. The interpolant of a convex function is therefore not convex on that mesh. Even in the nuclear norm the ratio is 12/8, not 1.
+
+## Minor items
+- **Path decomposition, scalar identity.** Second differences run over j = 1..N−1, so an event in the first or last mesh cell is only partly counted. The identity needs events in (t₁, t_{N−1}), not just "interior".
+- **Mollifier regularity.** Theorem B′(v) and its corollaries use ‖D²φ‖_{L¹}, so φ ∈ C²_c is needed. The statement says only "nonnegative, compactly supported, unit-mass".
+- **Prop. maatom wording and notation.**
+  - "Three facets meet" should be "three cells", since facets are edges at p=2.
+  - n_i means gradients here but unit normals elsewhere.
+  - "det D²f({v})" is notation for the Monge–Ampère measure of {v}, not a determinant of the Hessian measure.
+  - The simplex formula |det J|/p! needs exactly p+1 cells at v.
+- **Remark on TV failure.** It should say which diagonal it uses. The ratios 3 − 1/n and 1.4 − 1/n, and the values 2.9922 and 1.3922 at n=128, check out. The count is n(n−1) interior edges each way plus n² diagonals.
+- **"Finite" measures.** "Finite" in Props. twolayer(i) and alex needs a bounded domain. Otherwise it is "locally finite".
+- **Prop. seclaw.** It is p=2 only, though it sits in the general-p appendix. Its content is that the angle-defect measure converges to the intrinsic curvature measure K dA. As a density on parameter space that is K√(1+|∇u|²), which is a change of reference measure rather than an estimator bias. Part (c) of its proof is an outline resting on Cheeger–Müller–Schrader.
+
+## Verified without change
+- The path decomposition identity and the scalar mesh identity (the α/(1−α) split).
+- Props. twolayer, maatom's determinant formulas and Prop. dichotomy.
+- Props. concave-hessian-stability, localized-reconstruction and the value-hessian-coarse and smoothed-reconstruction corollaries. I checked each term, including the h/σ, δ/σ² and σ scalings.
+- Theorem B′(i), the interpolation bound in (ii), the upper bound in (iii), and (v). The interpolation bound ½h²|u|_{C²} needs no shape regularity.
+- The worked example, including both tie-break variants.
+
+## Not checked
+- All numerical "machine-verified" values.
+- The 16-triangle certificate on 𝒟.
+- The cited convergence theorem in seclaw (c).
+
+One thing outside the requested scope, which I haven't verified: the Glivenko–Cantelli constant C = ∫√(F(1−F)) is quoted as the prediction for the mean W₁ distance. As far as I recall, the del Barrio–Giné–Utzet limit for the mean carries an extra factor √(2/π), so the definition used there is worth a check.
