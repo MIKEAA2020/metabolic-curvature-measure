@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "exact final-time tracking over the full v48 pinned selector class",
+  "model": "iML1515",
+  "pair": [
+    "b1852",
+    "b2029"
+  ],
+  "epsilon": "1/8",
+  "first_stage_tolerance": "1/100000",
+  "joint_stage_tolerance": "1/100",
+  "leaves": {
+    "forward": 5,
+    "reverse": 11,
+    "total": 16
+  },
+  "release_boxes": {
+    "baseline": "exact nesting verified",
+    "b1852": "exact nesting verified",
+    "b2029": "exact nesting verified"
+  },
+  "D0_first_displacement_sum": "297173195038767944388640325326651/42534349020000000000000000000000",
+  "D1_second_displacement_sum_at_joint_tolerance": "1409599435905133550537647/300000000000000000000000",
+  "D0_upper_used": "6986664/1000000",
+  "D1_upper_used": "4698666/1000000",
+  "q_upper_at_K5": "1/100",
+  "J5_upper": "921/6250",
+  "exact_error_expression_upper": "20282637990100124627148669041178631/283562326800000000000000000000000000000",
+  "coarse_error_upper_used": "179/2500000",
+  "reference_difference_upper": "-358296402177/1000000000000000",
+  "tracked_difference_upper": "-286696402177/1000000000000000",
+  "tracked_difference_upper_approx": -0.000286696402177,
+  "K_min": 5,
+  "monotonicity": "J(K), q^2, q^3 are nonincreasing for K>0"
+}

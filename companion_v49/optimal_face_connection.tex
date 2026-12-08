@@ -1,0 +1,39 @@
+\section{From dual certificates to optimal faces and local sign transfer}\label{sec:optimal-face-v43}
+An exact dual certificate does more than certify a single objective value: it exposes the whole first-stage optimal face and quantifies the budget available to every near-optimal point. This links the dual certificates of Section~\ref{sec:exact-optima-v42}, the selection-complete polyhedral viewpoint of Theorem~\ref{thm:selection-complete-v33}, and the local sign theorem of Computational result~\ref{result:anchor-robustness-v37}.
+
+\begin{lemma}[Exact gap decomposition and exposed optimal face]\label{lem:dual-face-v43}
+Let $C=\{x:Sx=0,\ \ell\le x\le u\}$ be nonempty with finite bounds, let $a\in\mathbb R^n$, and choose $h$ and $\lambda$ with $|h_j|\le1$. Put $q=h+S^T\lambda$, $m_j=\min\{q_j\ell_j,q_ju_j\}$, and $D=\sum_jm_j-h^Ta$. Every $x\in C$ satisfies the exact identity
+\[
+ \|x-a\|_1-D=\sum_j\bigl(|x_j-a_j|-h_j(x_j-a_j)\bigr)
+ +\sum_j(q_jx_j-m_j),
+\]
+and every summand on the right is nonnegative. If some feasible $x^*$ attains $\|x^*-a\|_1=D$, then the exact minimizers are precisely the points $x\in C$ satisfying, for every $j$,
+\[
+ \begin{array}{ll}
+ q_j>0\Rightarrow x_j=\ell_j, & q_j<0\Rightarrow x_j=u_j,\\
+ |h_j|<1\Rightarrow x_j=a_j, &
+ h_j=1\Rightarrow x_j\ge a_j,\quad h_j=-1\Rightarrow x_j\le a_j.
+ \end{array}
+\]
+For every $\delta\ge0$, the $\delta$-near-optimal first-stage set is exactly the set of points in $C$ for which the displayed nonnegative sum is at most $\delta$; it has a linear extended formulation using epigraph variables for $|x_j-a_j|$.
+\end{lemma}
+\begin{proof}
+Expand the right-hand side and use $q^Tx=h^Tx$ on $Sx=0$. The first summand is nonnegative because $|h_j|\le1$; the second is the excess over the minimum of $q_jx_j$ on the coordinate interval. When the feasible witness attains $D$, weak duality makes $D$ the exact optimum. A sum of nonnegative terms vanishes exactly when each term vanishes, giving the displayed coordinate conditions. The same identity gives the near-optimal sublevel; an epigraph variable $t_j\ge\pm(x_j-a_j)$ makes the budget linear. Projecting away $t$ is exact because $t_j=|x_j-a_j|$ is admissible.
+\end{proof}
+Unlike the general complementarity enumeration, this description uses a \emph{fixed attained dual} and requires no first-stage binary complementarity choices. It does not by itself control the size or diameter of the exposed face, solve the second-stage selection problem, or imply that the face lies in a local robustness ball. To transfer the local theorem globally it would suffice to certify, for each order, containment of its entire relevant first-stage sublevel in the corresponding ball; exact coordinate bounds may yield such a containment certificate, but the stated inequality must be checked rather than inferred from a small objective gap. For the reverse case below, this particular containment is false; Section~\ref{sec:asymmetric-v44} addresses an asymmetric alternative.
+
+\begin{computationalresult}[Checking the local connection on exact optima]\label{result:local-optima-v43}
+For the two explicitly certified optimal first-stage witnesses in Computational result~\ref{result:exact-first-optima-v42}, their $L^1$ distances from the corresponding repaired first-stage anchors used in Computational result~\ref{result:anchor-robustness-v37} are approximately $0.001090012536816$ forward and $0.001503699357584$ reverse. The case-specific radius in that result is $0.0012$. Hence the forward witness is inside its local ball, while this reverse witness is outside its ball.
+\end{computationalresult}
+\begin{proof}
+The supplied independent checker recomputes the two exact optimality certificates, checks the respective repaired and optimal fluxes against the intervention constraints, forms the distances as exact rational sums, and compares them with $12/10000$. The decimals displayed here are approximations. These are statements about the two named witnesses only: the reverse calculation does not exclude other reverse optima inside the ball, and the reverse witness disproves containment of the entire reverse optimal face and every nonnegative-tolerance near-optimal sublevel in that ball.
+\end{proof}
+The forward witness thus satisfies one of the two anchor conditions for the existing local negative-sign and tracking transfer. The particular pair of optimal witnesses does not satisfy both anchor conditions, so invoking the two-order local conclusion for that pair would be invalid without an additional argument. This separates the now-exact first-stage objective question from the global selector and dynamical-transfer questions. The later v47 certificate resolves the global selector sign only for its pinned pair, model, depth, and tolerances; application-specific dynamical transfer remains conditional.
+
+\begin{computationalresult}[Exact first-stage optima with joint-selection sign transfer]\label{result:exact-optima-local-sign-v43}
+For the same zwf--gnd instance at $\varepsilon=1/8$, there exists a pair of exactly optimal first-stage anchors, one for each order, such that for \emph{every} pair of exactly feasible joint-stage choices within $10^{-5}$ of their respective joint optima, the forward-minus-reverse biomass difference is at most $-0.0003013$. Exact joint optimizers are included. Under the ideal constrained-tracking hypotheses of Corollary~\ref{cor:anchor-tracking-v37}, the endpoint sign also transfers for $K\ge5$, and the stated all-times positive-margin guarantee holds for $K\ge95$.
+\end{computationalresult}
+\begin{proof}
+A second pair of explicitly supplied rational first-stage fluxes is exactly feasible and has objective values equal to the independently verified exact optima of Computational result~\ref{result:exact-first-optima-v42}. Exact rational $L^1$ distances from the repaired local anchors are approximately $2.185584\cdot10^{-6}$ and $2.542129\cdot10^{-6}$; both are strictly below $0.0012$. The independent checker verifies feasibility, objective equality and both strict comparisons. Computational result~\ref{result:anchor-robustness-v37} therefore applies simultaneously to this pair and yields the quoted negative bound for all declared joint choices. Its tracking corollary gives the conditional gain statements. The numerical proximity search is only a source of candidates, not part of the proof.
+\end{proof}
+The existential quantifier over the two exact first-stage optimizers is essential: this result does not cover all first-stage optimizers or all near-optimal first-stage choices, and it does not identify the archived numerical anchors or biological dynamics with the constructed ones.
