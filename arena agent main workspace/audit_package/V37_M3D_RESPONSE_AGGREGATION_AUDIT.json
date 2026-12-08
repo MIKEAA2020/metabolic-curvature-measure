@@ -1,0 +1,106 @@
+{
+  "title": "Active-branch M3D response aggregation sensitivity",
+  "branch": "arena/c19b87ca-metabolic-curvature-measure",
+  "head_at_run": "4610ba48fe0bd27e1a118a5b853d53a3a93cbcb4",
+  "purpose": "Reconstruct the published max-absolute four-timepoint endpoint and compare exploratory response aggregations; not independent validation or a confirmatory reanalysis.",
+  "method": "Mean duplicate probes per locus; mean of five glucose-reference chips; each stationary contrast averages two replicates before subtracting the same reference mean. Compare max/mean/median/RMS absolute contrasts across t135/t330/t480/t720 and signed t720.",
+  "sample": {
+    "n_probe_set_descriptions": 7459,
+    "n_expression_loci_after_probe_collapse": 4297,
+    "n_score_rows_total": 433,
+    "n_score_genes_nonzero": 424,
+    "n_reference_chips": 5,
+    "n_replicates_per_timepoint": {
+      "t135": 2,
+      "t330": 2,
+      "t480": 2,
+      "t720": 2
+    },
+    "n_operon_clusters": 276,
+    "absolute_contrast_within_gene_sd_median": 0.3280309212784854,
+    "absolute_contrast_within_gene_sd_q25_q75": [
+      0.18644664838076566,
+      0.5940547301745028
+    ],
+    "max_minus_mean_absolute_response_median": 0.35353174999999915,
+    "max_to_mean_absolute_response_ratio_median": 1.4948011718104874,
+    "same_gene_ordering_max_vs_mean_spearman": 0.9692450468746309,
+    "same_gene_ordering_max_vs_median_spearman": 0.939910265189978
+  },
+  "published_max_reconstruction": {
+    "matched_genes": 433,
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0
+  },
+  "score_associations_on_same_424_nonzero_score_genes": {
+    "max_abs_4time": {
+      "pearson_r": 0.3953508721724238,
+      "pearson_p_nominal": 2.5828973740050062e-17,
+      "spearman_rho": 0.4294854014749407,
+      "spearman_p_nominal": 1.8487148371089145e-20,
+      "operon_cluster_bootstrap_95CI": [
+        0.28047281977283817,
+        0.4965974187076521
+      ]
+    },
+    "mean_abs_4time": {
+      "pearson_r": 0.3549605251590917,
+      "pearson_p_nominal": 4.911782114552612e-14,
+      "spearman_rho": 0.3953819933727112,
+      "spearman_p_nominal": 2.5668536073170257e-17,
+      "operon_cluster_bootstrap_95CI": [
+        0.2387674631808807,
+        0.46561990880592835
+      ]
+    },
+    "median_abs_4time": {
+      "pearson_r": 0.3624279237072161,
+      "pearson_p_nominal": 1.3155634180700891e-14,
+      "spearman_rho": 0.40286883899166326,
+      "spearman_p_nominal": 5.623971059030173e-18,
+      "operon_cluster_bootstrap_95CI": [
+        0.24939462193154346,
+        0.47519284312096816
+      ]
+    },
+    "rms_abs_4time": {
+      "pearson_r": 0.3754107550205211,
+      "pearson_p_nominal": 1.2250809775027172e-15,
+      "spearman_rho": 0.4158639578052133,
+      "spearman_p_nominal": 3.67539583489919e-19,
+      "operon_cluster_bootstrap_95CI": [
+        0.26158416179539734,
+        0.4818578210456989
+      ]
+    },
+    "signed_t720": {
+      "pearson_r": -0.27656417332463434,
+      "pearson_p_nominal": 6.982951066003369e-09,
+      "spearman_rho": -0.3206529741813409,
+      "spearman_p_nominal": 1.3559173844950949e-11,
+      "operon_cluster_bootstrap_95CI": [
+        -0.3986192692739038,
+        -0.14605264181362154
+      ]
+    }
+  },
+  "cluster_bootstrap": {
+    "unit": "operon; gene-weighted estimand; replacement sampling",
+    "seed": 20261202,
+    "draws": 5000,
+    "scope_note": "Does not adjust for overlapping regulon, iModulon, pathway, or other dependence structures."
+  },
+  "per_gene_table": {
+    "path": "arena agent main workspace/audit_package/V37_M3D_RESPONSE_AGGREGATION_PER_GENE.csv",
+    "sha256": "375cdb164bb9c379409d5bb2d94e97d6cea8ab5e402f2f59a7824799b0c47752"
+  },
+  "input_sha256": {
+    "arena agent main workspace/revision_reproducibility/data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6_chips907probes4297.tab": "abca6ad10106d4f0201b6d4b67b2e19c7472f898cf28010284ecc34aad71e142",
+    "data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6.probe_set_descriptions": "ae8f459529059b723fd9d158907c1c312c7bc9dc271ee782aaf9f0c806662e70",
+    "download/deepseek_bridge/v6_layer_decision.csv": "894fa4a2afe82295a146e9bd1021639741db5c9b2edd76e39d8d0da3a998ed70",
+    "data/precise/data/gene_info.csv": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d",
+    "download/novelty_v20_e27_schmidt_replication.csv": "cd065b12e7aad118026ce120391189cbebd3acbd9ea8a24f87642b1901a2908a"
+  },
+  "analysis_script_sha256": "537562613f3332c803f53312f93f01b7aec25e616211edc193b7c2d6f60926e8",
+  "interpretation": "The max-over-four endpoint is reproduced to floating-point precision. Alternative absolute summaries remain positively associated but are exploratory construction sensitivities; the signed terminal contrast is negative. These results support a magnitude association rather than signed-induction prediction. Operon bootstrap intervals do not resolve overlapping annotation dependence."
+}

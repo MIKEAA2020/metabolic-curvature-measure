@@ -1,0 +1,266 @@
+{
+  "title": "Active-branch post-hoc multiplicity audit",
+  "analysis_script": "arena agent main workspace/audit_package/v37_multiplicity_audit.py",
+  "analysis_script_sha256": "b984d7b69aa8cef8c3794c307caf7a7212c6781eb0bedfc8ad6922d73a1f7b48",
+  "input_sha256": {
+    "download/m1_m3/m1_summary.json": "f3523a9d8da413b28745dd47f13ededfece2583f9f78e1144bbd51c097d08b4f",
+    "scripts/m1_active_set_curvature.py": "3b547236b57eb158f2f72929c72cf0d43e8b5b2a17c06e039522fbd2218f30b0",
+    "download/v17_insight_substantiation.json": "24ea203afa7ef44a8f038105c28f04db54143419951cfb1a2a7895acf7ce7456",
+    "scripts/v17_insight_substantiation.py": "b1ec20d219f24baf2c50ceac411276ecd70df1c807d16fbc1b87c10c1e47c166",
+    "download/deepseek_bridge/v5_e24_recalibration.json": "bd93ce961444bf0dcd34ba22e8448337645ab6fac8f5c600cf677cf8f5f16f57",
+    "arena agent main workspace/audit_package/V37_PAIR_COUNT_ADJUDICATION.json": "0dd14d2b8fd7076a13da34327ea14b6564a5570119bdabcbacaef3e9a71c5de5",
+    "arena agent main workspace/audit_package/v37_pair_count_adjudication.py": "dac241c910c451c2d619ab2e8eb2f54210704518b9140be7270eb813586b2ca4",
+    "arena agent main workspace/audit_package/V37_REGULON_SCORE_JOIN_AUDIT.json": "dccdbd4b218248f13b5b0e7f66ca5cf0b3736a03c4db5b8118bb20acf5211fad",
+    "arena agent main workspace/audit_package/v37_regulon_score_join.py": "a0238c02d8bd55d7daaaf3d56b1baa4cb01f2986c41fcedadbe656bd41f8f535",
+    "arena agent main workspace/audit_package/journal_manuscript_v37_audit_implemented.tex": "b9ac9eafbad3b8821dfa5c356795128e0acf900f3890832ad58d97e21fac7400"
+  },
+  "n_rows": 33,
+  "n_families": 11,
+  "n_posthoc_families": 8,
+  "n_existing_source_adjusted_families": 3,
+  "family_summaries": [
+    {
+      "family": "M1 iML1515 event-vs-nonevent MWU: 11 boundary-crossing sweeps",
+      "n_tests": 11,
+      "members": [
+        "iml_glucose",
+        "iml_o2",
+        "kd_eno",
+        "kd_gltA",
+        "kd_gnd",
+        "kd_pfkA",
+        "kd_pgi",
+        "kd_ppc",
+        "kd_rpe",
+        "kd_tktA",
+        "kd_zwf"
+      ],
+      "raw_p_values": [
+        0.00019730086630943467,
+        2.883283138723415e-09,
+        9.049784958435933e-11,
+        6.3615172065009094e-15,
+        1.1871365752065868e-08,
+        8.628186299135826e-07,
+        1.221173484277007e-08,
+        5.455334345133516e-07,
+        0.0016744587495011614,
+        0.001626410650104907,
+        0.0009056208540850895
+      ],
+      "BH_q_values": [
+        0.00027128869117547266,
+        1.0572038175319188e-08,
+        4.977381727139763e-10,
+        6.997668927151e-14,
+        2.6865816654094153e-08,
+        1.3558578470070582e-06,
+        2.6865816654094153e-08,
+        1.0001446299411444e-06,
+        0.0016744587495011614,
+        0.0016744587495011614,
+        0.001106869932770665
+      ],
+      "precision_note": "active summary p fields as stored; source precision not reassessed",
+      "preregistered": false
+    },
+    {
+      "family": "M1 branch-adjacency permutation: four tested degree thresholds",
+      "n_tests": 4,
+      "members": [
+        "d*=6",
+        "d*=9 (primary)",
+        "d*=10",
+        "d*=16"
+      ],
+      "raw_p_values": [
+        0.2535,
+        0.0174,
+        0.007,
+        0.0015
+      ],
+      "BH_q_values": [
+        0.2535,
+        0.0232,
+        0.014,
+        0.006
+      ],
+      "precision_note": "active summary p fields as stored; source precision not reassessed",
+      "preregistered": false
+    },
+    {
+      "family": "M1 sampled-D2 share by reaction class: three classes",
+      "n_tests": 3,
+      "members": [
+        "exchange",
+        "transport",
+        "internal"
+      ],
+      "raw_p_values": [
+        0.9849,
+        0.9716,
+        0.0012
+      ],
+      "BH_q_values": [
+        0.9849,
+        0.9849,
+        0.0036
+      ],
+      "precision_note": "active summary p fields as stored; source precision not reassessed",
+      "preregistered": false
+    },
+    {
+      "family": "M3 construction-order diagnostics: three reported tests",
+      "n_tests": 3,
+      "members": [
+        "66-pair P vs A Spearman",
+        "66-pair sign concordance",
+        "160-pair chi vs J_dR Spearman"
+      ],
+      "raw_p_values": [
+        0.00020518226027803533,
+        2.3834933267526115e-11,
+        0.37548559171476326
+      ],
+      "BH_q_values": [
+        0.00030777339041705297,
+        7.150479980257834e-11,
+        0.37548559171476326
+      ],
+      "precision_note": "active summary p fields as stored; source precision not reassessed",
+      "preregistered": false
+    },
+    {
+      "family": "M3D primary-response diagnostics: Pearson, adjusted partial, decile",
+      "n_tests": 3,
+      "members": [
+        "Pearson primary",
+        "partial Pearson given reference level",
+        "top-vs-bottom decile MWU (one-sided)"
+      ],
+      "raw_p_values": [
+        2.5828973602451418e-17,
+        1.7842624416418214e-08,
+        1.305481931998881e-07
+      ],
+      "BH_q_values": [
+        7.748692080735426e-17,
+        2.676393662462732e-08,
+        1.305481931998881e-07
+      ],
+      "precision_note": "active summary p fields as stored; source precision not reassessed",
+      "preregistered": false
+    },
+    {
+      "family": "V7 matched-path partial associations: P1 and P2",
+      "n_tests": 2,
+      "members": [
+        "P1 oxygen matched-response partial correlation",
+        "P2 acetate matched-response partial correlation"
+      ],
+      "raw_p_values": [
+        6e-08,
+        0.0009
+      ],
+      "BH_q_values": [
+        1.2e-07,
+        0.0009
+      ],
+      "precision_note": "rounded manuscript p-values; BH q-values approximate",
+      "preregistered": false
+    },
+    {
+      "family": "CRP activation/repression score contrasts",
+      "n_tests": 2,
+      "members": [
+        "activation vs rest",
+        "repression vs rest"
+      ],
+      "raw_p_values": [
+        0.0015972810256511055,
+        0.4321857714746524
+      ],
+      "BH_q_values": [
+        0.003194562051302211,
+        0.4321857714746524
+      ],
+      "precision_note": "active summary p fields as stored; source precision not reassessed",
+      "preregistered": false
+    },
+    {
+      "family": "Operon clustering: two permutation contrasts",
+      "n_tests": 2,
+      "members": [
+        "within-operon score-gap permutation",
+        "disjoint-reaction within-operon score-gap permutation"
+      ],
+      "raw_p_values": [
+        null,
+        null
+      ],
+      "BH_q_values": [
+        null,
+        null
+      ],
+      "reported_bound": "p and BH q < 2e-4 for both contrasts",
+      "precision_note": "permutation Monte Carlo floor; bound only",
+      "preregistered": false
+    },
+    {
+      "family": "PRECISE regulons (existing BH family)",
+      "n_tests": 31,
+      "reported_summary": "11 have q<0.10; top-12 boundary q=0.141275",
+      "adjustment": "already present in source artifact",
+      "precision_note": "kept separate from post-hoc families"
+    },
+    {
+      "family": "PRECISE operons (existing BH family)",
+      "n_tests": 31,
+      "reported_summary": "7 operons q<0.10",
+      "adjustment": "already present in source artifact",
+      "precision_note": "kept separate from post-hoc families"
+    },
+    {
+      "family": "PRECISE iModulons (existing BH family)",
+      "n_tests": 18,
+      "reported_summary": "existing source BH family",
+      "adjustment": "already present in source artifact",
+      "precision_note": "kept separate from post-hoc families"
+    }
+  ],
+  "highlights": {
+    "M1_event_sweeps_n": 11,
+    "M1_event_sweeps_max_BH_q": 0.0016744587495011614,
+    "M1_event_sweeps_q_le_1e-4": 7,
+    "M1_branch_cutoff_q": {
+      "d*=6": 0.2535,
+      "d*=9 (primary)": 0.0232,
+      "d*=10": 0.014,
+      "d*=16": 0.006
+    },
+    "M1_internal_reaction_class_BH_q": 0.0036,
+    "M3_order_BH_q": {
+      "P_vs_A": 0.00030777339041705297,
+      "sign_concordance": 7.150479980257834e-11,
+      "chi_vs_J_dR": 0.37548559171476326
+    },
+    "M3D_primary_BH_q": {
+      "Pearson": 7.748692080735426e-17,
+      "partial": 2.676393662462732e-08,
+      "decile": 1.305481931998881e-07
+    },
+    "V7_partial_BH_q_approximate": {
+      "P1": 1.2e-07,
+      "P2": 0.0009
+    },
+    "CRP_contrast_BH_q": {
+      "activation": 0.003194562051302211,
+      "repression": 0.4321857714746524
+    }
+  },
+  "output_csv": {
+    "path": "arena agent main workspace/audit_package/V37_MULTIPLICITY_AUDIT.csv",
+    "sha256": "77db54afacbc24d80bfe9f1b2ea15c84494f067c1f216cc4b9d1f78913edff47"
+  },
+  "scope_note": "Families are analysis/outcome-specific, post hoc, and not preregistered; they are not pooled into a single paper-wide family. BH q-values are recomputed from the active summaries' raw p-value fields, except V7 where the manuscript reports only rounded p-values; the underlying tests are not rerun here. These adjustments address across-test multiplicity only: they do not model dependence among p-values (e.g. shared genes/pairs or overlapping annotations) or dependence/cluster structure within observations (e.g. ordered M1 grid points or gene rows). The individual p-value validity and formal FDR assumptions are not independently audited. V7 q-values are approximate; operon permutation results remain upper bounds; existing PRECISE BH families are retained as source-level summaries, not expanded to every member here. This is a scoped multiplicity summary, not a complete audit of every manuscript p-value."
+}

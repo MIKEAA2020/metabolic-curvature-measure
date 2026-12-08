@@ -1,0 +1,79 @@
+{
+  "title": "M3 pair-count denominator adjudication",
+  "purpose": "Separate the 66-pair order-rule Spearman/sign analysis from the full 160-pair footprint-overlap versus order-asymmetry test.",
+  "source_analysis": "scripts/v17_insight_substantiation.py",
+  "analysis_script_sha256": "dac241c910c451c2d619ab2e8eb2f54210704518b9140be7270eb813586b2ca4",
+  "input_sha256": {
+    "download/m1_m3/m3_path.csv": "d95025c700ca0bbc9b922f2f733e717d074f7c16e3f12cc2b1eee9acaa26c3aa",
+    "download/m1_m3/m3_pairs.csv": "498b9df30619023961a1136ddc8391f0f97e82d96d8a5511b522841fa7cc984f",
+    "download/v17_insight_substantiation.json": "24ea203afa7ef44a8f038105c28f04db54143419951cfb1a2a7895acf7ce7456",
+    "scripts/v17_insight_substantiation.py": "b1ec20d219f24baf2c50ceac411276ecd70df1c807d16fbc1b87c10c1e47c166"
+  },
+  "pair_join": {
+    "path_rows": 160,
+    "pair_table_rows": 2779,
+    "joined_rows": 160,
+    "missing_J_dR": 0,
+    "join": "one-to-one on (g1,g2); all path rows matched"
+  },
+  "order_rule_subset": {
+    "n_pairs": 66,
+    "spearman_P_vs_A_rho": 0.44168358149723885,
+    "spearman_P_vs_A_p": 0.00020518226027803533,
+    "spearman_P_vs_A_BH_q_three_test_family": 0.00030777339041705297,
+    "same_sign_count": 59,
+    "two_sided_binomial_p": 2.3834933267526115e-11,
+    "sign_concordance_BH_q_three_test_family": 7.150479980257834e-11
+  },
+  "full_pair_overlap_tests": {
+    "n_pairs": 160,
+    "J_dR_zero_filled_in_pinned_source": true,
+    "zero_fill_changes_no_rows": true,
+    "chi_vs_J_dR_spearman_rho": 0.070529508914651,
+    "chi_vs_J_dR_spearman_p": 0.37548559171476326,
+    "chi_vs_J_dR_BH_q_three_test_family": 0.37548559171476326,
+    "abs_h_loop_asym_vs_J_dR_spearman_rho": 0.070529508914651,
+    "abs_h_loop_asym_vs_J_dR_spearman_p": 0.37548559171476326
+  },
+  "posthoc_multiplicity_family": {
+    "name": "M3 construction-order diagnostics",
+    "n_tests": 3,
+    "members": [
+      "66-pair Spearman P vs A",
+      "66-pair two-sided sign-concordance binomial test",
+      "160-pair chi vs J_dR Spearman test"
+    ],
+    "BH_q_values_in_member_order": [
+      0.00030777339041705297,
+      7.150479980257834e-11,
+      0.37548559171476326
+    ],
+    "preregistered": false
+  },
+  "reference_comparison": {
+    "reference": "download/v17_insight_substantiation.json",
+    "matches": {
+      "all_path_rows_joined": true,
+      "jdr_has_no_missing_values": true,
+      "order_rule_subset_count_matches": true,
+      "order_rule_spearman_matches": true,
+      "overlap_test_full_pair_count_matches": true,
+      "overlap_spearman_matches": true,
+      "absolute_holonomy_test_matches_chi_test": true,
+      "sign_test_matches": true,
+      "posthoc_three_test_BH_family_matches": true
+    }
+  },
+  "checks": {
+    "all_path_rows_joined": true,
+    "jdr_has_no_missing_values": true,
+    "order_rule_subset_count_matches": true,
+    "order_rule_spearman_matches": true,
+    "overlap_test_full_pair_count_matches": true,
+    "overlap_spearman_matches": true,
+    "absolute_holonomy_test_matches_chi_test": true,
+    "sign_test_matches": true,
+    "posthoc_three_test_BH_family_matches": true
+  },
+  "interpretation": "The 66-pair count belongs to the order-rule P-versus-A analysis. The footprint-overlap tests use all 160 joined path-pair rows; J_dR is complete, so the pinned script's zero-fill has no effect. This resolves the denominator ambiguity and reproduces existing exploratory statistics; it adds no new inferential result."
+}

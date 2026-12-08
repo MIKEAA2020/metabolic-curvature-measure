@@ -1065,9 +1065,14 @@ glucose sweep). For the eno titration, the point-level artifact
 event-point share of $0.934488$ (so $0.065512$ is off-event).
 The 19 consecutive off-event rows (points 92--110 in the saved table)
 sum to $1.336375$ in sampled $D_2$, accounting for essentially all of
-the off-event total $1.336375$. This finite off-event block is not at
-the $10^{-11}$ numerical-noise floor, even though the event-point
-share is high.
+the off-event total $1.336379$. At the primary $10^{-6}$ support
+threshold, this finite block is not at the $10^{-11}$ numerical-noise
+floor. The event designation is nevertheless threshold-sensitive: at
+the stored $10^{-5}$ robustness threshold the count remains $20$, but
+centers $102$--$103$ enter while $111$--$112$ leave the event set, and
+the event-point share rises to $0.999996$. The labels are non-nested;
+this residual is an operational-threshold sensitivity, not evidence of
+threshold-invariant curvature outside events.
 
 \begin{figure}[t]
 \centering
@@ -1306,20 +1311,28 @@ associated with order asymmetry. For each of the $66$ non-degenerate
 closed loops, let $P$ be the normalized difference in single-knockout
 curvature between the two genes, and $A$ the normalized asymmetry in
 terminal drift between the two excursion orders. The association was
-moderate (Spearman $\rho = 0.442$, $p = 2.0 \times 10^{-4}$), with
-matching signs in $59$ of $66$ pairs (binomial $p = 2.4 \times
-10^{-11}$). This simulation result suggests a candidate ordering
-hypothesis: under the tested protocol, introducing the genotype with
-the larger single-knockout curvature later tends to reduce terminal
-drift. It is not a validated strain-construction rule and requires
-independent testing.
+moderate (Spearman $\rho_S = 0.442$, $p = 2.05 \times 10^{-4}$,
+post-hoc BH $q = 3.08 \times 10^{-4}$ within the three-test M3
+construction-order family), with matching signs in $59$ of $66$ pairs
+(two-sided binomial $p = 2.38 \times 10^{-11}$, BH $q = 7.15
+\times 10^{-11}$). This simulation result suggests a candidate
+ordering hypothesis: under the tested protocol, introducing the
+genotype with the larger single-knockout curvature later tends to
+reduce terminal drift. It is not a validated strain-construction rule
+and requires independent testing.
 
-Active-set footprint overlap did not show the same association with
-order asymmetry ($\rho = 0.07$, $p = 0.38$), although footprint overlap
-was associated with epistasis magnitude ($\rho_S = 0.865$). In these
-analyses, footprint overlap and the single-knockout score magnitude
-relate to different outcomes; this is an exploratory distinction
-specific to the simulated panels.
+A separate comparison uses all $160$ path-pair rows, one-to-one joined
+to the double-knockout table; it is not restricted to the $66$
+non-degenerate loops above. Spearman association of the MOMA open-path
+commutator $\chi_{ij}$ with the material-flux-change Jaccard overlap
+$J_{\Delta v}(i,j)$ is small ($\rho_S = 0.071$, $p = 0.3755$,
+post-hoc BH $q = 0.3755$ in the same three-test family). All $160$
+$J_{\Delta v}$ values are observed; zero-filling in the pinned source
+calculation changes no rows. This is not a test of the distinct
+active-support overlap $J_{\mathrm{support}}$. In the separate
+$2{,}779$-pair epistasis analysis, material-flux overlap was associated
+with epistasis magnitude ($\rho_S = 0.865$). The different outcomes
+are exploratory and specific to the simulated panels.
 \subsection{Crossover between discrete and smoothed regimes}
 \label{sec:m4}
 The discrete and smooth regimes of Appendix~\ref{sec:theoremB} can be
@@ -1448,14 +1461,24 @@ audit rejoined the locked score and outcome tables, reproducing
 $r=+0.395351$ on the 424 positive-score genes; rebuilding the four-timepoint
 E24 maximum from the stored contrast columns agreed with the outcome
 endpoint to a maximum absolute difference of $3.6\times10^{-15}$ across
-433 matched genes. This is an implementation-consistency check within
-the same M3D compendium, not independent validation. The checksummed
-inputs and gene-level response/leave-out tables are mapped in
-Table~\ref{tab:artifact-map}. These overlapping leave-outs are
-influence diagnostics, not independent-cluster inference; an
-overlap-component bootstrap would be dominated by the single 361-gene
-component and would not provide informative between-component
-uncertainty, and pathway memberships are not jointly modeled.
+433 matched genes. A separate reconstruction from the processed M3D
+chips reproduces the max-over-four endpoint to floating-point precision.
+On the same 424 positive-score genes, exploratory mean-, median-, and
+RMS-absolute response alternatives have Pearson correlations $+0.355$,
+$+0.362$, and $+0.375$; the signed terminal $t720$ contrast has
+$r=-0.277$. These are post hoc construction sensitivities, not
+confirmatory endpoints; the signed contrast is not evidence for a
+signed-induction prediction. Operon-cluster bootstrap results are
+reported with the audit output but do not adjust for overlapping
+regulon, iModulon, or pathway membership. These are
+implementation-consistency checks within the same M3D compendium, not
+independent validation. The checksummed inputs and gene-level
+response/leave-out tables are mapped in Table~\ref{tab:artifact-map}.
+These overlapping leave-outs are influence diagnostics, not
+independent-cluster inference; an overlap-component bootstrap would be
+dominated by the single 361-gene component and would not provide
+informative between-component uncertainty, and pathway memberships are
+not jointly modeled.
 Accordingly, the gene-level association is reported as a within-panel
 descriptive result; neither the nominal gene-row $p$-value nor the
 operon-only interval establishes population-level precision.
@@ -1557,10 +1580,15 @@ panel targets in the top quartile (Benjamini--Hochberg $q = 8.6
 RpoD, and NagC follow; eleven regulons survive control at $q <
 0.10$. The score distribution differs for CRP activation targets (median
 $\kmu=0.64$) versus the rest of the panel ($0.02$; Mann--Whitney
-$p=0.0016$), while the corresponding repression-target comparison
-is not significant ($p=0.43$). These cross-gene contrasts are
-associational and do not show that transcriptional activation is
-caused by the modeled option set.
+$p=0.0016$, two-contrast BH $q=0.0032$); the corresponding
+repression-target comparison is not significant ($p=0.432$,
+$q=0.432$). The score-to-TRN membership join and the twelve stored
+top-regulon rows were rebuilt from the current P0 scores and annotation
+file. These cross-gene contrasts remain associational and do not show
+that transcriptional activation is caused by the modeled option set.
+BH correction across the 31 tested regulons does not adjust for
+overlapping membership or gene dependence; the enrichment findings are
+descriptive, not evidence of flux-independent regulation.
 
 \begin{table}[t]
 \centering
@@ -2533,8 +2561,16 @@ log-phase partial correlation is its covariate-adjusted companion;
 these labels do not imply prospective preregistration or confirmatory
 status. Cross-study, enrichment, protein, and construction-order
 analyses are secondary/exploratory unless a section specifies
-otherwise. Reported $p$-values are nominal unless a correction family
-is explicitly named. The wall-coordinate and class-share statistics of
+otherwise. The explicitly named correction families are summarized in
+Table~\ref{tab:multiplicity}; the recomputed families are post hoc and
+outcome- and unit-specific, while the PRECISE enrichment families are
+retained as separately adjusted in the source. No preregistered or
+paper-wide correction is asserted. The three M3 construction-order tests named in
+\S\ref{sec:order} form one such Benjamini--Hochberg family; its reported
+$q$ values apply only to those three tests. Rounded-input and
+Monte-Carlo-bound cases are identified in the table. Other reported
+$p$-values are nominal unless a correction family is explicitly named.
+The wall-coordinate and class-share statistics of
 \S\ref{sec:walls}, and the order-rule statistics of
 \S\ref{sec:order}, use normalized sampled per-reaction
 second-difference contributions from the eleven boundary-crossing M1
@@ -2548,6 +2584,47 @@ crosswalk and a successful run of the previously reported 372-check
 suite on one frozen v37 source package have not yet been verified;
 therefore, this revision does not claim that every manuscript number
 has already been re-derived from a single versioned release.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Summary of analysis-specific Benjamini--Hochberg corrections,
+including recomputed post-hoc families and existing source-adjusted
+PRECISE enrichment families. Recomputed families are not preregistered
+or pooled into one paper-wide family.}
+\label{tab:multiplicity}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}X}
+\toprule
+Family ($m$ tests) & Adjusted summary & Members / precision note \\
+\midrule
+M1 event-vs-non-event ($m=11$) & All $q\le0.001675$; 7 have $q\le10^{-4}$ & 11 iML1515 boundary-crossing sweeps; iJO1366 is reported separately; grid-point dependence is not modeled \\
+M1 branch-adjacency cutoffs ($m=4$) & $d^*=6,9,10,16$: $q=0.2535,0.0232,0.0140,0.0060$ & Four tested degree thresholds \\
+M1 reaction-class shares ($m=3$) & Exchange $q=0.9849$; transport $q=0.9849$; internal $q=0.0036$ & Three classes; label-permutation tests \\
+M3 construction-order diagnostics ($m=3$) & Curvature/order $q=3.08\times10^{-4}$; sign concordance $q=7.15\times10^{-11}$; overlap/order $q=0.3755$ & 66-pair $P$--$A$ and sign tests; 160-pair commutator--$J_{\Delta v}$ test \\
+M3D primary-response diagnostics ($m=3$) & Pearson $q=7.75\times10^{-17}$; partial $q=2.68\times10^{-8}$; decile $q=1.31\times10^{-7}$ & Same M3D carbon-depletion outcome \\
+V7 matched-path partial associations ($m=2$) & P1 $q\approx1.2\times10^{-7}$; P2 $q\approx9.0\times10^{-4}$ & Rounded manuscript $p$ values; $q$ values approximate \\
+CRP activation/repression contrasts ($m=2$) & Activation $q=0.00319$; repression $q=0.432$ & Recomputed from active P0 score/TRN join \\
+Operon score-gap permutations ($m=2$) & Both $q<2\times10^{-4}$ & Permutation-floor bounds only \\
+PRECISE enrichment & Existing BH families: 31 regulons, 31 operons, 18 iModulons & Separately corrected in source; 11 regulons and 7 operons have $q<0.10$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\footnotesize\emph{Notes.} The CSV lists all raw $p$-values used for
+recomputation in this audit and their source fields; the active input
+hashes and precision notes are in the corresponding JSON. The three
+PRECISE enrichment families are retained as source-level summaries and
+are not expanded here to every member-level $p$ and $q$. Except for V7,
+BH $q$-values are recalculated from active summaries' raw $p$-value
+fields; the underlying tests are not rerun here. These adjustments do
+not model dependence among test $p$-values (such as shared genes/pairs
+or overlapping annotations), nor dependence or cluster structure
+within observations (such as ordered M1 grid points or gene rows).
+Individual $p$-value validity and formal FDR assumptions are not
+independently audited. Rounded V7 inputs and operon permutation bounds
+are not exact raw $p$-values. Unlisted exploratory $p$-values remain
+nominal. This is a scoped summary, not a complete audit of every
+manuscript test.
+\end{table}
 
 \subsection{Analysis-to-artifact map}
 \label{sec:artifact-map}
@@ -2574,15 +2651,16 @@ re-derive every manuscript value.}
 \toprule
 Figure/table or result & Model / protocol & Current repository anchors \\
 \midrule
-Fig.~\ref{fig:m1}, Tab.~\ref{tab:walls} & iML1515 nutrient and gene-capacity sweeps; iJO1366 glucose replication & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{download/m1_m3/m1_points_kd_eno.csv}; \url{download/m1_m3/fig_m1_summary.png} \\
+Fig.~\ref{fig:m1}, Tab.~\ref{tab:walls} & iML1515 nutrient and gene-capacity sweeps; iJO1366 glucose replication & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{download/m1_m3/m1_points_kd_eno.csv}; \url{download/m1_m3/fig_m1_summary.png}; \url{audit_package/v37_m1_eno_threshold_sensitivity.py}; \url{audit_package/V37_M1_ENO_THRESHOLD_SENSITIVITY.json} \\
 Text: 440-reaction census & 57-point locked reference path; four certified event vectors & \url{scripts/e24_measure_kappa.py}; \url{download/deepseek_bridge/v5_e24_recalibration.json}; \url{audit_package/reaction_D2_event_ledger_8x.csv} \\
-Text: M3 epistasis / order & Five double-knockout panels and sequential MOMA protocol & \url{scripts/m3_epistasis_path_dependence.py}; \url{download/m1_m3/m3_pairs.csv}; \url{download/m1_m3/m3_path.csv}; \url{download/m1_m3/m3_summary.json} \\
+Text: M3 epistasis / order & Five double-knockout panels and sequential MOMA protocol; separate 66-pair and 160-pair order diagnostics & \url{scripts/m3_epistasis_path_dependence.py}; \url{scripts/v17_insight_substantiation.py}; \url{download/m1_m3/m3_pairs.csv}; \url{download/m1_m3/m3_path.csv}; \url{download/m1_m3/m3_summary.json}; \url{audit_package/v37_pair_count_adjudication.py}; \url{audit_package/V37_PAIR_COUNT_ADJUDICATION.json} \\
 Fig.~\ref{fig:coupling} & iML1515 M4c cut plus two-dimensional PWL atom and semiconvexity examples & \url{scripts/alexandrov_coupling_verify.py}; \url{download/alexandrov_bridge/coupling_results.json}; \url{download/alexandrov_bridge/coupling_figures.png} \\
 Tab.~\ref{tab:event-regimes} & iML1515 M1 sweeps and certified iJO1366 reference path in $\mathcal D$ & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{verify_v6_glc_o2_lshaped_global_certificate.py}; \url{v6_glc_o2_lshaped_global_certificate.json}; \url{v6_reference_path_segment_certificates.json} \\
 Fig.~\ref{fig:v5} & E.~coli expression panel; locked reference-path score & \url{scripts/audit_v5_numbers.py}; \url{download/deepseek_bridge/v5_number_audit.json}; M3D data and score-join artifacts under \url{revision_reproducibility/}; \url{download/association_robustness/v5_e24_recalibration.png} \\
-Text: M3D overlap-dependence audit & Locked M3D E24 score-response panel; TRN/iModulon influence diagnostics & \url{audit_package/v37_m3d_annotation_dependence.py}; \url{audit_package/V37_M3D_ANNOTATION_DEPENDENCE_AUDIT.json}; \url{audit_package/V37_M3D_RESPONSE_PER_GENE.csv}; \url{audit_package/V37_M3D_ANNOTATION_LEAVEOUT.csv}; \url{download/deepseek_bridge/v6_layer_decision.csv}; \url{download/novelty_v20_e27_schmidt_replication.csv}; \url{download/novelty_v17_option_a_e24.csv}; \url{data/precise/data/TRN.csv}; \url{data/precise/data/imodulon_gene_bnumbers.txt}; \url{data/precise/data/gene_info.csv} \\
+Text: M3D response/overlap audits & Locked M3D E24 score-response panel; response aggregation alternatives; TRN/iModulon influence diagnostics & \url{audit_package/v37_m3d_response_aggregation.py}; \url{audit_package/V37_M3D_RESPONSE_AGGREGATION_AUDIT.json}; \url{audit_package/V37_M3D_RESPONSE_AGGREGATION_PER_GENE.csv}; \url{audit_package/v37_m3d_annotation_dependence.py}; \url{audit_package/V37_M3D_ANNOTATION_DEPENDENCE_AUDIT.json}; \url{audit_package/V37_M3D_RESPONSE_PER_GENE.csv}; \url{audit_package/V37_M3D_ANNOTATION_LEAVEOUT.csv}; \url{download/deepseek_bridge/v6_layer_decision.csv}; \url{download/novelty_v20_e27_schmidt_replication.csv}; \url{download/novelty_v17_option_a_e24.csv}; \url{data/precise/data/TRN.csv}; \url{data/precise/data/imodulon_gene_bnumbers.txt}; \url{data/precise/data/gene_info.csv} \\
 Fig.~\ref{fig:conceptual-map} & Three-object conceptual schematic & \url{audit_package/figures/conceptual_map.py}; \url{audit_package/figures/conceptual_map.pdf} \\
-Tab.~\ref{tab:regulons} & Top-quartile PRECISE regulon enrichment & \url{scripts/v17_frag_anatomy.tex}; \url{data/precise/data/TRN.csv}; score-join/output crosswalk remains to be frozen \\
+Tab.~\ref{tab:regulons} & Top-quartile PRECISE regulon enrichment & \url{audit_package/v37_regulon_score_join.py}; \url{audit_package/V37_REGULON_SCORE_JOIN_AUDIT.json}; \url{audit_package/V37_REGULON_SCORE_JOINED_GENES.csv}; \url{audit_package/V37_REGULON_SCORE_JOIN_MEMBERSHIPS.csv}; \url{download/deepseek_bridge/v7_P0_glucose_decline.csv}; \url{data/precise/data/TRN.csv}; \url{download/v17_insight_substantiation.json} \\
+Tab.~\ref{tab:multiplicity} & Analysis-defined post-hoc BH families & \url{audit_package/v37_multiplicity_audit.py}; \url{audit_package/V37_MULTIPLICITY_AUDIT.json}; \url{audit_package/V37_MULTIPLICITY_AUDIT.csv}; \url{download/m1_m3/m1_summary.json}; \url{download/v17_insight_substantiation.json}; \url{download/deepseek_bridge/v5_e24_recalibration.json}; \url{audit_package/V37_PAIR_COUNT_ADJUDICATION.json}; \url{audit_package/V37_REGULON_SCORE_JOIN_AUDIT.json} \\
 Fig.~\ref{fig:v7} & Alternate-path robustness; condition-matched responses within M3D & \url{scripts/v7_path_robustness.py}; \url{download/deepseek_bridge/v7_path_robustness.json}; \url{download/deepseek_bridge/v7_path_robustness.csv}; \url{download/deepseek_bridge/v7_path_robustness.png}; \url{download/association_robustness/v7_path_robustness.png} \\
 Fig.~\ref{fig:v8}, Tab.~\ref{tab:v8} & Tie-break robustness & \url{scripts/v8_tiebreak_robustness.py}; \url{download/deepseek_bridge/v8_tiebreak_robustness.json}; \url{download/deepseek_bridge/v8_tiebreak_robustness.csv}; \url{download/deepseek_bridge/v8_tiebreak_robustness.png} \\
 Fig.~\ref{fig:e32} & Event-measure stabilization & \url{scripts/e32_event_measure_stabilization.py}; \url{download/deepseek_bridge/e32_event_measure_stabilization.json}; \url{download/deepseek_bridge/e32_event_measure_stabilization.csv}; \url{download/deepseek_bridge/e32_event_measure_stabilization.png} \\

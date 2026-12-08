@@ -1,0 +1,240 @@
+{
+  "title": "M1 Eno operational event-label threshold sensitivity",
+  "reference_audit_artifact": "origin/audit/v37-working-package-2026-12-02:audit_package/v37_release/V37_ENO_THRESHOLD_SENSITIVITY.json",
+  "purpose": "Recompute the stored Eno flux trajectory's event labels across support thresholds; no LPs rerun.",
+  "n_grid_points": 121,
+  "n_valid_points": 121,
+  "n_reactions": 2719,
+  "D2_total": 20.398888514208437,
+  "binding_tolerance": 1e-07,
+  "primary_threshold": 1e-06,
+  "robustness_threshold": 1e-05,
+  "threshold_rows": [
+    {
+      "material_threshold": 0.0001,
+      "binding_tolerance": 1e-07,
+      "n_event_centers": 20,
+      "n_material_support_events": 20,
+      "n_binding_events": 3,
+      "event_D2_fraction": 0.9999958631475638,
+      "off_event_D2_total": 8.43871916487083e-05,
+      "max_off_event_D2": 4.1731375194717096e-05,
+      "off_event_centers_D2_gt_1e-3": [],
+      "event_centers": [
+        26,
+        27,
+        39,
+        40,
+        41,
+        55,
+        56,
+        57,
+        66,
+        67,
+        76,
+        77,
+        89,
+        90,
+        91,
+        102,
+        103,
+        115,
+        116,
+        119
+      ]
+    },
+    {
+      "material_threshold": 1e-05,
+      "binding_tolerance": 1e-07,
+      "n_event_centers": 20,
+      "n_material_support_events": 20,
+      "n_binding_events": 3,
+      "event_D2_fraction": 0.9999958631475638,
+      "off_event_D2_total": 8.43871916487083e-05,
+      "max_off_event_D2": 4.1731375194717096e-05,
+      "off_event_centers_D2_gt_1e-3": [],
+      "event_centers": [
+        26,
+        27,
+        39,
+        40,
+        41,
+        55,
+        56,
+        57,
+        66,
+        67,
+        76,
+        77,
+        89,
+        90,
+        91,
+        102,
+        103,
+        115,
+        116,
+        119
+      ]
+    },
+    {
+      "material_threshold": 1e-06,
+      "binding_tolerance": 1e-07,
+      "n_event_centers": 20,
+      "n_material_support_events": 20,
+      "n_binding_events": 3,
+      "event_D2_fraction": 0.9344876536204704,
+      "off_event_D2_total": 1.3363790501002326,
+      "max_off_event_D2": 1.2466895410012695,
+      "off_event_centers_D2_gt_1e-3": [
+        102,
+        103
+      ],
+      "event_centers": [
+        26,
+        27,
+        39,
+        40,
+        41,
+        55,
+        56,
+        57,
+        66,
+        67,
+        76,
+        77,
+        89,
+        90,
+        91,
+        111,
+        112,
+        115,
+        116,
+        119
+      ]
+    },
+    {
+      "material_threshold": 1e-07,
+      "binding_tolerance": 1e-07,
+      "n_event_centers": 21,
+      "n_material_support_events": 21,
+      "n_binding_events": 3,
+      "event_D2_fraction": 0.9344878456721611,
+      "off_event_D2_total": 1.3363751324592041,
+      "max_off_event_D2": 1.2466895410012695,
+      "off_event_centers_D2_gt_1e-3": [
+        102,
+        103
+      ],
+      "event_centers": [
+        26,
+        27,
+        39,
+        40,
+        41,
+        55,
+        56,
+        57,
+        66,
+        67,
+        76,
+        77,
+        89,
+        90,
+        91,
+        111,
+        112,
+        113,
+        115,
+        116,
+        119
+      ]
+    },
+    {
+      "material_threshold": 1e-08,
+      "binding_tolerance": 1e-07,
+      "n_event_centers": 21,
+      "n_material_support_events": 21,
+      "n_binding_events": 7,
+      "event_D2_fraction": 0.9344878456721611,
+      "off_event_D2_total": 1.3363751324592041,
+      "max_off_event_D2": 1.2466895410012695,
+      "off_event_centers_D2_gt_1e-3": [
+        102,
+        103
+      ],
+      "event_centers": [
+        26,
+        27,
+        39,
+        40,
+        41,
+        55,
+        56,
+        57,
+        66,
+        67,
+        76,
+        77,
+        89,
+        90,
+        91,
+        111,
+        112,
+        113,
+        115,
+        116,
+        119
+      ]
+    }
+  ],
+  "event_centers_only_at_1e-6": [
+    111,
+    112
+  ],
+  "event_centers_only_at_1e-5": [
+    102,
+    103
+  ],
+  "large_D2_centers_reclassified": [
+    {
+      "center_row": 102,
+      "t": 0.0030000000000000027,
+      "D2": 0.08968547282165147,
+      "event_at_1e-6": false,
+      "event_at_1e-5": true
+    },
+    {
+      "center_row": 103,
+      "t": 0.0028333333333333335,
+      "D2": 1.2466895410012695,
+      "event_at_1e-6": false,
+      "event_at_1e-5": true
+    }
+  ],
+  "stored_detector_masks_match": {
+    "support_1e-6": true,
+    "binding_1e-6": true,
+    "support_1e-5": true,
+    "binding_1e-5": true
+  },
+  "checks": {
+    "121_finite_points": true,
+    "2719_reactions": true,
+    "stored_detector_masks_match": true,
+    "stored_primary_event_labels_match_csv": true,
+    "primary_has_20_event_centers": true,
+    "robustness_has_20_event_centers": true,
+    "two_large_centers_reclassified": true,
+    "two_small_centers_leave_event_set": true,
+    "event_sets_non_nested": true
+  },
+  "input_sha256": {
+    "download/m1_m3/m1_kd_eno.npz": "cde1a653a6db2484125fd980f3849a036b202e2ebf6f311ae0b60481ec5aed56",
+    "download/m1_m3/m1_points_kd_eno.csv": "4be248ebe1e07e80ef7960be22f550cb8cc6e0ed2043f7f6b3e4851b41667caa",
+    "data/bigg_models/iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+    "scripts/m1_active_set_curvature.py": "3b547236b57eb158f2f72929c72cf0d43e8b5b2a17c06e039522fbd2218f30b0",
+    "download/m1_m3/m1_summary.json": "f3523a9d8da413b28745dd47f13ededfece2583f9f78e1144bbd51c097d08b4f"
+  },
+  "analysis_script_sha256": "90b24936dadf98d7c31cf50d2cc6e5705fb5a4ddf161ee76fe4ae16a493cccf7",
+  "interpretation": "At the primary 1e-6 support threshold, 20 event centers carry 93.448765% of sampled D2; at the stored 1e-5 robustness threshold, the count is still 20 but the labels are non-nested and the share is 99.999586%. Centers 102 and 103 (D2 about 0.089685 and 1.246690) enter the event set, while centers 111 and 112 leave it. The large primary-threshold off-event block is therefore threshold-sensitive and should not be interpreted as threshold-invariant curvature away from events or as a biological event claim."
+}

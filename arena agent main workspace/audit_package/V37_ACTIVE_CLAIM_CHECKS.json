@@ -1,21 +1,53 @@
 {
   "title": "Active-branch v37 key-result and artifact checks",
   "branch": "arena/c19b87ca-metabolic-curvature-measure",
-  "head_at_run": "c41775aad0a078ac5e6da6ffa969668b848b1610",
+  "head_at_run": "4610ba48fe0bd27e1a118a5b853d53a3a93cbcb4",
   "working_tree_dirty_at_run": true,
   "active_manuscript": "arena agent main workspace/audit_package/journal_manuscript_v37_audit_implemented.tex",
-  "active_manuscript_sha256": "c81f4528e84058a1af51fa343af983633361fc05146578e3070f10eeae5b530d",
+  "active_manuscript_sha256": "b9ac9eafbad3b8821dfa5c356795128e0acf900f3890832ad58d97e21fac7400",
   "artifact_sha256": {
-    "arena agent main workspace/audit_package/journal_manuscript_v37_audit_implemented.tex": "c81f4528e84058a1af51fa343af983633361fc05146578e3070f10eeae5b530d",
-    "arena agent main workspace/audit_package/verify_v37_structure.py": "6fa73316ca9cfa622c7ffd262634700d99c43e6fda7faabbe5f798c7e8390f1b",
+    "arena agent main workspace/audit_package/journal_manuscript_v37_audit_implemented.tex": "b9ac9eafbad3b8821dfa5c356795128e0acf900f3890832ad58d97e21fac7400",
+    "arena agent main workspace/audit_package/verify_v37_structure.py": "012c7cf072897ea9ca15203bda9249b9c7d440bd4b423000d84e8c79dfb880c6",
     "arena agent main workspace/audit_package/verify_v37_build_inputs.py": "d6f340ac69c42d7ba2e06f1e8050d6d9fa9d96871f78cbe5f798de86f5765f95",
+    "arena agent main workspace/audit_package/V37_BUILD_INPUTS_SHA256.txt": "97a21d0021277113ccbc02f7f6b1e02d60c586c1e2e1f4dfd2ff381b0c37e98d",
     "arena agent main workspace/audit_package/v37_m3d_annotation_dependence.py": "d5502601ba3e6d6a4acc5d4df4fc960492d92eee91a255eb3b2b9a572dfd03cd",
-    "arena agent main workspace/audit_package/verify_v37_key_results.py": "0a1b71a18498c2ee3492e77399498553c9a486424af90cb88391d81f48fc9236",
-    "arena agent main workspace/audit_package/V37_ACTIVE_CLAIM_ARTIFACT_CROSSWALK.md": "94b5cfa1d6ee4e8f33026c60155c18e1ff300d1232430809a8bb74ae6028b23b",
+    "arena agent main workspace/audit_package/v37_m3d_response_aggregation.py": "537562613f3332c803f53312f93f01b7aec25e616211edc193b7c2d6f60926e8",
+    "arena agent main workspace/audit_package/V37_M3D_RESPONSE_AGGREGATION_AUDIT.json": "6e159bada93ec564fcc958081fa0de287e73366943cc6a546c3e4e1a1481dba0",
+    "arena agent main workspace/audit_package/V37_M3D_RESPONSE_AGGREGATION_PER_GENE.csv": "375cdb164bb9c379409d5bb2d94e97d6cea8ab5e402f2f59a7824799b0c47752",
+    "arena agent main workspace/revision_reproducibility/data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6_chips907probes4297.tab": "abca6ad10106d4f0201b6d4b67b2e19c7472f898cf28010284ecc34aad71e142",
+    "data/m3d/E_coli_v4_Build_6/E_coli_v4_Build_6.probe_set_descriptions": "ae8f459529059b723fd9d158907c1c312c7bc9dc271ee782aaf9f0c806662e70",
+    "download/deepseek_bridge/v6_layer_decision.csv": "894fa4a2afe82295a146e9bd1021639741db5c9b2edd76e39d8d0da3a998ed70",
+    "data/precise/data/gene_info.csv": "fe09e13f0ed918adf64588ce68653257bbd5d758eadf3483a7b9b2215965218d",
+    "download/novelty_v20_e27_schmidt_replication.csv": "cd065b12e7aad118026ce120391189cbebd3acbd9ea8a24f87642b1901a2908a",
+    "arena agent main workspace/audit_package/v37_m1_eno_threshold_sensitivity.py": "90b24936dadf98d7c31cf50d2cc6e5705fb5a4ddf161ee76fe4ae16a493cccf7",
+    "arena agent main workspace/audit_package/V37_M1_ENO_THRESHOLD_SENSITIVITY.json": "869ef14e8cbcddd740729d8cedf87413d1bc8067d632516c9597da0e8e4c7c71",
+    "download/m1_m3/m1_kd_eno.npz": "cde1a653a6db2484125fd980f3849a036b202e2ebf6f311ae0b60481ec5aed56",
+    "download/m1_m3/m1_points_kd_eno.csv": "4be248ebe1e07e80ef7960be22f550cb8cc6e0ed2043f7f6b3e4851b41667caa",
+    "data/bigg_models/iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+    "scripts/m1_active_set_curvature.py": "3b547236b57eb158f2f72929c72cf0d43e8b5b2a17c06e039522fbd2218f30b0",
+    "download/m1_m3/m1_summary.json": "f3523a9d8da413b28745dd47f13ededfece2583f9f78e1144bbd51c097d08b4f",
+    "arena agent main workspace/audit_package/verify_v37_key_results.py": "1e787777bf37acbe06d40182e85b5aca7f76194de62ce32f888ee5f9ce55436b",
+    "arena agent main workspace/audit_package/V37_ACTIVE_CLAIM_ARTIFACT_CROSSWALK.md": "d783e7a58b68281ebdfe6a4050ac124221eb33036b11308335ab6642cae39be1",
+    "arena agent main workspace/audit_package/V37_RELEASE_BRANCH_SEMANTIC_COMPARISON.md": "4b385aa9106bca1f8d3ed8cd49ce957a0a9d2f1d24b3b1621acd8711771a6647",
+    "arena agent main workspace/audit_package/v37_regulon_score_join.py": "a0238c02d8bd55d7daaaf3d56b1baa4cb01f2986c41fcedadbe656bd41f8f535",
+    "arena agent main workspace/audit_package/V37_REGULON_SCORE_JOIN_AUDIT.json": "dccdbd4b218248f13b5b0e7f66ca5cf0b3736a03c4db5b8118bb20acf5211fad",
+    "arena agent main workspace/audit_package/V37_REGULON_SCORE_JOINED_GENES.csv": "ac9f2f9b9641c750cf16594d421b1a17882b5b94cb5d8cef23bbbd6b3c7e7043",
+    "arena agent main workspace/audit_package/V37_REGULON_SCORE_JOIN_MEMBERSHIPS.csv": "7d2b117778e625aa5935435cc245aefd072dcbce4920b7671dc6dbe45fd2c9bc",
+    "download/deepseek_bridge/v7_P0_glucose_decline.csv": "751b497aeeaa4bb77031fe37bfb1823937c5a64961af8264ea0ffa20b4e5982e",
+    "data/precise/data/TRN.csv": "5442befe3771ea39ddc25b4f1f998a9eeaf5f40cbe1076e764465c975adedf3c",
+    "download/v17_insight_substantiation.json": "24ea203afa7ef44a8f038105c28f04db54143419951cfb1a2a7895acf7ce7456",
+    "arena agent main workspace/audit_package/v37_pair_count_adjudication.py": "dac241c910c451c2d619ab2e8eb2f54210704518b9140be7270eb813586b2ca4",
+    "arena agent main workspace/audit_package/V37_PAIR_COUNT_ADJUDICATION.json": "0dd14d2b8fd7076a13da34327ea14b6564a5570119bdabcbacaef3e9a71c5de5",
+    "download/m1_m3/m3_path.csv": "d95025c700ca0bbc9b922f2f733e717d074f7c16e3f12cc2b1eee9acaa26c3aa",
+    "download/m1_m3/m3_pairs.csv": "498b9df30619023961a1136ddc8391f0f97e82d96d8a5511b522841fa7cc984f",
+    "scripts/v17_insight_substantiation.py": "b1ec20d219f24baf2c50ceac411276ecd70df1c807d16fbc1b87c10c1e47c166",
+    "arena agent main workspace/audit_package/v37_multiplicity_audit.py": "b984d7b69aa8cef8c3794c307caf7a7212c6781eb0bedfc8ad6922d73a1f7b48",
+    "arena agent main workspace/audit_package/V37_MULTIPLICITY_AUDIT.json": "fe6773b91f2ce3815d3f760a6e0ddc9f9c38db8703dedf4942b1a04f6462a667",
+    "arena agent main workspace/audit_package/V37_MULTIPLICITY_AUDIT.csv": "77db54afacbc24d80bfe9f1b2ea15c84494f067c1f216cc4b9d1f78913edff47",
+    "download/deepseek_bridge/v5_e24_recalibration.json": "bd93ce961444bf0dcd34ba22e8448337645ab6fac8f5c600cf677cf8f5f16f57",
     "arena agent main workspace/audit_package/V37_M3D_ANNOTATION_DEPENDENCE_AUDIT.json": "a0d78ab9868de3d8f3485c428e3625b853fd973413d9f26e1b9e970061af79e8",
     "arena agent main workspace/audit_package/V37_M3D_RESPONSE_PER_GENE.csv": "f1a866d07aa123340be1d26db3d322d41bef1484211297d8dacf0d6132cd9e22",
     "arena agent main workspace/audit_package/V37_M3D_ANNOTATION_LEAVEOUT.csv": "08d9d75338f0241c0d677a227d90af0b8714e2b43bf377b501f81a441c6b6611",
-    "download/m1_m3/m1_summary.json": "f3523a9d8da413b28745dd47f13ededfece2583f9f78e1144bbd51c097d08b4f",
     "download/m1_m3/fig_m1_summary.png": "f76396298fb57e2128ac85f669c5a133e7f4ada39df4339320738d52e087c42e",
     "download/deepseek_bridge/v7_path_robustness.json": "6d909194344408a4d686eb14d8b76b2fcc496f02511fd0781f68e4fba0809583",
     "download/deepseek_bridge/v7_path_robustness.png": "599ec85d8bf8e0435d7bbebb1fa64eaf12ca0021565dfc61d5df6a8ddf1a0179",
@@ -49,7 +81,12 @@
     {
       "name": "M1 eno event/off-event accounting",
       "status": "PASS",
-      "evidence": "eno event share=0.934487654; rows 92\u2013110 sum=1.336375022; total=20.398888514"
+      "evidence": "eno event share=0.934487654; 19-stencil block=1.336375022; all off-event=1.336379050; total=20.398888514"
+    },
+    {
+      "name": "M1 Eno support-threshold sensitivity",
+      "status": "PASS",
+      "evidence": "reconstructed 20 centers at both thresholds; event share 0.934487654 to 0.999995863; labels shift from 111/112 to 102/103; source/input hashes match"
     },
     {
       "name": "M1 finite-difference figure/caption",
@@ -70,6 +107,26 @@
       "name": "V7 validation boundary stated",
       "status": "PASS",
       "evidence": "matched P1/P2 and separate E24 cross-response analyses are not described as independent-cohort validation"
+    },
+    {
+      "name": "M3D response aggregation sensitivity",
+      "status": "PASS",
+      "evidence": "max-over-four reconstruction matches 433 genes; alternative absolute-response r=0.355/0.362/0.375; signed terminal r=-0.277; input/code hashes match"
+    },
+    {
+      "name": "PRECISE score-to-regulon join",
+      "status": "PASS",
+      "evidence": "433 rows; 424 positive-score genes; 110 top-quartile; 31 tests; 11 BH q<0.10; 12 archived top rows reproduce; CRP summaries and source/output hashes match"
+    },
+    {
+      "name": "M3 66-versus-160 pair-count adjudication",
+      "status": "PASS",
+      "evidence": "66-pair P/A test distinguished from 160-row joined overlap test; zero missing J_dR values; source and reference hashes match"
+    },
+    {
+      "name": "Post-hoc multiplicity family summary",
+      "status": "PASS",
+      "evidence": "33 rows; M1 11-sweep q summary; M3 post-hoc family; CRP exact join; V7 rounded p inputs flagged; input/output/script hashes match"
     },
     {
       "name": "M3D association and response reconstruction",
@@ -98,7 +155,7 @@
     }
   ],
   "summary": {
-    "passed": 14,
+    "passed": 19,
     "failed": 0
   }
 }
