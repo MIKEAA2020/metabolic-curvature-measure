@@ -1,0 +1,452 @@
+{
+  "description": "Exact bound-lift radii and tangent-feasibility audit of the stored floating tangent histories for the historical pairs, under the declared rational-WT tangent problem.",
+  "base_point": "rational WT reconstruction (S x0 = 0 exactly)",
+  "bound_scaling": "disabled bounds scaled from rational x0",
+  "target_depth": "1/8",
+  "model_sha256": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+  "reference_sha256": "23d1c4875eefd552c062d8c628b70493cd31db3394a1ec20b4e9a9ba9a4b8c8a",
+  "wt_nonzero_count": 436,
+  "histories": [
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "reverse": false,
+      "key": "b0722_b2283_rev0",
+      "numeric_radius_tolerance_classified": 2.2367436842765608e-10,
+      "eps_star_exact": "0",
+      "eps_star_float": 0.0,
+      "first_crossing": {
+        "stage": 2,
+        "reaction": "NADH16pp",
+        "side": "upper",
+        "slack": "0",
+        "g": "-531406556254895322229001/28544318437117132800000000000000000000"
+      },
+      "bound_lift_to_1_8": false,
+      "stored_history_exactly_feasible_in_tangent_sets": false,
+      "stages": [
+        {
+          "stage": 1,
+          "genes": [
+            "b0722"
+          ],
+          "disabled_reactions": 1,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 2,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "245684176557/59029581035870565171200000",
+          "mass_residual_max_abs_float": 4.1620518432564315e-15,
+          "stage_eps_star": "35727508246148973542474518223650816/363575191809907914058996868133544921875",
+          "stage_eps_star_float": 9.826717842956894e-05,
+          "stage_first_crossing": {
+            "reaction": "PPPGO3",
+            "side": "lower",
+            "slack": "4159229370549900171169373/21267174510000000000000000000",
+            "g": "-8963019985283085/4503599627370496"
+          }
+        },
+        {
+          "stage": 2,
+          "genes": [
+            "b0722",
+            "b2283"
+          ],
+          "disabled_reactions": 4,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 4,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "531406556254895322229001/28544318437117132800000000000000000000",
+          "tangent_box_violating_rows": 2,
+          "mass_residual_max_abs": "1464851708119/14757395258967641292800000",
+          "mass_residual_max_abs_float": 9.926221276948261e-14,
+          "stage_eps_star": "0",
+          "stage_eps_star_float": 0.0,
+          "stage_first_crossing": {
+            "reaction": "NADH16pp",
+            "side": "upper",
+            "slack": "0",
+            "g": "-531406556254895322229001/28544318437117132800000000000000000000"
+          }
+        },
+        {
+          "stage": 3,
+          "genes": [
+            "b2283"
+          ],
+          "disabled_reactions": 3,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 3,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "531406556254895322229001/28544318437117132800000000000000000000",
+          "tangent_box_violating_rows": 2,
+          "mass_residual_max_abs": "206318547923/3689348814741910323200000",
+          "mass_residual_max_abs_float": 5.592275447054281e-14,
+          "stage_eps_star": "0",
+          "stage_eps_star_float": 0.0,
+          "stage_first_crossing": {
+            "reaction": "NADH16pp",
+            "side": "upper",
+            "slack": "0",
+            "g": "-531406556254895322229001/28544318437117132800000000000000000000"
+          }
+        },
+        {
+          "stage": 4,
+          "genes": [],
+          "disabled_reactions": 0,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 1,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "212872147923/3689348814741910323200000",
+          "mass_residual_max_abs_float": 5.769911130994307e-14,
+          "stage_eps_star": "184186176258428005043719809007616/15577240303342213345791080474853515625",
+          "stage_eps_star_float": 1.1824056936382337e-05,
+          "stage_first_crossing": {
+            "reaction": "MALS",
+            "side": "lower",
+            "slack": "167516351446854973841/708905817000000000000000000",
+            "g": "-5760257546425721/288230376151711744"
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "b0722",
+        "b2283"
+      ],
+      "reverse": true,
+      "key": "b0722_b2283_rev1",
+      "numeric_radius_tolerance_classified": 1.4319514214575934e-10,
+      "eps_star_exact": "0",
+      "eps_star_float": 0.0,
+      "first_crossing": {
+        "stage": 1,
+        "reaction": "NADH16pp",
+        "side": "upper",
+        "slack": "0",
+        "g": "-531406556254895322229001/28544318437117132800000000000000000000"
+      },
+      "bound_lift_to_1_8": false,
+      "stored_history_exactly_feasible_in_tangent_sets": false,
+      "stages": [
+        {
+          "stage": 1,
+          "genes": [
+            "b2283"
+          ],
+          "disabled_reactions": 3,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 3,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "531406556254895322229001/28544318437117132800000000000000000000",
+          "tangent_box_violating_rows": 2,
+          "mass_residual_max_abs": "760123/18446744073709551616",
+          "mass_residual_max_abs_float": 4.1206350397809954e-14,
+          "stage_eps_star": "0",
+          "stage_eps_star_float": 0.0,
+          "stage_first_crossing": {
+            "reaction": "NADH16pp",
+            "side": "upper",
+            "slack": "0",
+            "g": "-531406556254895322229001/28544318437117132800000000000000000000"
+          }
+        },
+        {
+          "stage": 2,
+          "genes": [
+            "b0722",
+            "b2283"
+          ],
+          "disabled_reactions": 4,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 4,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "531406556254895322229001/28544318437117132800000000000000000000",
+          "tangent_box_violating_rows": 2,
+          "mass_residual_max_abs": "452377995599/7378697629483820646400000",
+          "mass_residual_max_abs_float": 6.130865070163422e-14,
+          "stage_eps_star": "0",
+          "stage_eps_star_float": 0.0,
+          "stage_first_crossing": {
+            "reaction": "NADH16pp",
+            "side": "upper",
+            "slack": "0",
+            "g": "-531406556254895322229001/28544318437117132800000000000000000000"
+          }
+        },
+        {
+          "stage": 3,
+          "genes": [
+            "b0722"
+          ],
+          "disabled_reactions": 1,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 2,
+          "tangent_box_violation_lower": "47069/9223372036854775808",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 1,
+          "mass_residual_max_abs": "542531286113/3689348814741910323200000",
+          "mass_residual_max_abs_float": 1.4705339976126735e-13,
+          "stage_eps_star": "0",
+          "stage_eps_star_float": 0.0,
+          "stage_first_crossing": {
+            "reaction": "LCADi",
+            "side": "lower",
+            "slack": "0",
+            "g": "-47069/9223372036854775808"
+          }
+        },
+        {
+          "stage": 4,
+          "genes": [],
+          "disabled_reactions": 0,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 1,
+          "tangent_box_violation_lower": "31709/9223372036854775808",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 1,
+          "mass_residual_max_abs": "537820886113/3689348814741910323200000",
+          "mass_residual_max_abs_float": 1.4577664328294842e-13,
+          "stage_eps_star": "0",
+          "stage_eps_star_float": 0.0,
+          "stage_first_crossing": {
+            "reaction": "LCADi",
+            "side": "lower",
+            "slack": "0",
+            "g": "-31709/9223372036854775808"
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "reverse": false,
+      "key": "b1852_b2029_rev0",
+      "numeric_radius_tolerance_classified": 5.683299943225215e-10,
+      "eps_star_exact": "11787915280539392322798067776487424/787042890323688930880977630615234375",
+      "eps_star_float": 0.014977475084860178,
+      "first_crossing": {
+        "stage": 1,
+        "reaction": "GLYCTO2",
+        "side": "lower",
+        "slack": "167516351446854973841/708905817000000000000000000",
+        "g": "-291038056810039/18446744073709551616"
+      },
+      "bound_lift_to_1_8": false,
+      "stored_history_exactly_feasible_in_tangent_sets": false,
+      "stages": [
+        {
+          "stage": 1,
+          "genes": [
+            "b1852"
+          ],
+          "disabled_reactions": 1,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 2,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "20680228589/3689348814741910323200000",
+          "mass_residual_max_abs_float": 5.6053871909226595e-15,
+          "stage_eps_star": "11787915280539392322798067776487424/787042890323688930880977630615234375",
+          "stage_eps_star_float": 0.014977475084860178,
+          "stage_first_crossing": {
+            "reaction": "GLYCTO2",
+            "side": "lower",
+            "slack": "167516351446854973841/708905817000000000000000000",
+            "g": "-291038056810039/18446744073709551616"
+          }
+        },
+        {
+          "stage": 2,
+          "genes": [
+            "b1852",
+            "b2029"
+          ],
+          "disabled_reactions": 2,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 3,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "391833846601/59029581035870565171200000",
+          "mass_residual_max_abs_float": 6.637923558408689e-15,
+          "stage_eps_star": "11787915280539392322798067776487424/787042890323688930880977630615234375",
+          "stage_eps_star_float": 0.014977475084860178,
+          "stage_first_crossing": {
+            "reaction": "GLYCTO2",
+            "side": "lower",
+            "slack": "167516351446854973841/708905817000000000000000000",
+            "g": "-291038056810039/18446744073709551616"
+          }
+        },
+        {
+          "stage": 3,
+          "genes": [
+            "b2029"
+          ],
+          "disabled_reactions": 1,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 2,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "2992540633521997/236118324143482260684800000",
+          "mass_residual_max_abs_float": 1.2673902562951941e-11,
+          "stage_eps_star": "11787915280539392322798067776487424/787042890323688930880977630615234375",
+          "stage_eps_star_float": 0.014977475084860178,
+          "stage_first_crossing": {
+            "reaction": "GLYCTO2",
+            "side": "lower",
+            "slack": "167516351446854973841/708905817000000000000000000",
+            "g": "-291038056810039/18446744073709551616"
+          }
+        },
+        {
+          "stage": 4,
+          "genes": [],
+          "disabled_reactions": 0,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 1,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "291554415227819/236118324143482260684800000",
+          "mass_residual_max_abs_float": 1.234780978077118e-12,
+          "stage_eps_star": "11787915280539392322798067776487424/787042890323688930880977630615234375",
+          "stage_eps_star_float": 0.014977475084860178,
+          "stage_first_crossing": {
+            "reaction": "GLYCTO2",
+            "side": "lower",
+            "slack": "167516351446854973841/708905817000000000000000000",
+            "g": "-291038056810039/18446744073709551616"
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "b1852",
+        "b2029"
+      ],
+      "reverse": true,
+      "key": "b1852_b2029_rev1",
+      "numeric_radius_tolerance_classified": 5.681868818947626e-10,
+      "eps_star_exact": "1725174030468754022894016198350995456/9392344968184027693095073699951171875",
+      "eps_star_float": 0.1836787337254617,
+      "first_crossing": {
+        "stage": 2,
+        "reaction": "ADNK1",
+        "side": "lower",
+        "slack": "12552293122780640426892323/21267174510000000000000000000",
+        "g": "-231544334032893/72057594037927936"
+      },
+      "bound_lift_to_1_8": true,
+      "stored_history_exactly_feasible_in_tangent_sets": false,
+      "stages": [
+        {
+          "stage": 1,
+          "genes": [
+            "b2029"
+          ],
+          "disabled_reactions": 1,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 2,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "2362071683869/236118324143482260684800000",
+          "mass_residual_max_abs_float": 1.0003762700067436e-14,
+          "stage_eps_star": "1075717253482763598226857691020114526208/1075717253482764067061309337615966796875",
+          "stage_eps_star_float": 0.9999999999999996,
+          "stage_first_crossing": {
+            "reaction": "GND",
+            "side": "lower",
+            "slack": "250459940517964679334978035423/106335872550000000000000000000",
+            "g": "-5303813603718545/2251799813685248"
+          }
+        },
+        {
+          "stage": 2,
+          "genes": [
+            "b1852",
+            "b2029"
+          ],
+          "disabled_reactions": 2,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 3,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "43052090221/59029581035870565171200000",
+          "mass_residual_max_abs_float": 7.293307773070334e-16,
+          "stage_eps_star": "1725174030468754022894016198350995456/9392344968184027693095073699951171875",
+          "stage_eps_star_float": 0.1836787337254617,
+          "stage_first_crossing": {
+            "reaction": "ADNK1",
+            "side": "lower",
+            "slack": "12552293122780640426892323/21267174510000000000000000000",
+            "g": "-231544334032893/72057594037927936"
+          }
+        },
+        {
+          "stage": 3,
+          "genes": [
+            "b1852"
+          ],
+          "disabled_reactions": 1,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 2,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "6241255338481/118059162071741130342400000",
+          "mass_residual_max_abs_float": 5.2865489039201973e-14,
+          "stage_eps_star": "1725174030468754022894016198350995456/9392344968184027693095073699951171875",
+          "stage_eps_star_float": 0.1836787337254617,
+          "stage_first_crossing": {
+            "reaction": "ADNK1",
+            "side": "lower",
+            "slack": "12552293122780640426892323/21267174510000000000000000000",
+            "g": "-231544334032893/72057594037927936"
+          }
+        },
+        {
+          "stage": 4,
+          "genes": [],
+          "disabled_reactions": 0,
+          "exact_active_lower": 1788,
+          "exact_active_upper": 1,
+          "tangent_box_violation_lower": "0",
+          "tangent_box_violation_upper": "0",
+          "tangent_box_violating_rows": 0,
+          "mass_residual_max_abs": "1385122671411/590295810358705651712000000",
+          "mass_residual_max_abs_float": 2.3464890773480182e-15,
+          "stage_eps_star": "1725174030468754022894016198350995456/9392344968184027693095073699951171875",
+          "stage_eps_star_float": 0.1836787337254617,
+          "stage_first_crossing": {
+            "reaction": "ADNK1",
+            "side": "lower",
+            "slack": "12552293122780640426892323/21267174510000000000000000000",
+            "g": "-231544334032893/72057594037927936"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Stored tangent vectors are interpreted as exact binary rationals.",
+    "eps_* is exact for the bound constraints of the declared problem; the stored vectors have nonzero exact mass residuals, so no positive exact handoff is claimed from them.",
+    "eps_* < 1/8 rigorously refutes lifting those stored histories to depth 1/8."
+  ]
+}

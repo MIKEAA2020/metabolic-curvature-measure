@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "steady_state": {
+    "P": 1,
+    "A": 1,
+    "B": 1,
+    "C": 1
+  },
+  "flux": {
+    "v_A": 1,
+    "v_B": 1,
+    "v_C": 1
+  },
+  "food": 3,
+  "balance_residual": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "jacobian": [
+    [
+      "-3",
+      "-1",
+      "-1",
+      "-1"
+    ],
+    [
+      "1",
+      "-1",
+      "0",
+      "1"
+    ],
+    [
+      "1",
+      "1",
+      "-1",
+      "0"
+    ],
+    [
+      "1",
+      "0",
+      "1",
+      "-1"
+    ]
+  ],
+  "characteristic_polynomial": "(lambda**2 + 3*lambda + 3)**2",
+  "eigenvalues": {
+    "-3/2 - sqrt(3)*I/2": 2,
+    "-3/2 + sqrt(3)*I/2": 2
+  },
+  "essential_threshold": "1/2",
+  "maintenance_cycle": "C -> A -> B -> C",
+  "biological": false,
+  "note": "Synthetic template only; not measured biological kinetics."
+}

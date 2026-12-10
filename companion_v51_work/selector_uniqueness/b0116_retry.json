@@ -1,0 +1,104 @@
+{
+  "gene": "b0116",
+  "attempts": [
+    {
+      "scaling": "scaled",
+      "method": "highs",
+      "presolve": true,
+      "success": true,
+      "l1_change": 4.379793387749217e-09,
+      "max_abs_change": 1.0007280633501925e-09
+    },
+    {
+      "scaling": "scaled",
+      "method": "highs",
+      "presolve": false,
+      "success": true,
+      "l1_change": 1.254456216966177e-09,
+      "max_abs_change": 2.857105825797984e-10
+    },
+    {
+      "scaling": "scaled",
+      "method": "highs-ds",
+      "presolve": true,
+      "success": true,
+      "l1_change": 4.379793387749217e-09,
+      "max_abs_change": 1.0007280633501925e-09
+    },
+    {
+      "scaling": "scaled",
+      "method": "highs-ds",
+      "presolve": false,
+      "success": true,
+      "l1_change": 1.254456216966177e-09,
+      "max_abs_change": 2.857105825797984e-10
+    },
+    {
+      "scaling": "scaled",
+      "method": "highs-ipm",
+      "presolve": true,
+      "success": true,
+      "l1_change": 4.379793387749217e-09,
+      "max_abs_change": 1.0007280633501925e-09
+    },
+    {
+      "scaling": "scaled",
+      "method": "highs-ipm",
+      "presolve": false,
+      "success": true,
+      "l1_change": 4.3900975482432024e-10,
+      "max_abs_change": 9.969734629869387e-11
+    },
+    {
+      "scaling": "unscaled",
+      "method": "highs",
+      "presolve": true,
+      "success": true,
+      "l1_change": 4.69385077138916e-10,
+      "max_abs_change": 1.0827155838555313e-10
+    },
+    {
+      "scaling": "unscaled",
+      "method": "highs",
+      "presolve": false,
+      "success": true,
+      "l1_change": 4.3212657586844044e-09,
+      "max_abs_change": 9.865496197747348e-10
+    },
+    {
+      "scaling": "unscaled",
+      "method": "highs-ds",
+      "presolve": true,
+      "success": true,
+      "l1_change": 4.69385077138916e-10,
+      "max_abs_change": 1.0827155838555313e-10
+    },
+    {
+      "scaling": "unscaled",
+      "method": "highs-ds",
+      "presolve": false,
+      "success": true,
+      "l1_change": 4.3212657586844044e-09,
+      "max_abs_change": 9.865496197747348e-10
+    },
+    {
+      "scaling": "unscaled",
+      "method": "highs-ipm",
+      "presolve": true,
+      "success": true,
+      "l1_change": 4.69385077138916e-10,
+      "max_abs_change": 1.0827155838555313e-10
+    },
+    {
+      "scaling": "unscaled",
+      "method": "highs-ipm",
+      "presolve": false,
+      "success": true,
+      "l1_change": 4.3212657586844044e-09,
+      "max_abs_change": 9.865496197747348e-10
+    }
+  ],
+  "all_successful_changes_below_1e-6": true,
+  "min_l1_change": 4.3900975482432024e-10,
+  "max_l1_change": 4.379793387749217e-09
+}
