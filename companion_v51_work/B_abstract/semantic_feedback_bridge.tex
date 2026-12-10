@@ -1,0 +1,99 @@
+% v51 B-abstract bridge: all statements conditional on A_interface_request.md.
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Conditional feedback composition and fixed points}
+\label{sec:b-abstract-v51}
+
+This section develops only the abstract consequences of the contract
+in \texttt{A\_interface\_request.md}. It does not supply the
+domain-derived maps or identify a semantic state.
+
+\begin{definition}[A-contract]
+\label{def:a-contract-v51}
+An A-contract is a family of sets $M_i,C_i,R_i$ and total maps
+\[
+ f_i:M_i\times R_i\to M_{i+1},\qquad
+ g_i:R_i\times C_{i+1}\to C_i,
+\]
+together with explicit compatibility isomorphisms
+$A_i\simeq M_{i+1}$, synchronization rules, and error values
+satisfying C1--C5 of the interface request. The WCIG member also
+carries the decoder laws D1--D5.
+\end{definition}
+
+\begin{proposition}[Composite strict feedback under the contract]
+\label{prop:contract-composite-v51}
+If two adjacent arcs satisfy the A-contract, their composite has
+residual $R_1\times R_2$ and maps
+\[
+ f_{12}(m,(r_1,r_2))=f_2(f_1(m,r_1),r_2),\qquad
+ g_{12}((r_1,r_2),c'')=g_1(r_1,g_2(r_2,c'')).
+\]
+The compatibility isomorphisms compose, the synchronized residual is
+the pair, and an error in either stage yields an error of the
+composite rather than a fallback value.
+\end{proposition}
+\begin{proof}
+The displayed maps are the strict-feedback composition rule of
+Remark~\ref{rem:optic-strict}. The remaining assertions are exactly
+C1--C5 applied componentwise.
+\end{proof}
+
+\begin{proposition}[WCIG decoder on the Gibbs fixture]
+\label{prop:wcig-decoder-v51}
+Let $W=\mathcal Q_p^\circ$, let $q$ be a positive fixed-sector prior,
+and let $\ell$ be a finite score. The unconstrained WCIG update is the
+sector-wise Gibbs posterior
+\[
+ q^+_y=\Phi_W(q,\ell)_y
+ =\frac{p_c\,q_ye^{\ell_y}}{Z_c},\qquad
+ Z_c=\sum_{y'\in Y_c}q_{y'}e^{\ell_{y'}} .
+\]
+If a source law $p_x$ and channel $K(y|x)$ satisfy the output-law
+compatibility $q^+_y=\sum_xp_xK(y|x)$, then
+\[
+ b(x|y)=\frac{p_xK(y|x)}{q^+_y}
+\]
+is a normalized posterior supported on the channel, and
+$q^+_yb(x|y)=p_xK(y|x)$. If the compatibility fails, the contract
+returns $\texttt{ERROR\_NORMALIZATION}$ and no decoder is asserted.
+\end{proposition}
+\begin{proof}
+The Gibbs formula is Proposition~\ref{prop:wcig-gibbs-v51}. Under
+output-law compatibility the denominator is positive and
+$\sum_xb(x|y)=1$; the support and Bayes identity are immediate from
+the definition. Failure of compatibility is precisely the D4 error
+condition.
+\end{proof}
+
+\begin{proposition}[Conditional fixed-point statements]
+\label{prop:conditional-fixed-point-v51}
+Let $F:X\to X$ be the composite forward map of an A-contract.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] If $(X,d)$ is a nonempty complete metric space and $F$ is a
+contraction, then $F$ has a unique fixed point $x^*$, and every orbit
+converges to it.
+\item[(ii)] If $X$ is finite and there is a ranking
+$\rho:X\to\mathbb N$ with $\rho(F(x))<\rho(x)$ whenever $F(x)\ne x$,
+then every orbit reaches a fixed point.
+\item[(iii)] If the decoder contract holds along the selected orbit,
+then the fixed point in (i) or (ii) carries the normalized decoder
+specified by that contract.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part (i) is the Banach fixed-point theorem. For (ii), the ranking
+strictly decreases until a fixed point is reached, and a finite
+strictly decreasing sequence terminates. Part (iii) is the decoder
+contract applied at the fixed point.
+\end{proof}
+
+\begin{remark}[Scope of B-abstract]
+\label{rem:b-abstract-scope-v51}
+The statements above are conditional on the A-contract and on the
+metric/ranking hypotheses. They do not construct the domain maps,
+prove the compatibility isomorphisms for the seven semantic arcs,
+or identify a fixed point with a biological or semantic state.
+B-concrete requires the artifacts and acceptance tests in
+\texttt{B\_concrete/MISSING\_A\_ARTIFACTS.md}.
+\end{remark}
