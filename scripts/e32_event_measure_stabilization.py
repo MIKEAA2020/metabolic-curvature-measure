@@ -39,7 +39,8 @@ Design (three sources, one common question):
            (424 nonzero of 433) as a point measure on the log10 kappa
            axis; random gene panels of size m; decay vs m + null +
            the del Barrio-Gine-Uzet asymptotic constant
-           C = int sqrt(F(1-F)) dx computed from the population.
+           C = sqrt(2/pi) int sqrt(F(1-F)) dx computed from the
+           population.
            Secondary: the association r(panel_m) stabilization with
            the Fisher SD 1/sqrt(m-3) (the V5 bootstrap CI is the m=433
            endpoint of this curve).
@@ -127,7 +128,8 @@ def w1_1d(xa, wa, xb, wb):
 
 def gc_constant_1d(x_pop, w_pop):
     """del Barrio-Gine-Uzet: sqrt(n) E[W1(nu_n, nu)] -> C, with
-    C = int_R sqrt(F(t)(1-F(t))) dt  (population-level constant)."""
+    C = sqrt(2/pi) int_R sqrt(F(t)(1-F(t))) dt  (population-level
+    constant); sqrt(2/pi) is the mean absolute standard normal."""
     x = np.asarray(x_pop, float); w = np.asarray(w_pop, float)
     o = np.argsort(x)
     x, w = x[o], w[o]
@@ -137,7 +139,8 @@ def gc_constant_1d(x_pop, w_pop):
     dx = np.diff(np.concatenate([[-np.inf], x, [np.inf]]))
     # only the intervals BETWEEN atoms carry the integrand
     dx_in = dx[1:-1]
-    return float(np.sum(c[:-1] * dx_in))  # integrand uses F after atom i
+    # integrand uses F after atom i
+    return float(np.sqrt(2.0 / np.pi) * np.sum(c[:-1] * dx_in))
 
 
 def w1_2d_lp(A, wa, B, wb, cap=ATOM_CAP_2D, rng=None):

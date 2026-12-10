@@ -114,10 +114,15 @@ The new source is `journal_manuscript_v37_audit_integrated.tex`.
 
 - The 16-triangle primal–dual certificate and the historical 372-check suite
   were not rerun. Their scoped claims remain as before.
-- The deposited `e32_event_measure_stabilization.png` image was not replotted;
-  its iid guide predates the corrected GC normalization. The text and caption
-  are corrected, and the figure should be regenerated from the deposited
-  script before submission.
+- The deposited `e32_event_measure_stabilization.png` image has been replotted
+  with the corrected GC normalization (the `sqrt(2/pi)` factor). The measured,
+  null, split-half, and trajectory curves are unchanged; they were read back
+  from the deposited JSON and re-rendered under matplotlib 3.9.2 (the version
+  that produced the original), matching the original rendering outside the two
+  iid/BGU guide lines. The script's `gc_constant_1d` now carries the factor, and
+  the JSON/CSV guides and both deposited PNGs are updated. The full E32
+  experiment was not re-executed because the raw M4/M1M3/E24 inputs and the
+  cobra engine are not present in this environment.
 - The v37 abstract is 264 words by the release checker, above the 250-word
   journal cap recorded in the preamble. This is pre-existing and was not
   rewritten here to avoid unrequested claim loss.

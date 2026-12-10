@@ -51,16 +51,16 @@
      0.007957304170146567
     ],
     "iid_gc_pred": [
-     0.10926136529118577,
-     0.07725945231909792,
-     0.054630682645592885,
-     0.03862972615954896,
-     0.027315341322796442,
-     0.01931486307977448,
-     0.013657670661398221,
-     0.00965743153988724
+     0.0871779564580792,
+     0.061644124181493364,
+     0.0435889782290396,
+     0.030822062090746682,
+     0.0217944891145198,
+     0.015411031045373341,
+     0.0108972445572599,
+     0.0077055155226866704
     ],
-    "gc_constant_pop": 0.38712305507970896,
+    "gc_constant_pop": 0.30887950877893705,
     "split_half": [
      [
       2,
@@ -255,7 +255,7 @@
    "n_genes_total": 433,
    "n_nonzero": 424,
    "axis": "log10(kappa_mu)",
-   "gc_constant_pop": 2.4948839898080464,
+   "gc_constant_pop": 1.9906294164620937,
    "curve": {
     "sizes": [
      8,
@@ -294,13 +294,13 @@
      0.2642676639858295
     ],
     "bgu_asymptotic": [
-     0.8820746937335094,
-     0.6237209974520116,
-     0.4410373468667547,
-     0.3118604987260058,
-     0.22051867343337736,
-     0.1559302493630029,
-     0.12116227737610201
+     0.7037937796048832,
+     0.4976573541155234,
+     0.3518968898024416,
+     0.2488286770577617,
+     0.1759484449012208,
+     0.12441433852888086,
+     0.09667351047010611
     ]
    },
    "association": {
@@ -483,5 +483,19 @@
   "C1_e24_gene_panel": "STABILIZES AT GC RATE",
   "C2_e24_trajectory": "uniform thinning: structural anchor effect at small m; anchor-preserving: resolution-limited stabilization (see curves)"
  },
- "runtime_s": 75.4
+ "runtime_s": 75.4,
+ "gc_constant_correction": {
+  "factor": "sqrt(2/pi)",
+  "formula": "C = sqrt(2/pi) * int sqrt(F(1-F)) dx",
+  "applied_to": [
+   "A1_d1.gc_constant_pop",
+   "A1_d1.iid_gc_pred",
+   "C1_e24_gene_panel.gc_constant_pop",
+   "C1_e24_gene_panel.curve.bgu_asymptotic"
+  ],
+  "corrected_A1_C": 0.30887950877893705,
+  "corrected_C1_C": 1.9906294164620937,
+  "measured_null_split_curves_unchanged": true,
+  "note": "The original run omitted the sqrt(2/pi) mean-|N(0,1)| factor in the mean-W1 Glivenko-Cantelli constant. Measured, null, split-half and trajectory curves are unchanged; only the iid-GC and BGU guide lines were recomputed. The figure was regenerated from these corrected arrays with matplotlib 3.9.2."
+ }
 }
