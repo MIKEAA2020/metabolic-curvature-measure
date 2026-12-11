@@ -94,3 +94,28 @@ manifest.
 - The 21 heuristic label/environment warnings and the deferred proof still
   require review; this source-level carry-forward audit does not settle
   them.
+
+## Post-audit correction and additions (Astra v51 review)
+
+The external Astra review identified an endpoint-to-interior error in
+the first v51 all-times argument: the endpoint value `J(K)` had been
+used as a within-stage bound, and the claimed `K >= 6` threshold was
+withdrawn. The corrected bridge uses the global smoothstep speed bound
+`E(t) <= 3D/(2K)` and proves all-times viability for `K >= 13` with the
+certified reference margin `eta_ref > 0.43048181205`. The v49
+final-time `K >= 5` result is unaffected.
+
+Three constructive additions were integrated:
+
+- fixed-normal Fisher-minimal transport is flat, with a Bregman
+  endpoint characterization (`fixed_normal_flatness_v51.tex`);
+- a finite conical-star common-frame theorem with a curvature bound
+  (`conical_star_frame_v51.tex`);
+- a geometry of observable order effects, including the exact
+  separating-hyperplane interpretation of the biomass certificate
+  (`order_observable_geometry_v51.tex`).
+
+The response document `ASTRA_V51_AUDIT_RESPONSE.md` records the
+verification, scope, and remaining certification gaps, including the
+optional interval certification of the sharper scalar envelope at
+`K = 12`.

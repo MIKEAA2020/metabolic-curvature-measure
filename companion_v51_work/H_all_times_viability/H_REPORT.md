@@ -10,22 +10,23 @@ accepted v49 displacement bounds and the separately verified exact leaf
 coverage.
 
 - If every admissible reference path has biomass at least
-  `cut + eta` at all times, then for every `K` satisfying
-  `J(K)(q U_hat_omega + S_omega + delta_2) < eta` for both orders,
-  the unique constrained tracking trajectories satisfy
-  `bio(z_omega(t)) > cut` for all `t >= 0`.
+  `cut + eta` at all times, then the unique constrained tracking
+  trajectories satisfy `bio(z_omega(t)) > cut` for all `t >= 0`
+  whenever `3 D_omega / (2K) < eta` for both orders, where `D_omega`
+  bounds every stage displacement of that order.
 - With the v49 displacement bounds (`U_hat_F < 3.492319`,
   `U_hat_R < 3.494346`, `S_F = 3.523569`, `S_R = 1.155097`,
-  `delta_2 <= 0.01`), the explicit sufficient condition is
-  **`eta >= 0.41` and `K >= 6`**. At `K = 6` the exact error bounds
-  are
-  - forward: `6066436723/15000000000 < 0.40443`,
-  - reverse: `1020034391/7500000000 < 0.13601`.
-- The proof uses the stage-by-stage convolution recursion: stage 1
-  error `<= J d0`, stage 2 error `<= J(q d0 + d1)`, and decay during
-  the two zero-displacement release stages. The biomass coordinate is
-  1-Lipschitz, so the reference margin minus the tracking error is a
-  pathwise lower bound.
+  `delta_2 <= 0.01`), one has `D_F < 3.533569` and
+  `D_R < 3.494346`. The explicit sufficient condition is therefore
+  **`eta >= 0.41` and `K >= 13`**:
+  `3(3.533569)/(2*13) = 10600707/26000000 < 0.40772 < 0.41`.
+- **Correction:** the earlier v51 draft used the endpoint convolution
+  value `J(K)` as a within-stage bound and claimed `K >= 6`. That is
+  invalid because the smoothstep velocity vanishes at the endpoint;
+  `j_6(1/2) ≈ 0.205508 > j_6(1) ≈ 0.111662`. The v49 final-time
+  `K >= 5` result is unaffected. The corrected proof uses the global
+  reference-speed bound `||dot r|| <= 3D/(2T)` in the convolution
+  estimate, giving `E(t) <= 3D/(2K)` at every time.
 
 ## Exact reference-biomass certificate
 

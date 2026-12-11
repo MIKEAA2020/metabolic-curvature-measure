@@ -1,0 +1,134 @@
+% v51 bridge: geometry of observable order effects.
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Observable order effects: endpoint-set geometry}
+\label{sec:order-observable-geometry-v51}
+
+The selector-complete endpoint certificate gives more than a sign.
+It gives a quantitative separation of reachable endpoint sets for
+linear readouts. This statement does not require reversible transport
+or a common frame.
+
+\begin{definition}[Independent endpoint classes and readout margin]
+\label{def:endpoint-readout-margin-v51}
+Let $Y_{\mathrm F},Y_{\mathrm R}\subseteq\mathbb R^n$ be compact
+reachable endpoint sets for the two intervention orders under the
+declared independent selector classes, and put
+\[
+ D=\operatorname{conv}(Y_{\mathrm R})-\operatorname{conv}(Y_{\mathrm F})
+ =\{y_{\mathrm R}-y_{\mathrm F}:y_{\mathrm R}\in
+   \operatorname{conv}Y_{\mathrm R},\ y_{\mathrm F}\in
+   \operatorname{conv}Y_{\mathrm F}\}.
+\]
+For a linear readout $a\in\mathbb R^n$, define
+\[
+ m(a)=\min_{d\in D}a^Td
+ =\min_{y_{\mathrm R}\in Y_{\mathrm R},\,
+        y_{\mathrm F}\in Y_{\mathrm F}}
+   a^T(y_{\mathrm R}-y_{\mathrm F}).
+\]
+\end{definition}
+
+\begin{theorem}[Geometry of robust order observables]
+\label{thm:order-observable-geometry-v51}
+With the notation of Definition~\ref{def:endpoint-readout-margin-v51}:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] $m(a)>0$ if and only if every admissible reverse endpoint
+strictly exceeds every admissible forward endpoint in readout $a$;
+\item[(ii)]
+\[
+ \max_{\|a\|_2\le1}m(a)=\operatorname{dist}(0,D);
+\]
+\item[(iii)] if $0\notin D$ and $d_*$ is the nearest point of $D$ to
+zero, then $a_*=d_*/\|d_*\|_2$ attains the maximum. Thus disjoint
+convex endpoint hulls are equivalent to the existence of a strictly
+robust linear order observable;
+\item[(iv)] if the endpoint sets change by at most $\rho_{\mathrm F}$
+and $\rho_{\mathrm R}$ in Hausdorff distance, then
+\[
+ |m_{\rm new}(a)-m_{\rm old}(a)|
+ \le \|a\|_*(\rho_{\mathrm F}+\rho_{\mathrm R}),
+\]
+where $\|\cdot\|_*$ is the dual norm.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The minimum over $D$ is the minimum over the independent product
+$Y_{\mathrm R}\times Y_{\mathrm F}$ because the objective is linear
+and the convex-hull extrema are attained at extreme points; this
+proves (i).
+
+For (ii), if $0\in D$, then $m(a)\le0$ for every $a$, and $a=0$
+attains $0=\operatorname{dist}(0,D)$. If $0\notin D$, projection
+optimality gives $d_*^Td\ge\|d_*\|_2^2$ for every $d\in D$, so
+$m(a_*)\ge\|d_*\|_2$. Evaluation at $d_*$ gives the reverse
+inequality. Since $a_*$ is feasible for the unit-ball maximum, (ii)
+follows.
+
+For (iii), $D$ is compact convex and $0\notin D$ exactly when the two
+convex hulls are disjoint. The separating functional $a_*$ is
+strictly positive on $D$.
+
+For (iv), the convex hull is nonexpansive for Hausdorff distance, and
+the Hausdorff distance between Minkowski differences is at most the
+sum of the two hull distances. Hence
+$d_H(D_{\rm new},D_{\rm old})\le\rho_{\mathrm F}+\rho_{\mathrm R}$.
+The two minima of a linear functional differ by at most the dual
+norm times this distance.
+\end{proof}
+
+\begin{proposition}[The pinned biomass certificate as a readout]
+\label{prop:biomass-readout-v51}
+Let $e_{\rm bio}$ be the biomass coordinate vector. The exact
+reference endpoint certificate gives
+\[
+ m_{\rm ref}(e_{\rm bio})\ge
+ \frac{358296402177}{10^{15}}
+ =0.000358296402177,
+\]
+and the v49 final-time tracking transfer gives
+\[
+ m_{\rm tracked}(e_{\rm bio})\ge
+ \frac{286696402177}{10^{15}}
+ =0.000286696402177 .
+\]
+Because $\|e_{\rm bio}\|_2=1$, the tracked endpoint sets satisfy
+$\operatorname{dist}(0,D_{\rm tracked})\ge0.000286696402177$.
+The biomass certificate is therefore a separating-hyperplane witness,
+not only a sign.
+\end{proposition}
+\begin{proof}
+The reference bound is
+$y_{\mathrm F,bio}-y_{\mathrm R,bio}\le-358296402177/10^{15}$
+from Computational result~\ref{result:global-joint-tolerance-v48};
+the tracked bound is
+$z_{\mathrm F,bio}-z_{\mathrm R,bio}\le-286696402177/10^{15}$
+from Corollary~\ref{cor:global-selector-tracking-v49}. Both are
+lower bounds on $e_{\rm bio}^T(y_{\mathrm R}-y_{\mathrm F})$ for
+the corresponding independent products. Apply
+Definition~\ref{def:endpoint-readout-margin-v51} and
+Theorem~\ref{thm:order-observable-geometry-v51}(ii).
+\end{proof}
+
+\begin{remark}[Independent selectors versus a common tie-break]
+\label{rem:independent-vs-joint-readout-v51}
+The independent product is exact for the manuscript's quantifier
+over all admissible selector pairs. If the same tie-break rule is
+required in both orders, the correct object is the convex hull of
+differences of jointly realizable pairs; the independent-product
+margin is then conservative rather than exact. Restricting $a$ to an
+experimentally accessible subspace is likewise a measurement-design
+problem: the optimal flux-space readout need not be measurable.
+\end{remark}
+
+\begin{remark}[Order, transport, and viability are different claims]
+\label{rem:order-transport-viability-v51}
+The endpoint-set theorem needs only typed intervention relations.
+A deterministic horizontal lift is the graph of a map; a nonunique
+$L_1$ adjustment is a relation; a physical reset is a noninvertible
+map; a frame change is an isomorphism. A sequential optimizer can
+fail subdivision consistency or reversal while retaining an exact,
+selector-robust order effect. Transport claims require those extra
+identities, and viability is a bound on the whole trajectory, not on
+the endpoint sign.
+\end{remark}

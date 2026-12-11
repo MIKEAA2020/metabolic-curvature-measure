@@ -13242,19 +13242,61 @@ perturbations and exact face certificates; it is not asserted to be
 necessary, sufficient, or biological.
 % ----- end audit_closure_v50.tex -----
 % ----- begin all_times_viability_bridge.tex -----
-% v51 H bridge: conditional all-times viability over the global selector class.
-% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+% v51 H bridge: all-times viability over the global selector class.
+% Corrected after the v51 audit: J(K) is an endpoint value, not a
+% within-stage maximum. Requires amsmath/amssymb/amsthm and the
+% manuscript theorem environments.
 
-\section{Conditional all-times viability over the global selector class}
+\section{All-times viability over the global selector class}
 \label{sec:all-times-viability-v51}
 
-The v49 tracking corollary is a final-time statement. The same
-convolution recursion also controls every intermediate time, provided
-the reference path itself has a uniform biomass margin. This yields an
-all-times theorem for any subclass of the pinned selector class for
-which that margin is certified.
+The v49 tracking corollary is a final-time statement. Its endpoint
+convolution value $J(K)$ cannot be reused as a within-stage error
+bound: the smoothstep velocity vanishes at the endpoint, so the
+interior error can be larger. This section proves an all-times
+statement using the global reference-speed bound instead. The earlier
+draft's $K\ge6$ all-times claim is withdrawn; the v49 final-time
+$K\ge5$ result is unaffected.
 
-\begin{theorem}[All-times viability under a reference-margin hypothesis]
+\begin{lemma}[Within-stage convolution and global speed bound]
+\label{lem:within-stage-v51}
+Let $r$ be a $C^1$ reference and let $z$ be the constrained tracking
+trajectory of Proposition~\ref{prop:polyhedral-sweeping}, with zero
+disturbance. On any interval, the error $E=\|z-r\|$ satisfies
+\begin{equation}\label{eq:within-stage-convolution-v51}
+ E(t)\le e^{-k(t-t_0)}E(t_0)
+   +\int_{t_0}^{t}e^{-k(t-u)}\|\dot r(u)\|\,du .
+\end{equation}
+For a smoothstep stage of duration $T$ and displacement $d$,
+$\|\dot r\|\le 3d/(2T)$. Consequently, if every stage has displacement
+at most $D$ and the initial error is zero,
+\begin{equation}\label{eq:global-speed-bound-v51}
+ E(t)\le \frac{3D}{2K}\bigl(1-e^{-kt}\bigr)
+ \le \frac{3D}{2K},\qquad K=kT .
+\end{equation}
+The endpoint value $J(K)=j_K(1)$ in
+Lemma~\ref{lem:smoothstep-zero-release-v49} is the value at $s=1$ of
+\begin{equation}\label{eq:j-envelope-v51}
+ j_K(s)=6\int_0^s e^{-K(s-u)}u(1-u)\,du ,
+\end{equation}
+not $\max_{s\in[0,1]}j_K(s)$; for example
+$j_6(1/2)\approx0.205508>j_6(1)\approx0.111662$.
+\end{lemma}
+\begin{proof}
+The convolution inequality is the zero-disturbance estimate of
+Proposition~\ref{prop:moving-set-tracking}. The smoothstep weight has
+maximum derivative $3/(2T)$, giving the speed bound. Substitute it
+into \eqref{eq:within-stage-convolution-v51} with $t_0=0$:
+\[
+ E(t)\le \frac{3D}{2T}\int_0^t e^{-k(t-u)}\,du
+ =\frac{3D}{2K}\bigl(1-e^{-kt}\bigr).
+\]
+The formula for $j_K$ is the stage contribution in the proof of
+Lemma~\ref{lem:smoothstep-zero-release-v49}; $J(K)=j_K(1)$ by
+definition.
+\end{proof}
+
+\begin{theorem}[All-times viability over the pinned selector class]
 \label{thm:all-times-viability-v51}
 Use the pinned iML1515 $\mathrm{zwf}\text{--}\mathrm{gnd}$ setup,
 $\varepsilon=1/8$, and the exact near-optimal classes of
@@ -13271,74 +13313,67 @@ zero disturbance and $K=kT$.
 Let $\mathrm{cut}$ be the biomass threshold and suppose that there is
 $\eta>0$ such that every admissible reference path satisfies
 $\mathrm{bio}(r_\omega(t))\ge\mathrm{cut}+\eta$ for all $t\ge0$.
-Then, for every $K$ satisfying
+Let $D_\omega$ bound the displacement of every stage of order
+$\omega$. If
 \[
- J(K)\bigl(q\,\widehat U_\omega+S_\omega+\delta_2\bigr)<\eta
- \quad\text{for both orders},\qquad q=e^{-K},
+ \frac{3D_\omega}{2K}<\eta
+ \quad\text{for both orders},\qquad K=kT,
 \]
-where
-\[
- J(K)=\frac{6((K-2)+(K+2)q)}{K^3},\quad
- \widehat U_{\mathrm F}<3.492319,\quad
- \widehat U_{\mathrm R}<3.494346,
-\]
-\[
- S_{\mathrm F}=3.523569,\qquad S_{\mathrm R}=1.155097,
-\]
-the tracked trajectories obey
-$\mathrm{bio}(z_\omega(t))>\mathrm{cut}$ for all $t\ge0$ and both
-orders. In particular, $\eta\ge0.41$ and $K\ge6$ are sufficient.
+then $\mathrm{bio}(z_\omega(t))>\mathrm{cut}$ for all $t\ge0$ and
+both orders. In particular, the certified reference margin
+$\eta_{\rm ref}>0.43048181205$ of
+Remark~\ref{rem:all-times-margin-status-v51} and the displacement
+bounds of Corollary~\ref{cor:global-selector-tracking-v49} give
+$D_{\mathrm F}<3.533569$ and $D_{\mathrm R}<3.494346$, so
+$\eta\ge0.41$ and $K\ge13$ are sufficient.
 \end{theorem}
 \begin{proof}
 The reference biomass is a linear coordinate, so along each convex
 smoothstep interpolation it is at least the minimum of the endpoint
-values. The release stages hold $y_\omega$. The hypothesis therefore
+values; the release stages hold $y_\omega$. The hypothesis therefore
 gives $\mathrm{bio}(r_\omega(t))\ge\mathrm{cut}+\eta$ throughout.
 
-On stage 1 the zero-initial-error convolution bound gives
-$\|z_\omega-r_\omega\|\le J(K)d_{0,\omega}$. On stage 2 the recursion
-$E_{j+1}=qE_j+J(K)d_j$ gives
-$\|z_\omega-r_\omega\|\le J(K)(qd_{0,\omega}+d_{1,\omega})$.
-During the two zero-displacement release stages the error is
-multiplied by $q$ and then decays, so the same bound holds at every
-later time. The displacement estimates of
+By Lemma~\ref{lem:within-stage-v51}, the tracking error at every time
+is at most $3D_\omega/(2K)$. The displacement estimates of
 Corollary~\ref{cor:global-selector-tracking-v49} give
 $d_{0,\omega}\le\widehat U_\omega$ and
-$d_{1,\omega}\le S_\omega+\delta_2$. Since the biomass coordinate has
-unit Euclidean norm,
+$d_{1,\omega}\le S_\omega+\delta_2$, while the release displacements
+vanish. Hence
+\[
+ D_{\mathrm F}\le\max(\widehat U_{\mathrm F},S_{\mathrm F}+\delta_2)
+ <3.533569,\qquad
+ D_{\mathrm R}\le\max(\widehat U_{\mathrm R},S_{\mathrm R}+\delta_2)
+ <3.494346 .
+\]
+Since the biomass coordinate has unit Euclidean norm,
 \[
  \mathrm{bio}(z_\omega(t))
  \ge \mathrm{bio}(r_\omega(t))-\|z_\omega-r_\omega\|
- > \mathrm{cut}+\eta-J(K)(q\widehat U_\omega+S_\omega+\delta_2)
+ > \mathrm{cut}+\eta-\frac{3D_\omega}{2K}
  >\mathrm{cut}.
 \]
-
-For $K\ge5$, $q<1/100$ and $J$ is nonincreasing. At $K=6$,
-\[
- J(6)=\frac{6(4+8q)}{216}<\frac{6(4+8/100)}{216}=\frac{17}{150}.
-\]
-Consequently, with $\delta_2\le1/100$,
-\[
- E_{\mathrm F}
- <\frac{17}{150}\Bigl(\frac{3492319}{10^8}
-   +\frac{3523569}{10^6}+\frac1{100}\Bigr)
- =\frac{6066436723}{15000000000}
- <0.40443,
-\]
-\[
- E_{\mathrm R}
- <\frac{17}{150}\Bigl(\frac{3494346}{10^8}
-   +\frac{1155097}{10^6}+\frac1{100}\Bigr)
- =\frac{1020034391}{7500000000}
- <0.13601.
-\]
-Both are below $0.41$. Monotonicity in $K$ extends the conclusion to
-all $K\ge6$.
+Finally, $3(3.533569)/(2\cdot13)=10600707/26000000<0.40772<0.41$,
+and the reverse bound is smaller.
 \end{proof}
+
+\begin{remark}[Corrected endpoint-versus-interior distinction]
+\label{rem:all-times-correction-v51}
+The v49 final-time proof uses $J(K)=j_K(1)$ at stage endpoints and
+remains valid. The earlier v51 draft incorrectly used the same value
+as an interior bound and claimed $K\ge6$. That inference is false: a
+scalar smoothstep tracker attains the convolution error, and
+$j_6(1/2)>j_6(1)$. The theorem above uses the global speed bound
+instead. Maximizing the correct stage envelopes $d_0j_K(s)$ and
+$d_0e^{-Ks}J(K)+d_1j_K(s)$ over $s\in[0,1]$ can improve the constant;
+for example, numerical scalar maximization at $K=12$ gives a largest
+stage error below $0.430$, which is smaller than the exact reference
+margin. A certified interval evaluation of these one-dimensional
+maxima is required before lowering the theorem's $K\ge13$ threshold.
+\end{remark}
 
 \begin{remark}[Exact status and scope of the reference-margin certificate]
 \label{rem:all-times-margin-status-v51}
-The reference-margin hypothesis is now certified for the pinned class,
+The reference-margin hypothesis is certified for the pinned class,
 conditional on the exact leaf cover and the accepted v49 displacement
 bounds. An exact rational weak-duality checker reconstructs the 16
 leaf LP relaxations from the deposited model, rational leaf boxes,
@@ -13367,9 +13402,8 @@ over the conservative cut $877/2000=0.43850$, which is at least the
 archived half-WT cut
 $7899288647189331/18014398509481984=0.4384986067\ldots$.
 Since biomass is linear along each smoothstep interpolation and constant
-on the release
-stages, this certifies the reference-path margin required by the
-theorem.
+on the release stages, this certifies the reference-path margin
+required by the theorem.
 
 The exact leaf-coverage verifier is a separate result: it certifies
 branch coverage, six pruned-branch infeasibility cases, and all 16 leaf
@@ -13381,6 +13415,332 @@ class. The all-times conclusion remains conditional on the tracking
 hypotheses and is not a biological-kinetics or empirical validation.
 \end{remark}
 % ----- end all_times_viability_bridge.tex -----
+% ----- begin fixed_normal_flatness_v51.tex -----
+% v51 bridge: flatness of Fisher-minimal transport for fixed constraint
+% normals, and the endpoint/Bregman formulation. Requires
+% amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Fixed constraint normals: flat transport and Bregman endpoints}
+\label{sec:fixed-normal-flatness-v51}
+
+The Fisher-minimal lift can have curvature when the constraint
+subspace rotates with the control. The following theorem isolates a
+broad class where it is exactly flat, even though the selected state
+and the response graph are nonlinear.
+
+\begin{theorem}[Flatness for fixed constraint normals]
+\label{thm:fixed-normal-flatness-v51}
+Let the policy fiber be an open convex set $U\subseteq\mathbb R^n$ with
+metric $G(y)=\nabla^2\psi(y)$, where $\psi\in C^3$ is strictly convex
+and independent of the base. Let $A$ be a constant $m\times n$ matrix
+of full row rank, let $b(\theta)$ be smooth, and impose
+\[
+ Ay=b(\theta).
+\]
+In the zero-background specialization of the Fisher-minimal lift,
+the minimum-$G$-norm horizontal velocity satisfies
+$G(y)\dot y=A^T\lambda$. Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] in dual coordinates $\eta=\nabla\psi(y)$,
+$\dot\eta=A^T\lambda$; hence $z^T\eta$ is constant for every
+$z\in\ker A$;
+\item[(ii)] if the columns of $Z$ span $\ker A$, transport from $y_0$
+is characterized by
+\[
+ Ay=b(\theta),\qquad
+ Z^T\nabla\psi(y)=Z^T\nabla\psi(y_0);
+\]
+\item[(iii)] the endpoint is locally unique and depends only on
+$b(\theta)$ and the initial invariants. Transport is therefore
+path-independent and has zero holonomy: a closed base loop in the
+regular neighborhood returns to $y_0$;
+\item[(iv)] the same endpoint is the unique minimizer of the Bregman
+divergence
+\[
+ D_\psi(y,y_0)=\psi(y)-\psi(y_0)-\nabla\psi(y_0)^T(y-y_0)
+\]
+subject to $Ay=b(\theta)$. Continuous horizontal transport and the
+finite Bregman adjustment are exactly the same map in this class.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The minimum-norm stationarity condition for
+$A\dot y=\dot b$ is $G(y)\dot y=A^T\lambda$. Applying
+$\nabla\psi(y)=\eta$ gives $\dot\eta=A^T\lambda$, and therefore
+$z^T\dot\eta=(Az)^T\lambda=0$ for $z\in\ker A$, proving (i).
+
+For (ii), the invariants are constant by (i). Conversely, if $y$
+satisfies the two displayed equations, then
+$\nabla\psi(y)-\nabla\psi(y_0)$ annihilates $\ker A$, hence lies in
+$(\ker A)^\perp=\operatorname{im}A^T$. The endpoint equations therefore
+coincide with the integrated transport equations.
+
+For (iii), the Jacobian of the endpoint map with respect to $y$ is
+the stacked operator $(A;Z^TG)$. If $u$ lies in its kernel, then
+$Au=0$, so $u=Zv$; and $Z^TGu=0$ gives
+$u^TGu=v^TZ^TGZv=0$. Positive definiteness gives $u=0$. The implicit
+function theorem makes $y$ a local function of $b(\theta)$ and the
+initial invariants only. A closed base loop restores $b$ and hence
+the same endpoint.
+
+For (iv), strict convexity makes the Bregman minimizer unique. Its
+KKT condition is
+$\nabla\psi(y)-\nabla\psi(y_0)=A^T\nu$, which is equivalent to the
+invariant in (ii). The continuous and finite transports therefore
+coincide.
+\end{proof}
+
+\begin{remark}[Response curvature is not transport curvature]
+\label{rem:response-vs-transport-v51}
+Take $A=I$ and the constraint $y=b(\theta)$ with nonlinear $b$. No
+vertical freedom remains, transport is path-independent, and the
+response graph $\theta\mapsto y(\theta)$ can have arbitrarily large
+ordinary Hessian. A nonlinear response slope is therefore not
+evidence of transport holonomy.
+\end{remark}
+
+\begin{remark}[The rotating-normal example and row operations]
+\label{rem:rotating-normal-v51}
+In the manuscript's positive example
+$x-\theta_1-\theta_2y=0$, the fiber normal is $(1,-\theta_2)$, so the
+constraint subspace rotates with $\theta$ and the theorem does not
+apply. Replacing $A$ by $L(\theta)A$ with invertible $L$ does not
+change the constraint subspace and can be absorbed into the
+right-hand side; it is a change of the rotating normal that produces
+the nonzero bracket.
+\end{remark}
+
+\begin{remark}[Scope]
+\label{rem:fixed-normal-scope-v51}
+The theorem covers zero background velocity, a base-independent
+Hessian metric, and a fixed constraint row space. A freely chosen
+vertical background, a base-dependent metric, or a changing row space
+is not covered. Sequential $L_1$ projection onto changing
+inequalities is a different relation and is not asserted to be a
+transport.
+\end{remark}
+% ----- end fixed_normal_flatness_v51.tex -----
+% ----- begin conical_star_frame_v51.tex -----
+% v51 bridge: a finite conical-star common-frame theorem.
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Common frames on finite conical stars}
+\label{sec:conical-star-frame-v51}
+
+The common-frame issue can be settled constructively on finite
+conical stars. The following restricted theorem supplies the frame by
+radial parallel transport; it does not assert the full Whitney-strata
+descent conjecture.
+
+\begin{theorem}[Finite conical-star frame and curvature bound]
+\label{thm:conical-star-frame-v51}
+Let $\Sigma_1,\ldots,\Sigma_N$ be a finite fan of closed convex
+polyhedral sectors in $\mathbb R^n$ with common apex $o=0$, and let
+$G$ be a compact structure group with a bi-invariant metric. On each
+sector suppose a principal $G$-bundle is trivialized up to the closure,
+with a $C^1$ connection $\mathcal A_\alpha$. On common faces suppose the frame
+transitions intertwine the tangential connections. At the apex
+suppose the incident fiber identifications are coherent: transport
+of frame labels around every incidence cycle returns the same label,
+with no independent physical reset. Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] there is a piecewise-regular frame on the star, obtained
+by radial parallel transport from one frame at $o$, and it is
+independent of the sector used;
+\item[(ii)] in this radial gauge $x^i\mathcal A_i(x)=0$, and the curvature
+$F_{ji}=\partial_j\mathcal A_i-\partial_i\mathcal A_j+[\mathcal A_j,\mathcal A_i]$ satisfies
+\[
+ \mathcal A_i(x)=\int_0^1t\,x^jF_{ji}(tx)\,dt ;
+\]
+\item[(iii)] if $\|F\|\le M$ sectorwise and the norm is invariant,
+then $\|\mathcal A(x)\|\le M|x|/2$, with face traces agreeing tangentially;
+\item[(iv)] for a piecewise smooth loop inside radius $r$, of length
+$\ell$, meeting finitely many sectors,
+\[
+ d_G(H_\gamma,I)\le \tfrac12Mr\ell .
+\]
+For $r,\ell=O(\varepsilon)$ the bound is quadratic.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose one frame at $o$. For $x$ in sector $\alpha$, transport it
+along the radial segment $t\mapsto tx$, $0\le t\le1$, using
+$\mathcal A_\alpha$. If $x$ lies on a face shared with $\beta$, the whole
+segment lies in that face; the face transition intertwines the two
+connections, so ODE uniqueness gives the same frame. Apex coherence
+makes the result independent of the chosen incident sector, proving
+(i).
+
+For (ii), radial parallel transport gives $x^i\mathcal A_i(x)=0$. Using
+$F_{ji}=\partial_j\mathcal A_i-\partial_i\mathcal A_j+[\mathcal A_j,\mathcal A_i]$ and this gauge,
+\[
+ \frac{d}{dt}\bigl(t\mathcal A_i(tx)\bigr)
+ =\mathcal A_i(tx)+t x^j\partial_j\mathcal A_i(tx)
+ =t x^jF_{ji}(tx),
+\]
+because $x^j\mathcal A_j=0$ also removes the commutator term. Integrate from
+$0$ to $1$.
+
+For (iii), the induced contraction norm gives
+$\|x^jF_{ji}(tx)\|\le |x|\,\|F(tx)\|$, hence
+$\|\mathcal A(x)\|\le M|x|\int_0^1t\,dt=M|x|/2$. Face traces agree by the
+intertwining hypothesis.
+
+For (iv), in the radial frame
+$\|\mathcal A(\dot\gamma)\|\le(M/2)|\gamma|\,\|\dot\gamma\|
+\le(Mr/2)\|\dot\gamma\|$. For a compact group with bi-invariant
+metric, the path-ordered exponential has length at most the integral
+of this norm, giving the displayed bound. Crossing finitely many
+faces is handled sector by sector.
+\end{proof}
+
+\begin{remark}[Failure modes and scope]
+\label{rem:conical-star-scope-v51}
+Incompatible apex identifications obstruct the construction even when
+every sector is flat. A physical reset on a wall is an additional
+state map and must be treated separately. For a general matrix group
+the radial construction remains local, but constants require control
+of the chosen norm under conjugation. The theorem does not cover
+arbitrary Whitney strata, measurable connection representatives, or
+contractions of incident strata other than radial rays.
+\end{remark}
+% ----- end conical_star_frame_v51.tex -----
+% ----- begin order_observable_geometry_v51.tex -----
+% v51 bridge: geometry of observable order effects.
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Observable order effects: endpoint-set geometry}
+\label{sec:order-observable-geometry-v51}
+
+The selector-complete endpoint certificate gives more than a sign.
+It gives a quantitative separation of reachable endpoint sets for
+linear readouts. This statement does not require reversible transport
+or a common frame.
+
+\begin{definition}[Independent endpoint classes and readout margin]
+\label{def:endpoint-readout-margin-v51}
+Let $Y_{\mathrm F},Y_{\mathrm R}\subseteq\mathbb R^n$ be compact
+reachable endpoint sets for the two intervention orders under the
+declared independent selector classes, and put
+\[
+ D=\operatorname{conv}(Y_{\mathrm R})-\operatorname{conv}(Y_{\mathrm F})
+ =\{y_{\mathrm R}-y_{\mathrm F}:y_{\mathrm R}\in
+   \operatorname{conv}Y_{\mathrm R},\ y_{\mathrm F}\in
+   \operatorname{conv}Y_{\mathrm F}\}.
+\]
+For a linear readout $a\in\mathbb R^n$, define
+\[
+ m(a)=\min_{d\in D}a^Td
+ =\min_{y_{\mathrm R}\in Y_{\mathrm R},\,
+        y_{\mathrm F}\in Y_{\mathrm F}}
+   a^T(y_{\mathrm R}-y_{\mathrm F}).
+\]
+\end{definition}
+
+\begin{theorem}[Geometry of robust order observables]
+\label{thm:order-observable-geometry-v51}
+With the notation of Definition~\ref{def:endpoint-readout-margin-v51}:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] $m(a)>0$ if and only if every admissible reverse endpoint
+strictly exceeds every admissible forward endpoint in readout $a$;
+\item[(ii)]
+\[
+ \max_{\|a\|_2\le1}m(a)=\operatorname{dist}(0,D);
+\]
+\item[(iii)] if $0\notin D$ and $d_*$ is the nearest point of $D$ to
+zero, then $a_*=d_*/\|d_*\|_2$ attains the maximum. Thus disjoint
+convex endpoint hulls are equivalent to the existence of a strictly
+robust linear order observable;
+\item[(iv)] if the endpoint sets change by at most $\rho_{\mathrm F}$
+and $\rho_{\mathrm R}$ in Hausdorff distance, then
+\[
+ |m_{\rm new}(a)-m_{\rm old}(a)|
+ \le \|a\|_*(\rho_{\mathrm F}+\rho_{\mathrm R}),
+\]
+where $\|\cdot\|_*$ is the dual norm.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The minimum over $D$ is the minimum over the independent product
+$Y_{\mathrm R}\times Y_{\mathrm F}$ because the objective is linear
+and the convex-hull extrema are attained at extreme points; this
+proves (i).
+
+For (ii), if $0\in D$, then $m(a)\le0$ for every $a$, and $a=0$
+attains $0=\operatorname{dist}(0,D)$. If $0\notin D$, projection
+optimality gives $d_*^Td\ge\|d_*\|_2^2$ for every $d\in D$, so
+$m(a_*)\ge\|d_*\|_2$. Evaluation at $d_*$ gives the reverse
+inequality. Since $a_*$ is feasible for the unit-ball maximum, (ii)
+follows.
+
+For (iii), $D$ is compact convex and $0\notin D$ exactly when the two
+convex hulls are disjoint. The separating functional $a_*$ is
+strictly positive on $D$.
+
+For (iv), the convex hull is nonexpansive for Hausdorff distance, and
+the Hausdorff distance between Minkowski differences is at most the
+sum of the two hull distances. Hence
+$d_H(D_{\rm new},D_{\rm old})\le\rho_{\mathrm F}+\rho_{\mathrm R}$.
+The two minima of a linear functional differ by at most the dual
+norm times this distance.
+\end{proof}
+
+\begin{proposition}[The pinned biomass certificate as a readout]
+\label{prop:biomass-readout-v51}
+Let $e_{\rm bio}$ be the biomass coordinate vector. The exact
+reference endpoint certificate gives
+\[
+ m_{\rm ref}(e_{\rm bio})\ge
+ \frac{358296402177}{10^{15}}
+ =0.000358296402177,
+\]
+and the v49 final-time tracking transfer gives
+\[
+ m_{\rm tracked}(e_{\rm bio})\ge
+ \frac{286696402177}{10^{15}}
+ =0.000286696402177 .
+\]
+Because $\|e_{\rm bio}\|_2=1$, the tracked endpoint sets satisfy
+$\operatorname{dist}(0,D_{\rm tracked})\ge0.000286696402177$.
+The biomass certificate is therefore a separating-hyperplane witness,
+not only a sign.
+\end{proposition}
+\begin{proof}
+The reference bound is
+$y_{\mathrm F,bio}-y_{\mathrm R,bio}\le-358296402177/10^{15}$
+from Computational result~\ref{result:global-joint-tolerance-v48};
+the tracked bound is
+$z_{\mathrm F,bio}-z_{\mathrm R,bio}\le-286696402177/10^{15}$
+from Corollary~\ref{cor:global-selector-tracking-v49}. Both are
+lower bounds on $e_{\rm bio}^T(y_{\mathrm R}-y_{\mathrm F})$ for
+the corresponding independent products. Apply
+Definition~\ref{def:endpoint-readout-margin-v51} and
+Theorem~\ref{thm:order-observable-geometry-v51}(ii).
+\end{proof}
+
+\begin{remark}[Independent selectors versus a common tie-break]
+\label{rem:independent-vs-joint-readout-v51}
+The independent product is exact for the manuscript's quantifier
+over all admissible selector pairs. If the same tie-break rule is
+required in both orders, the correct object is the convex hull of
+differences of jointly realizable pairs; the independent-product
+margin is then conservative rather than exact. Restricting $a$ to an
+experimentally accessible subspace is likewise a measurement-design
+problem: the optimal flux-space readout need not be measurable.
+\end{remark}
+
+\begin{remark}[Order, transport, and viability are different claims]
+\label{rem:order-transport-viability-v51}
+The endpoint-set theorem needs only typed intervention relations.
+A deterministic horizontal lift is the graph of a map; a nonunique
+$L_1$ adjustment is a relation; a physical reset is a noninvertible
+map; a frame change is an isomorphism. A sequential optimizer can
+fail subdivision consistency or reversal while retaining an exact,
+selector-robust order effect. Transport claims require those extra
+identities, and viability is a bound on the whole trajectory, not on
+the endpoint sign.
+\end{remark}
+% ----- end order_observable_geometry_v51.tex -----
 \section{Conclusion}
 Computational results~\ref{result:exact-first-optima-v42} and~\ref{result:global-extended-v42} certify two exact first-stage optima and a sharper, still positive selection-complete upper bound. Lemma~\ref{lem:dual-face-v43} exposes the corresponding optimal faces and quantifies near-optimality; the original named optimal witnesses meet only one of the two local anchor conditions (Computational result~\ref{result:local-optima-v43}); a second exact-optimal pair meets both and inherits joint-selection sign robustness (Computational result~\ref{result:exact-optima-local-sign-v43}). Computational result~\ref{result:asymmetric-v44} certifies sign and conditional tracking across an asymmetric region that includes points outside the earlier reverse ball. Computational result~\ref{result:global-sign-v46} goes beyond local anchors and proves a global sign for an explicit $10^{-6}$ first-stage tolerance and $10^{-5}$ joint tolerance. Computational result~\ref{result:global-sign-v47} proves a strict global sign for the wider $10^{-5}$ first-stage class and $10^{-5}$ conditional joint tolerance by retaining the joint endpoint in an exact outer LP. Computational result~\ref{result:global-joint-tolerance-v48} keeps that first-stage gap and proves the sign for a $10^{-2}$ conditional joint-stage gap. Corollary~\ref{cor:global-selector-tracking-v49} verifies the exact moving-polyhedron hypotheses and a rational convolution-error budget for that whole selector class, so the ideal constrained controller preserves the negative final biomass sign for every $K\ge5$. This final-time transfer does not depend on a local anchor or a sampled trajectory. The v50 audit-integration section states the exact quantifiers of these claims, distinguishes exact selectors from numerical realizations, and gives a checkable criterion for transferring the local tangent theorem to a finite depth. Cross-engine agreement is classified by the stages that were independently varied; it is not promoted to biological validation.
 The v51 all-times extension is now accompanied by an exact reference-biomass lower bound exceeding the required margin; its transfer remains conditional on the pinned v49 displacement bounds, exact leaf cover, and constrained-tracking hypotheses (Remark~\ref{rem:all-times-margin-status-v51}).

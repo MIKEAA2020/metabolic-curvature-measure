@@ -12163,6 +12163,12 @@ problem; it is not an exact active-set certificate.
 
 \input{all_times_viability_bridge}
 
+\input{fixed_normal_flatness_v51}
+
+\input{conical_star_frame_v51}
+
+\input{order_observable_geometry_v51}
+
 \section{Conclusion}
 Computational results~\ref{result:exact-first-optima-v42} and~\ref{result:global-extended-v42} certify two exact first-stage optima and a sharper, still positive selection-complete upper bound. Lemma~\ref{lem:dual-face-v43} exposes the corresponding optimal faces and quantifies near-optimality; the original named optimal witnesses meet only one of the two local anchor conditions (Computational result~\ref{result:local-optima-v43}); a second exact-optimal pair meets both and inherits joint-selection sign robustness (Computational result~\ref{result:exact-optima-local-sign-v43}). Computational result~\ref{result:asymmetric-v44} certifies sign and conditional tracking across an asymmetric region that includes points outside the earlier reverse ball. Computational result~\ref{result:global-sign-v46} goes beyond local anchors and proves a global sign for an explicit $10^{-6}$ first-stage tolerance and $10^{-5}$ joint tolerance. Computational result~\ref{result:global-sign-v47} proves a strict global sign for the wider $10^{-5}$ first-stage class and $10^{-5}$ conditional joint tolerance by retaining the joint endpoint in an exact outer LP. Computational result~\ref{result:global-joint-tolerance-v48} keeps that first-stage gap and proves the sign for a $10^{-2}$ conditional joint-stage gap. Corollary~\ref{cor:global-selector-tracking-v49} verifies the exact moving-polyhedron hypotheses and a rational convolution-error budget for that whole selector class, so the ideal constrained controller preserves the negative final biomass sign for every $K\ge5$. This final-time transfer does not depend on a local anchor or a sampled trajectory. The v50 audit-integration section states the exact quantifiers of these claims, distinguishes exact selectors from numerical realizations, and gives a checkable criterion for transferring the local tangent theorem to a finite depth. Cross-engine agreement is classified by the stages that were independently varied; it is not promoted to biological validation.
 The v51 all-times extension is now accompanied by an exact reference-biomass lower bound exceeding the required margin; its transfer remains conditional on the pinned v49 displacement bounds, exact leaf cover, and constrained-tracking hypotheses (Remark~\ref{rem:all-times-margin-status-v51}).

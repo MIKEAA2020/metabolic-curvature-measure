@@ -7,19 +7,21 @@
 - New bridge `all_times_viability_bridge.tex` proves all-times
   viability for any subclass of the pinned v49 selector class whose
   reference paths have a uniform biomass margin `eta` over the cut.
-- Explicit sufficient condition: **`eta >= 0.41` and `K >= 6`**.
-  Exact error bounds at `K = 6`:
-  - forward `< 0.40443`,
-  - reverse `< 0.13601`.
-- Numerical LP relaxation over both orders gives
-  `y_bio >= 0.8506725...`, hence a uniform reference margin of at
-  least `0.4121739...` over the cut, supporting the hypothesis for
-  the full pinned class.
-- The theorem is conditional because the lower bound is numerical and
-  the first-stage leaf traces retain their exact-replay caveat. The
-  v48 direct LP records an exact order-1 lower bound but no order-0
-  lower bound. Exact certification of `eta >= 0.41` for both orders is
-  the remaining step to an unconditional all-times result.
+- Explicit sufficient condition: **`eta >= 0.41` and `K >= 13`**, using
+  the global reference-speed bound `E(t) <= 3D/(2K)` with
+  `D_F < 3.533569`, `D_R < 3.494346`:
+  `3(3.533569)/(2*13) = 10600707/26000000 < 0.40772 < 0.41`.
+- **Correction:** the earlier draft used the endpoint value `J(K)` as
+  a within-stage bound and claimed `K >= 6`. That inference is invalid
+  because the smoothstep velocity vanishes at the endpoint
+  (`j_6(1/2) ≈ 0.205508 > j_6(1) ≈ 0.111662`). The v49 final-time
+  `K >= 5` result is unaffected.
+- An exact rational weak-duality certificate now verifies the
+  reference-margin hypothesis for the pinned class: all 16 leaf lower
+  bounds exceed `cut + 0.41`, and the uniform reference margin is
+  `0.430481812058213... > 0.41` over the conservative cut
+  `877/2000 = 0.43850`, conditional on the exact leaf cover and the
+  accepted v49 displacement bounds.
 
 ## C — concrete biological kinetic realizations
 
@@ -51,6 +53,6 @@ experiments were performed or simulated.
 | G | Pathwise integration proved; Set-functor obstruction/criterion proved; genuine lift open |
 | A | WCIG forward update constructed; backward decoder + seven typed interfaces open |
 | C | Scoped; externally blocked on biological kinetic data |
-| H | Conditional all-times theorem proved; exact reference-margin certification remains |
+| H | All-times theorem corrected to K>=13; exact reference-margin certificate added |
 | B | Blocked on A interfaces/comparison |
 | F | Blocked on C/E/B and external experiments |

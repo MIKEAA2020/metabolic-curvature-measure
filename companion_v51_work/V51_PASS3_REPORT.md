@@ -47,6 +47,6 @@ simulated.
 | G | Pathwise integration proved; Set-functor obstruction/criterion proved; genuine lift open |
 | A | WCIG forward update constructed; interfaces/decoders open |
 | C | Synthetic dynamic-closure template proved; biological realization external |
-| H | Conditional all-times theorem proved (`eta >= 0.41`, `K >= 6`); exact margin certificate remains |
+| H | All-times theorem corrected to K>=13 after audit; exact margin certificate added |
 | B | Blocked on A interfaces and comparison |
 | F | Blocked on C/E/B and independent experiments |

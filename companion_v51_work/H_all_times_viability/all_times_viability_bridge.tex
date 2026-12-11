@@ -1,16 +1,58 @@
-% v51 H bridge: conditional all-times viability over the global selector class.
-% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+% v51 H bridge: all-times viability over the global selector class.
+% Corrected after the v51 audit: J(K) is an endpoint value, not a
+% within-stage maximum. Requires amsmath/amssymb/amsthm and the
+% manuscript theorem environments.
 
-\section{Conditional all-times viability over the global selector class}
+\section{All-times viability over the global selector class}
 \label{sec:all-times-viability-v51}
 
-The v49 tracking corollary is a final-time statement. The same
-convolution recursion also controls every intermediate time, provided
-the reference path itself has a uniform biomass margin. This yields an
-all-times theorem for any subclass of the pinned selector class for
-which that margin is certified.
+The v49 tracking corollary is a final-time statement. Its endpoint
+convolution value $J(K)$ cannot be reused as a within-stage error
+bound: the smoothstep velocity vanishes at the endpoint, so the
+interior error can be larger. This section proves an all-times
+statement using the global reference-speed bound instead. The earlier
+draft's $K\ge6$ all-times claim is withdrawn; the v49 final-time
+$K\ge5$ result is unaffected.
 
-\begin{theorem}[All-times viability under a reference-margin hypothesis]
+\begin{lemma}[Within-stage convolution and global speed bound]
+\label{lem:within-stage-v51}
+Let $r$ be a $C^1$ reference and let $z$ be the constrained tracking
+trajectory of Proposition~\ref{prop:polyhedral-sweeping}, with zero
+disturbance. On any interval, the error $E=\|z-r\|$ satisfies
+\begin{equation}\label{eq:within-stage-convolution-v51}
+ E(t)\le e^{-k(t-t_0)}E(t_0)
+   +\int_{t_0}^{t}e^{-k(t-u)}\|\dot r(u)\|\,du .
+\end{equation}
+For a smoothstep stage of duration $T$ and displacement $d$,
+$\|\dot r\|\le 3d/(2T)$. Consequently, if every stage has displacement
+at most $D$ and the initial error is zero,
+\begin{equation}\label{eq:global-speed-bound-v51}
+ E(t)\le \frac{3D}{2K}\bigl(1-e^{-kt}\bigr)
+ \le \frac{3D}{2K},\qquad K=kT .
+\end{equation}
+The endpoint value $J(K)=j_K(1)$ in
+Lemma~\ref{lem:smoothstep-zero-release-v49} is the value at $s=1$ of
+\begin{equation}\label{eq:j-envelope-v51}
+ j_K(s)=6\int_0^s e^{-K(s-u)}u(1-u)\,du ,
+\end{equation}
+not $\max_{s\in[0,1]}j_K(s)$; for example
+$j_6(1/2)\approx0.205508>j_6(1)\approx0.111662$.
+\end{lemma}
+\begin{proof}
+The convolution inequality is the zero-disturbance estimate of
+Proposition~\ref{prop:moving-set-tracking}. The smoothstep weight has
+maximum derivative $3/(2T)$, giving the speed bound. Substitute it
+into \eqref{eq:within-stage-convolution-v51} with $t_0=0$:
+\[
+ E(t)\le \frac{3D}{2T}\int_0^t e^{-k(t-u)}\,du
+ =\frac{3D}{2K}\bigl(1-e^{-kt}\bigr).
+\]
+The formula for $j_K$ is the stage contribution in the proof of
+Lemma~\ref{lem:smoothstep-zero-release-v49}; $J(K)=j_K(1)$ by
+definition.
+\end{proof}
+
+\begin{theorem}[All-times viability over the pinned selector class]
 \label{thm:all-times-viability-v51}
 Use the pinned iML1515 $\mathrm{zwf}\text{--}\mathrm{gnd}$ setup,
 $\varepsilon=1/8$, and the exact near-optimal classes of
@@ -27,74 +69,67 @@ zero disturbance and $K=kT$.
 Let $\mathrm{cut}$ be the biomass threshold and suppose that there is
 $\eta>0$ such that every admissible reference path satisfies
 $\mathrm{bio}(r_\omega(t))\ge\mathrm{cut}+\eta$ for all $t\ge0$.
-Then, for every $K$ satisfying
+Let $D_\omega$ bound the displacement of every stage of order
+$\omega$. If
 \[
- J(K)\bigl(q\,\widehat U_\omega+S_\omega+\delta_2\bigr)<\eta
- \quad\text{for both orders},\qquad q=e^{-K},
+ \frac{3D_\omega}{2K}<\eta
+ \quad\text{for both orders},\qquad K=kT,
 \]
-where
-\[
- J(K)=\frac{6((K-2)+(K+2)q)}{K^3},\quad
- \widehat U_{\mathrm F}<3.492319,\quad
- \widehat U_{\mathrm R}<3.494346,
-\]
-\[
- S_{\mathrm F}=3.523569,\qquad S_{\mathrm R}=1.155097,
-\]
-the tracked trajectories obey
-$\mathrm{bio}(z_\omega(t))>\mathrm{cut}$ for all $t\ge0$ and both
-orders. In particular, $\eta\ge0.41$ and $K\ge6$ are sufficient.
+then $\mathrm{bio}(z_\omega(t))>\mathrm{cut}$ for all $t\ge0$ and
+both orders. In particular, the certified reference margin
+$\eta_{\rm ref}>0.43048181205$ of
+Remark~\ref{rem:all-times-margin-status-v51} and the displacement
+bounds of Corollary~\ref{cor:global-selector-tracking-v49} give
+$D_{\mathrm F}<3.533569$ and $D_{\mathrm R}<3.494346$, so
+$\eta\ge0.41$ and $K\ge13$ are sufficient.
 \end{theorem}
 \begin{proof}
 The reference biomass is a linear coordinate, so along each convex
 smoothstep interpolation it is at least the minimum of the endpoint
-values. The release stages hold $y_\omega$. The hypothesis therefore
+values; the release stages hold $y_\omega$. The hypothesis therefore
 gives $\mathrm{bio}(r_\omega(t))\ge\mathrm{cut}+\eta$ throughout.
 
-On stage 1 the zero-initial-error convolution bound gives
-$\|z_\omega-r_\omega\|\le J(K)d_{0,\omega}$. On stage 2 the recursion
-$E_{j+1}=qE_j+J(K)d_j$ gives
-$\|z_\omega-r_\omega\|\le J(K)(qd_{0,\omega}+d_{1,\omega})$.
-During the two zero-displacement release stages the error is
-multiplied by $q$ and then decays, so the same bound holds at every
-later time. The displacement estimates of
+By Lemma~\ref{lem:within-stage-v51}, the tracking error at every time
+is at most $3D_\omega/(2K)$. The displacement estimates of
 Corollary~\ref{cor:global-selector-tracking-v49} give
 $d_{0,\omega}\le\widehat U_\omega$ and
-$d_{1,\omega}\le S_\omega+\delta_2$. Since the biomass coordinate has
-unit Euclidean norm,
+$d_{1,\omega}\le S_\omega+\delta_2$, while the release displacements
+vanish. Hence
+\[
+ D_{\mathrm F}\le\max(\widehat U_{\mathrm F},S_{\mathrm F}+\delta_2)
+ <3.533569,\qquad
+ D_{\mathrm R}\le\max(\widehat U_{\mathrm R},S_{\mathrm R}+\delta_2)
+ <3.494346 .
+\]
+Since the biomass coordinate has unit Euclidean norm,
 \[
  \mathrm{bio}(z_\omega(t))
  \ge \mathrm{bio}(r_\omega(t))-\|z_\omega-r_\omega\|
- > \mathrm{cut}+\eta-J(K)(q\widehat U_\omega+S_\omega+\delta_2)
+ > \mathrm{cut}+\eta-\frac{3D_\omega}{2K}
  >\mathrm{cut}.
 \]
-
-For $K\ge5$, $q<1/100$ and $J$ is nonincreasing. At $K=6$,
-\[
- J(6)=\frac{6(4+8q)}{216}<\frac{6(4+8/100)}{216}=\frac{17}{150}.
-\]
-Consequently, with $\delta_2\le1/100$,
-\[
- E_{\mathrm F}
- <\frac{17}{150}\Bigl(\frac{3492319}{10^8}
-   +\frac{3523569}{10^6}+\frac1{100}\Bigr)
- =\frac{6066436723}{15000000000}
- <0.40443,
-\]
-\[
- E_{\mathrm R}
- <\frac{17}{150}\Bigl(\frac{3494346}{10^8}
-   +\frac{1155097}{10^6}+\frac1{100}\Bigr)
- =\frac{1020034391}{7500000000}
- <0.13601.
-\]
-Both are below $0.41$. Monotonicity in $K$ extends the conclusion to
-all $K\ge6$.
+Finally, $3(3.533569)/(2\cdot13)=10600707/26000000<0.40772<0.41$,
+and the reverse bound is smaller.
 \end{proof}
+
+\begin{remark}[Corrected endpoint-versus-interior distinction]
+\label{rem:all-times-correction-v51}
+The v49 final-time proof uses $J(K)=j_K(1)$ at stage endpoints and
+remains valid. The earlier v51 draft incorrectly used the same value
+as an interior bound and claimed $K\ge6$. That inference is false: a
+scalar smoothstep tracker attains the convolution error, and
+$j_6(1/2)>j_6(1)$. The theorem above uses the global speed bound
+instead. Maximizing the correct stage envelopes $d_0j_K(s)$ and
+$d_0e^{-Ks}J(K)+d_1j_K(s)$ over $s\in[0,1]$ can improve the constant;
+for example, numerical scalar maximization at $K=12$ gives a largest
+stage error below $0.430$, which is smaller than the exact reference
+margin. A certified interval evaluation of these one-dimensional
+maxima is required before lowering the theorem's $K\ge13$ threshold.
+\end{remark}
 
 \begin{remark}[Exact status and scope of the reference-margin certificate]
 \label{rem:all-times-margin-status-v51}
-The reference-margin hypothesis is now certified for the pinned class,
+The reference-margin hypothesis is certified for the pinned class,
 conditional on the exact leaf cover and the accepted v49 displacement
 bounds. An exact rational weak-duality checker reconstructs the 16
 leaf LP relaxations from the deposited model, rational leaf boxes,
@@ -123,9 +158,8 @@ over the conservative cut $877/2000=0.43850$, which is at least the
 archived half-WT cut
 $7899288647189331/18014398509481984=0.4384986067\ldots$.
 Since biomass is linear along each smoothstep interpolation and constant
-on the release
-stages, this certifies the reference-path margin required by the
-theorem.
+on the release stages, this certifies the reference-path margin
+required by the theorem.
 
 The exact leaf-coverage verifier is a separate result: it certifies
 branch coverage, six pruned-branch infeasibility cases, and all 16 leaf
