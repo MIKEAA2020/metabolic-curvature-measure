@@ -1,0 +1,86 @@
+% v51 C bridge: a synthetic mass-action dynamic closure (not biological).
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{A synthetic mass-action dynamic closure}
+\label{sec:synthetic-dynamic-closure-v51}
+
+The following is an exact, fully specified mass-action example of the
+dynamic-realization identities. It is a template, not a biological
+model: all parameters are chosen, and no measured kinetic constants
+are asserted.
+
+\begin{definition}[Precursor--repair mass-action network]
+\label{def:precursor-repair-v51}
+Let $P$ be a nonessential precursor and let $A,B,C$ be essential
+components. Use unit mass-action rate constants for the
+precursor-to-component conversions
+\[
+ R_A:P\to A\quad(\text{enabled by }C),\qquad
+ R_B:P\to B\quad(\text{enabled by }A),\qquad
+ R_C:P\to C\quad(\text{enabled by }B),
+\]
+with rates $v_A=PC$, $v_B=PA$, $v_C=PB$. Each essential component has
+unit first-order degradation, and the only external input is a
+constant precursor supply $u_{\rm food}=3$. The dynamics are
+\begin{equation}\label{eq:synthetic-closure-ode-v51}
+ \dot P=3-P(A+B+C),\qquad
+ \dot A=PC-A,\qquad
+ \dot B=PA-B,\qquad
+ \dot C=PB-C .
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Exact dynamic realization and stability]
+\label{prop:synthetic-dynamic-closure-v51}
+For the network of Definition~\ref{def:precursor-repair-v51}, the
+positive state $x^*=(P,A,B,C)=(1,1,1,1)$ and flux
+$v^*=(v_A,v_B,v_C)=(1,1,1)$ satisfy
+\[
+ v(x^*)=v^*,\qquad Nv^*-Dx^*+u_{\rm food}=0,
+\]
+where $D=\operatorname{diag}(0,1,1,1)$ and $u_{\rm food}=(3,0,0,0)$.
+Thus $v^*$ is dynamically realized in the sense of
+Definition~\ref{def:dynamical-realization}. Every essential component
+exceeds the threshold $\theta=1/2$. The maintenance subgraph on
+$\{A,B,C\}$ is the productive strongly connected cycle
+$C\to A\to B\to C$; food supplies only the precursor, not a
+preassembled essential component.
+
+The Jacobian at $x^*$ is
+\[
+ J_*=\begin{pmatrix}
+ -3&-1&-1&-1\\
+ 1&-1&0&1\\
+ 1&1&-1&0\\
+ 1&0&1&-1
+ \end{pmatrix},
+\]
+with characteristic polynomial $(\lambda^2+3\lambda+3)^2$ and
+eigenvalues $-3/2\pm i\sqrt3/2$, each of multiplicity two. Hence $x^*$
+is locally asymptotically stable.
+\end{proposition}
+\begin{proof}
+At $x^*$, the three conversion rates are $1$, and the internal
+conversion terms sum to zero on each essential component while the
+precursor balance is $-3+3=0$. The degradation and food terms are
+$-Dx^*=(0,-1,-1,-1)$ and $u_{\rm food}=(3,0,0,0)$, so the full balance
+holds componentwise. The threshold and graph assertions are immediate
+from the displayed rates and enablers.
+
+Direct differentiation of \eqref{eq:synthetic-closure-ode-v51} gives
+$J_*$. Its characteristic polynomial is
+$(\lambda^2+3\lambda+3)^2$, whose roots have real part $-3/2$.
+\end{proof}
+
+\begin{remark}[Biological status]
+\label{rem:synthetic-closure-scope-v51}
+This example supplies the exact dynamic-realization identities and a
+stable positive maintenance steady state for a fully specified
+synthetic network. It does not identify $P,A,B,C$ with biological
+molecules or the unit constants with measured kinetic parameters. A
+concrete biological realization requires the declared kinetic law and
+parameter set for the biological network, verification of
+$v(x^*)=v^*$ and $Nv^*-Dx^*+u_{\rm food}=0$ with essential thresholds,
+and independent experimental validation. The example is a template
+for those checks, not evidence that they hold in a cell.
+\end{remark}

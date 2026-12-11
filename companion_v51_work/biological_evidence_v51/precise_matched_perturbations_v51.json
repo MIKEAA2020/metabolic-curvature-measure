@@ -1,0 +1,1911 @@
+{
+  "archived_schmidt_proteome_summary_recheck": {
+    "gse64021_single_shot_protein_same_subset": {
+      "n": 164,
+      "pearson_r_replayed_from_archived_gene_csv": 0.025068830616,
+      "replay_scope": "derived-CSV summary check; not raw-data reprocessing",
+      "saved_summary_bootstrap_ci95": [
+        -0.11301498273839287,
+        0.1558470081182817
+      ],
+      "saved_summary_pearson_r": 0.025068830615644987,
+      "saved_summary_pvalue": 0.7500054311238907
+    },
+    "gse64021_transcript_same_protein_subset": {
+      "n": 207,
+      "pearson_r_replayed_from_archived_gene_csv": 0.237161835781,
+      "replay_scope": "derived-CSV summary check; not raw-data reprocessing",
+      "saved_summary_bootstrap_ci95": [
+        0.10494911516171146,
+        0.36464456715970217
+      ],
+      "saved_summary_pearson_r": 0.23716183578132433,
+      "saved_summary_pvalue": 0.000580163713065957
+    },
+    "m3d_transcript_same_protein_subset": {
+      "n": 365,
+      "pearson_r_replayed_from_archived_gene_csv": 0.418639183433,
+      "replay_scope": "derived-CSV summary check; not raw-data reprocessing",
+      "saved_summary_bootstrap_ci95": [
+        0.3388300304978502,
+        0.492845783400851
+      ],
+      "saved_summary_pearson_r": 0.41863918343272055,
+      "saved_summary_pvalue": 6.398549345806206e-17
+    },
+    "schmidt_triplicate_protein_exhaustion": {
+      "n": 366,
+      "pearson_r_replayed_from_archived_gene_csv": -0.082508770518,
+      "replay_scope": "derived-CSV summary check; not raw-data reprocessing",
+      "saved_summary_bootstrap_ci95": [
+        -0.18780335106683135,
+        0.03319904365316607
+      ],
+      "saved_summary_pearson_r": -0.08250877051777214,
+      "saved_summary_pvalue": 0.11507788817785394
+    }
+  },
+  "contrasts": [
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "fur_dpd",
+      "control_group": {
+        "condition": "wt_dpd",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "fur__wt_dpd__1",
+          "fur__wt_dpd__2"
+        ],
+        "study": "Fur"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE54900"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": 0.0,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "DPD (0.2mM)",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delfur_dpd",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "fur__delfur_dpd__1",
+          "fur__delfur_dpd__2"
+        ],
+        "study": "Fur"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1038/ncomms5910"
+      ],
+      "target_gene": "fur",
+      "target_linked_modules_fixed_from_annotation": [
+        "Fur-1",
+        "Fur-2"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": -1.583546811,
+          "name": "Leu/Ile",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": -1.532501111,
+          "name": "flu-yeeRS",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": -1.423842924,
+          "name": "nitrate-related",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": 1.376003995,
+          "name": "MetJ",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Carbon Source Utilization",
+          "delta_in_all_compendium_sd": 1.243114247,
+          "name": "Pyruvate",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "fur_fe",
+      "control_group": {
+        "condition": "wt_fe",
+        "growth_rates_recorded": [
+          "1.06"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "fur__wt_fe__1",
+          "fur__wt_fe__2"
+        ],
+        "study": "Fur"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE54900"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": -0.44,
+      "growth_rate_ratio_perturbed_over_control": 0.58490566,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "FeCl2 (0.1mM)",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delfur_fe2",
+        "growth_rates_recorded": [
+          "0.62"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "fur__delfur_fe2__1",
+          "fur__delfur_fe2__2"
+        ],
+        "study": "Fur"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1038/ncomms5910"
+      ],
+      "target_gene": "fur",
+      "target_linked_modules_fixed_from_annotation": [
+        "Fur-1",
+        "Fur-2"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": -2.888822729,
+          "name": "iron-related",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": 2.81011074,
+          "name": "Fur-1",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -2.663314708,
+          "name": "Zinc",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": 1.63619153,
+          "name": "RpoH",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": -1.619006312,
+          "name": "membrane",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "oxyR_paraquat",
+      "control_group": {
+        "condition": "wt_pq",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "oxidative__wt_pq__1",
+          "oxidative__wt_pq__2"
+        ],
+        "study": "Oxidative"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE65711"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": 0.0,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "PQ (250uM)",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "deloxyr_pq",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "oxidative__deloxyr_pq__1",
+          "oxidative__deloxyr_pq__2"
+        ],
+        "study": "Oxidative"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1016/j.celrep.2015.07.043"
+      ],
+      "target_gene": "oxyR",
+      "target_linked_modules_fixed_from_annotation": [
+        "OxyR"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": -4.593842248,
+          "name": "OxyR",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -3.138348031,
+          "name": "Zinc",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Uncharacterized",
+          "delta_in_all_compendium_sd": -1.554762736,
+          "name": "uncharacterized-2",
+          "pairwise_direction_fraction": 0.75
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": 1.528249457,
+          "name": "iron-related",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": -1.3033413,
+          "name": "MetJ",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "soxR_paraquat",
+      "control_group": {
+        "condition": "wt_pq",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "oxidative__wt_pq__1",
+          "oxidative__wt_pq__2"
+        ],
+        "study": "Oxidative"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE65711"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": 0.0,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "PQ (250uM)",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delsoxr_pq",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "oxidative__delsoxr_pq__1",
+          "oxidative__delsoxr_pq__2"
+        ],
+        "study": "Oxidative"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1016/j.celrep.2015.07.043"
+      ],
+      "target_gene": "soxR",
+      "target_linked_modules_fixed_from_annotation": [
+        "SoxS"
+      ],
+      "target_module_relation": "related downstream SoxS iModulon; not a direct SoxR module",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": -5.74356731,
+          "name": "SoxS",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Structural Components",
+          "delta_in_all_compendium_sd": 1.301710655,
+          "name": "RcsAB",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Uncharacterized",
+          "delta_in_all_compendium_sd": -1.217728482,
+          "name": "uncharacterized-2",
+          "pairwise_direction_fraction": 0.75
+        },
+        {
+          "annotation_category": "Uncharacterized",
+          "delta_in_all_compendium_sd": 1.217577255,
+          "name": "uncharacterized-1",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Miscellaneous Metabolism",
+          "delta_in_all_compendium_sd": -1.090720334,
+          "name": "AtoC",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "soxS_paraquat",
+      "control_group": {
+        "condition": "wt_pq",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "oxidative__wt_pq__1",
+          "oxidative__wt_pq__2"
+        ],
+        "study": "Oxidative"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE65711"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": 0.0,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "PQ (250uM)",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delsoxs_pq",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "oxidative__delsoxs_pq__1",
+          "oxidative__delsoxs_pq__2"
+        ],
+        "study": "Oxidative"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1016/j.celrep.2015.07.043"
+      ],
+      "target_gene": "soxS",
+      "target_linked_modules_fixed_from_annotation": [
+        "SoxS"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": -7.120297726,
+          "name": "SoxS",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -2.255720674,
+          "name": "Zinc",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Uncharacterized",
+          "delta_in_all_compendium_sd": -0.888536446,
+          "name": "uncharacterized-2",
+          "pairwise_direction_fraction": 0.5
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": 0.859301757,
+          "name": "MetJ",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": -0.805076798,
+          "name": "PurR-1",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "cra_acetate",
+      "control_group": {
+        "condition": "wt_ac",
+        "growth_rates_recorded": [
+          "0.25"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "cra_crp__wt_ac__1",
+          "cra_crp__wt_ac__2"
+        ],
+        "study": "Cra/Crp"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE65643"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": -0.17,
+      "growth_rate_ratio_perturbed_over_control": 0.32,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "acetate(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "aebersold trace element mixture",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delcra_ac",
+        "growth_rates_recorded": [
+          "0.08"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "cra_crp__delcra_ac__1",
+          "cra_crp__delcra_ac__2"
+        ],
+        "study": "Cra/Crp"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1093/nar/gky069"
+      ],
+      "target_gene": "cra",
+      "target_linked_modules_fixed_from_annotation": [
+        "Cra"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Uncharacterized",
+          "delta_in_all_compendium_sd": -4.586887586,
+          "name": "uncharacterized-4",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Carbon Source Utilization",
+          "delta_in_all_compendium_sd": 4.470420398,
+          "name": "Cra",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": -3.0845962,
+          "name": "iron-related",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": 2.75363213,
+          "name": "fimbriae",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": 2.016012919,
+          "name": "Tryptophan",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "cra_fructose",
+      "control_group": {
+        "condition": "wt_fru",
+        "growth_rates_recorded": [
+          "0.53"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "cra_crp__wt_fru__1",
+          "cra_crp__wt_fru__2"
+        ],
+        "study": "Cra/Crp"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE65643"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": 0.16,
+      "growth_rate_ratio_perturbed_over_control": 1.301886792,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "fructose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "aebersold trace element mixture",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delcra_fru",
+        "growth_rates_recorded": [
+          "0.69"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "cra_crp__delcra_fru__1",
+          "cra_crp__delcra_fru__2"
+        ],
+        "study": "Cra/Crp"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1093/nar/gky069"
+      ],
+      "target_gene": "cra",
+      "target_linked_modules_fixed_from_annotation": [
+        "Cra"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Uncharacterized",
+          "delta_in_all_compendium_sd": -4.907948919,
+          "name": "uncharacterized-4",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Carbon Source Utilization",
+          "delta_in_all_compendium_sd": -2.619905126,
+          "name": "MalT",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": 2.342418044,
+          "name": "flu-yeeRS",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Carbon Source Utilization",
+          "delta_in_all_compendium_sd": 2.271781857,
+          "name": "Pyruvate",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": 2.270518596,
+          "name": "Fur-1",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "crp_glycerol",
+      "control_group": {
+        "condition": "wt_glyc",
+        "growth_rates_recorded": [],
+        "n": 2,
+        "sample_ids": [
+          "crp__wt_glyc__1",
+          "crp__wt_glyc__2"
+        ],
+        "study": "Crp ARs"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE64849"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": null,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glycerol(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "sauer trace element mixture",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delcrp_glyc",
+        "growth_rates_recorded": [],
+        "n": 3,
+        "sample_ids": [
+          "crp__delcrp_glyc__1",
+          "crp__delcrp_glyc__2",
+          "crp__delcrp_glyc__3"
+        ],
+        "study": "Crp ARs"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1371/journal.pone.0197272"
+      ],
+      "target_gene": "crp",
+      "target_linked_modules_fixed_from_annotation": [
+        "Crp-1",
+        "Crp-2"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Carbon Source Utilization",
+          "delta_in_all_compendium_sd": -3.766649937,
+          "name": "Crp-2",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Structural Components",
+          "delta_in_all_compendium_sd": 3.585799957,
+          "name": "RcsAB",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Uncharacterized",
+          "delta_in_all_compendium_sd": 2.866422535,
+          "name": "uncharacterized-1",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Miscellaneous Metabolism",
+          "delta_in_all_compendium_sd": -2.857726369,
+          "name": "Crp-1",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": 2.832174889,
+          "name": "RpoH",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "ompR_salt",
+      "control_group": {
+        "condition": "wt_nacl",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ompr__wt_nacl__1",
+          "ompr__wt_nacl__2"
+        ],
+        "study": "OmpR"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE88980"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": 0.0,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "NaCl (0.3M)",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "bw_delompr_nacl",
+        "growth_rates_recorded": [
+          "0"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ompr__bw_delompr_nacl__1",
+          "ompr__bw_delompr_nacl__2"
+        ],
+        "study": "OmpR"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1038/s41598-017-02110-7"
+      ],
+      "target_gene": "ompR",
+      "target_linked_modules_fixed_from_annotation": [],
+      "target_module_relation": "no pre-existing named target module; do not infer target activity",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": 3.061198425,
+          "name": "CpxR",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -3.04180161,
+          "name": "Zinc",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": 2.910979179,
+          "name": "RpoH",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": 2.750932709,
+          "name": "ArgR",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Miscellaneous Metabolism",
+          "delta_in_all_compendium_sd": 2.233304282,
+          "name": "Cbl+CysB",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "yafC_glucose",
+      "control_group": {
+        "condition": "wt_glc",
+        "growth_rates_recorded": [
+          "0.68",
+          "0.69"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__wt_glc__1",
+          "ytf__wt_glc__2"
+        ],
+        "study": "yTF"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE111094"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": null,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "sauer trace element mixture",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delyafC",
+        "growth_rates_recorded": [
+          "0.66"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__delyafC__1",
+          "ytf__delyafC__2"
+        ],
+        "study": "yTF"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1093/nar/gky752"
+      ],
+      "target_gene": "yafC",
+      "target_linked_modules_fixed_from_annotation": [],
+      "target_module_relation": "no pre-existing named target module; do not infer target activity",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Energy Metabolism",
+          "delta_in_all_compendium_sd": 3.319307436,
+          "name": "NarL",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": 2.426431335,
+          "name": "His-tRNA",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": -2.374183368,
+          "name": "translation",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -2.03927133,
+          "name": "Fur-2",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": -1.993180059,
+          "name": "CpxR",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "yeiE_glucose",
+      "control_group": {
+        "condition": "wt_glc",
+        "growth_rates_recorded": [
+          "0.68",
+          "0.69"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__wt_glc__1",
+          "ytf__wt_glc__2"
+        ],
+        "study": "yTF"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE111094"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": null,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "sauer trace element mixture",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delyeiE",
+        "growth_rates_recorded": [
+          "0.67",
+          "0.68"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__delyeiE__1",
+          "ytf__delyeiE__2"
+        ],
+        "study": "yTF"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1093/nar/gky752"
+      ],
+      "target_gene": "yeiE",
+      "target_linked_modules_fixed_from_annotation": [],
+      "target_module_relation": "no pre-existing named target module; do not infer target activity",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -2.804997848,
+          "name": "Fur-2",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Energy Metabolism",
+          "delta_in_all_compendium_sd": 2.192663702,
+          "name": "NarL",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Miscellaneous Metabolism",
+          "delta_in_all_compendium_sd": -2.003655996,
+          "name": "GcvA",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -1.975356529,
+          "name": "Fur-1",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -1.953666205,
+          "name": "Copper",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "yiaJ_glucose",
+      "control_group": {
+        "condition": "wt_glc",
+        "growth_rates_recorded": [
+          "0.68",
+          "0.69"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__wt_glc__1",
+          "ytf__wt_glc__2"
+        ],
+        "study": "yTF"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE111094"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": null,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "sauer trace element mixture",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delyiaJ",
+        "growth_rates_recorded": [
+          "0.66"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__delyiaJ__1",
+          "ytf__delyiaJ__2"
+        ],
+        "study": "yTF"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1093/nar/gky752"
+      ],
+      "target_gene": "yiaJ",
+      "target_linked_modules_fixed_from_annotation": [
+        "YiaJ"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Carbon Source Utilization",
+          "delta_in_all_compendium_sd": 8.8711305,
+          "name": "YiaJ",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -2.781280333,
+          "name": "Fur-2",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": 2.482644007,
+          "name": "His-tRNA",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": -2.424093719,
+          "name": "Fur-1",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": -2.221401637,
+          "name": "translation",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          ""
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "yieP_glucose",
+      "control_group": {
+        "condition": "wt_glc",
+        "growth_rates_recorded": [
+          "0.68",
+          "0.69"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__wt_glc__1",
+          "ytf__wt_glc__2"
+        ],
+        "study": "yTF"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE111094"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": null,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "sauer trace element mixture",
+        "pH": "7"
+      },
+      "perturbed_group": {
+        "condition": "delyieP",
+        "growth_rates_recorded": [
+          "0.66",
+          "0.67"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__delyieP__1",
+          "ytf__delyieP__2"
+        ],
+        "study": "yTF"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1093/nar/gky752"
+      ],
+      "target_gene": "yieP",
+      "target_linked_modules_fixed_from_annotation": [
+        "YieP"
+      ],
+      "target_module_relation": "curated regulator/name match",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Regulator Discovery",
+          "delta_in_all_compendium_sd": 8.768492404,
+          "name": "YieP",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Energy Metabolism",
+          "delta_in_all_compendium_sd": 2.211413807,
+          "name": "NarL",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Metal Homeostasis",
+          "delta_in_all_compendium_sd": 1.871449397,
+          "name": "NikR",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Miscellaneous Metabolism",
+          "delta_in_all_compendium_sd": -1.663535689,
+          "name": "PuuR",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": -1.584120533,
+          "name": "PurR-1",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          "Kanamycin"
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "ydcI_pH5",
+      "control_group": {
+        "condition": "wt_ph5",
+        "growth_rates_recorded": [
+          "0.48",
+          "0.49"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__wt_ph5__1",
+          "ytf__wt_ph5__2"
+        ],
+        "study": "yTF"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE111094"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": null,
+      "growth_rate_ratio_perturbed_over_control": null,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "sauer trace element mixture",
+        "pH": "5.5"
+      },
+      "perturbed_group": {
+        "condition": "delydcI_ph5",
+        "growth_rates_recorded": [
+          "0.38",
+          "0.39"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__delydcI_ph5__1",
+          "ytf__delydcI_ph5__2"
+        ],
+        "study": "yTF"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1093/nar/gky752"
+      ],
+      "target_gene": "ydcI",
+      "target_linked_modules_fixed_from_annotation": [],
+      "target_module_relation": "no pre-existing named target module; do not infer target activity",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": 0.561126053,
+          "name": "fimbriae",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": 0.40966121,
+          "name": "translation",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Uncharacterized",
+          "delta_in_all_compendium_sd": 0.391482067,
+          "name": "uncharacterized-3",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Amino Acid and Nucleotide Biosynthesis",
+          "delta_in_all_compendium_sd": 0.388957504,
+          "name": "ArgR",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": 0.383546781,
+          "name": "EvgA",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "antibiotic_metadata": {
+        "control_arm": [
+          "Kanamycin"
+        ],
+        "note": "metadata annotation only; culture exposure is not established",
+        "perturbed_arm": [
+          "Kanamycin"
+        ]
+      },
+      "contrast_id": "ydcI_pH8",
+      "control_group": {
+        "condition": "wt_ph8",
+        "growth_rates_recorded": [
+          "0.65"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__wt_ph8__1",
+          "ytf__wt_ph8__2"
+        ],
+        "study": "yTF"
+      },
+      "environment_fields_checked": [
+        "Strain",
+        "Culture Type",
+        "Evolved Sample",
+        "Base Media",
+        "Carbon Source (g/L)",
+        "Nitrogen Source (g/L)",
+        "Electron Acceptor",
+        "Trace Element Mixture",
+        "Supplement",
+        "Temperature (C)",
+        "pH"
+      ],
+      "environment_match": true,
+      "geo_accession": [
+        "GSE111094"
+      ],
+      "growth_rate_delta_perturbed_minus_control_1_per_hr": -0.13,
+      "growth_rate_ratio_perturbed_over_control": 0.8,
+      "matched_environment_metadata": {
+        "Base Media": "M9",
+        "Carbon Source (g/L)": "glucose(2)",
+        "Culture Type": "Batch",
+        "Electron Acceptor": "O2",
+        "Evolved Sample": "No",
+        "Nitrogen Source (g/L)": "NH4Cl(1)",
+        "Strain": "MG1655",
+        "Supplement": "",
+        "Temperature (C)": "37",
+        "Trace Element Mixture": "sauer trace element mixture",
+        "pH": "8.5"
+      },
+      "perturbed_group": {
+        "condition": "delydcI_ph8",
+        "growth_rates_recorded": [
+          "0.52"
+        ],
+        "n": 2,
+        "sample_ids": [
+          "ytf__delydcI_ph8__1",
+          "ytf__delydcI_ph8__2"
+        ],
+        "study": "yTF"
+      },
+      "source_dois_from_metadata": [
+        "doi.org/10.1093/nar/gky752"
+      ],
+      "target_gene": "ydcI",
+      "target_linked_modules_fixed_from_annotation": [],
+      "target_module_relation": "no pre-existing named target module; do not infer target activity",
+      "top_five_non_genomic_alteration_modules": [
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": 1.557995015,
+          "name": "fimbriae",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Carbon Source Utilization",
+          "delta_in_all_compendium_sd": -0.469819615,
+          "name": "YiaJ",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": 0.296733503,
+          "name": "EvgA",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Stress Response",
+          "delta_in_all_compendium_sd": -0.24818976,
+          "name": "GadWX",
+          "pairwise_direction_fraction": 1.0
+        },
+        {
+          "annotation_category": "Biological Enrichment",
+          "delta_in_all_compendium_sd": 0.248124947,
+          "name": "flu-yeeRS",
+          "pairwise_direction_fraction": 1.0
+        }
+      ]
+    }
+  ],
+  "curated_target_module_effects": [
+    {
+      "contrast_id": "fur_dpd",
+      "delta_in_all_compendium_sd": 0.103761748,
+      "module": "Fur-1",
+      "pairwise_direction_fraction": 0.75,
+      "pairwise_same_direction": 3,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "fur"
+    },
+    {
+      "contrast_id": "fur_dpd",
+      "delta_in_all_compendium_sd": 0.004381938,
+      "module": "Fur-2",
+      "pairwise_direction_fraction": 0.5,
+      "pairwise_same_direction": 2,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "fur"
+    },
+    {
+      "contrast_id": "fur_fe",
+      "delta_in_all_compendium_sd": 2.81011074,
+      "module": "Fur-1",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "fur"
+    },
+    {
+      "contrast_id": "fur_fe",
+      "delta_in_all_compendium_sd": 0.745923485,
+      "module": "Fur-2",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "fur"
+    },
+    {
+      "contrast_id": "oxyR_paraquat",
+      "delta_in_all_compendium_sd": -4.593842248,
+      "module": "OxyR",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "oxyR"
+    },
+    {
+      "contrast_id": "soxR_paraquat",
+      "delta_in_all_compendium_sd": -5.74356731,
+      "module": "SoxS",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "related downstream SoxS iModulon; not a direct SoxR module",
+      "target_gene": "soxR"
+    },
+    {
+      "contrast_id": "soxS_paraquat",
+      "delta_in_all_compendium_sd": -7.120297726,
+      "module": "SoxS",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "soxS"
+    },
+    {
+      "contrast_id": "cra_acetate",
+      "delta_in_all_compendium_sd": 4.470420398,
+      "module": "Cra",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "cra"
+    },
+    {
+      "contrast_id": "cra_fructose",
+      "delta_in_all_compendium_sd": 1.239871559,
+      "module": "Cra",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "cra"
+    },
+    {
+      "contrast_id": "crp_glycerol",
+      "delta_in_all_compendium_sd": -2.857726369,
+      "module": "Crp-1",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 6,
+      "pairwise_total": 6,
+      "relation": "curated regulator/name match",
+      "target_gene": "crp"
+    },
+    {
+      "contrast_id": "crp_glycerol",
+      "delta_in_all_compendium_sd": -3.766649937,
+      "module": "Crp-2",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 6,
+      "pairwise_total": 6,
+      "relation": "curated regulator/name match",
+      "target_gene": "crp"
+    },
+    {
+      "contrast_id": "yiaJ_glucose",
+      "delta_in_all_compendium_sd": 8.8711305,
+      "module": "YiaJ",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "yiaJ"
+    },
+    {
+      "contrast_id": "yieP_glucose",
+      "delta_in_all_compendium_sd": 8.768492404,
+      "module": "YieP",
+      "pairwise_direction_fraction": 1.0,
+      "pairwise_same_direction": 4,
+      "pairwise_total": 4,
+      "relation": "curated regulator/name match",
+      "target_gene": "yieP"
+    }
+  ],
+  "data_source": {
+    "activity_matrix": "data/precise/data/A.csv",
+    "activity_matrix_dimensions": {
+      "iModulons": 92,
+      "samples": 278
+    },
+    "analysis_input_sha256": {
+      "data/precise/data/A.csv": "403b6462120158a111e609318ad434cff7a745df66310e7ae49c29cb8b590e5d",
+      "data/precise/data/curated_enrichments.csv": "dfe00ad493342e74dd0790efaddc927f2d6c377ee67e21cc4f385eb3c67fb839",
+      "data/precise/data/metadata.csv": "6cf4e1513b101a3306ba3344c404ad3be90277803ea930ce05f8526e1a60457e",
+      "download/novelty_v20_e27_schmidt_replication.csv": "cd065b12e7aad118026ce120391189cbebd3acbd9ea8a24f87642b1901a2908a",
+      "download/novelty_v20_e27_schmidt_replication_results.json": "1f1c3814318bce6c4f4a89beac8c54b26e2da4cfb025b445d432d3191dc7b5bc"
+    },
+    "dataset_description": "PRECISE E. coli RNA-seq compendium; checked-in iModulon activities and metadata",
+    "metadata_sample_rows": 278,
+    "module_annotations": "data/precise/data/curated_enrichments.csv",
+    "repository_readme": "data/precise/README.md",
+    "sample_metadata": "data/precise/data/metadata.csv"
+  },
+  "design": {
+    "activity_effect_size": "mean(perturbed)-mean(control), divided by the population SD of that iModulon across all 278 PRECISE samples",
+    "environment_fields_required_to_match": [
+      "Strain",
+      "Culture Type",
+      "Evolved Sample",
+      "Base Media",
+      "Carbon Source (g/L)",
+      "Nitrogen Source (g/L)",
+      "Electron Acceptor",
+      "Trace Element Mixture",
+      "Supplement",
+      "Temperature (C)",
+      "pH"
+    ],
+    "fixed_exploratory_matched_contrasts": 15,
+    "genomic_alteration_modules": "retained in the full CSV and explicitly excluded from top biological-module rankings",
+    "inferential_tests_or_pvalues_for_contrasts": "none computed",
+    "preregistered": false,
+    "replicate_direction_check": "fraction of all perturbed-versus-control sample pairs with the same sign as the group-mean contrast; descriptive only",
+    "replicate_range_per_arm": [
+      2,
+      3
+    ],
+    "unique_target_genes": [
+      "cra",
+      "crp",
+      "fur",
+      "ompR",
+      "oxyR",
+      "soxR",
+      "soxS",
+      "yafC",
+      "ydcI",
+      "yeiE",
+      "yiaJ",
+      "yieP"
+    ]
+  },
+  "excluded_candidate_contrasts": [
+    {
+      "candidate": "delta-cra on glucose",
+      "reason": "the same GEO series lists the WT and delta-cra arms with different trace-element mixtures (Sauer versus Aebersold); the condition was excluded rather than treating the metadata as matched"
+    },
+    {
+      "candidate": "delta-nac on CSN, cytidine, or glutamine",
+      "reason": "the WT records identify strain MG1655, whereas the delta-nac records identify BW25113; same-study labels do not repair this background mismatch"
+    },
+    {
+      "candidate": "delta-crp on fructose",
+      "reason": "the available matched WT group has one sample, below the analysis minimum of two samples per arm"
+    }
+  ],
+  "growth_rate_case_study": {
+    "cra_acetate": {
+      "control_growth_rate_1_per_hr": 0.25,
+      "delta_1_per_hr": -0.17,
+      "perturbed_growth_rate_1_per_hr": 0.08
+    },
+    "cra_fructose": {
+      "control_growth_rate_1_per_hr": 0.53,
+      "delta_1_per_hr": 0.16,
+      "perturbed_growth_rate_1_per_hr": 0.69
+    },
+    "interpretation": "The source metadata records lower delta-cra growth on acetate but higher delta-cra growth on fructose; this is condition-dependent phenotype context, not a rescue contrast."
+  },
+  "output_csv_rows": 1380,
+  "repeated_target_module_summary": [
+    {
+      "all_contexts_have_replicate_pairwise_direction_fraction_1": true,
+      "delta_in_all_compendium_sd_by_contrast": {
+        "cra_acetate": 4.470420398,
+        "cra_fructose": 1.239871559
+      },
+      "direction": "positive",
+      "module": "Cra",
+      "n_matched_contexts": 2,
+      "target_gene": "cra"
+    }
+  ],
+  "scope_and_limitations": [
+    "A.csv contains iModulon activities, not raw RNA-seq counts or gene-level fold changes.",
+    "The iModulon decomposition and annotations are precomputed from the same compendium; this is not an independent or held-out validation.",
+    "Most matched arms have only two samples; the response summaries are descriptive and do not establish a population effect.",
+    "The metadata supplies no time-resolved knockout trajectories, sham-versus-continued-knockout comparison, target restoration arm, or trajectory-level viability bounds.",
+    "These experiments document transcriptional responses to specified genotypes and conditions; they do not test the manuscript's paired maintenance/rescue estimand or establish biological autopoiesis.",
+    "The deletion strains carry selection-antibiotic annotations that are not matched in the wild-type records; the checked-in metadata does not establish whether the antibiotic was present during RNA-seq culture, so it cannot be adjusted away here.",
+    "Recorded growth-rate values are copied condition metadata, often duplicated across replicate rows; they are not treated as replicate-level growth estimates or uncertainty intervals.",
+    "Candidate contrasts are excluded when the recorded strain background, trace-element mixture, or minimum replicate count does not match; see the explicit exclusions below."
+  ],
+  "title": "PRECISE condition-matched deletion transcriptome audit",
+  "version": "v51 descriptive replay 1"
+}

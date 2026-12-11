@@ -1,0 +1,129 @@
+% v51 A bridge: a concrete worldview-constrained information-gain update.
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{A candidate worldview-constrained information-gain update}
+\label{sec:wcig-candidate-v51}
+
+The missing WCIG stage can be made precise at the level of a forward
+map. The construction below is a constrained Gibbs (variational
+Bayesian) update on a fixed-sector simplex. It supplies a well-defined
+forward operation and special-case exponential-family forms; it does
+not by itself supply a backward decoder or the other six semantic
+interfaces.
+
+\begin{definition}[Worldview-constrained information-gain update]
+\label{def:wcig-update-v51}
+Let $Y$ be finite with sector partition $(Y_c)_c$, sector weights
+$p_c>0$ with $\sum_c p_c=1$, and define the closed fixed-sector simplex
+and its positive interior by
+\[
+ \overline{\mathcal Q}_p=
+ \Bigl\{r\ge0:\sum_{y\in Y_c}r_y=p_c\ \forall c\Bigr\},
+ \qquad
+ \mathcal Q_p^\circ=\overline{\mathcal Q}_p\cap(0,\infty)^Y.
+\]
+A worldview is a nonempty compact convex set
+$W\subseteq\overline{\mathcal Q}_p$. A prior is
+$q\in\mathcal Q_p^\circ$, and a score is $\ell\in\mathbb R^Y$.
+Define
+\[
+ \Phi_W(q,\ell)=\operatorname*{arg\,min}_{r\in W}
+ \Bigl\{D_{\rm KL}(r\|q)-\sum_yr_y\ell_y\Bigr\},
+ \qquad
+ D_{\rm KL}(r\|q)=\sum_y r_y\log\frac{r_y}{q_y},
+\]
+with the continuous convention $0\log(0/q_y)=0$. Thus the objective
+is the negative evidence lower bound: expected score minus information
+gain, subject to the worldview constraint.
+\end{definition}
+
+\begin{proposition}[Existence and uniqueness]
+\label{prop:wcig-well-defined-v51}
+For every $q\in\mathcal Q_p^\circ$, finite $\ell$, and nonempty compact
+convex $W\subseteq\overline{\mathcal Q}_p$, the minimizer
+$\Phi_W(q,\ell)$ exists and is unique.
+\end{proposition}
+\begin{proof}
+The set $\overline{\mathcal Q}_p$ is compact, and $W$ is a closed
+subset of it, hence compact. Since $q_y>0$, the objective extends
+continuously to the boundary using $0\log 0=0$. The function
+$r\mapsto\sum_y r_y\log(r_y/q_y)$ is strictly convex on the closed
+simplex, and the score term is linear. A continuous strictly convex
+function on a nonempty compact convex set has exactly one minimizer.
+\end{proof}
+
+\begin{proposition}[Unconstrained worldview: sector-wise Gibbs posterior]
+\label{prop:wcig-gibbs-v51}
+If $W=\overline{\mathcal Q}_p$, then for $y\in Y_c$,
+\[
+ \Phi_W(q,\ell)_y
+ =\frac{p_c\,q_ye^{\ell_y}}{Z_c},\qquad
+ Z_c=\sum_{y'\in Y_c}q_{y'}e^{\ell_{y'}}.
+\]
+This optimizer is strictly positive. In particular, $\ell=0$ gives
+$q$, and a score constant within a sector leaves that sector unchanged.
+\end{proposition}
+\begin{proof}
+On each sector the Lagrangian is
+$\sum_{y\in Y_c}r_y(\log(r_y/q_y)-\ell_y)
+ +\lambda_c(\sum_{y\in Y_c}r_y-p_c)$.
+Stationarity gives
+$r_y=q_ye^{\ell_y-1-\lambda_c}$; normalization within the sector
+produces the displayed expression. It is positive because $p_c,q_y$
+and $e^{\ell_y}$ are positive. Strict convexity gives uniqueness.
+\end{proof}
+
+\begin{proposition}[Zero score: information projection]
+\label{prop:wcig-iprojection-v51}
+If $\ell=0$, then $\Phi_W(q,0)$ is the unique I-projection of $q$
+onto $W$. For $W=\overline{\mathcal Q}_p$ it equals $q$. If
+$W=\{r\in\overline{\mathcal Q}_p:Ar=b\}$ and the I-projection is
+strictly positive, then for some dual parameter $\nu$ it has the
+exponential-tilt form
+\[
+ r_y=\frac{p_c\,q_ye^{(A^T\nu)_y}}{Z_c(\nu)},\qquad
+ Z_c(\nu)=\sum_{y'\in Y_c}q_{y'}e^{(A^T\nu)_{y'}},
+ \qquad y\in Y_c.
+\]
+If the minimizer lies on the boundary, the constrained I-projection
+remains well-defined, but a finite-parameter tilt of this form is not
+asserted.
+\end{proposition}
+\begin{proof}
+The first statement is the definition of the I-projection. When the
+minimizer is strictly positive, the nonnegativity constraints are
+inactive. Use the Lagrangian
+\[
+ \sum_y r_y\log(r_y/q_y)
+ -\nu^T(Ar-b)
+ +\sum_c\lambda_c\Bigl(\sum_{y\in Y_c}r_y-p_c\Bigr).
+\]
+Stationarity gives
+$\log(r_y/q_y)+1-(A^T\nu)_y+\lambda_c=0$, which yields the stated
+tilt after enforcing each sector mass. The per-sector log-partition
+Hessian in natural coordinates is the covariance (Fisher information)
+of the sufficient statistics; it is positive definite only after
+removing any nonidentifiable parameter directions.
+\end{proof}
+
+\begin{remark}[Positivity and semantic-interface scope]
+\label{rem:wcig-interface-scope-v51}
+The closed-simplex formulation makes the unconstrained worldview
+compact and the existence theorem valid even when a constrained
+optimizer reaches the boundary. For a semantic interface whose output
+carrier is specifically $\mathcal Q_p^\circ$, one must additionally
+choose $W$ and inputs so the output is positive; this holds for the
+unconstrained Gibbs update and, for example, when $W$ is a compact
+subset of $\mathcal Q_p^\circ$. The update is a candidate for the
+forward operation of $\mathcal O_6$, not a proof that it is the intended
+semantic map. A strict-feedback representative additionally requires
+a typed residual object and a backward decoder $g:R\times C'\to C$
+with compatible typing. The BA posterior decoder of
+Theorem~\ref{thm:ba-posterior-history} becomes a candidate only after
+the WCIG output is identified with the BA output prior $q'$ and the
+channel $W_q$ and source law are supplied. Compatibility with the
+Fisher--Rao transport arc requires identifying the policy connection
+with the Levi--Civita transport of
+Proposition~\ref{prop:ba-fisher-path-optic}; neither identification
+follows from the update alone. No other semantic interface is supplied.
+\end{remark}

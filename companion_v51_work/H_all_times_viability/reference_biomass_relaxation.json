@@ -1,0 +1,166 @@
+{
+  "description": "HiGHS primal objective estimates the minimum y_bio over an outer relaxation of the pinned v49 selector class; not a certified lower bound.",
+  "biomass_cut": 0.4385,
+  "rows": [
+    {
+      "leaf": 0,
+      "order": 0,
+      "first_budget_exact": "18567934213582412855640639076631/5316793627500000000000000000000",
+      "joint_budget_exact": "3533569/1000000",
+      "first_budget": 3.492318023694519,
+      "joint_budget": 3.533569,
+      "y_bio_min_relaxation": 0.8689818127618586,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 1,
+      "order": 0,
+      "first_budget_exact": "18567934213582412855640639076631/5316793627500000000000000000000",
+      "joint_budget_exact": "3533569/1000000",
+      "first_budget": 3.492318023694519,
+      "joint_budget": 3.533569,
+      "y_bio_min_relaxation": 0.8689818580544941,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 2,
+      "order": 0,
+      "first_budget_exact": "18567934213582412855640639076631/5316793627500000000000000000000",
+      "joint_budget_exact": "3533569/1000000",
+      "first_budget": 3.492318023694519,
+      "joint_budget": 3.533569,
+      "y_bio_min_relaxation": 0.868981814915622,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 3,
+      "order": 0,
+      "first_budget_exact": "18567934213582412855640639076631/5316793627500000000000000000000",
+      "joint_budget_exact": "3533569/1000000",
+      "first_budget": 3.492318023694519,
+      "joint_budget": 3.533569,
+      "y_bio_min_relaxation": 0.8690347022191622,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 4,
+      "order": 0,
+      "first_budget_exact": "18567934213582412855640639076631/5316793627500000000000000000000",
+      "joint_budget_exact": "3533569/1000000",
+      "first_budget": 3.492318023694519,
+      "joint_budget": 3.533569,
+      "y_bio_min_relaxation": 0.8690347022346202,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 5,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722889559609299,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 6,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.872288678947433,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 7,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.872288909629021,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 8,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722883452363296,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 9,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722888703307783,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 10,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722890244300294,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 11,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722888294413312,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 12,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722891531134883,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 13,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722888908807078,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 14,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722896556110522,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "leaf": 15,
+      "order": 1,
+      "first_budget_exact": "49543240443369547181171737571201/14178116340000000000000000000000",
+      "joint_budget_exact": "1165097/1000000",
+      "first_budget": 3.4943457406676597,
+      "joint_budget": 1.165097,
+      "y_bio_min_relaxation": 0.8722883635463562,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    }
+  ]
+}

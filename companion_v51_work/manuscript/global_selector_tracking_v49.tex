@@ -1,0 +1,167 @@
+\section{Exact endpoint tracking over the global selector class}
+\label{sec:global-selector-tracking-v49}
+
+The v48 certificate quantifies over every first- and joint-stage
+selection in its declared near-optimal classes. We now verify the
+moving-polyhedron and displacement hypotheses needed to transfer that
+static endpoint sign to the ideal constrained controller. The result
+is a final-time tracking theorem for the whole pinned selector class,
+not an identification of that controller with physiological kinetics.
+
+\begin{lemma}[Smoothstep error recursion with zero release displacements]
+\label{lem:smoothstep-zero-release-v49}
+Let a four-stage reference use the same smoothstep weight on every
+stage, with stage duration $T>0$ and stage displacements
+$d_0,d_1,0,0$ in Euclidean norm. Put $K=kT$, $q=e^{-K}$, and
+\begin{equation}\label{eq:J-smoothstep-v49}
+ J(K)=6\int_0^1e^{-K(1-s)}s(1-s)\,ds
+ =\frac{6\bigl((K-2)+(K+2)q\bigr)}{K^3}.
+\end{equation}
+With zero initial tracking error and zero disturbance, the constrained
+tracking error after the fourth stage is at most
+\begin{equation}\label{eq:E4-zero-release-v49}
+ E_4\le J(K)\bigl(q^3d_0+q^2d_1\bigr).
+\end{equation}
+For two such references, write $D_0=d_{0,\mathrm F}+d_{0,\mathrm R}$
+and $D_1=d_{1,\mathrm F}+d_{1,\mathrm R}$. The sum of their final
+errors is at most $J(K)(q^3D_0+q^2D_1)$. Both $J(K)$ and the displayed
+bound are nonincreasing in $K>0$.
+\end{lemma}
+\begin{proof}
+On a stage of displacement $d$, the reference speed is
+$(6/T)s(1-s)d$. The convolution estimate of
+Proposition~\ref{prop:moving-set-tracking}, with zero initial error at
+the stage, therefore gives the stage contribution
+$6\int_0^1e^{-K(1-s)}s(1-s)d\,ds=J(K)d$. Across stages the recursion is
+$E_{j+1}=qE_j+J(K)d_j$. Here $d_2=d_3=0$, so two further
+multiplications by $q$ yield
+$E_4=J(K)(q^3d_0+q^2d_1)$. The closed form for $J$ follows by
+substituting $u=1-s$ and integrating $u-u^2$ against $e^{-Ku}$.
+Every integrand defining $J$, as well as $q^2$ and $q^3$, is
+nonincreasing in $K$; this proves monotonicity.
+\end{proof}
+
+\begin{definition}[Order-resolved near-optimal selector class]
+\label{def:selector-class-v49}
+For order $\omega$, let $C_{1,\omega}$ and $C_{2,\omega}$ be the
+exact first- and joint-stage feasible sets, let
+$d_{1,\omega}^*$ be the exact first-stage optimum from the common
+reference, and let $d_{2,\omega}^*(x)$ be the exact joint-stage
+optimum from $x\in C_{1,\omega}$. For tolerances $\delta_1,\delta_2\ge0$,
+the \emph{near-optimal selector class} is
+\[
+ \mathcal S_\omega(\delta_1,\delta_2)=
+ \{(x,y)\in C_{1,\omega}\times C_{2,\omega}:
+ \|x-x^0\|_1\le d_{1,\omega}^*+\delta_1,\quad
+ \|y-x\|_1\le d_{2,\omega}^*(x)+\delta_2\}.
+\]
+``Global'' in the v46--v49 pinned certificates means the stated
+conclusion holds for every pair in the product of the two declared
+classes $\mathcal S_{\mathrm F}$ and $\mathcal S_{\mathrm R}$, with the
+model, gene pair, intervention depth, and tolerances fixed. It does not
+quantify over other models or intervention semantics.
+\end{definition}
+
+\begin{corollary}[Exact final-time tracking over the v48 selector class]
+\label{cor:global-selector-tracking-v49}
+Use the pinned iML1515 $\mathrm{zwf}\text{--}\mathrm{gnd}$ setup,
+$\varepsilon=1/8$, and the exact near-optimal classes of
+Computational result~\ref{result:global-joint-tolerance-v48}. Thus the
+first-stage gap is $10^{-5}$ and the conditional joint-stage gap
+$\delta_2$ may be any number in $[0,10^{-2}]$. For each order
+$\omega\in\{\mathrm F,\mathrm R\}$, choose any admissible
+$(x_\omega,y_\omega)$. Form the four-stage reference with endpoints
+\[
+ x^0,\quad x_\omega,\quad y_\omega,\quad y_\omega,\quad y_\omega,
+\]
+interpolating the state and the corresponding lower and upper bound
+vectors by the same smoothstep weight over four equal stages of
+duration $T$. Let $z_\omega$ be the unique feasible constrained
+tracking trajectory of Proposition~\ref{prop:polyhedral-sweeping},
+starting at the common exact reference $x^0$, with zero disturbance
+and $K=kT$. Then for every $K\ge5$,
+\begin{equation}\label{eq:global-tracked-sign-v49}
+ z_{\mathrm F,\mathrm{bio}}(4T)-z_{\mathrm R,\mathrm{bio}}(4T)
+ \le -\frac{286696402177}{10^{15}}
+ =-0.000286696402177<0.
+\end{equation}
+The same bound holds for every smaller nonnegative joint-stage
+tolerance. It is a final-time theorem for the declared ideal
+controller and exact selector class; it does not assert an all-times
+viability margin or a biological rate law.
+\end{corollary}
+\begin{proof}
+The exact joint intervention box is contained in the baseline box and
+in both single-intervention boxes; the accompanying checker verifies
+all $2719$ coordinate inclusions for each release. Thus the constant
+joint state $y_\omega$ is feasible throughout both release stages.
+Convex interpolation preserves the fixed stoichiometric equalities and
+all moving bounds, so Proposition~\ref{prop:polyhedral-sweeping}
+applies on every stage and gives the stated unique tracking
+trajectories.
+
+For each order, let $w_\omega$ be the supplied exactly feasible
+first-stage witness and write
+$\widehat U_\omega=\|w_\omega-x^0\|_1+10^{-5}$. Since
+$d_{1,\omega}^*\le\|w_\omega-x^0\|_1$, the first displacement satisfies
+\[
+ d_{0,\omega}=\|x_\omega-x^0\|_2
+ \le \|x_\omega-x^0\|_1
+ \le d_{1,\omega}^*+10^{-5}
+ \le\widehat U_\omega .
+\]
+The exact first-stage witnesses give
+$\widehat U_{\mathrm F}+\widehat U_{\mathrm R}<6.986664$.
+
+For the second displacement, the direct certificate's leaf quantity
+$\operatorname{smax}_{\omega}$ bounds $d_{2,\omega}^*(x_\omega)$
+throughout that leaf: if $y^k$ is any exactly feasible joint
+competitor, then
+$d_{2,\omega}^*(x_\omega)\le\|x_\omega-y^k\|_1$, and the certificate
+takes the best such secant/triangle bound over its competitors. The
+sixteen leaves cover the full first-stage classes. Consequently
+\[
+ d_{1,\omega}=\|y_\omega-x_\omega\|_2
+ \le d_{2,\omega}^*(x_\omega)+\delta_2
+ \le S_\omega+\delta_2,
+\]
+where the exact maxima over the forward and reverse leaves are below
+$S_{\mathrm F}=3.523569$ and $S_{\mathrm R}=1.155097$, respectively.
+At the largest allowed $\delta_2=10^{-2}$, the two second
+displacements therefore have sum below
+\[
+ D_1=3.523569+1.155097+2(0.01)=4.698666.
+\]
+
+At $K=5$, the positive exponential series through degree six proves
+$e^5>100$, hence $q<1/100$, and
+\[
+ J(5)=\frac6{125}(3+7q)
+ <\frac6{125}\left(3+\frac7{100}\right)<\frac3{20}.
+\]
+Lemma~\ref{lem:smoothstep-zero-release-v49} and the preceding
+displacement bounds give the summed final tracking error
+\[
+ E_{\mathrm F}+E_{\mathrm R}
+ <\frac3{20}\left(\frac{6.986664}{10^6}
+                   +\frac{4.698666}{10^4}\right)
+ <\frac{179}{2500000}.
+\]
+The exact direct-endpoint certificate gives the reference endpoint
+bound
+$\Delta_{\rm ref}\le-358296402177/10^{15}$. Biomass is a coordinate
+readout of unit Euclidean norm, so the two tracked trajectories obey
+\[
+ \Delta_{\rm tracked}
+ \le \Delta_{\rm ref}+E_{\mathrm F}+E_{\mathrm R}
+ <-\frac{358296402177}{10^{15}}+\frac{179}{2500000}
+ =-\frac{286696402177}{10^{15}}<0.
+\]
+For $K>5$, both the reference sign certificate and the selector class
+are unchanged, while the error bound is nonincreasing. Decreasing
+$\delta_2$ can only decrease $D_1$; the v48 sign bound remains valid
+for every smaller nonnegative joint tolerance. The accompanying
+\texttt{verify\_v49\_global\_tracking.py} recomputes all rational
+inequalities in this proof from the saved exact leaf certificate and
+the verified first-stage witnesses.
+\end{proof}

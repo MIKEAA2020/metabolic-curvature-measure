@@ -1,0 +1,263 @@
+{
+  "description": "Numerical two-probe search for alternate witnesses on the stage-3 lexicographic face, plus tolerance sensitivity; no witness found is not a uniqueness certificate.",
+  "weights_sha256": "0059ee4cf8cc745a1a8d4c115c1a819549a346e52623912b8ceca8effa4c2edf",
+  "weights_seed": 20240901,
+  "instances": [
+    {
+      "ko": [],
+      "mu": 0.8769972144269699,
+      "s2": 769.7902364345662,
+      "biomass_selected": 0.8769972134269699,
+      "direction_test": {
+        "l1_change": 3.766284124308815e-09,
+        "max_abs_change": 6.12222272877716e-10,
+        "seed": 777,
+        "status": "optimal",
+        "pin_active": true,
+        "nonzero_direction": false
+      },
+      "alternate_witness_found_in_two_probes": false,
+      "no_alternate_found_in_two_probes": true,
+      "probe_threshold_l1": 1e-06,
+      "tolerance_stability": [
+        {
+          "scale": 10.0,
+          "l1_change_vs_base": 0.00010004489786256055,
+          "max_abs_change": 6.935212499614707e-06
+        },
+        {
+          "scale": 100.0,
+          "l1_change_vs_base": 0.0011004950175787444,
+          "max_abs_change": 7.628740013410074e-05
+        },
+        {
+          "scale": 1000.0,
+          "l1_change_vs_base": 0.01110498663331464,
+          "max_abs_change": 0.0007698061945530243
+        }
+      ]
+    },
+    {
+      "ko": [
+        "b1852"
+      ],
+      "mu": 0.873397840511796,
+      "s2": 780.1340982010454,
+      "biomass_selected": 0.8733978395117961,
+      "direction_test": {
+        "l1_change": 2.0004130916843887e-09,
+        "max_abs_change": 3.9117509231800796e-10,
+        "seed": 778,
+        "status": "optimal",
+        "pin_active": true,
+        "nonzero_direction": false
+      },
+      "alternate_witness_found_in_two_probes": false,
+      "no_alternate_found_in_two_probes": true,
+      "probe_threshold_l1": 1e-06,
+      "tolerance_stability": [
+        {
+          "scale": 10.0,
+          "l1_change_vs_base": 7.275763278101022e-05,
+          "max_abs_change": 7.028319898738644e-06
+        },
+        {
+          "scale": 100.0,
+          "l1_change_vs_base": 0.000800333806635828,
+          "max_abs_change": 7.731148524947606e-05
+        },
+        {
+          "scale": 1000.0,
+          "l1_change_vs_base": 0.00807608872069434,
+          "max_abs_change": 0.0007801410659995511
+        }
+      ]
+    },
+    {
+      "ko": [
+        "b2029"
+      ],
+      "mu": 0.8733978405118162,
+      "s2": 780.1340982010711,
+      "biomass_selected": 0.8733978395118163,
+      "direction_test": {
+        "l1_change": 4.004096318291177e-10,
+        "max_abs_change": 3.824851546596619e-11,
+        "seed": 778,
+        "status": "optimal",
+        "pin_active": true,
+        "nonzero_direction": false
+      },
+      "alternate_witness_found_in_two_probes": false,
+      "no_alternate_found_in_two_probes": true,
+      "probe_threshold_l1": 1e-06,
+      "tolerance_stability": [
+        {
+          "scale": 10.0,
+          "l1_change_vs_base": 7.275761778999219e-05,
+          "max_abs_change": 7.028321937108117e-06
+        },
+        {
+          "scale": 100.0,
+          "l1_change_vs_base": 0.0008003336229161869,
+          "max_abs_change": 7.731146810752154e-05
+        },
+        {
+          "scale": 1000.0,
+          "l1_change_vs_base": 0.008076088620511894,
+          "max_abs_change": 0.0007801410574300727
+        }
+      ]
+    },
+    {
+      "ko": [
+        "b1852",
+        "b2029"
+      ],
+      "mu": 0.8733978405117964,
+      "s2": 780.1340982010515,
+      "biomass_selected": 0.8733978395117964,
+      "direction_test": {
+        "l1_change": 3.388573521008898e-09,
+        "max_abs_change": 5.498623778521505e-10,
+        "seed": 777,
+        "status": "optimal",
+        "pin_active": true,
+        "nonzero_direction": false
+      },
+      "alternate_witness_found_in_two_probes": false,
+      "no_alternate_found_in_two_probes": true,
+      "probe_threshold_l1": 1e-06,
+      "tolerance_stability": [
+        {
+          "scale": 10.0,
+          "l1_change_vs_base": 7.275756139724386e-05,
+          "max_abs_change": 7.0283029692808086e-06
+        },
+        {
+          "scale": 100.0,
+          "l1_change_vs_base": 0.0008003337307426841,
+          "max_abs_change": 7.731147219858236e-05
+        },
+        {
+          "scale": 1000.0,
+          "l1_change_vs_base": 0.008076088655501305,
+          "max_abs_change": 0.0007801410541492526
+        }
+      ]
+    },
+    {
+      "ko": [
+        "b0722"
+      ],
+      "mu": 0.8418157926999504,
+      "s2": 828.0743313258314,
+      "biomass_selected": 0.8418157916999505,
+      "direction_test": {
+        "l1_change": 9.423868242296358e-10,
+        "max_abs_change": 1.2823875294998288e-10,
+        "seed": 778,
+        "status": "optimal",
+        "pin_active": true,
+        "nonzero_direction": false
+      },
+      "alternate_witness_found_in_two_probes": false,
+      "no_alternate_found_in_two_probes": true,
+      "probe_threshold_l1": 1e-06,
+      "tolerance_stability": [
+        {
+          "scale": 10.0,
+          "l1_change_vs_base": 4.73456161756673e-05,
+          "max_abs_change": 7.459537974208175e-06
+        },
+        {
+          "scale": 100.0,
+          "l1_change_vs_base": 0.0005208018414584812,
+          "max_abs_change": 8.205487944712431e-05
+        },
+        {
+          "scale": 1000.0,
+          "l1_change_vs_base": 0.005255359933808601,
+          "max_abs_change": 0.0008280068805486263
+        }
+      ]
+    },
+    {
+      "ko": [
+        "b2283"
+      ],
+      "mu": 0.7586431920374824,
+      "s2": 805.8280939166543,
+      "biomass_selected": 0.7586431910374825,
+      "direction_test": {
+        "l1_change": 7.543415937955131e-09,
+        "max_abs_change": 1.2615128941462217e-09,
+        "seed": 777,
+        "status": "optimal",
+        "pin_active": true,
+        "nonzero_direction": false
+      },
+      "alternate_witness_found_in_two_probes": false,
+      "no_alternate_found_in_two_probes": true,
+      "probe_threshold_l1": 1e-06,
+      "tolerance_stability": [
+        {
+          "scale": 10.0,
+          "l1_change_vs_base": 8.655719585559307e-05,
+          "max_abs_change": 1.3148496627479744e-05
+        },
+        {
+          "scale": 100.0,
+          "l1_change_vs_base": 0.0009521297455119854,
+          "max_abs_change": 0.0001446336843748952
+        },
+        {
+          "scale": 1000.0,
+          "l1_change_vs_base": 0.007985795182080972,
+          "max_abs_change": 0.0007401941261448997
+        }
+      ]
+    },
+    {
+      "ko": [
+        "b0722",
+        "b2283"
+      ],
+      "mu": 0.710456140777695,
+      "s2": 1002.6849940075244,
+      "biomass_selected": 0.7104561397776951,
+      "direction_test": {
+        "l1_change": 7.661900119844164e-09,
+        "max_abs_change": 1.2717338293555258e-09,
+        "seed": 777,
+        "status": "optimal",
+        "pin_active": true,
+        "nonzero_direction": false
+      },
+      "alternate_witness_found_in_two_probes": false,
+      "no_alternate_found_in_two_probes": true,
+      "probe_threshold_l1": 1e-06,
+      "tolerance_stability": [
+        {
+          "scale": 10.0,
+          "l1_change_vs_base": 0.00012238294005074388,
+          "max_abs_change": 1.6247979741201846e-05
+        },
+        {
+          "scale": 100.0,
+          "l1_change_vs_base": 0.0013462118993373966,
+          "max_abs_change": 0.0001787277551059674
+        },
+        {
+          "scale": 1000.0,
+          "l1_change_vs_base": 0.01667046393527273,
+          "max_abs_change": 0.0011220232917708017
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Float HiGHS screening only; exact coordinate face ranges or another complete certificate are not provided.",
+    "Complete KO modelled by lb=ub=0 on GPR-disabled reactions."
+  ]
+}

@@ -1,0 +1,209 @@
+% v51 G bridge: pathwise viability integration + Set-functor obstruction.
+% Requires the manuscript theorem environments, enumitem, and \kk.
+
+\section{A loop-viability statistic integrating pathwise and endpoint bounds}
+\label{sec:pathwise-integration-v51}
+
+The endpoint curvature bound and the independent pathwise bound of
+Proposition~\ref{prop:horizontal-path-margin} can be combined into one
+scalar that controls every margin along the lifted square and the
+returned endpoint. The scalar retains both terms: curvature controls
+the endpoint to second order, while a separate horizontal-derivative
+bound controls the intermediate path to first order.
+
+\begin{definition}[Loop-viability statistic]
+\label{def:loop-viability-v51}
+In the single-stratum square setting of
+Theorem~\ref{thm:smallloop}, let $H_1,\ldots,H_N$ be $C^3$ margins,
+let $x_0=(\theta_0,p_0,z_0)$, and put
+$h_0=\min_j H_j(x_0)>0$. Let $a_\varepsilon$ be the positive
+$g_B$-area of the oriented coordinate square. Assume the coordinate
+bivector has unit $g_B$-area at $\theta_0$, so
+$a_\varepsilon=\varepsilon^2+O(\varepsilon^3)$. Let
+$\kk(x_0)$ be the ratio-form curvature of the full margin family in
+Definition~\ref{def:kv}. Under the hypotheses of
+Proposition~\ref{prop:loop-viability-v51}, define
+\[
+ \mathcal V_\varepsilon=
+ \max\Bigl\{\,\frac{4M\varepsilon+L W_\varepsilon}{h_0},\;
+ \kk(x_0)a_\varepsilon+C'\varepsilon^3
+                  +\frac{L W_\varepsilon}{h_0}\,\Bigr\},
+\]
+where $M,L,C'$ are the uniform constants in that proposition and
+$W_\varepsilon$ bounds the auxiliary-state variation on the loop and
+its declared return segment.
+\end{definition}
+
+\begin{proposition}[Pathwise and endpoint viability of a finite margin family]
+\label{prop:loop-viability-v51}
+Let $H_1,\ldots,H_N$ be a finite family of $C^3$ margins in the
+single-stratum square setting, with auxiliary state $z$, and write
+$h=\min_j H_j$. Set $h_0=h(x_0)>0$ and
+$A=\{j:H_j(x_0)=h_0\}$. Suppose:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item for each margin $H_\alpha$, the derivatives along both horizontal
+lifts $\mathsf H_1,\mathsf H_2$ obey
+$|\mathsf H_i H_\alpha|\le M_\alpha$ on a joint neighborhood of the
+lifted square;
+\item $\|D_z H_\alpha\|\le L_\alpha$ on that neighborhood and on the
+return segment at the returned policy, and the total variation of $z$
+on the square and return segment is at most $W_\varepsilon$;
+\item with the auxiliary coordinate held fixed at $z_0$, the returned
+policy $p_\varepsilon$ has the endpoint expansion
+\[
+ H_\alpha(\theta_0,p_\varepsilon,z_0)
+ =H_\alpha(x_0)+\varepsilon^2D_pH_\alpha(F_{12})+\rho_\alpha,
+ \qquad |\rho_\alpha|\le C_\alpha\varepsilon^3,
+\]
+uniformly for sufficiently small $\varepsilon$. The actual endpoint is
+$x_\varepsilon=(\theta_0,p_\varepsilon,z_\varepsilon)$; the auxiliary
+return segment does not alter the specified policy transport.
+\end{enumerate}
+Put $M=\max_\alpha M_\alpha$, $L=\max_\alpha L_\alpha$,
+$C=\max_\alpha C_\alpha$, and
+\[
+ K=\max_{\alpha\in A}
+       [-D_pH_\alpha(F_{12})]^+.
+\]
+Then, for sufficiently small $\varepsilon$,
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] at every point of the lifted square and along the declared
+return segment,
+\[
+ h(t)\ge h_0-4M\varepsilon-LW_\varepsilon;
+\]
+\item[(ii)] at the actual returned endpoint,
+\[
+ h(x_\varepsilon)\ge
+ h_0-\varepsilon^2K-C\varepsilon^3-LW_\varepsilon;
+\]
+\item[(iii)] if the coordinate bivector has unit $g_B$-area at
+$\theta_0$, then $K\le h_0\kk(x_0)$ and, for a constant $C'$ absorbing
+the area remainder and $C/h_0$,
+\[
+ \frac{[h_0-h(x_\varepsilon)]^+}{h_0}
+ \le \kk(x_0)a_\varepsilon+C'\varepsilon^3
+                      +\frac{LW_\varepsilon}{h_0};
+\]
+\item[(iv)] if $\mathcal V_\varepsilon<1$, then every margin remains
+positive throughout the lifted square and the actual endpoint margin
+is positive.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (i), along each oriented square edge the derivative of a margin per
+unit coordinate length is $\pm\mathsf H_iH_\alpha$. Any initial
+portion of the four edges has total coordinate length at most
+$4\varepsilon$, and the auxiliary variation on that portion is at most
+$W_\varepsilon$. Integration gives
+\[
+ H_\alpha(t)\ge H_\alpha(x_0)-4M_\alpha\varepsilon
+                         -L_\alpha W_\varepsilon
+ \ge h_0-4M\varepsilon-LW_\varepsilon.
+\]
+On the return segment the base and policy are fixed and the additional
+auxiliary variation is already included in $W_\varepsilon$. Taking the
+minimum over $\alpha$ proves (i).
+
+For (ii), first hold $z=z_0$. The finite family of inactive margins
+has a strictly positive gap above $h_0$ at $x_0$; continuity and the
+small-loop expansion therefore imply that, for sufficiently small
+$\varepsilon$, only indices in $A$ can attain the endpoint minimum at
+$(\theta_0,p_\varepsilon,z_0)$. The expansion gives its lower bound
+$h_0-\varepsilon^2K-C\varepsilon^3$. Moving from $z_0$ to
+$z_\varepsilon$ at the returned policy changes each margin by at most
+$LW_\varepsilon$, which proves (ii).
+
+For (iii), Definition~\ref{def:kv} and the unit-area assumption give
+$[-D_pH_\alpha(F_{12})]^+/h_0\le\kk(x_0)$ for every active margin,
+so $K\le h_0\kk(x_0)$. Also
+$a_\varepsilon=\varepsilon^2+O(\varepsilon^3)$. Substitution in (ii),
+followed by division by $h_0$, gives the claimed bound after enlarging
+$C'$. Part (iv) follows from (i) and (iii): a relative erosion strictly
+less than one cannot leave a nonpositive endpoint margin.
+\end{proof}
+
+\begin{remark}[The pathwise term cannot be removed]
+\label{rem:pathwise-term-v51}
+The statistic $\mathcal V_\varepsilon$ is one scalar, but it is not
+curvature alone. The flat-connection example of
+Remark~\ref{rem:smallloop-scope} has $\kk=0$ and zero endpoint loss,
+yet an intermediate point has negative margin. Its pathwise term is
+nonzero. Thus the independent pathwise derivative bound is essential;
+$\mathcal V_\varepsilon$ is an integrated certificate only when both
+its pathwise and endpoint hypotheses hold.
+\end{remark}
+
+\section{Set-functor lift of the maximal RAF: obstructions and a
+sufficient condition}
+\label{sec:set-functor-obstruction-v51}
+
+The posetal terminal-coalgebra theorem identifies $R_{\max}$ with the
+greatest fixed point of the deflationary monotone map $D$ on $2^U$.
+A literal lift to $\mathbf{Set}$ must be a genuine endofunctor; the
+naive object-level extension is not one.
+
+\begin{proposition}[The naive subset lift is not functorial]
+\label{prop:naive-lift-not-functor-v51}
+Define $F_0$ on objects by
+$F_0(X)=(X\setminus U)\cup D(X\cap U)$, and on a map $f:X\to Y$ by
+$F_0(f)=f|_{F_0(X)}$ whenever this lands in $F_0(Y)$. Then $F_0$ is
+not an endofunctor of $\mathbf{Set}$.
+\end{proposition}
+\begin{proof}
+Take $U=\{a,c\}$ and $D(S)=S\cap\{a\}$, which is deflationary and
+monotone with greatest fixed point $\{a\}$. Let $X=\{b\}$ with
+$b\notin U$, let $Y=U$, and let $f:X\to Y$ send $b$ to $c$. Then
+$F_0(X)=\{b\}$ but $F_0(Y)=D(U)=\{a\}$, so
+$f(F_0(X))=\{c\}$ is not contained in $F_0(Y)$.
+\end{proof}
+
+\begin{proposition}[Extending $D$ on objects and inclusions is insufficient]
+\label{prop:extension-insufficient-v51}
+Let $U=\{a,b\}$ and let $D$ be the identity on $2^U$, so
+$R_{\max}=U$ has two elements. The identity functor of $\mathbf{Set}$
+satisfies $F(S)=D(S)$ for every $S\subseteq U$ and
+$F(\iota_{S,T})=\iota_{D(S),D(T)}$ for all inclusions, but its terminal
+coalgebra is a singleton, not even isomorphic to $R_{\max}$.
+\end{proposition}
+\begin{proof}
+An $\mathrm{Id}$-coalgebra is an endomap $X\to X$. The identity on the
+singleton is terminal: every endomap has a unique map to it. Since
+$U$ has two elements, $\nu\mathrm{Id}\cong 1\not\cong U$.
+\end{proof}
+
+\begin{remark}[The constant lift is trivial and is not a lift of $D$]
+\label{rem:constant-lift-v51}
+The constant functor $C_{R_{\max}}$ has terminal coalgebra
+$R_{\max}$, but $C_{R_{\max}}(S)=R_{\max}\ne D(S)$ in general. Thus
+it supplies the right terminal object without extending the
+iteration. A genuine lift must do both.
+\end{remark}
+
+\begin{proposition}[A sufficient terminal-sequence condition]
+\label{prop:terminal-sequence-lift-v51}
+Let $F:\mathbf{Set}\to\mathbf{Set}$ be
+$\omega^{\mathrm{op}}$-continuous, so its terminal coalgebra is the
+limit of the terminal sequence
+$1\leftarrow F(1)\leftarrow F^2(1)\leftarrow\cdots$. Suppose there
+are compatible isomorphisms
+\[
+ F^n(1)\cong D^n(U)\qquad\text{for every }n\ge1,
+\]
+identifying each transition map $F^{n+1}(1)\to F^n(1)$ with the
+inclusion $D^{n+1}(U)\hookrightarrow D^n(U)$. If $U$ is finite and
+$D$ is the monotone deflationary map of
+Theorem~\ref{thm:maxraf-terminal}, then $\nu F\cong R_{\max}$.
+This is only a sufficient condition; it does not assert that such an
+$F$ exists.
+\end{proposition}
+\begin{proof}
+Because $F$ is $\omega^{\mathrm{op}}$-continuous, its final coalgebra
+is the limit of the terminal sequence. The component at its initial
+object $1$ adds no data: every set has a unique map to $1$. The
+specified isomorphisms therefore identify that limit with
+$\varprojlim_{n\ge1}D^n(U)$, whose underlying set is
+$\bigcap_{n\ge1}D^n(U)$. Since $D(U)\subseteq U$, this tail
+intersection equals $\bigcap_{n\ge0}D^n(U)$; finiteness and
+Theorem~\ref{thm:maxraf-terminal} identify it with $R_{\max}$.
+\end{proof}

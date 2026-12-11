@@ -111,27 +111,59 @@ slacks, matrix rows, competitor bounds, and cap conditions are checked
 in exact or interval arithmetic.
 \end{definition}
 
-\begin{proposition}[When the tangent theorem applies at finite depth]
+\begin{proposition}[What a finite-depth handoff certifies]
 \label{prop:finite-depth-handoff-v50}
-If a handoff certificate exists at $\bar\varepsilon$, then the complete
-set-valued stage-history equality of
+Suppose exact handoff certificates at $\bar\varepsilon>0$ are supplied
+for both forward and reverse stage lists. Then, for each list, the
+complete set-valued stage-history equality of
 Proposition~\ref{prop:tangent-sequential-v27} holds at
-$\bar\varepsilon$, and the finite-depth sign is a consequence of the
-exact tangent theorem. Without that certificate, an archived
-floating-point active set or a nonzero feasibility residual prevents
-such an implication. The depth-$0.125$ metabolic experiment is
-therefore an independent numerical realization unless and until its
-exact handoff data are supplied; it is not a hidden extra hypothesis
-of the tangent theorem.
+$\bar\varepsilon$. This equality alone is not a sign conclusion.
+Write $\mathcal H_{\rm f}$ and $\mathcal H_{\rm r}$ for the respective
+complete tangent-history sets, with common initial state $x_0$, and let
+$f(x)=q^\top x+d$ be the same affine readout for both protocols. If a
+separate exact argument establishes, for some $\sigma\in\{-1,+1\}$ and
+$\eta\ge0$,
+\[
+ \sigma q^\top(z_N^{\rm f}-z_N^{\rm r})\ge\eta
+ \qquad\text{for every }(z^{\rm f},z^{\rm r})
+                  \in\mathcal H_{\rm f}\times\mathcal H_{\rm r},
+\]
+then every corresponding pair of finite-depth histories satisfies
+\[
+ \sigma\bigl(f(x_N^{\rm f})-f(x_N^{\rm r})\bigr)
+ \ge\bar\varepsilon\eta.
+\]
+Thus $\eta=0$ gives a weak sign, while a strict sign requires a
+separately certified positive lower bound (or another proof of
+strictness for the relevant finite-depth histories). A sign checked at
+one tangent history or one solver-selected tie-break does not establish
+the displayed uniform condition. Without a handoff certificate, an
+archived floating-point active set or a nonzero feasibility residual
+prevents the history-equality implication. The depth-$0.125$ metabolic
+experiment is therefore an independent numerical realization unless
+and until its exact handoff data are supplied; it is not a hidden extra
+hypothesis of the tangent theorem.
 \end{proposition}
 \begin{proof}
-The radius in Proposition~\ref{prop:tangent-sequential-v27} is explicit,
-so the inequality $\bar\varepsilon\le\varepsilon_{\mathrm{in}}$ is the
-only missing analytic condition for specializing the set-valued
-history equality to $\bar\varepsilon$. The certificate supplies it.
-If exact activity or feasibility is unavailable, the hypotheses of
-the exact proposition have not been verified, and no logical
-implication to the archived solver output follows.
+The explicit-radius hypothesis in
+Proposition~\ref{prop:tangent-sequential-v27}, together with the
+certified activity, feasibility and cap conditions, gives the stated
+history-set equality at $\bar\varepsilon$ for each list. Hence every
+finite-depth history pair corresponds to a tangent-history pair and
+conversely. For corresponding histories,
+$x_N^{\rm f}=x_0+\bar\varepsilon z_N^{\rm f}$ and
+$x_N^{\rm r}=x_0+\bar\varepsilon z_N^{\rm r}$; the common affine offset
+cancels, so
+\[
+ f(x_N^{\rm f})-f(x_N^{\rm r})
+ =\bar\varepsilon q^\top(z_N^{\rm f}-z_N^{\rm r}).
+\]
+Multiplication by $\sigma$ and the separately proved uniform bound give
+the conclusion. The tangent theorem supplies this scaling identity and
+the history correspondence, not an ordering of the readout over those
+histories. If exact activity or feasibility is unavailable, its
+hypotheses have not been verified, so no implication to an archived
+solver output follows.
 \end{proof}
 
 For the pinned $\mathrm{zwf}\text{--}\mathrm{gnd}$ pair, the direct v48

@@ -2,7 +2,8 @@
 %  companion_categorical_v50.tex -- theory paper with separate illustrative supplement.
 %  V50: audit-integration release: concise claim-preserving abstract,
 %  aligned source/supplement/bibliography identities, explicit selector
-%  quantifiers and genericity lemma, and a finite-depth handoff protocol.
+%  quantifiers and genericity lemma, and a finite-depth history handoff
+%  whose sign transfer requires a separate uniform tangent bound.
 %  V49: rigorous cubic small-loop expansion, quantitative tangent radii,
 %  well-typed algorithmic residuals, dynamic closure realizability, and
 %  exact final-time tracking over the full v48 pinned selector class.
@@ -18,7 +19,7 @@
 %  V39: joint adjudication of the two v38 audits; release identity,
 %  reproducibility and a standalone abstract revised. The archived V15--V32
 %  comments below are historical and do not state the current abstract length.
-%  V50 note: the current abstract has 239 prose words by the release checker.
+%  V50 note: the current abstract has 249 prose words by the release checker.
 %  V38: a global near-optimal-selector upper bound (positive; no sign proof).
 %  V37: certified local first-anchor neighborhoods and tracking transfer.
 %  V36: exact objective-gap and fixed-anchor selection certificates.
@@ -218,7 +219,7 @@
 \begin{center}
 \begin{minipage}{0.92\textwidth}
 \small
-\textbf{Abstract.} Adaptive systems can lose viability when environmental changes induce order-dependent adjustments. On simplex strata with fixed active constraints, we derive Fisher-minimal horizontal lifts and viability-weighted curvature, separating frame transitions from physical resets. For a common-frame piecewise connection, quantitative small-loop estimates give conditional endpoint and pathwise margin certificates; constructing such frames from general stratified data remains open. For finite catalytic networks, we characterize the maximal reflexively autocatalytic and food-generated set as a fixed point, prove a universal inclusion property, and construct coupled network and information-channel models. A clipped-simulator limit gives computer-assisted local stability certificates for three projected equilibria on upper constraint faces, not validation of the historical causal benchmark. For sequential flux adjustments, the two-stage sum-of-absolute-deviations selection relation is a finite union of polyhedra, and a nested intervention realizes both order signs. At certified local anchors, exact rational certificates also cover two intervention pairs, all near-optimal joint selections, one pair of exact first-stage optima, and conditional tracking. Exact rational certificates prove a negative forward-minus-reverse biomass sign for one pinned gene pair and depth, uniformly over its declared near-optimal first-stage class with gap $10^{-5}$ and conditional joint-stage class with gap $10^{-2}$. An exact error budget extends this final-time sign to the ideal constrained tracking law for every member of that selector class at $K\ge5$. General monoidal homotopy-coend optics and a cartesian selected-feedback construction are proved. The noncartesian semantic bridge, physiological kinetics, cross-model identification, and independent biological validation remain open.\par
+\textbf{Abstract.} Adaptive systems can lose viability when environmental changes induce order-dependent adjustments. On simplex strata with fixed active constraints, we derive Fisher-minimal horizontal lifts and viability-weighted curvature, separating frame transitions from physical resets. For a common-frame piecewise connection, quantitative small-loop estimates give conditional endpoint and pathwise margin certificates; constructing such frames from general stratified data remains open. For finite catalytic networks, we characterize the maximal reflexively autocatalytic and food-generated set, allowing the empty set, as a fixed point, prove a universal inclusion property, and construct coupled network and information-channel models. A clipped-simulator limit gives computer-assisted local stability certificates for three projected equilibria on upper constraint faces; these do not validate the historical finite-sample knockout flags or biological intervention outcomes. For sequential flux adjustments, the two-stage sum-of-absolute-deviations selection relation is a finite union of polyhedra, and a nested intervention realizes both order signs. At certified local anchors, exact rational certificates also cover two intervention pairs, all near-optimal joint selections, one pair of exact first-stage optima, and conditional tracking. Exact rational certificates prove a negative forward-minus-reverse biomass sign for one pinned gene pair and depth, uniformly over its declared near-optimal first-stage class with gap $10^{-5}$ and conditional joint-stage class with gap $10^{-2}$. An exact error budget extends this final-time sign to the ideal constrained tracking law for every member of that selector class at $K\ge5$. General monoidal homotopy-coend optics and a cartesian selected-feedback construction are proved. The noncartesian semantic bridge, physiological kinetics, cross-model identification, and independent biological validation remain open.\par
 \vspace{0.5em}
 
 \noindent\textbf{Keywords:} applied category theory; optic
@@ -376,8 +377,9 @@ feedback bridge remains conjectural
 metric-space case is proved in Proposition~\ref{prop:hott-fixedpoint}.
 Their distinct scopes are summarized in
 Remark~\ref{rem:proof-status-hott}.
-The three-phase autopoiesis research criterion is separately stated
-(Definition~\ref{def:autopoiesis-phase3}).
+A three-phase autopoiesis research target is separately stated
+(Definition~\ref{def:autopoiesis-phase3}); it is not a validated
+causal or biological test.
 \end{enumerate}
 
 \paragraph{A typed transport spine.}
@@ -451,10 +453,11 @@ construct autocatalytic (RAF) sets by filtered colimits and
 characterize the maximal one as a terminal coalgebra.
 Section~\ref{sec:hott} proves the general monoidal homotopy-coend
 optic category and selected-feedback comparison over cartesian bases,
-distinguishes the remaining conjectural semantic extensions, and
-defines the three-phase closure test; Section~\ref{sec:network-battery}
-benchmarks that test on biochemical networks, in the same
-computational spirit. Sections~\ref{sec:tangent-order-v27}--\ref{sec:selection-complete-v33}
+distinguishes the remaining conjectural semantic extensions, and states
+a three-phase closure research target. Section~\ref{sec:network-battery}
+reports historical model-based endpoint and finite-sample diagnostics;
+those data do not evaluate the paired target-effect/restoration contrast
+or validate biological autopoiesis. Sections~\ref{sec:tangent-order-v27}--\ref{sec:selection-complete-v33}
 analyze sequential-optimization tangents, finite-depth lift,
 reference/selector sensitivity, and selection-complete L1 decomposition. Sections~\ref{sec:dynamical-tracking-bridge}
 and~\ref{sec:sweeping-wellposed} develop conditional tracking and
@@ -936,11 +939,21 @@ basis conjugate each matrix and preserve its operator norm.
 \end{proof}
 
 \begin{remark}[Algorithmic distance and positive margins]
-The expression
+Let $\mathcal X_{\mathrm{fin}}(x_0)=\{x:\distD(x)<+\infty,
+\distD(x_0)<+\infty\}$. Only on this finite-valued domain is the
+ordinary real Bregman expression
 \begin{equation}\label{eq:halpha}
  D_\phi(\distD(x),\distD(x_0))
 \end{equation}
-vanishes at $x=x_0$ and is not a strictly positive reference margin.
+used; with $\phi(t)=t^2$ it equals
+$|\distD(x)-\distD(x_0)|^2$. If either distance is $+\infty$, this
+ordinary $D_\phi$ expression is undefined and must not be applied.
+The separately defined extended residual
+$\bar D_2(\distD(x),\distD(x_0))$ of
+Definition~\ref{def:extended-code-residual} is well-typed there, but
+is only a Set-level scalar, not a smooth Bregman divergence. Both the
+finite residual at $x=x_0$ (when finite) and the extended residual at
+$x=x_0$ vanish, so neither is a strictly positive reference margin.
 Moreover the finite-string integer-valued $\distD$ has no specified
 nontrivial $C^2$ extension to continuous state space. It therefore
 cannot be inserted into Definition~\ref{def:kv} without an encoding,
@@ -3561,22 +3574,70 @@ sphere, and invariant geometric scalars require the transformation
 conditions stated in Definition~\ref{def:kv}.
 \end{proof}
 
-\subsection{Intervention-based autopoiesis closure test}
+\subsection{Intervention-based maintenance screen and causal contrast}
 
 \label{sec:kappa-closure}
-The following model-specific intervention test is motivated by a
-distinction between \emph{homeostasis} (the agent remains
-inside a prescribed viable set, possibly via externally supplied
-maintenance) and \emph{autopoiesis} (the agent regenerates the sensing,
-control, repair, and boundary-maintenance machinery required to remain
-there). In concrete terms: a thermostat holds its setpoint but does
-not produce the components that hold it, whereas a cell regenerates
-the enzymes that carry out its own maintenance. The maintenance graph $\Gamma = (M, R, E)$ of
-Definition~\ref{def:savgs} encodes this distinction: $M$ is the set of
-maintained components (sensors, policy updater, boundary, energy
-converter, repair modules); $R$ is the set of processes that produce,
-repair, or enable those components; $E$ is the edge set encoding
-consumption, production, catalysis, and enablement.
+The following model-specific finite-horizon protocol records maintenance
+and recovery outcomes. It is motivated by a distinction between
+\emph{homeostasis} (the agent remains inside a prescribed viable set,
+possibly via externally supplied maintenance) and \emph{autopoiesis}
+(the agent regenerates the sensing, control, repair, and
+boundary-maintenance machinery required to remain there). In concrete
+terms: a thermostat holds its setpoint but does not produce the
+components that hold it, whereas a cell regenerates the enzymes that
+carry out its own maintenance. The graph $\Gamma=(M,R,E)$ of
+Definition~\ref{def:savgs} encodes maintained components, processes
+that produce or repair them, and their enabling relations. The
+threshold screen below is not itself a causal test: a model-relative
+adverse target effect and restoration-specific rescue require the
+input-matched sham, knockout, continued-knockout and restoration
+trajectories specified in Definition~\ref{def:autopoiesis-causal-contrast}.
+
+\begin{definition}[Static flux-balance linear program]
+\label{def:static-flux-balance}
+Fix finite state and reaction sets of sizes $|M|$ and $|R|$, a
+stoichiometric matrix $N\in\mathbb R^{|M|\times|R|}$, and a fixed
+linear degradation matrix $D\in\mathbb R^{|M|\times|M|}$ (typically
+diagonal with nonnegative rates). The state, reaction-flux and food-input
+variables are $x\in\mathbb R^{|M|}_{\ge0}$, $v\in\mathbb R^{|R|}$,
+and $u\in\mathbb R^{|M|}$. Specify the admissible internal fluxes and
+food inputs as polyhedra, for example
+\[
+ \mathcal V_\Gamma=\{v:A_vv\le b_v,\ E_vv=e_v\},\qquad
+ \mathcal U_{\mathrm{food}}=\{u:A_uu\le b_u,\ E_uu=e_u\}.
+\]
+The rows of these systems must include the declared flux bounds,
+irreversibilities, capacities and graph/maintenance constraints. In
+particular, any required positive internal-regeneration throughput must
+be represented by an explicit lower-bound row or checked by a separate
+positive-margin LP; graph membership alone is not a numerical flux
+constraint. The food-input polyhedron must state the allowed uptake
+coordinates and rates and must exclude preassembled replacements; for
+example, impose $u_i=0$ on an essential-component coordinate when direct
+external replacement of that component is forbidden.
+
+The static flux-balance LP is the linear feasibility system
+\[
+ \mathcal B_\Gamma=\{(x,v,u):x\ge0,\ v\in\mathcal V_\Gamma,
+ u\in\mathcal U_{\mathrm{food}},\ Nv-Dx+u=0\}.
+\]
+Thus the balance includes both degradation and admissible food input;
+ordinary $Nv=0$ is the special case $Dx=u$ and is not the general
+steady-state constraint. A \emph{positive static witness} additionally
+requires $x_i>0$ on every state coordinate declared positive and all
+specified internal-throughput conditions. Such strict conditions are
+not certified by feasibility with non-strict zero lower bounds alone.
+For example, for positive reference scales $s_i$, simultaneous
+$x_i>0$ can be certified by maximizing $0\le\lambda\le1$ subject to
+$(x,v,u)\in\mathcal B_\Gamma$ and $x_i\ge\lambda s_i$ on the required
+coordinates; a positive optimum is equivalent to a strictly positive
+feasible point. Include required positive-throughput rows in the same
+margin test. If a threshold $x_i>\theta_i$ is required, use the margin
+$x_i-\theta_i\ge\lambda s_i$ with $s_i>0$. The actual matrices, input
+polyhedron and exact or certified witness are application data; this
+definition by itself does not assert feasibility for a particular
+network.
+\end{definition}
 
 \begin{definition}[Operational closure criteria]
 \label{def:closure-criteria}
@@ -3600,58 +3661,83 @@ preassembled replacements for any $m \in M_{\mathrm{ess}}$.
 \end{enumerate}
 The indispensable maintenance subgraph
 $\Gamma_{\mathrm{ess}} \subseteq \Gamma$ is required to lie in a
-productive strongly connected component, and the associated fluxes
-must support a feasible positive steady state (a flux feasibility
-linear program on $\Gamma$ must admit a strictly positive solution).
-For the declared kinetic model below, that static solution must in
-addition be dynamically realized in the sense of
-Definition~\ref{def:dynamical-realization}; static feasibility alone is
-not a positive-steady-state theorem.
+productive strongly connected component. Its associated internal
+fluxes must pass the positive-feasibility test for the explicitly
+specified LP in Definition~\ref{def:static-flux-balance}; a merely
+nonnegative feasible point is insufficient when strict maintenance
+throughput or state positivity is required. For the declared kinetic
+model below, a static witness must also be dynamically realized in the
+sense of Definition~\ref{def:dynamical-realization}. Static LP
+feasibility alone is not a positive-steady-state theorem. These are structural and
+model-level steady-state conditions, not counterfactual evidence that a
+particular repair pathway changes target function and not, by themselves,
+a biological autopoiesis verdict.
 \end{definition}
 
 \begin{definition}[Dynamic realization of a feasible maintenance flux]
 \label{def:dynamical-realization}
 For the maintenance dynamics
-$\dot x=Nv(x)-Dx+u_{\mathrm{food}}$ on $\RR^M_{\ge0}$, a static flux
-vector $v^\star$ is \emph{dynamically realized} if there are
-$x^\star\in\RR^M_{>0}$ and an admissible input $u_{\mathrm{food}}$ such
+$\dot x=Nv(x)-Dx+u_{\mathrm{food}}$ on $\RR^M_{\ge0}$, with the fixed
+$N,D$ and the sets $\mathcal V_\Gamma,\mathcal U_{\mathrm{food}}$ of
+Definition~\ref{def:static-flux-balance}, a static flux vector
+$v^\star$ is \emph{dynamically realized} if there are
+$x^\star\in\RR^M_{>0}$ and $u^\star\in\mathcal U_{\mathrm{food}}$ such
 that
 \[
+ v^\star\in\mathcal V_\Gamma,\qquad
  v(x^\star)=v^\star,\qquad
- Nv^\star-Dx^\star+u_{\mathrm{food}}=0.
+ Nv^\star-Dx^\star+u^\star=0.
 \]
-The first equality ties the LP variable to the kinetic law; the second
-is the positive steady-state equation. The realization is
+Equivalently, $(x^\star,v^\star,u^\star)\in\mathcal B_\Gamma$ and the
+kinetic realization equality holds. The last equality is the declared
+steady-state balance, including degradation and admissible food input;
+the LP does not impose $v=v(x)$. The realization is
 \emph{essential-positive} if $x_i^\star>\theta$ for every
-$i\in M_{\mathrm{ess}}$ and the thresholds declared in the dynamical
-test.
+$i\in M_{\mathrm{ess}}$, with the positive threshold $\theta$ declared
+in the dynamical test.
 \end{definition}
 
 \begin{proposition}[Static necessity and kinetic sufficiency]
 \label{prop:static-dynamic-closure}
-If the declared dynamics has a positive steady state $x^\star$ with
-$v(x^\star)=v^\star$, then $v^\star$ is feasible for the static flux
-balance LP. Conversely, a dynamically realized static solution, with
-$x^\star$ satisfying the declared essential thresholds, is a positive
-steady state of the declared nonlinear dynamics and meets the baseline
-prerequisite of Definition~\ref{def:autopoiesis}. Static LP feasibility
-without the realization equalities supplies neither conclusion.
+Suppose $x^\star\in\RR^M_{>0}$ is a steady state of the declared
+dynamics under some admissible input $u^\star\in\mathcal U_{\mathrm{food}}$,
+and its realized flux $v^\star=v(x^\star)$ lies in
+$\mathcal V_\Gamma$ and satisfies every declared maintenance-throughput
+condition. Then $(x^\star,v^\star,u^\star)\in\mathcal B_\Gamma$ and is a
+positive static witness. Conversely, a dynamically realized static
+witness with $x_i^\star>\theta$ on the declared essential
+coordinates is a positive steady state of the declared nonlinear
+dynamics and meets the baseline prerequisite of
+Definition~\ref{def:autopoiesis}. Static LP feasibility without the
+kinetic equality $v(x^\star)=v^\star$ does not imply a kinetic steady
+state. Necessity is asserted only for an LP whose flux and input
+polyhedra match the declared dynamics; any extra LP constraints must be
+verified at the steady state.
 \end{proposition}
 \begin{proof}
-Set $v^\star=v(x^\star)$ in the steady-state equation to obtain the
-static balance identity, proving necessity. Conversely, substitute the
-two realization equalities into $\dot x$ at $x^\star$; the vector field
-vanishes there. Positivity and the essential threshold inequalities are
-exactly the additional stated hypotheses.
+The dynamic steady-state equation is exactly the LP balance row
+$Nv^\star-Dx^\star+u^\star=0$. Together with $x^\star\ge0$,
+$u^\star\in\mathcal U_{\mathrm{food}}$, $v^\star\in\mathcal V_\Gamma$,
+and the assumed maintenance-throughput conditions, this gives a
+positive point of $\mathcal B_\Gamma$. In general it does not reduce to
+$Nv^\star=0$: both the degradation term and admissible food input must
+be retained. Conversely, the realization equalities make the declared
+vector field vanish at $x^\star$; positivity and the essential
+threshold inequalities are the additional stated hypotheses.
 \end{proof}
 
-\begin{definition}[Autopoiesis closure test --- dynamical closure with
-viability threshold]
+\begin{definition}[Finite-horizon knockout/restoration maintenance screen]
 \label{def:autopoiesis}
 Let the declared maintenance dynamics be
 $\dot x=Nv(x)-Dx+u_{\mathrm{food}}$ on
-$\mathbb R^{M}_{\ge0}$, with a specified pre-intervention steady state
-$x^*$, a strictly positive concentration threshold
+$\mathbb R^{M}_{\ge0}$, with every food-input value restricted to the
+admissible polyhedron $\mathcal U_{\mathrm{food}}$ of
+Definition~\ref{def:static-flux-balance}. The baseline $(x^*,v(x^*),u^*)$
+must satisfy the dynamic-realization conditions of
+Definition~\ref{def:dynamical-realization} for some admissible
+$u^*\in\mathcal U_{\mathrm{food}}$; intervention inputs must continue to
+exclude prohibited direct replacements. Also specify a pre-intervention
+steady state $x^*$ and a strictly positive concentration threshold
 $\theta=x_{\mathrm{thresh}}$, a knockout horizon $T_K>0$, and a
 restoration horizon $T_R>0$. Assume $x_i^*>\theta$ for all
 $i\in M_{\mathrm{ess}}$; if baseline viability or the steady-state
@@ -3677,79 +3763,237 @@ $x^K_k(t)<\theta$ for at least one $t\in[0,T_K]$ and that
 $x^K_k(T_K)>\theta$. This is the stated downstream drop-and-return
 requirement; an empty $D_j$ makes it vacuous. It is a prescribed
 prediction, not a general consequence of graph reachability.
-\item \emph{Restoration control.} Starting at $x^K(T_K)$, restore the
-pre-knockout repair \emph{law} and follow the restored trajectory
-$x^R(t)$ for $0\le t\le T_R$. Require
-$\|x^R(t)-x^*\|\le\delta$ for at least one such $t$, under a declared
-norm and tolerance $\delta\ge0$. A norm on all coordinates is one
-choice; a restricted-coordinate comparison must be explicitly declared.
-Exact equality is stronger than return within a positive tolerance or
-asymptotic convergence.
+\item \emph{Restored-reference endpoint.} Starting at $x^K(T_K)$,
+restore the pre-knockout repair \emph{law} and follow $x^R(t)$ for
+$0\le t\le T_R$. Under a declared norm and tolerance $\delta\ge0$,
+record whether $\|x^R(T_R)-x^*\|\le\delta$; a restricted-coordinate
+comparison must be explicitly declared. Also report the pre-restoration
+distance $\|x^K(T_K)-x^*\|$ and the trajectory over the full restoration
+interval. This is only a terminal reference-distance flag: if the
+knockout endpoint was already near $x^*$, it is not evidence of a
+return caused by restoration. Exact endpoint equality is stronger than
+proximity and neither is the same as asymptotic convergence.
 \end{enumerate}
-A component is called \emph{causally internal under this operational
-test} when steps~(i)--(v) pass; the system passes this particular
-autopoiesis test when every $m_j\in M_{\mathrm{ess}}$ passes. The name
-is an operational convention, not a theorem that these observations
-alone establish causal internality under every interpretation. Failure
-of this test alone does not establish homeostasis. The benchmark
-threshold $0.1$ in normalized units is a declared parameter, not a
-fitted value; other thresholds require their own results.
+A component is said to \emph{pass this finite-horizon operational
+screen} when steps~(i)--(v) pass; the system passes this specified
+screen when every $m_j\in M_{\mathrm{ess}}$ passes. The target endpoint
+in step~(iii) is a survival flag, while steps~(iv)--(v) are threshold
+and terminal reference-distance descriptors; none is, by itself, a
+causal contrast or rescue. A model-relative adverse target effect and
+restoration-specific benefit require the matched criterion of
+Definition~\ref{def:autopoiesis-causal-contrast}, including a
+continued-knockout control. The screen and that criterion are distinct
+outcomes: survival can occur with zero pathway effect, and a pathway
+effect can occur without threshold crossing. Even a passing paired
+criterion supports only the declared target-level causal claim within
+the specified model and protocol, not biological autopoiesis.
+Failure of either test alone does not establish homeostasis. The
+benchmark threshold $0.1$ in normalized units is a declared parameter,
+not a fitted value; other thresholds require their own results.
+\end{definition}
+
+\begin{definition}[Paired target-maintenance effect and restoration contrast]
+\label{def:autopoiesis-causal-contrast}
+Fix a target $m_j$, knockout and restoration horizons $T_K,T_R>0$, an
+admissible constant food input $u^*\in\mathcal U_{\mathrm{food}}$, a
+positive essential-component threshold $\theta$ as declared in
+Definition~\ref{def:autopoiesis}, and a baseline $x^*$ that is a
+dynamically realized steady state under the pre-knockout repair law
+with that same $u^*$, in the sense of
+Definition~\ref{def:dynamical-realization}, with
+$x_i^*>\theta$ for every $i\in M_{\mathrm{ess}}$. Specify the
+intervention at kinetic-term
+level: name the internal repair terms set to zero, state which
+redundant routes remain active, and leave all other kinetic laws and
+state equations unchanged. Use this same constant $u^*$ and hold all
+other nonintervention controls at their predeclared baseline values in
+every arm; no arm may supply a prohibited preassembled replacement,
+reset food, or receive an unmatched external rescue.
+
+Let $x^S(t)$ be the sham trajectory with the repair law active on
+$[0,T_K+T_R]$, and $x^K(t)$ the knockout trajectory with exactly the
+declared repair terms disabled on $[0,T_K]$. Both start at $x^*$.
+Assume these and the continuations below are uniquely defined and
+continuous. Predeclare a target-specific scalar readout
+$q_j:\mathbb R^M_{\ge0}\to\mathbb R$ whose larger values mean more of
+the declared target function, and a fixed scale $s_j>0$. Require
+$q_j$ to be continuous on the trajectories. For an abundance-only
+claim one may take $q_j(x)=x_j$; a functional readout requires an
+independently justified mapping. Predeclare margins
+$\delta^{\mathrm{eff}}_j>0$,
+$\delta^{\mathrm{start}}_j>\delta^{\mathrm{tol}}_j\ge0$, and
+$\delta^{\mathrm{gain}}_j>0$, and a terminal recovery window
+$W_R=[T_R-\tau_R,T_R]$ with $0<\tau_R<T_R$. These choices, including
+the readout direction and scale, must be fixed before examining the
+trajectories.
+
+The signed target-maintenance loss during knockout is
+\[
+ L_j=\max_{0\le t\le T_K}
+ \frac{q_j(x^S(t))-q_j(x^K(t))}{s_j}.
+\]
+A positive adverse target effect is certified only by a rigorous lower
+bound for $L_j$ of at least $\delta^{\mathrm{eff}}_j$. Also require a
+certified lower bound on the terminal knockout deficit
+\[
+ \Delta_j:=\frac{q_j(x^S(T_K))-q_j(x^K(T_K))}{s_j}
+\]
+of at least $\delta^{\mathrm{start}}_j$; this prevents a transient
+earlier response that has already vanished before restoration from
+being called a rescue. A two-sided trajectory
+difference may be reported separately, but does not by itself establish
+an adverse maintenance effect in the predeclared readout.
+
+From the common knockout endpoint, form two post-knockout
+counterfactuals. The \emph{restored} trajectory $x^R(s)$ re-enables
+exactly the declared repair terms, while the \emph{continued-knockout}
+trajectory $x^O(s)$ leaves them disabled; both start at
+$x^K(T_K)$, use the same $u^*$ and every other control, and are defined
+for $0\le s\le T_R$. The sham continues as $x^S(T_K+s)$. Set
+\[
+ d_R(s)=\frac{|q_j(x^R(s))-q_j(x^S(T_K+s))|}{s_j},\qquad
+ d_O(s)=\frac{|q_j(x^O(s))-q_j(x^S(T_K+s))|}{s_j}.
+\]
+A restoration-specific rescue is certified only if rigorous bounds
+show both
+\[
+ \sup_{s\in W_R}d_R(s)\le\delta^{\mathrm{tol}}_j,
+ \qquad
+ \inf_{s\in W_R}\bigl(d_O(s)-d_R(s)\bigr)
+ \ge\delta^{\mathrm{gain}}_j.
+\]
+Thus the restored arm must remain near the sham reference throughout a
+predeclared terminal window and outperform a matched continued-knockout
+counterfactual by a positive margin. The paired target-maintenance
+contrast passes only when the knockout-loss, terminal-deficit, and both
+rescue conditions are certified. Downstream threshold events or a
+multivariate readout on $C_j=\{j\}\cup D_j$ may be reported separately,
+but cannot replace the target-specific readout above.
+
+No threshold crossing is required: the target may stay above $\theta$
+while exhibiting a certified relative loss. A zero single-pathway
+effect is compatible with redundant internal maintenance and is not a
+system-level verdict. Numerical integration and measurement uncertainty
+must be included in lower and upper bounds over the full intervals; a
+finite set of unvalidated samples is not a continuous-time certificate.
+This is a causal claim only for the declared intervention and model. It
+does not establish a biological causal mechanism or that an organism
+is autopoietic.
 \end{definition}
 
 \begin{remark}[What the intervention can and cannot identify]
-The target endpoint criterion does not require the target concentration
-to have fallen below threshold during knockout. Thus an endpoint pass
-need not demonstrate a target drop followed by recovery; a protocol
-claiming that stronger behavior must record and require it separately.
-The downstream rule does require a drop and a later above-threshold
-endpoint for each declared downstream component. The threshold test
-prohibits hidden replacement only if the actual protocol records and
-controls all external inputs and resets; the threshold alone cannot
-ensure this. Failure to recover is a failure of
-this operational criterion, not proof of homeostasis. A missing
-predicted cascade can reflect a wrong graph, redundant pathways, a
-threshold choice or the intervention implementation; failed restoration
-is not by itself proof of instability. The causal interpretation
-requires matched controls, pre-intervention viability, a specified
-intervention and no unrecorded rescue. The deposited H/I/J phase-I
-protocol does not establish these conditions.
+The target endpoint $x^K_j(T_K)>\theta$ is a survival flag: the target
+need not fall below threshold, and it may pass when the paired target
+effect is zero. The downstream drop-and-return conditions are prescribed
+trajectory patterns, not counterfactual comparisons. The restoration
+endpoint in the finite-horizon screen is also not a rescue: proximity
+may already hold at the knockout endpoint, and a single return to a
+reference would not distinguish restoration from spontaneous return
+under continued knockout. That is why the paired criterion requires a
+nonzero terminal knockout deficit, a sustained terminal recovery window,
+and a continued-knockout control.
+
+A biological interpretation additionally requires a validated mapping
+from the pathway intervention and readout to the biological system;
+prospectively matched sham, continued-knockout, and restoration arms;
+verified target engagement and off-target controls; a viable, measured
+baseline; identical medium, food inputs, handling and observation
+windows; and no unrecorded replacement or rescue. In an experiment,
+randomization, independent biological replication, and uncertainty
+bounds for the prespecified trajectory estimands are needed; deterministic
+model trajectories do not supply these data. Even with such evidence,
+a target-level contrast establishes at most a context-specific
+contribution of the intervention to $q_j$; it does not establish that
+the pathway is necessary or sufficient for the whole system.
+Whole-organism autopoiesis would additionally require independent
+evidence for the declared organization, boundary and regeneration
+criteria, together with a separate pathwise-viability result for all
+essential components. Failure of this screen or of rescue is not proof
+of homeostasis or instability;
+a missing predicted cascade may reflect redundancy, the chosen graph or
+readout, a threshold, or intervention implementation. The deposited
+H/I/J Phase-I protocol has no matched sham or continued-knockout arm,
+reset the food input, and does not establish this contrast or the
+biological validation conditions.
 \end{remark}
 
-\begin{remark}[An endpoint pass without a target drop]
+\begin{remark}[Counterexamples separating survival, effect and rescue]
 \label{rem:closure-endpoint-no-drop}
-As a scalar mathematical example, take $x^*=2$, $\theta=1$, and
-knockout dynamics $\dot x=-x$ for $T_K=(\log2)/2$. The target stays
-strictly above threshold throughout and ends at $\sqrt2>1$, so it
-passes the endpoint criterion without a threshold drop. If a separate
-restored law is $\dot x=2-x$, then at restoration time $1$ its
-distance from $x^*$ is $(2-\sqrt2)e^{-1}<1/4$. Thus even an
-endpoint pass together with return to a declared tolerance need not
-demonstrate target knockdown and recovery. This chosen scalar control
-is not an assertion that the operational graph, physical inputs, or
-biological closure criteria are satisfied.
-Conversely, an internally coupled stable repair model can fail the
-knockout endpoint yet return near its pre-intervention steady state
-when repair is restored; a concrete example appears in the supplement.
-Neither example classifies a biological organism.
+For a scalar mathematical example, let the repair-on sham law be
+$\dot x=2-x$ and the knockout law be $\dot x=-x$, both with the same
+constant food input $u^*=0$ and baseline $x^*=2$; set $\theta=1$.
+At $T_K=(\log2)/2$, the sham remains at $2$, while the knockout reaches
+$\sqrt2>1$ and stays above threshold throughout. With $q_j(x)=x$ and
+$s_j=1$, the target loss and terminal deficit are
+$2-\sqrt2>1/2$. After restoration,
+$x^R(s)=2-(2-\sqrt2)e^{-s}$; under continued knockout,
+$x^O(s)=\sqrt2 e^{-s}$. Choose $T_R=11/10$,
+$W_R=[1,11/10]$, $\delta^{\mathrm{eff}}_j=
+\delta^{\mathrm{start}}_j=1/2$, $\delta^{\mathrm{tol}}_j=1/4$, and
+$\delta^{\mathrm{gain}}_j=1$. Then
+\[
+ \sup_{s\in W_R}d_R(s)=(2-\sqrt2)e^{-1}<\frac14,
+ \qquad
+ \inf_{s\in W_R}(d_O(s)-d_R(s))=2(1-e^{-1})>1.
+\]
+For explicit rational bounds, $\sqrt2>7/5$ and $e>8/3$ give
+$(2-\sqrt2)e^{-1}<9/40<1/4$, while $e>2$ gives the second strict
+inequality. Thus a target can remain above threshold throughout
+knockout while the paired model-relative loss and restoration-specific
+rescue pass. With
+$D_j=\emptyset$ and screen tolerance $\delta=1/4$, its target-survival
+flag and terminal restored-reference flag pass as well, while the
+downstream condition is vacuous. This chosen scalar model is not
+evidence for a biological system.
+
+The old minimum-over-the-whole-restoration-interval criterion also
+admits a false rescue interpretation. Let the sham law on $z\in\mathbb
+R^2$ be $\dot z=0$ from $z^*=(1,0)$ and let the knockout law be
+$\dot z=(-z_2,z_1)$. At $T_K=2\pi$, the knockout has deviated by norm
+$2$ during the intervention but returned exactly to $z^*$ before
+restoration. The old minimum of the restored-to-sham distance over
+$[0,T_R]$ is then zero at $s=0$, whatever happens under continued
+knockout. The terminal-deficit and continued-knockout conditions above
+separate such an already-returned state from a restoration-specific
+rescue.
+
+Conversely, consider a positive steady state maintained by one active
+internal repair route while a nominated redundant kinetic term is
+identically zero on the tested state domain (and hence has zero realized
+flux), with $D_j=\emptyset$. Disabling that term leaves the vector field
+unchanged, so the screen's target endpoint,
+vacuous downstream condition and restored-reference endpoint all pass,
+but the knockout loss and terminal deficit are zero and the paired
+contrast fails. The system may nevertheless be internally maintained
+through the other route; this route-specific null result is not evidence
+against system-level autopoiesis.
+
+Finally, a coupled-repair model can fail the target survival endpoint
+yet return near its pre-intervention steady state after repair is
+restored; a concrete example appears in the supplement. Threshold
+survival, adverse target effect, restoration-specific rescue, and
+whole-system autopoiesis are distinct claims, and none alone classifies
+a biological organism.
 \end{remark}
 
 \begin{proposition}[Endpoint recovery, viability and capture]
 \label{prop:closure-viability}
 Let $M_{\mathrm{ess}}$ be finite and
 $V=\{x\in\mathbb R^M_{\ge0}:x_i\ge\theta\text{ for all }i\in
-M_{\mathrm{ess}}\}$, with $\theta>0$. Assume unique continuous
-post-knockout and restored trajectories on the horizons considered,
-and write $x^-$ for the post-knockout trajectory from the declared
-starting state $x^*$ and $y$ for the restored trajectory from
-$x^-(T)$.
+M_{\mathrm{ess}}\}$, with $\theta>0$. Fix knockout and restoration
+horizons $T_K,T_R>0$. Assume the unique continuous post-knockout
+trajectory $x^-$ from the declared starting state $x^*$ is defined on
+$[0,\infty)$, and the restored trajectory $y(s)$ from $x^-(T_K)$ is
+uniquely defined and continuous on $[0,T_R]$.
 \begin{enumerate}[label=\textit{(\roman*)},leftmargin=*,itemsep=2pt]
-\item The component endpoint test is exactly
-$x^-_j(T)>\theta$. It places $x^*$ in the strict component endpoint
-set $\{x_0:x_j^-(T;x_0)>\theta\}$, but does not imply that the
+\item The target-survival flag is exactly
+$x^-_j(T_K)>\theta$. It places $x^*$ in the strict component endpoint
+set $\{x_0:x_j^-(T_K;x_0)>\theta\}$, but does not imply that the
 target first fell below threshold, that the trajectory remained in $V$,
-or that other essential components recovered.
-\item If $x^-(t)\in V$ for all $t\ge0$ and $x^-_j(T)>\theta$,
-the endpoint test passes. Membership in $V$ alone only gives the
+or that other essential components recovered; it is not the paired
+causal contrast of Definition~\ref{def:autopoiesis-causal-contrast}.
+\item If $x^-(t)\in V$ for all $t\ge0$ and $x^-_j(T_K)>\theta$,
+the survival flag passes. Membership in $V$ alone only gives the
 non-strict inequality. If every essential coordinate has
 $\liminf_{t\to\infty}x_i^-(t)>\theta$, then every point of the
 $\omega$-limit set belongs to $V$; without precompactness this
@@ -3757,26 +4001,33 @@ set-inclusion is vacuous. If the trajectory is precompact, its
 $\omega$-limit set is nonempty and compact and is contained in $V$, so
 the same hypothesis gives a nonvacuous asymptotic persistence
 statement.
-\item Fix $\delta\ge0$ and a norm. A restoration criterion requiring
-$\|y(t)-x^*\|\le\delta$ for some $t\in[0,T]$ is equivalent to
-membership of $x^-(T)$ in the corresponding \emph{unconstrained}
-finite-time capture set of the closed $\delta$-ball around $x^*$.
-It is equivalent to capture under the additional state constraint
-$V$ only if $y(s)\in V$ for every $s$ up to the capture time is
-also required. Exact finite-time return corresponds to $\delta=0$;
-convergence as $t\to\infty$ is a different condition.
+\item Fix $\delta\ge0$ and a norm, and define the fixed-time terminal
+capture set under the restored law by
+\[
+ \mathcal C_{T_R}(\overline B_\delta(x^*))
+ :=\{z:y_z(T_R)\in\overline B_\delta(x^*)\},
+\]
+where $y_z$ is the restored trajectory with initial state $z$. Then
+the screen's terminal reference criterion
+$\|y(T_R)-x^*\|\le\delta$ is equivalent to
+$x^-(T_K)\in\mathcal C_{T_R}(\overline B_\delta(x^*))$. It is equivalent
+to terminal capture under the additional state constraint $V$ only if
+$y(s)\in V$ for every $s\in[0,T_R]$ is also required. Exact finite-time
+return corresponds to $\delta=0$; convergence as $t\to\infty$ is a
+different condition.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-The endpoint assertion is the definition of the strict recovery set;
-a single coordinate at a single time supplies neither a pathwise nor
-an all-coordinate assertion. The viability implication is immediate.
-For persistence, finiteness gives a common time after which every
-essential coordinate exceeds its threshold; all accumulation points
-therefore lie in the closed set $V$. Precompactness makes the
+The target endpoint assertion is the definition of the strict component
+recovery set; a single coordinate at a single time supplies neither a
+pathwise nor an all-coordinate assertion. The viability implication is
+immediate. For persistence, finiteness gives a common time after which
+every essential coordinate exceeds its threshold; all accumulation
+points therefore lie in the closed set $V$. Precompactness makes the
 $\omega$-limit set nonempty and compact by the standard sequential
-characterization of accumulation points. The capture equivalences are
-unpacking of the respective target and path constraints.
+characterization of accumulation points. The terminal capture
+equivalence is the definition of $\mathcal C_{T_R}$; imposing
+$y(s)\in V$ adds exactly the stated path constraint.
 \end{proof}
 
 \begin{remark}[Inward conditions and finite-time observations]
@@ -9399,7 +9650,10 @@ identity map is homotopic to a constant map through maps of the entire
 space. Pairwise homotopy of paths is only path connectedness, not
 contractibility. Knockout, restoration, external inputs, viability,
 and endpoint requirements must be specified independently before this
-criterion can be interpreted as causal internality.
+criterion can be compared with a separately specified causal
+intervention, but contractibility itself is a topological property, not
+a pathway-effect estimate. Even after the intervention and controls are
+specified, it does not establish a biological causal mechanism.
 
 A higher-categorical refinement would replace the path space by an
 appropriate homotopy type and connect it to the optic construction of
@@ -9469,8 +9723,10 @@ update; the recovery function retains that initial sample and clips
 subsequent iterates.
 
 These targeted source-function reruns reproduce the three displayed
-classifications for the tested seeds, not the unspecified original hash
-seed or all earlier networks. They demonstrate dependence of the
+finite-sample classifications for the tested seeds, not the unspecified
+original hash seed or all earlier networks. They do not implement or
+validate the paired target-effect/restoration contrast of
+Definition~\ref{def:autopoiesis-causal-contrast}. They demonstrate dependence of the
 selected perturbations on process hash order, not a changed verdict in
 the tested range or invariance for all seeds. They neither validate the
 continuum model nor repair the baseline, reset, intervention or
@@ -9563,7 +9819,11 @@ The archived network battery reports results for designed biochemical
 networks and comparisons with FBA and external gene-essentiality data.
 The designed progression proposes repair mechanisms; its recorded
 flags alone do not establish that a particular modification caused a
-recovery or that the declared reference-state closure test passed. The
+recovery or that the declared reference-state closure test passed. None
+of these historical arms includes the matched sham, continued-knockout
+and restoration trajectories required by
+Definition~\ref{def:autopoiesis-causal-contrast}; the new paired
+criterion has not been run on these benchmark data. The
 fixed-model arm compares a dependency-ratio statistic with FBA
 reaction deletions on the same model, using an in-sample tuned
 threshold. External gene data provide a distinct comparison, not an
@@ -9864,17 +10124,24 @@ knockouts start from the default state rather than a verified baseline,
 recovery starts from the knockout step-250 state, and food is reset.
 Its flag also does not require pre-knockout positivity. Baselines were
 not fixed points of the implemented update. Thus the flag is an output
-of that protocol, not the full intervention criterion of
-Definition~\ref{def:autopoiesis}, a pathwise viability result, or a
-causal-internality certificate.
+of that protocol, not completion of the finite-horizon screen in
+Definition~\ref{def:autopoiesis} or the paired model-relative contrast
+in Definition~\ref{def:autopoiesis-causal-contrast}, a pathwise
+viability result, or a causal-internality certificate.
 
 The older anchor table also exhibits the distinction between threshold
 recovery and return to a reference: $c$ and $f$ recover to $3.84$ and
 $443.8$ against baselines $0.45$ and $2.65$, respectively. Even if
 those archived numbers are reproduced, exceeding $0.1$ does not prove
-restoration within any specified tolerance. A valid benchmark needs
-matched interventions and controls, a verified viable initial state,
-declared inputs and resets, convergence and a justified cap.
+restoration within any specified tolerance. A valid empirical causal
+benchmark needs prospectively matched sham, continued-knockout and
+restoration arms, a verified viable initial state, a fixed and recorded
+food input with no hidden reset or rescue, predeclared readouts and
+terminal windows, independent biological replication, and
+trajectory-appropriate uncertainty bounds. A numerical benchmark also
+needs validated error bounds over the relevant trajectories; any
+clipping cap must be justified as part of the model. The archived H/I/J
+flags do not supply these elements.
 
 \subsection{The designed progression}
 
@@ -9889,10 +10156,11 @@ starting networks are the anchors of the whole battery.
 The archived anchor table reports $2/5$ endpoint flags for its
 five-reaction example and $0/10$ for the core metabolic subnetwork.
 These historical anchor simulations have not been independently
-reproduced in this revision; they are not certificates of the full
-causal closure test. Static RAF membership and a dynamical recovery
-protocol are distinct properties, and disagreement between their
-outputs requires a mechanistic analysis of the actual interventions.
+reproduced in this revision; they provide neither a paired target-effect
+contrast nor a biological causal closure result. Static RAF membership
+and a dynamical recovery protocol are distinct properties, and
+disagreement between their outputs requires a mechanistic analysis of
+the actual interventions.
 \end{remark}
 
 \begin{table}[htbp]
@@ -10049,10 +10317,9 @@ structural theorem such as Theorem~\ref{thm:convex-recovery-paths}.
 \label{con:iJO1366-external-essentiality}
 Take the BiGG iJO1366 model ($1{,}805$ metabolites, $2{,}583$
 reactions, $1{,}367$ genes) without modification. For each
-cytosolic reaction $r$ with genes and cytosolic products, compute
-the closure-test dependency structure --- the fraction of each
-product's production that flows through $r$ at baseline --- and
-compare the resulting dependency-ratio criterion against
+cytosolic reaction $r$ with genes and cytosolic products, compute the
+archived dependency-ratio statistic --- the fraction of each product's
+production that flows through $r$ at baseline --- and compare it against
 single-reaction-deletion FBA essentiality computed independently
 on the same model.
 \end{construction}
@@ -12356,13 +12623,14 @@ For the Fisher-minimal lift, Proposition~\ref{prop:constraint-tangent-curvature}
 also requires checking whether the declared margins vary along the
 constraint-preserving vertical directions: curvature alone cannot
 supply a nonzero margin response.
-\item \emph{Benchmarks for the closure test.} The three-phase
-autopoiesis closure test (Definition~\ref{def:autopoiesis-phase3})
-has been exercised on a series of designed catalytic maintenance
-networks deposited in the project repository. Calibration on
-benchmarks \emph{not} designed by the framework's authors --- and a
-theoretical account of when Phase~III's contractibility criterion is
-strictly weaker than Phase~I in a way that matters --- is open.
+\item \emph{Benchmarks for the closure test.} Historical finite-sample endpoint and Phase~III diagnostic flags have
+been reported for a series of designed catalytic maintenance networks
+deposited in the project repository; these do not evaluate the paired
+target-effect/restoration contrast or validate biological autopoiesis.
+Prospective calibration on benchmarks \emph{not} designed by the
+framework's authors remains open. So does a mathematical comparison of
+the proposed contractible recovery-path-space target with the finite-horizon
+Phase-I screen, including whether it adds information beyond that screen.
 \item \emph{Strict-feedback/coend semantics beyond Set.}
 Theorem~\ref{thm:optic-set-normal-form} and
 Corollary~\ref{cor:feedback-coend-selection} settle the Set-level
