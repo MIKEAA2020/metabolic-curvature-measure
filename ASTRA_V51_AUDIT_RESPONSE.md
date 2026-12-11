@@ -44,13 +44,11 @@ lower bounds exactly and gives
 `0.43850`, conditional on the exact leaf cover and accepted v49
 displacement bounds. This replaces the earlier numerical-only margin.
 
-**Possible further sharpening, not claimed as certified.** Numerical
-maximization of the correct stage envelopes
-`d0 j_K(s)` and `d0 e^{-Ks}J(K)+d1 j_K(s)` gives a largest stage
-error below `0.430` at `K = 12`. A certified interval evaluation of
-these one-dimensional maxima could lower the threshold below `K = 9`;
-the integrated theorem uses the rigorous projection bound until that
-certification is supplied.
+**Scalar-envelope refinement (certified).** A 400-cell interval-
+arithmetic certificate bounds the all-times scalar envelope at `K = 9`
+by `0.5752849867537252`, and the readout error by
+`0.4056334431600516 < eta_ref`. This improves the global-speed
+estimate at the same threshold; it does not lower `K` below 9.
 
 **Files:** `manuscript/all_times_viability_bridge.tex`,
 `H_all_times_viability/all_times_viability_bridge.tex`, and
@@ -136,9 +134,6 @@ mathematical statements.
 
 ## Remaining open items
 
-- Interval certification of the scalar-envelope bound at `K = 9`,
-  which would replace the global-speed estimate by the sharper exact
-  envelope while retaining the same threshold.
 - The full Whitney-strata common-frame conjecture and non-radial
   contractions.
 - Exact certification of the remaining D/E items and the

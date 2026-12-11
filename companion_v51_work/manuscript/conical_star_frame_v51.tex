@@ -81,3 +81,27 @@ of the chosen norm under conjugation. The theorem does not cover
 arbitrary Whitney strata, measurable connection representatives, or
 contractions of incident strata other than radial rays.
 \end{remark}
+
+\begin{proposition}[Controlled-contraction extension]
+\label{prop:controlled-contraction-v51}
+Replace the radial segments of
+Theorem~\ref{thm:conical-star-frame-v51} by a coherent system of
+contractions $\rho_\alpha:\Sigma_\alpha\times[0,1]\to\Sigma_\alpha$
+with $\rho_\alpha(x,0)=o$, $\rho_\alpha(x,1)=x$, smooth in $t$ for
+$t>0$, and $\rho_\alpha(x,t)\in\Sigma_\alpha$ for $t>0$. Assume the
+contractions agree on common faces and the connection/apex hypotheses
+of the theorem. Then parallel transport along
+$t\mapsto\rho_\alpha(x,t)$ defines a sector-independent
+piecewise-regular frame on the union. The curvature estimate of
+Theorem~\ref{thm:conical-star-frame-v51} is not asserted for this
+extension without additional metric and gauge hypotheses.
+\end{proposition}
+\begin{proof}
+The construction is the same as in part (i) of
+Theorem~\ref{thm:conical-star-frame-v51}. For $x$ in $\Sigma_\alpha$,
+transport the frame at $o$ along the contraction path. If $x$ lies on
+a common face, the contractions agree there, and the face transition
+intertwines the connections; ODE uniqueness gives the same frame.
+Apex coherence makes it independent of the chosen stratum. No
+radial-gauge identity or length estimate is used in this argument.
+\end{proof}

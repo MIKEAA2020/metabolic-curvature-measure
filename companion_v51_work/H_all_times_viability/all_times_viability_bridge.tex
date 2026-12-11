@@ -165,6 +165,25 @@ these one-dimensional maxima is required before lowering the
 threshold below $K=9$.
 \end{remark}
 
+\begin{remark}[Certified scalar-envelope bound at $K=9$]
+\label{rem:envelope-certificate-v51}
+The one-dimensional envelope can be bounded rigorously rather than
+estimated. The certificate
+\texttt{H\_all\_times\_viability/reference\_biomass\_envelope\_certificate.json}
+uses interval arithmetic for the closed-form $j_K$ and a
+nearest-gridpoint Lipschitz estimate on a 400-cell grid. At $K=9$ it
+gives
+\[
+ E(9)\le0.5752849867537252,\qquad
+ c_bE(9)\le0.7051\cdot0.5752849867537252
+ <0.4056334432<\eta_{\rm ref}.
+\]
+This is sharper than the global-speed bound
+$3(3.533569)/(2\cdot9)<0.588929$ and confirms the $K=9$ threshold
+without relying on that cruder estimate. The threshold is not lowered
+by this refinement.
+\end{remark}
+
 \begin{remark}[Exact status and scope of the reference-margin certificate]
 \label{rem:all-times-margin-status-v51}
 The reference-margin hypothesis is certified for the pinned class,

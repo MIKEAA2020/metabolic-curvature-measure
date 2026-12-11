@@ -102,6 +102,8 @@ def manifest_check() -> int:
         "companion_v51_work/H_all_times_viability/H_REPORT.md",
         "companion_v51_work/H_all_times_viability/certify_biomass_projection_bound.py",
         "companion_v51_work/H_all_times_viability/reference_biomass_projection_bound.json",
+        "companion_v51_work/H_all_times_viability/certify_envelope_bound.py",
+        "companion_v51_work/H_all_times_viability/reference_biomass_envelope_certificate.json",
         "companion_v51_work/manuscript/structural_audit_v51.py",
         "companion_v51_work/manuscript/sync_exports_v51.py",
         "companion_v51_work/structural_audit_v51_output.json",

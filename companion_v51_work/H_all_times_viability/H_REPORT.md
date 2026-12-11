@@ -94,6 +94,11 @@ of the input artifacts.
   certificate for `c_b <= 0.7051`.
 - `reference_biomass_projection_bound.json` — squared residual norm,
   rationalized least-squares vector, and K=9 checks.
+- `certify_envelope_bound.py` — interval-arithmetic certification of
+  the scalar K=9 envelope.
+- `reference_biomass_envelope_certificate.json` — certified all-times
+  envelope upper bound `0.5752849867537252`, giving readout bound
+  `0.4056334431600516 < eta_ref`.
 - `screen_reference_biomass.py` — older direct-LP attempt; too slow in
   this environment and superseded by the relaxation plus exact-dual
   checker.

@@ -12,6 +12,9 @@
   reference margin `eta_ref > 0.43048181205`; without that sharpening,
   **`eta >= 0.41` and `K >= 13`** suffice from the global speed bound
   `E(t) <= 3D/(2K)` with `D_F < 3.533569`, `D_R < 3.494346`.
+  A 400-cell interval-arithmetic certificate further bounds the
+  scalar envelope at `K = 9` by `0.5752849867537252`, giving readout
+  error `0.4056334431600516 < eta_ref` without changing the threshold.
 - **Correction:** the earlier draft used the endpoint value `J(K)` as
   a within-stage bound and claimed `K >= 6`. That inference is invalid
   because the smoothstep velocity vanishes at the endpoint

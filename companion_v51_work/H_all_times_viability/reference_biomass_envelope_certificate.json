@@ -1,0 +1,23 @@
+{
+  "status": "PASS interval-certified scalar envelope at K=9",
+  "K": 9,
+  "grid_cells": 400,
+  "grid_spacing": 0.0025,
+  "lipschitz_j": 3.0,
+  "d0_upper": 3.492319,
+  "d1_upper": 3.533569,
+  "c_b_upper": 0.7051,
+  "j_max_upper": 0.16255973874488994,
+  "stage1_envelope_upper": 0.5677104642538153,
+  "stage2_envelope_upper": 0.5752849867537252,
+  "all_times_envelope_upper": 0.5752849867537252,
+  "readout_envelope_upper": 0.4056334441600516,
+  "reference_margin_lower": 0.43048181205,
+  "passes": true,
+  "notes": [
+    "mpmath interval arithmetic evaluates the closed-form j_K.",
+    "On each grid cell the nearest-gridpoint Lipschitz estimate adds L*h/2.",
+    "Stage 2 uses exp(-K s) <= exp(-K s_left) on the cell.",
+    "The release stages start from the stage-2 endpoint and decay."
+  ]
+}

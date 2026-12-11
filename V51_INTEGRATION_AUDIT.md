@@ -105,7 +105,10 @@ withdrawn. The corrected bridge uses the global smoothstep speed bound
 certified reference margin `eta_ref > 0.43048181205`. A further exact
 rational certificate for the conservation-law readout projection
 `c_b = ||P_ker S e_bio|| <= 0.7051` sharpens the sufficient threshold
-to `K >= 9`. The v49 final-time `K >= 5` result is unaffected.
+to `K >= 9`. A 400-cell interval-arithmetic certificate also bounds
+the scalar envelope at `K = 9` by `0.5752849867537252`, giving the
+sharper readout bound `0.4056334431600516 < eta_ref` without changing
+the threshold. The v49 final-time `K >= 5` result is unaffected.
 
 Three constructive additions were integrated:
 
