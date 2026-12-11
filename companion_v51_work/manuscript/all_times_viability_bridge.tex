@@ -52,6 +52,30 @@ Lemma~\ref{lem:smoothstep-zero-release-v49}; $J(K)=j_K(1)$ by
 definition.
 \end{proof}
 
+\begin{lemma}[Conservation-law readout bound]
+\label{lem:readout-projection-v51}
+Let $S$ be the stoichiometric matrix and let $P_{\ker S}$ be the
+orthogonal projection onto $\ker S$. Since every admissible reference
+and tracked state satisfies the same fixed stoichiometric equalities,
+$S(z_\omega-r_\omega)=0$, and therefore
+\[
+ \bigl|\mathrm{bio}(z_\omega)-\mathrm{bio}(r_\omega)\bigr|
+ \le c_b\|z_\omega-r_\omega\|_2,
+ \qquad c_b=\|P_{\ker S}e_{\rm bio}\|_2 .
+\]
+An exact rational residual certificate gives
+$c_b\le 7051/10000=0.7051$
+(\texttt{H\_all\_times\_viability/reference\_biomass\_projection\_bound.json}).
+\end{lemma}
+\begin{proof}
+The difference lies in $\ker S$, so its pairing with $e_{\rm bio}$
+equals its pairing with $P_{\ker S}e_{\rm bio}$. Cauchy--Schwarz
+gives the bound. For the numerical value, the certificate rationalizes
+a least-squares vector $x$, evaluates $e_{\rm bio}-S^Tx$ in exact
+rational arithmetic, and computes its squared norm; this is an upper
+bound for the distance to the row space, hence for $c_b$.
+\end{proof}
+
 \begin{theorem}[All-times viability over the pinned selector class]
 \label{thm:all-times-viability-v51}
 Use the pinned iML1515 $\mathrm{zwf}\text{--}\mathrm{gnd}$ setup,
@@ -72,16 +96,18 @@ $\mathrm{bio}(r_\omega(t))\ge\mathrm{cut}+\eta$ for all $t\ge0$.
 Let $D_\omega$ bound the displacement of every stage of order
 $\omega$. If
 \[
- \frac{3D_\omega}{2K}<\eta
+ c_b\,\frac{3D_\omega}{2K}<\eta
  \quad\text{for both orders},\qquad K=kT,
 \]
 then $\mathrm{bio}(z_\omega(t))>\mathrm{cut}$ for all $t\ge0$ and
 both orders. In particular, the certified reference margin
 $\eta_{\rm ref}>0.43048181205$ of
-Remark~\ref{rem:all-times-margin-status-v51} and the displacement
-bounds of Corollary~\ref{cor:global-selector-tracking-v49} give
-$D_{\mathrm F}<3.533569$ and $D_{\mathrm R}<3.494346$, so
-$\eta\ge0.41$ and $K\ge13$ are sufficient.
+Remark~\ref{rem:all-times-margin-status-v51}, the displacement
+bounds of Corollary~\ref{cor:global-selector-tracking-v49}, and
+$c_b\le0.7051$ give $D_{\mathrm F}<3.533569$ and
+$D_{\mathrm R}<3.494346$, so $K\ge9$ is sufficient. Without the
+conservation-law sharpening ($c_b\le1$), $\eta\ge0.41$ and
+$K\ge13$ are sufficient.
 \end{theorem}
 \begin{proof}
 The reference biomass is a linear coordinate, so along each convex
@@ -101,15 +127,25 @@ vanish. Hence
  D_{\mathrm R}\le\max(\widehat U_{\mathrm R},S_{\mathrm R}+\delta_2)
  <3.494346 .
 \]
-Since the biomass coordinate has unit Euclidean norm,
+Since $S(z_\omega-r_\omega)=0$, Lemma~\ref{lem:readout-projection-v51}
+gives
 \[
  \mathrm{bio}(z_\omega(t))
- \ge \mathrm{bio}(r_\omega(t))-\|z_\omega-r_\omega\|
- > \mathrm{cut}+\eta-\frac{3D_\omega}{2K}
+ \ge \mathrm{bio}(r_\omega(t))
+   -c_b\|z_\omega-r_\omega\|
+ > \mathrm{cut}+\eta-c_b\,\frac{3D_\omega}{2K}
  >\mathrm{cut}.
 \]
-Finally, $3(3.533569)/(2\cdot13)=10600707/26000000<0.40772<0.41$,
-and the reverse bound is smaller.
+Finally, with $c_b\le7051/10000$ and $D_{\mathrm F}<3.533569$,
+\[
+ c_b\,\frac{3D_{\mathrm F}}{2\cdot9}
+ <\frac{7051}{10000}\cdot\frac{3533569}{6\cdot10^6}
+ =\frac{24915195019}{60000000000}
+ <0.415254<0.43048181205,
+\]
+and the reverse bound is smaller. Without the projection factor, the
+same computation at $K=13$ gives
+$3(3.533569)/(2\cdot13)=10600707/26000000<0.40772<0.41$.
 \end{proof}
 
 \begin{remark}[Corrected endpoint-versus-interior distinction]
@@ -119,12 +155,14 @@ remains valid. The earlier v51 draft incorrectly used the same value
 as an interior bound and claimed $K\ge6$. That inference is false: a
 scalar smoothstep tracker attains the convolution error, and
 $j_6(1/2)>j_6(1)$. The theorem above uses the global speed bound
-instead. Maximizing the correct stage envelopes $d_0j_K(s)$ and
-$d_0e^{-Ks}J(K)+d_1j_K(s)$ over $s\in[0,1]$ can improve the constant;
-for example, numerical scalar maximization at $K=12$ gives a largest
-stage error below $0.430$, which is smaller than the exact reference
-margin. A certified interval evaluation of these one-dimensional
-maxima is required before lowering the theorem's $K\ge13$ threshold.
+instead, and the conservation-law readout projection sharpens the
+resulting threshold to $K\ge9$. Maximizing the correct stage envelopes
+$d_0j_K(s)$ and $d_0e^{-Ks}J(K)+d_1j_K(s)$ over $s\in[0,1]$ can improve
+the constant further; for example, numerical scalar maximization at
+$K=12$ gives a largest stage error below $0.430$, which is smaller
+than the exact reference margin. A certified interval evaluation of
+these one-dimensional maxima is required before lowering the
+threshold below $K=9$.
 \end{remark}
 
 \begin{remark}[Exact status and scope of the reference-margin certificate]

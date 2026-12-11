@@ -29,8 +29,14 @@ displacement at most `D` has speed at most `3D/(2T)`,
 `E(t) <= 3D/(2K)` at every time. The pinned displacement bounds give
 `D_F < 3.533569` and `D_R < 3.494346`. Therefore
 `3(3.533569)/(2*13) = 10600707/26000000 < 0.40772 < 0.41`, and
-`K >= 13` is sufficient for all-times viability with the certified
-reference margin.
+`K >= 13` is sufficient with the global speed bound alone.
+
+**Conservation-law sharpening (integrated).** The biomass readout was
+also projected onto `ker S`. An exact rational residual certificate
+gives `c_b = ||P_ker S e_bio|| <= 7051/10000 = 0.7051`, so
+`|bio(z)-bio(r)| <= c_b ||z-r||`. This lowers the sufficient threshold
+to **`K >= 9`** for the exact reference margin:
+`c_b * 3(3.533569)/(2*9) < 0.415254 < 0.43048181205`.
 
 **Exact margin.** The integrated H certificate verifies all 16 leaf
 lower bounds exactly and gives
@@ -38,14 +44,13 @@ lower bounds exactly and gives
 `0.43850`, conditional on the exact leaf cover and accepted v49
 displacement bounds. This replaces the earlier numerical-only margin.
 
-**Possible sharpening, not claimed as certified.** Numerical
+**Possible further sharpening, not claimed as certified.** Numerical
 maximization of the correct stage envelopes
 `d0 j_K(s)` and `d0 e^{-Ks}J(K)+d1 j_K(s)` gives a largest stage
-error below `0.430` at `K = 12`, which is below the exact margin.
-A certified interval evaluation of those one-dimensional maxima would
-lower the threshold to `K >= 12`; the integrated theorem deliberately
-uses the simpler rigorous `K >= 13` bound until that certification is
-supplied.
+error below `0.430` at `K = 12`. A certified interval evaluation of
+these one-dimensional maxima could lower the threshold below `K = 9`;
+the integrated theorem uses the rigorous projection bound until that
+certification is supplied.
 
 **Files:** `manuscript/all_times_viability_bridge.tex`,
 `H_all_times_viability/all_times_viability_bridge.tex`, and
@@ -131,8 +136,9 @@ mathematical statements.
 
 ## Remaining open items
 
-- Interval certification of the sharper `K = 12` scalar-envelope
-  bound, if desired.
+- Interval certification of the scalar-envelope bound at `K = 9`,
+  which would replace the global-speed estimate by the sharper exact
+  envelope while retaining the same threshold.
 - The full Whitney-strata common-frame conjecture and non-radial
   contractions.
 - Exact certification of the remaining D/E items and the

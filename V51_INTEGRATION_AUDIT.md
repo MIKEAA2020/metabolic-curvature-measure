@@ -102,8 +102,10 @@ the first v51 all-times argument: the endpoint value `J(K)` had been
 used as a within-stage bound, and the claimed `K >= 6` threshold was
 withdrawn. The corrected bridge uses the global smoothstep speed bound
 `E(t) <= 3D/(2K)` and proves all-times viability for `K >= 13` with the
-certified reference margin `eta_ref > 0.43048181205`. The v49
-final-time `K >= 5` result is unaffected.
+certified reference margin `eta_ref > 0.43048181205`. A further exact
+rational certificate for the conservation-law readout projection
+`c_b = ||P_ker S e_bio|| <= 0.7051` sharpens the sufficient threshold
+to `K >= 9`. The v49 final-time `K >= 5` result is unaffected.
 
 Three constructive additions were integrated:
 

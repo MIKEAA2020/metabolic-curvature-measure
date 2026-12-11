@@ -7,10 +7,11 @@
 - New bridge `all_times_viability_bridge.tex` proves all-times
   viability for any subclass of the pinned v49 selector class whose
   reference paths have a uniform biomass margin `eta` over the cut.
-- Explicit sufficient condition: **`eta >= 0.41` and `K >= 13`**, using
-  the global reference-speed bound `E(t) <= 3D/(2K)` with
-  `D_F < 3.533569`, `D_R < 3.494346`:
-  `3(3.533569)/(2*13) = 10600707/26000000 < 0.40772 < 0.41`.
+- Explicit sufficient condition: **`K >= 9`** using the
+  conservation-law readout bound `c_b <= 0.7051` and the certified
+  reference margin `eta_ref > 0.43048181205`; without that sharpening,
+  **`eta >= 0.41` and `K >= 13`** suffice from the global speed bound
+  `E(t) <= 3D/(2K)` with `D_F < 3.533569`, `D_R < 3.494346`.
 - **Correction:** the earlier draft used the endpoint value `J(K)` as
   a within-stage bound and claimed `K >= 6`. That inference is invalid
   because the smoothstep velocity vanishes at the endpoint
@@ -53,6 +54,6 @@ experiments were performed or simulated.
 | G | Pathwise integration proved; Set-functor obstruction/criterion proved; genuine lift open |
 | A | WCIG forward update constructed; backward decoder + seven typed interfaces open |
 | C | Scoped; externally blocked on biological kinetic data |
-| H | All-times theorem corrected to K>=13; exact reference-margin certificate added |
+| H | All-times theorem corrected with global speed bound; exact margin certificate and kernel-projection sharpening (K>=9) added |
 | B | Blocked on A interfaces/comparison |
 | F | Blocked on C/E/B and external experiments |
