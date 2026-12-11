@@ -97,6 +97,7 @@ def manifest_check() -> int:
         "companion_v51_work/manuscript/all_times_viability_bridge.tex",
         "companion_v51_work/manuscript/fixed_normal_flatness_v51.tex",
         "companion_v51_work/manuscript/conical_star_frame_v51.tex",
+        "companion_v51_work/manuscript/whitney_common_frame_v51.tex",
         "companion_v51_work/manuscript/order_observable_geometry_v51.tex",
         "ASTRA_V51_AUDIT_RESPONSE.md",
         "companion_v51_work/H_all_times_viability/H_REPORT.md",

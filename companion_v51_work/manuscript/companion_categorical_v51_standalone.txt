@@ -13686,6 +13686,111 @@ Apex coherence makes it independent of the chosen stratum. No
 radial-gauge identity or length estimate is used in this argument.
 \end{proof}
 % ----- end conical_star_frame_v51.tex -----
+% ----- begin whitney_common_frame_v51.tex -----
+% v51 bridge: common frames on locally conical (Whitney/Thom-Mather)
+% stratifications. Requires amsmath/amssymb/amsthm and the manuscript
+% theorem environments.
+
+\section{Common frames on locally conical stratifications}
+\label{sec:whitney-common-frame-v51}
+
+The finite conical-star construction of
+Section~\ref{sec:conical-star-frame-v51} has a general local form.
+The stratification input needed for a frame is local conical
+structure; the remaining global obstruction is a gluing condition on
+the connection data, not Whitney (b)-regularity itself.
+
+\begin{definition}[Locally conical connection data]
+\label{def:locally-conical-connection-v51}
+A stratified space $X$ has \emph{locally conical connection data} if
+every point has a neighborhood $U$ with a stratum-preserving
+homeomorphism
+\[
+ U\simeq \mathbb R^k\times \operatorname{Cone}(L)
+\]
+for a compact link $L$, and on each stratum the given principal
+$G$-bundle carries a connection such that:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] on common faces the frame transitions intertwine the
+connections;
+\item[(ii)] transport of frame labels around every incidence cycle in
+the link is coherent at the vertex;
+\item[(iii)] the contractions of the conical charts agree on overlaps
+up to the face transitions.
+\end{enumerate}
+The charts are called \emph{conical charts}; the contractions are the
+radial contractions of the cone factor.
+\end{definition}
+
+\begin{theorem}[Local common frames]
+\label{thm:local-common-frame-v51}
+Let $X$ have locally conical connection data in the sense of
+Definition~\ref{def:locally-conical-connection-v51}. Then every point
+has a neighborhood on which radial parallel transport defines a
+common frame compatible with all incident strata. The frame is
+independent of the sector and of the conical chart used.
+\end{theorem}
+\begin{proof}
+In a conical chart, transport the frame at the vertex along the
+radial contraction of the cone factor. On a face shared by two
+strata, the contractions agree and the face transition intertwines
+the connections, so ODE uniqueness gives the same transported frame.
+Apex coherence makes it independent of the incident sector. On an
+overlap of conical charts, the same argument applied to the common
+refinement of the two contractions gives agreement after the face
+transitions. Thus the local frames are compatible and define a
+common frame on the chart.
+\end{proof}
+
+\begin{theorem}[Global gluing criterion]
+\label{thm:global-gluing-v51}
+Under the hypotheses of Theorem~\ref{thm:local-common-frame-v51},
+choose a cover by conical charts and compatible local frames. The
+local frames glue to a global common frame if and only if their
+constant gauge adjustments can be chosen to satisfy the usual
+Cech cocycle condition on triple overlaps. In particular, a single
+conical chart with coherent apex data has a global frame, and a
+contractible fan of such charts has a global frame whenever the
+incidence transport is globally coherent.
+\end{theorem}
+\begin{proof}
+On an overlap the two frames differ by a gauge transformation. The
+frame is global exactly when these transformations can be chosen
+constant on overlaps and satisfy $g_{ij}g_{jk}=g_{ik}$ on triple
+overlaps; then the local frames are restrictions of one another and
+glue. The conical-chart and fan statements are the cases in which the
+cover can be chosen with trivial overlap cocycle.
+\end{proof}
+
+\begin{corollary}[Whitney/Thom--Mather form]
+\label{cor:whitney-common-frame-v51}
+For a Whitney (b)-regular stratification with Thom--Mather control
+data, local conical structure is the standard control-theoretic input.
+Under the connection and coherence hypotheses of
+Definition~\ref{def:locally-conical-connection-v51}, the local
+common-frame conclusion of
+Theorem~\ref{thm:local-common-frame-v51} therefore holds at every
+point. A global frame is obstructed only by the gluing cocycle of
+Theorem~\ref{thm:global-gluing-v51}, not by the Whitney singularities.
+\end{corollary}
+\begin{proof}
+The control data supply the conical charts. Apply
+Theorem~\ref{thm:local-common-frame-v51}; the global statement is the
+cocycle criterion.
+\end{proof}
+
+\begin{remark}[Curvature and remaining scope]
+\label{rem:whitney-common-frame-scope-v51}
+The local bound $d_G(H_\gamma,I)\le Mr\ell/2$ of
+Theorem~\ref{thm:conical-star-frame-v51} applies in any radial conical
+chart whose curvature is bounded by $M$ and whose metric is
+bi-invariant; loops crossing charts are handled by summing over a
+finite cover with bounded overlap. The theorem does not assert a
+bound for arbitrary non-radial control data, noncompact groups, or
+measurable connection representatives. Physical resets and
+incompatible apex labels remain separate obstructions.
+\end{remark}
+% ----- end whitney_common_frame_v51.tex -----
 % ----- begin order_observable_geometry_v51.tex -----
 % v51 bridge: geometry of observable order effects.
 % Requires amsmath/amssymb/amsthm and the manuscript theorem environments.

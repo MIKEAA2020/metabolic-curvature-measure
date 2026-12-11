@@ -89,10 +89,22 @@ metric.
 
 The proof uses the stated face-intertwining and apex-coherence
 hypotheses; it does not derive them from link triviality. Incompatible
-apex labels and physical resets are separate obstructions. Arbitrary
-Whitney strata and noncompact groups are outside the stated theorem.
+apex labels and physical resets are separate obstructions.
 
-**File:** `manuscript/conical_star_frame_v51.tex`.
+A further bridge, `whitney_common_frame_v51.tex`, reduces the
+stratification question to local conical structure and a gluing
+cocycle. Local common frames exist on locally conical connection
+data; for Whitney (b)-regular stratifications with Thom--Mather
+control data this is the standard local input. A global frame exists
+when the local frames glue, and the remaining global obstruction is
+the cocycle rather than the Whitney singularities. A controlled-
+contraction proposition extends the frame construction beyond radial
+rays without claiming a curvature bound. Arbitrary measurable
+connection representatives and noncompact groups remain outside the
+scope.
+
+**Files:** `manuscript/conical_star_frame_v51.tex`,
+`manuscript/whitney_common_frame_v51.tex`.
 
 ## 4. Geometry of observable order effects
 
@@ -134,8 +146,9 @@ mathematical statements.
 
 ## Remaining open items
 
-- The full Whitney-strata common-frame conjecture and non-radial
-  contractions.
+- Curvature estimates for non-radial control data and noncompact
+  groups; the frame-existence question is reduced to local conical
+  structure plus the gluing cocycle.
 - Exact certification of the remaining D/E items and the
   B-concrete A artifacts.
 - Concrete biological kinetic realization and independent biological

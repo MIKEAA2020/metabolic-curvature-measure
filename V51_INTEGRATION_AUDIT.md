@@ -115,7 +115,10 @@ Three constructive additions were integrated:
 - fixed-normal Fisher-minimal transport is flat, with a Bregman
   endpoint characterization (`fixed_normal_flatness_v51.tex`);
 - a finite conical-star common-frame theorem with a curvature bound
-  (`conical_star_frame_v51.tex`);
+  (`conical_star_frame_v51.tex`), extended to a local/global
+  common-frame reduction for locally conical (Whitney/Thom--Mather)
+  stratifications with the gluing cocycle isolated as the global
+  obstruction (`whitney_common_frame_v51.tex`);
 - a geometry of observable order effects, including the exact
   separating-hyperplane interpretation of the biomass certificate
   (`order_observable_geometry_v51.tex`).
