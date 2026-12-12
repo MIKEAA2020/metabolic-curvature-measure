@@ -1,0 +1,198 @@
+% v52 pedagogical guide: dependency order, claim conventions, and
+% supported examples. Requires amsmath/amssymb/amsthm, booktabs,
+% enumitem, and the manuscript theorem environments.
+
+\section{Reader's guide: intervention relations before geometry}
+\label{sec:readers-guide-v52}
+
+This paper separates five questions that are easy to conflate:
+whether interventions commute, whether a transport is reversible or
+subdivision consistent, whether local data admit a common frame,
+whether a trajectory remains viable, and whether a conclusion
+transfers to another domain. The order is a dependency order, not a
+hierarchy of importance. Each implication below is proved only under
+the hypotheses stated where it is used.
+
+\subsection{The five dependency steps}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.16\textwidth}p{0.43\textwidth}p{0.31\textwidth}}
+\toprule
+Step & Question & Principal locations \\
+\midrule
+Order & Do two declared intervention relations commute, and with what
+quantifiers? & Sections~\ref{sec:tangent-order-v27},
+\ref{sec:order-observable-geometry-v51}, and
+\ref{result:global-joint-tolerance-v48} \\
+Transport & Is a state path reversible, refinement consistent, or both?
+& Sections~\ref{sec:savgs}, \ref{sec:fisher-transport}, and
+\ref{sec:maintained-transport-bridge} \\
+Frames and walls & Do local representations glue, and is a wall a frame
+change or a physical reset? & Sections~\ref{sec:conical-star-frame-v51}
+and \ref{sec:whitney-common-frame-v51} \\
+Viability & Does a margin remain positive at the endpoint, or at every
+intermediate time? & Sections~\ref{sec:global-selector-tracking-v49}
+and \ref{sec:all-times-viability-v51} \\
+Transfer & Does a comparison map preserve the states, interventions,
+readout, and conclusion? & Proposition~\ref{prop:response-comparison-v23}
+and Section~\ref{sec:hott} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Why relations come first}
+\label{sec:why-relations-first-v52}
+
+Write $R_b\circ R_a=\{(x,z):\exists y\ ((x,y)\in R_a,\ (y,z)\in R_b)\}$, so
+the rightmost intervention acts first. This convention makes
+composability and partiality explicit. For example, on $\mathbb R$ let
+$A(x)=0$ and $B(x)=x+1$. Then $B\circ A(x)=1$ while
+$A\circ B(x)=0$: the order effect is exact, but $A$ is not invertible,
+so no invertible holonomy is involved. This is a counterexample to an
+implication, not evidence for an application.
+
+The same distinction governs the rest of the paper. Reversibility,
+subdivision consistency, and a common frame are separate hypotheses.
+A nonidentity idempotent reset is not a faithful invertible transport,
+and a loop with noncommuting matrices can still be pure gauge. We do
+not infer a curvature tensor from a finite product, and we do not
+infer a biological mechanism from a shared fixed point.
+
+\subsection{The three uses of ``seven''}
+\label{sec:three-sevens-v52}
+
+The word ``seven'' has three distinct roles. First, it labels the
+seven candidate semantic arcs $\OO_1,\ldots,\OO_7$: RAF closure, the
+RPSI predictive update, the IFS contraction, the Noether symmetry
+action, the perturbed Blahut--Arimoto update, WCIG, and the $n=3$
+Fisher--Rao transport. Second, it refers to the selected synthetic
+adapter maps. Third, it refers to the model checks A--G. These are
+not three presentations of one object, and the five-step guide above
+is not a reduction theorem. The candidate arcs remain targets until
+their typed maps and compatibility proofs are supplied.
+
+\subsection{Frames, reversible transport, and resets}
+\label{sec:frames-transport-resets-v52}
+
+Three situations must not be conflated:
+
+\begin{center}
+\small
+\begin{tabular}{p{0.23\textwidth}p{0.32\textwidth}p{0.35\textwidth}}
+\toprule
+Situation & Mathematical object & Consequence \\
+\midrule
+Compatible frame change & Invertible local basis change & A representation effect; physical readouts must be converted \\
+Reversible physical transport & Invertible state map on its domain & Information-preserving, but relative readouts can change \\
+Physical reset & State/memory/admissible-future map, possibly noninvertible & Can change reachable outcomes; not a gauge transformation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a frame change, the transport rule is
+$T'(v\leftarrow u)=g_vT(v\leftarrow u)g_u^{-1}$, so a loop product
+changes by basepoint conjugation. Matrix entries are not physical
+observables unless the frame is fixed. A nonidentity idempotent reset
+cannot be represented faithfully by an invertible operator.
+
+\subsection{Viability quantifiers}
+\label{sec:viability-quantifiers-v52}
+
+The tracking parameter $K=kT$ is the product of the tracking rate and
+the stage duration; it is not a dimension, channel count, or
+intervention budget. The two viability statements in this paper have
+different hypotheses and conclusions:
+
+\begin{center}
+\small
+\begin{tabular}{p{0.20\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+\toprule
+Statement & Hypotheses & Conclusion and scope \\
+\midrule
+All-times, $K\ge9$ & Pinned selector class, exact leaf cover, exact
+reference margin, zero disturbance, continuous time,
+$c_b\le0.7051$ & $\mathrm{bio}(z(t))>\mathrm{cut}$ for every $t\ge0$;
+the interval certificate sharpens the scalar envelope at $K=9$ \\
+All-times, simpler bound $K\ge13$ & Same reference/tracking setup, but
+using only $c_b\le1$ and the global speed estimate & Same all-times
+conclusion with a weaker constant \\
+Final-time, $K\ge5$ & Pinned selector class and final convolution
+estimate & Terminal biomass sign only; no intermediate-viability
+assertion \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All thresholds are sufficient conditions, not necessary or sharp
+constants. The final-time endpoint certificate does not require the
+reference-biomass margin used in the all-times theorem. A trajectory
+that violates an intermediate constraint while satisfying a terminal
+one is a different object and is not asserted here.
+
+\subsection{Supported biological examples and their limits}
+\label{sec:supported-biology-v52}
+
+The following examples motivate specific structures. They are not
+validation of the manuscript's geometric or biological claims.
+
+\paragraph{RAF structure in \emph{E. coli} metabolism.}
+Sousa et al. \citep{sousa2015ecoliRaf} represent a transformed
+\emph{E. coli} metabolic network with cofactor-catalyst conventions
+and find a maximal RAF containing 1787 of 1826 reactions. This
+supports a network-level RAF illustration. It does not supply kinetic
+rates, dynamic closure, viability, or evidence for autopoiesis, and
+the numerical fraction must not be transferred to another model
+without recomputation.
+
+\paragraph{Lactose-network hysteresis.}
+Ozbudak et al. \citep{ozbudak2004lac} report history-dependent
+expression under a specified inducer/glucose protocol. This motivates
+a distinction between memoryless response and state history. It does
+not supply invertible transport, holonomy, or curvature. The protocol
+uses the artificial inducer TMG; the hysteretic response must not be
+generalized to natural lactose without qualification.
+
+\paragraph{Diauxic transition and preculture dependence.}
+Salvy and Hatzimanikatis \citep{salvy2021diauxie} model proteome
+reallocation and lag during carbon-source transitions. This is a
+model-based example of environment-dependent trajectories. It is not a
+controlled two-order comparison and does not prove a viability kernel
+or a geometric mechanism.
+
+\paragraph{Sequence-dependent antibiotic response.}
+Lorian and Ernst \citep{lorian1988amikacin} and Li and Tang
+\citep{li2004pae} report in vitro sequence- and timing-dependent
+antibacterial outcomes in \emph{E. coli}. These studies motivate typed
+ordered composition. They do not establish a general order law,
+metabolic holonomy, or a clinical dosing rule; the effects are
+strain-, dose-, and protocol-specific.
+
+\paragraph{Genome-scale knockout prediction.}
+The iML1515 knowledgebase \citep{monk2017iml1515} supplies model-based
+intervention predictions. It is a source of hypotheses and
+validation diagnostics, not evidence for dynamic closure or
+biological autopoiesis.
+
+\subsection{Three theorem--framework--example triples}
+\label{sec:triples-v52}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.25\textwidth}p{0.32\textwidth}p{0.33\textwidth}}
+\toprule
+Result & Framework & Example and its limit \\
+\midrule
+Fixed-normal flatness and Bregman endpoints & Hessian metric,
+fixed constraint row space, I-projection & A constrained path with
+nonlinear response graph; no biological identification \\
+Endpoint-set order geometry & Compact independent endpoint classes,
+linear readout, convex hull separation & The pinned biomass
+certificate; no common-tie-break or accessible-readout claim \\
+All-times viability & Tracking estimate, exact reference margin,
+conservation-law readout projection & The pinned iML1515 class;
+conditional on the selector/leaf hypotheses, not a general metabolic
+law \\
+\bottomrule
+\end{tabular}
+\end{center}

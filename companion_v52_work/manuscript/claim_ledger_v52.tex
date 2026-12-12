@@ -1,0 +1,64 @@
+% Claim ledger for the v52 supplement.
+
+\section{Claim ledger}
+
+This ledger records the quantifiers and evidence status of the main
+claims. It is a reading aid, not a substitute for the hypotheses in
+the cited statements.
+
+\begin{longtable}{p{0.27\textwidth}p{0.35\textwidth}p{0.26\textwidth}}
+\toprule
+Claim & Quantifiers and hypotheses & Evidence status and location \\
+\midrule
+\endfirsthead
+\toprule
+Claim & Quantifiers and hypotheses & Evidence status and location \\
+\midrule
+\endhead
+Endpoint order separation for the pinned pair &
+Independent selector classes, $10^{-5}$ first-stage and $10^{-2}$
+joint tolerances, exact replay & Exact certificate;
+\texttt{result:global-joint-tolerance-v48},
+the order-observable geometry section \\
+Final-time tracking sign &
+Pinned selector class, zero disturbance, $K\ge5$, terminal time only &
+Proved theorem, the final-time tracking theorem;
+no intermediate-viability assertion \\
+All-times viability, projection bound &
+Pinned selector class, exact leaf cover, reference margin
+$\eta_{\rm ref}>0.43048181205$, $c_b\le0.7051$, $K\ge9$, continuous
+time & Proved theorem plus exact margin/envelope certificates;
+the all-times viability section \\
+All-times viability, simpler constant &
+Same setup with $c_b\le1$, $\eta\ge0.41$, $K\ge13$ & Proved
+consequence of the global speed bound; weaker than the projection
+bound \\
+Fixed-normal flatness &
+Base-independent Hessian metric, fixed full-row-rank constraint
+matrix, zero background velocity & Proved theorem,
+the fixed-normal flatness theorem; Bregman endpoint
+characterization \\
+Finite conical-star frame &
+Compact structure group with bi-invariant metric, face-compatible
+connections, coherent apex labels & Proved theorem,
+the conical-star frame theorem; curvature bound local to
+radial sectors \\
+Locally conical common frame &
+Local conical structure, face compatibility, apex coherence; global
+frame requires the gluing cocycle & Conditional theorem,
+the locally conical common-frame theorem \\
+Synthetic dynamic closure &
+Specified synthetic mass-action network, unit parameters & Exact
+synthetic construction,
+the synthetic dynamic-closure proposition; not biological
+evidence \\
+WCIG forward update &
+Fixed-sector prior manifold, compact convex worldview, finite score &
+Proved forward map; residual object, decoder, and semantic
+identification remain open \\
+Cross-domain transfer &
+Typed state/intervention/readout maps and preservation hypotheses &
+Exact correspondence, conditional extension, or heuristic analogy
+as labeled locally \\
+\bottomrule
+\end{longtable}

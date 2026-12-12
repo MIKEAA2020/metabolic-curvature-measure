@@ -1,0 +1,229 @@
+% v51 H bridge: all-times viability over the global selector class.
+% Corrected after the v51 audit: J(K) is an endpoint value, not a
+% within-stage maximum. Requires amsmath/amssymb/amsthm and the
+% manuscript theorem environments.
+
+\section{All-times viability over the global selector class}
+\label{sec:all-times-viability-v51}
+
+The v49 tracking corollary is a final-time statement. Its endpoint
+convolution value $J(K)$ cannot be reused as a within-stage error
+bound: the smoothstep velocity vanishes at the endpoint, so the
+interior error can be larger. This section proves an all-times
+statement using the global reference-speed bound instead. The earlier
+draft's $K\ge6$ all-times claim is withdrawn; the v49 final-time
+$K\ge5$ result is unaffected.
+
+\begin{lemma}[Within-stage convolution and global speed bound]
+\label{lem:within-stage-v51}
+Let $r$ be a $C^1$ reference and let $z$ be the constrained tracking
+trajectory of Proposition~\ref{prop:polyhedral-sweeping}, with zero
+disturbance. On any interval, the error $E=\|z-r\|$ satisfies
+\begin{equation}\label{eq:within-stage-convolution-v51}
+ E(t)\le e^{-k(t-t_0)}E(t_0)
+   +\int_{t_0}^{t}e^{-k(t-u)}\|\dot r(u)\|\,du .
+\end{equation}
+For a smoothstep stage of duration $T$ and displacement $d$,
+$\|\dot r\|\le 3d/(2T)$. Consequently, if every stage has displacement
+at most $D$ and the initial error is zero,
+\begin{equation}\label{eq:global-speed-bound-v51}
+ E(t)\le \frac{3D}{2K}\bigl(1-e^{-kt}\bigr)
+ \le \frac{3D}{2K},\qquad K=kT .
+\end{equation}
+The endpoint value $J(K)=j_K(1)$ in
+Lemma~\ref{lem:smoothstep-zero-release-v49} is the value at $s=1$ of
+\begin{equation}\label{eq:j-envelope-v51}
+ j_K(s)=6\int_0^s e^{-K(s-u)}u(1-u)\,du ,
+\end{equation}
+not $\max_{s\in[0,1]}j_K(s)$; for example
+$j_6(1/2)\approx0.205508>j_6(1)\approx0.111662$.
+\end{lemma}
+\begin{proof}
+The convolution inequality is the zero-disturbance estimate of
+Proposition~\ref{prop:moving-set-tracking}. The smoothstep weight has
+maximum derivative $3/(2T)$, giving the speed bound. Substitute it
+into \eqref{eq:within-stage-convolution-v51} with $t_0=0$:
+\[
+ E(t)\le \frac{3D}{2T}\int_0^t e^{-k(t-u)}\,du
+ =\frac{3D}{2K}\bigl(1-e^{-kt}\bigr).
+\]
+The formula for $j_K$ is the stage contribution in the proof of
+Lemma~\ref{lem:smoothstep-zero-release-v49}; $J(K)=j_K(1)$ by
+definition.
+\end{proof}
+
+\begin{lemma}[Conservation-law readout bound]
+\label{lem:readout-projection-v51}
+Let $S$ be the stoichiometric matrix and let $P_{\ker S}$ be the
+orthogonal projection onto $\ker S$. Since every admissible reference
+and tracked state satisfies the same fixed stoichiometric equalities,
+$S(z_\omega-r_\omega)=0$, and therefore
+\[
+ \bigl|\mathrm{bio}(z_\omega)-\mathrm{bio}(r_\omega)\bigr|
+ \le c_b\|z_\omega-r_\omega\|_2,
+ \qquad c_b=\|P_{\ker S}e_{\rm bio}\|_2 .
+\]
+An exact rational residual certificate gives
+$c_b\le 7051/10000=0.7051$
+(\texttt{H\_all\_times\_viability/reference\_biomass\_projection\_bound.json}).
+\end{lemma}
+\begin{proof}
+The difference lies in $\ker S$, so its pairing with $e_{\rm bio}$
+equals its pairing with $P_{\ker S}e_{\rm bio}$. Cauchy--Schwarz
+gives the bound. For the numerical value, the certificate rationalizes
+a least-squares vector $x$, evaluates $e_{\rm bio}-S^Tx$ in exact
+rational arithmetic, and computes its squared norm; this is an upper
+bound for the distance to the row space, hence for $c_b$.
+\end{proof}
+
+\begin{theorem}[All-times viability over the pinned selector class]
+\label{thm:all-times-viability-v51}
+Use the pinned iML1515 $\mathrm{zwf}\text{--}\mathrm{gnd}$ setup,
+$\varepsilon=1/8$, and the exact near-optimal classes of
+Computational result~\ref{result:global-joint-tolerance-v48}, with
+$\delta_1=10^{-5}$ and $\delta_2\in[0,10^{-2}]$. For each order
+$\omega\in\{\mathrm F,\mathrm R\}$, choose an admissible
+$(x_\omega,y_\omega)$, form the four-stage reference
+$x^0,x_\omega,y_\omega,y_\omega,y_\omega$ with the common smoothstep
+weight and stage duration $T$, and let $z_\omega$ be the unique
+feasible constrained tracking trajectory of
+Proposition~\ref{prop:polyhedral-sweeping}, starting at $x^0$ with
+zero disturbance and $K=kT$.
+
+Let $\mathrm{cut}$ be the biomass threshold and suppose that there is
+$\eta>0$ such that every admissible reference path satisfies
+$\mathrm{bio}(r_\omega(t))\ge\mathrm{cut}+\eta$ for all $t\ge0$.
+Let $D_\omega$ bound the displacement of every stage of order
+$\omega$. If
+\[
+ c_b\,\frac{3D_\omega}{2K}<\eta
+ \quad\text{for both orders},\qquad K=kT,
+\]
+then $\mathrm{bio}(z_\omega(t))>\mathrm{cut}$ for all $t\ge0$ and
+both orders. In particular, the certified reference margin
+$\eta_{\rm ref}>0.43048181205$ of
+Remark~\ref{rem:all-times-margin-status-v51}, the displacement
+bounds of Corollary~\ref{cor:global-selector-tracking-v49}, and
+$c_b\le0.7051$ give $D_{\mathrm F}<3.533569$ and
+$D_{\mathrm R}<3.494346$, so $K\ge9$ is sufficient. Without the
+conservation-law sharpening ($c_b\le1$), $\eta\ge0.41$ and
+$K\ge13$ are sufficient.
+\end{theorem}
+\begin{proof}
+The reference biomass is a linear coordinate, so along each convex
+smoothstep interpolation it is at least the minimum of the endpoint
+values; the release stages hold $y_\omega$. The hypothesis therefore
+gives $\mathrm{bio}(r_\omega(t))\ge\mathrm{cut}+\eta$ throughout.
+
+By Lemma~\ref{lem:within-stage-v51}, the tracking error at every time
+is at most $3D_\omega/(2K)$. The displacement estimates of
+Corollary~\ref{cor:global-selector-tracking-v49} give
+$d_{0,\omega}\le\widehat U_\omega$ and
+$d_{1,\omega}\le S_\omega+\delta_2$, while the release displacements
+vanish. Hence
+\[
+ D_{\mathrm F}\le\max(\widehat U_{\mathrm F},S_{\mathrm F}+\delta_2)
+ <3.533569,\qquad
+ D_{\mathrm R}\le\max(\widehat U_{\mathrm R},S_{\mathrm R}+\delta_2)
+ <3.494346 .
+\]
+Since $S(z_\omega-r_\omega)=0$, Lemma~\ref{lem:readout-projection-v51}
+gives
+\[
+ \mathrm{bio}(z_\omega(t))
+ \ge \mathrm{bio}(r_\omega(t))
+   -c_b\|z_\omega-r_\omega\|
+ > \mathrm{cut}+\eta-c_b\,\frac{3D_\omega}{2K}
+ >\mathrm{cut}.
+\]
+Finally, with $c_b\le7051/10000$ and $D_{\mathrm F}<3.533569$,
+\[
+ c_b\,\frac{3D_{\mathrm F}}{2\cdot9}
+ <\frac{7051}{10000}\cdot\frac{3533569}{6\cdot10^6}
+ =\frac{24915195019}{60000000000}
+ <0.415254<0.43048181205,
+\]
+and the reverse bound is smaller. Without the projection factor, the
+same computation at $K=13$ gives
+$3(3.533569)/(2\cdot13)=10600707/26000000<0.40772<0.41$.
+\end{proof}
+
+\begin{remark}[Corrected endpoint-versus-interior distinction]
+\label{rem:all-times-correction-v51}
+The v49 final-time proof uses $J(K)=j_K(1)$ at stage endpoints and
+remains valid. The earlier v51 draft incorrectly used the same value
+as an interior bound and claimed $K\ge6$. That inference is false: a
+scalar smoothstep tracker attains the convolution error, and
+$j_6(1/2)>j_6(1)$. The theorem above uses the global speed bound
+instead, and the conservation-law readout projection sharpens the
+resulting threshold to $K\ge9$. Maximizing the correct stage envelopes
+$d_0j_K(s)$ and $d_0e^{-Ks}J(K)+d_1j_K(s)$ over $s\in[0,1]$ can improve
+the constant further; for example, numerical scalar maximization at
+$K=12$ gives a largest stage error below $0.430$, which is smaller
+than the exact reference margin. A certified interval evaluation of
+these one-dimensional maxima is required before lowering the
+threshold below $K=9$.
+\end{remark}
+
+\begin{remark}[Certified scalar-envelope bound at $K=9$]
+\label{rem:envelope-certificate-v51}
+The one-dimensional envelope can be bounded rigorously rather than
+estimated. The certificate
+\texttt{H\_all\_times\_viability/reference\_biomass\_envelope\_certificate.json}
+uses interval arithmetic for the closed-form $j_K$ and a
+nearest-gridpoint Lipschitz estimate on a 400-cell grid. At $K=9$ it
+gives
+\[
+ E(9)\le0.5752849867537252,\qquad
+ c_bE(9)\le0.7051\cdot0.5752849867537252
+ <0.4056334432<\eta_{\rm ref}.
+\]
+This is sharper than the global-speed bound
+$3(3.533569)/(2\cdot9)<0.588929$ and confirms the $K=9$ threshold
+without relying on that cruder estimate. The threshold is not lowered
+by this refinement.
+\end{remark}
+
+\begin{remark}[Exact status and scope of the reference-margin certificate]
+\label{rem:all-times-margin-status-v51}
+The reference-margin hypothesis is certified for the pinned class,
+conditional on the exact leaf cover and the accepted v49 displacement
+bounds. An exact rational weak-duality checker reconstructs the 16
+leaf LP relaxations from the deposited model, rational leaf boxes,
+first-stage witnesses and joint-stage budgets. Treating HiGHS marginals
+only as candidates, it clips their signs and applies exact finite-box
+residual corrections. Every resulting lower bound exceeds
+$\mathrm{cut}+0.41=1697/2000$. The minimum is
+\[
+ y_{\rm bio}\ge
+ \frac{35747042544468823030619147272198942851986257450996770959}
+ {41136698200622559371861636746838016000000000000000000000}
+ >0.86898181205.
+\]
+The exact first-stage leaf boxes also give
+$x_{\rm bio}\ge21813099/25000000=0.87252396$, while
+$x^0_{\rm bio}=18651252782734978346051/21267174510000000000000$.
+Taking the minimum over these endpoints yields the uniform reference
+biomass margin
+\[
+ \eta_{\rm ref}\ge
+ \frac{17708600383495830746057819558710472835986257450996770959}
+ {41136698200622559371861636746838016000000000000000000000}
+ >0.43048181205>0.41
+\]
+over the conservative cut $877/2000=0.43850$, which is at least the
+archived half-WT cut
+$7899288647189331/18014398509481984=0.4384986067\ldots$.
+Since biomass is linear along each smoothstep interpolation and constant
+on the release stages, this certifies the reference-path margin
+required by the theorem.
+
+The exact leaf-coverage verifier is a separate result: it certifies
+branch coverage, six pruned-branch infeasibility cases, and all 16 leaf
+boxes. The H certificate also checks that the order-specific outer
+budgets $S_{\rm F}=3.523569$ and $S_{\rm R}=1.155097$ dominate the
+recorded exact v49 leaf values. Thus the margin result is conditional
+on accepting those v49 displacement bounds and the stated selector
+class. The all-times conclusion remains conditional on the tracking
+hypotheses and is not a biological-kinetics or empirical validation.
+\end{remark}

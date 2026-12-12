@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Verify the v52 pedagogical revision without modifying v51."""
+import hashlib
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+WORK = Path(__file__).resolve().parent
+ROOT = WORK.parent
+MANUSCRIPT = WORK / "manuscript"
+V51 = ROOT / "companion_v51_work" / "manuscript"
+V50_MAIN = ROOT / "companion_v50" / "companion_categorical_v50.tex"
+MAIN = MANUSCRIPT / "companion_categorical_v52.tex"
+BIB = MANUSCRIPT / "companion_refs_v52.bib"
+MANIFEST = WORK / "SHA256SUMS_v52.txt"
+SYNC = MANUSCRIPT / "sync_exports_v52.py"
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def abstract_block(source):
+    match = re.search(r"\\textbf\{Abstract\.\}(.*?)\\par", source, re.S)
+    require(match is not None, "abstract present")
+    return match.group(1)
+
+
+def inputs(source):
+    return set(re.findall(r"\\input\{([^{}]+)\}", source))
+
+
+def main():
+    for name in [
+        "companion_categorical_v52.tex",
+        "companion_categorical_v52_standalone.tex",
+        "companion_categorical_v52.txt",
+        "companion_categorical_v52_standalone.txt",
+        "companion_refs_v52.bib",
+        "sync_exports_v52.py",
+        "pedagogical_guide_v52.tex",
+        "crossdomain_redflags_v52.tex",
+        "claim_ledger_v52.tex",
+        "glossary_v52.tex",
+        "companion_v52_supplement.tex",
+    ]:
+        require((MANUSCRIPT / name).is_file(), f"missing {name}")
+
+    v51_source = (V51 / "companion_categorical_v51.tex").read_text()
+    v52_source = MAIN.read_text()
+    require(abstract_block(v51_source) == abstract_block(v52_source),
+            "v52 preserves the v51 abstract verbatim")
+    require(abstract_block(V50_MAIN.read_text()) == abstract_block(v52_source),
+            "v52 preserves the v50 abstract verbatim")
+    require("allowing the empty set" in abstract_block(v52_source),
+            "abstract retains the empty-set qualification")
+
+    v51_inputs = inputs(v51_source)
+    v52_inputs = inputs(v52_source)
+    require(v52_inputs - v51_inputs == {
+        "pedagogical_guide_v52", "crossdomain_redflags_v52"},
+        "v52 adds only the pedagogical guide and cross-domain red flags")
+    require(v51_inputs <= v52_inputs, "v52 preserves all v51 inputs")
+    for name in sorted(v51_inputs):
+        src = V51 / f"{name}.tex"
+        dst = MANUSCRIPT / f"{name}.tex"
+        require(src.is_file(), f"v51 input {name} exists")
+        require(dst.is_file(), f"v52 input {name} exists")
+        require(sha256(src) == sha256(dst),
+                f"inherited input {name} is byte-identical")
+
+    require("v52 working revision" in v52_source,
+            "v52 checkpoint identifier present")
+    require("\\bibliography{companion_refs_v52}" in v52_source,
+            "v52 bibliography used")
+    require("companion_categorical_v51.tex" not in v52_source,
+            "no stale v51 source identifier")
+    require("companion_refs_v51" not in BIB.read_text(),
+            "v52 bibliography header updated")
+    require("companion_categorical_v52" in BIB.read_text(),
+            "v52 bibliography header present")
+
+    subprocess.run([sys.executable, str(SYNC), "--check"], check=True)
+
+    entries = {}
+    for line in MANIFEST.read_text().splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        digest, rel = line.split(None, 1)
+        rel = rel.lstrip("*")
+        require(rel not in entries, f"duplicate manifest entry {rel}")
+        entries[rel] = digest
+    for rel, digest in entries.items():
+        path = ROOT / rel
+        require(path.is_file(), f"manifest path {rel} exists")
+        require(sha256(path) == digest, f"SHA-256 mismatch: {rel}")
+    required = {
+        "V52_INTEGRATION_AUDIT.md",
+        "companion_v52_work/MASTER_REVISION_PLAN.md",
+        "companion_v52_work/verify_release_v52.py",
+        "companion_v52_work/manuscript/companion_categorical_v52.tex",
+        "companion_v52_work/manuscript/companion_categorical_v52_standalone.tex",
+        "companion_v52_work/manuscript/companion_categorical_v52.txt",
+        "companion_v52_work/manuscript/companion_categorical_v52_standalone.txt",
+        "companion_v52_work/manuscript/companion_refs_v52.bib",
+        "companion_v52_work/manuscript/sync_exports_v52.py",
+        "companion_v52_work/manuscript/pedagogical_guide_v52.tex",
+        "companion_v52_work/manuscript/crossdomain_redflags_v52.tex",
+        "companion_v52_work/manuscript/claim_ledger_v52.tex",
+        "companion_v52_work/manuscript/glossary_v52.tex",
+        "companion_v52_work/manuscript/companion_v52_supplement.tex",
+    }
+    require(required <= set(entries),
+            "manifest covers the v52 source, supplement, guide, and plan")
+
+    v51_check = subprocess.run(
+        [sys.executable, str(ROOT / "companion_v51_work" / "verify_release_v51.py")],
+        capture_output=True, text=True)
+    require(v51_check.returncode == 0,
+            "v51 package remains unchanged and valid:\n" + v51_check.stdout + v51_check.stderr)
+
+    print("PASS v52 main source, inherited inputs, and abstract")
+    print("PASS v52 bibliography, guide, red flags, and supplement")
+    print("PASS synchronized standalone and text exports")
+    print(f"PASS v52 manifest: {len(entries)} entries")
+    print("PASS v51 package unchanged and valid")
+
+
+if __name__ == "__main__":
+    main()

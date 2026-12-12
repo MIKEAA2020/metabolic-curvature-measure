@@ -1,0 +1,54 @@
+# v52 integration note
+
+## Scope
+
+v52 is a pedagogical and claim-discipline revision of v51. The v51
+source is unchanged. The abstract, inherited mathematical inputs, and
+historical evidence artifacts are preserved byte-for-byte; the new
+main-source inputs are `pedagogical_guide_v52.tex` and
+`crossdomain_redflags_v52.tex`.
+
+## Additions
+
+- A dependency-ordered reader guide: intervention relations, transport,
+  frames/resets, viability quantifiers, and cross-domain transfer.
+- A clarification of the three uses of “seven,” with the candidate
+  arcs named correctly and no reduction claim.
+- A frame/transport/reset distinction and a viability-quantifier
+  table. The all-times statement uses `K >= 9` with the conservation-
+  law projection and exact reference margin; `K >= 13` is retained as
+  the simpler global-speed bound. Final-time tracking remains
+  `K >= 5`. All thresholds are sufficient, not necessary or sharp.
+- Cross-domain red flags with corrected examples: coordinate/unit
+  changes, shared fixed points, and Legendre duality. No biological
+  or curvature claim is inferred from these examples.
+- A claim-ledger and glossary supplement.
+- Primary-source biological examples with explicit scope limits:
+  E. coli RAF structure, lactose-network hysteresis, diauxie, and
+  sequence-dependent antibiotic response. These illustrate particular
+  structures and do not validate the manuscript's geometric,
+  dynamical-closure, or biological-autopoiesis claims.
+
+## Verification
+
+The v52 checker verifies that:
+
+- v51 remains unchanged and passes its own release checker;
+- v52 preserves the v51/v50 abstract and every inherited input;
+- the only new main-source inputs are the guide and red-flag file;
+- version identifiers, bibliography, and synchronized exports are
+  consistent;
+- the v52 manifest covers the source, supplement, plan, and checker.
+
+The main manuscript and supplement were built with pdfLaTeX/BibTeX
+in this workspace. The main build has 196 pages and the supplement
+has 4 pages; no undefined references or citations remain. PDFs and
+LaTeX build artifacts are not included in the manifest.
+
+## Scope limits
+
+No new biological experiments were performed. The biological examples
+are cited illustrations with explicit boundaries, not independent
+validation of the manuscript's framework. The all-times result remains
+conditional on the pinned selector class, exact leaf cover, accepted
+v49 displacement bounds, and constrained-tracking hypotheses.

@@ -1,0 +1,53 @@
+% v52 cross-domain red flags and transfer discipline.
+
+\subsection{Cross-domain red flags}
+\label{sec:crossdomain-redflags-v52}
+
+Shared terminology, a shared fixed point, or a mathematical duality
+is not by itself a comparison theorem. Three standard traps are
+worth making explicit.
+
+\paragraph{Coordinate and unit changes.}
+A rescaling of coordinates changes the components of a metric and a
+connection. A number computed without transforming both is not a
+curvature invariant, and a scalar that changes with units cannot be
+the same physical quantity. This is a typing error, not evidence that
+a biological or chemical system has different curvature.
+
+\paragraph{Shared fixed points.}
+The vector fields $f_1(x)=-x$ and $f_2(x)=-2x$ on $\mathbb R$ have the
+same fixed point and different linearizations. Two models can
+likewise share a steady state while having different Jacobians,
+connections, or admissible interventions. A fixed-point coincidence
+does not establish a transport equivalence.
+
+\paragraph{Duality.}
+The Legendre transform of a convex potential is convex; it does not
+create saddle points. What duality does not automatically preserve is
+the intervention relation, the viability constraint, or the readout.
+Those must be transported explicitly.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.20\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
+\toprule
+Structure & Required comparison data & Transfer permitted \\
+\midrule
+State space & Typed state map and inverse/section where needed &
+Equality or inclusion of reachable states under the map \\
+Intervention & Relation-preserving map on each intervention &
+Ordered composition and admissibility \\
+Observable & Readout map with units and error bound & Quantitative
+readout comparison \\
+Constraint & Viability/constraint correspondence & Viability or
+feasibility under the stated correspondence \\
+Time parameter & Meaning and scaling of $K$ & A K threshold only
+after the parameter identification is proved \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each comparison should be labeled as an exact correspondence, a
+conditional extension, or a heuristic analogy. Only the first two
+support a theorem-level transfer, and only to the extent of the
+proved correspondence.

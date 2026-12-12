@@ -1,0 +1,27 @@
+\section{A wider conditional joint-stage tolerance}\label{sec:joint-tolerance-sign-v48}
+The direct-endpoint relaxation from v47 also tolerates a substantially larger conditional joint-stage objective gap without changing the first-stage class. We keep the first-stage tolerance at $10^{-5}$ and enlarge the joint-stage tolerance by a factor of $1000$.
+
+\begin{computationalresult}[Global sign with conditional joint-stage gap $10^{-2}$]\label{result:global-joint-tolerance-v48}
+Use the pinned iML1515 $\mathrm{zwf}\text{--}\mathrm{gnd}$ setup at $\varepsilon=1/8$. With the order-specific optima $d_{1,\omega}^*$ and $d_{2,\omega}^*(x)$ from Computational result~\ref{result:global-sign-v47}, allow every exactly feasible pair $(x_\omega,y_\omega)$ satisfying
+\[
+ \|x_\omega-a_\omega\|_1\le d_{1,\omega}^*+10^{-5},
+ \qquad
+ \|y_\omega-x_\omega\|_1\le d_{2,\omega}^*(x_\omega)+10^{-2}
+ \quad(\omega\in\{\mathrm F,\mathrm R\}).
+\]
+Every forward--reverse combination then obeys
+\[
+ \Delta_{\rm biomass}\le-\frac{358296402177}{10^{15}}
+ =-0.000358296402177<0.
+\]
+This is a static sign certificate for the pinned model, pair and intervention depth; it does not assert physiological kinetics or global trajectory tracking. The result also holds for every smaller nonnegative conditional joint-stage tolerance.
+\end{computationalresult}
+\begin{proof}
+Use the same rational first-stage cover, exact joint-stage boxes, and 34 forward/30 reverse exactly feasible competitors as in the proof of Computational result~\ref{result:global-sign-v47}. In each leaf retain the direct endpoint $y$ and the variables $x,t,z^1,\ldots,z^m,s,v$. The only changed LP right-hand side is the endpoint objective-gap row
+\[
+ \sum_j v_j\le s+10^{-2};
+\]
+the first-stage budget remains $\|x-a_\omega\|_1\le\|w_\omega-a_\omega\|_1+10^{-5}$, so the v47 exhaustive branch cover still applies.
+
+The exact replay re-evaluates the saved forward-leaf-4 and reverse-leaf-7 multiplier suggestions against the modified rational row on every leaf. It reconstructs all LP rows, clips inequality multipliers to be nonnegative, and applies the same rational finite-box residual correction with upward rounding at $10^{-15}$. The resulting maximum forward component is $872041425751853/10^{15}$ and the maximum reverse signed component is $-87239972215403/10^{14}$. Their sum is the displayed negative bound. The replay again verifies the first-stage witnesses, all joint competitors, interval propagation, and the complete 16-leaf cover; solver optimality is not assumed.
+\end{proof}

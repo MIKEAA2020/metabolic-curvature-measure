@@ -1,0 +1,107 @@
+% v51 bridge: a finite conical-star common-frame theorem.
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Common frames on finite conical stars}
+\label{sec:conical-star-frame-v51}
+
+The common-frame issue can be settled constructively on finite
+conical stars. The following restricted theorem supplies the frame by
+radial parallel transport; it does not assert the full Whitney-strata
+descent conjecture.
+
+\begin{theorem}[Finite conical-star frame and curvature bound]
+\label{thm:conical-star-frame-v51}
+Let $\Sigma_1,\ldots,\Sigma_N$ be a finite fan of closed convex
+polyhedral sectors in $\mathbb R^n$ with common apex $o=0$, and let
+$G$ be a compact structure group with a bi-invariant metric. On each
+sector suppose a principal $G$-bundle is trivialized up to the closure,
+with a $C^1$ connection $\mathcal A_\alpha$. On common faces suppose the frame
+transitions intertwine the tangential connections. At the apex
+suppose the incident fiber identifications are coherent: transport
+of frame labels around every incidence cycle returns the same label,
+with no independent physical reset. Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] there is a piecewise-regular frame on the star, obtained
+by radial parallel transport from one frame at $o$, and it is
+independent of the sector used;
+\item[(ii)] in this radial gauge $x^i\mathcal A_i(x)=0$, and the curvature
+$F_{ji}=\partial_j\mathcal A_i-\partial_i\mathcal A_j+[\mathcal A_j,\mathcal A_i]$ satisfies
+\[
+ \mathcal A_i(x)=\int_0^1t\,x^jF_{ji}(tx)\,dt ;
+\]
+\item[(iii)] if $\|F\|\le M$ sectorwise and the norm is invariant,
+then $\|\mathcal A(x)\|\le M|x|/2$, with face traces agreeing tangentially;
+\item[(iv)] for a piecewise smooth loop inside radius $r$, of length
+$\ell$, meeting finitely many sectors,
+\[
+ d_G(H_\gamma,I)\le \tfrac12Mr\ell .
+\]
+For $r,\ell=O(\varepsilon)$ the bound is quadratic.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose one frame at $o$. For $x$ in sector $\alpha$, transport it
+along the radial segment $t\mapsto tx$, $0\le t\le1$, using
+$\mathcal A_\alpha$. If $x$ lies on a face shared with $\beta$, the whole
+segment lies in that face; the face transition intertwines the two
+connections, so ODE uniqueness gives the same frame. Apex coherence
+makes the result independent of the chosen incident sector, proving
+(i).
+
+For (ii), radial parallel transport gives $x^i\mathcal A_i(x)=0$. Using
+$F_{ji}=\partial_j\mathcal A_i-\partial_i\mathcal A_j+[\mathcal A_j,\mathcal A_i]$ and this gauge,
+\[
+ \frac{d}{dt}\bigl(t\mathcal A_i(tx)\bigr)
+ =\mathcal A_i(tx)+t x^j\partial_j\mathcal A_i(tx)
+ =t x^jF_{ji}(tx),
+\]
+because $x^j\mathcal A_j=0$ also removes the commutator term. Integrate from
+$0$ to $1$.
+
+For (iii), the induced contraction norm gives
+$\|x^jF_{ji}(tx)\|\le |x|\,\|F(tx)\|$, hence
+$\|\mathcal A(x)\|\le M|x|\int_0^1t\,dt=M|x|/2$. Face traces agree by the
+intertwining hypothesis.
+
+For (iv), in the radial frame
+$\|\mathcal A(\dot\gamma)\|\le(M/2)|\gamma|\,\|\dot\gamma\|
+\le(Mr/2)\|\dot\gamma\|$. For a compact group with bi-invariant
+metric, the path-ordered exponential has length at most the integral
+of this norm, giving the displayed bound. Crossing finitely many
+faces is handled sector by sector.
+\end{proof}
+
+\begin{remark}[Failure modes and scope]
+\label{rem:conical-star-scope-v51}
+Incompatible apex identifications obstruct the construction even when
+every sector is flat. A physical reset on a wall is an additional
+state map and must be treated separately. For a general matrix group
+the radial construction remains local, but constants require control
+of the chosen norm under conjugation. The theorem does not cover
+arbitrary Whitney strata, measurable connection representatives, or
+contractions of incident strata other than radial rays.
+\end{remark}
+
+\begin{proposition}[Controlled-contraction extension]
+\label{prop:controlled-contraction-v51}
+Replace the radial segments of
+Theorem~\ref{thm:conical-star-frame-v51} by a coherent system of
+contractions $\rho_\alpha:\Sigma_\alpha\times[0,1]\to\Sigma_\alpha$
+with $\rho_\alpha(x,0)=o$, $\rho_\alpha(x,1)=x$, smooth in $t$ for
+$t>0$, and $\rho_\alpha(x,t)\in\Sigma_\alpha$ for $t>0$. Assume the
+contractions agree on common faces and the connection/apex hypotheses
+of the theorem. Then parallel transport along
+$t\mapsto\rho_\alpha(x,t)$ defines a sector-independent
+piecewise-regular frame on the union. The curvature estimate of
+Theorem~\ref{thm:conical-star-frame-v51} is not asserted for this
+extension without additional metric and gauge hypotheses.
+\end{proposition}
+\begin{proof}
+The construction is the same as in part (i) of
+Theorem~\ref{thm:conical-star-frame-v51}. For $x$ in $\Sigma_\alpha$,
+transport the frame at $o$ along the contraction path. If $x$ lies on
+a common face, the contractions agree there, and the face transition
+intertwines the connections; ODE uniqueness gives the same frame.
+Apex coherence makes it independent of the chosen stratum. No
+radial-gauge identity or length estimate is used in this argument.
+\end{proof}

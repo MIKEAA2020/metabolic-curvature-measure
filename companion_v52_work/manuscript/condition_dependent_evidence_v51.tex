@@ -1,0 +1,120 @@
+\subsection{Condition-dependent transcriptomic and knockout-phenotype context}
+\label{sec:condition-dependent-context-v51}
+
+The model-relative knockout comparison above is retrospective and
+specific to its pinned model and phenotype protocol. To make the
+biological context more explicit without changing that causal scope, we
+summarize a separate descriptive reanalysis of existing \emph{E.~coli}
+data. The PRECISE analysis uses the deposited iModulon activity matrix
+and sample metadata, not raw RNA-seq reads, a newly fitted
+transcriptional decomposition, or gene-level fold changes
+\citep{sastry2019}. A fixed exploratory registry retains 15 within-study
+deletion-versus-control contrasts across 12 targets, with two or three
+samples per arm and exact agreement in the recorded strain, culture,
+evolution status, base medium, carbon and nitrogen sources,
+electron-acceptor, trace-element mixture, supplement, temperature, and
+pH fields. The glucose contrast for the $\Delta$\texttt{cra} deletion
+was excluded for a trace-element mismatch; the \texttt{nac} deletion
+comparisons for CSN/cytidine/glutamine were excluded for an
+MG1655/BW25113 strain mismatch; and the fructose contrast for the
+\texttt{crp} deletion was excluded because only one matched control was
+available. The registry was not
+preregistered; target-to-module links follow existing curated annotations.
+
+For each matched contrast, the activity difference is the perturbed
+minus control mean divided by that module's population standard deviation
+across all 278 PRECISE samples. The table gives every target-linked
+module row from the exploratory mapping. Pairwise signs compare all
+perturbed--control sample pairs with the group-mean direction; they are
+descriptive and are not independent replicate-level tests.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{llllr}
+\hline
+Deletion & Recorded context & Curated module & $\Delta z$ & Same-sign pairs \\
+\hline
+$\Delta$\texttt{fur} & DPD & Fur-1 & $+0.104$ & $3/4$ \\
+$\Delta$\texttt{fur} & DPD & Fur-2 & $+0.004$ & $2/4$ \\
+$\Delta$\texttt{fur} & FeCl$_2$ & Fur-1 & $+2.810$ & $4/4$ \\
+$\Delta$\texttt{fur} & FeCl$_2$ & Fur-2 & $+0.746$ & $4/4$ \\
+$\Delta$\texttt{oxyR} & paraquat & OxyR & $-4.594$ & $4/4$ \\
+$\Delta$\texttt{soxR} & paraquat & SoxS (downstream) & $-5.744$ & $4/4$ \\
+$\Delta$\texttt{soxS} & paraquat & SoxS & $-7.120$ & $4/4$ \\
+$\Delta$\texttt{cra} & acetate & Cra & $+4.470$ & $4/4$ \\
+$\Delta$\texttt{cra} & fructose & Cra & $+1.240$ & $4/4$ \\
+$\Delta$\texttt{crp} & glycerol & Crp-1 & $-2.858$ & $6/6$ \\
+$\Delta$\texttt{crp} & glycerol & Crp-2 & $-3.767$ & $6/6$ \\
+$\Delta$\texttt{yiaJ} & glucose & YiaJ & $+8.871$ & $4/4$ \\
+$\Delta$\texttt{yieP} & glucose & YieP & $+8.768$ & $4/4$ \\
+\hline
+\end{tabular}
+\caption{Descriptive condition-matched PRECISE iModulon activity
+shifts. $\Delta z$ is a standardized activity difference, not a
+transcript fold change or target-protein effect. For deletion of \texttt{soxR},
+SoxS is a related downstream module, not a direct SoxR activity measure.
+The complete 1,380-row output and matching/exclusion audit are in the
+v51 existing-data sidecar.}
+\label{tab:precise-matched-module-shifts-v51}
+\end{table}
+
+The opposing Fur-context magnitudes and the different Cra-module shifts
+on acetate and fructose are consistent with context-dependent
+transcriptional responses. PRECISE metadata also records a condition-
+level growth rate of $0.25$ versus $0.08\,\mathrm{h}^{-1}$ for wild type
+and the \texttt{cra} deletion on acetate, but $0.53$ versus
+$0.69\,\mathrm{h}^{-1}$ on fructose. These are metadata values copied
+onto sample records, not independent replicate growth estimates or a
+rescue experiment. The activity matrix and its annotations are derived
+from the same compendium; the small arm sizes and unmatched
+selection-antibiotic annotations further limit interpretation. No
+contrast-level hypothesis tests or multiple-testing claims were made.
+
+A separate arithmetic replay recomputed four correlations from the
+archived E27 per-gene table, relating $\log_{10}\kappa_V$ to readouts
+reported for the same archived gene panel. The source studies include
+the M3D expression compendium, GEO series GSE64021, and the
+condition-dependent Schmidt proteome
+\citep{faith2008,barrett2013,schmidt2016}. The correlations were
+recomputed from the derived CSV; raw RNA-seq, microarray, and
+mass-spectrometry data were not reprocessed. Bootstrap intervals and
+$p$-values below are those in the archived E27 summary, not newly
+estimated by this replay.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.36\linewidth}rrp{0.42\linewidth}}
+\hline
+Archived readout & $n$ & Pearson $r$ & Archived 95\% bootstrap CI; $p$ \\
+\hline
+M3D transcript response & 365 & $+0.419$ & $[+0.339,+0.493]$; $6.4\times10^{-17}$ \\
+GSE64021 transcript response & 207 & $+0.237$ & $[+0.105,+0.365]$; $5.8\times10^{-4}$ \\
+Schmidt triplicate protein response & 366 & $-0.083$ & $[-0.188,+0.033]$; $0.115$ \\
+GSE64021 single-shot protein response & 164 & $+0.025$ & $[-0.113,+0.156]$; $0.750$ \\
+\hline
+\end{tabular}
+\caption{Archived gene-level associations between $\log_{10}\kappa_V$
+and transcript or protein response summaries. The two transcript
+associations are positive in their respective panels; the quantitative
+Schmidt proteome estimate is small and its archived interval includes
+zero, as does the GSE64021 single-shot protein estimate. These are not
+paired transcript--protein measurements on the same samples and are not
+perturbation-specific causal effects.}
+\label{tab:cross-omics-context-v51}
+\end{table}
+
+Taken together, these existing records support only the qualified
+statement that model-derived scores co-occur with some
+condition-dependent transcriptomic and knockout-phenotype patterns in
+the tested \emph{E.~coli} data. They do not show a general protein-level
+response-magnitude association, establish transcript-to-protein
+mediation, or identify a biological mechanism. None contains the
+common-input, time-resolved sham, knockout, continued-knockout, and
+target-restoration arms required by
+Definition~\ref{def:autopoiesis-causal-contrast}; they therefore do not
+satisfy that model-relative causal estimand or establish organism-level
+autopoiesis. Reproduction commands, exact metadata filters, exclusions,
+source hashes, and complete tables are provided in
+\texttt{companion\_v51\_work/biological\_evidence\_v51/}.
