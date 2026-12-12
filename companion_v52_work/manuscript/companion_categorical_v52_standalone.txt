@@ -441,7 +441,119 @@ law \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\subsection{Established results and open problems}
+\label{sec:established-open-v52}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.20\textwidth}p{0.35\textwidth}p{0.35\textwidth}}
+\toprule
+Area & Established & Open or to be investigated \\
+\midrule
+Intervention order & Exact endpoint separation for the pinned
+independent selector classes; ordered-composition examples & Other
+models, media, and the jointly realizable common-tie-break quantifier \\
+Final-time tracking & Terminal biomass sign for the pinned class at
+$K\ge5$ & Intermediate constraints and other selector classes \\
+All-times viability & Sufficient $K\ge9$ bound under the exact
+reference-margin and leaf-cover hypotheses; $K\ge13$ without the
+projection factor & Necessity/sharpness and extension beyond the pinned
+class \\
+Fixed-normal transport & Flat transport and Bregman endpoint
+characterization for fixed constraint row spaces & Rotating row
+spaces, base-dependent metrics, and vertical backgrounds \\
+Common frames & Local frames from coherent conical data; global
+gluing criterion & Curvature bounds for non-radial control data and
+noncompact groups \\
+Semantic interfaces & Candidate WCIG forward update and conditional
+B-abstract contract & Typed residual objects, backward decoders,
+approved decision records, and B-concrete \\
+Biological examples & Primary-source illustrations with stated scope &
+Independent validation of the manuscript's causal or geometric
+claims \\
+\bottomrule
+\end{tabular}
+\end{center}
 % ----- end pedagogical_guide_v52.tex -----
+% ----- begin minimal_examples_v52.tex -----
+% v52 minimal running example and counterexamples.
+
+\section{Minimal examples: relations, transport, frames, and viability}
+\label{sec:minimal-examples-v52}
+
+The following synthetic example is reused to separate the
+constructions. It is mathematical, not biological.
+
+\subsection{A running example on $\mathbb R^2$}
+\label{sec:running-example-v52}
+
+Let $A(x,y)=(0,0)$ be a reset and $B(x,y)=(x+1,y)$ a translation.
+Then
+\[
+ B\circ A(x,y)=(1,0),\qquad A\circ B(x,y)=(0,0).
+\]
+The order effect is exact, and $A$ is noninvertible. For the
+viability margin $H(x,y)=1-x$,
+\[
+ H(B\circ A(x,y))=0,\qquad H(A\circ B(x,y))=1.
+\]
+Thus the two orders have different viability outcomes even though no
+holonomy has been defined.
+
+Let $G(x,y)=(x,-y)$ be a frame change and $P(x,y)=(x,0)$ a reset.
+$G$ is invertible and preserves $x^2+y^2$; $P$ is idempotent and
+noninvertible. Both preserve $H$, but only $G$ preserves the
+information in $y$. The distinction between a frame change and a
+reset is therefore visible already in this example.
+
+\subsection{Reversibility is not subdivision consistency}
+\label{sec:reversibility-subdivision-v52}
+
+On $\mathbb R^2$, let $R_\phi$ denote rotation through $\phi$ and assign
+to a step of length $h$ the invertible transport $T_h=R_{h^2}$. A
+refinement into $h_1,h_2$ gives
+\[
+ T_{h_2}T_{h_1}=R_{h_1^2+h_2^2}\ne R_{(h_1+h_2)^2}=T_{h_1+h_2}
+\]
+in general. Hence every $T_h$ is invertible, but the assignment is not
+subdivision consistent.
+
+Conversely, define $P_0=I$ and $P_t(x,y)=(x,0)$ for $t>0$. Then
+$P_tP_s=P_{t+s}$ for $s,t>0$, with the identity conventions at $t=0$.
+This assignment is subdivision consistent but not invertible.
+
+\subsection{A discrete loop defect}
+\label{sec:discrete-loop-defect-v52}
+
+Let $T_v(x)=x+v$ be translation on $\mathbb R^2$ and let $R_\phi$
+be rotation. The affine commutator
+\[
+ R_\phi T_vR_\phi^{-1}T_{-v}
+ =T_{(R_\phi-I)v}
+\]
+is nonidentity when $R_\phi v\ne v$. This is a discrete loop defect
+for the chosen affine transports; it is not, without further
+structure, an infinitesimal curvature.
+
+\subsection{Pure gauge loops and flat nontrivial holonomy}
+\label{sec:gauge-flat-examples-v52}
+
+On three vertices choose invertible matrices $g_1,g_2,g_3$ and link
+transports $T(v\leftarrow u)=g_vg_u^{-1}$. The triangle product
+\[
+ T(1\leftarrow3)T(3\leftarrow2)T(2\leftarrow1)
+ =g_1g_3^{-1}g_3g_2^{-1}g_2g_1^{-1}=I
+\]
+although the individual link matrices need not commute. This is a
+pure-gauge loop with trivial holonomy.
+
+For a flat but topologically nontrivial example, take the $U(1)$
+connection $\mathcal A=i\alpha\,d\theta$ on the circle. Its curvature
+is zero, while its holonomy is $\exp(2\pi i\alpha)$, nonidentity when
+$\alpha\notin\mathbb Z$. Curvature and holonomy therefore carry
+different information.
+% ----- end minimal_examples_v52.tex -----
 \section{Preliminaries}\label{sec:prelim}
 % =============================================================
 

@@ -23,11 +23,20 @@ main-source inputs are `pedagogical_guide_v52.tex` and
   changes, shared fixed points, and Legendre duality. No biological
   or curvature claim is inferred from these examples.
 - A claim-ledger and glossary supplement.
+- A minimal running example and counterexamples separating order,
+  reversibility, subdivision consistency, frame changes, resets,
+  discrete loop defects, and flat nontrivial holonomy.
+- An ``Established results and open problems'' table using the
+  journal-facing distinction between proved results and questions
+  still under investigation.
 - Primary-source biological examples with explicit scope limits:
   E. coli RAF structure, lactose-network hysteresis, diauxie, and
   sequence-dependent antibiotic response. These illustrate particular
   structures and do not validate the manuscript's geometric,
   dynamical-closure, or biological-autopoiesis claims.
+
+The five new biological citations were checked against PubMed or
+publisher records (titles, authors, journal, year, and DOI).
 
 ## Verification
 

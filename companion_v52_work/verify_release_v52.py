@@ -64,8 +64,9 @@ def main():
     v51_inputs = inputs(v51_source)
     v52_inputs = inputs(v52_source)
     require(v52_inputs - v51_inputs == {
-        "pedagogical_guide_v52", "crossdomain_redflags_v52"},
-        "v52 adds only the pedagogical guide and cross-domain red flags")
+        "pedagogical_guide_v52", "minimal_examples_v52",
+        "crossdomain_redflags_v52"},
+        "v52 adds only the pedagogical guide, minimal examples, and cross-domain red flags")
     require(v51_inputs <= v52_inputs, "v52 preserves all v51 inputs")
     for name in sorted(v51_inputs):
         src = V51 / f"{name}.tex"
@@ -111,6 +112,7 @@ def main():
         "companion_v52_work/manuscript/companion_refs_v52.bib",
         "companion_v52_work/manuscript/sync_exports_v52.py",
         "companion_v52_work/manuscript/pedagogical_guide_v52.tex",
+        "companion_v52_work/manuscript/minimal_examples_v52.tex",
         "companion_v52_work/manuscript/crossdomain_redflags_v52.tex",
         "companion_v52_work/manuscript/claim_ledger_v52.tex",
         "companion_v52_work/manuscript/glossary_v52.tex",
