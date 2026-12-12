@@ -1,0 +1,458 @@
+luna:
+A genuine revision should begin with a line-level argument audit rather than with LaTeX cleanup. Read every sentence as making one of four possible moves: defining an object, specifying an operation, stating a condition, or drawing a consequence. Mark each sentence with its mathematical subject, domain of validity, direction of implication, and required assumptions. The central audit rule should be stated near the beginning and applied throughout:
+
+    Compose the intervention relations first; only then define or claim holonomy.
+
+This rule prevents the manuscript from treating a collection of local transformations as a holonomy theory before proving that the transformations compose, have identities and inverses where required, and act on a common fibre or state space.
+
+The framing is compatible with the per-entity-frame perspective in which a relation operator transports a neighbour’s vector into the receiver’s frame before scoring or message passing.1 It also matches the standard geometric meaning of holonomy: transformations obtained by parallel transport around closed loops at a base point.9
+Proposed manuscript architecture
+
+Reorganize the manuscript into a sequence in which each later concept depends only on results already established:
+
+    Scope, notation, and claim inventory — distinguish entities, states, interventions, paths, walls, frames, transports, resets, and observables.
+    Intervention relations — define the primitive relation for each intervention and its source and target state spaces.
+    Composition and path semantics — prove when sequential interventions can be composed and when two paths are comparable.
+    Transport — introduce reversible transport and subdivision consistency as separate properties.
+    Frames and gauge changes — distinguish compatible wall frames from transformations that physically alter the system.
+    Holonomy and curvature — define loop transport only after the preceding structure exists.
+    Viability bounds — state and prove the all-times and final-time results separately.
+    Cross-domain comparisons — compare mechanisms only after specifying a translation table and the limits of the analogy.
+    Examples, counterexamples, and failure modes — include examples where composition fails, where a reset is mistaken for a frame change, and where final-time viability does not imply all-times viability.
+
+This order would replace the likely current movement between geometric language, intervention claims, and domain analogies with a dependency-respecting exposition. It also makes clear that holonomy is not a primitive synonym for “history dependence.”
+Line-level reading protocol
+
+For each paragraph, create a four-column audit table:
+Manuscript sentence 	Claim type 	Missing condition 	Required revision
+Definition or notation 	What object is introduced? 	Domain, codomain, base point, or time index 	State the type explicitly
+Operational claim 	What is applied, and in what order? 	Composability and admissibility 	Give the ordered composite
+Invariance claim 	What remains unchanged? 	Group, category, metric, or observable 	Name the invariant precisely
+Empirical or numerical claim 	What was tested? 	Dataset, horizon, quantifier, baseline 	State protocol and scope
+
+The reading should ignore the visual appearance of equations and ask whether the surrounding prose identifies every symbol in ordinary language. A sentence should not rely on a displayed formula to supply its subject, quantifier, or direction of composition. Replace vague phrases such as “the system transports information consistently” with a sentence identifying the path, the source fibre, the target fibre, and the equality or approximation being asserted.
+
+Every occurrence of words such as “therefore,” “equivalently,” “invariant,” “reversible,” “consistent,” “curvature,” “reset,” “viable,” and “generalizes” should be checked. These are high-risk inferential words: each should either point to a preceding proposition or be weakened into an explicit conjecture, interpretation, or empirical observation.
+Intervention order and composition
+
+The manuscript should introduce an intervention as an indexed relation rather than immediately as a geometric transport. For an intervention a from state space X to state space Y, write its relation as R_a ⊆ X × Y, or use a map only when single-valuedness has been established. For a sequence a followed by b, define the ordered composite explicitly:
+
+R_b ∘ R_a = { (x,z) : there exists y with (x,y) in R_a and (y,z) in R_b }.
+
+The prose must state whether the convention is “rightmost operation first” or “left-to-right temporal order.” Many apparent contradictions in transport arguments are merely unannounced convention changes.
+
+The manuscript should then distinguish at least four situations:
+
+    Composable interventions: the target of the first relation matches the source of the second.
+    Partially composable interventions: composition is defined only on an admissible subset.
+    Noncommuting interventions: R_b ∘ R_a differs from R_a ∘ R_b.
+    Noncomparable interventions: the two sequences do not act on the same typed state space and cannot be equated without an additional identification.
+
+Intervention order should be presented as mathematical data, not as a narrative detail. If order affects the result, show a minimal two-intervention example before introducing loops. If order does not affect the result, prove the relevant commutation statement and specify whether it holds exactly, up to frame change, or only for a selected observable.
+
+A useful replacement for broad claims about “path dependence” is a three-way distinction: order dependence means different sequences produce different composites; path dependence means different admissible paths between the same endpoints produce different transports; holonomy means the resulting transport around a closed loop is nontrivial. These notions overlap but are not interchangeable.
+Reversible and subdivision-consistent transport
+
+Reversibility should be defined independently from subdivision consistency. If T_gamma transports along a path gamma, reversibility requires an inverse relation or inverse map satisfying T_gamma inverse composed with T_gamma = identity on the relevant domain, together with the corresponding reverse-path condition. If the operation is relational rather than functional, the manuscript must say whether “inverse” means relational converse, a two-sided inverse, or recoverability of a designated observable.
+
+Subdivision consistency is a separate concatenation axiom. If a path gamma is divided into gamma_1 followed by gamma_2, require:
+
+T_gamma = T_gamma_2 ∘ T_gamma_1.
+
+The manuscript should state whether this equality is exact, holds only after reparameterization, or is an approximation in a discretized model. It should also explain whether insertion of a zero-length segment gives an identity and whether reversing a subdivision reverses the order of factors.
+
+These properties should be tested with counterexamples. A transport can be reversible but fail subdivision consistency if its value depends on the number of discretization points. Conversely, a subdivision-consistent relation can fail to be reversible if interventions discard information. Presenting both counterexamples would prevent readers from assuming that one property entails the other.
+
+The phrase “parallel transport” should be reserved for a structure that actually transports along paths with the required composition law. The geometric literature treats holonomy as the result of parallel transport around closed loops, not simply as any accumulated sequence of transformations.9
+Holonomy and curvature
+
+Only after intervention composition and path transport have been defined should the manuscript introduce holonomy. Fix a base state or base point p and a closed admissible path gamma based at p. Define the holonomy element as the composite transport T_gamma acting on the fibre over p. Then specify the equivalence relation under which two holonomies are considered the same: literal equality, conjugacy under a frame change, equality of an observable, or equality up to approximation.
+
+The manuscript should separate three claims that are often conflated:
+
+    A nontrivial loop effect is an observed or calculated failure of loop transport to equal identity.
+    Holonomy is the formal loop transformation once the transport structure is established.
+    Curvature is a local or infinitesimal obstruction whose integration can produce holonomy under appropriate regularity assumptions.
+
+The broad geometric relationship is that holonomy is a consequence of the connection’s curvature.3 For a discrete manuscript, however, the author should not infer a smooth curvature tensor merely from a nonidentity loop product. Instead, use terms such as “discrete curvature,” “loop defect,” or “holonomy defect” unless a limiting construction is supplied. A recent line of work explicitly uses cycle holonomy to capture higher-order compatibility constraints in remote synchronization, which is a useful comparison but does not remove the need to define the manuscript’s own discrete object.21
+
+The manuscript should include a proposition of the following form: under the stated composability, identity, inverse, and subdivision assumptions, loop composites define a holonomy action at the base fibre. If those assumptions fail, the text should say that it has a path-dependent intervention calculus, not a holonomy theory in the strict sense.
+Compatible wall frames versus physical resets
+
+This distinction deserves its own section and a diagnostic table. A compatible wall frame is a representational choice: it changes coordinates or local basis while preserving the underlying physical state and the relations between states. A physical reset is an intervention: it changes the state, admissible future transitions, memory, or observable quantities.
+Feature 	Compatible wall frame 	Physical reset
+Object changed 	Representation or local basis 	Physical or informational state
+Expected composition 	Usually invertible and compositional 	May be irreversible or many-to-one
+Observable effect 	None after correct conversion 	Can change subsequent outcomes
+Loop role 	May conjugate a holonomy description 	Can create a genuine loop defect
+Evidence required 	Frame compatibility conditions 	State-transition or intervention evidence
+
+The manuscript should prohibit phrases such as “the wall transports the state” when the wall merely changes the frame. Instead, say whether the wall induces a coordinate transformation, an admissible interface relation, or a physical operation. If a frame change is represented by G, a loop holonomy should transform by the appropriate base-frame conjugation rather than being treated as a new physical effect. A reset should not be absorbed into G merely because both are written as matrices.
+
+A practical line-level test is to ask: if the frame label is removed from the manuscript, does the predicted observable change? If not, the operation is likely representational. If yes, identify the physical state variable or intervention mechanism responsible for the change. This test also helps distinguish gauge-like compatibility from genuine dissipation, erasure, or memory loss.
+Viability bounds and quantifiers
+
+The K bounds must be split into separate theorems, not presented as one threshold with two interpretations. The manuscript should state the quantifiers in plain language before displaying any formula:
+
+    All-times result: K ≥ 13 is sufficient or necessary under the stated model for viability at every time in the specified interval.
+    Final-time result: K ≥ 5 is sufficient or necessary for viability only at the terminal time.
+
+The text must identify whether these are lower bounds, sharp thresholds, sufficient conditions, necessary conditions, or exact minima. It should specify the initial condition, horizon, intervention schedule, admissible controls, meaning of viability, and whether equality cases are included.
+
+A clean presentation would use two theorem boxes with separate proofs and a short comparison paragraph. The all-times result should explain why intermediate-time constraints require more capacity than terminal recovery. The final-time result should not be described as contradicting the all-times result: it is a different quantifier over time. In particular, “viable at t = T” does not imply “viable for every t in [0,T].”
+
+Add a timeline example in which K = 5 reaches an acceptable terminal state but violates a constraint at an intermediate time, and another in which K = 13 satisfies the stronger all-times requirement. If the numerical values depend on a particular construction, label them as model-specific rather than universal.
+Cross-domain comparisons
+
+Cross-domain material should be organized around mechanisms, not vocabulary. A comparison is justified only when the two domains share an explicit structural correspondence such as:
+
+    states correspond to states;
+    interventions correspond to typed transitions;
+    composition corresponds to sequential application;
+    frames correspond to local representations;
+    loop defects correspond to path inconsistency;
+    viability corresponds to preservation of a stated constraint.
+
+For each comparison, add a translation table with columns for the manuscript object, the analogue in the other domain, the preserved mathematical property, and the property that is not preserved. This prevents “curvature,” “holonomy,” “transport,” and “reset” from becoming metaphors with no testable content.
+
+The comparison should also identify the level of analogy: formal equivalence, implementation analogy, explanatory analogy, or heuristic metaphor. A relational-attention comparison can be useful because per-entity frames require a neighbour’s vector to be carried into the receiver’s frame before scoring or message passing.1 But a machine-learning architecture should not be said to possess geometric holonomy unless its operators satisfy the relevant typed composition and loop conditions. Reported performance comparisons, such as results on multi-hop relational tasks, should remain empirical claims tied to their benchmark and protocol rather than being used as proof of the geometric theory.2
+Presentation changes with high explanatory value
+
+Replace long motivational passages with a repeating local pattern: definition, smallest example, proposition, counterexample, interpretation. Put the first noncommuting intervention example before the first use of holonomy. Put the wall-frame/reset example before any claim that loop effects are physical. Put the K = 13 and K = 5 examples immediately after their respective theorem statements.
+
+Add a notation table in prose, a dependency diagram for definitions and propositions, and a claim ledger distinguishing theorem, lemma, conjecture, empirical result, design principle, and analogy. Each major claim should carry its assumptions locally rather than relying on a distant global paragraph.
+
+Use one canonical running example throughout the manuscript. Show the same example first as ordered relations, then as transport, then as a closed loop, then as a frame change or reset, and finally as a viability test. This will let readers see precisely which new assumption is introduced at each stage.
+
+Finally, use appendices for exhaustive derivations, edge cases, and implementation details, but keep the conceptual proof obligations in the main text. The revision should make it impossible for a reader to reach the word “holonomy” without already knowing what composes, what is reversible, what is merely a frame change, and which loop transformation is being claimed.
+
+The previous audit should be corrected in two respects. First, the citation “21” was unsupported: the supplied results contain no Search Result 21. That sentence should either be removed or replaced with a properly supported, manuscript-specific argument. Second, the manuscript should not imply that every cycle effect is automatically a geometric holonomy. The supplied research supports a stricter sequence: define covariant transports, establish their composition, and then analyze loop products up to gauge equivalence.
+
+A stronger line-level audit should test whether the manuscript has supplied the carrier of each intervention relation. Under independent local frames, endpoint vectors alone cannot determine a full-rank transport. The general covariant form is reported as T(X_i,X_j,e)=X_i C(Γ_i,Γ_j,e)X_jᵀ, with rank T bounded by the ranks and channel counts of the endpoint carriers.1 With one vector per endpoint, the resulting transport is at most rank one and therefore cannot be an orthogonal map in dimension d≥2.1 This gives a concrete editorial question for every claimed wall or intervention operator: is the relation supplied externally, or is it computed from endpoint data? If it is computed, does the manuscript provide enough channels, anchors, or cycle information to identify the claimed map?
+
+The revision should therefore add a “source of transport” audit column. For every operator, record whether it is supplied as relation data, inferred from endpoint channels, synthesized from graph holonomies, or imposed as a learned parameter. These cases are not interchangeable. The carrier result says that invariant endpoint information alone cannot produce a nonzero covariant transport when either endpoint has no vector channels, and that a full-rank or orthogonal transport requires full-rank channel carriers at both ends.1 This would make claims about compatible wall frames substantially more precise.
+
+The manuscript should also distinguish flatness from mere local compatibility. For an inverse-consistent graph transport, trivial transport around every cycle is equivalent to a pure-gauge form T_ij=F_iF_j⁻¹ and to the existence of a gauge in which all edge transports are the identity.1 That is the appropriate formal test for a globally compatible wall-frame system. A system can have locally well-defined frame changes while retaining nontrivial cycle holonomies; in that case it is not globally reducible to one shared frame. On a graph, a spanning-tree gauge removes the tree-edge transports, leaving the fundamental-cycle holonomies, defined up to simultaneous conjugation.1
+
+This gives a useful replacement for loose language about “frame consistency”: specify whether the manuscript means edgewise compatibility, inverse consistency, trivial fundamental-cycle holonomy, or pure-gauge reducibility. The distinction is not cosmetic. A standard transformer occupies the shared-frame or flat sector in this formalization, but that does not by itself prove that a transformer cannot compute relational composition by other mechanisms.1 The manuscript should avoid turning the geometric limitation of an explicitly transported mechanism into a universal claim about all transformer computations.
+
+The holonomy section should include the correct equivalence rule. If the base frame is changed by a gauge transformation, a loop product changes by conjugation at the base point; its individual matrix entries are therefore not gauge-invariant. The invariant object is the conjugacy class, or a separating collection of quantities such as traces of words in fundamental holonomies.1 This provides a concrete line-level test: whenever the manuscript interprets a matrix entry of a loop product physically, it must first establish that the entry is frame-fixed or observable. Otherwise the claim should be rewritten in terms of conjugacy-invariant data.
+
+The curvature discussion should likewise be divided into three levels: a discrete loop defect, a connection-level holonomy, and an infinitesimal curvature statement. Standard holonomy theory relates the Lie algebra of holonomy to curvature transported along horizontal paths, but that theorem belongs to a smooth connection with the required regularity assumptions.3 For a finite intervention graph, the manuscript should call a nonidentity cycle product a discrete holonomy or loop defect unless it constructs a continuum limit. The supplied manuscript framework itself emphasizes that graph holonomies are products around cycles and that traces of words separate connection orbits only after the transport and gauge structure has been specified.1
+
+The reversible-transport subsection should add a sharper warning about resets. A non-invertible intervention cannot be treated as an element of an orthogonal transport group merely because it is represented by a matrix. The supplied framework explicitly distinguishes isometric transports from non-invertible “resets,” and notes that tasks involving idempotent rules require non-invertible operators: a nonidentity idempotent cannot have a faithful invertible representation.1 The manuscript should use this as a diagnostic example. If an intervention satisfies R²=R and R≠I, it is a reset-like operation, not a reversible wall-frame change. Forcing it into an isometry-only formalism changes the task rather than merely changing coordinates.
+
+A useful replacement table would therefore contain three, not two, categories: compatible frame changes, reversible physical transports, and irreversible resets. The first acts by re-description, the second carries information invertibly between fibres, and the third changes the reachable-state structure. The third category may require a semigroup or monoid treatment rather than a group or connection treatment. The reported CLUTRR comparison illustrates why this distinction matters: unconstrained matrix transports substantially outperformed an orthogonal control, whereas rotations helped on the commutative StepGame setting.1 Those results should be presented as task-dependent empirical evidence, not as proof that non-isometric operators are universally superior.
+
+The viability section needs an additional quantifier audit beyond separating K≥13 from K≥5. Each bound should specify whether K is a dimension, number of channels, intervention budget, or another capacity parameter; whether the claim is existential or universal; and whether it concerns exact viability, approximate viability, or probability-one viability. The manuscript should place the two results in a quantifier table:
+Result 	Time quantifier 	Required assumptions 	Status to state explicitly
+K≥13 	Every admissible time in the horizon 	Initial state, intervention schedule, intermediate constraints 	Necessary, sufficient, or sharp threshold—whichever is proved
+K≥5 	Terminal time only 	Same or weaker endpoint assumptions 	Terminal feasibility, not pathwise feasibility
+
+The manuscript should not infer a general capacity law from these two numbers alone. If the thresholds arise from a particular intervention family, geometry, or constraint set, say so in the theorem statement. The counterexample with K=5 should be formalized as a trajectory that reaches the terminal viable set while leaving the viable set at an intermediate time; otherwise readers may interpret the numerical gap as unexplained or contradictory.
+
+For cross-domain comparisons, the new material supports a more disciplined comparison with relational attention. In a per-entity-frame model, scores depend on transported inner products such as ⟨x_i,T_ijx_j⟩, and equivariant messages lie in the span of x_i and T_ijx_j when the transport is orthogonal.1 Thus, if the manuscript compares its interventions with attention, it should identify the analogue of the transport operator, the frame transformation law, and the invariant score. It should not compare only the visual fact that both systems use matrices.
+
+The carrier result also gives a direct test for whether a proposed attention analogue is genuinely relational: if the operator is claimed to be generated from endpoint vectors alone, its rank and covariance constraints must be checked. If the relation operator is supplied as an edge label or graph transport, the model has access to information not contained in the endpoint states. That distinction should be stated whenever the manuscript claims that a mechanism “discovers” or “constructs” a frame.
+
+Finally, the experimental-comparison section should separate expressivity from optimization and from finite-horizon reliability. The supplied work reports that convex readouts require a faithful representation at the relevant minimal width, while richer quadratic or arbitrary readouts can decode a finite cover at smaller width.1 It also stresses that finite evaluation does not establish all-word exactness and that learned matrices require a separate residual-and-margin certificate.1 The manuscript should adopt the same discipline for its own K thresholds and cross-domain claims: state the exact construction, the learned or empirical result, the finite test horizon, and the certificate—if any—as four different evidence levels.
+
+These additions would make the proposed structure more than a general editorial recommendation. They would give the author concrete proof obligations: identify the transport carrier, establish ordered composition, test inverse and subdivision laws, quotient loop products by gauge conjugacy, classify resets outside the reversible group, and report viability and cross-domain results with their exact quantifiers and evidence status.
+
+sol:
+Scope and central revision principle
+
+The supplied material does not include companion_categorical_v51.txt, its repository location, or a previous manuscript assessment. A genuine line-level reading—and claims about particular passages, proofs, or omissions—therefore cannot be reported. The recommendations below are a substantive audit framework for the specified claims, not a substitute for inspecting the manuscript. The two numerical bounds are treated as results identified in your question, not independently verified theorems.
+
+The organizing principle should be:
+
+    Compose intervention relations first; establish transport second; claim holonomy only after the relevant reversibility, identification, and loop structure have been justified.
+
+This changes the manuscript’s explanatory order. Readers should encounter the operational experiment and its mathematical composition before categorical or geometric terminology. Each subsequent abstraction should answer a question that the preceding construction makes unavoidable.
+Start with intervention order, not geometric vocabulary
+
+Introduce a minimal experiment with two interventions, A and B, an initial state, an observable, and explicit admissibility conditions. State whether the comparison concerns individual outcomes, reachable sets, probability distributions, or observations after coarse-graining. These are different claims.
+
+For set-valued interventions, let R_A ⊆ X₀ × X₁ and R_B ⊆ X₁ × X₂. Then define composition explicitly:
+
+R_B ∘ R_A = {(x,z) : there exists y with x R_A y and y R_B z}.
+
+Explain in words that the rightmost intervention happens first. For state-dependent interventions, also specify where each ordering is admissible. An apparent order effect can otherwise arise because one ordering is undefined rather than because two valid procedures produce different outcomes.
+
+The manuscript should distinguish:
+
+    Relational order dependence: the two composite relations differ.
+    State-specific order dependence: their reachable outcomes differ for a specified initial state.
+    Observable order dependence: the difference survives the stated measurement or observation map.
+    Distributional order dependence: the resulting probability laws differ, requiring a probabilistic model beyond bare relations.
+
+Add one worked example and one counterexample. A simple counterexample to “order dependence implies holonomy” uses A(x)=0 and B(x)=x+1. Then B∘A produces 1, while A∘B produces 0. The interventions are order-sensitive, but A destroys information and has no inverse. This establishes order dependence, not an invertible holonomy operator.
+
+At line level, replace any transition of the form “the interventions do not commute, hence there is curvature” with an explicit list of the additional constructions and hypotheses needed. That is a scientific correction, not a stylistic adjustment.
+Separate relations, reversible transport, holonomy, and curvature
+
+The mathematical development should proceed through distinct levels rather than introduce these concepts as interchangeable descriptions.
+
+1. Composable intervention relations. Specify state spaces, domains, intermediate-state compatibility, and what information the relation retains. A relation records possible input–output pairs; it does not automatically encode probabilities, timing, costs, or mechanisms.
+
+2. Reversible transport. If transport along a path γ is written T_γ, identify its source and target fibers and establish when it is an isomorphism. The converse of a relation is not automatically an inverse under composition. In the ordinary category of sets and relations, invertible relations are precisely graphs of bijections. If the manuscript uses another category, its notion of reversibility needs a separate definition.
+
+3. Subdivision consistency. State the composition law with a fixed path-order convention:
+
+T_(γ₂⋆γ₁) = T_γ₂ ∘ T_γ₁.
+
+Explain that subdividing the same physical path is different from replacing it with another path having the same endpoints. Subdivision consistency does not imply endpoint-only dependence or flatness. Also distinguish exact consistency from convergence under refinement: a numerical approximation can satisfy the latter without satisfying the former.
+
+4. Holonomy. For a closed path γ based at x, reversible transport gives an automorphism H_γ of the fiber at x. Standard geometric holonomy is constructed from transport around closed loops at a basepoint.9 For two paths p and q with common endpoints, an associated relative loop operator is T_q⁻¹ ∘ T_p, provided the maps are invertible and the concatenation and reversal are admissible.
+
+This is the point at which the exposition should explain what closes the loop. Matching intervention labels or displayed endpoint measurements does not establish equality of the relevant underlying endpoint states.
+
+5. Curvature. Separate finite-loop holonomy from a local curvature claim. In smooth connection geometry, local curvature is detected through infinitesimal loop transport; nontrivial holonomy can also reflect global topology, so an arbitrary nonidentity loop operator is not by itself proof of nonzero local curvature.3 A finite intervention graph can support cycle operators without automatically supplying a smooth curvature tensor.
+
+The manuscript should identify whether its “curvature” is a smooth curvature, a defined discrete quantity, or an analogy. If discrete, specify the loops, orientation conventions, normalization, and invariance properties. If a continuum limit is claimed, state and justify the limiting assumptions.
+Make compatible frames and physical resets operationally different
+
+This distinction needs a dedicated section before any application relies on it.
+
+A frame change redescribes the same state. A physical reset acts on the system and may erase information, consume resources, alter hidden variables, or change future admissibility. A device that physically reorients a system is an intervention even if its mathematical action resembles a coordinate transformation.
+
+For linear fiber coordinates transformed by x′_u = g_u x_u, an edge transport transforms as
+
+T′(v←u) = g_v T(v←u) g_u⁻¹.
+
+When these frame choices are compatible at shared intermediate vertices, the intermediate transformations cancel in a composite. A loop operator therefore changes by conjugation at its basepoint. This gives an explicit test: the identity or nonidentity of the loop operator is unchanged by a compatible frame change, although its matrix entries need not be.
+
+The manuscript should define “compatible wall frames” operationally: what the walls represent, what is shared between neighboring descriptions, and whether the same frame identification is reused across all comparisons. If that phrase means something different, its compatibility equation should replace the generic one above.
+
+A reset, by contrast, appears as an additional map or relation in the composite. Inserting resets changes the protocol; it is not merely a new description of the old protocol. If a reset is noninvertible, the enlarged protocol cannot simply be treated as a loop of reversible transports on the original state space.
+
+A useful worked example would show three calculations side by side:
+
+    One physical protocol expressed in two compatible frame systems.
+    The same protocol with an actual reset inserted.
+    An apparent discrepancy caused by inconsistent endpoint identifications.
+
+These teach the reader to distinguish geometric effects, intervention effects, and bookkeeping errors. If reversibility is recovered by adding an environment or memory register, state that the reversible claim concerns the enlarged system—not automatically its reduced description.
+Present the viability bounds as separately quantified results
+
+The K≥13 all-times result and K≥5 final-time result should appear together, but as distinct propositions with explicit hypotheses. The supplied information does not establish what K counts, whether the inequalities express necessity or sufficiency, or whether either bound is sharp. Those details cannot be reconstructed from the thresholds alone.
+
+Introduce a shared setup: horizon T, admissible interventions, initial-condition class, constraint sets V_t, and the meaning of K. Then distinguish the predicates:
+
+    All-times viability: x(t) ∈ V_t for every t ∈ [0,T].
+    Final-time feasibility: x(T) ∈ V_T, without imposing intermediate membership unless separately stated.
+
+Next display each theorem with its complete quantifier order. For example, “for every initial condition there exists a policy” differs from “there exists one policy for every initial condition.” An adaptive policy that responds to disturbances differs from a fixed open-loop schedule. Such distinctions can change the bound.
+
+For each threshold, include a compact statement of:
+
+    Whether the result is necessary, sufficient, or both.
+    Whether it is exact, asymptotic, or conditional on auxiliary assumptions.
+    Whether it permits boundary contact and instantaneous constraint violations.
+    Whether it concerns continuous time or discrete observation times.
+    Which construction, obstruction, or certificate establishes it.
+
+Under identical background assumptions, all-times viability implies final-time feasibility. Thus the different thresholds are not inherently contradictory: the intermediate-time restriction can require additional resources. But that logical implication is not a proof of either numerical threshold.
+
+Explain where the additional restriction enters the proof. If the K≥5 construction leaves the viable region and returns, show the excursion. If the all-times argument excludes such excursions through a particular obstruction, isolate it as a lemma. If the bounds are sharp, include the lower-bound argument as well as the construction; if not, say so directly.
+
+Finally, do not use sampled trajectories as a continuous-time certificate without an inter-sample argument. A verified reachability enclosure is one possible route; automated reachability verification is an established approach for linear time-invariant systems, though that does not validate these particular bounds.42
+Replace thematic cross-domain comparisons with explicit mappings
+
+Cross-domain sections should follow the proved mathematical core. Each comparison should identify:
+
+    The states and interventions in the target domain.
+    Their composition law and admissibility conditions.
+    Whether transport is invertible, stochastic, dissipative, or set-valued.
+    What constitutes a physically executable loop.
+    Which observation detects the proposed effect.
+    Which assumptions and conclusions transfer, and which do not.
+
+Classify each comparison as an exact instance, a mathematically defined extension, or a heuristic analogy. Shared language—“memory,” “transport,” “cycle,” or “curvature”—does not establish shared structure.
+
+For example, a dissipative biochemical cycle does not become reversible geometric holonomy merely because a measured variable returns to its starting value. Conversely, a genuinely reversible frame-transport construction may support a precise geometric comparison. The manuscript should expose that difference rather than conceal it under a broad unifying vocabulary.
+
+Any claimed transfer of the viability bounds requires a mapping that preserves the meaning of K, the admissible policies, the relevant constraints, and their time quantifiers. Otherwise, the comparison can motivate a new problem but cannot inherit the thresholds.
+Reorganize the manuscript around its dependency structure
+
+A stronger reading order would be:
+
+    Operational question and minimal examples: what changes when intervention order changes?
+    Intervention relations: definitions, composition, admissibility, and observation.
+    Additional transport assumptions: reversibility, path reversal, and subdivision consistency.
+    Loops and geometry: holonomy, frame covariance, and the precise status of curvature.
+    Walls and resets: coordinate identifications versus physical operations.
+    Viability theorems: common setup, separate all-times and final-time statements, proofs, and certificates.
+    Cross-domain comparisons: explicit mappings and limits of transfer.
+
+This ordering prevents later geometric language from silently supplying assumptions that the operational model never established.
+
+For the eventual line-level audit, label each substantive sentence as a definition, assumption, derived claim, empirical claim, interpretation, or analogy. Then examine every “therefore,” “equivalently,” “invariant,” “reversible,” “always,” and “curvature” for its exact warrant. Require every equation to have declared domains and an explanation of what it lets the reader infer.
+
+The largest explanatory gains will come from inserting missing intermediate arguments, separating inequivalent claims, moving assumptions before their first use, and adding counterexamples at the points where readers are most likely to overgeneralize. Those changes improve the manuscript’s scientific content independently of its LaTeX formatting.
+
+Two citation corrections are needed: the earlier “9” should be replaced by “3” for the definition of geometric holonomy. The “42” reference supporting reachability verification is absent from the supplied results and should be withdrawn. None of the additional results verifies this manuscript or its K≥13 and K≥5 bounds.
+Add a decisive distinction between noncommutativity and holonomy
+
+The audit should explicitly test both directions of the purported connection:
+
+    Noncommutative structure does not establish nontrivial holonomy. On a graph, transports of the form T_(v←u)=F_v F_u⁻¹ telescope to the identity around every loop, irrespective of the noncommutativity of the ambient matrix group.1
+    Nontrivial holonomy does not require noncommutativity. A flat connection can have nontrivial global holonomy arising from topology; local curvature vanishes while transport around a noncontractible loop remains nonidentity.3
+
+Consequently, a worked commutator calculation needs more than invertible A and B. The text must explain why A⁻¹B⁻¹AB represents an admissible closed intervention path, rather than merely an algebraic expression. For transports between different fibers, returning edges must also be correctly typed; they cannot silently be identified with matrices acting elsewhere.
+
+A particularly effective pedagogical insertion would be a paired example: a pure-gauge connection with trivial loop products, followed by a flat connection with nontrivial global monodromy. Together they prevent readers from equating “noncommutative,” “path-dependent,” and “curved.”13
+Declare the convention for “flat” before using it
+
+There is a terminology trap beyond the previous distinction. One supplied treatment calls a graph connection “flat” only when every cycle product is identity, equivalently when it is pure gauge. It explicitly distinguishes this from the local-system convention: a graph has no two-cells imposing curvature relations, yet its connection can retain nontrivial loop holonomy.1
+
+The manuscript should therefore reserve separate expressions for:
+
+    Vanishing local curvature.
+    Trivial holonomy on contractible loops.
+    Trivial holonomy on every loop.
+    Path independence between endpoints.
+
+State the setting and hypotheses under which any of these become equivalent. Otherwise, an apparently harmless use of “flat” can change the strength of a theorem. In smooth connection geometry, vanishing curvature implies trivial restricted holonomy, not necessarily trivial full holonomy.3
+Strengthen the reset discussion with an algebraic obstruction
+
+If a reset E is claimed to satisfy E²=E, show immediately that invertibility would force E=I. Thus a nonidentity idempotent reset cannot be represented faithfully by invertible operators. This explains exactly why adding resets can move the model beyond a groupoid of reversible transports.1
+
+But establish idempotence from the intervention semantics first. The supplied treatment itself distinguishes this algebraic fact from the unproved assertion that a particular application’s relation rules satisfy an unconditional idempotence law.1 That distinction is directly useful for the line-level audit: replace intuitive labels such as “reset-like” with an equation, a domain, and a demonstration—or retain them only as interpretations.
+Make the evidence status visible beside each principal claim
+
+Add an evidence-status column to the theorem and results summary: exact construction; proved obstruction; verified finite certificate; numerical diagnostic; sampled evaluation. A useful precedent separates exact proposed dynamics, guarantees for the original approximate dynamics, and long finite tests rather than treating them as interchangeable.1
+
+For the two viability thresholds, this means separately recording which evidence establishes each bound and whether sharpness has been proved. Neither successful sampled trajectories nor a nearby idealized construction establishes the full quantified claim. This addition would clarify the manuscript’s evidential structure without pretending that the new references establish either numerical threshold.
+
+
+gemini:
+
+The audit principle stated as a proof obligation, not a slogan
+
+"Compose intervention relations before claiming holonomy" is only useful if it is turned into a checklist with named obligations. Holonomy is not a property of a graph or a relation; it is a property of a connection — a rule assigning a transport to each path — evaluated on closed paths, and it is only definable once the composite of two composable transports is itself a transport in the same class369. So every occurrence of "holonomy" in the manuscript should be read against three prior obligations: (i) a carrier and fiber are declared, so that "the same object before and after a loop" has a meaning; (ii) an edge transport is given with explicit domain and codomain; (iii) the composite of composable transports is defined and shown to land in the same class. Where any of the three is missing, the correct repair is to demote the word — to "order-dependent product", "path-dependence", or "non-commutativity" — and reserve "holonomy" for the cases where closure holds. A concordance pass that lists every sentence containing "holonomy", "curvature", "reversible", "consistent", "for all", and "eventually", and checks each against its formal definition, is the cheapest high-yield structural edit available.
+Reorder the exposition along the dependency chain, not along the narrative
+
+The current ordering risks asserting loop defects before the composition law that makes loops meaningful. The defensible sequence is: carriers and fibers; edge transports with invertibility status; the composition law plus its coherence properties (totality on composable pairs, associativity up to a stated coherence, identity, subdivision consistency); loops and the generated holonomy structure at a basepoint; curvature only as the local or infinitesimal limit of loop defects under a declared refinement family. Curvature in particular needs a stated convergence mode, because the discrete-to-continuous passage from loop holonomy to a curvature notion is a limit statement, not an identity5. Each section should open with one sentence naming what the reader must accept to proceed, and a dependency graph of sections belongs near the front matter.
+Reversible and subdivision-consistent transport are two independent axes
+
+These two properties are repeatedly treated as a single virtue; they are orthogonal, and the manuscript gains clarity by occupying a named cell of a 2×2. A transport can be invertible yet refinement-inconsistent if the map depends on step size or path length; it can be non-invertible yet subdivision-consistent if it is a dissipative semigroup with an exact refinement law. Subdivision consistency is a refinement-invariance claim and must be stated as such — splitting an edge into two must yield the same composite as the unsplit edge, for every admissible split. Reversibility is a much stronger, empirical-looking claim: the finding that forcing isometries in a transport-based relational model costs 65 points on long-hop relational reasoning is direct evidence that norm-preserving rigidity is a substantive hypothesis with measurable cost, not a free modeling axiom12. The manuscript should therefore present reversibility as a tested property with a stated diagnostic, and report what breaks when it is imposed.
+Separate compatible wall frames from physical resets at the level of invertibility
+
+The wall-versus-reset distinction is doing real mathematical work and should be defined by the property that matters, namely whether the operation can be undone inside the loop. A wall frame is a representational change — a change of basis or gauge — that leaves the physical state inert; a reset is a map on states, and if it is non-invertible, then any loop containing it cannot be closed by inversion, so the holonomy group must be replaced by a holonomy groupoid or monoid. Stating this explicitly converts a terminology problem into a theorem-scope problem: which results survive in the monoid setting, and which silently assumed a group? The same discipline distinguishes "invertible up to gauge" from "invertible simpliciter", a conflation that is easy to make when frames differ from point to point1.
+The two viability bounds have different quantifier structure and must not be presented as one number
+
+K≥13 for all times and K≥5 for final time are not two estimates of a single threshold; they answer different questions. An all-times bound is a uniform-in-time invariant that must hold under every admissible prefix of every admissible sequence, so it is an intersection over prefixes and is monotone-decreasing in the length of the prefix set. A final-time bound constrains only the endpoint and may exploit cancellation along the way. The gap is therefore expected and should be explained rather than smoothed over. Both statements should carry their quantifier in the theorem headline, name the admissible class of intervention sequences, and state the nesting relation between the two feasible sets. A table with columns for quantifier, K, sequence class, proof technique, and monotonicity status would remove most of the ambiguity in a single edit.
+Justify cross-domain comparisons with a translation table and a falsifiable divergence
+
+A cross-domain analogy earns its place only if three things are supplied: a dictionary mapping objects in one domain to objects in the other, an invariant that the mapping preserves, and a prediction on which the two domains disagree. The transport-as-attention work is a good template because it reports a matched baseline and a quantified gap — 41 points at 4–10 hops on parsed CLUTRR — rather than an impressionistic parallel2. A second precedent, cycle holonomy capturing higher-order compatibility constraints invisible to pairwise edges in remote synchronization, supports the structural motivation for looking at loop products, but its domain is synchronization, so it functions as an analogy about where loop information lives, not as evidence for the manuscript's own claims21. Comparisons that cannot produce a divergent prediction should be moved to a clearly labelled discussion section.
+Fix the pedagogy with one worked micro-example and a claims ledger
+
+A three-node worked example — compute the transport along each edge, compose along a loop, show the defect, then show what subdivision does to it — would carry more explanatory weight than several pages of prose, because every subsequent abstraction can point back to it. Alongside it, a claims ledger with columns for claim, objects quantified over, assumptions, status (proved, empirical, conjectural), and known failure mode would let a reader see at a glance which statements depend on reversibility, which on closure, and which on the refinement limit. Typographically separating analytic results from empirical ones, and reserving "curvature" for the local obstruction rather than reusing it for the global one, would remove the most common source of misreading. None of this is decorative: each item changes what a reader is entitled to infer from a sentence.
+Failure modes worth actively hunting during the line-level pass
+
+The recurring hazards in manuscripts of this shape are specific and findable. Look for hidden commutativity where two interventions are silently reordered; for illicit interchange of the refinement limit and the time limit; for group language applied where only a monoid exists after resets are admitted; for isometry conflated with invertibility; and for "consistency" used unqualified where three different consistencies (subdivision, compositional, observational) are in play. Because the audit ignores LaTeX, the prose is the primary evidence: a sentence that reads smoothly while its symbols do not compose is exactly the defect this reading strategy is designed to surface, and each such sentence is a candidate for a structural fix rather than a rewording.
+
+One correction is owed before anything else. The remote-synchronization precedent invoked previously is not present in the retrieved sources, so it should be dropped rather than retained as support. The usable version of that point is narrower and comes from invariant theory: gauge-invariant functions of a connection are functions of the conjugacy class of the tuple of fundamental holonomies, and that class is separated by traces of words in the holonomies and their transposes — traces of powers of single holonomies do not suffice1. That is a testable diagnostic obligation for the manuscript: any claim that a loop diagnostic "sees" the holonomy must specify a separating family of word-traces, not a per-loop trace, since any assertion of equality across basepoints is only well defined up to conjugation3.
+"Compatible wall frames" already has an exact name: the flat sector
+
+Rather than coining terminology, the manuscript can adopt a characterization it can cite and check. For a connected graph with orthogonal, inverse-consistent transports, three conditions are equivalent: every cycle product is the identity; the transports factor as T_ij = F_i F_j^{-1} for per-entity frames; and a gauge exists in which every transport is the identity1. That equivalence is the precise sense in which a wall frame is compatible — it is compatible exactly when it is pure gauge. It also supplies the concrete proof technique the pedagogy section wants: fix a spanning tree, set its transports to identity, and the residual data sit on the co-tree edges, one per fundamental cycle, so the count of independent loop defects is the first Betti number and every invariant must be conjugation-invariant under the one residual global rotation1. A worked example should therefore be a cycle with a single co-tree edge, not a triangle with unspecified edge maps.
+
+A second clarification follows from the smooth theory and must be handled explicitly in the discrete setting: there, holonomy splits into a full and a restricted group, the restricted one being generated by contractible loops, with a surjection from the fundamental group onto the quotient Hol/Hol⁰3. A graph has no two-cells, so every loop is trivially contractible and the two coincide — which means the manuscript cannot import the restricted/full distinction, and must say so rather than leave the reader to assume it transfers. The same source warns that the local holonomy group can have non-constant dimension, a defect with no discrete analogue and therefore no place in a discrete discussion of curvature.
+Resets are already a formal construct, and the strongest evidence about reversibility is quantitative
+
+The non-invertible case does not need inventing either. A transport may be an isometry or a non-invertible map, and the latter is called a reset; the algebraic reason resets matter is that a non-identity idempotent has no invertible representation, since ρ(e)² = ρ(e) would force ρ(e) = I in any faithful unital representation1. This is the Krohn–Rhodes distinction between groups and monoids with resets, and it converts "wall versus reset" from a metaphor into a representation-theoretic constraint.
+
+The empirical magnitudes are the part worth quoting directly. On parsed CLUTRR, unconstrained matrix scans reach 0.848 out-of-distribution against a matched transformer's 0.436, while constraining the same family to be orthogonal collapses the mean to 0.202 — a 64.6-point swing — even though the orthogonal variant still fits its training data at about 0.9812. Conversely, on StepGame's commutative displacement algebra, replacing general linear maps by rotations raises the probe mean from 0.73 to 0.82, and the additive composer beats the transformer 0.753 to 0.4811. So the manuscript's reversibility hypothesis has a two-sided empirical signature: imposing isometries helps one algebra and harms another. The correct framing is therefore not "reversibility is an assumption" but "reversibility is a hypothesis whose cost is task-dependent and measurable", with the accompanying caveat that this does not identify CLUTRR's relation monoid and does not establish idempotence as the sole cause1. Any sentence in the manuscript that treats reversibility as free is contradicted by these numbers.
+A rank ceiling governs whether a wall frame can be computed at all
+
+The most underused result for the manuscript's structure is the endpoint-carrier theorem: any continuous covariant transport computed only from endpoint channel matrices and invariant data has the form T = X_i C(Γ_i, Γ_j, e) X_jᵀ, hence rank at most min(rank X_i, rank X_j, d); with one vector per endpoint the transport has rank at most one and is never orthogonal for d ≥ 2; and invariant data alone yields the zero map1. Two consequences for exposition. First, the manuscript must declare, for every frame it discusses, whether that frame is supplied or computed from endpoint data — if the latter, it is rank-capped and cannot be an orthogonal wall frame at all without richer channels. Second, frame synthesis is available from a different source: a single anchor channel plus the based holonomy at that vertex generates a full frame when the holonomy has simple spectrum and the anchor has nonzero projection on every primary component1. That is the honest mechanism by which a loop defect can be converted into a frame, and it belongs in the structural argument rather than in a footnote.
+Use the certificate formalism to make the two viability bounds comparable
+
+The all-times versus final-time split has a ready-made template in the horizon results, and adopting it would resolve the quantifier confusion structurally rather than rhetorically. A prototype certificate with transition residual ε and readout radius η guarantees correctness for every word of length L whenever Lε < η, and guarantees correctness unboundedly when ε = 0 < η1. That is exactly the formal distinction between the K ≥ 13 all-times statement and the K ≥ 5 final-time statement: the former should be presented as the zero-residual, structure-verified case, the latter as a finite-horizon transfer. Three further items from the same source belong in that discussion. Non-orthogonal transitions with ‖R_a‖ ≤ 1+κ replace Lε by ε∑(1+κ)^k, so the all-times claim is genuinely sensitive to the reversibility hypothesis, tying it to the previous section. The certificate charges the largest residual at every step, so worst-case horizons sit far below observed first-error lengths — recorded horizons of 71–276 letters against first observed errors between 7,253 and 73,076 — and that gap is expected rather than an anomaly1. And a run that passed a length-1,000 test failed at 2,000, which is the cleanest available statement that long finite success establishes no exact representation1. The manuscript's empirical K values should be labelled accordingly: observed thresholds are not certified thresholds.
+
+A parallel lesson comes from finite periodic encodings, where a period-3 lattice gives about 0.457 against 0.84 for period 12 because of collisions modulo the period1. Any viability bound that arises from folding, periodic omission, or a finite horizon inherits an aliasing ceiling, and the manuscript should state which of its bounds are of this type.
+A readout-graded width result sharpens what a threshold can mean
+
+Because the manuscript is concerned with thresholds, it should absorb the readout-dependence result, which shows thresholds are not intrinsic to a task's algebra but to the pair (width, readout): for convex-cell readouts the exact width equals the smallest faithful real representation dimension, while a quadratic readout can decode a double cover at strictly smaller width — 4 < 5 for a 36-element group and 4 < 6 for A₄×A₄, with an unbounded additive gap on products of A₅1. The mechanism is that exactness under convex cells forces a faithful representation at minimal width, whereas a squared-prototype head is blind to x ↦ −x and so decodes the cover1. The manuscript's own thresholds should therefore be indexed by the readout class, and any statement of the form "K is necessary" should be restated as "necessary for this readout class". A frozen-state intervention makes the point sharply: on identical 72 states, the cross-entropy-optimal affine head is provably uniform at log 36 ≈ 3.5835 while quadratic and squared-prototype heads reach accuracy 1.000, so the decoder, not the dynamics, determines what is recoverable1.
+Two smaller edits with disproportionate payoff
+
+The paper being leaned on labels its own boundary explicitly: its experiments use supplied relation operators and do not evaluate inference of transports from incomplete relational evidence1. The manuscript should copy that discipline verbatim, tagging each claim as assuming supplied transports, computed transports, or synthesized frames. Finally, a terminological warning that costs one sentence: "relational" in programming-languages semantics denotes logical relations used to prove effect-based compiler optimizations4 — an entirely different object from a relational transport — so the front matter should fix its own usage and keep a short glossary distinguishing transport, connection, gauge, holonomy, monodromy, and curvature, since most misreadings in this area begin with one of those six words doing two jobs.
+
+Reflection on the previous answers
+
+All three answers converge on the central editorial principle: define the intervention relations and their composition before treating loop effects as holonomy. They also agree that reversibility, subdivision consistency, curvature, and physical resets are distinct claims, and that the two K bounds require separate quantifiers. The best synthesis preserves that shared structure while distinguishing general editorial advice from facts that would require inspecting the manuscript.
+
+    Gemini 3.7 Flash — strengths: Offers a detailed proof-obligation approach, a useful distinction between invertibility and subdivision consistency, and concrete recommendations for a claims ledger, worked example, and terminology audit. It adds potentially relevant mathematical checks about transport carriers, gauge equivalence, and the difference between reversible transports and resets. Weaknesses: It sometimes treats the cited relational-attention paper as direct evidence about the unseen manuscript. Its proposed identification of the K bounds with residual certificates is unsupported: those are different kinds of results unless the manuscript establishes a specific connection. It also includes several references and claims not present in the supplied search results, including a remote-synchronization precedent.
+
+    GPT-5.6 Luna — strengths: Gives the clearest operational account of ordered composition, admissibility, state spaces, and the difference between order dependence, path dependence, and holonomy. Its proposed structure and sentence-level audit are practical, and it properly separates exact constructions, learned behavior, finite evaluation, and certificates. Weaknesses: It is very long and occasionally imports application-specific terminology or experimental details that may not belong in the target manuscript. It also makes some broad geometric claims that need their hypotheses stated locally, rather than being treated as universal rules.
+
+    GPT-6.1 Sol — strengths: Correctly flags the key limitation: the manuscript file itself was not supplied, so this can be an audit framework, not a genuine line-by-line review or independent verification of the K thresholds. It is especially strong on the distinction between relations, maps, observations, and probability distributions, and on spelling out quantifier order for viability. Weaknesses: It sometimes goes beyond the available evidence, for example by offering a specific reachability reference absent from the supplied results. Its advice on relation inverses and physical examples should be presented as conditional on the manuscript’s chosen mathematical setting.
+
+Cross-check and majority synthesis: The shared conclusion across the three models is to reorganize around dependencies: specify typed interventions, define ordered composition, establish transport properties, then define loops and holonomy. The models differ in how much additional mathematics and application detail they propose; the synthesis keeps the broadly applicable audit steps and marks domain-specific claims as conditional. The strongest correction supplied by GPT-6.1 is retained: without companion_categorical_v51.txt, no answer can honestly identify particular defective lines, verify proofs, or establish whether K≥13 and K≥5 are correct. Those values must be treated as claims reported in the user’s prompt until the manuscript and its assumptions are available.
+
+The supplied references support general explanations of holonomy, curvature, graph transports, and relational-attention examples, but they do not validate the target manuscript or its viability theorems. The attention paper is a preprint-style technical source, the ResearchGate result is a short secondary summary, and the holonomy overview is general reference material. Accordingly, the final answer uses them only for the specific background points they support, not as evidence that the manuscript’s own claims are true.
+
+A substantive audit, not a formatting pass:
+The manuscript itself was not included in the prompt, so a true line-by-line assessment of companion_categorical_v51.txt is not possible here. The recommendations below are a rigorous audit plan for the claims described in the question; they do not certify the manuscript’s proofs or establish that either viability threshold is correct.
+Use the principle “compose intervention relations before claiming holonomy” as an organizing rule. It is not just a slogan: each use of “transport,” “loop,” “holonomy,” “curvature,” or “reset” should be traceable to definitions and assumptions already established in the text.
+Reorder the argument around its mathematical dependencies
+A more intelligible order is:
+
+State the operational question and give a minimal example of two interventions.
+Define state spaces, interventions, admissibility, and ordered composition.
+Establish when the resulting operations are maps or transports, and whether they are reversible.
+Define path transport and subdivision consistency.
+Define closed loops, holonomy, and the relevant frame equivalence.
+Separate local curvature claims from finite loop effects.
+Present the viability results with their distinct quantifiers.
+Introduce cross-domain comparisons only after specifying what structure is preserved.
+
+This order prevents geometric language from supplying assumptions that the operational model has not earned. It also makes the exposition easier to teach: readers see the concrete operation first, then the additional structure that permits the geometric interpretation.
+Audit intervention order and composition explicitly
+For every intervention, declare its source and target state spaces, domain of admissibility, and what it returns: a single state, a set of possible states, or a probability distribution. If interventions are set-valued, define composition. For example, if R_A ⊆ X₀ × X₁ and R_B ⊆ X₁ × X₂, then R_B ∘ R_A relates x to z exactly when some intermediate y satisfies x R_A y and y R_B z. State the convention plainly: the rightmost operation acts first.
+Then distinguish claims that are often collapsed into “order dependence”:
+
+Two composites differ as relations.
+They produce different reachable outcomes from a specified initial state.
+The difference survives a specified observation map.
+They induce different probability distributions, which requires a probabilistic model.
+
+An order effect is not yet path dependence, and path dependence is not yet holonomy. A loop requires comparable paths with matching endpoints and a well-defined composite around the closed route. If a path is not admissible in one ordering, say so; that is different from two admissible operations producing different results.
+For the line-level pass, inspect each “therefore,” “equivalently,” and “invariant.” Ask what is composed, in what order, on which space, under what quantifier, and whether the claimed conclusion follows from a preceding definition or proposition. Replace unsupported transitions such as “the interventions do not commute, hence there is curvature” with the missing argument or a more limited description, such as “the two composites differ.”
+Separate reversibility from subdivision consistency
+These are independent properties and should have independent definitions, tests, and counterexamples.
+
+Reversibility asks whether a transport can be undone on its stated domain, and whether the reverse path corresponds to the inverse operation. If the manuscript works with relations rather than functions, it must specify what “inverse” means in that setting.
+Subdivision consistency asks whether transporting along a path is unchanged when that path is split into consecutive pieces and the corresponding transports are composed. State the order convention and whether the equality is exact or only approximate under refinement.
+
+Do not infer one property from the other. An operation might be invertible but depend on how many discrete steps were used; another might compose consistently while discarding information and therefore having no inverse. Put these distinctions next to the first use of “transport,” rather than burying them in later qualifications.
+The source material on relational composition provides a useful adjacent example, not a theorem about this manuscript: it distinguishes isometric transports from non-invertible resets and reports different outcomes when orthogonality is imposed on different parsed reasoning tasks.1 The editorial lesson is to present invertibility as a substantive modeling choice and report its consequences, not as a neutral default.
+Define holonomy before using it, and keep curvature separate
+Once path transport is established, fix a base state or point and define the composite around an admissible closed path. Explain how results are compared under a change of frame: literal matrix equality, equality up to conjugation, equality of an observable, or an approximation are different claims. In standard connection geometry, holonomy concerns transport around closed loops; curvature is related to local or infinitesimal loop behavior under the required smooth structure.3
+For a discrete intervention system, a nonidentity product around a cycle can be described as a loop effect or discrete holonomy if the necessary composition and identification rules have been defined. It does not, by itself, establish a smooth curvature tensor. If “curvature” is meant as a discrete quantity, define its loops, orientation, normalization, and invariance. If the manuscript claims a continuum or infinitesimal interpretation, state the limiting assumptions and justify the limit.
+For graph transports, the supplied technical source characterizes the trivial-cycle case as equivalent to a pure-gauge description, under its stated orthogonality and inverse-consistency assumptions. It also explains that a spanning-tree choice leaves the fundamental-cycle transports, considered up to a residual frame change.1 Use that as a precise tool only if the manuscript has those hypotheses; do not transfer the result to arbitrary interventions without checking them. State the convention for “flat,” since graph and smooth-geometry usages can differ.13
+Distinguish compatible wall frames from physical resets
+Define the two concepts by what changes, not by metaphor. A compatible frame change changes the representation of a state while preserving the underlying protocol and observables. A physical reset is an operation on the system that may erase information, alter future possibilities, or change an observable. A wall or interface can be either, depending on the model; its name alone does not settle the question.
+Add a worked comparison that traces the same protocol in two compatible frames, then traces it again with an actual reset inserted. Show which changes are mere coordinate transformations and which change the state or reachable outcomes. If the manuscript uses “compatible wall frames,” state the compatibility condition and whether intermediate frame identifications are reused consistently across paths.
+If a reset is claimed to be idempotent, write and justify the equation E² = E on the stated domain. A nonidentity idempotent cannot be an invertible operator: if it had an inverse, the equation would imply E = I. That is a useful algebraic warning against treating a proven reset as an element of a reversible transport group. But idempotence must come from the manuscript’s intervention semantics; it must not be assumed from an informal label. The supplied source likewise treats resets as non-invertible maps and cautions that task-specific algebra must be established rather than inferred from analogy.1
+State the K bounds with separate quantifiers
+Present K ≥ 13 for all-times viability and K ≥ 5 for final-time feasibility as separate results under a shared setup, not as competing estimates of one threshold. The prompt does not specify what K measures, the intervention class, or whether these are necessary, sufficient, or sharp bounds. The manuscript must supply those details before readers can interpret the numbers.
+For each result, state:
+
+What K counts and which model or intervention family is under consideration.
+The initial-condition class, time horizon, and admissible policies or schedules.
+The constraint set and the exact meaning of “viable.”
+Whether the claim is necessary, sufficient, both, asymptotic, or conditional.
+The complete quantifier order: for example, whether a policy may depend on the initial condition or on later disturbances.
+Whether the theorem applies at every continuous time or only at specified discrete times.
+
+Then explain the logical difference: all-times viability constrains intermediate states as well as the endpoint, whereas final-time feasibility constrains only the endpoint unless additional conditions are imposed. Under matching assumptions, satisfying every intermediate constraint implies satisfying the terminal one; the converse need not hold. That explains why thresholds can differ, but it does not verify either numerical value. If the K ≥ 5 construction leaves the viable region and later returns, show the trajectory or argument that demonstrates it. If K ≥ 13 is sharp, give both the construction and the lower-bound obstruction.
+Make cross-domain comparisons testable
+For each comparison, include a short mapping that identifies the manuscript’s states, interventions, composition rule, observable, and constraints alongside their proposed counterparts in the other domain. State what is preserved and what is not. Label the comparison as an exact mathematical correspondence, an extension under additional assumptions, or an explanatory analogy.
+Do not use shared vocabulary—“transport,” “memory,” “cycle,” or “curvature”—as evidence of shared mathematics. In particular, a result for a parsed reasoning benchmark is not evidence about the manuscript’s intervention system unless the mapping is established. The supplied relational-attention source reports that transported composition and an unconstrained scan perform differently across parsed tasks, including a substantial cost from an orthogonality constraint in one task; the ResearchGate summary also describes the multi-hop comparison.12 These are empirical, protocol-specific examples. They can motivate asking whether reversibility helps or harms in the manuscript’s domain, but they cannot prove the manuscript’s geometric or viability claims.
+Improve pedagogy and line-level presentation
+Use one running example to build the concepts in order: two interventions, their ordered composites, a path, a closed loop, a compatible frame change, a reset, and finally a viability test. At each step, identify the new assumption being added. Follow major definitions with a smallest example and a counterexample so readers can see where the concept stops applying.
+Add a claim ledger with columns for claim, quantified objects, assumptions, evidence status, and known failure mode. Evidence status should distinguish a proved result, an exact construction, a verified certificate, a numerical diagnostic, a sampled evaluation, and an analogy. A finite test should not be presented as an all-words or all-times guarantee; similarly, an idealized construction should not be presented as evidence that a learned system achieves it.
+During the actual manuscript reading, ignore typography and LaTeX at first. For each substantive sentence, identify its subject, scope, quantifier, operation, and warrant. Mark missing domains or codomains, silent changes in composition order, unproved reversibility, ambiguous uses of “consistent,” and conclusions that outrun the evidence. Then revise by adding the missing definitions or arguments, moving assumptions before their first use, separating claims with different scopes, and removing analogies that do not yield a testable correspondence. These are structural and explanatory repairs, not decorative edits.
+
