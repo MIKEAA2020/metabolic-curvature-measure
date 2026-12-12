@@ -55,6 +55,82 @@ interpretation/analogy. In particular:
 - end each major unit with a short statement of what it establishes
   and what it does not establish.
 
+## Landmark positioning and novelty calibration
+
+The revision must position the manuscript against the primary
+literature rather than presenting established machinery as new. The
+following sources should be checked directly and cited where their
+hypotheses and conclusions are used.
+
+- **RAF theory.** Hordijk and Steel (2004, *J. Theor. Biol.* 227,
+  451--461) establish the unique maximal RAF and a polynomial-time
+  construction. The manuscript's filtered-colimit and
+  terminal-coalgebra descriptions must be presented as
+  reformulations/characterizations of that structure, not as a new
+  RAF existence theorem.
+- **Holonomy and curvature.** Ambrose and Singer (1953, *Trans. Amer.
+  Math. Soc.* 75, 428--443) is the landmark source for the relation
+  between connection curvature and holonomy in the smooth setting.
+  It does not license identifying a finite noncommuting product,
+  graph cycle defect, or reset with smooth curvature.
+- **Stratifications.** Mather's 1970 notes on topological stability
+  supply the control-data/isotopy background. Nocera and Volpe
+  (2023, *Selecta Math. New Ser.* 29, 68) prove that Whitney
+  stratifications admit conically smooth structures. The manuscript's
+  common-frame result must be presented as a connection/coherence
+  construction on top of that standard local conical input, not as a
+  new proof of Whitney local triviality.
+- **Viability theory.** Aubin's viability theory and the
+  Aubin--Bayen--Saint-Pierre treatment of viability kernels and
+  capture basins distinguish controlled invariance from individual
+  trajectory bounds. The manuscript's margin estimates are not
+  viability-kernel computations unless the separate invariance
+  hypotheses are proved.
+- **Information geometry.** Csiszár (1975, *Ann. Probab.* 3,
+  146--158) supplies the classical existence and characterization
+  theory for I-projections. The fixed-normal Bregman/transport
+  equivalence should be presented as a specific identification within
+  that established projection theory.
+- **Categorical probability and optics.** Cho and Jacobs (2019,
+  *Math. Struct. Comput. Sci.* 29, 938--971) give the standard
+  string-diagram treatment of disintegration and Bayesian inversion.
+  Clarke et al. (2024, *Compositionality* 6, 1--39) give mixed
+  enriched profunctor optics. The manuscript's residual objects and
+  decoders must be compared with those constructions; scalar
+  invariants alone do not supply an optic or a Bayesian inverse.
+- **Model provenance.** Monk et al. (2017, *Nat. Biotechnol.* 35,
+  904--908) is the source for iML1515. It documents the model and its
+  validation context, not the manuscript's intervention order,
+  dynamic closure, or biological-autopoiesis claims.
+
+## Audit material excluded from the revision
+
+The revision must not import the following, whether from the
+pedagogical audit, the mixed-agent audit, or later additions:
+
+- biological or clinical examples presented as evidence, including
+  glycolysis/ATP thresholds, drug-dose protocols, enzyme-curvature
+  signs, or claims of metabolic rescue;
+- the assertion that only three domains are necessary or that the
+  remaining candidate arcs are artifacts;
+- the superseded all-times threshold `K >= 13` as the current bound
+  (it is only the simpler global-speed bound), or any necessity or
+  sharpness claim for the K thresholds;
+- an intermediate-violation example at `K = 5`, unless a trajectory
+  is explicitly constructed and proved;
+- the claim that a Legendre transform creates non-physical saddle
+  points (it preserves convexity); the valid caveat is that duality
+  need not preserve interventions, viability, or readouts;
+- the claim that graph loops are automatically contractible, or any
+  identification of graph cycle conventions with smooth holonomy
+  without a separate argument;
+- CLUTRR/StepGame numbers, transformer-architecture claims, remote
+  synchronization precedents, or attention/rank claims used as
+  evidence for this manuscript;
+- the identification of the K thresholds with residual or attention
+  certificates;
+- hard-coded section or page references from the audits.
+
 ## Structural revision
 
 ### 1. Front matter and reader guide
@@ -233,6 +309,10 @@ Before v52 is considered complete:
    the v52 manifest and verification checks must pass.
 7. An independent proof review must confirm that the revision did
    not convert conditional statements into unconditional claims.
+8. A citation audit must verify that landmark results are attributed
+   to primary sources and that established projection, holonomy,
+   viability, RAF, optics, and stratification results are not
+   presented as new contributions of the manuscript.
 
 ## Deliverables
 
