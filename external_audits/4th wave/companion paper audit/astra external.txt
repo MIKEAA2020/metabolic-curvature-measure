@@ -1,0 +1,2219 @@
+# Companion v52: concrete semantic construction, decision records, and mathematical closure
+
+I recommend moving beyond the current interface-first approach and constructing **one fully specified, mathematically nontrivial realization of the seven-domain framework**, alongside a general theory determining when other realizations exist.
+
+The distinction matters. A universal semantic identification is considerably harder than constructing an actual instance, proving its coherence, and characterizing the obstructions to generalization.
+
+The current repository has a conditional feedback theory, a genuine WCIG variational operation, finite contract mocks, a synthetic kinetic realization, and descriptive biological evidence. Its integration audit correctly distinguishes these accomplishments from a completed seven-domain semantic realization. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/V51_INTEGRATION_AUDIT.md))
+
+The following is a proposed **v52 scientific and implementation specification**. It supplies explicit domain choices, constructions, proofs, decision-record contents, and executable reference code.
+
+**Approval status:** I can make and defend the mathematical design choices and recommend their adoption. I cannot truthfully record project-owner approval, independent proof review, committed repository artifacts, or successful execution that has not occurred. The proposed decision records below are ready for explicit ratification.
+
+---
+
+# 1. The fundamental obstruction in v51
+
+Before constructing A-01–A-09, we need to resolve a structural problem in the existing contract.
+
+The seven domains do not naturally have mutually isomorphic state spaces.
+
+For example:
+
+| Domain | Natural mathematical structure |
+|---|---|
+| RAF | Finite reaction-set lattice |
+| RPSI | Density operators and quantum effects |
+| IFS | Compact metric space and contractive actions |
+| Noether | Symmetry action and invariant observables |
+| BA | Probability distributions and distortion channels |
+| WCIG | Constrained information-geometric projection |
+| Fisher–Rao | Statistical manifold and tangent-bundle transport |
+
+A finite reaction-set lattice cannot be bijective with an entire positive-dimensional density-operator manifold. A positive simplex cannot be identified geometrically with its full tangent bundle without supplying additional data.
+
+The current contract explicitly demands compatibility isomorphisms, including WCIG-to-Fisher–Rao compatibility, and does not yet supply them. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/A_interface_request.md))
+
+This is not merely an implementation gap. It is a mathematical obstruction.
+
+## 1.1 The semantic compatibility obstruction theorem
+
+**Theorem 1 — No unrestricted structure-preserving seven-domain identification.**
+
+Suppose:
+
+1. A RAF carrier contains finitely many reaction subsets.
+2. A quantum carrier contains all density matrices on a Hilbert space of dimension at least two.
+3. A Fisher–Rao carrier contains the full tangent bundle of a statistical manifold of positive dimension.
+4. Compatibility requires isomorphisms preserving the relevant natural structures.
+
+Then an unrestricted seven-domain identification satisfying these requirements does not exist.
+
+**Proof.**
+
+The RAF carrier is finite, whereas the density-operator carrier is uncountable. They are not isomorphic even as sets.
+
+Furthermore, if a statistical manifold has dimension $$n>0$$, its tangent bundle has dimension $$2n$$. It cannot be diffeomorphic to its base manifold.
+
+Therefore unrestricted compatibility cannot hold. ∎
+
+This gives the manuscript a useful negative result rather than an indefinitely deferred construction.
+
+## 1.2 The correct replacement: semantic realizations over a common observable
+
+Let $$Z$$ be a shared semantic carrier and let $$D_i$$ denote each native domain.
+
+Instead of requiring
+
+$$
+D_1\simeq D_2\simeq\cdots\simeq D_7,
+$$
+
+require explicit domain realizations
+
+$$
+E_i:Z\longrightarrow D_i,
+\qquad
+P_i:D_i\longrightarrow Z
+$$
+
+satisfying
+
+$$
+P_iE_i=\operatorname{id}_Z.
+$$
+
+The realized carrier is
+
+$$
+S_i=E_i(Z)\subseteq D_i.
+$$
+
+The compatibility identification between realized carriers is
+
+$$
+H_{ij}=E_jP_i\big|_{S_i}.
+$$
+
+Its inverse is explicitly
+
+$$
+H_{ji}=E_iP_j\big|_{S_j}.
+$$
+
+Consequently,
+
+$$
+H_{jk}H_{ij}=H_{ik},
+\qquad
+H_{ii}=\operatorname{id}_{S_i}.
+$$
+
+This is a genuine compatibility theorem, not a claim that unrelated native mathematical universes are identical.
+
+### Scientific meaning
+
+The shared structure is a specified observable or sufficient statistic.
+
+Different domains can realize that observable while retaining additional native structure that the shared representation does not capture.
+
+This is substantially more general and defensible than a literal universal domain equivalence.
+
+---
+
+# 2. A concrete semantic universe
+
+I propose the following first realization.
+
+## 2.1 Shared semantic carrier
+
+Let
+
+$$
+Z=\left[\frac18,\frac78\right].
+$$
+
+An element $$q\in Z$$ represents the probability of a distinguished binary outcome $$1$$, with full distribution
+
+$$
+\pi(q)=(1-q,q).
+$$
+
+The interpretation is:
+
+> A probability law over two declared organizational alternatives.
+
+The alternatives may represent two abstract closure configurations, two predictive outcomes, two branches, or two distinguishable policy states.
+
+They are not automatically biological organisms or biological viability states.
+
+The interval is deliberately bounded away from zero and one so that:
+
+- logarithms are finite;
+- posterior denominators remain positive;
+- Fisher–Rao geometry is nonsingular;
+- the fixed-point space is complete;
+- sensitivity bounds are uniform.
+
+## 2.2 Shared backward carrier
+
+Use bounded real observables
+
+$$
+C=\mathbb R^{\{0,1\}}.
+$$
+
+A normalized effect belongs to the distinguished subset
+
+$$
+C_{\rm eff}=[0,1]^2.
+$$
+
+The dual pairing is
+
+$$
+\langle \pi(q),h\rangle
+=(1-q)h_0+qh_1.
+$$
+
+We retain a separate posterior ledger containing stochastic kernels and domain-specific evidence. This distinction is necessary because a stochastic kernel, a quantum effect, and a Fisher cotangent are not interchangeable objects.
+
+For an ordinary Markov channel $$K$$, the backward observable map is
+
+$$
+g_K(h)(x)=\sum_y K(y\mid x)h(y).
+$$
+
+The Bayesian inverse is separately
+
+$$
+B_{p,K}(x\mid y)
+=
+\frac{p_xK(y\mid x)}{(Kp)_y}.
+$$
+
+These satisfy different equations and should remain different artifacts.
+
+## 2.3 The preferred strict-feedback extension
+
+Define an arc using
+
+$$
+f_i:M_i\times R_i\longrightarrow M_{i+1},
+$$
+
+$$
+g_i:R_i\times C_{i+1}
+\longrightarrow C_i,
+$$
+
+and a separately typed witness
+
+$$
+w_i:M_i\times R_i\longrightarrow W_i.
+$$
+
+The witness stores the posterior, branch history, symmetry invariant, transport data, or closure certificate.
+
+Composition concatenates witnesses without discarding provenance.
+
+This is a conservative extension of the existing strict-feedback contract: forgetting the witnesses recovers its original forward and backward shape.
+
+---
+
+# 3. DR-01–DR-07: proposed decision records
+
+These are the concrete choices I recommend adopting for the first domain-derived realization.
+
+| Decision | Selected construction | Mathematical guarantees | Status |
+|---|---|---|---|
+| DR-01 | Probability laws over two symbolic RAF closure alternatives | Exact closure, finite termination, decoding | Proposed for approval |
+| DR-02 | Binary diagonal quantum states with a depolarizing predictive channel | CPTP, quantum effects, Bayesian inversion | Proposed for approval |
+| DR-03 | Binary affine IFS with explicit branch probabilities | Strict contraction and normalized branch histories | Proposed for approval |
+| DR-04 | Two-mode symmetry generated by a unitary swap | Conserved norm and commuting observables | Proposed for approval |
+| DR-05 | Binary symmetric BA problem with uniform source and explicit distortion | Exact Gibbs channel, posterior and marginal update | Proposed for approval |
+| DR-06 | Full-sector WCIG with a synchronized noisy predictive channel | D1–D5, strict positivity and exact compatibility | Proposed for approval |
+| DR-07 | Binary Fisher–Rao manifold with unit-frame lift and geodesic transport | Explicit isometry, cotangent pullback and endpoint decoding | Proposed for approval |
+
+All seven choices are domain-derived mathematical constructions rather than arbitrary XOR-style interface mocks.
+
+The approval boundary should explicitly state:
+
+> Approval establishes the first specified mathematical realization. It does not establish equivalence of unrestricted domains, biological realization, experimental validity, or universality.
+
+---
+
+# 4. A-01 — A genuine RAF closure interface
+
+## 4.1 Native domain
+
+Let $$\mathcal R$$ be a finite symbolic reaction set, with food set $$F$$, catalytic incidence relation, and the usual food-generated closure operation.
+
+Define the pruning operator
+
+$$
+\mathscr P(S)=
+\left\{
+r\in S:
+\begin{array}{l}
+\text{all required substrates belong to the food closure of }S,\\
+\text{and a catalyst belongs to that closure}
+\end{array}
+\right\}.
+$$
+
+It is monotone and deflationary:
+
+$$
+\mathscr P(S)\subseteq S.
+$$
+
+Repeated application terminates after at most $$|\mathcal R|$$ strict removals.
+
+Define
+
+$$
+\operatorname{RAF}(S)=\mathscr P^\infty(S).
+$$
+
+The empty fixed point is permitted.
+
+## 4.2 Concrete semantic carrier
+
+Choose two distinct certified closure alternatives
+
+$$
+H_0,\quad H_1,
+$$
+
+with
+
+$$
+\operatorname{RAF}(H_i)=H_i.
+$$
+
+For the minimal symbolic realization, $$H_0$$ may be empty and $$H_1$$ a nonempty self-maintaining symbolic closure.
+
+Define
+
+$$
+M_1=
+\left\{
+(1-q)\delta_{H_0}+q\delta_{H_1}:q\in Z
+\right\}.
+$$
+
+This is a probability law over closure alternatives, not an assertion that an individual RAF is itself a probability distribution.
+
+The encoding is
+
+$$
+E_1(q)=(1-q)\delta_{H_0}+q\delta_{H_1},
+$$
+
+and the decoder is
+
+$$
+P_1(\mu)=\mu(H_1).
+$$
+
+## 4.3 Residual and maps
+
+Residual:
+
+$$
+R_1=(\mathcal R,F,\mathscr P,H_0,H_1).
+$$
+
+Forward map: push the law through closure.
+
+$$
+f_1(\mu)=\operatorname{RAF}_{\#}\mu.
+$$
+
+Backward map:
+
+$$
+g_1(h)(S)=h(\operatorname{RAF}(S)).
+$$
+
+On the realized carrier the closure acts as identity, but only because the two alternatives are independently verified fixed points.
+
+A-01 should therefore contain tests of both:
+
+- nontrivial pruning outside the realized carrier;
+- invariance of the two declared closure alternatives.
+
+Otherwise the construction could accidentally be reduced to an identity mock.
+
+---
+
+# 5. A-02 — Quantum predictive update with an actual CPTP certificate
+
+## 5.1 Density representation
+
+Define
+
+$$
+E_2(q)=
+\begin{pmatrix}
+1-q&0\\
+0&q
+\end{pmatrix}.
+$$
+
+The decoding map is
+
+$$
+P_2(\rho)=\rho_{11}.
+$$
+
+The realized quantum carrier is the commuting diagonal submanifold.
+
+The compatibility isomorphism from A-01 is
+
+$$
+H_{12}(\mu)=
+\begin{pmatrix}
+\mu(H_0)&0\\
+0&\mu(H_1)
+\end{pmatrix}.
+$$
+
+Its inverse reads the diagonal entries.
+
+## 5.2 Predictive channel
+
+Select the quantum channel
+
+$$
+\mathcal E(\rho)
+=
+\frac12\rho+
+\frac12\frac{I}{2}\operatorname{Tr}\rho.
+$$
+
+A Kraus representation is
+
+$$
+K_*=\frac1{\sqrt2}I,
+\qquad
+K_{ij}=\frac12|i\rangle\langle j|,
+\quad i,j\in\{0,1\}.
+$$
+
+The normalization identity is
+
+$$
+K_*^\dagger K_*+
+\sum_{i,j}K_{ij}^\dagger K_{ij}
+=I.
+$$
+
+Therefore the channel is completely positive and trace preserving.
+
+The induced scalar map is
+
+$$
+T_2(q)=\frac14+\frac12q.
+$$
+
+Its exact Lipschitz constant is $$1/2$$.
+
+## 5.3 Backward channel
+
+For quantum effects,
+
+$$
+g_2(A)=\mathcal E^\dagger(A).
+$$
+
+Since this depolarizing channel is self-adjoint,
+
+$$
+g_2(A)=\frac12A+\frac14\operatorname{Tr}(A)I.
+$$
+
+The corresponding classical predictive matrix is
+
+$$
+K_2=
+\begin{pmatrix}
+3/4&1/4\\
+1/4&3/4
+\end{pmatrix}.
+$$
+
+Its posterior decoder is constructed by Bayes inversion using the synchronized incoming law.
+
+**Scope:** this supplies a real quantum-channel realization, but its shared semantic interface uses a commuting submanifold. It is not a proof that general quantum coherence is equivalent to classical inference.
+
+---
+
+# 6. A-03 — Contractive IFS with branch-history recovery
+
+Choose the compact metric space $$X=[0,1]$$, with ordinary distance.
+
+Define the two branch maps
+
+$$
+w_0(q)=\frac q2,
+\qquad
+w_1(q)=\frac{1+q}{2}.
+$$
+
+Each has contraction constant $$1/2$$.
+
+Select branch probabilities
+
+$$
+\Pr(B=0)=\frac13,
+\qquad
+\Pr(B=1)=\frac23.
+$$
+
+The averaged forward operation is
+
+$$
+T_3(q)=
+\frac13 w_0(q)+\frac23 w_1(q)
+=
+\frac q2+\frac13.
+$$
+
+For $$q\in Z$$,
+
+$$
+T_3(q)\in
+\left[\frac{19}{48},\frac{37}{48}\right]
+\subset Z.
+$$
+
+Its contraction constant is exactly $$1/2$$.
+
+## 6.1 Native IFS law versus averaged law
+
+The actual IFS acts on probability measures:
+
+$$
+\mathcal H(\mu)
+=
+\frac13(w_0)_\#\mu+
+\frac23(w_1)_\#\mu.
+$$
+
+The shared semantic projection is the mean
+
+$$
+P_3(\mu)=\int x\,d\mu(x).
+$$
+
+Because the branches are affine,
+
+$$
+P_3\mathcal H(\mu)=T_3(P_3\mu).
+$$
+
+This is an exact semiconjugacy.
+
+It provides a substantive example of how a lower-dimensional semantic projection can preserve an evolution without identifying the full native states.
+
+## 6.2 Branch decoder
+
+For a binary realization, choose the conditional channel
+
+$$
+K_3(1\mid x)=\frac x2+\frac13.
+$$
+
+Then
+
+$$
+K_3(1\mid0)=\frac13,
+\qquad
+K_3(1\mid1)=\frac56.
+$$
+
+The output law is $$T_3(q)$$.
+
+An explicit branch posterior follows from the joint distribution of the incoming state, branch, and outgoing observation.
+
+This establishes normalized histories rather than assigning unexplained branch codes.
+
+---
+
+# 7. A-04 — Noether-compatible symmetry and conservation
+
+A bare permutation is not, by itself, a substantive Noether realization. We should derive the permutation from a continuous symmetry.
+
+Let the native space be $$\mathbb C^2$$, and let
+
+$$
+X=
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}.
+$$
+
+Consider the unitary family
+
+$$
+U(t)=e^{-itX}.
+$$
+
+At $$t=\pi/2$$,
+
+$$
+U(\pi/2)=-iX.
+$$
+
+Consequently,
+
+$$
+U(\pi/2)\rho(q)U(\pi/2)^\dagger
+=\rho(1-q).
+$$
+
+The shared forward map is therefore
+
+$$
+T_4(q)=1-q.
+$$
+
+## Conservation theorem
+
+For every Hermitian observable $$A$$ satisfying
+
+$$
+[A,X]=0,
+$$
+
+the expectation is conserved:
+
+$$
+\operatorname{Tr}
+\left(
+A\,U(t)\rho U(t)^\dagger
+\right)
+=\operatorname{Tr}(A\rho).
+$$
+
+Proof:
+
+$$
+\frac{d}{dt}\operatorname{Tr}(A\rho_t)
+=i\operatorname{Tr}([X,A]\rho_t)=0.
+$$
+
+The backward map is the dual action
+
+$$
+g_4(A)=U^\dagger AU.
+$$
+
+The residual contains the generator, time parameter, and declared conserved-observable algebra.
+
+This is an exact symmetry-and-conservation construction. If the paper uses the stronger term *Noether theorem*, it should also state the underlying Hamiltonian or variational action and its momentum map rather than treating every invariant as automatically a Noether charge.
+
+---
+
+# 8. A-05 — A genuine Blahut–Arimoto domain
+
+Choose:
+
+- source alphabet $$X=\{0,1\}$$;
+- output alphabet $$Y=\{0,1\}$$;
+- uniform source $$p_x=1/2$$;
+- one sector;
+- inverse temperature $$\beta=1$$;
+- Hamming distortion scaled by $$\log 2$$.
+
+Thus
+
+$$
+d(x,y)=
+\begin{cases}
+0,&x=y,\\
+\log2,&x\ne y.
+\end{cases}
+$$
+
+The Gibbs factors are exactly rational:
+
+$$
+e^{-d(x,y)}=
+\begin{cases}
+1,&x=y,\\
+1/2,&x\ne y.
+\end{cases}
+$$
+
+For output prior $$\pi(q)$$, the BA predictive channel is
+
+$$
+K_q(y\mid x)=
+\frac{\pi(q)_y e^{-d(x,y)}}
+{\sum_z\pi(q)_z e^{-d(x,z)}}.
+$$
+
+The two conditional probabilities are
+
+$$
+K_q(1\mid0)=\frac{q}{2-q},
+$$
+
+$$
+K_q(1\mid1)=\frac{2q}{1+q}.
+$$
+
+Hence the exact marginal update is
+
+$$
+T_5(q)
+=
+\frac12
+\left(
+\frac{q}{2-q}
++
+\frac{2q}{1+q}
+\right).
+$$
+
+The posterior decoder is
+
+$$
+B_q(x\mid y)=
+\frac{p_xK_q(y\mid x)}
+{\pi(T_5(q))_y}.
+$$
+
+## 8.1 Exact derivative theorem
+
+Differentiation gives
+
+$$
+T_5'(q)=
+\frac1{(2-q)^2}
++
+\frac1{(1+q)^2}.
+$$
+
+On the whole interval $$[0,1]$$,
+
+$$
+0<T_5'(q)\le\frac54.
+$$
+
+The BA stage is not being assumed to be contractive.
+
+Its possible expansion will instead be controlled by the other stages.
+
+This is important for the general theory: requiring every domain to be individually contractive would exclude many meaningful semantic constructions.
+
+## 8.2 Perturbation semantics
+
+A cost perturbation is an explicit change
+
+$$
+d\mapsto d+\Delta d.
+$$
+
+The channel is recomputed from the perturbed Gibbs weights with the same declared source and prior.
+
+The residual records
+
+$$
+R_5=(q_0,p,d,\beta,\Delta d).
+$$
+
+Synchronization requires $$q_0=q$$.
+
+The unperturbed rational channel is the initial accepted reference instance; broader perturbation classes require their own bounds and domain checks.
+
+---
+
+# 9. A-06 — Solve the WCIG compatibility problem constructively
+
+This is one of the most important open mathematical issues in the existing A interface.
+
+The current contract demands both a WCIG output and a channel whose induced output distribution agrees exactly with it. Arbitrary scores and arbitrary channels generally fail this requirement. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/A_interface_request.md))
+
+Instead of repeatedly testing a compatibility condition that may be false, construct the compatible family.
+
+## 9.1 The inverse Gibbs representation theorem
+
+Let $$q$$ and $$r$$ be strictly positive distributions with identical sector masses.
+
+For a full-sector worldview, define
+
+$$
+\ell_y=\log\frac{r_y}{q_y}.
+$$
+
+Then
+
+$$
+\Phi_W(q,\ell)=r.
+$$
+
+**Proof.**
+
+On sector $$c$$,
+
+$$
+q_ye^{\ell_y}=r_y.
+$$
+
+Therefore,
+
+$$
+Z_c=\sum_{y\in Y_c}r_y=p_c.
+$$
+
+Substitution in the sector-wise Gibbs update gives $$r_y$$. ∎
+
+Furthermore, all scores representing the same update are exactly
+
+$$
+\ell_y=
+\log\frac{r_y}{q_y}+a_c,
+\qquad y\in Y_c,
+$$
+
+where $$a_c$$ is an arbitrary sector-dependent constant.
+
+This characterizes the score-identifiability ambiguity completely.
+
+## 9.2 Channel-compatible WCIG
+
+Let $$K$$ be any stochastic channel and $$p$$ a source law satisfying
+
+$$
+r=Kp>0
+$$
+
+with the declared sector masses.
+
+Choose
+
+$$
+\ell_y=\log\frac{(Kp)_y}{q_y}.
+$$
+
+Then simultaneously:
+
+$$
+\Phi_W(q,\ell)=Kp,
+$$
+
+$$
+B(x\mid y)=\frac{p_xK(y\mid x)}{(Kp)_y}.
+$$
+
+Consequently D1–D4 hold identically.
+
+D5 is enforced by using the actual incoming state as the residual prior.
+
+This resolves the decoder compatibility problem for an entire family of inputs and channels.
+
+### Necessary epistemic qualification
+
+Here the score encodes the predictive log-density ratio implied by the channel.
+
+The equality between WCIG and the predictive marginal is therefore a representation theorem. It is not independent experimental evidence that WCIG discovers the predictive channel.
+
+The restricted score family is the decision being approved.
+
+## 9.3 Concrete A-06 realization
+
+Select
+
+$$
+K_6=
+\begin{pmatrix}
+9/10&1/10\\
+1/10&9/10
+\end{pmatrix},
+$$
+
+with source law equal to the incoming semantic prior.
+
+Then
+
+$$
+T_6(q)=\frac1{10}+\frac45q.
+$$
+
+The residual is
+
+$$
+R_6=(q_0,K_6,p,\ell,W),
+$$
+
+with $$q_0=q$$ and $$p=\pi(q_0)$$.
+
+The synchronized score is
+
+$$
+\ell_y=
+\log\frac{(K_6p)_y}{p_y}.
+$$
+
+The Lipschitz constant is exactly $$4/5$$.
+
+This construction supplies an actual noisy decoder rather than an identity channel disguised as a proof.
+
+---
+
+# 10. A-07 — Fisher–Rao transport and the tangent-base obstruction
+
+The existing contract correctly identifies the missing link between a WCIG prior and a Fisher–Rao tangent vector.
+
+The correct resolution is to provide an explicit section of the tangent bundle.
+
+## 10.1 Fisher coordinate
+
+For the binary statistical manifold,
+
+$$
+g_q(u,v)=\frac{uv}{q(1-q)}.
+$$
+
+Introduce the Fisher coordinate
+
+$$
+s(q)=2\arcsin\sqrt q.
+$$
+
+Then
+
+$$
+ds^2=\frac{dq^2}{q(1-q)}.
+$$
+
+In this coordinate, the Fisher metric is Euclidean.
+
+## 10.2 The oriented unit-frame section
+
+Define
+
+$$
+e(q)=\sqrt{q(1-q)}.
+$$
+
+It satisfies
+
+$$
+g_q(e(q),e(q))=1.
+$$
+
+Define the section
+
+$$
+\sigma(q)=(q,e(q)).
+$$
+
+The realized tangent carrier is
+
+$$
+M_7=\sigma(Z).
+$$
+
+The inverse is explicitly
+
+$$
+\sigma^{-1}(q,e(q))=q.
+$$
+
+Therefore WCIG output and Fisher input are genuinely isomorphic **on the declared section**.
+
+This resolves C1 without claiming that the entire tangent bundle is isomorphic to its base.
+
+## 10.3 Parallel transport theorem
+
+For a positive binary path joining $$q$$ to $$r$$,
+
+$$
+P_{q\to r}(v)
+=
+v\sqrt{\frac{r(1-r)}{q(1-q)}}.
+$$
+
+The transport satisfies
+
+$$
+P_{q\to r}e(q)=e(r),
+$$
+
+and
+
+$$
+g_r(Pu,Pv)=g_q(u,v).
+$$
+
+The induced cotangent pullback is
+
+$$
+P_{q\to r}^*(\alpha)
+=
+\alpha\sqrt{\frac{r(1-r)}{q(1-q)}}.
+$$
+
+It satisfies the duality law
+
+$$
+\langle P^*\alpha,v\rangle
+=
+\langle\alpha,Pv\rangle.
+$$
+
+In normalized Fisher coordinates, both the unit tangent coefficient and its dual coefficient are preserved.
+
+## 10.4 Policy selection
+
+Choose the endpoint policy
+
+$$
+T_7(q)=
+\frac14+\frac12q.
+$$
+
+The path is the constant-speed Fisher geodesic between the incoming point and the chosen endpoint:
+
+$$
+\gamma(t)=
+s^{-1}\left((1-t)s(q)+ts(T_7(q))\right).
+$$
+
+The forward transport is
+
+$$
+f_7(\sigma(q))
+=
+\sigma(T_7(q)).
+$$
+
+### Critical distinction
+
+The endpoint contraction $$T_7$$ is a policy choice.
+
+Parallel transport is an isometry.
+
+The contraction does not follow from Levi–Civita transport itself. Separating these two operations prevents a serious conceptual error.
+
+## 10.5 Backward interface
+
+A binary observable $$h=(h_0,h_1)$$ determines:
+
+$$
+m=(1-q)h_0+qh_1,
+$$
+
+$$
+a=\sqrt{q(1-q)}(h_1-h_0).
+$$
+
+Here $$m$$ is the expected observable and $$a$$ is its Fisher-normalized differential.
+
+The transformation is invertible:
+
+$$
+h_0=m-\frac{qa}{\sqrt{q(1-q)}},
+$$
+
+$$
+h_1=m+\frac{(1-q)a}{\sqrt{q(1-q)}}.
+$$
+
+The realized backward Fisher carrier is therefore the pair $$(m,a)$$, not just a cotangent coefficient that has forgotten the observable's constant component.
+
+This supplies an explicit backward compatibility isomorphism.
+
+---
+
+# 11. A-08 — A genuinely nontrivial WCIG–Fisher composite
+
+Take the incoming prior
+
+$$
+q=\frac14.
+$$
+
+Use the selected noisy channel $$K_6$$.
+
+The predictive output is
+
+$$
+T_6(1/4)=\frac3{10}.
+$$
+
+The synchronized WCIG Gibbs weights relative to the prior are
+
+$$
+e^{\ell_0}=\frac{14}{15},
+\qquad
+e^{\ell_1}=\frac65.
+$$
+
+The posterior is
+
+| Output | Posterior $$P(X=0\mid Y)$$ | Posterior $$P(X=1\mid Y)$$ |
+|---|---:|---:|
+| $$Y=0$$ | $$27/28$$ | $$1/28$$ |
+| $$Y=1$$ | $$1/4$$ | $$3/4$$ |
+
+Both columns normalize exactly.
+
+The Fisher input is
+
+$$
+\sigma(3/10)=
+\left(\frac3{10},\frac{\sqrt{21}}{10}\right).
+$$
+
+The selected Fisher endpoint is
+
+$$
+T_7(3/10)=\frac25.
+$$
+
+Its unit tangent is
+
+$$
+e(2/5)=\frac{\sqrt6}{5}.
+$$
+
+The transport multiplier is
+
+$$
+\sqrt{\frac{(2/5)(3/5)}{(3/10)(7/10)}}
+=
+\sqrt{\frac87}.
+$$
+
+Thus the concrete composite is
+
+$$
+\boxed{
+\frac14
+\longrightarrow
+\frac3{10}
+\longrightarrow
+\frac25
+}
+$$
+
+with:
+
+- an exact Gibbs update;
+- a nontrivial noisy Bayesian inverse;
+- a synchronized residual;
+- an explicit section identification;
+- a nonidentity tangent transport;
+- an exact Fisher isometry;
+- an explicit cotangent pullback.
+
+This is a substantially stronger A-08 fixture than a finite identity mock.
+
+---
+
+# 12. A-09 — Prove the seven-stage fixed point for the actual chosen maps
+
+The current B theorem is conditional on a contraction or ranking assumption. The new realization supplies an actual contraction. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/B_abstract/semantic_feedback_bridge.tex))
+
+The seven induced maps are:
+
+| Stage | Map | Lipschitz bound |
+|---|---|---:|
+| RAF | $$T_1(q)=q$$ | 1 |
+| RPSI | $$T_2(q)=1/4+q/2$$ | $$1/2$$ |
+| IFS | $$T_3(q)=1/3+q/2$$ | $$1/2$$ |
+| Noether | $$T_4(q)=1-q$$ | 1 |
+| BA | $$T_5(q)=\tfrac12[q/(2-q)+2q/(1+q)]$$ | $$5/4$$ |
+| WCIG | $$T_6(q)=1/10+4q/5$$ | $$4/5$$ |
+| Fisher policy | $$T_7(q)=1/4+q/2$$ | $$1/2$$ |
+
+Define
+
+$$
+F=T_7T_6T_5T_4T_3T_2T_1.
+$$
+
+The RAF map is identity only on its certified closure support.
+
+## 12.1 Invariant-domain proof
+
+The BA map is increasing and satisfies
+
+$$
+T_5(1/8)=\frac{13}{90}>\frac18.
+$$
+
+By symmetry,
+
+$$
+T_5(7/8)=\frac{77}{90}<\frac78.
+$$
+
+The other six maps preserve $$Z$$ directly.
+
+Therefore,
+
+$$
+F:Z\longrightarrow Z.
+$$
+
+## 12.2 Exact contraction proof
+
+The composite Lipschitz constant satisfies
+
+$$
+\operatorname{Lip}(F)
+\le
+1\cdot
+\frac12\cdot
+\frac12\cdot
+1\cdot
+\frac54\cdot
+\frac45\cdot
+\frac12
+=
+\frac18.
+$$
+
+Because $$Z$$ is complete, Banach's theorem gives a unique fixed point $$q^*$$.
+
+Every orbit satisfies
+
+$$
+|F^n(q)-q^*|
+\le
+8^{-n}|q-q^*|.
+$$
+
+This is not a fixed-point mock.
+
+It is an analytically established fixed point of the specific seven-stage construction.
+
+## 12.3 Explicit algebraic fixed-point equation
+
+The first four stages reduce to
+
+$$
+u=\frac{13}{24}-\frac q4.
+$$
+
+The complete forward map is
+
+$$
+F(q)
+=
+\frac3{10}
++
+\frac15
+\left(
+\frac{u}{2-u}
++
+\frac{2u}{1+u}
+\right).
+$$
+
+Consequently the semantic fixed point is the unique solution in $$Z$$ of
+
+$$
+q=
+\frac3{10}
++
+\frac15
+\left(
+\frac{13-6q}{35+6q}
++
+\frac{2(13-6q)}{37-6q}
+\right).
+$$
+
+Clearing the strictly positive denominators yields an exact polynomial equation.
+
+This admits exact rational interval isolation without dependence on floating-point optimization.
+
+## 12.4 Semantic identification theorem
+
+Let
+
+$$
+q_1^*=q^*,
+\qquad
+q_{i+1}^*=T_i(q_i^*).
+$$
+
+Define the native realized states
+
+$$
+x_i^*=E_i(q_i^*).
+$$
+
+Then
+
+$$
+x_{i+1}^*
+=
+E_{i+1}T_iP_i(x_i^*),
+$$
+
+and
+
+$$
+x_8^*=x_1^*.
+$$
+
+Under the declared synchronization rules, all residual priors are the actual corresponding incoming laws.
+
+The posterior records are therefore valid at every probabilistic stage, and the Fisher isometry and dual laws hold at the geometric stage.
+
+This proves the existence and uniqueness of a **semantic periodic orbit over the declared realized carriers**.
+
+The semantic identification is with a binary organizational-probability model, not with the entire RAF lattice, all quantum states, or biological autopoiesis.
+
+---
+
+# 13. Generalization: a fixed-point theorem for heterogeneous semantic networks
+
+The seven-stage construction should become an instance of a more general result.
+
+## Theorem 2 — Contractive semantic cycles with heterogeneous domains
+
+Let $$(Z_i,d_i)$$ be complete metric spaces, and suppose
+
+$$
+T_i:Z_i\longrightarrow Z_{i+1},
+\qquad
+Z_{n+1}=Z_1.
+$$
+
+Suppose each $$T_i$$ is Lipschitz with constant $$L_i$$.
+
+Assume:
+
+1. All domains are invariant under the indicated maps.
+2. Residual policies are synchronized.
+3. Every decoder is defined on the realized orbit.
+4. The compatibility identifications are explicit.
+5. The cycle gain satisfies
+
+$$
+\Lambda=\prod_{i=1}^nL_i<1.
+$$
+
+Then the cycle has a unique coherent periodic semantic orbit.
+
+**Proof.**
+
+The composite map on $$Z_1$$ is a contraction with Lipschitz constant at most $$\Lambda$$.
+
+Its unique fixed point determines the remaining states by forward propagation.
+
+Uniqueness of the initial fixed point and determinism of all forward maps establish uniqueness of the complete state orbit.
+
+Synchronized residuals and valid decoder witnesses propagate through composition. ∎
+
+### Why this is more general than the current formulation
+
+It permits:
+
+- individually expansive optimization stages;
+- conservative symmetry stages;
+- noncontractive isometric transports;
+- nonlinear predictive operations;
+- distributed contraction across an entire cycle.
+
+It does not require all seven domains to share the same metric.
+
+---
+
+# 14. A stronger theorem: robustness of the semantic fixed point
+
+The manuscript would benefit from an explicit perturbation theorem rather than existence alone.
+
+Suppose the approved composite is $$F$$ and a perturbed realization is $$\widetilde F$$, with
+
+$$
+\sup_{q\in Z}
+|F(q)-\widetilde F(q)|
+\le\varepsilon.
+$$
+
+Let $$q^*$$ be the fixed point of $$F$$, and suppose $$\widetilde q^*$$ is a fixed point of the perturbed map.
+
+Then
+
+$$
+|q^*-\widetilde q^*|
+\le
+\frac{\varepsilon}{1-\Lambda}.
+$$
+
+For the concrete seven-stage realization,
+
+$$
+\boxed{
+|q^*-\widetilde q^*|
+\le
+\frac87\varepsilon.
+}
+$$
+
+Even more generally, if individual stage errors are bounded by $$\varepsilon_i$$, then
+
+$$
+\varepsilon_{\rm cycle}
+\le
+\sum_{i=1}^n
+\varepsilon_i
+\prod_{j=i+1}^nL_j.
+$$
+
+Hence
+
+$$
+|q^*-\widetilde q^*|
+\le
+\frac{
+\sum_i\varepsilon_i\prod_{j>i}L_j
+}{
+1-\prod_iL_i
+}.
+$$
+
+This identifies the influence of domain-level uncertainty and provides a quantitative criterion for deciding whether approximate implementations preserve the semantic conclusion.
+
+---
+
+# 15. Concrete machine-checkable artifact
+
+The following is a reference implementation for the rational core of A-02–A-09, including exact Gibbs weights, Bayesian consistency, dual identities, and fixed-point enclosure.
+
+Suggested filename:
+
+`companion_v52_work/A_concrete/verify_semantic_cycle.py`
+
+It requires only the Python standard library. It is supplied as source here, not represented as an already executed repository file.
+
+```python
+"""
+Concrete binary semantic-cycle verifier.
+
+Scope:
+    Exact rational reference realization.
+    No claim of unrestricted domain equivalence.
+    No claim of biological realization.
+
+Run:
+    python3 verify_semantic_cycle.py
+"""
+
+from fractions import Fraction as Q
+from itertools import product
+import json
+
+ZERO = Q(0)
+ONE = Q(1)
+HALF = Q(1, 2)
+
+LO = Q(1, 8)
+HI = Q(7, 8)
+
+ERROR_NORMALIZATION = "ERROR_NORMALIZATION"
+ERROR_DESYNC = "ERROR_DESYNC"
+ERROR_ZERO_OUTPUT = "ERROR_ZERO_OUTPUT"
+ERROR_TYPE = "ERROR_TYPE"
+
+
+def law(q):
+    return (ONE - q, q)
+
+
+def valid_law(p):
+    return (
+        len(p) > 0
+        and all(x >= 0 for x in p)
+        and sum(p, ZERO) == ONE
+    )
+
+
+def valid_channel(K, nx):
+    return (
+        len(K) > 0
+        and all(len(row) == nx for row in K)
+        and all(k >= 0 for row in K for k in row)
+        and all(
+            sum(K[y][x] for y in range(len(K))) == ONE
+            for x in range(nx)
+        )
+    )
+
+
+def marginal(K, p):
+    return tuple(
+        sum(K[y][x] * p[x] for x in range(len(p)))
+        for y in range(len(K))
+    )
+
+
+def pullback(K, h):
+    return tuple(
+        sum(K[y][x] * h[y] for y in range(len(K)))
+        for x in range(len(K[0]))
+    )
+
+
+def pairing(p, h):
+    return sum(x * y for x, y in zip(p, h))
+
+
+def posterior(p, K, qplus, q0=None, state=None):
+    if q0 is not None and q0 != state:
+        return ERROR_DESYNC
+
+    if not valid_law(p):
+        return ERROR_TYPE
+
+    if not valid_channel(K, len(p)):
+        return ERROR_TYPE
+
+    if len(qplus) != len(K):
+        return ERROR_TYPE
+
+    if not valid_law(qplus):
+        return ERROR_TYPE
+
+    joint = tuple(
+        tuple(p[x] * K[y][x] for x in range(len(p)))
+        for y in range(len(K))
+    )
+
+    # Explicit error precedence.
+    for y in range(len(K)):
+        if qplus[y] == ZERO and any(joint[y]):
+            return ERROR_ZERO_OUTPUT
+
+    if marginal(K, p) != qplus:
+        return ERROR_NORMALIZATION
+
+    if any(q == ZERO for q in qplus):
+        return ERROR_ZERO_OUTPUT
+
+    B = tuple(
+        tuple(joint[y][x] / qplus[y]
+              for y in range(len(K)))
+        for x in range(len(p))
+    )
+
+    for y in range(len(K)):
+        assert sum(B[x][y] for x in range(len(p))) == ONE
+
+        for x in range(len(p)):
+            assert B[x][y] >= ZERO
+            assert qplus[y] * B[x][y] == joint[y][x]
+
+            if K[y][x] == ZERO:
+                assert B[x][y] == ZERO
+
+    return B
+
+
+def gibbs_weights(q, weights):
+    """Weights are exp(score), represented exactly."""
+    p = law(q)
+
+    if len(weights) != 2 or any(w <= ZERO for w in weights):
+        return ERROR_TYPE
+
+    a = tuple(p[i] * weights[i] for i in range(2))
+    z = sum(a, ZERO)
+
+    return tuple(x / z for x in a)
+
+
+# A-02: diagonal restriction of depolarizing channel.
+
+K2 = (
+    (Q(3, 4), Q(1, 4)),
+    (Q(1, 4), Q(3, 4)),
+)
+
+# A-03: binary realization of averaged IFS.
+
+K3 = (
+    (Q(2, 3), Q(1, 6)),
+    (Q(1, 3), Q(5, 6)),
+)
+
+# A-04: symmetry endpoint.
+
+K4 = (
+    (ZERO, ONE),
+    (ONE, ZERO),
+)
+
+# A-06: synchronized noisy predictive channel.
+
+K6 = (
+    (Q(9, 10), Q(1, 10)),
+    (Q(1, 10), Q(9, 10)),
+)
+
+
+def t1(q):
+    # Restricted to certified closure alternatives.
+    return q
+
+
+def t2(q):
+    return Q(1, 4) + q / 2
+
+
+def t3(q):
+    return Q(1, 3) + q / 2
+
+
+def t4(q):
+    return ONE - q
+
+
+def ba_channel(q):
+    p1_x0 = q / (2 - q)
+    p1_x1 = 2 * q / (1 + q)
+
+    return (
+        (ONE - p1_x0, ONE - p1_x1),
+        (p1_x0, p1_x1),
+    )
+
+
+def t5(q):
+    return (
+        q / (2 - q)
+        + 2 * q / (1 + q)
+    ) / 2
+
+
+def t6(q):
+    return Q(1, 10) + Q(4, 5) * q
+
+
+def t7(q):
+    # Endpoint policy, not the isometric transport itself.
+    return Q(1, 4) + q / 2
+
+
+STAGES = (t1, t2, t3, t4, t5, t6, t7)
+
+LIPSCHITZ = (
+    ONE,
+    HALF,
+    HALF,
+    ONE,
+    Q(5, 4),
+    Q(4, 5),
+    HALF,
+)
+
+
+def cycle(q):
+    assert LO <= q <= HI
+
+    for stage in STAGES:
+        q = stage(q)
+        assert LO <= q <= HI
+
+    return q
+
+
+def fisher_weight(q):
+    return q * (ONE - q)
+
+
+def transport_squared(q, r):
+    return fisher_weight(r) / fisher_weight(q)
+
+
+def test_fisher(q, r, s):
+    a = transport_squared(q, r)
+
+    # Isometry checked after eliminating positive square roots.
+    assert a / fisher_weight(r) == ONE / fisher_weight(q)
+
+    # Composition and inversion.
+    assert (
+        transport_squared(q, r) * transport_squared(r, s)
+        == transport_squared(q, s)
+    )
+    assert a * transport_squared(r, q) == ONE
+
+    # Unit frame transport.
+    assert a * fisher_weight(q) == fisher_weight(r)
+
+
+def wcig(q):
+    p = law(q)
+    r = marginal(K6, p)
+
+    weights = tuple(r[i] / p[i] for i in range(2))
+    update = gibbs_weights(q, weights)
+
+    assert update == r
+    assert update == law(t6(q))
+
+    B = posterior(p, K6, update, q0=q, state=q)
+    assert not isinstance(B, str)
+
+    return update, B
+
+
+def test_channel(K, p):
+    assert valid_law(p)
+    assert valid_channel(K, len(p))
+
+    r = marginal(K, p)
+    B = posterior(p, K, r)
+
+    assert not isinstance(B, str)
+
+    for h in product((ZERO, HALF, ONE), repeat=len(K)):
+        assert pairing(r, h) == pairing(p, pullback(K, h))
+
+
+def test_composite(q):
+    update, B = wcig(q)
+
+    r = update[1]
+    s = t7(r)
+
+    test_fisher(q, r, s)
+
+    return r, s, B
+
+
+def fixed_point_enclosure(steps=70):
+    # F(q)-q is strictly decreasing:
+    # F is decreasing and q is increasing.
+    a, b = LO, HI
+
+    assert cycle(a) - a >= ZERO
+    assert cycle(b) - b <= ZERO
+
+    for _ in range(steps):
+        m = (a + b) / 2
+
+        if cycle(m) - m > ZERO:
+            a = m
+        else:
+            b = m
+
+    assert cycle(a) - a >= ZERO
+    assert cycle(b) - b <= ZERO
+
+    return a, b
+
+
+def run():
+    gain = ONE
+
+    for L in LIPSCHITZ:
+        gain *= L
+
+    assert gain == Q(1, 8)
+
+    assert t5(LO) == Q(13, 90)
+    assert t5(HI) == Q(77, 90)
+
+    for stage in STAGES:
+        for q in (LO, HI):
+            assert LO <= stage(q) <= HI
+
+    grid = [Q(i, 64) for i in range(8, 57)]
+
+    for q in grid:
+        p = law(q)
+
+        for K in (K2, K3, K4, K6):
+            test_channel(K, p)
+
+        assert marginal(K2, p) == law(t2(q))
+        assert marginal(K3, p) == law(t3(q))
+        assert marginal(K4, p) == law(t4(q))
+
+        ba = ba_channel(q)
+        test_channel(ba, (HALF, HALF))
+        assert marginal(ba, (HALF, HALF)) == law(t5(q))
+
+        test_composite(q)
+
+    # A-08 exact nontrivial fixture.
+
+    r, s, B = test_composite(Q(1, 4))
+
+    assert r == Q(3, 10)
+    assert s == Q(2, 5)
+
+    assert B == (
+        (Q(27, 28), Q(1, 4)),
+        (Q(1, 28), Q(3, 4)),
+    )
+
+    assert transport_squared(r, s) == Q(8, 7)
+
+    # D4 failure.
+
+    assert posterior(
+        law(HALF), K6, law(Q(3, 4))
+    ) == ERROR_NORMALIZATION
+
+    # D5 failure.
+
+    assert posterior(
+        law(HALF), K6, law(HALF),
+        q0=Q(1, 4), state=HALF,
+    ) == ERROR_DESYNC
+
+    # Zero output with positive joint mass.
+
+    assert posterior(
+        law(HALF), K6, (ONE, ZERO)
+    ) == ERROR_ZERO_OUTPUT
+
+    a, b = fixed_point_enclosure()
+
+    result = {
+        "scope": "binary realized semantic cycle",
+        "biological_identification": False,
+        "unrestricted_domain_equivalence": False,
+        "project_owner_approval": False,
+        "cycle_gain": str(gain),
+        "fixed_point_lower": str(a),
+        "fixed_point_upper": str(b),
+        "enclosure_width": str(b - a),
+        "wcig_fisher_fixture": {
+            "input": "1/4",
+            "wcig_output": "3/10",
+            "fisher_endpoint": "2/5",
+            "transport_squared": "8/7",
+        },
+        "status": "PASS",
+    }
+
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    run()
+```
+
+### Verification boundary
+
+The implementation above checks the rational core, but a release-quality artifact must additionally contain:
+
+- an independent RAF pruning verifier;
+- a full Kraus-matrix certificate;
+- the Hamiltonian conservation certificate;
+- the exact IFS history decomposition;
+- the general symbolic derivative bounds;
+- structural tests for the extended strict-feedback product and error types;
+- independent review of the semantic identification.
+
+A finite grid is a regression test, not a proof of a continuum Lipschitz bound. The analytic proofs above supply that part.
+
+---
+
+# 16. C — Strengthen the synthetic kinetic realization from local to global stability
+
+The existing C report establishes an exact positive equilibrium and local asymptotic stability for its synthetic maintenance example. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/C_kinetic_realization/C_REPORT.md))
+
+There is a stronger mathematical result available without introducing new biological parameters.
+
+For the already specified symbolic system, write the aggregate essential abundance as
+
+$$
+S=A+B+C.
+$$
+
+The reported equations reduce to
+
+$$
+\dot P=3-PS,
+$$
+
+$$
+\dot S=(P-1)S.
+$$
+
+## 16.1 Global Lyapunov theorem
+
+Define
+
+$$
+V(P,S)=
+P-1-\log P
++
+S-3-3\log(S/3).
+$$
+
+For $$P,S>0$$, this is nonnegative and vanishes precisely at
+
+$$
+(P,S)=(1,3).
+$$
+
+Its derivative along the stated dynamics is
+
+$$
+\begin{aligned}
+\dot V
+&=
+\left(1-\frac1P\right)(3-PS)
++
+\left(1-\frac3S\right)(P-1)S\\
+&=
+(P-1)\left(\frac3P-S\right)
++
+(S-3)(P-1)\\
+&=
+-\frac{3(P-1)^2}{P}.
+\end{aligned}
+$$
+
+Thus
+
+$$
+\dot V\le0.
+$$
+
+The sublevel sets are compact in the positive quadrant.
+
+The zero-derivative set is $$P=1$$. Remaining there requires
+
+$$
+\dot P=3-S=0,
+$$
+
+so the largest invariant subset is exactly
+
+$$
+(P,S)=(1,3).
+$$
+
+LaSalle's invariance principle therefore yields
+
+$$
+P(t)\to1,
+\qquad
+S(t)\to3.
+$$
+
+## 16.2 Synchronization of the essential components
+
+Let
+
+$$
+x=(A,B,C)^\top,
+$$
+
+and define the mean-zero deviation
+
+$$
+z=x-\frac S3\mathbf1.
+$$
+
+The cyclic permutation operator of the supplied example is denoted by $$R$$.
+
+The deviation satisfies
+
+$$
+\dot z=(PR-I)z.
+$$
+
+On the mean-zero subspace,
+
+$$
+z^\top Rz=-\frac12\|z\|^2.
+$$
+
+Therefore,
+
+$$
+\frac{d}{dt}\|z\|^2
+=
+-(2+P)\|z\|^2
+\le-2\|z\|^2.
+$$
+
+Hence,
+
+$$
+\|z(t)\|\le e^{-t}\|z(0)\|.
+$$
+
+Combining aggregate convergence and synchronization yields
+
+$$
+\boxed{
+(P,A,B,C)\longrightarrow(1,1,1,1).
+}
+$$
+
+This establishes global asymptotic convergence for positive precursor and positive aggregate initial essential abundance, with nonnegative component states, for the already declared synthetic model.
+
+It is substantially stronger than a local Jacobian calculation.
+
+### What it does not establish
+
+Global attraction does not imply that every positive initial condition remains above the essential threshold at every time.
+
+Nor does this synthetic theorem supply measured biological kinetics or experimental validation.
+
+The repository correctly labels the existing C construction synthetic. That classification should remain unchanged. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/C_kinetic_realization/verified_synthetic_closure.json))
+
+---
+
+# 17. F — Construct a scientifically meaningful public-evidence layer
+
+The public-evidence section should not be forced to validate the entire seven-domain construction.
+
+The current PRECISE analysis uses derived activity matrices and sample metadata, with 15 matched contrasts across 12 targets and small numbers of samples per arm. It establishes descriptive condition dependence, not direct validation of a semantic feedback loop. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/manuscript/condition_dependent_evidence_v51.tex))
+
+## 17.1 Replace generic validation with an observation-map theorem
+
+Let $$z$$ denote a semantic state, $$x$$ a native domain state, and $$Y$$ an observed measurement.
+
+Define
+
+$$
+z\xrightarrow{E}x\xrightarrow{\mathcal O}Y.
+$$
+
+The combined observation map is
+
+$$
+H=\mathcal O\circ E.
+$$
+
+Semantic identifiability requires injectivity of $$H$$ on the relevant state class.
+
+If two distinct semantic states satisfy
+
+$$
+H(z_1)=H(z_2),
+$$
+
+no measurement using that readout alone can distinguish them.
+
+For stochastic observations replace equality with equality of induced probability laws.
+
+This makes biological identification a well-defined scientific target rather than a rhetorical correspondence.
+
+## 17.2 Evidence hierarchy
+
+| Level | Required result | Status supported by present material |
+|---|---|---|
+| F0 | Mathematical well-definedness | Achievable with the proposed constructions |
+| F1 | Verified semantic realization | Requires implementation and review |
+| F2 | Explicit biological observation map | Open |
+| F3 | Descriptive agreement with public observations | Existing condition-dependent evidence |
+| F4 | Discrimination against alternative explanations | Not established by descriptive agreement |
+| F5 | Independent biological validation | Not established |
+| F6 | Biological causal realization of the semantic loop | Not established |
+
+This hierarchy permits the mathematical theory to advance substantially without pretending that public transcription data resolve the biological identification problem.
+
+---
+
+# 18. Acceptance tests: strengthen AT1–AT8
+
+The existing abstract report itself notes that identity mock isomorphisms and documentation-marker checks are not semantic verification. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/B_abstract/B_ABSTRACT_REPORT.md))
+
+Retain AT1–AT8, but add the following concrete tests.
+
+| Test | Required certificate |
+|---|---|
+| AT9 | Each realization satisfies $$P_iE_i=\mathrm{id}$$. |
+| AT10 | Every compatibility identification has its declared inverse. |
+| AT11 | Compatibility satisfies the three-domain cocycle identity. |
+| AT12 | Each realization preserves its declared invariant domain. |
+| AT13 | Quantum Kraus completeness is verified exactly. |
+| AT14 | The IFS contraction and mean semiconjugacy are independently established. |
+| AT15 | Symmetry generator, unitary evolution and conserved observables are checked. |
+| AT16 | BA marginal, posterior and rational cost-factor identities are verified. |
+| AT17 | The WCIG score-channel compatibility theorem is tested on nonuniform inputs. |
+| AT18 | Fisher transport preserves the metric and satisfies dual pairing. |
+| AT19 | The WCIG–Fisher composite passes the nonidentity $$1/4\to3/10\to2/5$$ fixture. |
+| AT20 | The entire seven-stage contraction constant is certified analytically. |
+| AT21 | The unique seven-stage fixed point is enclosed by exact rational bounds. |
+| AT22 | Perturbation stability is checked against its analytic bound. |
+| AT23 | All errors are propagated as tagged values under arbitrary composition. |
+| AT24 | Synthetic kinetic global convergence is verified symbolically. |
+| AT25 | Mathematical realization, semantic identification and biological evidence are independently classified. |
+
+In particular, the current mock code uses exceptions in part of its Gibbs implementation and tagged errors in its decoder. The concrete implementation should normalize the error convention across every stage and specify precedence for overlapping errors. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/B_abstract/contract_mocks.py))
+
+---
+
+# 19. Recommended repository artifact structure
+
+```text
+companion_v52_work/
+│
+├── decisions/
+│   ├── DR-01_RAF.md
+│   ├── DR-02_RPSI.md
+│   ├── DR-03_IFS.md
+│   ├── DR-04_NOETHER.md
+│   ├── DR-05_BA.md
+│   ├── DR-06_WCIG.md
+│   ├── DR-07_FISHER_RAO.md
+│   ├── CONTRACT_AMENDMENT_01.md
+│   └── APPROVAL_MANIFEST.json
+│
+├── A_concrete/
+│   ├── A01_raf_closure.py
+│   ├── A02_quantum_channel.py
+│   ├── A03_ifs_branch.py
+│   ├── A04_symmetry.py
+│   ├── A05_blahut_arimoto.py
+│   ├── A06_wcig_decoder.py
+│   ├── A07_fisher_transport.py
+│   ├── A08_wcig_fisher_composite.py
+│   ├── A09_semantic_fixed_point.py
+│   ├── verify_semantic_cycle.py
+│   └── SEMANTIC_REALIZATION_THEOREMS.md
+│
+├── B_concrete/
+│   ├── typed_composition.py
+│   ├── witness_ledger.py
+│   ├── error_semantics.py
+│   ├── verify_compatibility.py
+│   ├── verify_roundtrip.py
+│   └── SEMANTIC_IDENTIFICATION.md
+│
+├── C_kinetic_realization/
+│   ├── global_stability_theorem.md
+│   ├── verify_global_stability.py
+│   └── KINETIC_SCOPE.md
+│
+├── F_evidence/
+│   ├── observation_map.md
+│   ├── identifiability_register.md
+│   └── evidence_scope.json
+│
+├── certificates/
+│   ├── A01_A09_results.json
+│   ├── AT01_AT25_results.json
+│   ├── fixed_point_enclosure.json
+│   ├── independent_review.md
+│   └── SHA256SUMS
+│
+└── V52_INTEGRATION_AUDIT.md
+```
+
+---
+
+# 20. Approval record ready for ratification
+
+The following is the approval specification I recommend.
+
+```yaml
+decision_set: V52-SEMANTIC-REALIZATION-01
+
+status: PROPOSED_FOR_APPROVAL
+
+scope:
+  realization: binary_organizational_probability
+  unrestricted_domain_equivalence: false
+  biological_identification: false
+  experimental_validation: false
+
+common_carrier:
+  type: closed_probability_interval
+  lower: 1/8
+  upper: 7/8
+
+contract_amendments:
+  - realized_subcarrier_isomorphisms
+  - common_semantic_projection
+  - separate_posterior_witnesses
+  - explicit_fisher_unit_frame_section
+  - tagged_error_values
+  - synchronized_residual_policies
+
+decisions:
+  DR-01: probability_law_over_certified_RAF_alternatives
+  DR-02: binary_diagonal_depolarizing_channel
+  DR-03: affine_binary_IFS_nonuniform_branches
+  DR-04: continuous_unitary_swap_symmetry
+  DR-05: uniform_source_binary_BA_log2_distortion
+  DR-06: synchronized_channel_compatible_WCIG
+  DR-07: Fisher_Rao_unit_frame_geodesic_transport
+
+mathematical_targets:
+  composite_lipschitz_bound: 1/8
+  fixed_point_uniqueness: analytic
+  perturbation_amplification_bound: 8/7
+  unrestricted_universality: not_claimed
+
+required_before_release:
+  - artifact_implementation
+  - acceptance_test_execution
+  - approval_of_contract_amendments
+  - project_owner_ratification
+  - independent_proof_review
+  - immutable_source_manifest
+
+approval:
+  approver: null
+  timestamp: null
+  source_commit: null
+  artifact_manifest_sha256: null
+```
+
+Changes to an approved record must invalidate dependent certificates, as required by the current B-concrete contract. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v51_work/B_concrete/MISSING_A_ARTIFACTS.md))
+
+---
+
+# 21. What this resolves scientifically
+
+| Original open problem | Proposed mathematical resolution |
+|---|---|
+| No unrestricted seven-domain compatibility | Prove the obstruction and replace it with realized-subcarrier compatibility. |
+| No meaningful concrete A maps | Supply domain-derived RAF, quantum, IFS, symmetry, BA, WCIG and Fisher constructions. |
+| WCIG channel incompatibility | Inverse Gibbs representation theorem with complete score ambiguity characterization. |
+| Missing WCIG backward decoder | Construct synchronized Bayes inversion and separate observable pullback. |
+| Tangent-base mismatch | Oriented Fisher unit-frame section with explicit inverse. |
+| Missing O6–O7 composition | Exact nonuniform rational fixture and nontrivial Fisher transport. |
+| Only conditional fixed-point theorem | Explicit seven-stage contraction with bound $$1/8$$. |
+| Missing robustness theory | Quantitative fixed-point perturbation bound $$8/7$$. |
+| Only local synthetic stability | Global Lyapunov convergence and exponential synchronization. |
+| Biological interpretation ambiguity | Observation-map identifiability and evidence hierarchy. |
+| Missing formal approval | Decision-ready specification; ratification remains required. |
+| Missing independent verification | Explicit artifact and acceptance suite requirements; execution remains required. |
+
+---
+
+# 22. The stronger scientific thesis
+
+I would reformulate the companion's central contribution as follows:
+
+> Heterogeneous mathematical domains need not possess identical native state spaces to participate in a coherent feedback system. It is sufficient that they admit compatible realizations of a shared observable, synchronized residual policies, valid backward interpretations, and a globally contractive composition. Under these conditions, a unique coherent semantic orbit exists even when individual stages are expansive, conservative, noninvertible, or geometrically isometric. A concrete seven-stage realization demonstrates this principle, while explicit obstruction and identifiability results delimit its extension to unrestricted domains and biological systems.
+
+This changes the ambition from an unsupported assertion of universal equivalence into a framework with:
+
+- an **existence theorem**;
+- an **obstruction theorem**;
+- a **representation theorem**;
+- an **explicit nontrivial construction**;
+- a **uniqueness theorem**;
+- a **quantitative stability theorem**;
+- a **biological identifiability criterion**.
+
+That is the direction I would prioritize for v52.
+
+The most important achievement would not be obtaining a PASS label for seven interfaces. It would be establishing **why semantic composition is possible, exactly what information it preserves, what it necessarily discards, and under what conditions its fixed point is mathematically and scientifically identifiable**.
