@@ -103,6 +103,27 @@ hypotheses and conclusions are used.
   validation context, not the manuscript's intervention order,
   dynamic closure, or biological-autopoiesis claims.
 
+## Supported biological examples and their limits
+
+The revision may use the following primary-source examples. Each must
+appear with its citation and an explicit statement of what it does
+not establish. They are illustrations of particular structures, not
+validation of the manuscript's geometric or biological claims.
+
+| Example | Primary source | Permitted use | Not evidence for |
+|---|---|---|---|
+| RAF structure in *E. coli* metabolism | Sousa, Hordijk, Steel, and Martin, *Autocatalytic sets in E. coli metabolism*, J. Syst. Chem. 6:4 (2015), doi:10.1186/s13322-015-0009-7 | A real metabolic network can be represented as a large RAF under the authors' transformations and cofactor-catalyst conventions; useful for the RAF arc and for distinguishing combinatorial closure from dynamics. | Dynamic closure, kinetic viability, autopoiesis, or the manuscript's curvature/transport claims. The 1787-reaction/98% figure belongs to that transformed network and must not be transferred to iML1515 or another model without recomputation. |
+| Lactose-network hysteresis | Ozbudak et al., *Multistability in the lactose utilization network of Escherichia coli*, Nature 427, 737--740 (2004), doi:10.1038/nature02298 | History-dependent expression under the reported inducer/glucose protocol; useful for distinguishing state history from a memoryless response. | Invertible transport, holonomy, curvature, or multistability under natural lactose. The protocol uses the artificial inducer TMG; later work cautions against generalizing the hysteretic response to natural lactose. |
+| Diauxic transition and preculture dependence | Salvy and Hatzimanikatis, *Emergence of diauxie as an optimal growth strategy under resource allocation constraints in cellular metabolism*, PNAS 118:e2013836118 (2021), doi:10.1073/pnas.2013836118 | A model-based example of environment-dependent trajectories, proteome reallocation, and lag after carbon-source transitions; useful for motivating path/history language. | A controlled two-order comparison, a viability-kernel proof, or any curvature claim. It is a dynamic-model study, not a direct test of the manuscript's intervention relations. |
+| Sequence-dependent antibiotic response | Lorian and Ernst, *Activity of amikacin and ampicillin in succession and in combination*, Diagn. Microbiol. Infect. Dis. 11, 163--169 (1988), doi:10.1016/0732-8893(88)90019-3; Li and Tang, *Post-antibiotic effect induced by an antibiotic combination*, J. Antimicrob. Chemother. 54, 904--908 (2004), doi:10.1093/jac/dkh435 | In vitro evidence that the order and timing of two exposures can change an outcome in *E. coli*; useful for motivating typed ordered composition. | A general order law, a geometric mechanism, a clinical dosing recommendation, or evidence for holonomy/curvature. The results are strain-, dose-, and protocol-specific. |
+| Genome-scale knockout prediction | Monk et al., iML1515, Nat. Biotechnol. 35, 904--908 (2017), together with the manuscript's model-relative diagnostics | A source of model-based intervention predictions and a reminder that phenotype prediction is not mechanism identification. | Validation of dynamic closure, intervention order, viability margins, or biological autopoiesis. |
+
+For each example, the revision must state the biological system,
+the intervention or observation actually performed, the measured
+outcome, and the precise manuscript concept it illustrates. No
+curvature, holonomy, K threshold, or viability margin may be computed
+from these data without a separate model and proof.
+
 ## Audit material excluded from the revision
 
 The revision must not import the following, whether from the
@@ -313,6 +334,11 @@ Before v52 is considered complete:
    to primary sources and that established projection, holonomy,
    viability, RAF, optics, and stratification results are not
    presented as new contributions of the manuscript.
+9. Every biological example must have a primary-source citation, a
+   precise account of the intervention and measured outcome, and an
+   explicit boundary on what it does not establish. Secondary
+   summaries may guide the search but may not support a manuscript
+   claim.
 
 ## Deliverables
 
