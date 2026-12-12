@@ -22,13 +22,16 @@ main-source inputs are `pedagogical_guide_v52.tex` and
 - Cross-domain red flags with corrected examples: coordinate/unit
   changes, shared fixed points, and Legendre duality. No biological
   or curvature claim is inferred from these examples.
-- A claim-ledger and glossary supplement.
-- A minimal running example and counterexamples separating order,
-  reversibility, subdivision consistency, frame changes, resets,
-  discrete loop defects, and flat nontrivial holonomy.
+- A claim-ledger and glossary supplement, together with extended
+  counterexamples. The main text keeps the minimal examples needed
+  for the argument and cites the supplementary file.
+- A minimal running example and counterexamples in the supplement,
+  separating order, reversibility, subdivision consistency, frame
+  changes, resets, discrete loop defects, and flat nontrivial
+  holonomy.
 - An ``Established results and open problems'' table using the
-  journal-facing distinction between proved results and questions
-  still under investigation.
+  journal-facing distinction between proved results and open problems
+  or future work.
 - Primary-source biological examples with explicit scope limits:
   E. coli RAF structure, lactose-network hysteresis, diauxie, and
   sequence-dependent antibiotic response. These illustrate particular
@@ -50,8 +53,8 @@ The v52 checker verifies that:
 - the v52 manifest covers the source, supplement, plan, and checker.
 
 The main manuscript and supplement were built with pdfLaTeX/BibTeX
-in this workspace. The main build has 196 pages and the supplement
-has 4 pages; no undefined references or citations remain. PDFs and
+in this workspace. The main build has 197 pages and the supplement
+has 5 pages; no undefined references or citations remain. PDFs and
 LaTeX build artifacts are not included in the manifest.
 
 ## Scope limits

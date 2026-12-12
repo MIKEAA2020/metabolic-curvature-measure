@@ -54,6 +54,12 @@ def main():
 
     v51_source = (V51 / "companion_categorical_v51.tex").read_text()
     v52_source = MAIN.read_text()
+    supplement = (MANUSCRIPT / "companion_v52_supplement.tex").read_text()
+    require("\\input{minimal_examples_v52}" in supplement,
+            "supplement contains the extended counterexamples")
+    require("\\input{claim_ledger_v52}" in supplement and
+            "\\input{glossary_v52}" in supplement,
+            "supplement contains the claim ledger and glossary")
     require(abstract_block(v51_source) == abstract_block(v52_source),
             "v52 preserves the v51 abstract verbatim")
     require(abstract_block(V50_MAIN.read_text()) == abstract_block(v52_source),
@@ -64,9 +70,8 @@ def main():
     v51_inputs = inputs(v51_source)
     v52_inputs = inputs(v52_source)
     require(v52_inputs - v51_inputs == {
-        "pedagogical_guide_v52", "minimal_examples_v52",
-        "crossdomain_redflags_v52"},
-        "v52 adds only the pedagogical guide, minimal examples, and cross-domain red flags")
+        "pedagogical_guide_v52", "crossdomain_redflags_v52"},
+        "v52 adds only the pedagogical guide and cross-domain red flags")
     require(v51_inputs <= v52_inputs, "v52 preserves all v51 inputs")
     for name in sorted(v51_inputs):
         src = V51 / f"{name}.tex"
