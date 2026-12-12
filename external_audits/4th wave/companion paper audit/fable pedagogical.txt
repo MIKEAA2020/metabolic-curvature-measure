@@ -1,0 +1,124 @@
+### **Key Strengths of the Current Manuscript**
+1. **Conceptual Clarity in Distinctions**
+   - The text already excels in distinguishing:
+     - **Intervention relations** (e.g., deterministic lifts, nonunique adjustments, resets) from **geometric transport** (e.g., holonomy).
+     - **Order effects** (sequential optimization) from **holonomy** (reversible, subdivision-consistent paths).
+   - The separation of *viability* (trajectory bounds) from *final readout separation* is a critical refinement.
+
+2. **Mathematical Precision**
+   - The use of **fixed-normal Bregman** and **endpoint-set theorems** as anchor cases is strong.
+   - The explicit mention of **$K \geq 13$ all-times vs. $K \geq 5$ final-time** results shows attention to granularity.
+
+3. **Pedagogical Leverage Points**
+   - The **5-step organizing principle** you outline is already a roadmap for readers. The challenge is to **surface these steps more explicitly** in the prose.
+
+---
+
+### **Audit-Based Recommendations for Improvement**
+*(Focus: Expository Depth, Logical Flow, and Pedagogical Scaffolding)*
+
+#### **1. Strengthen the "Intervention Relations Before Holonomy" Thesis**
+**Current Issue:**
+The manuscript assumes familiarity with the distinction between relations and transport. While this is justified in advanced work, **explicitly motivating why this order matters** would help readers (especially those bridging applied math and biology).
+
+**Suggested Revision:**
+- **Add a "Why This Order?" Section** (early in the manuscript):
+  > *"Why compose intervention relations before claiming holonomy?
+  > In metabolic systems, interventions (e.g., drug doses, genetic knockouts) often produce **non-invertible, context-dependent effects**. Treating them as relations—rather than assuming they compose into reversible maps—avoids premature geometric interpretations. For example, a $L_1$ adjustment may depend on the current state in a way that violates subdivision consistency, yet still yield a scientifically meaningful order effect (e.g., hysteresis in enzyme kinetics). By separating these concerns, we avoid conflating:
+  > - **Local order effects** (e.g., sequential dosing altering final concentrations),
+  > - **Global transport properties** (e.g., holonomy in a fiber bundle),
+  > - **Viability constraints** (e.g., transient instability during transitions).
+  > This separation is not merely technical; it reflects the **causal structure** of metabolic interventions."*
+
+- **Visual Aid:**
+  Include a **small diagram** showing:
+  - Left: A **directed graph** of intervention relations (nodes = states, edges = typed relations).
+  - Right: A **curved path** labeled "transport" with annotations like "subdivision test failed here" or "reversible only on star-shaped domains."
+
+---
+
+#### **2. Clarify the "Seven Domains" Simplification**
+**Current Issue:**
+The text mentions "a simpler categorical center than requiring all seven proposed domains." This is cryptic without context.
+
+**Suggested Revision:**
+- **Explicitly List the Seven Domains (Briefly)**
+  Add a **1-paragraph boxed definition** (e.g., "The Seven Candidate Domains for Metabolic Interventions"):
+  > *"Previously, we considered seven candidate domains for metabolic curvature:
+  > 1. **Deterministic lifts** (graph of a map),
+  > 2. **$L_1$ adjustments** (nonunique relations),
+  > 3. **Physical resets** (noninvertible maps),
+  > 4. **Change-of-frame isomorphisms**,
+  > 5. **Conical stars** (compatible state spaces),
+  > 6. **Viability margins** (transient error bounds),
+  > 7. **Cross-domain readouts** (e.g., flux vs. concentration).
+  > We now show that **only three of these**—intervention relations, transport laws, and viability constraints—are necessary to derive the full theory. The others emerge as special cases or artifacts of specific proofs."*
+
+- **Link to the 5-Step Organizing Principle**
+  Show how each of the three core domains maps to your 5-step framework:
+  | **Domain**               | **Step in Framework**                          | **Key Question**                          |
+  |--------------------------|-----------------------------------------------|-------------------------------------------|
+  | Intervention relations   | Step 1 (Order)                                | Are readouts separable under composition? |
+  | Transport laws           | Step 2 (Holonomy)                             | Is transport reversible/subdivision-consistent? |
+  | Viability constraints    | Step 3 (Walls) + Step 4 (Viability)          | What are the worst-case trajectory errors? |
+
+---
+
+#### **3. Improve the "Walls" and "Viability" Sections**
+**Current Issue:**
+The terms **"walls"** (compatible conical stars) and **"viability"** (margin vs. error) are technical but could use **analogies or real-world examples**.
+
+**Suggested Revision:**
+- **For "Walls" (Conical Stars):**
+  > *"A **compatible conical star** is like a **safe operating region** in metabolic engineering. For example, in glycolysis, glucose concentration and ATP levels must lie within a convex hull where all intermediate reactions remain viable. A 'wall' here is not a physical barrier but a **mathematical boundary** ensuring that:
+  > - Physical resets (e.g., enzyme saturation) map consistently across stars,
+  > - Change-of-frame isomorphisms (e.g., switching between flux and concentration units) preserve the star’s geometry.
+  > *Failure to respect these walls leads to artifacts like 'phantom curvature'—apparent holonomy where none exists physically.*"
+
+- **For "Viability":**
+  Add a **table comparing $K \geq 13$ (all-times) vs. $K \geq 5$ (final-time)**:
+  | **Metric**               | **All-Times ($K \geq 13$)**                     | **Final-Time ($K \geq 5$)**                |
+  |--------------------------|-----------------------------------------------|-------------------------------------------|
+  | **Scope**                | Entire trajectory (transients included)      | Only terminal state                      |
+  | **Example**              | Glycolytic flux instability during dosing   | Steady-state ATP/ADP ratio                |
+  | **Key Theorem**          | Endpoint-set theorem (non-reversible paths)   | Fixed-normal Bregman (reversible case)    |
+  | **Biological Relevance**| Predicts **metabolic crashes** during transitions | Predicts **equilibrium shifts**           |
+
+---
+
+#### **4. Sharpen the Cross-Domain Interpretation Section**
+**Current Issue:**
+The warning about "shared vocabulary" or "shared fixed point" not sufficing for cross-domain comparisons is strong but could use **contrasting examples**.
+
+**Suggested Revision:**
+- **Add a "Red Flags for Cross-Domain Claims" List:**
+  > *"A common pitfall in metabolic modeling is assuming that:
+  > 1. **Shared terminology** (e.g., 'flux' and 'concentration' both use 'rate') implies transferable curvature.
+  >    - *Counterexample*: Flux curvature in a Michaelis-Menten enzyme may vanish when rescaled to concentration space.
+  > 2. **Shared fixed points** (e.g., steady-state concentrations) guarantee compatible transport.
+  >    - *Counterexample*: Two enzymes with identical $K_m$ may have opposite holonomy signs due to allosteric coupling.
+  > 3. **Mathematical duality** (e.g., Legendre transforms) preserves geometric properties.
+  >    - *Counterexample*: The Legendre transform of a convex potential may introduce non-physical saddle points.
+  >
+  > **Valid cross-domain claims require:**
+  > - An **explicit intervention relation** in both domains,
+  > - A **readout comparison** that accounts for domain-specific units (e.g., mol/L vs. mmol/min),
+  > - A **proof that the conclusion transfers** (e.g., 'holonomy in flux space implies curvature in concentration space only if the Jacobian is invertible')."*
+
+---
+
+#### **5. Structural Suggestions for the Full Manuscript**
+To implement these changes **without overhauling the math**, consider:
+1. **Preface with a "Reader’s Guide" Section**
+   - Outline the 5-step framework upfront, with page references.
+   - Example:
+     > *"This manuscript proceeds in five acts:
+     > **Act 1 (Order)**: We certify that intervention relations separate readouts (Section 2).
+     > **Act 2 (Transport)**: We test for holonomy (Section 3).
+     > **Act 3 (Walls)**: We construct compatible stars (Section 4).
+     > **Act 4 (Viability)**: We bound trajectory errors (Section 5).
+     > **Act 5 (Cross-Domain)**: We clarify when results transfer (Section 6)."*
+
+2. **Use "Theorem-Framework-Example" Triples**
+   For each major result, include:
+   - **Theorem Statement
