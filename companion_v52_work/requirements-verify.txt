@@ -1,0 +1,4 @@
+# Verification-only dependency for the exact/symbolic v52 checks.
+# Install into the isolated environment created by verify_release_v52.sh
+# or by verify_release_v52.py's bootstrap.
+sympy==1.14.0

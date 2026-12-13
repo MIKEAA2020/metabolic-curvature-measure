@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the v52 pedagogical revision without modifying v51."""
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -15,6 +16,41 @@ MAIN = MANUSCRIPT / "companion_categorical_v52.tex"
 BIB = MANUSCRIPT / "companion_refs_v52.bib"
 MANIFEST = WORK / "SHA256SUMS_v52.txt"
 SYNC = MANUSCRIPT / "sync_exports_v52.py"
+PINNED_SYMPY = "1.14.0"
+
+
+def bootstrap_verify_env():
+    """Re-exec in the pinned verification environment when needed."""
+    if os.environ.get("V52_VERIFY_NO_BOOTSTRAP") == "1":
+        return
+    venv = Path(os.environ.get("V52_VERIFY_VENV", ROOT / ".venv"))
+    python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    if python.exists():
+        check = subprocess.run(
+            [str(python), "-c",
+             f"import sympy; assert sympy.__version__ == '{PINNED_SYMPY}'"],
+            capture_output=True)
+        if check.returncode == 0:
+            if Path(sys.executable).resolve() != python.resolve():
+                os.execv(str(python),
+                         [str(python), str(Path(__file__).resolve()),
+                          *sys.argv[1:]])
+            return
+    else:
+        try:
+            import sympy
+            if sympy.__version__ == PINNED_SYMPY:
+                return
+        except ImportError:
+            pass
+        subprocess.run([sys.executable, "-m", "venv", str(venv)],
+                       check=True)
+    subprocess.run(
+        [str(python), "-m", "pip", "install", "--disable-pip-version-check",
+         "-r", str(WORK / "requirements-verify.txt")],
+        check=True)
+    os.execv(str(python),
+             [str(python), str(Path(__file__).resolve__), *sys.argv[1:]])
 
 
 def require(condition, message):
@@ -37,6 +73,7 @@ def inputs(source):
 
 
 def main():
+    bootstrap_verify_env()
     for name in [
         "companion_categorical_v52.tex",
         "companion_categorical_v52_standalone.tex",
@@ -111,6 +148,10 @@ def main():
         "V52_INTEGRATION_AUDIT.md",
         "companion_v52_work/MASTER_REVISION_PLAN.md",
         "companion_v52_work/verify_release_v52.py",
+        "companion_v52_work/verify_release_v52.sh",
+        "companion_v52_work/requirements-verify.txt",
+        "companion_v52_work/VERIFICATION.md",
+        "companion_v52_work/.gitignore",
         "companion_v52_work/manuscript/companion_categorical_v52.tex",
         "companion_v52_work/manuscript/companion_categorical_v52_standalone.tex",
         "companion_v52_work/manuscript/companion_categorical_v52.txt",

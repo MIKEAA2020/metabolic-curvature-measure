@@ -52,9 +52,6 @@ main-source inputs are `pedagogical_guide_v52.tex` and
 - Native-interface checks for RAF pruning outside the realized
   support, IFS mean semiconjugacy and branch channels, unitary
   swap/conservation, and the BA derivative bound.
-- Native-interface checks for RAF pruning outside the realized
-  support, IFS mean semiconjugacy and branch channels, unitary
-  swap/conservation, and the BA derivative bound.
 - A global Lyapunov/synchronization theorem for the existing
   synthetic kinetic network. This strengthens the synthetic example
   only; it does not supply biological kinetics or all-times threshold
@@ -76,6 +73,13 @@ The v52 checker verifies that:
 - version identifiers, bibliography, and synchronized exports are
   consistent;
 - the v52 manifest covers the source, supplement, plan, and checker.
+
+Verification dependencies are pinned in
+`companion_v52_work/requirements-verify.txt` (`sympy==1.14.0`).
+`verify_release_v52.sh`, or a direct
+`python3 companion_v52_work/verify_release_v52.py`, creates/reuses the
+project `.venv` and re-executes inside it; no manual `PYTHONPATH` is
+required. The verifier was run with that environment and passed.
 
 The main manuscript and supplement were built with pdfLaTeX/BibTeX
 in this workspace. The main build has 200 pages and the supplement

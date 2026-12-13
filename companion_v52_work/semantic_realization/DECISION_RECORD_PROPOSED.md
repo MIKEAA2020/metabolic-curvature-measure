@@ -84,14 +84,13 @@ they establish only the listed finite checks.
 | DR-07 | `verify_semantic_cycle.py` and `verify_semantic_cycle_checks.py` | Fisher transport identities, fixture, fixed-point enclosure, and perturbation bound | Does not identify a full statistical tangent bundle. |
 | Synthetic kinetic example | `C_kinetic_realization/verify_global_stability.py` | Symbolic Lyapunov and cyclic identities for the stated synthetic system | Separate from biological kinetics, experimental validation, and all-times viability. |
 
-The release verifier passed on 2026-12-07 when run with
-`PYTHONPATH=/tmp/v51deps`, which supplied SymPy 1.14.0 in this workspace.
-A plain invocation under the default Python 3.11.2 environment fails
-because `sympy` is not installed. The temporary dependency directory is
-not a repository artifact; a pinned verification dependency declaration
-and clean-environment run remain release tasks. The repository's
-`V52_INTEGRATION_AUDIT.md` records an earlier PDFLaTeX/BibTeX build;
-no TeX engine was available for a fresh build in the present review.
+Verification dependencies are pinned in
+`companion_v52_work/requirements-verify.txt` (`sympy==1.14.0`). The
+`verify_release_v52.sh` wrapper, or a direct
+`python3 companion_v52_work/verify_release_v52.py` invocation, creates
+or reuses the project `.venv` and runs the verifier there; no manual
+`PYTHONPATH` is required. The repository's `V52_INTEGRATION_AUDIT.md`
+records the verification run and the earlier PDFLaTeX/BibTeX build.
 
 ## Residual risks and release gates
 
@@ -102,9 +101,10 @@ no TeX engine was available for a fresh build in the present review.
 - No biological observation map, biological identification, or
   experimental validation is supplied by this realization.
 - Unrestricted native-domain equivalence remains excluded by design.
-- The clean-checkout verification environment is not yet declared
-  reproducibly; specify and pin the dependencies, then rerun the release
-  verifier from that environment.
+- The verification environment is declared in
+  `requirements-verify.txt` and `VERIFICATION.md`, with a project
+  `.venv` bootstrap. Rerun the verifier from that environment after
+  any source or decision-record edit.
 - Before release, bind approval to the frozen source commit and
   `SHA256SUMS_v52.txt`; record the approver, UTC timestamp, review
   artifact/path, verifier command and environment, and any conditions.
