@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Figures for M1 (active-set curvature) and M3 (epistasis + path
-dependence). English labels (manuscript language). All data from
-download/m1_m3/."""
+"""Figures for M1 (sampled response with thresholded event-stencil
+labels) and M3 (epistasis + path dependence). English labels
+(manuscript language). All data from download/m1_m3/."""
 import argparse
 import json
 import os
@@ -57,7 +57,7 @@ def sweep_figure(tag, title, fname, xlabel):
     pos = (D2 > 0) & np.isfinite(D2)
     ax.semilogy(t[pos], D2[pos], ".", ms=2.5, color=C_NE)
     ax.semilogy(t[ev > 0], np.maximum(D2[ev > 0], 1e-16), "o", ms=4,
-                color=C_EV, label="active-set event")
+                color=C_EV, label="thresholded event stencil")
     ax.set_ylabel("$D_2$\n(second-order\nresponse)")
     ax.legend(loc="best", frameon=False)
     ax.set_yscale("log")
@@ -73,7 +73,7 @@ def sweep_figure(tag, title, fname, xlabel):
     r = S["sweeps"].get(tag, {})
     mass = r.get("D2_mass_on_events")
     axes[0].text(0.02, 0.92,
-                 f"{evn} events; D$_2$ mass on events = "
+                 f"{evn} labeled stencils; sampled D$_2$ share = "
                  f"{mass:.6f}" if mass is not None else "",
                  transform=axes[0].transAxes, va="top", fontsize=8,
                  color=C_EV)
@@ -156,10 +156,10 @@ def summary_figure():
     ax.set_xticks(range(1, len(tags) + 1))
     ax.set_xticklabels([str(S["sweeps"][t]["n_events"]) for t in tags],
                        fontsize=7)
-    ax.set_xlabel("sweep (x = #events)")
+    ax.set_xlabel("sweep (x = #labeled stencils)")
     ax.set_ylabel("sampled $D_2$ (grid-point L1 norm)")
-    ax.set_title("(a) event (red) vs off-event (gray)")
-    ax.set_xlabel("run (ticks = detected event count; same order as panels b--c)")
+    ax.set_title("(a) labeled vs unlabelled stencils")
+    ax.set_xlabel("run (# labeled stencils)")
     ax = axes[1]
     ax.bar(range(len(tags)), mass, color=C_MAIN, alpha=0.85)
     ax.set_ylim(0.9, 1.0000001)
@@ -167,8 +167,8 @@ def summary_figure():
     ax.set_xticklabels([l.replace("iml ", "").replace("kd ", "")
                         for l in labels], rotation=60, ha="right",
                        fontsize=6.5)
-    ax.set_ylabel("fraction of summed sampled $D_2$ at events")
-    ax.set_title("(b) event-point share of sampled $D_2$")
+    ax.set_ylabel("fraction of $D_2$ on labels")
+    ax.set_title("(b) sampled $D_2$ share")
     ax = axes[2]
     ax.bar(range(len(tags)), auc, color="#ff7f0e", alpha=0.9)
     ax.set_ylim(0.5, 1.02)
@@ -176,8 +176,8 @@ def summary_figure():
     ax.set_xticklabels([l.replace("iml ", "").replace("kd ", "")
                         for l in labels], rotation=60, ha="right",
                        fontsize=6.5)
-    ax.set_ylabel("rank AUC (event vs non-event)")
-    ax.set_title("(c) $D_2$ ranking of event labels")
+    ax.set_ylabel("AUC (label vs no label)")
+    ax.set_title("(c) stencil-label discrimination")
     fig.savefig(os.path.join(OUT, "fig_m1_summary.png"))
     plt.close(fig)
     print("saved fig_m1_summary.png")

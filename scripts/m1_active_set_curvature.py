@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-M1 -- Second-order finite differences of the lexicographic-pFBA response
-path vs active-set switches (iML1515 + iJO1366 replication).
+M1 -- Second-order finite differences of lexicographic-pFBA response
+paths, summarized against thresholded support/bound-mask stencil labels
+(iML1515 + iJO1366 replication).
 
-Executes the strengthened M1 from the joint assessment of the six
-"unifying object" audits (opus Route C1, upgraded to the FBA
-active-set verification specified by the user):
+Records deterministic lexicographic-pFBA paths from the strengthened
+M1 analysis and compares their finite-grid responses with thresholded
+support/bound-mask stencil labels:
 
   * sweep a scalar parameter theta (glucose uptake, O2 uptake, or gene
     knockdown capacity c) over a fine grid;
@@ -15,19 +16,20 @@ active-set verification specified by the user):
   * first-order response   D1_k = ||v_{k+1} - v_k||_1
   * second-order response  D2_k = ||v_{k+1} - 2 v_k + v_{k-1}||_1
     (discrete curvature of the solution path);
-  * operational active-set events: change of the material support
-    S(theta) or the binding set B(theta) between theta_{k-1} and
-    theta_{k+1} (robustness thresholds 1e-6 / 1e-5);
-  * tests: D2 mass concentration on events, fold enrichment,
-    Mann-Whitney, rank AUC, turning angle, piecewise-affine segment
-    residuals.
+  * operational event-stencil labels: change of the thresholded
+    nonzero-flux support S(theta) or material bound mask B(theta)
+    between theta_{k-1} and theta_{k+1} (thresholds 1e-6 / 1e-5);
+    these labels are not solver-basis certificates, and one support
+    transition may label two adjacent centered stencils;
+  * tests: sampled D2 concentration on labeled stencils, enrichment,
+    Mann-Whitney, rank AUC, turning angle, piecewise-affine segment-fit
+    residuals; none of these is an LP-basis/chamber certification.
 
 Theory anchor: for a parametric LP whose parameter enters constraint
-bounds linearly, the lexicographic optimum path is piecewise affine in
-theta with breakpoints at active-set (basis) changes, so the path's
-second derivative is a measure supported on those changes -- the
-discrete analogue of curvature singular at stratum boundaries (mpLP
-critical-region picture).
+bounds linearly, an exactly selected continuous PWA map has a
+distributional second derivative supported on its chamber creases.
+The stored S/B masks are thresholded diagnostics for those data; they
+do not identify the exact basis or crease set by themselves.
 
 Outputs -> <repository-root>/download/m1_m3/ :
   m1_<tag>.npz            raw sweep data (V, S, B, S5, B5, growth, t)

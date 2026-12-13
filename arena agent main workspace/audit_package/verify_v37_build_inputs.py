@@ -4,7 +4,7 @@ import re
 import sys
 
 root = Path(__file__).resolve().parent
-source = root / 'journal_manuscript_v37_audit_implemented.tex'
+source = root / 'journal_manuscript_v37_audit_integrated.tex'
 manifest = root / 'V37_BUILD_INPUTS_SHA256.txt'
 
 

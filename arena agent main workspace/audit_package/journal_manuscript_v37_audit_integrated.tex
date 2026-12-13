@@ -281,34 +281,31 @@
 
 \begin{abstract}
 \noindent
-Flux balance analysis (FBA) is a linear-programming method that predicts
-reaction rates consistent with mass balance and capacity limits while
-optimizing a chosen objective. If several flux patterns are equally
-optimal, a tie-breaking rule selects one. We study how this selected
-flux pattern changes as nutrient or enzyme bounds vary. Our empirical
-score is the largest sampled change in reaction-flux slope along one
-specified path; reaction scores are combined through gene--protein--reaction
-rules to produce a gene-level score. This path-based statistic is not
-the curvature of the model over the full parameter space.
-We prove that, under a fixed finite sequence of optimization-based
-tie-breaks with a unique final flux vector at each parameter setting,
-the selected flux map is affine within finitely many parameter regions.
-Continuity between regions requires the neighboring solutions to match
-at their shared boundaries. Within a primal--dual-certified
-two-parameter uptake domain, resolved score peaks are accounted for by
+Flux balance analysis (FBA) predicts reaction rates consistent with
+mass balance and capacity limits while optimizing an objective. When
+several flux patterns are optimal, a tie-break selects one. We examine
+this selected pattern as nutrient or enzyme bounds vary. Our empirical
+score is the largest sampled change in reaction-flux slope along a
+specified path; gene--protein--reaction rules combine reaction scores
+into a gene-level score. This path statistic is not ambient curvature
+over the full parameter space.
+We prove that a fixed finite sequence of optimization stages with fixed
+objectives and piecewise-affine right-hand sides has a finite
+piecewise-affine selected map under a unique final flux; in this class,
+uniqueness also yields continuity. On a primal--dual-certified
+two-parameter uptake domain, resolved peaks are accounted for by
 corners in the prescribed path rather than changes in the local
-flux-response rule. This result is limited to the certified domain,
-path, and selection rule.
-In one \emph{E.~coli} carbon-depletion transcriptome panel, the score is
+flux-response rule. This conclusion is limited to that domain, path,
+and selector.
+In one \emph{E.~coli} carbon-depletion transcriptome panel, scores are
 positively associated with response across $424$ genes (Pearson
-$r=+0.395$; baseline-adjusted partial $r=+0.269$). Its gene ranking is
-nearly identical to that of maximum associated flux ($\rho_S=0.99998$),
-so these data do not establish a distinct active-set signal. A separate
-proteome reanalysis shows a weak negative association ($r=-0.093$,
-$358$ genes; the operon-cluster interval includes zero), which is not an
-equivalence test and does not establish translation buffering. The
-findings are protocol-specific associations, not independent validation
-or causal evidence.
+$r=+0.395$; baseline-adjusted partial $r=+0.269$) but nearly rank-equivalent
+to maximum associated flux ($\rho_S=0.99998$); a distinct active-set
+signal is not established. A proteome reanalysis shows a weak negative
+association ($r=-0.093$, $358$ genes; the operon-cluster interval
+includes zero), not an equivalence test or evidence of translation
+buffering. These are protocol-specific associations, not independent
+validation or causal evidence.
 \end{abstract}
 
 \medskip
@@ -413,7 +410,7 @@ appendices.
 
 
 
-\subsection{The atomic curvature measure}
+\subsection{The facet-supported curvature measure}
 
 Let a metabolic network be described by a stoichiometric matrix
 $S \in \RR^{k \times m}$ balancing $m$ reactions among $k$
@@ -446,46 +443,49 @@ states the ambient measure for a generic continuous piecewise-affine
 map; for the FBA selector, take $f=v^*$. The upper-bound vector remains
 $\bar u(\theta)$ as in Eq.~\eqref{eq:fba_lp}.
 
-\begin{definition}[Atomic curvature measure]\label{def:mu}
+\begin{definition}[Facet-supported curvature measure]\label{def:mu}
 Let $f : \Omega \to \RR^m$ be a continuous, piecewise-affine map
 defined over a polyhedral complex $\CC$ covering $\Omega \subset
-\RR^p$. Across each codimension-one boundary facet $F$ shared by
-adjacent chambers $\tau^-$ and $\tau^+$, let
+\RR^p$. Across each codimension-one facet $F$ shared by adjacent
+chambers $\tau^-$ and $\tau^+$, let
 \[
 [\nabla f]_F
 = \left.\nabla f\right|_{\tau^+} - \left.\nabla f\right|_{\tau^-}
 = K_{\tau^+} - K_{\tau^-}
 \;\in\; \RR^{m \times p}
 \]
-denote the jump in the gradient. Let $n_F \in \RR^p$ be the unit
-normal vector pointing from $\tau^-$ to $\tau^+$, and let $|F|$ denote
-the $(p-1)$-dimensional area (Hausdorff measure) of the facet. The
-\emph{atomic curvature measure} is the matrix-valued Radon measure
+denote the gradient jump. Let $n_F \in \RR^p$ be the unit normal
+pointing from $\tau^-$ to $\tau^+$, and let $|F|$ denote the
+$(p-1)$-dimensional Hausdorff measure of $F$. The distributional
+Hessian is the facet-supported matrix-valued Radon measure
 \[
-\mu \;=\; D^2 f \;=\; \sum_{F} A_F \, \delta_F,
+\mu = D^2 f
+= \sum_F [\nabla f]_F \otimes n_F\,\HH^{p-1}|_F
+= \sum_F A_F\,\sigma_F,
 \qquad
-A_F \;=\; [\nabla f]_F \otimes n_F \; |F| \;\in\; \RR^{m \times p \times p},
+A_F=[\nabla f]_F\otimes n_F\,|F|,
 \]
-where $\delta_F$ is the normalized $(p-1)$-dimensional Hausdorff
-measure on $F$ (a Dirac mass when $p=1$), and $\otimes$ denotes the
-outer tensor product. Each atom therefore combines the gradient jump,
-its normal orientation, and the facet area.
+where $\sigma_F=|F|^{-1}\HH^{p-1}|_F$ is normalized Hausdorff
+measure on $F$, and $A_F$ is the integrated facet mass. Reversing the
+orientation exchanges the two traces and replaces $n_F$ by $-n_F$,
+so the tensor $[\nabla f]_F\otimes n_F$ is orientation-invariant.
+For $p>1$, $A_F$ is not a point atom; when $p=1$, $\sigma_F$ is a
+Dirac mass at the breakpoint and $A_F$ is the slope jump.
 \end{definition}
 
 Because the gradient is constant within each chamber, the classical
 second derivative is zero there. Its distributional derivative is
-concentrated on the boundary facets, with density given by the jump
-tensor $A_F$. When $p=1$, the facets are breakpoint locations and the
-atoms encode the corresponding slope changes. Thus the measure records
-creases between chambers rather than smooth curvature within them.
+concentrated on codimension-one facets, with the stated tensor density.
+There is no additional mass on lower-dimensional strata. For $p=1$,
+the facets are breakpoint coordinates and the facet-supported measure
+reduces to point masses in the slope jumps.
 
 \begin{remark}[Support]\label{rem:support}
-$\mu$ is concentrated exclusively on the $(p-1)$-skeleton of $\CC$.
-The $(p-2)$-skeleton carries a different object altogether --- the
-angle-defect layer of Proposition~\ref{prop:seclaw} --- and the two
-must not be conflated. For one-dimensional parameter cuts ($p=1$),
-the facets reduce to discrete breakpoint coordinates and the atoms
-are precisely the scalar jumps in slope.
+$\mu$ is concentrated on the $(p-1)$-skeleton of $\CC$. The
+$(p-2)$-skeleton can carry the distinct Monge--Amp\`ere point-mass
+layer of Proposition~\ref{prop:seclaw}; these objects must not be
+conflated. For $p=1$, the facets are breakpoints and the Hessian
+measure is a sum of point masses.
 \end{remark}
 
 The measure uses the standard distributional Hessian framework for
@@ -573,20 +573,21 @@ it is not the full entrywise ambient norm, and subsequent per-gene
 max aggregation is an additional operation.
 
 For a scalar reaction trajectory $f(t)=v_r^*(\theta(t))$ sampled on
-a uniform mesh of step $h$, if every slope-change event in the open
-interval $(t_1,t_{N-1})$ is resolved and the affected second-difference
+a uniform mesh of step $h$, if every slope-change event in
+$[t_1,t_{N-1}]$ is resolved and the affected second-difference
 stencils do not overlap, then
 \[
 \frac1h\sum_{j=1}^{N-1}|f(t_{j+1})-2f(t_j)+f(t_{j-1})|
-=\sum_e |\Delta\dot f_e|.
+=\sum_{e:\,t_e\in[t_1,t_{N-1}]} |\Delta\dot f_e|.
 \]
-The sum-form finite-difference diagnostic is the total variation of
-the path derivative when events are resolved, including both chamber
-changes and path corners. Events in the first or last mesh cell receive
-only one-sided stencils and require separate endpoint accounting; the
-identity above concerns events strictly inside the stencil range
-$(t_1,t_{N-1})$. This identity is distinct from the empirical peak predictor, which
-takes a maximum over sampled stencils. If all
+An event exactly at $t_1$ or $t_{N-1}$ is fully captured by its centered
+stencil. Events in the first or last mesh cell, strictly outside this
+covered interval, have only one sampled hat weight and are attenuated;
+they require separate endpoint accounting. The sum-form diagnostic
+therefore recovers total variation only over its covered event range,
+including both chamber changes and path corners. This identity is
+distinct from the empirical peak predictor, which takes a maximum over
+sampled stencils. If all
 relevant events are grid-aligned and their stencils do not overlap,
 the reaction-level peak equals $\max_e|\Delta\dot v_e|$; for
 off-grid events or overlapping stencils it is mesh-dependent and
@@ -620,6 +621,120 @@ zero. Non-overlap lets these contributions sum event by event. This
 proves the formula under the stated resolution condition. \qed
 \end{proof}
 
+\begin{proposition}[Affine-map reduction of the sampled path score]
+\label{prop:affine-score-reduction}
+Let $t_j=jh$ and suppose the sampled flux map is
+$v(\theta)=K\theta+d$ at all sample points. For $1\le j<N$, set
+\[
+b_j=\frac{\theta_{j+1}-2\theta_j+\theta_{j-1}}{h},
+\qquad B=\operatorname{conv}\{\pm b_j:1\le j<N\}.
+\]
+For reaction $r$, write $v_r(\theta)=k_r^\top\theta+d_r$ and define
+the support function $h_B(k)=\sup_{b\in B}k^\top b$. Then
+\[
+M_r^{\rm peak}=\max_j|k_r^\top b_j|=h_B(k_r),
+\qquad
+\kmu(g;\theta)=\max_{r\in R(g)}h_B(k_r),
+\]
+with score zero if $R(g)=\varnothing$, as in
+Definition~\ref{def:kmu}. Thus on an affine domain the score measures reaction sensitivity in
+the directions excited by changes in the prescribed input velocity;
+it does not require a flux-map crease. For the two-input
+$(q_{\rm glc},q_{O_2})$ path, let
+$A_i=\max_j|b_{j,i}|$. Then
+\[
+\left|M_r^{\rm peak}-A_{\rm glc}|k_{r,\rm glc}|\right|
+\le A_{O_2}|k_{r,O_2}|.
+\]
+If an affine fit has per-reaction residual at most $\epsilon_r$ at
+every sampled node, add $4\epsilon_r/h$ to the right-hand side. In
+particular, for $R(g)\ne\varnothing$,
+\[
+\left|\kmu(g;\theta)-A_{\rm glc}\max_{r\in R(g)}|k_{r,\rm glc}|\right|
+\le\max_{r\in R(g)}\left(A_{O_2}|k_{r,O_2}|+\frac{4\epsilon_r}{h}\right).
+\]
+For an empty reaction set both the score and its proxy are zero.
+\end{proposition}
+\begin{proof}
+Substitution of $v_r(\theta_j)=k_r^\top\theta_j+d_r$ into the
+second difference gives $h^{-1}\Delta^2v_{r,j}=k_r^\top b_j$.
+Because $B$ is the convex hull of the signed stencil directions,
+$h_B(k_r)=\max_j|k_r^\top b_j|$. For the two-input bound, compare
+$\max_j|k_{r,\rm glc}b_{j,\rm glc}+k_{r,O_2}b_{j,O_2}|$ with
+$|k_{r,\rm glc}|\max_j|b_{j,\rm glc}|$ and use
+$|\max_j|x_j+y_j|-\max_j|x_j||\le\max_j|y_j|$.
+A nodewise residual bounded by $\epsilon_r$ contributes at most
+$4\epsilon_r/h$ to any normalized second difference. The maximum
+operator is 1-Lipschitz in the sup norm, giving the gene-level bound.
+\end{proof}
+
+\begin{proposition}[Triangular observation formula for path curvature]
+\label{prop:triangular-observation}
+Let $f$ be continuous on an interval containing
+$[t_j-h,t_j+h]$, and suppose its distributional second derivative
+$\nu=D^2f$ is a signed Radon measure there. For every stencil whose
+support lies in the interval,
+\[
+\frac{f(t_j+h)-2f(t_j)+f(t_j-h)}{h}
+=\int\left(1-\frac{|s-t_j|}{h}\right)_+\,d\nu(s).
+\]
+This identity includes discrete slope jumps, absolutely continuous
+curvature, and their superposition; no event-separation assumption is
+required. For a single isolated interior jump $J$ of $f'$ at relative
+phase $\alpha\in[0,1]$ in a mesh cell, the two affected normalized
+stencils have signed values $(1-\alpha)J$ and $\alpha J$, so the
+sampled peak is $|J|\max\{\alpha,1-\alpha\}$. Stencils omitted at the
+ends of a finite sampling interval can attenuate boundary-cell events.
+If each sampled value has error at most $\epsilon$, the normalized
+stencil error is at most $4\epsilon/h$.
+\end{proposition}
+\begin{proof}
+The triangular hat
+$\phi_{j,h}(s)=(1-|s-t_j|/h)_+$ has distributional second derivative
+$\phi_{j,h}''=h^{-1}(\delta_{t_j-h}-2\delta_{t_j}+\delta_{t_j+h})$.
+The definition of $D^2f$ gives
+$\int\phi_{j,h}\,d\nu=\langle f,\phi_{j,h}''\rangle$, which is the
+stated finite difference. Evaluating the hat at an isolated jump gives
+the two phase weights; the residual bound follows from the triangle
+inequality on the three stencil values.
+\end{proof}
+
+\begin{proposition}[Line-integrated variation across a PWL crease complex]
+\label{prop:line-integrated-tv}
+Let $p\ge2$, let $f$ be a scalar continuous piecewise-affine function
+on a bounded polyhedral window $\Omega\subset\RR^p$, and consider its
+interior facets $F$. Write the signed Hessian density on $F$ as
+$a_F n_F\otimes n_F$, with $n_F$ a unit normal. Fix a unit direction
+$u$ and, for almost every $y\in u^\perp$, sum the absolute jumps in
+the unit-speed directional derivative of $f$ at all interior facet
+crossings of the line $y+\RR u$. Then
+\[
+\int_{u^\perp}\sum_{e\text{ on }y+\RR u}
+|\Delta\dot f_e|\,dy
+=\sum_F|a_F|\,|u^\top n_F|^2\,\HH^{p-1}(F).
+\]
+Averaging $u$ uniformly on $S^{p-1}$ gives
+\[
+\mathbb E_u\int_{u^\perp}\sum_e|\Delta\dot f_e|\,dy
+=\frac1p\sum_F|a_F|\,\HH^{p-1}(F).
+\]
+The right-hand side is $1/p$ times the total variation of this
+rank-one scalar Hessian under the Frobenius norm; it is not the
+entrywise matrix norm or the gene-level maximum used for $\kmu$.
+\end{proposition}
+\begin{proof}
+At a transverse crossing of $F$, continuity and piecewise affinity give
+$[\nabla f]_F=a_Fn_F$, so
+$|\Delta\dot f|=|a_F|\,|u^\top n_F|$. Orthogonal projection of $F$
+onto $u^\perp$ has area
+$|u^\top n_F|\HH^{p-1}(F)$. Integrating the crossing contribution
+facet by facet proves the first identity; tangent and edge-coincident
+lines form a null set and contribute zero. Finally,
+$\mathbb E_u[(u^\top n_F)^2]=1/p$ for a uniformly distributed unit
+direction, proving the average formula. The Frobenius norm of
+$a_F n_F\otimes n_F$ is $|a_F|$.
+\end{proof}
+
 \begin{remark}[Interpretation and resolution]
 For a piecewise-affine flux map on a piecewise-linear path, second
 differences can occur at active-set crossings or path corners. The
@@ -648,9 +763,9 @@ rules and paths. For the locked reference path, the path/map event split
 is now quantified on $\mathcal D$; the alternative paths are not
 primal--dual certified, and neither the split nor the score is invariant
 by theorem over all paths or selectors. The ambient value--flux coupling
-theorem is a mathematical result about $D^2v^*$ and $D^2\Phi$; it is
-not used to claim that the empirical gene-level score is an objective
-contraction of the same measure.
+theorem gives the distributional value--flux decomposition, including
+the tolerance residual; it is not used to identify the empirical
+gene-level score with an objective contraction of the same measure.
 \end{remark}
 
 \subsection{The value-function layer (Alexandrov)}
@@ -669,25 +784,35 @@ selected-flux Hessian is conditional on Assumption~\ref{ass:lex}; the
 empirical score is a separate pathwise statistic.
 
 \begin{proposition}[Properties of the value-function layer]\label{prop:alex}
-Let the capacity bounds $\ell(\theta)$ and $u(\theta)$ depend
-affinely on $\theta$, with the LP feasible and bounded, and let
-$\Phi(\theta) = \max\{ c^\top v : Sv = 0,\ \ell(\theta) \le v \le
-u(\theta)\}$. The optimal value function $\Phi(\theta)$ is concave,
-continuous, and piecewise affine (pointwise infimum of affine dual
-objectives over a $\theta$-independent dual feasible set). By
-Alexandrov's theorem \citep{alexandrov1939}, its negative
-$-\Phi(\theta)$ carries a symmetric, positive semidefinite,
-locally finite matrix-valued Hessian measure $D^2(-\Phi)$ (finite on
-compact parameter subsets). This value-layer
-curvature depends solely on the network bounds and stoichiometry, and
-is completely invariant to how ties are broken between alternative
-optimal flux solutions. Concavity fails in general under OR
-(isoenzyme) GPR rules for simultaneous multi-gene capacity vectors;
-single-gene axes, exchange-bound families, and AND-only subnetworks
-retain it. For OR-containing rules the value function remains
-continuous piecewise affine and carries the signed crease measure of
-Proposition~\ref{prop:semiconvex}; only the Monge--Amp\`ere layer
-requires the concave class.
+Let $\Theta\subset\RR^p$ be a convex polyhedral parameter domain on
+which the capacity bounds $\ell(\theta)$ and $u(\theta)$ are affine,
+and suppose the fixed-matrix LP
+\[
+\Phi(\theta)=\max\{c^\top v:Sv=0,\ \ell(\theta)\le v\le u(\theta)\}
+\]
+is feasible and bounded for every $\theta\in\Theta$. Then $\Phi$ is
+concave, continuous, and piecewise affine, as follows from the
+$\theta$-independent dual feasible polyhedron after quotienting its
+lineality. By Alexandrov's theorem \citep{alexandrov1939},
+$-\Phi$ carries a symmetric, positive-semidefinite, locally finite
+matrix-valued Hessian measure $D^2(-\Phi)$ (finite on compact
+parameter subsets). This value-layer curvature depends on the
+objective vector $c$, stoichiometric matrix $S$, and bound data
+$\ell,u$, but not on the rule used to select among alternative
+optimal flux solutions.
+
+Under multiplicative min/max gene--protein--reaction (GPR) semantics
+with finitely many affine activity inputs, concavity can fail for
+simultaneous multi-gene perturbations when OR rules occur. Concavity
+is retained on reference-anchored single-gene knockdown axes, where
+one activity varies in $[0,1]$ and every other activity is fixed at
+$1$, for exchange-bound families affine in the parameters, and for
+AND-only subnetworks, provided the corresponding LPs remain feasible
+and bounded on the domain. For OR-containing rules under these same
+feasibility and boundedness hypotheses, finite branch refinement gives
+a continuous piecewise-affine value function with the signed crease
+measure of Proposition~\ref{prop:semiconvex}; only the Alexandrov
+Monge--Amp\`ere construction used here requires the concave class.
 \end{proposition}
 
 The value function $\Phi(\theta)$ records the maximum objective value
@@ -722,29 +847,36 @@ mass has log--log slope $1.000$.
 
 \begin{proposition}[Dual optimal face identity]\label{prop:dualface}
 Let the affine bounds be $u(\theta)=u_0+U\theta$ and
-$\ell(\theta)=\ell_0+L\theta$ for a $p$-parameter LP. At a vertex
-$\theta_v$ of the concave value function lying in the interior of the
-parameter domain, let $\mathcal D^*(\theta_v)$ be the active dual
-optimal face, understood modulo the lineality space $\ker S^\top$ in
-the free dual variables. Under the value-function
-representation proved below, the $p$-dimensional Alexandrov
-Monge--Amp\`ere atom of $-\Phi$ is the $p$-volume of the normal fan,
-which is the image of that face under the dual-gradient map
-$\mathcal T(y,w^+,w^-)=-U^\top w^+ + L^\top w^-$:
+$\ell(\theta)=\ell_0+L\theta$ for a $p$-parameter LP with fixed
+stoichiometric matrix and objective. Assume there is an open ball
+$B\subset\RR^p$ containing $\theta_v$ on which the primal is feasible
+and has a finite optimum, and let $\theta_v$ be an interior vertex of
+the polyhedral value-function subdivision. Let $\mathcal D$ be the
+dual feasible polyhedron and
+$\mathcal L=\{(z,0,0):S^\top z=0\}$ its lineality space. Write
+$\overline{\mathcal D}=\mathcal D/\mathcal L$ for the pointed quotient,
+and let $\overline{\mathcal D}^{*}(\theta_v)$ be its active optimal
+face. With
+$\mathcal T(y,w^+,w^-)=-U^\top w^+ + L^\top w^-$, the
+$p$-dimensional Alexandrov Monge--Amp\`ere mass of
+$g=-\Phi$ at $\theta_v$ is
 \[
-\det D^2(-\Phi)(\{\theta_v\})
-=\mathcal L^p(\partial(-\Phi)(\theta_v))
-=\mathcal L^p\!\left(\mathcal T(\mathcal D^*(\theta_v))\right).
+\det D^2g(\{\theta_v\})
+=\mathcal L^p(\partial g(\theta_v))
+=\mathcal L^p\!\left(\mathcal T\bigl(\overline{\mathcal D}^{*}(\theta_v)\bigr)\right).
 \]
-The atom is zero when this image is lower-dimensional. At a boundary
-point of the parameter domain, the normal cone of the domain must be
-added to the subdifferential in this formula. For the
-verified two-parameter max-flow example, $L=0$; the dual-face image
-for the superdifferential of $\Phi$ is $U^\top w^+$, and its
-reflection gives the subdifferential of $-\Phi$, with the same area.
-The exact triple-tie solve, LP value, chamber fan, and 16-direction
-optimal-face image agree to the reported numerical tolerance; the
-corrected general formula is the one displayed above.
+The image is compact under the stated open-neighborhood hypothesis;
+its $p$-volume is zero if it is lower-dimensional. This is an
+interior formula. At a boundary point, the extended-real
+subdifferential may also contain the (possibly unbounded) normal cone
+of the parameter domain, so no finite boundary-atom formula is
+asserted. For the verified two-parameter max-flow example, $L=0$;
+the dual-face image for the superdifferential of $\Phi$ is
+$U^\top w^+$, and reflection gives the subdifferential of $-\Phi$
+with the same area. The exact triple-tie solve, LP value, chamber fan,
+and 16-direction optimal-face image agree to the reported numerical
+tolerance; these checks are specific to that example, not a
+verification of every parameterized LP.
 \end{proposition}
 
 \begin{remark}[Layer separation and PhPP positioning]\label{rem:layersep}
@@ -757,16 +889,23 @@ sampled finite-difference total changes from $10^{-2}$ to $10^{-13}$,
 a factor of $10^{11}$, under the two tested tie-breaks
 (\S\ref{sec:v1}). This illustrates sensitivity of this sampled
 flux-response diagnostic to selection; it does not identify the
-pathwise gene score with the ambient Hessian measure. The conditional identity in Theorem~\ref{thm:coupling}
-concerns ambient distributional Hessians under Assumption~\ref{ass:lex}.
+pathwise gene score with the ambient Hessian measure. Theorem~\ref{thm:coupling}
+gives the distributional decomposition; the pure contraction requires
+$D^2e=0$, which is not implied by the sampled tolerance checks.
 \end{remark}
 
 \subsection{The value--flux coupling}
 
-Under Assumption~\ref{ass:lex}, the pointwise identity
-$\Phi=c^\top v^*$ yields a linear relation between the ambient
-distributional Hessians. This identity does not by itself identify
-the empirical pathwise score with either layer, nor classify every
+Under Assumption~\ref{ass:lex}, write
+$B(\theta)=c^\top v^*(\theta)$ for the selected objective value and
+$e(\theta)=\Phi(\theta)-B(\theta)$ for its gap from the exact
+first-stage optimum. The Hessian contraction
+$D^2\Phi=\sum_r c_rD^2v_r^*$ holds exactly when $D^2e=0$; on a
+connected open domain this is equivalent to $e$ being affine. The
+stronger pointwise identity $\Phi=B$ requires $e=0$. The
+tolerance-based engine does not establish either condition. Neither
+this decomposition nor its zero-residual special case identifies the
+empirical pathwise score with either ambient layer or classifies every
 flux event by the dimension of its optimal face.
 
 \begin{proposition}[Finite polyhedral structure of a fixed lexicographic selector]
@@ -854,39 +993,49 @@ uniqueness. It does not establish these properties outside $\mathcal D$
 or for the genome-scale selector on its full parameter domain.
 \end{assumption}
 
-\begin{theorem}[Conditional value--flux identity and visibility
-criterion]\label{thm:coupling}
-Under Assumption~\ref{ass:lex}, if $\Phi(\theta)=c^\top v^*(\theta)$,
-linearity of distributional differentiation gives the identity of
-symmetric matrix-valued signed Radon measures
+\begin{theorem}[Value--flux decomposition with tolerance residual]
+\label{thm:coupling}
+Under Assumption~\ref{ass:lex}, let
+$B(\theta)=c^\top v^*(\theta)$ and
+$e(\theta)=\Phi(\theta)-B(\theta)$. Linearity of distributional
+differentiation gives
 \[
-D^2 \Phi = \sum_r c_r D^2 v^*_r.
+D^2B=\sum_r c_rD^2v_r^*,\qquad
+D^2\Phi=\sum_r c_rD^2v_r^*+D^2e.
 \]
-At any trajectory crease where one-sided slopes exist,
-$\Delta\Phi'=c^\top\Delta v'$, and
-$|\Delta\Phi'|\le \|c\|_\infty\|\Delta v'\|_1$. Thus the exact
-visibility criterion at the level of a slope jump is
-$\Delta\Phi'=0$ iff $c^\top\Delta v'=0$. In words, the value layer sees
-only the objective-weighted projection of the flux-slope jump; a
-component in the null space of $c^\top$ is invisible in $\Delta\Phi'$ at
-that event. This algebraic criterion
-alone does not characterize whether the event is caused by a unique
-optimizer switch or by a degenerate optimal face; that stronger
-classification is not claimed here.
+For the unit-biomass objective and the exact mathematical constraints
+of the Methods engine, the first-stage tolerance implies
+$0\le e(\theta)\le\delta_\mu\max\{1,|\Phi(\theta)|\}$; numerical
+feasibility residuals are additional. A small pointwise bound does
+not control $D^2e$. Equality of the value and selected-flux Hessians
+holds exactly when $D^2e=0$; on a connected open domain this is
+equivalent to $e$ being affine (and does not require $e=0$).
+
+At a trajectory crease where one-sided slopes exist,
+$\Delta\Phi'=c^\top\Delta v'+\Delta e'$. Thus the value-layer
+visibility criterion is
+$\Delta\Phi'=0$ iff
+$c^\top\Delta v'+\Delta e'=0$. Only when $e$ is affine does this
+reduce to $c^\top\Delta v'=0$. In words, the selected-flux Hessian
+contributes through the objective-weighted projection, while the
+residual gap contributes its own Hessian and slope jumps. This algebra
+alone does not classify an event by optimizer uniqueness or optimal-face
+dimension.
 
 If the objective selects only biomass ($c=\gamma e_{\mathrm{bio}}$),
-then $D^2\Phi=\gamma D^2v^*_{\mathrm{bio}}$. Per-gene attribution
-from this objective contraction alone is not generally defined unless
-an additional gene-to-objective attribution rule is specified.
+then $D^2B=\gamma D^2v^*_{\mathrm{bio}}$. The corresponding identity
+for $D^2\Phi$ additionally requires $D^2e=0$. Per-gene attribution
+from an objective contraction alone is not generally defined without
+an additional gene-to-objective attribution rule.
 
-The identities were numerically checked on the deposited examples:
-identity error $0.0$ at the reported events and clusters of the
-iML1515 cut ($\Phi=c^\top v^*$ to $10^{-9}$; Fig.~\ref{fig:coupling}).
-These identity checks alone do not prove the global regularity
-assumption or the withdrawn unique-optimum/degenerate-face dichotomy.
-The separate finite certificate establishes selector uniqueness and
-continuity only on $\mathcal D$ under the fixed reference-physiology protocol; regularity
-outside that domain remains unverified.
+On the deposited examples, the reported selected-biomass gaps at the
+sampled points are at or below the stated $10^{-9}$ tolerance, and the
+reported event-level identities agree to solver precision. These are
+numerical checks only: they do not show that $e$ is affine between
+samples, establish $D^2e=0$, or prove the global regularity assumption.
+The finite selector certificate remains restricted to $\mathcal D$
+and the stated numerical protocol; regularity outside that domain is
+unverified.
 \end{theorem}
 
 \begin{proposition}[Semiconvexity and signed Hessians]\label{prop:semiconvex}
@@ -955,11 +1104,13 @@ appear only in the concave class, where they are nonnegative.
 \end{remark}
 
 \begin{remark}[Scope of the value--flux identity]\label{rem:closes}
-Under Assumption~\ref{ass:lex}, Theorem~\ref{thm:coupling} gives the
-conditional identity between the ambient distributional derivatives
-of the objective value and selected flux map. It does not identify the
-empirical pathwise score $\kmu$ with the flux-map measure; that
-identification would require an additional path-restriction and
+Theorem~\ref{thm:coupling} gives the exact decomposition of the
+ambient value Hessian into the selected-flux contraction and the
+Hessian of the tolerance residual. The deposited numerical checks do
+not eliminate the residual between sample points. Neither the
+conditional zero-residual identity nor the general decomposition
+identifies the empirical pathwise score $\kmu$ with the flux-map
+measure; that would require a separate path-restriction and
 gene-aggregation result.
 \end{remark}
 
@@ -1021,10 +1172,11 @@ The gene metric is equally explicit. The ambient crease-mass example
 assigns values $1$ and $2$ to the reactions catalyzed by genes $g_1$
 and $g_2$, respectively, after integration along the sweep under the
 stated normalization. This illustrates the ambient event measure, not
-the sampled gene-level score. The low-yield pathway
-is crossed by both walls --- it opens at the first and closes at
-the second --- so it carries twice the ambient event mass of the
-high-yield pathway under this normalization.
+the sampled gene-level score. The low-yield pathway has slope jumps at both walls: it begins carrying
+overflow at the first and reaches its cap at the second, where its flux
+remains $d$ while its slope falls from $1$ to $0$. It therefore carries
+twice the ambient event mass of the high-yield pathway under this
+normalization.
 
 If $a=b$, the two
 pathways now yield identical growth, and the first wall becomes
@@ -1035,9 +1187,14 @@ at all --- the contraction $a(-1) + a(+1) = 0$ annihilates exactly
 this wall, while the flux layer must still choose a vertex. Which
 vertex it chooses is the declared tie-break: a stage-3 rule
 preferring $v_1$ keeps the kink in $v_1$ at $\theta = c$; a rule
-preferring $v_2$ moves the flux-layer kink to $\theta = d$. The wall structure is determined by the value function, but the
-assignment of a kink to a reaction at a degenerate face depends on the
-selected optimizer. This is, in miniature, why the
+preferring $v_2$ moves the flux-layer kink to $\theta = d$. The objective-visible wall structure is determined by the value
+function, but selected flux maps can also have objective-invisible
+creases. The assignment of a kink to a reaction at a degenerate face
+depends on the selected optimizer. In this example the value function
+has its own crease at $c+d$, and every exact selected-flux
+representation shares a flux crease there; a flux crease at $c$ or
+$d$ is optional and moves with the tie-break. Thus a value crease
+implies a flux-map crease, but not conversely. This is, in miniature, why the
 lexicographic tie-break is declared as part of the metric
 (Remark~\ref{rem:lock}), why the value layer is the canonical
 tie-break-free carrier (Proposition~\ref{prop:alex}), and why the
@@ -1068,17 +1225,17 @@ identified with these ambient event measures.
 % =====================================================================
 \section{Computational results: where and when flux responses change}\label{sec:computational}
 
-We validated this active-set curvature framework across genome-scale
-reconstructions of \emph{E.~coli} (iML1515 \citep{monk2017} and
-iJO1366 \citep{orth2011}). The geometric claims of
-Section~\ref{sec:measure} and Appendix~\ref{sec:theoremB} are
-operational
-rather than merely formal: they refer to the active set of a solved
-linear program and can therefore be tested directly on genome-scale
-models. Each subsection below reports one such test.
+We analyzed finite-grid second differences of selected flux
+trajectories for genome-scale reconstructions of \emph{E.~coli}
+(iML1515 \citep{monk2017} and iJO1366 \citep{orth2011}). The exact
+piecewise-affine theory concerns LP chamber changes, but the deposited
+M1 event labels are thresholded changes in nonzero-flux support or
+material bound masks, not solver-basis certificates. The results below
+are path/grid diagnostics; they do not by themselves verify the ambient
+crease complex or an active-set transition at each labelled stencil.
 
 
-\subsection{Active-set curvature verification}
+\subsection{Sampled path-response and thresholded event labels}
 \label{sec:m1}
 The M1 battery comprises thirteen sweep records: twelve on the
 genome-scale \emph{E.~coli} model iML1515 (two nutrient sweeps:
@@ -1089,9 +1246,11 @@ The aceA titration is the glucose-excess negative control, not an
 additional thirteenth iML1515 run. All use the three-stage
 lexicographic parsimonious FBA (pFBA) engine, with deterministic
 optima and fixed seeded tie-break weights resolving the vertex
-degeneracy of plain pFBA. Eleven iML1515 runs crossed detected
-active-set boundaries; in these, $93.4$--$100.0\%$ of the summed sampled
-second-difference magnitude fell on detected event points, with ten
+degeneracy of plain pFBA. In eleven iML1515 sweeps, the declared thresholded support/bound-mask
+detector marked one or more event stencils; these operational labels
+are not certificates of LP-basis changes. In those runs,
+$93.4$--$100.0\%$ of the summed sampled second-difference magnitude
+fell on labelled stencils, with ten
 runs at $1.000000$ (event-versus-nonevent rank AUC
 $0.83$--$1.00$, defined as $U/(n_{\rm event}n_{\rm nonevent})$;
 Mann--Whitney $p \le 2 \times 10^{-3}$, with seven of eleven at
@@ -1100,13 +1259,24 @@ $\ell_1$ norm of the flux-vector second difference; the reported event
 fractions are ratios of sums of these sampled values, not masses of
 the distributional Hessian or a continuum measure. The iJO1366 glucose
 replication is reported
-separately: it had two detected events but only $0.00995$ of its
-summed sampled $D_2$ at event points. The aceA control had no detected
-boundary crossings; its total sampled $D_2$ was $5.19\times10^{-11}$, at
-the numerical-noise scale. Between detected events, the paths are
-piecewise affine to solver precision (event-free segment residuals
-$\le 1.2 \times 10^{-10}$, with $8 \times 10^{-14}$ on the iML1515
-glucose sweep). For the eno titration, the point-level artifact
+separately: its $10^{-6}$ nonzero-flux-support mask changes once
+between samples 114 and 115, gaining 19 reactions (support cardinality
+$421$ to $440$); the two adjacent centered stencils, labeled at
+indices $114$ and $115$, encode that single transition. The full binding mask has no
+adjacent-sample transition at either support threshold. The separate
+$10^{-5}$ changed-reaction materiality check flags neither stencil
+(zero of two); this does not remove the $10^{-6}$ support transition. The two labels carry $0.009954$ of the total sampled
+$D_2=6.48\times10^{-9}$. They are thresholded stencil labels, not two
+independent chamber events or path corners. The row-level alignment is
+verified in the external audit files; it does not certify the LP basis
+over the full interval.
+The aceA control had no event labels under the declared
+thresholded support/binding detector; its total sampled $D_2$ was $5.19\times10^{-11}$, at
+the numerical-noise scale. On intervals defined by the thresholded stencil labels, the sampled
+flux vectors fit piecewise-affine segments to solver precision
+(maximum event-free segment residual $\le 1.2 \times 10^{-10}$,
+with $8 \times 10^{-14}$ on the iML1515 glucose sweep). This is a
+grid-level fit diagnostic, not a basis/chamber census. For the eno titration, the point-level artifact
 (\texttt{download/m1\_m3/m1\_points\_kd\_eno.csv}) reports an
 event-point share of $0.934488$ (so $0.065512$ is off-event).
 The 19 consecutive off-event rows (points 92--110 in the saved table)
@@ -1124,13 +1294,15 @@ threshold-invariant curvature outside events.
 \centering
 \includegraphics[width=\textwidth]{m1_m3/fig_m1_summary.png}
 \caption{M1 finite-difference diagnostics across the 12 runs with
-detected events (11 iML1515 sweeps and the iJO1366 replication; the
-no-event aceA control is excluded). (a) Log-scale distributions of the
-grid-point $D_2$ norm at event (red) and off-event (gray) stencils; the
-first panel's ticks give event counts, and its run order matches the
-labeled runs in (b)--(c). (b) Fraction of the summed sampled $D_2$ at
-event stencils. (c) Rank AUC for distinguishing event from off-event
-stencils using $D_2$. The $D_2$ values are sampled $\ell_1$ norms of
+thresholded event-stencil labels (11 iML1515 sweeps and the iJO1366
+replication; the no-label aceA control is excluded). The labels are
+changes in the declared support/bound masks, not certified LP-basis
+changes. (a) Log-scale distributions of the grid-point $D_2$ norm at
+labelled (red) and unlabelled (gray) stencils; the
+first panel's ticks give the number of labeled stencils, and its run
+order matches the labeled runs in (b)--(c). (b) Fraction of the summed
+sampled $D_2$ at labeled stencils. (c) Rank AUC for distinguishing
+labeled from unlabelled stencils using $D_2$. The $D_2$ values are sampled $\ell_1$ norms of
 flux second differences, not masses of the distributional Hessian.
 Off-event values are generally small but not uniformly at numerical
 noise: the eno run has 19 consecutive off-event stencils with summed
@@ -1162,11 +1334,11 @@ they are not the panels shown here.}
 \label{fig:coupling}
 \end{figure}
 
-\subsection{The chemical coordinates of the walls}\label{sec:walls}
+\subsection{Chemical distribution of sampled path-response}\label{sec:walls}
 
 Where, chemically, are the sampled per-reaction second-difference
-totals concentrated? The eleven boundary-crossing sweeps of
-\S\ref{sec:m1} answer directly: per-reaction sampled totals are
+totals concentrated? The eleven iML1515 sweeps with one or more operational event-stencil
+labels in \S\ref{sec:m1} provide the path-grid summary: per-reaction sampled totals are
 normalized within each sweep before aggregation across the network.
 These are grid-based path-response contributions, not masses of the
 ambient distributional Hessian. The pooled normalized contribution is
@@ -1181,8 +1353,8 @@ dehydrogenase, 6-phosphogluconolactonase, phosphogluconate
 dehydrogenase; $3.2\%$ each).
 
 Rolling the sampled per-reaction contributions up to their connected
-metabolites gives the wall coordinates in Table~\ref{tab:walls}: the
-forks of central carbon. The hexose-phosphate pool, triose-phosphate
+metabolites gives the highest-scoring candidate coordinates in
+Table~\ref{tab:walls}, including forks of central carbon. The hexose-phosphate pool, triose-phosphate
 pool, phosphoenolpyruvate (PEP)/pyruvate energy fork, anaplerotic
 tricarboxylic-acid-cycle (TCA) forks, and coenzyme A are the heaviest
 coordinates; together the top twenty branch metabolites carry
@@ -1209,9 +1381,10 @@ as such.
 
 \begin{table}[t]
 \centering
-\caption{Wall coordinates: the ten branch metabolites carrying the
-largest shares of the normalized sampled per-reaction
-second-difference totals across the eleven boundary-crossing M1 sweeps.
+\caption{Candidate metabolite coordinates: the ten branch metabolites
+carrying the largest shares of normalized sampled per-reaction
+second-difference totals across eleven iML1515 sweeps with operational
+event-stencil labels.
 Each sweep is normalized by its own total, and each reaction's sampled
 contribution is divided among the branch metabolites it connects. The
 full top-twenty list carries $59.7\%$ of the pooled normalized sampled
@@ -1244,47 +1417,50 @@ matched experiment would need to measure these pools during nutrient
 transitions and test whether their changes align with independently
 identified model boundaries.
 
-\subsection{A conserved interior architecture}\label{sec:interior}
+\subsection{Location of sampled path-response signal}\label{sec:interior}
 
-A natural expectation is that the walls sit at the network's
-boundary with its environment --- at the exchange and transport
-reactions, where nutrients enter and leave. The sweeps say
-otherwise. Exchange reactions are $12.4\%$ of the network but
+We asked whether the sampled second-difference contribution is
+concentrated at exchange/transport reactions or within internal
+metabolism. In these specific sampled sweeps: Exchange reactions are $12.4\%$ of the network but
 carry $3.9\%$ of the normalized sampled D2 contribution, and
 $92.6\%$ of them stay flat across every sweep; transport reactions
 are $32.7\%$ and carry $20.7\%$ ($90.4\%$ flat); internal reactions
 are $54.9\%$ of the network and carry $75.4\%$ of the contribution
-($74.3\%$ flat; permutation $p=0.0012$). The interface with the
-environment is comparatively flat; the largest sampled contributions
-are on internal chemistry. The split is stable across sweep families
+($74.3\%$ flat; permutation $p=0.0012$). Under this path/grid statistic, exchange reactions contribute less
+than internal chemistry. This is a statement about the sampled panels
+and thresholds, not a globally flat exchange face or a certified
+ambient-wall location. The split is stable across sweep families
 --- nutrient sweeps place $74.1\%$ of the normalized contribution on
 internal reactions, enzyme-knockdown sweeps $75.7\%$ --- so it is not
 an artifact of perturbing uptake bounds rather than internal capacities.
 
-The subsystem rollup names the walls: glycolysis and gluconeogenesis
+The subsystem rollup identifies where the largest sampled
+contributions arise: glycolysis and gluconeogenesis
 ($23.4\%$ of the pooled normalized sampled total), the pentose
 phosphate pathway ($19.7\%$), the citric acid cycle ($13.9\%$),
 oxidative phosphorylation ($11.6\%$), and anaplerosis ($4.7\%$)
 --- $73.3\%$ of that sampled total in five central subsystems, with
 branch-point chemistry carrying $74.4\%$ of the internal contribution.
-The iJO1366 glucose sweep completes the picture from the other side:
-its total sampled second-difference magnitude is $6.5\times10^{-9}$
-across all $2{,}583$ reactions --- an entire trajectory traversing a
-single chamber, every kink an anchor corner of the trajectory design
---- while its active-reaction support moves between $421$ and $440$
-reactions, bracketing the endpoint census of $438$ (\S\ref{sec:e22}).
+The iJO1366 glucose sweep is a near-affine numerical comparator, not
+evidence that the exchange-parameter domain is one chamber or that a
+kink is imposed by a path corner. It is a straight, uniformly sampled
+one-parameter bound sweep, so there are no interior path corners. Its
+250-point grid has total unscaled sampled second-difference magnitude
+$6.48\times10^{-9}$ across $2{,}583$ reactions and no material event
+at the primary threshold. The thresholded nonzero-flux support changes
+once, adding 19 reactions (cardinality $421$ to $440$); the two adjacent
+stencil labels around that change are support diagnostics only, not a
+basis-change certificate. The weak sampled signal is not assigned to a
+chamber or schedule mechanism.
 
-The architectural reading inverts the interface picture. The walls
-of the flux geometry sit at the conserved, internal, branch-point
-chemistry of central carbon metabolism; the exchange interface is
-flat. The species-specific layer is then not the wall chemistry
---- the forks of central carbon are shared across biology --- but
-its regulon curation (\S\ref{sec:anatomy}): which regulators price
-crossings of the same walls. This offers a mechanism for a
-familiar observation, the deep conservation of central branch
-chemistry alongside the divergence of its transcriptional wiring.
-This motivates the following cross-species conjecture, consistent
-with the present single-species results but not proved by them.
+These sampled summaries motivate, but do not establish, an
+interior-architecture hypothesis. They do not show that ambient crease
+walls are conserved across species, that the exchange face is globally
+flat, or that a regulator prices a particular wall. The proposed
+cross-species contrast between central-carbon chemistry and
+species-specific regulon curation (\S\ref{sec:anatomy}) is therefore
+stated below as a testable conjecture, not as an inference from the
+present single-species path summaries.
 \begin{conjecture}[Conserved branch localization, divergent regulatory pricing]
 Across independently curated reconstructions of related bacteria,
 normalized sampled second-difference contributions under matched
@@ -1299,33 +1475,70 @@ chemical localization, not equality of per-reaction sampled shares or
 of transcriptional response.
 \subsection{Double-knockout epistasis and path dependence}
 Epistasis --- the interaction between two knockouts beyond the sum of
-their individual effects --- provides a combinatorial test of the
-active-set reading: if the measure is a genuine geometry, pairs of
-perturbations should interact through it. We next analyzed whether
-active-set geometry explains genetic interactions across $1{,}516$
-single-gene knockouts and $2{,}779$ double-knockout pairs (five
-panels). For this M3 analysis, $\kappa_i$ is the single-knockout squared
-flux-displacement score $\sum_{r:|\Delta v_{ir}|>10^{-6}}(\Delta
-v_{ir})^2$, with $\Delta v_i=v^{(i)}-v^{(WT)}$; $\kappa_{ij}$ is
-the analogous score for the double knockout. We define the additive
-interaction $\varepsilon_{ij}=\kappa_{ij}-\kappa_i-\kappa_j$.
+their individual effects --- is summarized here by a squared
+flux-displacement contrast. It does not, without a vector-additivity
+null, identify nonadditive rerouting or an active-set mechanism. We
+analyzed $1{,}516$ single-gene knockouts and a stratified/targeted
+sample of $2{,}779$ double-knockout pairs; this pair panel is not
+exhaustive. Let $Q_t(d)=\sum_{r:|d_r|>t}d_r^2$ with $t=10^{-6}$,
+$x=v_i-v_0$, $y=v_j-v_0$, and
+$z=v_{ij}-v_i-v_j+v_0$. The deposited scores are
+$\kappa_i=Q_t(x)$, $\kappa_j=Q_t(y)$,
+$\kappa_{ij}=Q_t(x+y+z)$, and
+$\varepsilon_{ij}=\kappa_{ij}-\kappa_i-\kappa_j$. For the
+unthresholded squared norm,
+\[
+\varepsilon_{ij}=\|x+y+z\|^2-\|x\|^2-\|y\|^2
+=2x^\top y+2(x+y)^\top z+\|z\|^2.
+\]
+Thus even exact vector additivity ($z=0$) gives the cross-term
+$2x^\top y$. For the actual thresholded score, the additive-vector
+null is $\varepsilon^{\rm null}_{ij}(t)=Q_t(x+y)-Q_t(x)-Q_t(y)$.
+
 For each knockout $i$, let $S_i$ be the set of reactions whose
-active/inactive status differs from wild type at the $10^{-6}$
-threshold, and let $R_i=\{r:|\Delta v_{ir}|>10^{-6}\}$ be its
-material flux-change set. The pairwise footprint overlaps are
+thresholded nonzero-flux support differs from wild type at $10^{-6}$,
+and let $R_i=\{r:|x_r|>10^{-6}\}$ be its material flux-change set. The pairwise overlaps are
 $J_{\mathrm{support}}(i,j)=|S_i\cap S_j|/|S_i\cup S_j|$ and
 $J_{\Delta v}(i,j)=|R_i\cap R_j|/|R_i\cup R_j|$ (zero when the
-union is empty). Across all $2{,}779$ assayed double-knockout pairs
-(including the $40$ synthetic-lethal pairs), Spearman correlations of
-$|\varepsilon_{ij}|$ were $\rho_S=0.800$ with
-$J_{\mathrm{support}}$ and $\rho_S=0.865$ with $J_{\Delta v}$.
+union is empty). On the $2{,}779$ sampled pairs (including $40$
+synthetic-lethal pairs), the deposited $|\varepsilon_{ij}|$ has
+Spearman correlations $\rho_S=0.800$ with $J_{\mathrm{support}}$ and
+$0.865$ with $J_{\Delta v}$. A reanalysis of the thresholded
+additive-vector null at $t=10^{-6}$ gives $\rho_S=0.822$ for
+$|\varepsilon^{\rm null}|$ versus $J_{\mathrm{support}}$ and
+$0.875$ versus $J_{\Delta v}$; the signed-score residual
+$\varepsilon-\varepsilon^{\rm null}$ has corresponding absolute-value
+correlations $0.772$ and $0.828$. At every tested cutoff, all three
+$Q_t$ terms in the null are recomputed from the deposited single-KO
+vectors. The observed $\varepsilon_{ij}$ remains the deposited
+$10^{-6}$ double-KO score, so comparisons at other cutoffs are
+sensitivity diagnostics rather than matched-cutoff residuals. These
+are descriptive correlations on a selected pair panel, not
+independent-pair inference. The null correlations are at least as
+large as the observed ones at $10^{-6}$, so the observed overlap
+association does not by itself establish nonadditive rerouting. The
+additive-null association is cutoff-sensitive: its correlation with
+$J_{\Delta v}$ is $0.789$ at $t=0$ and about $0.875$ for tested
+cutoffs $10^{-7}$ through $10^{-5}$; millions of coordinates lie near
+the zero cutoff. The cutoff sweep, singleton reconstruction, and event-alignment
+caveats are documented in the external audit note and machine-readable
+reports listed in Table~\ref{tab:artifact-map}.
+
+The double-knockout flux vectors were not retained in the deposited
+pair artifact, so $z$, $\|z\|$, and the exact vector-level consequence
+of the score residual cannot be independently reconstructed from the
+current files. The scalar residual can be formed from the deposited
+$\varepsilon_{ij}$ and the additive null, but it does not determine
+whether overlap predicts vector nonadditivity.
 \begin{itemize}
-\item \emph{Synthetic lethality:} all $40$ synthetic-lethal gene pairs
-      (such as tktA/tktB, acnA/acnB, and metE/metH) corresponded to
-      redundant isoenzyme pairs exhibiting pure emergence epistasis.
-\item \emph{Footprint overlap:} the two overlap correlations above
-      distinguish active/inactive support changes from material flux
-      displacement; they are not themselves Jaccard-index values.
+\item \emph{Synthetic lethality:} the $40$ synthetic-lethal pairs in
+      this panel are classified by the growth threshold and all occur
+      in the isozyme-pair panel. This does not make their squared-score
+      interaction a pure nonadditive rerouting effect.
+\item \emph{Footprint overlap:} the two reported Jaccard correlations
+      describe thresholded support changes and material flux-change
+      sets, respectively; they are not themselves Jaccard-index values
+      and do not separate the algebraic additive null from $z$.
 \item \emph{Sequential MOMA order effects:} under the specified
       history-dependent $L_1$-MOMA update protocol
       (\citep{segre2002}), changing the order of genotype updates
@@ -1394,28 +1607,29 @@ $\pm 1884.6$).
 
 \subsection{The value function as canonical carrier}
 \label{sec:v1}
-The tie-break-freeness of the value layer
+The tie-break-freeness of the exact value layer
 (Proposition~\ref{prop:alex}) is directly testable: solve the same
-parametric problem under two different tie-break conventions and
-compare layers. $\Phi = c_{\mathrm{bio}}^\top v^*$ is single-valued
-with no tie-breaking; it is piecewise affine at $4.2 \times 10^{-13}$
-on the flux-event partition, carries one real atom
-$\Delta\Phi' = -0.006439$ at $t = 0.0358286$, and decouples from the
-flux-jump hierarchy: the absolute value-slope jump ($0.0064387$) divided by the sum of the 12 eventwise $\ell_2$ flux-slope-jump norms ($3810.4$) is $1.69\times10^{-6}$.
-Finite-difference shadow prices match Danskin envelope marginals to
-$6$--$7$ digits. A controlled follower-variable LP reproduces the
-same structure: the value function stays affine and identical under
-two lexicographic tie-breaks while the follower's sampled
-finite-difference total changes from $0.0100$ to $10^{-13}$ --- the value layer is
-canonical (Proposition~\ref{prop:alex}), the flux-strain layer is not
-(Remark~\ref{cor:valueflux}). The coupling identity of
-Theorem~\ref{thm:coupling} is machine-verified on this same cut:
-$\Delta\Phi' = c^\top \Delta v'$ with error $0.0$ at all $12$
-events and all $4$ clusters, $\Phi = c^\top v^*$ to $10^{-9}$, and
-the $11$ invisible events carry flux $\ell_1$ slope jumps up to
-$1.6 \times 10^{4}$ against $|c^\top \Delta v'| \le 1.51 \times
-10^{-7}$ --- the decoupling is the objective contraction, not a loss
-of network information.
+parametric problem under two tie-break conventions and compare layers.
+The exact value $\Phi$ is single-valued without tie-breaking. On the
+deposited cut it is numerically piecewise affine to $4.2\times10^{-13}$
+on the flux-event partition and has a resolved value-slope change
+$\Delta\Phi'=-0.006439$ at $t=0.0358286$. Its magnitude divided by the
+sum of the 12 eventwise $\ell_2$ flux-slope-jump norms ($3810.4$) is
+$1.69\times10^{-6}$. Finite-difference shadow prices match Danskin
+envelope marginals to $6$--$7$ digits. A controlled follower-variable
+LP gives the same numerical value curve under two lexicographic
+tie-breaks, while the follower's sampled finite-difference total
+changes from $0.0100$ to $10^{-13}$; the exact value is canonical,
+whereas the selected-flux diagnostic is not
+(Remark~\ref{cor:valueflux}). On this cut, the reported selected-biomass
+gaps at sampled points are at or below $10^{-9}$, and the event-level
+residual $\Delta\Phi'-c^\top\Delta v'$ is zero to displayed precision
+at all 12 events and 4 clusters. These numerical checks do not prove
+$D^2e=0$ between samples. The 11 numerically value-invisible events
+carry flux $\ell_1$ slope jumps up to $1.6\times10^4$, while
+$|c^\top\Delta v'|\le1.51\times10^{-7}$; the event-level comparison
+is consistent with objective contraction at the reported precision,
+not a global identity certificate.
 
 % =====================================================================
 \section{Transcriptional and protein evidence}
@@ -1960,7 +2174,7 @@ and a \emph{chamber crossing} iff they jump.
       score are $\rho=+0.92$ (P1) and $+0.96$ (P2), among 424 genes
       nonzero on both paths. This does not establish invariance to path
 design.
-\item The pointwise coupling calculation was numerically checked at the reported kinks (identity error $0$; worst case $1.6 \times 10^{-15}$), conditional on the regularity assumption. Ratios of the summed absolute value-slope jumps to the $\Delta t$-normalized sum of absolute flux second differences are $1.5 \times 10^{-3}$ (P0), $2.4 \times 10^{-4}$ (P1), and $5.5 \times 10^{-4}$ (P2); these are sampled path-strain ratios, not ratios of ambient measure masses.
+\item At the reported kinks the numerical residual $\Delta\Phi'-c^\top\Delta v'$ is zero to displayed precision (worst absolute discrepancy $1.6\times10^{-15}$). This is an event-level solver check, not a proof that the tolerance gap has zero distributional Hessian. Ratios of the summed absolute value-slope jumps to the $\Delta t$-normalized sum of absolute flux second differences are $1.5\times10^{-3}$ (P0), $2.4\times10^{-4}$ (P1), and $5.5\times10^{-4}$ (P2); these are sampled path-strain ratios, not ambient-measure mass ratios.
 \end{enumerate}
 
 \subsubsection{Sensitivity to alternative tie-break protocols}\label{sec:v8}
@@ -2043,10 +2257,10 @@ design.
 \subsubsection{Event-measure stabilization (Glivenko--Cantelli type)}\label{sec:e32}
 
 The refinement-stabilization question
-(\emph{do the empirical event point measures of the
-lex-pFBA map converge as the sampled family grows?}) has a near-term statistical form, executed here on three data sources: random straight cuts through the $(q_{\mathrm{glc}}, q_{O_2})$ signature plane (iML1515, $34\times34$
+(\emph{do operational event-point measures extracted from sampled
+model outputs stabilize as the sampled family grows?}) has a near-term statistical form, executed here on three data sources: random straight cuts through the $(q_{\mathrm{glc}}, q_{O_2})$ signature plane (iML1515, $34\times34$
 census, $350$ boundary edges; a pool of $4{,}000$ random cuts
-yielding $25{,}107$ cut events), the thirteen parameter sweeps of \S\ref{sec:m1} ($2$ affine, $11$ event-bearing), and the panel protocol of this paper (gene panel and trajectory). The metric is the bounded-Lipschitz
+yielding $25{,}107$ cut events), the thirteen M1 parameter sweeps of \S\ref{sec:m1} (two have no sampled flux-slope-jump atoms above the $10^{-6}$ threshold; eleven have at least one), and the panel protocol of this paper (gene panel and trajectory). In the M1 arm these are finite-grid flux-slope-jump atoms, distinct from the support/bound-mask stencil labels described in \S\ref{sec:m1}; neither diagnostic certifies an LP-basis or chamber change. The metric is the bounded-Lipschitz
 distance (domains normalized to unit diameter, where it equals
 $W_1$; exact in one dimension, transport LP in two); each arm carries
 a permutation null (event locations replaced by uniforms, panel
@@ -2259,12 +2473,12 @@ protocols and do not validate the gene-level association.
 The symmetric event split in Proposition~\ref{prop:pathdecomp}
 organizes two different empirical regimes already present in this
 paper. In a straight scalar sweep, $\tau_+=\tau_-$, so the path term
-vanishes and any resolved path-slope jump is a map/active-set event.
-On the certified domain $\mathcal D$, the selected-flux Jacobian is
-common across triangles to the reported tolerance, so the map term is
-negligible and path-tangent changes account for the reference-path
-peaks. The negative control has neither resolved active-set changes
-nor path corners. Table~\ref{tab:event-regimes} places the results
+vanishes and any exact path-slope jump is map-side; thresholded support
+labels alone do not certify such a jump. On the certified domain
+$\mathcal D$, the selected-flux Jacobian is common across triangles
+to the reported tolerance, so the map term is negligible and
+path-tangent changes account for the reference-path peaks. The negative
+control has neither resolved thresholded event labels nor path corners. Table~\ref{tab:event-regimes} places the results
 side by side. These are complementary demonstrations under different
 models and protocols, not a pooled or causal comparison.
 
@@ -2280,9 +2494,9 @@ an effect size pooled across them.}
 \toprule
 Protocol & Event-identity term & Evidence and scope \\
 \midrule
-iML1515 straight nutrient/enzyme sweeps & $\Delta\tau=0$, hence the path term is zero; resolved slope jumps are map changes & Across 11 sweeps crossing detected active-set boundaries, 93.4--100\% of the summed sampled second-difference magnitude lies at detected event points. This is an operational grid-based result, not a measure-mass statement or a certificate over the full model parameter space. \\
+iML1515 straight nutrient/enzyme sweeps & $\Delta\tau=0$, so any true path-slope jump is map-side & Across 11 sweeps with thresholded support/bound-mask event stencils, 93.4--100\% of sampled second-difference magnitude lies at labelled stencils. Labels are operational, not basis certificates; this is not a measure-mass statement or full-domain verification. \\
 Certified iJO1366 reference path in $\mathcal D$ & $K_+\approx K_-$, hence the map term is negligible; nonzero tangent changes produce the path term & The 16-triangle Jacobians agree within $1.96\times10^{-11}$ in L1; path-only scores reproduce all 433 locked gene scores within $4.6\times10^{-10}$. This is scoped to the certified domain, selector, and path. \\
-aceA negative-control sweep & No detected map event and no path corner; both terms are zero to numerical resolution & The unused-pathway control has zero detected boundary crossings; its sampled $D_2$ total is $5.19\times10^{-11}$, at the stated numerical-noise scale. \\
+aceA negative-control sweep & No thresholded event label or path corner was detected & The unused-pathway control has no labels under the stated support/binding detector; its sampled $D_2$ total is $5.19\times10^{-11}$, at the stated numerical-noise scale. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2303,29 +2517,32 @@ coefficients requires matched perturbations and a common response
 variable; no identification with smooth control coefficients is
 claimed here.
 
-The conditional coupling identity $D^2\Phi=\sum_r c_rD^2v^*_r$
-relates the two ambient LP layers. It is mathematically distinct from
-the summation theorem of metabolic control analysis and does not show
-that the observed transcript association is caused by rerouting
+The distributional decomposition
+$D^2\Phi=\sum_r c_rD^2v^*_r+D^2e$ relates the two ambient LP layers;
+the simpler contraction identity requires $D^2e=0$. This is distinct
+from the summation theorem of metabolic control analysis and does not
+show that the observed transcript association is caused by rerouting
 geometry. The weak protein association likewise does not establish that
 protein abundance is irrelevant. Whether the pathwise score adds
 information beyond kinetic, growth, and regulatory covariates is an
 open empirical question.
 \subsection{Value-layer and flux-response analyses answer different questions}
-The identity $D^2\Phi=\sum_r c_rD^2v^*_r$ relates the ambient
-distributional derivatives of the objective value and selected flux
-map under the theorem's regularity assumptions. On $\mathcal D$, the
-common affine selected-flux map makes $\Phi$ affine as well; along the
-reference polyline, the four observed value-slope kinks are predicted
-by $c^\top K(\tau_+-\tau_-)$ at path corners, with no interior
-value-slope kink detected. This is an event-level consistency check, not a gene
-attribution: the biomass objective has no GPR, so $c$ supplies no
-gene-level contraction rule. The shadow-price-jump proxy and the
-peak gene score remain distinct analyses. Their contrast motivates
-further tests of whether internal flux-response features add information
-beyond growth-related covariates; it does not establish that
-transcription tracks rerouting causally or that the value layer is
-generally uninformative.
+The distributional decomposition
+$D^2\Phi=\sum_r c_rD^2v^*_r+D^2e$ relates the ambient value and
+selected-flux layers; the pure contraction requires $D^2e=0$. On
+$\mathcal D$, the selected-flux map is numerically affine within the
+certified tolerance, while the exact value function is computed
+independently. Along the reference polyline, four value-slope changes
+are numerically consistent with $c^\top K(\tau_+-\tau_-)$ at path
+corners; no interior value-slope change is resolved. This event-level
+comparison does not show that the residual gap is affine throughout
+$\mathcal D$. It is not a gene attribution: biomass has no GPR, so
+$c$ supplies no gene-level contraction rule. The shadow-price-jump
+proxy and peak gene score remain distinct analyses. Their contrast
+motivates tests of whether internal flux-response features add
+information beyond growth covariates; it does not establish causal
+transcriptional tracking of rerouting or general uninformative value
+layers.
 
 \subsection{Possible explanations for the transcript--protein difference}
 The transcript and protein analyses differ in measurement, condition
@@ -2442,7 +2659,7 @@ distributional second derivatives of piecewise-affine maps;
 Theorem~\ref{thm:coupling} is an elementary identity. The contribution
 is the systematic \emph{application} of this machinery to flux-balance
 models \citep{varma1994, orth2010, lewis2010} --- the two-layer measure structure of the value/flux pair,
-the exact coupling identity, the signed extension to arbitrary GPR
+the distributional decomposition with its tolerance residual, the signed extension to arbitrary GPR
 structure --- together with the empirical association and its layer
 decision. No new measure-theoretic theorem is claimed; the nearest
 prior art (phenotype phase planes \citep{edwards2001, ibarra2002}, mpLP
@@ -2634,8 +2851,9 @@ $p$-values are nominal unless a correction family is explicitly named.
 The wall-coordinate and class-share statistics of
 \S\ref{sec:walls}, and the order-rule statistics of
 \S\ref{sec:order}, use normalized sampled per-reaction
-second-difference contributions from the eleven boundary-crossing M1
-sweeps and the deposited M3 double-mutant score panels, respectively;
+second-difference contributions from the eleven iML1515 M1 sweeps with
+operational thresholded event-stencil labels and the deposited M3
+double-mutant score panels, respectively;
 class shares use $10^4$-fold label permutation. The worked example of
 \S\ref{sec:example} is machine-verified by LP re-solves at
 wall-straddling parameter values under both tie-break variants.
@@ -2658,7 +2876,7 @@ or pooled into one paper-wide family.}
 \toprule
 Family ($m$ tests) & Adjusted summary & Members / precision note \\
 \midrule
-M1 event-vs-non-event ($m=11$) & All $q\le0.001675$; 7 have $q\le10^{-4}$ & 11 iML1515 boundary-crossing sweeps; iJO1366 is reported separately; grid-point dependence is not modeled \\
+M1 event-vs-non-event ($m=11$) & All $q\le0.001675$; 7 have $q\le10^{-4}$ & 11 iML1515 sweeps with operational thresholded event-stencil labels; iJO1366 is reported separately; labels are not basis certificates and grid-point dependence is not modeled \\
 M1 branch-adjacency cutoffs ($m=4$) & $d^*=6,9,10,16$: $q=0.2535,0.0232,0.0140,0.0060$ & Four tested degree thresholds \\
 M1 reaction-class shares ($m=3$) & Exchange $q=0.9849$; transport $q=0.9849$; internal $q=0.0036$ & Three classes; label-permutation tests \\
 M3 construction-order diagnostics ($m=3$) & Curvature/order $q=3.08\times10^{-4}$; sign concordance $q=7.15\times10^{-11}$; overlap/order $q=0.3755$ & 66-pair $P$--$A$ and sign tests; 160-pair commutator--$J_{\Delta v}$ test \\
@@ -2713,7 +2931,9 @@ re-derive every manuscript value.}
 Figure/table or result & Model / protocol & Current repository anchors \\
 \midrule
 Fig.~\ref{fig:m1}, Tab.~\ref{tab:walls} & iML1515 nutrient and gene-capacity sweeps; iJO1366 glucose replication & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{download/m1_m3/m1_points_kd_eno.csv}; \url{download/m1_m3/fig_m1_summary.png}; \url{audit_package/v37_m1_eno_threshold_sensitivity.py}; \url{audit_package/V37_M1_ENO_THRESHOLD_SENSITIVITY.json} \\
+Text: iJO1366 M1 support/stencil alignment & Deposited 250-sample glucose masks and CSV; no LP re-solves & \texttt{external\_audits/4th wave/verify\_ijo\_glucose\_event\_alignment.py}; \texttt{external\_audits/4th wave/IJO1366\_GLUCOSE\_EVENT\_ALIGNMENT\_2026-12-07.json}; \texttt{external\_audits/4th wave/M1\_M3\_EVENT\_AND\_ADDITIVE\_NULL\_AUDIT\_2026-12-07.md} \\
 Text: 440-reaction census & 57-point locked reference path; four certified event vectors & \url{scripts/e24_measure_kappa.py}; \url{download/deepseek_bridge/v5_e24_recalibration.json}; \url{audit_package/reaction_D2_event_ledger_8x.csv} \\
+Text: M3 additive-vector null sensitivity & Selected 2,779-pair panel; all three $Q_t$ terms recomputed at each cutoff & \texttt{external\_audits/4th wave/verify\_m3\_additive\_null\_cutoff\_sweep.py}; \texttt{external\_audits/4th wave/M3\_ADDITIVE\_NULL\_CUTOFF\_SWEEP\_2026-12-07.json}; \texttt{external\_audits/4th wave/M1\_M3\_EVENT\_AND\_ADDITIVE\_NULL\_AUDIT\_2026-12-07.md} \\
 Text: M3 epistasis / order & Five double-knockout panels and sequential MOMA protocol; separate 66-pair and 160-pair order diagnostics & \url{scripts/m3_epistasis_path_dependence.py}; \url{scripts/v17_insight_substantiation.py}; \url{download/m1_m3/m3_pairs.csv}; \url{download/m1_m3/m3_path.csv}; \url{download/m1_m3/m3_summary.json}; \url{audit_package/v37_pair_count_adjudication.py}; \url{audit_package/V37_PAIR_COUNT_ADJUDICATION.json} \\
 Fig.~\ref{fig:coupling} & iML1515 M4c cut plus two-dimensional PWL atom and semiconvexity examples & \url{scripts/alexandrov_coupling_verify.py}; \url{download/alexandrov_bridge/coupling_results.json}; \url{download/alexandrov_bridge/coupling_figures.png} \\
 Tab.~\ref{tab:event-regimes} & iML1515 M1 sweeps and certified iJO1366 reference path in $\mathcal D$ & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{verify_v6_glc_o2_lshaped_global_certificate.py}; \url{v6_glc_o2_lshaped_global_certificate.json}; \url{v6_reference_path_segment_certificates.json} \\
@@ -2763,9 +2983,12 @@ continuous piecewise-affine interpolant of $u$ on $\mathcal{T}_h$.
 \label{thm:Bprime}
 Let $\mu_h = D^2 u_h$ and $\mu = D^2u \dvol$. Then:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-\item \textbf{(Atoms / support.)} $\mu_h$ is a finite matrix-valued Radon
-      measure concentrated on the $(p-1)$-skeleton of $\mathcal{T}_h$ with
-      atoms $A_F = [\nabla u_h]_F \otimes n_F |F|$; there are no atoms on
+\item \textbf{(Facet support.)} $\mu_h$ is a finite
+      matrix-valued Radon measure on the interior of $\Omega$,
+      supported on the codimension-one skeleton of $\mathcal T_h$.
+      Its integrated facet masses are
+      $A_F=[\nabla u_h]_F\otimes n_F\,\HH^{p-1}(F)$; these are point
+      atoms only when $p=1$. There is no additional Hessian mass on
       lower-dimensional strata.
 \item \textbf{(Weak convergence.)} As the mesh is refined ($h \to 0$),
       $\mu_h$ converges weakly to the smooth measure: for every
@@ -2782,25 +3005,45 @@ Let $\mu_h = D^2 u_h$ and $\mu = D^2u \dvol$. Then:
       sufficient but not needed) and
       $\liminf_h \|\mu_h\|_{\TV} \ge \|\mu\|_{\TV}$; but
       $\|\mu_h\|_{\TV} \to \|\mu\|_{\TV}$ is false in general ---
-      see Remark~\ref{rem:tvcounter}. It holds in the one-signed regime for scalar convex or concave data
-      restricted to a one-dimensional interval: the derivative is
-      monotone and total variation equals the absolute net slope change.
-      This covers one-dimensional restrictions of the parametric-LP value
-      function. No corresponding total-variation claim is made for the
-      vector-valued selected flux map or the aggregated score $\kmu$.
-\item \textbf{(No-mass-loss, correct form: $L^1$ reconstruction.)}
-      If the discrete jump atoms are averaged over local dual grid
-      cells, the resulting reconstructed piecewise-constant density
-      $\rho_h(\mathrm{cell}) = |\mathrm{cell}|^{-1} \sum_{F \to
-      \mathrm{cell}} A_F$ converges to $D^2 u$ \emph{strongly in $L^1$}
-      with rate $O(h)$ for $u \in C^3$; consequently
-      $\|\rho_h\|_{L^1} \to \|\mu\|_{\TV}$. This holds on
-      translation-invariant periodic complexes with the one-facet
-      assignment used in the proof. If a period contains several cell
-      orbits, the same argument applies with the period block as the
-      reconstruction unit; on unstructured complexes the unweighted
-      three-facet patch is not the dual cell, and the general statement
-      requires the discrete-duality (dual-diamond) pairing.
+      see Remark~\ref{rem:tvcounter}. For smooth one-dimensional convex or
+      concave restrictions, monotonicity of the derivative makes total
+      variation equal the absolute endpoint-slope change. The separate
+      piecewise-affine LP-value case, which is not covered by the standing
+      $C^2$ hypothesis, is stated in Corollary~\ref{cor:tv-pwa-v37}.
+      No corresponding total-variation claim is made for the vector-valued
+      selected flux map or the aggregated score $\kmu$.
+\item \textbf{(Structured periodic $L^1$ reconstruction.)}
+      Assume the triangulation is the restriction of a
+      translation-periodic, shape-regular simplicial complex on a
+      neighborhood of $\overline\Omega$, with period lattice
+      $h\Lambda$ for a fixed full-rank lattice $\Lambda$ and finitely
+      many simplex and facet orbits per period. Let $u\in C^3(U)$ on a
+      fixed open neighborhood $U\supset\overline\Omega$, and assume
+      the interpolation and assignment patches of blocks meeting
+      $\overline\Omega$ lie in $U$ for small $h$. Assign every facet
+      orbit to exactly one full fundamental period block, equivariantly
+      under translations; if a period has several simplex orbits, the
+      whole period block is the reconstruction cell. With the signed
+      facet masses $A_F=[\nabla u_h]_F\otimes n_F\,\HH^{p-1}(F)$, set
+      $S_C(u)=\sum_{F\mapsto C}A_F$ and define $\rho_h|_C=|C|^{-1}S_C(u)$
+      on the full (unclipped) blocks, then restrict $\rho_h$ to
+      $\Omega$. For a bounded Lipschitz polyhedral $\Omega$,
+      \[
+      \|\rho_h-D^2u\|_{L^1(\Omega)}
+      \le C\,h\left(|\Omega|\|D^3u\|_{L^\infty(U)}
+      +\HH^{p-1}(\partial\Omega)\|D^2u\|_{L^\infty(U)}\right),
+      \]
+      where $C$ depends on dimension, the fixed periodic pattern,
+      assignment, shape regularity, and the fixed polyhedral geometry of
+      $\Omega$. Thus $\rho_h\to D^2u$ strongly in $L^1(\Omega)$ and
+      $\|\rho_h\|_{L^1(\Omega)}\to\|D^2u\|_{L^1(\Omega)}$ in the same
+      fixed matrix norm. The boundary term uses full blocks and a
+      neighborhood extension; it is not justified by dividing a
+      facet sum by the volume of an arbitrarily clipped boundary cell.
+      No raw-density strong-$L^1$ statement is made for unstructured
+      complexes or the unweighted three-facet patch; localized weak
+      reconstruction is covered separately by
+      Proposition~\ref{prop:localized-reconstruction}.
 \item \textbf{(Resolution window; quantitative interior estimate.)}
       Let $\varphi\in C_c^2$ be a nonnegative, compactly supported,
       unit-mass mollifier and $\varphi_\sigma(x)=\sigma^{-p}\varphi(x/\sigma)$.
@@ -2826,6 +3069,57 @@ Let $\mu_h = D^2 u_h$ and $\mu = D^2u \dvol$. Then:
       not to the smooth density.
 \end{enumerate}
 \end{theorem}
+
+\begin{corollary}[One-dimensional total variation for finite piecewise-affine data]
+\label{cor:tv-pwa-v37}
+Let $f:[a,b]\to\mathbb R$ be continuous and piecewise affine with
+finitely many interior breakpoints
+$a<\xi_1<\cdots<\xi_M<b$. Let
+$J_k=f'_+(\xi_k)-f'_-(\xi_k)$, and let
+$a=t_0^h<\cdots<t_{N_h}^h=b$ be partitions with maximal interval
+length $h\to0$. Let $f_h$ be the continuous piecewise-affine
+interpolant of $f$ at the partition nodes, $\mu_h=D^2f_h$, and
+$\mu=D^2f$, with Hessians interpreted as Radon measures on $(a,b)$.
+For all sufficiently small $h$,
+\[
+\|\mu_h\|_{\TV((a,b))}
+=\sum_{k=1}^M|J_k|
+=\|\mu\|_{\TV((a,b))}.
+\]
+Thus the one-dimensional total-variation masses are eventually equal
+for any finite PWA function, not just a concave one. In particular, for
+finite concave piecewise-affine restrictions of LP value functions,
+this common value is $f'_+(a)-f'_-(b)$. This is convergence of
+total-variation masses, not convergence in the total-variation norm
+$\|\mu_h-\mu\|_{\TV}$.
+\end{corollary}
+
+\begin{proof}
+Write $m_0,\ldots,m_M$ for the constant slopes of $f$ on its
+successive affine pieces. The distributional Hessian on $(a,b)$ is
+$\mu=\sum_{k=1}^M J_k\delta_{\xi_k}$, so
+$\|\mu\|_{\TV}=\sum_k|J_k|$. If $M=0$, then $f_h=f$ is affine and
+the assertion is immediate. Otherwise let $\Delta$ be the minimum of
+the distances from the breakpoints to the endpoints and between
+successive breakpoints. For $h<\Delta/2$, no partition interval
+contains two breakpoints, no two distinct breakpoints can affect a
+common partition node, and the first and last secant slopes equal the
+one-sided endpoint slopes.
+
+Let $s_i=(f(t_i^h)-f(t_{i-1}^h))/(t_i^h-t_{i-1}^h)$. A breakpoint
+$\xi_k$ that is itself a partition node contributes the single slope
+jump $J_k$. If it lies strictly inside one partition interval, that
+interval's secant slope is a convex combination of the adjacent
+piecewise-constant slopes; the slope changes at its two endpoints have
+the same sign as $J_k$ and absolute values summing to $|J_k|$. The
+separation condition makes these affected nodes disjoint across
+breakpoints, and all other consecutive secant slopes agree. Since
+$\|D^2f_h\|_{\TV((a,b))}=\sum_{i=1}^{N_h-1}|s_{i+1}-s_i|$, summing
+these contributions proves the identity. When $f$ is concave, all
+$J_k\le0$, so their absolute values telescope to
+$f'_+(a)-f'_-(b)$. Endpoint masses are excluded because both measures
+are on $(a,b)$. \qedhere
+\end{proof}
 
 All five parts are proved in Appendix~\ref{sec:proofs}, the
 reconstruction part (iv) in Appendix~\ref{sec:techproofs}.
@@ -2868,33 +3162,48 @@ different test classes.
 
 \begin{proposition}[Two-layer separation and the planar sec law]
 \label{prop:seclaw}
-Assume $p=2$ in this proposition. Let
-$K_h = \sum_v \operatorname{defect}(v)\,\delta_v$ be the vertex
-angle-defect measure of the polyhedral graph $\{(x, u_h(x))\}$. Then
-$K_h$ converges weakly to the \emph{Gauss-map area density}
+Assume $p=2$ in this proposition. Let $u\in C^3(U)$ on an open
+neighborhood $U$ of a bounded polygonal parameter domain, and let
+$u_h$ be its continuous piecewise-affine interpolant on a conforming,
+shape-regular triangulation family with mesh size $h\to0$. Let
+$K_h=\sum_v\operatorname{defect}(v)\,\delta_v$ be the signed
+angle-defect measure of the polyhedral graph
+$\{(x,u_h(x))\}$, restricted to interior vertices and identified with
+their parameter-domain locations. Under the standard
+curvature-measure convergence hypotheses for this polyhedral graph
+sequence, $K_h$ converges weakly on compactly supported interior tests
+to the pullback of the intrinsic Gaussian-curvature measure
 \[
-\frac{\det D^2 u}{\left(1 + |\nabla u|^2\right)^{3/2}} \dvol
-= K\,\sqrt{1+|\nabla u|^2}\,\dvol,
+(K\circ r)\,dA
+=\frac{\det D^2u}{\left(1+|\nabla u|^2\right)^{3/2}}\,d\theta,
 \qquad
-K = \frac{\det D^2 u}{(1+|\nabla u|^2)^2},
+K(r(\theta))=\frac{\det D^2u(\theta)}{(1+|\nabla u(\theta)|^2)^2},\quad
+r(\theta)=(\theta,u(\theta)),\quad
+dA=\sqrt{1+|\nabla u|^2}\,d\theta,
 \]
-where $K$ is the Gaussian curvature per unit surface area. The left
-side is curvature per projected parameter area, \emph{not} the
-intrinsic Gaussian curvature. The bias factor is exactly
-$\sqrt{1+|\nabla u|^2}$ (the sec law): machine-verified to $0.0\%$ excess
-across $13$ probes spanning tilts $0.11$--$2.83$ and three tilt
-directions. Recovering intrinsic curvature requires the graph area
-correction. For a $C^2$ graph in $\RR^{p+1}$, the pointwise
-normalization has exponent $(p+1)/2$ and Gauss--Kronecker curvature;
-that higher-dimensional weak-convergence statement is not claimed
-here.
+where $K$ is the scalar Gaussian curvature per unit surface area.
+The density relative to projected parameter area is $K\,dA/d\theta$
+and therefore contains the factor $\sqrt{1+|\nabla u|^2}=\sec(\alpha)$,
+where $\alpha$ is the graph tilt. This is a change of reference area,
+not a bias in the intrinsic curvature measure $K\,dA$; the
+angle-defect measure already represents integrated intrinsic
+curvature. The reported exact density conversion was checked to a
+$0.0\%$ excess across $13$ numerical probes spanning tilts
+$0.11$--$2.83$ and three tilt directions; this finite check is not a
+proof of the general convergence claim. For a $C^2$ graph in
+$\RR^{p+1}$, the corresponding pointwise Gauss--Kronecker density has
+normalization exponent $(p+1)/2$; no higher-dimensional
+weak-convergence statement is claimed here.
 \end{proposition}
 
 \begin{remark}[Consequences]
-(i) The codimension-one Hessian layer is the unbiased estimator and the
-canonical carrier for the bridge; (ii) Regge/angle-defect formulations
-need the area correction of Proposition~\ref{prop:seclaw}; (iii) defects
-of a \emph{fixed} complex (as measured in the crossover census, \S\ref{sec:m4}) are
+(i) The codimension-one Hessian and the intrinsic angle-defect measure
+are distinct curvature layers and should not be conflated; (ii) when
+an angle-defect density is reported against projected parameter area,
+the factor $dA/d\theta=\sqrt{1+|\nabla u|^2}$ converts the intrinsic
+measure $K\,dA$ to that reference measure, as in
+Proposition~\ref{prop:seclaw}; (iii) defects of a \emph{fixed} complex
+(as measured in the crossover census, \S\ref{sec:m4}) are
 scale-invariant $O(1)$ objects and are not contradicted by
 Proposition~\ref{prop:seclaw}, which concerns refinement limits.
 \end{remark}
@@ -3216,9 +3525,9 @@ feasible set remains a polyhedron with $\theta$ entering only
 through affine right-hand sides, and the concavity argument above
 applies verbatim (AND-only subnetworks retain concavity).
 \emph{Exchange-bound families:} the bounds are affine in $\theta$ by
-assumption; the same argument applies. \emph{Single-gene axes:}
-hold all activities at the reference level and vary one gene. AND
-gates fall under the previous case. For an OR gate with further
+assumption; the same argument applies. \emph{Reference-anchored single-gene knockdown axes:}
+hold every other activity at its reference level $1$ and vary one
+gene over $[0,1]$. AND gates fall under the previous case. For an OR gate with further
 genes held at reference activity, the branch
 $\max(a_{g}(t),1)\,u_{j}$ is dominated by the constant reference
 branch for $a_{g}(t) \le 1$ --- the knockdown direction of the
@@ -3269,56 +3578,86 @@ atom is $0.5$ and vertex-tube Hessian scaling has slope $1.000$. \qed
 
 \subsection{Proof of Proposition~\ref{prop:dualface}}
 
-Set $g=-\Phi$. The dual feasible set is independent of $\theta$, and
-for a feasible triple $d=(y,w^+,w^-)$ the negative dual objective is
+The dual feasible set is
+\[
+\mathcal D=\{(y,w^+,w^-):S^\top y+w^+-w^-=c,\quad w^\pm\ge0\}.
+\]
+Its full lineality is exactly
+$\mathcal L=\{(z,0,0):S^\top z=0\}$: nonnegative variables cannot
+move in both signs along a line, while equality multipliers in
+$\ker S^\top$ can. The dual objective and $\mathcal T$ are constant
+on these cosets. Quotienting therefore removes all lineality and gives
+the pointed polyhedron $\overline{\mathcal D}$; the active face
+$\overline{\mathcal D}^{*}(\theta_v)$ is a face in this quotient, not
+in the unquotiented equality-multiplier coordinates.
+
+For a feasible dual point $d=(y,w^+,w^-)$, the negative dual objective
+is the affine function
 \[
 C_d(\theta)=-u(\theta)^\top w^+ + \ell(\theta)^\top w^-.
 \]
-Strong duality and affine parameter dependence give
-$g(\theta)=\max_{d\in\mathcal D}C_d(\theta)$ on the stated domain.
-The dual lineality in $y$ is quotiented out as in the proof of
-Proposition~\ref{prop:alex}. Its affine gradient is
-$\nabla C_d=-U^\top w^+ + L^\top w^-=\mathcal T(d)$; the free equality
-multiplier $y$ has no direct parameter contribution. At an interior
-$\theta_v$, any recession direction $r$ of the active face with
-$C_r(\theta_v)=0$ must also satisfy $\mathcal T(r)=0$: otherwise
-$C_r(\theta)>0$ at some nearby admissible $\theta$, and adding $tr$
-for arbitrarily large $t$ would contradict finiteness of $g$. Thus the
-active gradients are bounded and the max rule for subdifferentials
-yields $\partial g(\theta_v)=\mathcal T(\mathcal D^*(\theta_v))$.
-At a boundary point the domain's normal cone contributes an additional
-term. Hence
+Strong duality gives
+$g(\theta)=-\Phi(\theta)=\max_{d\in\overline{\mathcal D}}C_d(\theta)$
+for every $\theta\in B$. The slope of $C_d$ is
+$\nabla C_d=-U^\top w^+ + L^\top w^-=\mathcal T(d)$; the equality
+multiplier contributes no parameter slope. Because the quotient is
+pointed, every finite attained linear optimum has an extreme-point
+representative, and its finite vertex set gives a finite-max
+representation of $g$ on $B$.
+
+Take any recession direction
+$r\in\operatorname{rec}\overline{\mathcal D}^{*}(\theta_v)$ and any
+$d^*\in\overline{\mathcal D}^{*}(\theta_v)$. Then $d^*+tr$ remains
+active for every $t\ge0$, so $C_r(\theta_v)=0$. If
+$\mathcal T(r)\ne0$, openness of $B$ supplies $\epsilon>0$ with
+$\theta_v+\epsilon\mathcal T(r)\in B$. Affinity in $\theta$ gives
 \[
-\det D^2(-\Phi)(\{\theta_v\})
-=\mathcal L^p(\partial g(\theta_v))
-=\mathcal L^p(\mathcal T(\mathcal D^*(\theta_v))).
+C_{d^*+tr}(\theta_v+\epsilon\mathcal T(r))
+=C_{d^*}(\theta_v+\epsilon\mathcal T(r))
++t\epsilon\|\mathcal T(r)\|^2\longrightarrow+\infty,
 \]
-Only the image of a possibly nonunique dual-optimal face matters; if
-it is lower-dimensional, the atom is zero. In the verified
-2-parameter example $L=0$, so the image for $\Phi$ is a reflection
-of that for $-\Phi$ and has the same area. The reported enumeration
-checks that example's image against its chamber fan; it is not a
-numerical verification of every parameterized LP. \qed
+contradicting the finite LP value on $B$. Hence
+$\mathcal T(\operatorname{rec}\overline{\mathcal D}^{*}(\theta_v))=\{0\}$.
+A linear image of a polyhedron is a polyhedron; since its recession
+cone is now zero,
+$\mathcal T(\overline{\mathcal D}^{*}(\theta_v))$ is a compact
+polytope. The active-slope rule for a finite maximum of affine
+functions identifies this image with the convex hull of the active
+vertex slopes, and therefore with the subdifferential:
+\[
+\partial g(\theta_v)=\mathcal T(\overline{\mathcal D}^{*}(\theta_v)).
+\]
+Alexandrov's definition yields the displayed mass formula. A
+lower-dimensional image has zero $p$-volume.
+
+Interiority is essential. For
+$g(x)=\sup_{s\ge0}(-sx)$ on $[0,\infty)$, the active slope set at
+$x=0$ is the unbounded ray $(-\infty,0]$, whereas at every interior
+$x>0$ the only active slope is $0$. The ray at the boundary is exactly
+the normal-cone contribution that the proposition excludes. \qed
 
 \subsection{Proof of Proposition~\ref{prop:maatom}}
 
 At a generic codimension-two vertex of a convex PWL $f$ on
 $\RR^2$, exactly three affine cells meet, along three facets, with
 gradients $g_1, g_2, g_3$ (cyclically ordered). The Monge--Amp\`ere
-atom is the volume of the normal fan $\operatorname{conv}\{g_i\}$ (the
-gradient image sweeps the triangle). Writing $j_i = g_{i+1} - g_i$ for
-the codimension-one gradient jumps, twice the fan area is
+atom is the area of the subdifferential polytope
+$\partial f(v)=\operatorname{conv}\{g_i\}$ (the gradient image
+sweeps the triangle); the normal fan is a different object in
+readout-direction space. Writing $j_i = g_{i+1} - g_i$ for the
+codimension-one gradient jumps, twice the subdifferential-polytope area is
 $|\det(j_1, j_2)|$
 (the shoelace formula on the triangle), giving atom $=
 \tfrac12|\det(j_1, j_2)| = \tfrac12 |j_1||j_2| \sin\angle$; the
 product $|j_1||j_2|$ overestimates by $2/\sin\angle \ge 2$ with
-equality iff $j_1 \perp j_2$. In $p$ dimensions, if the normal fan is a simplex with gradients
-$g_0,\ldots,g_p$, its volume is $|\det(g_1-g_0,\ldots,g_p-g_0)|/p!$
-by the simplex-volume formula. A nonsimplicial fan is handled by its
-convex-hull volume (or a nonoverlapping triangulation), as in
-Proposition~\ref{prop:twolayer}.
+equality iff $j_1 \perp j_2$. In $p$ dimensions, if the
+subdifferential polytope is a simplex with vertices
+$g_0,\ldots,g_p$, its volume is
+$|\det(g_1-g_0,\ldots,g_p-g_0)|/p!$ by the simplex-volume formula.
+For a nonsimplicial polytope, use its convex-hull volume (or a
+nonoverlapping triangulation), as in Proposition~\ref{prop:twolayer}.
 Machine verification: 400 random max-of-affine vertices,
-determinant $=$ fan area to $8.9 \times 10^{-16}$, the
+determinant $=$ subdifferential-polytope area to $8.9 \times 10^{-16}$, the
 $2/\sin\angle$ law to $2.5 \times 10^{-12}$, orthogonal edge case
 exactly $2$. \qed
 
@@ -3354,65 +3693,73 @@ to $\nabla u(x)^{\top}\bigl(\sum_i \lambda_i(x) z_i - x\bigr) = 0$
 (the barycenter identity), leaving $\|u_h - u\|_\infty \le
 \tfrac12 h^{2}|u|_{C^{2}}$. Hence $\int (u_h - u)\,D^{2}\varphi \to
 0$ and $\langle D^{2}u_h,\varphi\rangle \to \int u\,D^{2}\varphi =
-\langle \mu, \varphi\rangle$. For the compactly supported
-flat-norm statement, the Kantorovich--Rubinstein norm is the dual norm
-over the class
-$\{\phi\in C_c(\Omega) : \Lip(\phi) \le 1,\ \|\phi\|_\infty \le 1\}$
-\citep{villani2009}; on the compact $\Omega$ this class is uniformly
-equicontinuous and uniformly bounded, hence totally bounded in the
-uniform norm (Arzel\`a--Ascoli). Weak convergence holds against each
-element of a uniform $\varepsilon$-net of the class by the first
-part of this item, and the uniform mass bound of part (iii)
-controls the remainder of the class, so the supremum over the whole
-class converges: $\|\mu_h - \mu\|_{\KR} \to 0$, componentwise and
-hence entrywise. For an arbitrary $\varphi\in C_c^0(\Omega)$, uniform
-approximation by $C_c^\infty$ functions and the same mass bound extend
-the convergence to all continuous compactly supported tests; no
-boundary-strip estimate or convergence of total variation is used.
-This is consistent with part (iii).
+\langle \mu, \varphi\rangle$. For the compactly supported flat-norm estimate, let $\psi$ be a
+Lipschitz test function with compact support in $\Omega$,
+$\operatorname{Lip}(\psi)\le1$, and $\|\psi\|_\infty\le1$. The local
+barycentric interpolation estimate on each simplex $T$ is
+$\|\nabla u_h-\nabla u\|_{L^\infty(T)}\le C h_T
+\|D^2u\|_{L^\infty(T)}$, where $h_T=\operatorname{diam}(T)$ and $C$
+depends only on shape regularity and dimension. Therefore
+$\|\nabla u_h-\nabla u\|_{L^1(\Omega)}\le
+C h|\Omega|\|D^2u\|_{L^\infty(\Omega)}$, with
+$h=\max_T h_T$. Distributional integration by parts, valid for the
+Lipschitz test, gives componentwise
+\[
+\left|\left\langle D^2u_h-D^2u,\psi\right\rangle\right|
+\le \|\nabla u_h-\nabla u\|_{L^1(\Omega)}
+\|\nabla\psi\|_{L^\infty(\Omega)}.
+\]
+Thus $\|\mu_h-\mu\|_{\KR}\le C h|\Omega|\|D^2u\|_{L^\infty(\Omega)}$; compact support removes boundary terms.
+This direct rate uses neither quasi-uniformity nor convergence of total
+variation.
 
-\emph{(iii).} For the upper bound, the gradient of the linear
-interpolant satisfies, on each simplex $\tau$ and for every
-$x \in \tau$,
+\emph{(iii).} For each simplex $T$, Taylor expansion and the
+barycentric-gradient bound give the local estimate
 \[
-\nabla u_h|_{\tau} - \nabla u(x) = \sum_i R_i(x)\, \nabla\lambda_i,
-\qquad |R_i(x)| \le \tfrac12 h^{2} |u|_{C^{2}(\tau)},
+\|\nabla u_h-\nabla u\|_{L^\infty(T)}
+\le C h_T\|D^2u\|_{L^\infty(T)}.
 \]
-a decomposition obtained from the same barycentric representation,
-using $\sum_i \nabla\lambda_i = 0$ and $\sum_i (z_i -
-x)\nabla\lambda_i^{\top} = I$; shape regularity gives
-$|\nabla\lambda_i| \le C/h$, so $\|\nabla u_h - \nabla
-u\|_{L^\infty(\tau)} \le C h |u|_{C^{2}}$. At an interior facet $F$
-with midpoint $m$, $|[\nabla u_h]_F| \le 2Ch|u|_{C^{2}}$, and $|F|
-\le Ch^{p-1}$; shape regularity bounds the number of facets by
-$C|\Omega| h^{-p}$. Summing the entrywise norms of the atoms,
-$\|\mu_h\|_{\TV} \le C\,|u|_{C^{2}}|\Omega|$, uniformly in $h$. For
-the liminf, the total variation of a matrix-valued measure is the
-sum of the total variations of its entries, each lower semicontinuous
-under weak convergence \citep{billingsley1999}, so
-$\liminf_h \|\mu_h\|_{\TV} \ge \|\mu\|_{\TV}$. That convergence of
-the total variation itself fails in general is the content of
-Remark~\ref{rem:tvcounter} (exact ratios $3 - 1/n$ and $1.4 - 1/n$;
-generic smooth maps $3.6$--$4.4$, including convex data). In the
-one-signed regime along a one-dimensional family the telescoping
-identity restores it: for convex $u \in C^{2}$ on $[a,b]$ with mesh
-$a = t_0 < \dots < t_N = b$, the interpolant $u_h$ is convex, its
-slope process $u_h'$ is nondecreasing piecewise constant, and
+If an interior facet $F$ is shared by $T$ and $T'$, choose $x\in F$.
+The continuous gradient $\nabla u(x)$ cancels in the jump, and the
+local interpolation estimate on each side gives
 \[
-\|\mu_h\|_{\TV} = \mu_h([a,b]) = \sum_{k} \Delta u_h'(t_k)
-= u_h'(b) - u_h'(a) \to u'(b) - u'(a) = \mu([a,b]) = \|\mu\|_{\TV},
+|[\nabla u_h]_F|
+\le C h_T\|D^2u\|_{L^\infty(T)}
+   +C h_{T'}\|D^2u\|_{L^\infty(T')}.
 \]
-the endpoint slopes being one-sided secant slopes of $u$; the
-concave case is identical up to sign. The parametric-LP value
-function is concave, so its one-dimensional restrictions satisfy this
-scalar one-signed result. For a concave piecewise-affine $u$ on
-$[a,b]$, the P1 interpolant is concave on every mesh: its slopes are
-consecutive secant slopes of $u$, which are nonincreasing. The same
-telescoping argument therefore applies directly to concave
-piecewise-affine LP value restrictions, without $C^2$ regularity. The
-argument does not extend to the vector-valued selected flux map or to
-$\kmu$ along a $C^{1}$ trajectory; no total-variation convergence
-theorem for $\kmu$ is asserted here.
+For a shape-regular simplex, $h_T\HH^{p-1}(F)\le C|T|$ for every
+facet $F\subset\partial T$; in dimension one this reads
+$h_T\HH^0(F)=|T|$. Thus the variation contributed by $F$ is at most
+\[
+C|T|\|D^2u\|_{L^\infty(T)}
++C|T'|\|D^2u\|_{L^\infty(T')}.
+\]
+Each simplex is incident to only $p+1$ facets. Summing over facets
+therefore yields
+$\|\mu_h\|_{\TV}\le C\sum_T|T|\|D^2u\|_{L^\infty(T)}
+\le C|\Omega|\|D^2u\|_{L^\infty(\Omega)}$,
+with $C$ depending on dimension and the shape-regularity constant.
+This local charging argument needs neither neighboring-size
+comparability nor quasi-uniformity. For the liminf, the total variation of a
+matrix-valued measure is the sum of the total variations of its
+entries, each lower semicontinuous under weak convergence
+\citep{billingsley1999}; thus
+$\liminf_h\|\mu_h\|_{\TV}\ge\|\mu\|_{\TV}$. That convergence of
+total-variation masses fails in general is shown in
+Remark~\ref{rem:tvcounter}. In the smooth one-dimensional convex or
+concave case, the interpolant has monotone piecewise-constant slopes,
+so
+\[
+\|D^2u_h\|_{\TV((a,b))}
+=|u_h'(b-)-u_h'(a+)|
+\longrightarrow |u'_-(b)-u'_+(a)|
+=\|D^2u\|_{\TV((a,b))}.
+\]
+For finite concave piecewise-affine value restrictions, the separate
+argument in Corollary~\ref{cor:tv-pwa-v37} applies without $C^2$
+regularity. Neither result extends to the vector-valued selected flux
+map or to $\kmu$ along a $C^1$ trajectory, and no total-variation
+convergence theorem for those objects is asserted here.
 
 \emph{(iv).} The reconstruction statement is proved in
 Appendix~\ref{sec:techproofs} (quadratic exactness of the per-cell
@@ -3457,54 +3804,50 @@ facet-supported measure, not the smooth density. \qed
 
 \subsection{Proof of Proposition~\ref{prop:seclaw}}
 
-The proof combines three facts for $p=2$.
-\emph{(a) Exact polyhedral identity.}
-For a polyhedral surface, the angle defect at a vertex equals the
-spherical area of its normal fan: transporting the incident facet
-normals to the unit sphere gives the spherical polygon, whose area is
-$2\pi$ minus the sum of the exterior angles at the vertex, exactly the
-defect \citep{regge1961, cheeger1984}; the identity is
-machine-verified to $0.0$ on the canonical fan (defect, spherical
-excess, and fan integral all equal). \emph{(b) Smooth graph identity.}
-For the graph $S_u = \{(x, u(x))\}$ in $\RR^3$, the Gauss map
-$n(x) = (-\nabla u(x), 1)/\sqrt{1 + |\nabla u|^{2}}$ has spherical
-Jacobian per unit \emph{projected} parameter area
+The proof has an exact geometric part and a cited convergence part,
+all in $p=2$. \emph{(a) Exact polyhedral identity.} At an interior
+vertex of an oriented polyhedral surface, the signed angle defect
+$2\pi-\sum_i\alpha_i$ equals the signed spherical excess of the
+oriented Gauss-map image of the vertex star (equivalently, the signed
+area of its normal fan, counted with multiplicity)
+\citep{regge1961, cheeger1984}. The sign matters: saddle vertices can
+have negative defect, so an unsigned spherical area cannot represent
+the signed curvature measure. On the canonical fan, the reported
+numerical check gives zero discrepancy between the signed defect and
+signed spherical excess. \emph{(b) Smooth graph identity.} For
+$r(x)=(x,u(x))$ and the upward Gauss map
+$n(x)=(-\nabla u(x),1)/W(x)$, where
+$W=\sqrt{1+|\nabla u|^2}$, the signed spherical Jacobian with respect
+to projected parameter area is
 \[
-\bigl|\operatorname{Jac} n\bigr| \;=\; K\,
-\frac{\mathrm{d}A}{\dvol} \;=\;
-\frac{\det D^{2}u}{\bigl(1 + |\nabla u|^{2}\bigr)^{3/2}},
+\operatorname{Jac}_{\!\mathrm{signed}} n
+=\frac{\det D^2u}{W^3}.
 \]
-because the Jacobian with respect to \emph{surface} area is the
-Gaussian curvature $K = \det D^{2}u/(1 + |\nabla u|^{2})^{2}$ (the
-determinant of the shape operator, the classical Gauss-map identity)
-and the surface element is $\mathrm{d}A = \sqrt{1+|\nabla
-u|^{2}}\dvol$. \emph{(c) Convergence.} The vertex defect measure of
-the interpolant's graph assigns to each parameter-domain vertex the
-spherical area of its normal fan; by (a) this is the polyhedral
-Gauss-map image, and the curvature measures of piecewise-flat
-surface approximations converge weakly to the smooth curvature measure
-\citep{cheeger1984}. On the graph of $u_h$ over the triangulated
-parameter domain, the facet normals track the smooth Gauss map at
-scale $h$ (the gradient interpolation bound
-$\|\nabla u_h - \nabla u\|_\infty \le Ch|u|_{C^{2}}$ of the proof of
-Theorem~\ref{thm:Bprime}(iii)), so the union of the vertex normal
-fans over a parameter region $R$ covers the spherical image
-$n(R)$ up to a vanishing boundary discrepancy. Combining (a)--(c),
-against a test $\psi$ on the parameter domain,
+The unsigned Jacobian is $|\det D^2u|/W^3$. Along the graph the
+scalar Gaussian curvature is
+$K(r(x))=\det D^2u(x)/W(x)^4$, and the graph area element is
+$dA=W(x)\,dx$; hence the signed density is exactly $K\,dA$ after
+pullback to parameter space. \emph{(c) Convergence.} The weak
+convergence of the signed angle-defect measures is the cited
+curvature-measure convergence result for the stated polyhedral graph
+approximants \citep{cheeger1984}; the mesh assumptions of that result
+must be checked for any application beyond the stated conforming,
+shape-regular refinement family. The interpolation estimate
+$\|\nabla u_h-\nabla u\|_\infty\le Ch\|D^2u\|_\infty$ confirms
+convergence of the graph normals, but this estimate alone is not used
+as a proof of curvature-measure convergence. Tests are compactly
+supported in the interior, so boundary angle and geodesic-curvature
+terms are excluded. Identifying the limit by (b) gives
 \[
-\int \psi \,\mathrm{d}K_h \;\to\; \int \psi(x)\,
-\frac{\det D^{2}u(x)}{\bigl(1+|\nabla u(x)|^{2}\bigr)^{3/2}}
-\dvol,
+\int \psi\,dK_h
+\longrightarrow\int \psi(x)\,K(r(x))\,dA(x)
+=\int \psi(x)\frac{\det D^2u(x)}
+{(1+|\nabla u(x)|^2)^{3/2}}\,d\theta.
 \]
-the Gauss-map area density per projected parameter area. The
-\emph{intrinsic} Gaussian curvature is the same integrand
-divided by $\sqrt{1+|\nabla u|^{2}}$; the discrepancy factor is exactly
-$\sqrt{1+|\nabla u|^{2}} = \sec(\mathrm{tilt})$, the tilt being the
-angle between the graph normal and the vertical: the sec law.
-Recovering intrinsic curvature therefore requires multiplying by the
-graph area correction, as stated. The $0.0\%$ excess across the
-$13$ probes spanning tilts $0.11$--$2.83$ and three tilt directions
-is the numerical form of the exact factor. \qed
+Thus the factor $W=\sec(\alpha)$ is the Jacobian $dA/d\theta$ in a
+density conversion; it is not a bias in the intrinsic curvature
+measure $K\,dA$. The reported 13-probe check tests this conversion,
+not the cited general weak-convergence theorem. \qed
 
 \subsection{Proof of Proposition~\ref{prop:dichotomy}}
 
@@ -3601,92 +3944,92 @@ under the stated numerical protocol and remain conditional beyond it.
 
 \subsection{Proof of Theorem~\ref{thm:Bprime}(iv)}
 
-\emph{Structured complexes.} Fix a translation-invariant complex
-with period $h$: each cell $C$ carries a fixed simplex pattern, and
-the assignment $F \to C$ of skeleton facets to cells is
-translation-equivariant and assigns every facet exactly once. Write $S_C(u) = \sum_{F \to C} A_F$ for the
-per-cell signed facet sum and $\rho_h(C) = |C|^{-1}S_C(u)$ for the
-reconstructed density. Two properties drive the argument.
-
-\emph{(a) Quadratic exactness.} The map $u \mapsto S_C(u)$ is
-linear, since interpolation is linear in the data; and $S_C$ kills
-affine functions, since the interpolant of an affine function is
-exact and no jumps arise. For the quadratic $q_H(x) = \tfrac12
-x^{\top}Hx$, scaling homogeneity shows that $S_C(q_H)=h^pL_P(H)$ for a
-linear map $L_P$ on symmetric matrices. Homogeneity alone does not
-prove $L_P=I$; we now prove that stronger identity for every
-translation-invariant periodic complex with the stated one-facet
-assignment.
-
-Let $Q$ be a fundamental domain and let $\mathcal F_h$ contain one
-representative of each facet orbit, so that
-$S_Q(q_H):=\sum_{C\subset Q}S_C(q_H)=\sum_{F\in\mathcal F_h}A_F
-=D^2(u_h)(Q)$. For a lattice translation $\tau_a$,
-$q_H\circ\tau_a-q_H$ is affine. Translation equivariance and exactness
-on affine functions therefore give
-$u_h\circ\tau_a-u_h=q_H\circ\tau_a-q_H$. Hence $D^2u_h$ is periodic,
-and $\nabla(u_h-q_H)$ is periodic. The periodic matrix measure
-$D^2u_h-H\,dx$ consequently has zero total mass on $Q$: its boundary
-fluxes cancel on opposite faces. Thus
-$S_Q(q_H)=D^2u_h(Q)=|Q|H$. If all cells are translates of one
-pattern, translation invariance and the affine-killing property make
-$S_C(q_H)$ the same for every cell, so $S_C(q_H)=|C|H$ and $L_P=I$.
-If several cell orbits occur, use the period block $Q$ itself as the
-reconstruction unit: $S_Q(q_H)=|Q|H$, and the estimates below apply
-with $C$ replaced by $Q$. For the structured right-triangle lattice
-this is also checked directly: the per-cell atoms
-$A_{\mathrm{diag}}, A_{\mathrm{vert}}, A_{\mathrm{horiz}}$ of
-Remark~\ref{rem:tvcounter} sum exactly to $h^2H$ for
-$u=\tfrac12x^{\top}Hx$ (machine-verified to $0.0$). Hence
-$S_C(q)=|C|D^2q$ for every quadratic $q$, so
-$\rho_h(C)=D^2q$ exactly on interior periodic cells. Boundary cells are
-handled by the $L^1$ estimate below and do not affect the $O(h)$ rate.
-
-\emph{(b) Third-order remainder.} Let $u \in C^{3}$ and $q$ its
-second-order Taylor polynomial at the cell center $x_C$. On $C$,
-$|u - q| \le Ch^{3}|u|_{C^{3}}$ and $|u - q|_{C^{2}} \le
-Ch|u|_{C^{3}}$. On the patch of cells carrying the facets assigned to
-$C$, the barycentric gradient bound of the proof of
-Theorem~\ref{thm:Bprime}(iii) gives
-$\|\nabla (u - q)_h\|_{L^\infty} \le \|\nabla(u-q)\|_{L^\infty} +
-Ch\,|u - q|_{C^{2}} \le Ch^{2}|u|_{C^{3}}$, so each facet atom of
-the remainder is bounded by $Ch^{2} \cdot h^{p-1} = Ch^{p+1}$, and
-each cell carries a fixed number of facets: $|S_C(u - q)| \le
-Ch^{p+1}|u|_{C^{3}}$.
-
-\emph{(c) $L^{1}$ summation.} By (a) and (b),
+Let $\Lambda_h=h\Lambda$ be the period lattice and let $Q_h$ be a
+full fundamental block. Its diameter and volume are comparable to
+$h$ and $h^p$, respectively. The block is not clipped at
+$\partial\Omega$; the assumed neighborhood $U$ supplies all nodal
+values and assigned facets needed for blocks meeting $\overline\Omega$.
+For each facet choose a unit normal $n_F$ from its minus side to its
+plus side and set
+$[\nabla u_h]_F=\nabla u_h^+-\nabla u_h^-$. Reversing the orientation
+changes both signs, so $[\nabla u_h]_F\otimes n_F$ is invariant.
+Cellwise integration by parts on the period torus gives the
+facet-supported distributional Hessian
 \[
-\rho_h(C) = |C|^{-1}\bigl(S_C(q) + S_C(u-q)\bigr) = D^{2}u(x_C) +
-O(h|u|_{C^{3}}),
+D^2u_h=\sum_{[F]\in\mathcal F_h/\Lambda_h}
+[\nabla u_h]_F\otimes n_F\,\HH^{p-1}|_F,
 \]
-using $D^{2}q = D^{2}u(x_C)$ and $|C| \sim h^{p}$. Summing over
-cells,
-\[
-\begin{split}
-\|\rho_h - D^{2}u\|_{L^{1}}
-&= \sum_{C} \int_{C} \bigl|\rho_h(C) - D^{2}u(x)\bigr| \dvol\\
-&\le \sum_{C} |C| \Bigl(Ch|u|_{C^{3}} + \sup_{x \in C}
-\bigl|D^{2}u(x) - D^{2}u(x_C)\bigr|\Bigr)
-\le 2Ch|\Omega|\,|u|_{C^{3}},
-\end{split}
-\]
-the second term using $\sup_{x \in C}|D^{2}u(x) - D^{2}u(x_C)| \le
-h\,|u|_{C^{3}}$. This is strong $L^{1}$ convergence at rate $O(h)$
-for $u \in C^{3}$, and consequently
-$\bigl|\|\rho_h\|_{L^{1}} - \|D^{2}u\|_{L^{1}}\bigr| \le
-\|\rho_h - D^{2}u\|_{L^{1}} \to 0$ with $\|D^{2}u\|_{L^{1}} =
-\|\mu\|_{\TV}$: the no-mass-loss statement in its correct,
-cell-averaged form.
+where $\mathcal F_h/\Lambda_h$ denotes quotient facet orbits and each
+orbit is represented once. The prescribed assignment counts precisely
+these integrated signed masses once; there is no boundary-face
+correction on the torus.
 
-\emph{Unstructured complexes.} The unweighted three-facet patch of an
-arbitrary cell is not the discrete-duality cell: the correct pairing
-weights each skeleton facet by its covolume (dual cell) in the
-normal direction, which is the framework in which the
-translation-covariance argument above is replaced by the
-discrete-duality (dual-diamond) identities
-\citep{cheeger1984}. The theorem therefore asserts the structured
-case, proved above, and records the pairing required for the general
-statement. \qed
+\emph{(a) Quadratic exactness by periodicity.} Let
+$H\in\RR^{p\times p}$ be symmetric and put
+$q_H(x)=\tfrac12x^\top Hx$. Symmetry gives $D^2q_H=H$. Let
+$u_h=I_hq_H$ on the infinite
+periodic mesh and $e_h=u_h-q_H$. For every $a\in\Lambda_h$,
+translation-equivariance gives
+$u_h(x+a)=I_h(q_H(\cdot+a))(x)$. Since
+$q_H(x+a)-q_H(x)$ is affine and P1 interpolation reproduces affine
+functions, $e_h(x+a)=e_h(x)$. Thus $e_h$ and $\nabla e_h$ are periodic,
+and $D^2u_h=H\,dx+D^2e_h$ is a periodic distribution on the torus.
+The integral of a distributional derivative of a periodic vector field
+against the constant test function on the torus is zero. Therefore
+\[
+S_{Q_h}(q_H)
+=\int_{\RR^p/\Lambda_h}D^2u_h
+=|Q_h|H+\int_{\RR^p/\Lambda_h}D^2e_h
+=|Q_h|H.
+\]
+This identity uses the signed jump $\nabla u_h^+-\nabla u_h^-$ with
+normal from the minus to the plus side; the tensor product is
+orientation-invariant. Counting each quotient facet orbit once is
+exactly what identifies the assigned facet sum with the distributional
+Hessian integral. If a smaller cell is not a fundamental translation
+block, quadratic exactness is asserted only after aggregating the
+entire period block, including all simplex and facet orbits.
+
+\emph{(b) Third-order remainder on an assignment patch.} For a full
+period block $C$ with center $x_C$, let $q_C$ be the second-order Taylor
+polynomial of $u$ at $x_C$, with symmetric Hessian
+$H_C=D^2u(x_C)$. The assignment patch has diameter $O(h)$ and contains
+a fixed number of simplices and facets. Taylor's theorem gives
+$|u-q_C|=O(h^3\|D^3u\|_\infty)$ on the patch, while the local
+barycentric-gradient estimate gives
+$\|\nabla I_h(u-q_C)\|_\infty=O(h^2\|D^3u\|_\infty)$. Each assigned
+facet has area $O(h^{p-1})$ and there are finitely many per block;
+hence
+$|S_C(u-q_C)|\le C h^{p+1}\|D^3u\|_\infty$. By (a) and
+annihilation of affine functions,
+$S_C(q_C)=|C|H_C$. Consequently, for an interior block,
+\[
+\rho_h(C)=D^2u(x_C)+O(h\|D^3u\|_\infty),
+\]
+and the variation of $D^2u$ across $C$ is also
+$O(h\|D^3u\|_\infty)$. Summing these errors over interior blocks
+contributes at most $C h|\Omega|\|D^3u\|_\infty$.
+
+\emph{(c) Boundary blocks.} Let $M_2=\|D^2u\|_{L^\infty(U)}$.
+On either side of an assigned facet the shape-regular interpolation
+bound is $\|\nabla I_hu-\nabla u\|_\infty\le ChM_2$, so its gradient
+jump is at most $ChM_2$. The fixed number of assigned facets per full
+block, their $O(h^{p-1})$ areas, and $|C|\asymp h^p$ imply
+$|S_C(u)|\le Ch^pM_2$ and $|\rho_h(C)|\le CM_2$ for every boundary
+block. For a fixed bounded Lipschitz polyhedral domain, the union of
+full period blocks meeting $\partial\Omega$ has intersection with
+$\Omega$ of volume at most
+$C_\Omega h\HH^{p-1}(\partial\Omega)$ for all sufficiently small
+$h$. Since $|D^2u|\le M_2$, the $L^1$ error on this layer is at most
+$C_\Omega h\HH^{p-1}(\partial\Omega)M_2$. Combining this with the
+interior estimate proves the stated global bound. In particular,
+the boundary estimate relies on full blocks of volume comparable to
+$h^p$ (or an equivalent uniformly volume-regular boundary rule); it
+does not follow for arbitrarily clipped blocks of vanishing volume.
+Strong $L^1$ convergence implies convergence of the reconstructed
+$L^1$ masses. The argument is specific to the stated periodic
+assignment; it does not prove raw-density convergence for an
+unstructured mesh. \qed
 
 \section*{Data, Software, and Code Availability}
 The inherited scripts and result artifacts are available in the

@@ -16,6 +16,7 @@ def require(cond, msg):
 
 
 s = SRC.read_text()
+normalized_s = " ".join(s.split())
 checks = {
     "no active mathrsfs": r"\usepackage{mathrsfs}" not in s,
     "microtype expansion disabled": "expansion=false" in s,
@@ -26,13 +27,48 @@ checks = {
     "Hoffman corollary present": "cor:lex-lipschitz-v37int" in s,
     "C_c^2 mollifier": "C_c^2" in s,
     "local finiteness wording": "locally finite" in s,
-    "quadratic exactness repaired": "Homogeneity alone does not" in s,
-    "path endpoint accounting": "one-sided stencils" in s,
-    "dual lineality quotient": r"\ker S^\top" in s,
-    "boundary normal cone": "normal cone" in s,
+    "quadratic exactness repaired": "Quadratic exactness by periodicity" in s,
+    "path endpoint accounting": "only one sampled hat weight" in normalized_s,
+    "covered path-event interval includes both centered endpoints": all(x in normalized_s for x in
+        ("[t_1,t_{N-1}]", "fully captured by its centered stencil", "one sampled hat weight")),
+    "dual lineality quotient": r"\mathcal L=\{(z,0,0):S^\top z=0\}" in s and "pointed quotient" in s,
+    "dual-face interior hypothesis": all(x in normalized_s for x in
+        ("open ball", "containing $\\theta_v$", "finite optimum", "interior vertex")),
+    "dual recession directions killed by the gradient map":
+        r"\mathcal T(\operatorname{rec}\overline{\mathcal D}^{*}(\theta_v))=\{0\}" in s,
+    "boundary counterexample demonstrates need for interiority": all(x in normalized_s for x in
+        ("active slope set at $x=0$", "unbounded ray", "every interior $x>0$")),
+    "boundary normal cone scoped": "no finite boundary-atom formula is asserted" in normalized_s,
+    "periodic quadratic exactness proof": all(x in s for x in (
+        "Quadratic exactness by periodicity", "be symmetric and put",
+        "P1 interpolation reproduces affine", "e_h(x+a)=e_h(x)", "D^2q_H=H",
+        "distributional derivative of a periodic vector field",
+        "Counting each quotient facet orbit once")),
+    "PWA one-dimensional TV corollary": "cor:tv-pwa-v37" in s
+        and "continuous and piecewise affine with finitely many interior breakpoints" in normalized_s
+        and r"\sum_{k=1}^M|J_k|" in s
+        and "no two distinct breakpoints can affect a common partition node" in normalized_s
+        and "not convergence in the total-variation norm" in normalized_s,
+    "value-flux tolerance residual retained": all(x in normalized_s for x in (
+        r"D^2\Phi=\sum_r c_rD^2v_r^*+D^2e", r"0\le e(\theta)\le\delta_\mu",
+        "A small pointwise bound does not control", "being affine")),
+    "shape-regular local TV bound": "h_T" in s
+        and "neither neighboring-size comparability nor quasi-uniformity" in normalized_s
+        and "bounds the number of facets by" not in s,
+    "direct O(h) compact-support KR estimate": "compactly supported flat-norm estimate" in s
+        and r"\|\mu_h-\mu\|_{\KR}\le C h|\Omega|" in s,
+    "Monge--Ampere atom is subdifferential volume, not normal-fan volume":
+        "subdifferential polytope" in s and "atom is the volume of the normal fan" not in s,
+    "single-gene concavity scope is reference-anchored":
+        "reference-anchored single-gene knockdown axes" in normalized_s
+        and "hold every other activity at its reference level $1$ and vary one gene over $[0,1]$" in normalized_s,
 }
+failed = []
 for name, ok in checks.items():
-    require(ok, name)
+    print(f"{'PASS' if ok else 'FAIL'}: {name}")
+    if not ok:
+        failed.append(name)
+require(not failed, "failed static checks: " + ", ".join(failed))
 
 tv_xy = 3 - Fraction(1, 128)
 tv_cvx = Fraction(7, 5) - Fraction(1, 128)

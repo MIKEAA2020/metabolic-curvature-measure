@@ -1,0 +1,107 @@
+{
+  "title": "M3 thresholded additive-vector null cutoff sweep",
+  "date": "2026-12-07",
+  "source_files": [
+    "download/m1_m3/m3_singles.npz",
+    "download/m1_m3/m3_pairs.csv",
+    "download/m1_m3/m1_wt_reference.npy"
+  ],
+  "n_pair_rows": 2779,
+  "n_synthetic_lethal": 40,
+  "pair_design": "stratified/targeted sampled panel; not exhaustive",
+  "scoring_definition": "Q_t(d)=sum_{r: |d_r|>t} d_r^2",
+  "observed_epsilon": "deposited eps_add at the engine cutoff 1e-6",
+  "additive_null": "Q_t(x+y)-Q_t(x)-Q_t(y), x=v_i-v_0, y=v_j-v_0; all three Q_t terms are recomputed from the deposited single-KO vectors at each cutoff",
+  "singleton_terms_by_cutoff": "Q_t(x) and Q_t(y) are recomputed for every cutoff; stored kappa_i/kappa_j are used only for the separate reconstruction check at the engine cutoff 1e-6",
+  "observed_null_comparison": "eps_add remains the deposited primary-cutoff (1e-6) double-KO scalar; its comparison with nulls at other cutoffs is a cutoff-sensitivity diagnostic, not a same-cutoff residual",
+  "vector_storage_note": "single-KO v_ko rows are stored as float32; deposited pair eps_add and kappa_i/kappa_j are retained from the original solve",
+  "single_kappa_reconstruction_relative_error": {
+    "n_pair_row_terms": 5558,
+    "normalization": "absolute difference divided by max(1, |stored kappa|)",
+    "median": 4.443034561744468e-12,
+    "maximum": 1.32685781317754e-06,
+    "note": "two singleton terms per selected pair row; repeated genes follow pair-panel multiplicity"
+  },
+  "nonadditivity_limit": "double-KO flux vectors were not deposited, so z=v_ij-v_i-v_j+v_0 and ||z|| cannot be reconstructed from these files",
+  "cutoff_coordinate_neighborhood": {
+    "absolute_tolerance": 1e-07,
+    "coordinate_count": 7556101,
+    "counts_by_cutoff": {
+      "0.0": 6989246,
+      "1e-07": 688646,
+      "5e-07": 15082,
+      "1e-06": 916,
+      "2e-06": 546,
+      "1e-05": 271
+    }
+  },
+  "results": [
+    {
+      "cutoff": 0.0,
+      "spearman_abs_null_vs_J_dR": 0.7891697094886889,
+      "spearman_abs_null_vs_abs_observed_epsilon": 0.7869565222352187,
+      "spearman_abs_residual_vs_J_dR": 0.7539758556443804,
+      "spearman_abs_null_vs_J_support": 0.7417284596167509,
+      "spearman_abs_residual_vs_J_support": 0.7033515761719785,
+      "nonzero_abs_null_count": 2779,
+      "null_median_abs": 1.6436784414887185e-11,
+      "null_q95_abs": 6449.4117199088405
+    },
+    {
+      "cutoff": 1e-07,
+      "spearman_abs_null_vs_J_dR": 0.8747088451118101,
+      "spearman_abs_null_vs_abs_observed_epsilon": 0.8628009624248268,
+      "spearman_abs_residual_vs_J_dR": 0.8278630082978007,
+      "spearman_abs_null_vs_J_support": 0.8221253761986023,
+      "spearman_abs_residual_vs_J_support": 0.7722777160325555,
+      "nonzero_abs_null_count": 2779,
+      "null_median_abs": 1.658370029945769e-11,
+      "null_q95_abs": 6449.411719908835
+    },
+    {
+      "cutoff": 5e-07,
+      "spearman_abs_null_vs_J_dR": 0.8747088438496231,
+      "spearman_abs_null_vs_abs_observed_epsilon": 0.8630029486413126,
+      "spearman_abs_residual_vs_J_dR": 0.8278630082978007,
+      "spearman_abs_null_vs_J_support": 0.8221253750122921,
+      "spearman_abs_residual_vs_J_support": 0.7722777160325555,
+      "nonzero_abs_null_count": 2779,
+      "null_median_abs": 1.7090964609033372e-11,
+      "null_q95_abs": 6449.4117199088305
+    },
+    {
+      "cutoff": 1e-06,
+      "spearman_abs_null_vs_J_dR": 0.8747088451118101,
+      "spearman_abs_null_vs_abs_observed_epsilon": 0.862800960924804,
+      "spearman_abs_residual_vs_J_dR": 0.8278630082978007,
+      "spearman_abs_null_vs_J_support": 0.8221253761986023,
+      "spearman_abs_residual_vs_J_support": 0.7722777160325555,
+      "nonzero_abs_null_count": 2779,
+      "null_median_abs": 1.8568379203929355e-11,
+      "null_q95_abs": 6449.411719908836
+    },
+    {
+      "cutoff": 2e-06,
+      "spearman_abs_null_vs_J_dR": 0.8747198875632076,
+      "spearman_abs_null_vs_abs_observed_epsilon": 0.8629123455411706,
+      "spearman_abs_residual_vs_J_dR": 0.8278659765810866,
+      "spearman_abs_null_vs_J_support": 0.8221357548286574,
+      "spearman_abs_residual_vs_J_support": 0.7722804850160874,
+      "nonzero_abs_null_count": 2779,
+      "null_median_abs": 1.7772138246977872e-11,
+      "null_q95_abs": 6449.411719908832
+    },
+    {
+      "cutoff": 1e-05,
+      "spearman_abs_null_vs_J_dR": 0.8747198878787664,
+      "spearman_abs_null_vs_abs_observed_epsilon": 0.8629123454774593,
+      "spearman_abs_residual_vs_J_dR": 0.8278659765810866,
+      "spearman_abs_null_vs_J_support": 0.8221357551252462,
+      "spearman_abs_residual_vs_J_support": 0.7722804850160874,
+      "nonzero_abs_null_count": 1089,
+      "null_median_abs": 0.0,
+      "null_q95_abs": 6449.411719908868
+    }
+  ],
+  "scope_warning": "Exploratory description only; cutoff-sensitive, selected panel, and not a test of causal or selector-independent metabolic rerouting."
+}

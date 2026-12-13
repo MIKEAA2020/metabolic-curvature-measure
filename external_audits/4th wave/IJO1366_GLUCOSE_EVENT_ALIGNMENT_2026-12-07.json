@@ -1,0 +1,77 @@
+{
+  "status": "PASS iJO1366 glucose event/support row alignment",
+  "n_samples": 250,
+  "primary_threshold": 1e-06,
+  "primary_support_cardinality_range": [
+    421,
+    440
+  ],
+  "primary_support_transitions": [
+    {
+      "left_sample_index": 114,
+      "right_sample_index": 115,
+      "stencil_center_indices": [
+        114,
+        115
+      ],
+      "n_gained": 19,
+      "n_lost": 0
+    }
+  ],
+  "primary_event_stencil_labels": [
+    114,
+    115
+  ],
+  "primary_event_label_count": 2,
+  "primary_binding_mask_transition_count": 0,
+  "primary_binding_mask_cardinality_range": [
+    2,
+    2
+  ],
+  "primary_stencils_meeting_1e-5_materiality_check": 0,
+  "materiality_check_definition": "M1 flags a support/bound event stencil as material only if a reaction changed in the two-step mask comparison has |flux| >= 1e-5 at any of the three samples in that centered stencil.",
+  "primary_total_unscaled_sampled_D2": 6.480722854284728e-09,
+  "primary_D2_mass_fraction_at_event_stencils": 0.009954170040594986,
+  "event_stencil_D2_max_abs_alignment_error": 4.996739586491417e-21,
+  "robust_threshold": 1e-05,
+  "robust_support_transitions": [
+    {
+      "left_sample_index": 26,
+      "right_sample_index": 27,
+      "stencil_center_indices": [
+        26,
+        27
+      ],
+      "n_gained": 1,
+      "n_lost": 0
+    },
+    {
+      "left_sample_index": 75,
+      "right_sample_index": 76,
+      "stencil_center_indices": [
+        75,
+        76
+      ],
+      "n_gained": 1,
+      "n_lost": 0
+    },
+    {
+      "left_sample_index": 87,
+      "right_sample_index": 88,
+      "stencil_center_indices": [
+        87,
+        88
+      ],
+      "n_gained": 3,
+      "n_lost": 0
+    }
+  ],
+  "robust_binding_mask_transition_count": 0,
+  "robust_binding_mask_cardinality_range": [
+    2,
+    2
+  ],
+  "robust_event_stencil_label_count": 6,
+  "interpretation": "At 1e-6, one thresholded nonzero-flux-support transition is encoded by two adjacent centered-stencil labels. These are not two independent environmental events, a certificate of a basis/chamber crossing, or path corners. The sampled input path is a straight glucose-bound sweep; the tiny second-difference signal remains numerical and threshold scoped.",
+  "limits": "Alignment verifies the deposited event labels against support masks and second differences only; it does not re-solve the LP or certify a unique chamber on the full parameter interval."
+}
