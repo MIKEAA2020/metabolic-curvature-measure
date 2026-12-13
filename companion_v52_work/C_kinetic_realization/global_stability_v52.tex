@@ -1,0 +1,56 @@
+% v52: global stability for the synthetic precursor-repair network.
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Global convergence for the synthetic maintenance network}
+\label{sec:global-stability-v52}
+
+For the synthetic network of
+Definition~\ref{def:precursor-repair-v51}, write $S=A+B+C$. The
+aggregate equations are
+\[
+ \dot P=3-PS,\qquad \dot S=(P-1)S .
+\]
+
+\begin{theorem}[Global convergence and synchronization]
+\label{thm:global-stability-v52}
+For positive precursor and positive aggregate essential abundance,
+with nonnegative component states, every solution of the synthetic
+system converges to $(P,A,B,C)=(1,1,1,1)$. Moreover, the deviations
+from the component mean converge exponentially.
+\end{theorem}
+\begin{proof}
+For $P,S>0$, define
+\[
+ V(P,S)=P-1-\log P+S-3-3\log(S/3).
+\]
+It is nonnegative and vanishes only at $(1,3)$. Along the aggregate
+flow,
+\[
+ \dot V
+ =\left(1-\frac1P\right)(3-PS)
+  +\left(1-\frac3S\right)(P-1)S
+ =-\frac{3(P-1)^2}{P}\le0 .
+\]
+The positive-quadrant sublevel sets are compact, and the largest
+invariant set with $\dot V=0$ is $(P,S)=(1,3)$. LaSalle's invariance
+principle gives $P\to1$ and $S\to3$.
+
+Let $x=(A,B,C)^\top$ and let $R$ be the cyclic permutation with
+$(Rx)_A=C$, $(Rx)_B=A$, $(Rx)_C=B$. For
+$z=x-(S/3)\mathbf1$,
+\[
+ \dot z=(PR-I)z,\qquad z^TRz=-\tfrac12\|z\|^2
+\]
+on the mean-zero subspace. Hence
+$\frac{d}{dt}\|z\|^2=-(2+P)\|z\|^2\le-2\|z\|^2$, so
+$\|z(t)\|\le e^{-t}\|z(0)\|$. Together with $S\to3$, this gives
+$A,B,C\to1$.
+\end{proof}
+
+\begin{remark}[Scope]
+\label{rem:global-stability-scope-v52}
+Global attraction does not imply that every positive initial
+condition remains above the essential threshold at every time. The
+result is for the declared synthetic network and supplies no measured
+biological kinetics or experimental validation.
+\end{remark}

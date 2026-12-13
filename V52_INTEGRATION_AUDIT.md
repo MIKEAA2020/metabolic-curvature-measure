@@ -37,6 +37,20 @@ main-source inputs are `pedagogical_guide_v52.tex` and
   sequence-dependent antibiotic response. These illustrate particular
   structures and do not validate the manuscript's geometric,
   dynamical-closure, or biological-autopoiesis claims.
+- A concrete binary semantic realization over a common observable,
+  with exact channel/Gibbs/Fisher identities, a contractive
+  seven-stage cycle (`gain = 1/8`), a unique exactly enclosed fixed
+  point, and a perturbation bound (`8 epsilon/7`). The realization
+  does not identify unrestricted native domains, biological states,
+  or experimental observables. Its decision record is proposed, not
+  approved.
+- A global Lyapunov/synchronization theorem for the existing
+  synthetic kinetic network. This strengthens the synthetic example
+  only; it does not supply biological kinetics or all-times threshold
+  viability.
+- An observation-map identifiability criterion and an F0--F6 evidence
+  hierarchy that separates mathematical realization from biological
+  identification and validation.
 
 The five new biological citations were checked against PubMed or
 publisher records (titles, authors, journal, year, and DOI).
@@ -53,7 +67,7 @@ The v52 checker verifies that:
 - the v52 manifest covers the source, supplement, plan, and checker.
 
 The main manuscript and supplement were built with pdfLaTeX/BibTeX
-in this workspace. The main build has 197 pages and the supplement
+in this workspace. The main build has 199 pages and the supplement
 has 5 pages; no undefined references or citations remain. PDFs and
 LaTeX build artifacts are not included in the manifest.
 

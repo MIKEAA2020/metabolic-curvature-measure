@@ -70,8 +70,9 @@ def main():
     v51_inputs = inputs(v51_source)
     v52_inputs = inputs(v52_source)
     require(v52_inputs - v51_inputs == {
-        "pedagogical_guide_v52", "crossdomain_redflags_v52"},
-        "v52 adds only the pedagogical guide and cross-domain red flags")
+        "pedagogical_guide_v52", "crossdomain_redflags_v52",
+        "semantic_realization_v52"},
+        "v52 adds only the pedagogical guide, cross-domain red flags, and semantic realization")
     require(v51_inputs <= v52_inputs, "v52 preserves all v51 inputs")
     for name in sorted(v51_inputs):
         src = V51 / f"{name}.tex"
@@ -122,9 +123,30 @@ def main():
         "companion_v52_work/manuscript/claim_ledger_v52.tex",
         "companion_v52_work/manuscript/glossary_v52.tex",
         "companion_v52_work/manuscript/companion_v52_supplement.tex",
+        "companion_v52_work/manuscript/semantic_realization_v52.tex",
+        "companion_v52_work/semantic_realization/verify_semantic_cycle.py",
+        "companion_v52_work/semantic_realization/semantic_cycle_results.json",
+        "companion_v52_work/semantic_realization/verify_semantic_cycle_checks.py",
+        "companion_v52_work/semantic_realization/semantic_cycle_checks.json",
+        "companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md",
+        "companion_v52_work/C_kinetic_realization/global_stability_v52.tex",
+        "companion_v52_work/C_kinetic_realization/verify_global_stability.py",
+        "companion_v52_work/C_kinetic_realization/global_stability_results.json",
+        "companion_v52_work/F_evidence/observation_map.md",
     }
     require(required <= set(entries),
             "manifest covers the v52 source, supplement, guide, and plan")
+
+    for script in [
+        WORK / "semantic_realization" / "verify_semantic_cycle.py",
+        WORK / "semantic_realization" / "verify_semantic_cycle_checks.py",
+        WORK / "C_kinetic_realization" / "verify_global_stability.py",
+    ]:
+        result = subprocess.run([sys.executable, str(script)],
+                                cwd=script.parent, capture_output=True,
+                                text=True)
+        require(result.returncode == 0,
+                f"{script.name} failed:\n{result.stdout}\n{result.stderr}")
 
     v51_check = subprocess.run(
         [sys.executable, str(ROOT / "companion_v51_work" / "verify_release_v51.py")],

@@ -1,0 +1,13 @@
+{
+  "status": "PASS independent semantic-cycle checks",
+  "fixed_point_polynomial": "360 q^3 - 300 q^2 - 14042 q + 6667",
+  "fixed_point_root_approx": "0.4727239376491819112799984965007059345421",
+  "enclosure": [
+    "558093919701164160581/1180591620717411303424",
+    "2232375678804656642327/4722366482869645213696"
+  ],
+  "kraus_completeness": "exact",
+  "perturbation_delta": "1/1000",
+  "perturbation_bound": "1/875",
+  "perturbed_fixed_point": "4580781596349806789444923/9671406556917033397649408"
+}

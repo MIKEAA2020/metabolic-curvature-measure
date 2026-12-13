@@ -1,0 +1,7 @@
+{
+  "status": "PASS symbolic global-stability identities",
+  "lyapunov_derivative": "-3*(P - 1)**2/P",
+  "cyclic_identity": "z^T R z = -||z||^2/2 on mean-zero subspace",
+  "limit": "(P,A,B,C) -> (1,1,1,1)",
+  "biological": false
+}

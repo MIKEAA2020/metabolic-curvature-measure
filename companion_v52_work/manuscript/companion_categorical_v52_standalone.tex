@@ -14472,6 +14472,237 @@ identities, and viability is a bound on the whole trajectory, not on
 the endpoint sign.
 \end{remark}
 % ----- end order_observable_geometry_v51.tex -----
+% ----- begin semantic_realization_v52.tex -----
+% v52 bridge: a concrete binary realization of the semantic cycle,
+% with native-domain obstruction, realization compatibility, exact
+% fixed point, and perturbation bounds. Requires amsmath/amssymb/
+% amsthm and the manuscript theorem environments.
+
+\section{A concrete realization of the semantic cycle}
+\label{sec:semantic-realization-v52}
+
+The A-interface contract is a contract for selected carriers, not a
+claim that the full native domains are identical. This section makes
+that distinction precise, proves the compatibility theorem for
+realizations over a common observable, and gives one fully specified
+binary realization. The construction is mathematical; it is not a
+biological identification or an approval of the decision records.
+
+\subsection{Native domains and realized carriers}
+\label{sec:native-vs-realized-v52}
+
+\begin{proposition}[Full native identification is not available]
+\label{prop:native-obstruction-v52}
+Suppose a RAF carrier is a finite reaction-set lattice, a quantum
+carrier is the full density-operator space on a Hilbert space of
+dimension at least two, and a Fisher carrier is the full tangent
+bundle of a statistical manifold of positive dimension. Then these
+native carriers cannot be identified by structure-preserving
+isomorphisms: the first is finite, the second is uncountable, and a
+positive-dimensional manifold and its tangent bundle have different
+dimensions.
+\end{proposition}
+\begin{proof}
+The first two carriers differ in cardinality. A manifold of dimension
+$n>0$ and its tangent bundle, of dimension $2n$, are not diffeomorphic.
+The asserted isomorphisms therefore cannot exist.
+\end{proof}
+
+\begin{remark}[Scope of the obstruction]
+\label{rem:native-obstruction-scope-v52}
+The interface contract does not require the full native domains to be
+isomorphic; it requires chosen carrier sets with explicit maps. The
+proposition rules out the stronger reading in which the entire native
+universes are identified. It does not obstruct realizations on
+properly chosen subcarriers.
+\end{remark}
+
+\begin{definition}[Realization over a common observable]
+\label{def:semantic-realization-v52}
+Let $Z$ be a set. A realization of domains $D_i$ over $Z$ consists of
+maps $E_i:Z\to D_i$ and $P_i:D_i\to Z$ with $P_iE_i=\mathrm{id}_Z$.
+The realized carrier is $S_i=E_i(Z)$, and the compatibility maps are
+$H_{ij}=E_jP_i|_{S_i}:S_i\to S_j$.
+\end{definition}
+
+\begin{theorem}[Realization compatibility]
+\label{thm:realization-compatibility-v52}
+For a realization over $Z$, $H_{ii}=\mathrm{id}_{S_i}$,
+$H_{jk}H_{ij}=H_{ik}$, and $H_{ji}=H_{ij}^{-1}$. Thus the realized
+carriers are canonically identified with $Z$ and with one another.
+\end{theorem}
+\begin{proof}
+For $x=E_i(z)$, $H_{ii}(x)=E_iP_iE_i(z)=E_i(z)=x$. Also
+\[
+ H_{jk}H_{ij}=E_kP_jE_jP_i=E_kP_i=H_{ik},
+\]
+and $H_{ji}H_{ij}=H_{ii}$, with the same argument in the other
+order. The inverse of $H_{ij}$ is $E_iP_j|_{S_j}$.
+\end{proof}
+
+\subsection{The declared binary realization}
+\label{sec:binary-realization-v52}
+
+Let $Z=[1/8,7/8]$ and $\pi(q)=(1-q,q)$. The seven induced maps on the
+shared coordinate are:
+\begin{center}
+\small
+\begin{tabular}{p{0.14\textwidth}p{0.40\textwidth}p{0.36\textwidth}}
+\toprule
+Stage & Realized native state & Induced map and backward data \\
+\midrule
+RAF & laws on two certified closure alternatives &
+$T_1(q)=q$ on the certified support; closure decoder \\
+RPSI & diagonal density matrices
+$\operatorname{diag}(1-q,q)$ &
+$T_2(q)=1/4+q/2$; depolarizing channel and adjoint \\
+IFS & probability measures on $[0,1]$, mean $q$ &
+$T_3(q)=1/3+q/2$; affine branch semiconjugacy \\
+Noether & unitary swap orbit on $\mathbb C^2$ &
+$T_4(q)=1-q$; conserved observables commuting with the generator \\
+BA & uniform-source binary channel with $\log2$ Hamming distortion &
+$T_5(q)=\frac12(q/(2-q)+2q/(1+q))$; exact posterior \\
+WCIG & synchronized noisy channel $K_6$ & $T_6(q)=1/10+4q/5$;
+Gibbs update and Bayes inverse \\
+Fisher--Rao & unit-frame section $\sigma(q)=(q,\sqrt{q(1-q)})$ &
+$T_7(q)=1/4+q/2$; geodesic transport and cotangent pullback \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The RAF stage is the identity only on the declared certified closure
+alternatives; pruning outside that support is a separate test. The
+quantum stage uses the commuting diagonal submanifold, not all
+quantum states. The Fisher stage uses a section of the tangent
+bundle, not an isomorphism with the full tangent bundle.
+
+\begin{theorem}[Inverse Gibbs representation]
+\label{thm:inverse-gibbs-v52}
+Let $q,r$ be strictly positive distributions with the same sector
+masses. For the full-sector WCIG update, put
+$\ell_y=\log(r_y/q_y)$. Then $\Phi_W(q,\ell)=r$. Moreover, all scores
+with the same update are
+$\ell_y=\log(r_y/q_y)+a_c$ on sector $c$.
+\end{theorem}
+\begin{proof}
+On sector $c$, $q_ye^{\ell_y}=r_y$, so the Gibbs denominator is
+$\sum_{y\in Y_c}r_y=p_c$, giving the update $r_y$. Adding a constant
+$a_c$ to the score multiplies the sector weights by $e^{a_c}$, which
+cancels in the normalization. Conversely, equality of the Gibbs
+updates forces the score difference to be constant on each sector.
+\end{proof}
+
+\begin{corollary}[Channel-compatible WCIG]
+\label{cor:channel-wcig-v52}
+Let $K$ be a stochastic channel and $p$ a source law with
+$r=Kp>0$ and the declared sector masses. For incoming prior
+$q=p$, the synchronized score
+$\ell_y=\log((Kp)_y/p_y)$ gives $\Phi_W(p,\ell)=Kp$, and the decoder
+$B(x|y)=p_xK(y|x)/(Kp)_y$ satisfies D1--D4. D5 is enforced by
+synchronization. The score is the channel's log-density ratio; this
+is a representation theorem, not evidence that WCIG discovers the
+channel.
+\end{corollary}
+\begin{proof}
+The Gibbs update follows from
+Theorem~\ref{thm:inverse-gibbs-v52} with $q=p$ and $r=Kp$. The
+posterior is the ordinary Bayes inverse, so normalization, support,
+and the output-law identity hold by construction.
+\end{proof}
+
+\subsection{The composite fixed point}
+\label{sec:semantic-fixed-point-v52}
+
+The first four stages give $u=T_4T_3T_2T_1(q)=13/24-q/4$. Writing
+$F=T_7T_6T_5T_4T_3T_2T_1$, we obtain
+\[
+ F(q)=\frac3{10}+\frac15\left(
+ \frac{13-6q}{35+6q}+\frac{2(13-6q)}{37-6q}\right).
+\]
+
+\begin{theorem}[Contractive semantic cycle]
+\label{thm:semantic-cycle-v52}
+The map $F$ sends $Z$ to itself and is a contraction with Lipschitz
+constant at most $1/8$. Hence $F$ has a unique fixed point $q^*$, and
+$|F^n(q)-q^*|\le8^{-n}|q-q^*|$. The fixed point is the unique root in
+$Z$ of
+\[
+ 360q^3-300q^2-14042q+6667=0,
+\]
+with exact rational enclosure recorded in
+\texttt{semantic\_realization/semantic\_cycle\_results.json}.
+\end{theorem}
+\begin{proof}
+On $Z$, $T_5$ is increasing with
+$T_5(1/8)=13/90>1/8$ and
+$T_5(7/8)=77/90<7/8$; the other stages preserve $Z$ directly. The
+stage Lipschitz bounds are
+$1,\frac12,\frac12,1,\frac54,\frac45,\frac12$, whose product is
+$1/8$. Banach's theorem gives existence, uniqueness, and the
+convergence estimate. Substitution of $u=(13-6q)/24$ into the
+composite and clearing positive denominators gives the displayed
+polynomial; exact rational bisection isolates its unique root in
+$Z$.
+\end{proof}
+
+\begin{theorem}[Perturbation bound]
+\label{thm:semantic-perturbation-v52}
+Let $F$ be a $\Lambda$-contraction on a complete metric space and let
+$\widetilde F$ satisfy
+$\sup_q d(F(q),\widetilde F(q))\le\varepsilon$. If $q^*$ and
+$\widetilde q^*$ are fixed points of $F$ and $\widetilde F$, then
+$d(q^*,\widetilde q^*)\le\varepsilon/(1-\Lambda)$. More generally,
+if stage errors are bounded by $\varepsilon_i$ and stage Lipschitz
+constants are $L_i$, then the cycle error is at most
+$\sum_i\varepsilon_i\prod_{j>i}L_j$, and the fixed-point displacement
+is that quantity divided by $1-\prod_iL_i$.
+\end{theorem}
+\begin{proof}
+$d(q^*,\widetilde q^*)\le d(Fq^*,F\widetilde q^*)
++d(F\widetilde q^*,\widetilde F\widetilde q^*)
+\le\Lambda d(q^*,\widetilde q^*)+\varepsilon$ gives the first
+bound. The stage bound follows by induction from
+$e_i\le L_ie_{i-1}+\varepsilon_i$.
+\end{proof}
+
+For the concrete cycle $\Lambda=1/8$, so the displacement is at most
+$8\varepsilon/7$.
+
+\subsection{Exact fixture and verification}
+\label{sec:semantic-fixture-v52}
+
+For incoming $q=1/4$, the synchronized WCIG stage gives
+$T_6(q)=3/10$, with posterior
+\[
+ \begin{array}{c|cc}
+ &X=0&X=1\\ \hline
+ Y=0&27/28&1/28\\
+ Y=1&1/4&3/4
+ \end{array}
+\]
+The Fisher endpoint is $T_7(3/10)=2/5$, and the transport multiplier
+squared is
+\[
+ \frac{(2/5)(3/5)}{(3/10)(7/10)}=\frac87 .
+\]
+The exact rational verifier in
+\texttt{semantic\_realization/verify\_semantic\_cycle.py} checks the
+Kraus identity, channel marginals, posterior identities, score/WCIG
+compatibility, Fisher duality, the fixed-point enclosure, and error
+precedence. An independent script
+\texttt{verify\_semantic\_cycle\_checks.py} checks the cubic root
+enclosure, Kraus completeness, and the perturbation bound. All tests
+pass.
+
+\begin{remark}[Scope and approval]
+\label{rem:semantic-realization-scope-v52}
+This is a realization over a binary organizational-probability
+observable. It does not identify the unrestricted native domains, a
+biological system, or an experimental observable. The decision
+records are proposed, not approved. Approval, independent proof
+review, and biological validation remain separate requirements.
+\end{remark}
+% ----- end semantic_realization_v52.tex -----
 \section{Conclusion}
 Computational results~\ref{result:exact-first-optima-v42} and~\ref{result:global-extended-v42} certify two exact first-stage optima and a sharper, still positive selection-complete upper bound. Lemma~\ref{lem:dual-face-v43} exposes the corresponding optimal faces and quantifies near-optimality; the original named optimal witnesses meet only one of the two local anchor conditions (Computational result~\ref{result:local-optima-v43}); a second exact-optimal pair meets both and inherits joint-selection sign robustness (Computational result~\ref{result:exact-optima-local-sign-v43}). Computational result~\ref{result:asymmetric-v44} certifies sign and conditional tracking across an asymmetric region that includes points outside the earlier reverse ball. Computational result~\ref{result:global-sign-v46} goes beyond local anchors and proves a global sign for an explicit $10^{-6}$ first-stage tolerance and $10^{-5}$ joint tolerance. Computational result~\ref{result:global-sign-v47} proves a strict global sign for the wider $10^{-5}$ first-stage class and $10^{-5}$ conditional joint tolerance by retaining the joint endpoint in an exact outer LP. Computational result~\ref{result:global-joint-tolerance-v48} keeps that first-stage gap and proves the sign for a $10^{-2}$ conditional joint-stage gap. Corollary~\ref{cor:global-selector-tracking-v49} verifies the exact moving-polyhedron hypotheses and a rational convolution-error budget for that whole selector class, so the ideal constrained controller preserves the negative final biomass sign for every $K\ge5$. This final-time transfer does not depend on a local anchor or a sampled trajectory. The v50 audit-integration section states the exact quantifiers of these claims, distinguishes exact selectors from numerical realizations, and gives a checkable criterion for transferring the local tangent theorem to a finite depth. Cross-engine agreement is classified by the stages that were independently varied; it is not promoted to biological validation.
 The v51 all-times extension, carried forward in v52, is now accompanied by an exact reference-biomass lower bound exceeding the required margin; its transfer remains conditional on the pinned v49 displacement bounds, exact leaf cover, and constrained-tracking hypotheses (Remark~\ref{rem:all-times-margin-status-v51}).
