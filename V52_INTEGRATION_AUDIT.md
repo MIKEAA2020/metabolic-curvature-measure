@@ -44,6 +44,17 @@ main-source inputs are `pedagogical_guide_v52.tex` and
   does not identify unrestricted native domains, biological states,
   or experimental observables. Its decision record is proposed, not
   approved.
+- A universal-realization theorem: compatible realized subcarriers
+  form a limit with a universal property, dynamics and witnesses
+  descend when compatible, and full native identification remains
+  obstructed by cardinality/dimension. Biological identification is
+  separated as an observation-map injectivity condition.
+- Native-interface checks for RAF pruning outside the realized
+  support, IFS mean semiconjugacy and branch channels, unitary
+  swap/conservation, and the BA derivative bound.
+- Native-interface checks for RAF pruning outside the realized
+  support, IFS mean semiconjugacy and branch channels, unitary
+  swap/conservation, and the BA derivative bound.
 - A global Lyapunov/synchronization theorem for the existing
   synthetic kinetic network. This strengthens the synthetic example
   only; it does not supply biological kinetics or all-times threshold
@@ -67,7 +78,7 @@ The v52 checker verifies that:
 - the v52 manifest covers the source, supplement, plan, and checker.
 
 The main manuscript and supplement were built with pdfLaTeX/BibTeX
-in this workspace. The main build has 199 pages and the supplement
+in this workspace. The main build has 200 pages and the supplement
 has 5 pages; no undefined references or citations remain. PDFs and
 LaTeX build artifacts are not included in the manifest.
 

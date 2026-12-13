@@ -1,0 +1,48 @@
+{
+  "status": "PASS native interface checks",
+  "raf": {
+    "empty_fixed": true,
+    "certified_closure": [
+      "r1",
+      "r2"
+    ],
+    "pruned_outside_support": [
+      "r3"
+    ]
+  },
+  "ifs_samples": [
+    {
+      "q": "1/8",
+      "mean_image": "19/48",
+      "channel_output": "19/48"
+    },
+    {
+      "q": "1/4",
+      "mean_image": "11/24",
+      "channel_output": "11/24"
+    },
+    {
+      "q": "1/2",
+      "mean_image": "7/12",
+      "channel_output": "7/12"
+    },
+    {
+      "q": "3/4",
+      "mean_image": "17/24",
+      "channel_output": "17/24"
+    },
+    {
+      "q": "7/8",
+      "mean_image": "37/48",
+      "channel_output": "37/48"
+    }
+  ],
+  "noether": {
+    "swap_at_pi_over_2": true,
+    "conserved_algebra": "aI+bX"
+  },
+  "ba": {
+    "derivative": "(q + 1)**(-2) + (2 - q)**(-2)",
+    "endpoint_max": "5/4"
+  }
+}

@@ -1,0 +1,88 @@
+% v52 bridge: universal semantic identification as a limit of realized
+% subcarriers, with dynamics, witnesses, and identifiability scope.
+% Requires amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Universal semantic identification}
+\label{sec:universal-semantic-id-v52}
+
+The binary realization of Section~\ref{sec:semantic-realization-v52}
+is an instance of a general construction. The common object is not a
+full native domain but a compatible system of realized subcarriers.
+The universal identification is the limit of that system.
+
+\begin{definition}[Realization diagram]
+\label{def:realization-diagram-v52}
+A realization diagram consists of sets $S_i$ and maps
+$H_{ij}:S_i\to S_j$ satisfying
+\[
+ H_{ii}=\mathrm{id}_{S_i},\qquad H_{jk}H_{ij}=H_{ik}.
+\]
+A realization of the diagram over a set $Z$ is a family
+$E_i:Z\to S_i$ with $H_{ij}E_i=E_j$. The realization is split when
+there are $P_i:S_i\to Z$ with $P_iE_i=\mathrm{id}_Z$.
+\end{definition}
+
+\begin{theorem}[Universal realization]
+\label{thm:universal-realization-v52}
+For a realization diagram, define
+\[
+ L=\Bigl\{(x_i)\in\prod_iS_i:H_{ij}(x_i)=x_j
+ \ \text{for all }i,j\Bigr\},
+\]
+with projections $\pi_i:L\to S_i$. Then $L$ is a realization with
+$E_i=\pi_i$, and it is universal: for every set $Y$ and compatible
+family $f_i:Y\to S_i$, there is a unique $f:Y\to L$ with
+$\pi_i\circ f=f_i$.
+
+If the $H_{ij}$ are isomorphisms, each $\pi_i$ is an isomorphism. The
+inverse sections $P_i=\pi_i^{-1}:S_i\to L$ satisfy
+$P_iE_i=\mathrm{id}$ and $H_{ij}=E_jP_i$ on $S_i$. Thus the limit is
+a split universal realization and $L\cong S_i$ for every $i$.
+\end{theorem}
+\begin{proof}
+The compatibility equations are the cone conditions for the diagram,
+so $L$ is its limit in $\mathbf{Set}$ and the universal property is
+the usual one. If the $H_{ij}$ are isomorphisms, choose $x_i\in S_i$
+and define $x_j=H_{ij}(x_i)$. The cocycle condition makes this
+assignment compatible, so it gives a two-sided inverse to $\pi_i$.
+The identities $P_iE_i=\mathrm{id}$ and $H_{ij}=E_jP_i$ follow
+immediately.
+\end{proof}
+
+\begin{theorem}[Dynamics and witnesses on the limit]
+\label{thm:universal-dynamics-v52}
+Suppose $T_i:S_i\to S_i$ satisfy
+$H_{ij}T_i=T_jH_{ij}$. Then there is a unique $T:L\to L$ with
+$\pi_iT=T_i\pi_i$. If the $H_{ij}$ are isometries for a compatible
+family of metrics, the same Lipschitz constant is obtained on $L$ for
+the supremum metric. In particular, a cycle gain below one gives a
+unique fixed point and coherent orbit. Compatible residual policies
+and backward decoders descend to the limit; incompatible witnesses
+do not.
+\end{theorem}
+\begin{proof}
+The maps $T_i\pi_i$ are compatible, so the universal property gives a
+unique $T$. The metric and witness statements follow componentwise.
+\end{proof}
+
+\begin{remark}[Biological identification is separate]
+\label{rem:universal-identifiability-v52}
+Let $\mathcal O_i:D_i\to Y_i$ be observation maps and put
+$H_i=\mathcal O_iE_i$. Universal semantic identification does not
+imply that $H_i$ is injective. Empirical identification requires
+injectivity on the relevant state class, or equality of induced
+observation laws, as a separate hypothesis. Without it, distinct
+semantic states remain observationally indistinguishable.
+\end{remark}
+
+\begin{remark}[Boundary of universality]
+\label{rem:universal-boundary-v52}
+If one demands $L\cong D_i$ for the full native domains, the maps
+$E_i$ and $P_i$ must be isomorphisms. This is impossible under the
+finite/uncountable and dimension hypotheses of
+Proposition~\ref{prop:native-obstruction-v52}. Universal semantic
+identification is therefore relative to the chosen observable and
+realization diagram. Enriching the observable and its realized
+subcarriers gives a stronger identification, but not an unrestricted
+identification of native universes.
+\end{remark}
