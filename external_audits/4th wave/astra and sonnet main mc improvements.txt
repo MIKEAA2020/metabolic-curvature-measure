@@ -1,0 +1,471 @@
+astra:
+**The strongest result is that the reference score can be explained without a metabolic switch.** On the reported iJO1366 domain, one affine flux map reproduces the trajectory to numerical tolerance. Its oxygen sensitivity is negligible, and its glucose sensitivity, multiplied by changes in the imposed glucose-uptake slope, reproduces the gene scores. The transcription association is therefore informative about which genes are associated with **glucose-sensitive fluxes** in this panel. It is not evidence that transcription tracks changes in those sensitivities. That is a substantive finding, not merely a limitation.
+
+I would build the paper around this distinction. Below, numerical findings are those reported in the manuscript; the identities and counterexamples are deductions from its definitions, not independent reruns.
+
+## 1. Prove what the reference score measures
+
+There is a stronger theorem available than the event decomposition. It applies directly to the **actual sampled gene score**, including off-grid corners and overlapping stencils.
+
+Suppose $$v(\theta)=K\theta+d$$ at the sampled points. Define the sampled change in input velocity by
+$$
+b_j=\frac{\theta_{j+1}-2\theta_j+\theta_{j-1}}{h},
+\qquad
+B=\operatorname{conv}\{\pm b_j:1\le j<N\}.
+$$
+If $$k_r$$ is the sensitivity row of reaction $$r$$, then
+$$
+M_r^{\rm peak}=\max_j|k_r^\top b_j|=h_B(k_r),
+\qquad
+\kappa(g)=\max_{r\in R(g)}h_B(k_r),
+$$
+where $$h_B(k)=\sup_{b\in B}k^\top b$$. The proof is just substitution, but the conclusion is important: **on an affine domain the score measures first-order sensitivity in directions excited by changes in the input velocity.** It is blind to sensitivity orthogonal to those directions. Neither the reaction nor the gene statistic requires a flux crease.
+
+The reference case has an even simpler interpretation. Write $$v_r=d_r+k_{rg}q_{\rm glc}+k_{ro}q_{O_2}$$, and let $$A_i=\max_j|b_{j,i}|$$. Then
+$$
+\left|M_r^{\rm peak}-A_{\rm glc}|k_{rg}|\right|
+\le A_{O_2}|k_{ro}|.
+$$
+The same bound survives gene aggregation by taking the maximum on the right over $$R(g)$$. If the sampled affine fit has per-reaction uniform residual $$\epsilon_r$$, add $$4\epsilon_r/h$$ to the bound. This separates the oxygen contribution from numerical fit error and makes the reference interpretation testable gene by gene.
+
+**One analysis would materially improve the paper:** report the direct association of the response with $$\max_{r\in R(g)}|k_{rg}|$$, alongside maximum absolute flux and the deposited score, on the same gene universe and resolution threshold. Show the genes where sensitivity and burden disagree most. The algebra explains why the score reduces to glucose sensitivity; it does **not** imply that glucose sensitivity must rank like flux burden. A large constant flux can have zero glucose sensitivity. The observed near-equivalence with burden is therefore a separate empirical property worth explaining, not a theorem or merely a collinearity nuisance.
+
+## 2. Replace the sampled-event argument with an observation theorem
+
+Let $$f(t)=v_r(\theta(t))$$ and let $$\nu=D_t^2f$$ be its signed pathwise second-derivative measure. On a uniform mesh, the exact observation equation is
+$$
+\frac{f(t_{j+1})-2f(t_j)+f(t_{j-1})}{h}
+=\int \left(1-\frac{|s-t_j|}{h}\right)_+\,d\nu(s).
+$$
+This follows by integrating against the triangular test function. It covers discrete jumps, smooth path acceleration, overlapping events and endpoint attenuation in one statement. It also fixes the current proposition: events in the first or last mesh cell contribute to the displayed sum even if *all events in the open interior range* are resolved. Either exclude those boundary events by hypothesis or retain their actual triangular weights.
+
+Three consequences are more useful than another refinement plot:
+
+- **The raw peak is not generally a consistent estimator of the largest jump.** For one isolated interior jump $$J$$ at phase $$\alpha$$ in a cell, the observed peak is $$|J|\max(\alpha,1-\alpha)$$. A jump at $$t=1/3$$ on dyadic meshes gives $$2|J|/3$$ at every refinement. Arbitrarily fine sampling does not remove this bias.
+- **An alternative peak can recover isolated jumps exactly.** For each isolated event, sum its two affected *signed* stencil values, then take the absolute value and maximize over events. With disjoint event neighborhoods and complete stencil coverage, this yields $$\max_e|J_e|$$, independently of grid phase. Keep this as a distinct estimator; do not silently redefine the published score.
+- **Resolution has both a sampling limit and a noise limit.** Flux errors bounded by $$\epsilon$$ induce normalized stencil errors bounded by $$4\epsilon/h$$. Refinement improves event separation but worsens this worst-case noise bound. Report event separation, mesh phase and flux accuracy together. Two nested, anchor-aligned grids test reproducibility at the same favorable phase, not general peak recovery.
+
+This also gives the worked example a clear purpose. Assume $$a>b>0$$, nonnegative fluxes, and use supply itself as the path coordinate. On an aligned, resolved sweep, $$v_1$$ and $$v_2$$ have **equal peaks of 1**, while their derivative variations are **1 and 2**. The second pathway does not close at saturation; it remains at capacity and its *slope* falls to zero. The example can thus demonstrate, rather than merely assert, the difference between peak and total variation.
+
+## 3. Supply a genuine bridge from paths to ambient geometry
+
+The statement that one gene-level peak does not estimate an ambient Hessian is correct. There is nevertheless an exact bridge for a different, well-defined path observable. It gives the random-cut analysis a mathematical target.
+
+Fix a unit direction $$u$$ and consider all parallel lines $$y+\mathbb Ru$$, indexed by $$y\in u^\perp$$. Let $$f$$ be one scalar reaction flux on a bounded polyhedral window, and write its interior facet Hessian density as $$a_F n_Fn_F^\top$$. For almost every line, count only interior crossings and use unit-speed parameterization. Then
+$$
+\int_{u^\perp}\sum_{e\text{ on line }y}
+       |\Delta\dot f_e|\,dy
+=
+\sum_F |a_F|\,|u^\top n_F|^2\,\mathcal H^{p-1}(F).
+$$
+One factor $$|u^\top n_F|$$ is the magnitude of the directional slope jump per unit $$|a_F|$$; the second is the projected area of the facet onto $$u^\perp$$. Averaging over isotropic unit directions gives
+$$
+\mathbb E_u\int_{u^\perp}\sum_e|\Delta\dot f_e|\,dy
+=\frac1p\sum_F |a_F|\,\mathcal H^{p-1}(F).
+$$
+For this rank-one scalar Hessian, the right side is $$1/p$$ times its total variation under the Frobenius norm. **It is not the entrywise norm in the manuscript, a normalized event-location distribution, or a maximum over genes.** This norm distinction matters; the choice of matrix norm is part of the definition in the Hessian-total-variation literature. ([epubs.siam.org](https://epubs.siam.org/doi/10.1137/22M147517X?utm_source=openai))
+
+This result suggests a better random-cut experiment: declare an offset-and-direction sampling law, weight for its inclusion probabilities, retain physical line length and jump amplitudes, and use the **cut** as the replication unit. Uniformly sampled endpoints do not automatically implement the line integral above. The current stabilization of normalized event locations could hold even if the estimated total crease mass were wrong by a factor of ten. Separating **location distribution**, **event intensity**, and **jump-weighted mass** would make that section interpretable.
+
+## 4. Repair the value–flux identity for the solver actually used
+
+The theoretical selector optimizes growth exactly; the implemented selector is permitted to sacrifice growth inside a tolerance band. These are different LPs. Define
+$$
+e(\theta)=\Phi(\theta)-c^\top v_{\rm selected}(\theta).
+$$
+For the mathematically feasible banded engine with a unit biomass objective,
+$$
+0\le e(\theta)\le\delta_\mu\max(1,|\Phi(\theta)|),
+\qquad
+D^2\Phi=c^\top D^2v_{\rm selected}+D^2e.
+$$
+Numerical feasibility error is additional. Small $$\|e\|_\infty$$ alone does not imply small raw slope jumps of $$e$$. Conversely, exact equality of the two Hessians **does not require $$e=0$$**: an affine gap is sufficient, and on a connected open domain it is necessary for equality as distributions. This gives a sharper test than comparing growth values to nine decimals.
+
+On $$\mathcal D$$, reconstruct the stage-1 affine value and the final selected biomass **separately**, then report their gap, its gradient and any facet jumps. On an uncertified cut, report the same-stencil gap signal. The linear identity as a distribution needs only local integrability and equality of the functions; the regularity hypotheses are needed to obtain the stated **facet-measure representation**, not for differentiation to be linear.
+
+Likewise, separate three levels of certification: exact rank of the chosen rational matrix; numerical evidence that its rows are genuinely binding with the requisite dual signs; and uniqueness of the *projected flux*. The modular calculation establishes the first, not the other two by itself. For biologically important reactions, a useful independent test is to minimize and maximize projected reaction flux over the final optimal face. Distinguish this from variability on the larger pre-tie-break face. Flux ranges over alternate optima are an established metabolic-model observable and provide a natural comparator here. ([sciencedirect.com](https://www.sciencedirect.com/science/article/pii/S1096717603000582?utm_source=openai))
+
+## 5. Correct the epistasis null before interpreting the overlap result
+
+This is the most consequential issue outside the reference-path analysis. Even if the two flux perturbations are **exactly additive**, the squared-displacement phenotype produces an interaction.
+
+Let $$x=v_i-v_0$$, $$y=v_j-v_0$$, and $$z=v_{ij}-v_i-v_j+v_0$$. Without coordinate thresholding,
+$$
+\varepsilon_{ij}
+=2x^\top y+2(x+y)^\top z+\|z\|^2.
+$$
+Under exact vector additivity, $$z=0$$, yet $$\varepsilon_{ij}=2x^\top y$$. Shared altered reactions are precisely where this cross-term can arise. Thus a strong association between footprint overlap and $$|\varepsilon|$$ does **not**, by itself, show that active-set geometry explains genetic interaction.
+
+This can be resolved with the existing four flux vectors per pair:
+
+1. Compute the additive-vector null using the **actual thresholded scoring function** $$Q$$: $$\varepsilon_{\rm null}=Q(x+y)-Q(x)-Q(y)$$.
+2. Report the signed excess $$Q(x+y+z)-Q(x+y)$$, alongside $$\|z\|$$. The norm is important because a directional interaction can leave the squared magnitude unchanged.
+3. Repeat the overlap analysis for $$\|z\|$$, distinguishing viable pairs, lethal pairs, and pairs with both single-mutant responses near zero. Account for repeated genes across pairs when describing uncertainty.
+
+If overlap predicts the algebraic cross-term but not $$\|z\|$$, the finding is about alignment of single-mutant response vectors. If it predicts $$\|z\|$$ as well, there is evidence for nonadditive model rerouting. **Both outcomes are scientifically interpretable; the current analysis cannot distinguish them.** Sequential MOMA order effects answer a third question and should not be used to adjudicate between these two.
+
+## 6. Make the biological comparison capable of distinguishing its hypotheses
+
+The reference data cannot establish a crease-specific transcription signal because, by the manuscript’s own analysis, **there is no resolved flux crease on the reference path**. No regression adjustment on those genes can recover the missing contrast. The next analysis should change the design, not add covariates to the same regression.
+
+| Question | Comparison that can answer it |
+|---|---|
+| Does glucose sensitivity add information beyond flux burden? | Compare genes or reaction groups with similar burden but discordant glucose sensitivity. Report how many such comparisons exist before fitting an outcome model. |
+| Does crossing a flux crease matter beyond movement through an affine region? | Compare straight, constant-speed paths with and without independently verified changes in the **selected flux Jacobian**. Match flux levels and total movement as closely as feasible. |
+| Is there condition specificity rather than a general stress ranking? | Evaluate the full score-by-response matrix on a common gene universe. Test whether matched path–response pairs improve on mismatched pairs and a common burden predictor. |
+| Does model sensitivity correspond to physical flux response? | Compare a prespecified subset of reaction-level slope changes with independently measured flux changes before mapping reactions to transcripts. |
+| Does the association generalize? | Freeze the selector, score threshold, gene mapping, baseline comparator and response endpoint; evaluate on held-out biological trajectories or studies. Holding out genes from one trajectory answers a different question. |
+
+A particularly important distinction: **a shadow-price jump is not a selected-flux crease detector**. A flux crease can be objective-invisible, as the manuscript’s own example proves, and a nonunique dual representative can change without a change in the directional value slope. Classify value events by one-sided derivatives of the value, selected-flux events by one-sided derivatives of the selected flux, and support events by the stated numerical threshold. Publish those as separate columns in one event ledger.
+
+For the primary expression result, show the same analysis on the 433 matched genes, the 424 positive scores, and the subset above a prespecified numerical resolution floor. The manuscript already reports 415 resolved genes on two alternative paths; “positive” and “resolved” should not be interchangeable when taking logarithms. For gene aggregation, also report an analysis giving equal weight to distinct **reaction-association sets**. Thirteen subunits inheriting one reaction score are thirteen transcript measurements, but not thirteen independently varying model predictions.
+
+## 7. Fix the mathematical claims that currently exceed their proofs
+
+| Issue | Scientific correction |
+|---|---|
+| **Shape regularity versus quasi-uniformity** | The proof uses a global $$O(h^{-p})$$ facet count and $$O(1/h)$$ barycentric-gradient bound with $$h$$ the *maximum* diameter. These do not follow on graded meshes. Use local $$h_T$$: bound the jump on a shared facet by $$C(h_T+h_{T'})\|D^2u\|_\infty$$, charge each side $$h_T|F|\lesssim |T|$$, then sum. This proves the desired uniform variation bound without quasi-uniformity. |
+| **Flat-norm rate** | The manuscript says no rate is available from its argument. A direct one is: integrate by parts once against a compactly supported Lipschitz test. The error is bounded by $$\|\nabla u_h-\nabla u\|_{L^1}\operatorname{Lip}(\psi)=O(h)\operatorname{Lip}(\psi)$$, componentwise. Specify the interior test convention. |
+| **Convergence of variation** | Distinguish convergence of masses $$\|\mu_h\|_{\rm TV}\to\|\mu\|_{\rm TV}$$ from convergence in norm $$\|\mu_h-\mu\|_{\rm TV}\to0$$. A facet measure and a smooth volume density are mutually singular, so the latter fails for a nonzero smooth target even when their masses converge. |
+| **Local reconstruction** | For a union $$E$$ of receiving cells, the correct bound is $$|\widehat\mu_h|(E)\le|\mu_h|(\{x:\pi_h(x)\subset E\})$$, not necessarily $$|\mu_h|(E)$$. Assigned mass may come from outside $$E$$. Global mass preservation and the local enlarged-neighborhood estimate survive. |
+| **Facet and vertex terminology** | For $$p>1$$, facet Hausdorff measure is not atomic. Call $$D^2v$$ a *facet-supported tensor-valued measure*; reserve “atom” for a point mass. The Monge–Ampère vertex mass is the volume of the **subgradient polytope**, not the volume of a normal fan. |
+| **Single-gene concavity** | Under min/max semantics, the claimed knockdown result needs the other activities fixed at one and the varied activity in $$[0,1]$$. With another isoenzyme fixed at $$a\in(0,1)$$, $$\max(t,a)$$ is already a nonconcave single-axis counterexample. State the restricted result, not “single-gene axes retain concavity.” |
+| **Gaussian curvature** | The Gauss-map Jacobian is **signed** for the displayed determinant identity; an absolute Jacobian cannot equal a negative saddle curvature. Angle defect is $$2\pi$$ minus the sum of incident **face angles**. Restrict the theorem to scalar graphs, account for oriented multiplicity, and distinguish interior from boundary defects. The area factor changes the reference area, not the underlying intrinsic curvature measure. |
+| **What refinement refines** | Interpolating a fixed smooth function, sampling a fixed LP, and changing the metabolic reconstruction define three different sequences. The smooth-interpolation theorem does not govern how many LP events a sampled trajectory resolves. Use the triangular observation formula for that question. |
+
+Two internal inconsistencies also need explicit reconciliation. The iJO1366 straight glucose sweep is described both as having two detected events and as traversing one chamber with “every kink an anchor corner.” A straight constant-speed sweep has no interior tangent corners; a thresholded support change can occur on an affine flux trajectory. Report the two detected labels and the absolute noise-scale signal without assigning them an unsupported cause. Separately, the worked example says the value function determines the wall structure immediately after demonstrating a selector-dependent wall invisible to the value. The correct inclusion for an exact selector is: **every value crease requires a flux crease; not every flux crease produces a value crease.**
+
+## Recommended scientific structure
+
+Lead with **one question**: *When does a change in predicted flux slope identify a change in metabolic allocation sensitivity, and when does it merely reflect the imposed nutrient schedule?* Answer it with the worked example, the exact observation formula, and the two contrasting computational regimes. Put the glucose-sensitivity reduction immediately before the transcript result. Move the interpolation theory and Monge–Ampère geometry to a self-contained mathematical appendix; retain the knockout analysis in the main paper only if it survives the additive-vector null.
+
+A defensible central claim is:
+
+> Along the reference carbon-depletion trajectory, the selected flux map was numerically affine over the audited two-parameter domain. Consequently, the gene-level peak statistic was reproduced by glucose-uptake sensitivity multiplied by changes in the prescribed uptake schedule, without a resolved change in the flux Jacobian. This sensitivity ranking was associated with transcriptional response in one panel but was nearly indistinguishable from maximum flux burden. Other model sweeps exhibited slope changes on straight paths, demonstrating a distinct regime in which the selected map, rather than the imposed schedule, changes sensitivity.
+
+That formulation preserves the positive mathematical result, the useful negative result, and the empirical association without asking any one of them to establish the others.
+
+I would change the mathematical object at the center of the paper. **The primary object should be the entire set of admissible optimal fluxes as a function of the environment, not one flux vector returned by one tie-break.** The value function, selected fluxes, reaction ranges, path scores, and a genuinely selector-independent notion of rerouting can all be derived from that object. The reverse is impossible: even a perfectly certified selected trajectory can conceal changes in the optimal set.
+
+This change does more than protect against overinterpretation. It yields an exact theorem about what *all fixed linear tie-breaks* can see, a way to distinguish unavoidable from optional rerouting, and a bridge between ambient curvature and finite perturbation interactions. It also identifies precisely which stronger biological conclusion the current data cannot recover.
+
+The results below are mathematical deductions under stated hypotheses. I distinguish them from the numerical findings reported in the manuscript; I have not independently rerun the models.
+
+## 1. A complete, selector-independent object: the support function of the optimal flux set
+
+Fix the model, environmental coordinates, and optimization protocol **up to but excluding the final tie-break**. Let $$P(\theta)$$ be the resulting admissible polytope, including auxiliary variables, and let
+$$
+Q(\theta)=\pi P(\theta)\subset\mathbb R^m
+$$
+be its projection onto physical reaction fluxes. Distinguish the exact biomass-optimal set, the exact growth-and-parsimony-optimal set, and the implemented tolerance-banded set. These are three different choices of $$Q$$; none needs to be privileged by notation.
+
+Define the scalar function
+$$
+H(\theta,w)=\max_{v\in Q(\theta)} w^\top v.
+$$
+Here $$w$$ is a **readout direction in flux space**, not an environmental perturbation. The manuscript currently uses a few such directions without recognizing the function that unifies them.
+
+For every nonempty compact convex $$Q(\theta)$$,
+$$
+Q(\theta)=\bigcap_w\{v:w^\top v\le H(\theta,w)\},
+\qquad
+\partial_w H(\theta,w)
+=\operatorname*{argmax}_{v\in Q(\theta)} w^\top v.
+$$
+The first identity follows by separation; the second follows because the exposed maximizers are precisely the supporting slopes of $$H$$ as a function of $$w$$. Thus:
+
+- $$H(\theta,e_r)$$ and $$-H(\theta,-e_r)$$ are the upper and lower attainable flux of reaction $$r$$.
+- The declared stage-3 minimizer is an exposed point in direction $$-w_{\rm TB0}$$, when that point is unique.
+- Directions such as $$e_r-e_s$$ detect changes in **joint** reaction possibilities that separate reaction ranges can miss.
+- On an exact biomass-optimal set, $$H(\theta,c)=\Phi(\theta)$$ and $$H(\theta,-c)=-\Phi(\theta)$$. On a banded set these equalities must be checked rather than assumed.
+
+Most importantly, the full function $$H$$ identifies $$Q$$, whereas its derivative in **one** direction selects only one exposed flux. The distinction is decisive in a paper about whether a response belongs to the model or to the selector.
+
+## 2. The central theorem: finite representation of all fixed linear tie-breaks
+
+**Theorem.** Suppose the parameter domain admits a finite polyhedral subdivision on which
+$$
+P(\theta)=\{x:Mx\le q(\theta)\}
+$$
+has fixed left-hand matrix, continuous piecewise-affine right-hand side, and nonempty compact fibers. Let $$\pi$$ be fixed. Then there are a finite environmental subdivision and a finite conical subdivision of readout space such that, on each product of an environmental cell $$C$$ and a readout cone $$G$$,
+$$
+H(\theta,w)=w^\top(K_{CG}\theta+d_{CG}).
+$$
+On the interior of each full-dimensional readout cone, the exposed flux is unique and equals $$K_{CG}\theta+d_{CG}$$, allowing different formulas to coincide. Consequently a finite collection of generic fixed readouts represents **all generic fixed linear selections**, not just a random sample of seeds.
+
+**Why this holds.** First eliminate the auxiliaries: projection of a fixed system of inequalities produces finitely many flux-space inequalities with fixed normals and cellwise-affine right-hand sides. Enumerate candidate vertices in the flux-space description, then refine environmental space by their feasibility and active-row equalities. On each resulting relative interior, vertex formulas are affine and their incident constraint normals are fixed. The normal cone of each vertex is therefore fixed there. Taking the common refinement of these finitely many normal fans produces the readout cones $$G$$. Continuity extends the support-value formulas to the closures; on a cone boundary several vertices may maximize, but their **support values** agree. The continuity needed here follows directly from the fixed-matrix Hoffman error bound and survives linear projection. ([nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf?utm_source=openai#page=1))
+
+This theorem offers a stronger resolution than proposing a better canonical tie-break. A strictly convex final objective can give a unique continuous piecewise-affine optimizer, as in multiparametric quadratic programming, but still selects one response from the admissible set. The support-function construction tells us which conclusions survive *changing* a fixed linear selector. ([cse.lab.imtlucca.it](https://cse.lab.imtlucca.it/~bemporad/publications/papers/automatica-mpqp.pdf?utm_source=openai#page=9))
+
+**Scope.** Finite does not mean computationally cheap. Enumerating the complete flux-space fan of a genome-scale reconstruction may be impractical. But the theorem changes the computational target: one can obtain complete results for a declared low-dimensional projection, certified results for particular readouts, and explicit lower bounds from incomplete coverage. Five seeds are then five witnesses, not a surrogate for exhaustive coverage.
+
+## 3. Define a genuine geometric event by failure of Minkowski affinity
+
+There is a precise answer to “what is a metabolic wall when optima are nonunique?” On a convex environmental cell $$C$$, call the optimal set **Minkowski-affine** when, for every segment in $$C$$,
+$$
+Q((1-t)\theta_0+t\theta_1)
+=(1-t)Q(\theta_0)+tQ(\theta_1),\qquad 0\le t\le1.
+$$
+The right-hand side is the set of all weighted sums of one admissible flux from each endpoint. This definition neither assumes a unique optimizer nor singles out a flux coordinate.
+
+There is an exact equivalence:
+$$
+Q\text{ is Minkowski-affine on }C
+\quad\Longleftrightarrow\quad
+H(\,\cdot\,,w)\text{ is affine on }C\text{ for every }w.
+$$
+Indeed, taking support functions turns Minkowski addition into ordinary addition; equality of all support functions implies equality of compact convex sets. By the finite-representation theorem, for this model class one need not literally test infinitely many directions: it suffices to establish the relevant affine identities on generators of the common readout cones.
+
+This gives three distinct, useful event definitions:
+
+1. **Optimal-set event:** $$Q$$ fails to be Minkowski-affine across a candidate environmental interface.
+2. **Selector-visible event:** the exposed flux of a specified fixed readout changes Jacobian there.
+3. **Objective-visible event:** the biomass value changes gradient there.
+
+A change in a solver basis or thresholded support is not, by itself, any of the three.
+
+Two examples show why this replacement is necessary. Let the environment be scalar $$t\in[-1,1]$$, and take $$Q(t)=[0,1+|t|]$$. The selector minimizing flux is identically zero and has no crease; the upper envelope has a crease of size two. Perfect certification of the zero selector misses a real change in the optimal set. Conversely, let $$Q(t)=[0,1]$$ be constant. A parameter-dependent selection can trace $$|t|$$ and create an entirely artificial crease. A **fixed generic linear** selector cannot do this. Fixing the selector family is therefore a mathematical identification condition, not just a reproducibility convention.
+
+For the manuscript, the stronger and still open question becomes:
+
+> **Is $$Q$$ Minkowski-affine on the reference domain, or is only the TB0-exposed vertex affine there?**
+
+The reported 16-triangle certificate answers the second question to the stated tolerances. It does not answer the first. A single certified nonlinear support readout would settle the first question negatively. Certifying Minkowski affinity of a specified projection—for example, onto two jointly interpreted reaction fluxes—would settle a weaker but genuinely selector-independent question positively.
+
+## 4. Replace “robust to five seeds” with unavoidable, optional, and undetected responses
+
+Fix an environmental facet, a crossing direction $$u$$, and a generic readout cone $$G$$. Let $$K_{-G}$$ and $$K_{+G}$$ be the adjacent environmental Jacobians for that **same** readout cone. Define
+$$
+J_G(u)=(K_{+G}-K_{-G})u.
+$$
+For a reaction or prespecified linear readout $$a$$, define
+$$
+L_a(u)=\min_G |a^\top J_G(u)|,\qquad
+U_a(u)=\max_G |a^\top J_G(u)|.
+$$
+The interpretation is exact for the declared family of globally fixed generic linear selectors:
+
+| Result | Interpretation |
+|---|---|
+| $$U_a=0$$ | No such selector produces a jump in this observable. |
+| $$L_a=0<U_a$$ | The jump is possible but avoidable by selection. |
+| $$L_a>0$$ | Every such selector produces a jump in this observable. |
+
+The key is the **same $$G$$ on both sides**. Optimizing each side independently answers a different question and can manufacture a jump that no fixed selector realizes. The same restriction applies along an entire trajectory. For the gene peak, compute the complete path score for each globally fixed $$G$$, *then* take its range. Do not minimize each reaction or each event separately and call the result a selector-robust gene score.
+
+There is also a useful asymmetry for computation. A sampled readout with a nonzero jump certifies **possibility**; one with a zero jump disproves **unavoidability**. Incomplete sampling cannot certify impossibility or unavoidability. These statements remain useful even when full enumeration is out of reach.
+
+## 5. Recover what can actually be identified from paths
+
+The symmetric split in the manuscript is an algebraic attribution at a simultaneous path corner and facet crossing. It is not an identification theorem. The data supply
+$$
+K_+\tau_+-K_-\tau_-;
+$$
+they do not generally identify either full Jacobian. Even noiseless, arbitrarily dense observation on the same two rays does not supply the missing directions.
+
+There is a stronger intervention. For a continuous piecewise-affine selected map near the relative interior of one facet,
+$$
+K_+-K_-=a n^\top.
+$$
+This rank-one form follows from continuity on the facet. For a **straight transverse probe** through the facet, the vector slope jump is
+$$
+J(u)=a(n^\top u).
+$$
+Run straight probes in directions $$u_1,\ldots,u_k$$ crossing the same local facet, label the sides consistently, and record the **oriented Jacobian difference applied to each probe**. With $$U=[u_1,\ldots,u_k]$$ and $$Y=[J(u_1),\ldots,J(u_k)]$$,
+$$
+Y=(K_+-K_-)U.
+$$
+If $$U$$ has full row rank, the crease tensor factor $$K_+-K_-$$ is identified as $$YU^\dagger$$. Its right singular vector gives the normal up to sign; its residual from rank one tests the single-facet assumption. If $$U$$ is rank deficient, only its restriction to the span of the probes is identified. If slope measurements have error $$E$$, the reconstruction error is at most $$\|E\|\|U^\dagger\|$$. **Probe geometry, not merely the number of solves, controls identifiability.**
+
+One orientation detail matters: a probe traversed from the designated plus side to the minus side has the opposite chronological slope-jump convention. Reverse that sign before assembling $$Y$$. Otherwise an orientation artifact can invalidate the rank test.
+
+This gives the paper an experimental distinction it currently lacks: use the physiological polyline to describe the scheduled response; use local straight probes to identify an ambient crease. Do not expect one trajectory to serve both purposes. Rank-one facet Hessians and their total variations are consistent with the established theory of continuous piecewise-linear maps; the added contribution here is the identification design and its application to optimal-flux correspondences. ([arxiv.org](https://arxiv.org/abs/2112.06209?utm_source=openai))
+
+## 6. Connect finite perturbation interactions to the Hessian exactly
+
+The knockout section can do more than correlate footprint overlap with a squared norm. There is a direct mathematical connection to the ambient theory, provided the perturbations are represented in a common continuous parameterization.
+
+For a continuous piecewise-affine scalar readout $$f$$, take a two-parameter rectangle
+$$
+g(s,t)=f(\theta_0+s u+t v),\qquad (s,t)\in[0,1]^2.
+$$
+The factorial interaction is
+$$
+I=g(1,1)-g(1,0)-g(0,1)+g(0,0).
+$$
+For a generic rectangle with no problematic boundary coincidences,
+$$
+I=D_sD_tg\big((0,1)^2\big).
+$$
+This follows by integration by parts, or by smoothing $$g$$, applying the ordinary rectangular fundamental theorem, and taking the limit. Because $$g$$ is piecewise affine, the right side is a **signed sum over crease segments inside the rectangle**. For a segment with unit normal $$\nu=(\nu_s,\nu_t)$$ and scalar normal-slope jump $$\alpha$$, its contribution is
+$$
+\alpha\,\nu_s\nu_t\,\mathcal H^1(\text{segment}).
+$$
+Apply the formula componentwise to fluxes or directly to $$H(\cdot,w)$$.
+
+This yields a precise replacement for “pairs interact through curvature”:
+
+- A nonzero endpoint interaction certifies nonzero net mixed response somewhere in the rectangle.
+- A crease aligned with either parameter axis contributes zero mixed response.
+- Multiple oblique creases can cancel, so zero endpoint interaction does **not** imply no internal reorganization.
+- For the nonunique model, doing this with $$H(\cdot,w)$$ identifies an interaction of the **attainable flux set**, without choosing a stage-3 vertex.
+
+A two-line example makes the theorem concrete. For $$g(s,t)=\min(s,t)$$, the four-corner interaction is $$1$$, all carried by the diagonal crease. For $$g(s,t)=|s-\tfrac12|+|t-\tfrac12|$$, the rectangle has two genuine creases but interaction zero. Counting crossed walls cannot distinguish these cases; the mixed Hessian does.
+
+There is one indispensable biological modeling qualification: the four genotype endpoints alone do not specify a unique interior titration surface. Different interpolations can give different internal crease diagrams while preserving the same $$I$$. The endpoint interaction is identified; its *localization* is conditional on the stated activity-to-capacity model. And if an AND or OR rule introduces its own crease, the measured interaction can originate in that imposed rule rather than downstream optimization. Analyze the capacity map separately before calling the interaction emergent network rerouting.
+
+## 7. Give the “refinement bridge” its missing model-level hypothesis
+
+The current interpolation theorem begins with a smooth function $$u$$ and interpolates it. That is not a limit theorem for a sequence of metabolic models. A model-level theorem must first specify **what converges across reconstructions**. The support-function formulation does.
+
+Map each model’s fluxes into a fixed space of comparable observables, for example via a declared linear projection onto shared net conversions. Let $$Q_n(\theta)$$ be the projected optimal sets. In a fixed Euclidean observable space,
+$$
+d_H(Q_n(\theta),Q(\theta))
+=\sup_{\|w\|=1}|H_n(\theta,w)-H(\theta,w)|.
+$$
+The identity follows from the support-function characterization of the inclusions $$Q_n\subset Q+\epsilon B$$ and $$Q\subset Q_n+\epsilon B$$. Thus convergence in Hausdorff distance gives simultaneous convergence of **all normalized linear flux readouts**, even when the original models have different numbers of reactions.
+
+Suppose the left side is uniformly at most $$\delta_n$$ on an environmental neighborhood. For every normalized $$w$$ and compactly supported smooth test $$\psi$$,
+$$
+\big|\langle D^2_\theta H_n(\cdot,w)-D^2_\theta H(\cdot,w),\psi\rangle\big|
+\le \delta_n\|D^2\psi\|_{L^1},
+$$
+with the statement interpreted componentwise. After smoothing on an interior compact set,
+$$
+\sup_{\|w\|=1}
+\|(D^2_\theta H_n-D^2_\theta H)*\varphi_\sigma\|_\infty
+\le \delta_n\sigma^{-2}\|D^2\varphi\|_{L^1}.
+$$
+This is a model-to-model resolution bound. It does **not** require a smooth limiting model or matching chamber triangulations.
+
+There is also a sharp obstruction. Take singleton flux sets on $$[0,1]$$ whose values are triangular waves of period $$1/n$$, amplitude $$1/n$$, and slopes of fixed nonzero magnitude. The sets converge uniformly to $$\{0\}$$, but the total variation of their Hessians grows on the order of $$n$$. Hence even uniformly Lipschitz selected maps and uniform Hausdorff convergence of optimal sets do not give convergence of raw crease masses. To claim weak-* convergence **as measures**, add local uniform Hessian-variation bounds; to claim convergence of total variation, add stronger assumptions still. Without them, the correct general result is distributional or resolution-dependent convergence.
+
+This resolves a root ambiguity: **model refinement, environmental sampling refinement, and observation smoothing are three independent operations.** They now have separate parameters and separate hypotheses. The remaining scientific problem is to establish $$\delta_n$$ for an independently justified sequence of model projections—not to infer it from finer sampling of one reconstruction.
+
+## What I would establish first on the existing models
+
+1. **Certify a two-reaction projection on the reference domain.** Choose the reactions before examining transcript outcomes. Compute their joint attainable polygon at the certified vertices and test Minkowski affinity over the triangles using fixed readout directions with verified coverage. This asks whether the observed affine selector conceals a changing feasible trade-off. It is more informative than a sixth tie-break.
+2. **Reanalyze one genuine crossing with straight, oriented probes.** Recover the Jacobian jump, check rank one, report conditioning, then determine whether the reaction-level event is possible, avoidable, or unavoidable under the tested selector family. This would be a direct demonstration of ambient geometry rather than an inference from stencil locations.
+3. **Rebuild one pair interaction from a continuous two-parameter cut.** Show the four-corner vector interaction, its signed crease contributions, and the portion attributable to the imposed GPR capacity map. Compare with the squared-displacement interaction, which can be nonzero even when the flux vectors are additive. One fully accounted-for pair would establish more than another aggregate correlation.
+4. **Keep the biological test independent of these constructions.** On the reported reference domain, the declared score reduces, to numerical tolerance, to glucose sensitivity multiplied by scheduled changes in uptake velocity. The discriminating biological test is therefore not another regression on that same ranking. It is a comparison of conditions or genes where **burden, first-order sensitivity, and certified crease response disagree**. If the design contains too few such disagreements, report nonidentifiability rather than an adjusted coefficient.
+
+The strongest defensible ambition is not “one curvature score explains metabolic regulation.” It is **a theory that determines which changes are properties of the optimal metabolic possibilities, which depend on selecting one realization, which are imposed by the experimental path, and which are observable at a stated resolution**. That theory can encompass the original paper’s value, flux, path, epistasis, and refinement claims. Just as importantly, it gives each claim a way to fail.
+sonnet:
+# Improving structure, coherence, generality and impact of the manuscript
+
+**Short answer.** The attached audit is mostly right, and I would adopt most of it. I checked its main computations against the manuscript text and by hand, and they hold. What I can add falls into four groups:
+- how its pieces fit together with the continuity and uniqueness issue from my earlier audit;
+- structural defects visible in the source;
+- two generality moves;
+- an impact plan built around a prevalence study rather than the transcript correlation.
+
+## 1. How the attached audit holds up
+
+**Checked and correct:**
+- The triangular-kernel observation formula.
+- The phase bias max(α, 1−α), including 2|J|/3 for a jump at 1/3 on dyadic meshes.
+- The line-integral identity Σ|a_F|·|uᵀn_F|²·H^{p−1}(F), with the 1/p factor in the isotropic average.
+- The mixed-Hessian reading of the four-corner interaction. Its two examples give 1 and 0 as stated.
+- The epistasis cross-term. The manuscript defines κ as Σ(Δv)² and ε = κ_ij − κ_i − κ_j, so exact vector additivity still gives ε = 2x·y. The ρ = 0.865 with flux-change overlap is therefore partly mechanical.
+- The two internal inconsistencies. L744 says iJO1366 had "two detected events", while L914 describes "a single chamber, every kink an anchor corner".
+- The Monge–Ampère mass is the volume of the subgradient polytope, not of a normal fan.
+- Local reconstruction needs |μ̂_h|(E) ≤ |μ_h|(π_h⁻¹(E)).
+
+**It supersedes part of my earlier audit.** Its flat-norm argument is better than my ε-net repair. One integration by parts against an interior Lipschitz test gives O(h) directly and avoids the boundary-strip problem.
+
+**Caveats:**
+- The classification into unavoidable, optional and undetected events must carry a tolerance scale. The implemented band (≥10⁻⁹ slack) turns every exact degeneracy into a thin full-dimensional slab. Use exact-set structure (δ = 0) for structural claims and the banded set only to reproduce the engine.
+- Making Q(θ) the primary object is right for the theory. The empirical result, though, lives in the selector. Keep Q as the organizing theory plus one or two certified projections, so the theory does not outgrow the evidence.
+- The single-gene concavity point is a statement fix. The manuscript's own proof holds the other genes at reference, but the proposition statement omits that.
+
+## 2. Synthesis: where selector discontinuity can live
+
+Combine the audit's fan theorem with the Hoffman argument from my earlier message. In the right-hand-side-parametric class, Q(θ) is Hausdorff-Lipschitz in the environment and polyhedral on finitely many cells. Discontinuity can only enter through the readout direction w, at the walls of the normal fan.
+
+That one sentence does four jobs:
+- It reduces Assumption 1 to uniqueness on Θ.
+- It re-reads the "genuine hypothesis" remark. Its example puts θ in the cost, so it belongs to w-space.
+- It removes the split-variable problem. With Q = πP, genericity is about w avoiding finitely many cone walls in the projected space, so directions with d_v = 0 never appear.
+- It makes the 16-triangle certificate a uniqueness check rather than a boundary-matching check.
+
+I would state it as a proposition near the top of the theory section.
+
+## 3. Structure
+
+- **Consider two papers.** One is a mathematics-of-pathwise-sensitivity paper: the observation formula, Q and its support function, the schedule-versus-map split, and probe identification. The other is the empirical transcript association with its negative result stated up front. At minimum, move these out of the main text:
+  - the angle-defect "sec law" (p = 2 only, tangential to the claims);
+  - the Monge–Ampère vertex layer, which is a self-contained note on phase-plane corners;
+  - the construction-order and memory-cycle material.
+- **Separate theorems from verification.**
+  - Statements at L2467, L2494, L3049 and L3170 carry "machine-verified to 0.0" inside the proposition text.
+  - Prop. twolayer and Prop. semiconvex embed measured values.
+  - Put each verification in a labelled paragraph or table after the proof.
+- **Remove revision-history language.**
+  - Examples: "withdrawn unique-optimum/degenerate-face dichotomy" (L529), "corrected general formula" (L412), "previous coordinate-pinning proof was withdrawn" (L3133), "corrected dual-diamond" (L2747), and "now quantified" or "now reconstructed" (L321, L1336).
+  - These belong in a revision log, not the paper.
+- **Add a claim ledger.** One table with columns claim, object, hypothesis class, status (proved / certified on 𝒟 / numerical / open), and location. It replaces the scattered "remains open outside 𝒟" caveats.
+
+## 4. Coherence: one running example
+
+The three-chamber network already in §2 can carry the whole paper if you add the degenerate case a = b. Then Φ = a·min(θ, c+d), and with s = min(θ, c+d):
+
+- Q(θ) = {(v₁, v₂): v₁ + v₂ = s, 0 ≤ v₁ ≤ c, 0 ≤ v₂ ≤ d}, a segment.
+- The v₁-range is [max(0, s−d), min(c, s)].
+- Φ has one kink, at θ = c+d.
+- The upper end of Q has a kink at c. The lower end has kinks at d and at c+d.
+- The "prefer v₁" selector sees only c. The "prefer v₂" selector sees d and c+d.
+- Reaction v₀ = v₁ + v₂ = s has a crease at c+d under every selector. For v₁, every crease is optional.
+- The Steiner point of the segment is its midpoint. It sees all three events at half weight (see §5).
+
+One six-line example then illustrates the value layer, the selector layer, the optimal-set layer, the unavoidable/optional distinction, and why "a shadow-price jump is not a flux-crease detector". Thread it through the observation formula, the probe identification and the interaction section as well.
+
+## 5. Generality
+
+**Canonical selectors.** Offer two that remove the arbitrary random tie-break:
+1. **Strictly convex tie-break**, i.e. minimum weighted norm over Q(θ). It gives a unique, continuous, piecewise-affine selector by multiparametric QP, and it needs no genericity condition.
+2. **Fan-averaged (Steiner-type) selector**, i.e. the expected exposed flux under a declared law on w.
+   - On each environmental cell the normal-cone weights are constant, so the selector should be piecewise affine. I have not written out the full proof; the key step is that constancy.
+   - It is Minkowski-additive.
+   - For isotropic w it is the classical Steiner point, which is Hausdorff-Lipschitz (Schneider's convex-bodies monograph).
+   - If Q is Minkowski-affine, this selector is affine. The converse is false.
+   - Your current weights U(0.5, 1.5)ᵐ are a non-isotropic product law, so the average over seeds is a weighted version. Claim canonicity only for an isotropic law in a declared scaled metric.
+   - The five tie-break seeds already in the paper are then a K = 5 Monte Carlo estimate of it, with error O(K^{−1/2}).
+   - Caveat: the Steiner point is not a vertex, so its flux support is not sparse.
+
+**Parameter classes.** Declare the scope once.
+- **Parameters in right-hand sides** (the paper's class): everything above applies.
+- **Parameters in the cost:** the discontinuities live here.
+- **Parameters in the matrix** (enzyme-constrained models, biomass composition): the optimal value is rational, not piecewise affine, so this is out of scope.
+
+**p ≥ 3 evidence.** The general-p statements (Monge–Ampère simplex volume |det J|/p!, the ε^{p−1} tube dichotomy) have numerical support only at p = 2. A certified three-parameter complex on e_coli_core (say glucose, oxygen and ATP maintenance) would test them. It should include a non-simplicial vertex, where the subgradient-polytope volume must be computed by triangulating the hull.
+
+**Other organisms and models.** e_coli_core is small enough to enumerate the full fan, which would validate the finite-representation theorem directly. A GPR-heavy model would test the paper's own result that OR gates break concavity.
+
+## 6. Impact
+
+- **Reframe as a validity result.** The paper's most transferable finding is that a pathwise second-difference statistic can measure the imposed schedule times a fixed sensitivity rather than a change in metabolic sensitivity. That applies to any FBA path analysis, not just this score.
+- **Run a prevalence study.** Take several public models and random straight cuts under several selectors. Report what fraction of resolved slope jumps are:
+  - value-visible;
+  - visible only to the selector;
+  - visible only in flux-variability ranges.
+
+  One table quantifying how much optimal-flux geometry is degeneracy would be citable on its own and does not depend on the transcript data.
+- **Ship a diagnostic.** A package that outputs the three event types, the observation-formula decomposition with phase bias, and the schedule-versus-map split for any model and path.
+- **Use one headline figure.** Show the running example in three panels: the path, Q(θ) as a band with Φ and the selected fluxes overlaid, and the observation-formula decomposition.
+- **Position against the existing literature.** FVA is the coordinate-direction slice H(θ, ±eᵣ). Cite parametric-LP and basis-stability work (Gal; Adler–Monteiro), the dual-degeneracy warning of Jansen–de Jong–Roos–Terlaky, polyhedral-multifunction continuity (Hoffman; Walkup–Wets; Robinson), and explicit mp-LP/QP (Borrelli–Bemporad–Morari). Verify bibliographic details before citing; I'm working from memory.
+- **Statistical hygiene on the transcript side.**
+  - Use operon- or regulon-block resampling.
+  - Condition permutations on burden strata.
+  - Report effect sizes with intervals rather than ρ ≈ 0.4 with naive p-values.
+  - Add the held-out evaluation the attached audit proposes.
+
+## 7. Suggested order of work
+
+| Step | Why first |
+|---|---|
+| Fix the inconsistencies and revision-history language, and add the claim ledger | Cheap, and it removes the most visible credibility drag |
+| State the Hoffman/fan proposition and re-scope Assumption 1 | Resolves the paper's main conditional |
+| Add the running example and the unavoidable/optional taxonomy | Unifies the narrative |
+| Run the epistasis additive-vector null | Could overturn the epistasis section |
+| Run the prevalence study and the p = 3 complex | Main new evidence for generality and impact |
+| Decide the one-paper or two-paper split | Depends on how the prevalence study comes out |
