@@ -3,10 +3,18 @@
 ## Scope
 
 v52 is a pedagogical and claim-discipline revision of v51. The v51
-source is unchanged. The abstract, inherited mathematical inputs, and
-historical evidence artifacts are preserved byte-for-byte; the new
-main-source inputs are `pedagogical_guide_v52.tex` and
-`crossdomain_redflags_v52.tex`.
+source is unchanged. Inherited mathematical inputs and historical
+evidence artifacts are preserved byte-for-byte; the new main-source
+inputs are `pedagogical_guide_v52.tex`, `crossdomain_redflags_v52.tex`,
+`semantic_realization_v52.tex`, and
+`universal_semantic_identification_v52.tex`.
+
+The v52 abstract intentionally differs from v51 in one respect: it
+records the proof-status correction for the higher-categorical
+claims. The Set-level/cartesian normal form and finite feedback
+results remain proved; the general monoidal homotopy-coend target and
+the selected higher-feedback assembly are stated as conjectures, with
+the representative-level identities retained as proof sketches.
 
 ## Additions
 
@@ -81,6 +89,9 @@ The v52 checker verifies that:
 - version identifiers, bibliography, and synchronized exports are
   consistent;
 - the v52 manifest covers the source, supplement, plan, and checker.
+- the higher-categorical claims are labelled as conjectures, with the
+  proved Set-level/cartesian results retained and the abstract
+  updated accordingly.
 
 Verification dependencies are pinned in
 `companion_v52_work/requirements-verify.txt` (`sympy==1.14.0`).

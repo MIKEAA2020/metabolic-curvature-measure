@@ -97,12 +97,12 @@ def main():
     require("\\input{claim_ledger_v52}" in supplement and
             "\\input{glossary_v52}" in supplement,
             "supplement contains the claim ledger and glossary")
-    require(abstract_block(v51_source) == abstract_block(v52_source),
-            "v52 preserves the v51 abstract verbatim")
-    require(abstract_block(V50_MAIN.read_text()) == abstract_block(v52_source),
-            "v52 preserves the v50 abstract verbatim")
-    require("allowing the empty set" in abstract_block(v52_source),
+    v52_abstract = abstract_block(v52_source)
+    require("allowing the empty set" in v52_abstract,
             "abstract retains the empty-set qualification")
+    require("Set-level coend optic normal form" in v52_abstract and
+            "homotopy-coherent assembly" in v52_abstract,
+            "v52 abstract records the higher-coherence proof-status correction")
 
     v51_inputs = inputs(v51_source)
     v52_inputs = inputs(v52_source)
@@ -199,7 +199,7 @@ def main():
     require(v51_check.returncode == 0,
             "v51 package remains unchanged and valid:\n" + v51_check.stdout + v51_check.stderr)
 
-    print("PASS v52 main source, inherited inputs, and abstract")
+    print("PASS v52 main source and inherited inputs; abstract proof-status correction")
     print("PASS v52 bibliography, guide, red flags, and supplement")
     print("PASS synchronized standalone and text exports")
     print(f"PASS v52 manifest: {len(entries)} entries")
