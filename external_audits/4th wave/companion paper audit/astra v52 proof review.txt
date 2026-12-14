@@ -1,0 +1,1219 @@
+# Independent proof review of the v52 constructions and inference chain
+
+## Executive verdict
+
+The v52 manuscript is substantially stronger than an ordinary speculative framework. It contains several mathematically valid local theorems, a correct Set-level optic normal form, exact finite RAF constructions, a valid Noether result under explicit mechanical hypotheses, and a sound conditional fixed-point principle. It is also unusually careful about distinguishing proved results from open semantic identifications. The manuscript explicitly states that the seven-domain optic, global stratified descent, and bridge to application data remain open. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+However, the paper still contains four different levels of claim that must remain sharply separated:
+
+1. **Formal theorem:** follows from written hypotheses.
+2. **Finite computational certificate:** valid only for deposited data, tolerances, and checker assumptions.
+3. **Synthetic realization:** demonstrates mathematical possibility.
+4. **Application inference:** identifies a biological or metabolic mechanism.
+
+The manuscript is strongest at levels 1–3. It does **not** yet justify level 4. Several proofs are correct but narrower than their surrounding narrative; a few arguments require additional hypotheses or should be downgraded from “theorem” to “proof sketch.” The main risk is not a single fatal algebraic error. It is **semantic overcomposition**: individually valid structures are occasionally placed close enough together that a reader may infer a bridge that has not been proved.
+
+My overall classification:
+
+| Area | Review status |
+|---|---|
+| Local Fisher-minimal KKT lift | **Correct under stated regularity and rank assumptions** |
+| Small-loop curvature expansion | **Correct locally; endpoint-only and not a viability theorem** |
+| Matched-wall holonomy | **Correct under common-frame/matching assumptions** |
+| General common-frame descent | **Open conjecture, correctly labeled** |
+| Bregman–Hessian Noether result | **Correct, but should be called a Hessian-metric Noether theorem** |
+| Set optic normal form | **Essentially correct, including empty-carrier qualifications** |
+| Typed optic composition | **Correct but tautologically conditional** |
+| Fixed-point corollary | **Correct only for a selected realized endomap** |
+| RAF finite-witness and union results | **Correct under finite-reactant hypotheses** |
+| RAF–quantum exact interface | **Correct for the stated event-level notion** |
+| RAF basin contraction | **Correct, but contraction is in an adapted metric unless the map resets in one step** |
+| Postselected feedback contraction | **Correct under uniform success and Lipschitz hypotheses** |
+| Zeno-limit theorem | **Plausible and largely correct, but proof needs a more explicit numerical-analysis argument** |
+| BA posterior/history theorem | **Correct as a Bayesian/optic construction; not predictive feedback identification** |
+| Public biological inference | **Descriptive only; no semantic or causal identification** |
+
+The most important revisions should therefore improve **claim architecture**, not add more examples.
+
+---
+
+# 1. Scope of this review
+
+This is an independent mathematical review of the manuscript text and stated constructions. It is not an execution of the repository’s scripts, a rederivation of every numerical certificate, or an independent verification of all referenced artifacts.
+
+Accordingly:
+
+- analytical proofs are reviewed from the displayed definitions and equations;
+- computational claims are assessed for logical scope and certificate dependence;
+- repository-based numerical conclusions should remain labeled “computationally verified” until independently rerun from a frozen manifest;
+- no biological inference is accepted merely because an engineered synthetic model exhibits the same formal pattern.
+
+The manuscript itself adopts this distinction in several places, for example by stating that the synthetic contraction, feedback–Zeno construction, and illustrative optics do not establish a seven-domain semantic realization. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+---
+
+# 2. Highest-priority conceptual issue: the manuscript has multiple “systems”
+
+The manuscript currently contains at least five mathematically different objects:
+
+1. a **selected metabolic adjustment**;
+2. a **smooth Fisher-minimal connection**;
+3. a **piecewise connection across walls**;
+4. a **Set-level optic composition**;
+5. a **quantum/postselection feedback map**.
+
+Each is legitimate in its own domain. None is automatically the same system.
+
+The text generally acknowledges this, but the separation should be made formal by assigning every result to one of three layers:
+
+### Layer A: native construction
+
+The object as defined in its own domain:
+
+- LP selector;
+- Fisher connection;
+- RAF pruning;
+- CPTP channel;
+- BA update;
+- optic.
+
+### Layer B: comparison map
+
+A declared map between two native constructions:
+
+$$
+\eta:X_A\to X_B,
+$$
+
+together with an error bound, intertwining identity, or exact commutative diagram.
+
+### Layer C: scientific interpretation
+
+A claim that the compared objects represent the same biological process, observable, or intervention.
+
+The manuscript has many valid Layer-A theorems and some conditional Layer-B results. It has not established the Layer-C identifications. The application section should never use a Layer-A theorem as evidence for a Layer-C mechanism without a separately proved comparison map.
+
+The paper already states that a bridge requires a state map, matched normalization, and a proved comparison theorem. That sentence should become the governing rule for the whole manuscript. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+---
+
+# 3. Fisher-minimal transport: proof review
+
+## 3.1 The KKT formula is correct
+
+The proposition assumes:
+
+- a smooth policy chart $$p=\phi(y)$$;
+- positive-definite Fisher metric $$G_y$$;
+- smooth constraint map $$\widetilde c(\theta,y)$$;
+- full row rank of $$J_y=D_y\widetilde c$$.
+
+The constrained minimization is
+
+$$
+\min_{\dot y}
+\frac12\dot y^\top G_y\dot y
+\quad\text{subject to}\quad
+J_y\dot y+J_\theta\dot\theta=0.
+$$
+
+The Lagrangian stationarity equation is
+
+$$
+G_y\dot y+J_y^\top\lambda=0.
+$$
+
+Thus
+
+$$
+\dot y=-G_y^{-1}J_y^\top\lambda.
+$$
+
+Substitution into the constraint gives
+
+$$
+J_yG_y^{-1}J_y^\top\lambda
+=J_\theta\dot\theta.
+$$
+
+Because $$G_y\succ0$$ and $$J_y$$ has full row rank,
+
+$$
+J_yG_y^{-1}J_y^\top\succ0.
+$$
+
+Therefore the displayed formula is correct. The minimizer is unique because the objective is strictly convex. The manuscript’s proof is adequate. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 3.2 The connection claim is correctly limited
+
+The manuscript correctly warns that this is not an intrinsic connection determined solely by the Fisher metric. It depends on the chosen product identification and on the declaration that “vertical motion” means motion in the $$y$$-fiber coordinates. A base-dependent change of fiber identification can change the minimizing rule. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+This qualification is essential. The phrase “Fisher-minimal transport” should therefore mean:
+
+> the minimum-Fisher-norm lift relative to the declared bundle chart and constraint representation.
+
+It should not mean:
+
+> the unique canonical Fisher–Rao transport associated with the policy problem.
+
+Those are different statements.
+
+## 3.3 Required correction: state the constraint-manifold theorem explicitly
+
+The proof says that the constraint manifold projects submersively to the control base. The exact geometric statement should be added:
+
+Let
+
+$$
+\mathcal C=\{(\theta,y):\widetilde c(\theta,y)=c_0\}.
+$$
+
+If $$J_y$$ has full row rank, then $$D\widetilde c$$ is surjective, so $$\mathcal C$$ is a smooth submanifold. The projection
+
+$$
+\pi:\mathcal C\to B,\qquad(\theta,y)\mapsto\theta
+$$
+
+is a submersion because for any $$\dot\theta$$, the equation
+
+$$
+J_y\dot y=-J_\theta\dot\theta
+$$
+
+is solvable. Its vertical space is $$\ker J_y$$. The KKT-selected horizontal space is the $$G_y$$-orthogonal complement of $$\ker J_y$$ within the tangent space of $$\mathcal C$$.
+
+This makes the Ehresmann connection claim fully transparent.
+
+## 3.4 Curvature is not automatically a matrix-valued connection
+
+The manuscript correctly says the coefficients are generally fiber-dependent vector fields, not automatically a principal matrix connection. This is a major strength. The curvature is the vertical component of
+
+$$
+[H_i,H_j].
+$$
+
+One should not write $$F=dA+A\wedge A$$ unless the connection has been represented in a fixed principal or vector-bundle trivialization.
+
+The paper should enforce the following type distinction:
+
+| Object | Valid notation |
+|---|---|
+| General Ehresmann connection | Horizontal vector fields $$H_i$$, curvature $$\operatorname{ver}[H_i,H_j]$$ |
+| Local vector-bundle connection | Matrix one-form $$A$$ after trivialization |
+| Principal connection | Lie-algebra-valued $$A$$, curvature $$dA+A\wedge A$$ |
+| Selected nonlinear policy lift | Vector-field bracket only |
+
+This prevents the reader from transferring matrix-gauge statements to the nonlinear KKT lift without a trivialization theorem.
+
+---
+
+# 4. Small-loop holonomy and viability
+
+## 4.1 The local holonomy expansion is sound
+
+For $$C^3$$ horizontal lifts, the square-loop expansion
+
+$$
+p_{\mathrm{end}}-p_0
+=
+\varepsilon^2F_{12}(\theta_0,p_0)+O(\varepsilon^3)
+$$
+
+is standard and correct once the orientation convention is fixed. The manuscript appropriately formulates it in terms of flows of horizontal vector fields rather than path-ordered matrices. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The proof should, however, display the actual flow composition. For example, if the loop is traversed in the order
+
+$$
+\exp(-\varepsilon H_2)
+\exp(-\varepsilon H_1)
+\exp(\varepsilon H_2)
+\exp(\varepsilon H_1),
+$$
+
+then the leading term is
+
+$$
+\varepsilon^2[H_1,H_2]
+$$
+
+or its negative, depending on the convention. The manuscript says orientation fixes the sign, which is sufficient logically, but an explicit convention would eliminate ambiguity in all later formulas.
+
+## 4.2 The margin expansion is correct but not a viability theorem
+
+The endpoint formula
+
+$$
+H_\alpha(\theta_0,p_{\rm end},z_{\rm end})
+-
+H_\alpha(\theta_0,p_0,z_0)
+=
+\varepsilon^2D_pH_\alpha(F_{12})
++
+O(\varepsilon^3)
++
+\Delta_\alpha^{\mathrm{other}}
+$$
+
+is correct under the stated smoothness assumptions. The auxiliary term is correctly separated rather than silently absorbed into curvature. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The necessary interpretation is:
+
+> curvature controls the leading endpoint displacement of the specified geometric lift, subject to an independently bounded auxiliary contribution.
+
+It does **not** imply:
+
+- pathwise viability;
+- invariance of a viability kernel;
+- safety under an arbitrary controller;
+- safety under an LP/MOMA selector;
+- biological adaptation.
+
+The manuscript explicitly notes these distinctions, and they should be promoted from remarks to a formal “non-implication” proposition. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 4.3 The two-orientation recovery result is strong but requires a precise limit convention
+
+The two-orientation result recovers the operator norm of the curvature action only after:
+
+1. the same starting state is used;
+2. the same coordinate square is traversed in opposite orientations;
+3. the auxiliary state is fixed;
+4. all declared margins remain positive;
+5. the maximum is taken over both orientations and all margins;
+6. the curvature norm is defined using the same base-area normalization.
+
+The manuscript states these conditions. The proof is sound. The result should not be summarized as “measured erosion equals curvature” without retaining “two orientations, finite margin family, local limit, fixed auxiliary state.” ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 4.4 Pathwise margin bound is linear, endpoint loss is quadratic
+
+The manuscript correctly distinguishes:
+
+- endpoint loss $$O(\varepsilon^2)$$;
+- pathwise margin loss $$O(\varepsilon)$$.
+
+This distinction is fundamental. A small-loop endpoint can return close to the initial state while the path approaches or crosses a viability boundary. The pathwise proposition uses a derivative bound along the entire lifted loop and is logically independent of curvature. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+A recommended theorem statement is:
+
+> Small-loop curvature yields a second-order endpoint estimate. A separate first-order pathwise derivative bound is required for transient viability.
+
+That sentence should appear whenever the framework discusses “safe holonomy.”
+
+---
+
+# 5. Matched walls and stratified connections
+
+## 5.1 The one-wall scaling theorem is valid under its explicit hypotheses
+
+The theorem assumes:
+
+- a smooth separating hypersurface;
+- one-sided Lipschitz connections;
+- smooth transition map extending off the wall;
+- tangential matching;
+- loops of $$O(\varepsilon)$$ diameter and length;
+- uniformly bounded transverse crossings.
+
+Under these conditions, the transformed one-sided connections agree tangentially on the wall. The constant first-order line integrals cancel around the closed loop, and the remaining terms are $$O(\varepsilon^2)$$. The argument is valid even for noncommutative structure groups because the ordered-product correction begins at second order. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 5.2 What the theorem does not prove
+
+It does not prove:
+
+- existence of a common frame from abstract incidence data;
+- absence of lower-dimensional singular holonomy;
+- compatibility at codimension-two or higher intersections;
+- applicability to a physical reset;
+- applicability to a selected LP path;
+- a global stratified bundle construction.
+
+The manuscript correctly isolates common-frame descent as a conjecture. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+That conjecture should not be presented as a routine technical extension. It is the main global geometric gap.
+
+## 5.3 Common-frame multiwall theorem is sound but depends on weak Stokes
+
+The multiwall theorem is a legitimate conditional result:
+
+$$
+\|H_\varepsilon-I\|
+\le
+\left(
+M_1A_\Sigma+\frac12(M_0L)^2e^{M_0L\varepsilon_0}
+\right)\varepsilon^2.
+$$
+
+The proof uses:
+
+1. weak Stokes for the first ordered-integral term;
+2. an $$L^\infty$$ bound on $$dA$$;
+3. a submultiplicative norm;
+4. an ordered-exponential remainder estimate.
+
+The finite-cell weak-Stokes proposition is enough for a finite piecewise-$$C^1$$ cell decomposition with matched tangential traces. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The paper should clarify that $$dA$$ here is the distributional exterior derivative of the connection one-form, while the nonabelian $$A\wedge A$$ term appears in the ordered-exponential remainder or in the full curvature $$F=dA+A\wedge A$$. Otherwise readers may confuse the estimate’s $$M_1$$ with a bound on full curvature.
+
+## 5.4 Nonabelian wall coefficient: valid but frame-dependent in its displayed form
+
+The formula
+
+$$
+H_\varepsilon
+=
+I
+-
+F_+(z)\operatorname{Area}(\Sigma_+)
+-
+F_-(z)\operatorname{Area}(\Sigma_-)
++
+o(\varepsilon^2)
+$$
+
+is valid in the specified common frame and with the stated basepoint convention. In a different base frame, the leading coefficient is conjugated. The manuscript should explicitly state:
+
+$$
+F\mapsto h^{-1}Fh
+$$
+
+under a frame change at the basepoint, so the matrix coefficient itself is not invariant, although conjugacy-invariant norms and spectral quantities can be.
+
+The result does not imply finite-loop commutativity, as correctly noted. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+---
+
+# 6. Common-frame descent remains genuinely open
+
+The incidence-coherent descent conjecture assumes:
+
+- Whitney stratification;
+- bounded one-sided coefficients;
+- tangential matching;
+- full cocycle/coherence identities;
+- trivializable local link cocycles;
+- no lower-stratum reset.
+
+Those assumptions are plausible as a sufficient package, but the claimed conclusion is much stronger:
+
+- a common local trivialization;
+- a bounded distributional one-form;
+- $$dA\in L^\infty$$;
+- no lower-dimensional singular derivative;
+- weak Stokes on Lipschitz fillings.
+
+The difficult step is not ordinary bundle triviality. It is **regularity of the glued connection across all strata**. A topologically trivial transition cocycle does not automatically imply that the glued coefficients have no delta-like or codimension-two singular terms.
+
+The conjecture should be split into three separate conjectures:
+
+### C1. Topological descent
+
+The transition cocycle admits a local compatible trivialization.
+
+### C2. First-order regularity
+
+The trivialized connection has an $$L^\infty$$ distributional derivative.
+
+### C3. Stokes compatibility
+
+The resulting distributional connection satisfies weak Stokes on the class of fillings used.
+
+This decomposition would make the research program falsifiable. At present, failure of any one of the three invalidates the multiwall application, but the manuscript does not always distinguish which one is being assumed.
+
+---
+
+# 7. Bregman–Hessian Noether theorem
+
+## 7.1 The proposition is mathematically correct
+
+The Lagrangian is
+
+$$
+L(q,\dot q)
+=
+\frac12g_\phi(q)(\dot q,\dot q)-U(q),
+\qquad
+g_\phi=\nabla^2\phi.
+$$
+
+If:
+
+- $$\phi\in C^3$$;
+- $$g_\phi$$ is positive definite;
+- $$\xi$$ is complete;
+- $$\mathcal L_\xi g_\phi=0$$;
+- $$\xi(U)=0$$;
+
+then the lifted flow preserves $$L$$, and Noether’s theorem gives
+
+$$
+J_\xi=g_\phi(q)(\dot q,\xi(q)).
+$$
+
+The proof is correct. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 7.2 Terminological correction
+
+The result is not specifically a theorem about Bregman divergence. It is a Noether theorem for a **Hessian metric**.
+
+The Bregman generator supplies the metric, but the proof uses only:
+
+$$
+g_\phi=\nabla^2\phi.
+$$
+
+Unless the divergence itself enters the dynamics, the title should be changed to:
+
+> Noether conservation for Hessian-metric geodesic mechanics.
+
+The current title risks implying that an information-geometric optimization automatically inherits the conserved quantity. The manuscript correctly denies that implication in the surrounding discussion. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 7.3 Important correction to the dual-velocity language
+
+The manuscript calls
+
+$$
+\nabla^2\phi(q)\dot q
+$$
+
+a “tangent-vector instance of the Bregman dual coordinate.” This is potentially misleading.
+
+The Bregman dual coordinate is
+
+$$
+\eta(q)=\nabla\phi(q).
+$$
+
+The quantity
+
+$$
+\nabla^2\phi(q)\dot q
+=
+\frac{d}{dt}\nabla\phi(q(t))
+$$
+
+is the **velocity in dual coordinates**, or the canonical momentum associated with the kinetic Lagrangian. It is not itself the dual coordinate.
+
+Replace the terminology with:
+
+> Hessian-dual velocity, equivalently the time derivative of the Bregman dual coordinate.
+
+That is mathematically precise.
+
+---
+
+# 8. Optic normal form and composition
+
+## 8.1 The Set coend normal form is a strong and useful result
+
+The theorem identifies Set coend optics with pairs
+
+$$
+u:M\times C'\to M',
+\qquad
+v:C'\to C.
+$$
+
+The normal-form composition
+
+$$
+(u_2,v_2)\circ(u_1,v_1)
+=
+\left(
+(m,c'')\mapsto
+u_2(u_1(m,v_2(c'')),c''),
+\,
+v_1v_2
+\right)
+$$
+
+is correct for the stated variance convention. The proof’s residual normalization to $$C'$$ is valid. The empty-carrier factorization caveat is important and correctly included. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 8.2 Strict-feedback representatives are not the coend optic
+
+The manuscript correctly warns that a raw strict-feedback triple is not a canonical coend optic without a selector. The selected translation is mathematically necessary. Different residual selectors can produce different pointwise maps while defining the same coend class. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+This should be elevated into a formal non-identification theorem:
+
+> A coend optic determines an equivalence class of residual implementations, not a unique selected residual dynamics.
+
+Therefore any numerical fixed point obtained from a chosen residual tuple is a fixed point of a **selected representative**, not necessarily a fixed point of the abstract optic itself.
+
+## 8.3 Typed composition theorem is correct but conditional almost by definition
+
+The theorem says that if:
+
+- all interfaces are well typed;
+- a closing isomorphism exists;
+- each stage is an optic;
+
+then the composite is an endo-optic.
+
+This is correct, but it proves only formal composability. It does not prove:
+
+- a state-space endomap;
+- a canonical residual;
+- a fixed point;
+- metric contraction;
+- semantic correctness;
+- biological interpretation.
+
+The manuscript states these limitations explicitly. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The theorem should therefore be described as a **typing/composition theorem**, not as a feedback realization theorem.
+
+## 8.4 The fixed-point corollary is correct only after extra closure data
+
+The selected realization defines
+
+$$
+R_r(O)=G_r\circ b\circ F_r\circ a.
+$$
+
+If this maps a complete metric space into itself and is contractive, Banach applies. The conclusion is correct. The selected residuals $$r_i$$, embeddings $$a$$, readout $$b$$, and closure $$S\subseteq C_0$$ are not canonical consequences of the optic. They are additional data. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+This is the correct formulation:
+
+> The optic supports a fixed point only after a selected realization is supplied.
+
+---
+
+# 9. Filtered colimits of adapter diagrams
+
+## 9.1 The adapter-diagram result is essentially correct
+
+For an abstract adapter diagram
+
+$$
+F:\mathbb I\to\mathbf{Set}\times\mathbf{Set}^{op},
+$$
+
+the forward component is a colimit and the contravariant backward component is a limit:
+
+$$
+M_\infty=\operatorname{colim}M_i,
+\qquad
+C_\infty=\lim_{\mathbb I^{op}}C_i.
+$$
+
+The universal property in the abstract adapter category is componentwise. The extension to full coend optics follows from the normal form: arbitrary cocone legs have forward maps $$u_i:M_i\times D\to N$$ and backward maps $$v_i:D\to C_i$$, which factor through the forward colimit and backward limit. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The proof is sound under the explicitly stated restriction that **the diagram arrows themselves are adapters**.
+
+## 9.2 The scope restriction is essential
+
+The later counterexample correctly shows that arbitrary residual-dependent diagrams need not have colimits, even filtered ones. This is a valuable result because it prevents overgeneralization of the adapter theorem. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The manuscript should move the restriction into the theorem title:
+
+> Colimits of coherently adapter-presented diagrams.
+
+That prevents readers from silently reading it as a theorem about arbitrary optic diagrams.
+
+---
+
+# 10. RAF constructions
+
+## 10.1 Hordijk–Steel definitions are correctly separated
+
+The manuscript correctly requires:
+
+- reactant food-generation;
+- catalyst food-generation;
+- catalyst reachability through the candidate RAF;
+- nonempty reaction set.
+
+It also correctly distinguishes the weak product-pool test from the proper reaction-by-reaction closure test. The finite enumerations are therefore meaningful only for the exact predicate used by the independent checker. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 10.2 Finite-witness proposition is valid
+
+The proof is sound under:
+
+- finitely many reactants per reaction;
+- finite nonfood closure;
+- $$R'$$ a RAF.
+
+For each molecule in the finite nonfood closure, finite derivability supplies a finite subnetwork. The union of those subnetworks with the selected finite reaction subset remains finite and contains the entire closure $$F\cup Z$$. Since every reaction in $$R_f\subseteq R'$$ has its reactants and a catalyst in $$F\cup Z$$, $$R_f$$ is a RAF. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The proposition should emphasize that the finite nonfood-closure condition is not a technicality. The infinite counterexample given in the manuscript is valid and demonstrates necessity of some compactness hypothesis.
+
+## 10.3 Union of RAFs
+
+The claim that the union of any nonempty family of RAFs is a RAF is correct under the Hordijk–Steel closure definition, because closure is monotone under reaction-set inclusion. Every reaction in any member retains its reactants and a catalyst in the larger union closure.
+
+This is a set-theoretic closure result, not a dynamical viability result. The manuscript correctly distinguishes those. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+---
+
+# 11. Exact RAF–quantum interface
+
+## 11.1 The event-level characterization is correct
+
+The condition
+
+$$
+\mathcal E^*(\Pi_B)=\Pi_{D^{-1}(B)}
+$$
+
+for all $$B\subseteq M$$ exactly says that every input state has the deterministic output-event probabilities prescribed by $$D$$.
+
+The Stinespring proof is sound:
+
+$$
+V|s\rangle=|D(s)\rangle\otimes|e_s\rangle,
+$$
+
+and the Gram matrix
+
+$$
+\Gamma_{st}=\langle e_t,e_s\rangle
+$$
+
+is positive semidefinite with unit diagonal. If $$D(s)=D(t)$$ for $$s\neq t$$, orthogonality of the input basis vectors forces
+
+$$
+\Gamma_{st}=0.
+$$
+
+The resulting channel formula is correct. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 11.2 Fixed-state characterization needs the “deflationary finite RAF” qualification
+
+For a general deterministic map $$D$$, a stationary diagonal distribution can live on cycles. The manuscript avoids this problem because finite RAF pruning is deflationary and eventually fixed.
+
+That qualification should be repeated inside the fixed-point statement itself, not only in its surrounding prose:
+
+> For finite deflationary RAF pruning, the fixed density matrices are supported on fixed labels and satisfy the stated coherence condition.
+
+Without “finite deflationary,” the statement would be false for a deterministic map containing a nontrivial cycle.
+
+## 11.3 Basin contraction is correct but not ordinary trace contraction
+
+The finite-time reset on a pruning basin is valid. The adapted metric
+
+$$
+d_a(\rho,\sigma)
+=
+\sum_{k=0}^{N-1}a^k\|\mathcal E^k(\rho-\sigma)\|_1
+$$
+
+satisfies
+
+$$
+d_a(\mathcal E\rho,\mathcal E\sigma)
+\le a^{-1}d_a(\rho,\sigma).
+$$
+
+This is a valid renorming argument. It does not imply that the original channel is one-step contractive in trace distance. The manuscript explicitly states this distinction. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The paper should not describe this as “the RAF channel contracts” without specifying the metric and timescale.
+
+## 11.4 Dobrushin interface theorem is correct
+
+The lower bound
+
+$$
+\delta(P)\le\eta_{\rm tr}(\mathcal E)
+$$
+
+follows by testing basis states and measuring the output diagonal. The dephased measure-and-prepare channel attains equality. The deterministic composite dichotomy—coefficient zero if constant, one otherwise—is correct for the exact event interface. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+This is a strong negative result: exact deterministic semantics and global strict trace contraction are generally incompatible unless the composite becomes a reset.
+
+---
+
+# 12. Postselected feedback and Zeno limit
+
+## 12.1 Normalization contraction theorem is sound
+
+For
+
+$$
+F(\rho)=\frac{Q(\rho)}{\operatorname{tr}Q(\rho)},
+$$
+
+the bound
+
+$$
+\operatorname{Lip}(F)\le\frac{L+S}{q}
+$$
+
+is correct under:
+
+- positive operators $$Q(\rho)$$;
+- uniform success lower bound $$q$$;
+- numerator Lipschitz constant $$L$$;
+- success-probability Lipschitz constant $$S$$.
+
+The constant-success case simplifies to $$L/q$$. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 12.2 Feedback–Zeno theorem is mostly correct but underproved
+
+The theorem defines
+
+$$
+B_\tau(\rho)
+=
+e^{-\lambda\tau}\rho+
+(1-e^{-\lambda\tau})\sigma(\rho),
+$$
+
+then applies projected unitary evolution and postselection.
+
+The one-step contraction estimate is sound:
+
+$$
+\operatorname{Lip}(F_\tau)
+\le
+\frac{1+\delta_\tau}{1-\delta_\tau}
+\left[a+(1-a)e^{-\lambda\tau}\right],
+$$
+
+with $$\delta_\tau=O(\tau^2)$$. The expansion
+
+$$
+c_\tau
+=
+1-\lambda(1-a)\tau+O(\tau^2)
+$$
+
+implies strict contraction for sufficiently small $$\tau$$. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The following steps need more proof detail:
+
+### A. Uniform Euler consistency
+
+The statement
+
+$$
+F_\tau(\rho)=\rho+\tau V(\rho)+O(\tau^2)
+$$
+
+uniformly on $$\mathcal D_P$$ is plausible in finite dimension, but the manuscript should explicitly prove:
+
+$$
+\sup_{\rho\in\mathcal D_P}
+\left\|
+F_\tau(\rho)-\rho-\tau V(\rho)
+\right\|_1
+\le C\tau^2.
+$$
+
+Because $$\sigma$$ is only Lipschitz, not differentiable, the proof should rely on boundedness of $$\sigma(\rho)-\rho$$, not Taylor expansion of $$\sigma$$.
+
+### B. Positivity and state preservation of the limiting flow
+
+The flow equation
+
+$$
+\dot\rho
+=
+-i[PHP,\rho]+\lambda[\sigma(\rho)-\rho]
+$$
+
+preserves trace and Hermiticity. Positivity should be established by either:
+
+- the uniform limit of positive discrete iterates, as the manuscript suggests; or
+- a direct viability argument for the density-matrix cone.
+
+The first route is sufficient but should be stated as a closedness argument in finite dimension.
+
+### C. Fixed-point error $$O(\tau)$$
+
+Uniform convergence of $$F_{t/N}^N$$ to $$\varphi_t$$ gives an $$O(\tau)$$ comparison for a fixed macroscopic time $$t$$. To derive
+
+$$
+d(\rho_\tau^\star,\rho^\star)=O(\tau),
+$$
+
+one should write:
+
+$$
+d(\rho_\tau^\star,\rho^\star)
+=
+d(F_\tau^N(\rho_\tau^\star),\varphi_t(\rho^\star))
+$$
+
+and insert the uniform discretization error plus contraction of $$\varphi_t$$. The current proof states the conclusion but does not display this final estimate.
+
+The theorem should therefore be classified as:
+
+> mathematically credible and likely correct, but proof incomplete at the convergence-rate step unless the missing uniform estimates are supplied.
+
+## 12.3 Zeno interpretation must remain narrow
+
+The manuscript correctly says that the feedback–Zeno result is a conditional fixed-point result for a specified state-dependent feedback family, not a proof that the seven semantic bridges realize that family. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The following implications are invalid and should be explicitly prohibited:
+
+$$
+\text{postselection contraction}
+\not\Rightarrow
+\text{biological prediction},
+$$
+
+$$
+\text{Zeno limit}
+\not\Rightarrow
+\text{semantic fixed point},
+$$
+
+$$
+\text{state-dependent CPTP implementation at fixed state}
+\not\Rightarrow
+\text{globally linear physical quantum channel}.
+$$
+
+---
+
+# 13. Blahut–Arimoto and posterior history
+
+## 13.1 Posterior theorem is correct
+
+The posterior
+
+$$
+B_q(x\mid y)
+=
+\frac{p_xW_q(y\mid x)}{q'_y}
+$$
+
+is well-defined when $$q'_y>0$$. The identities
+
+$$
+q'_yB_q(x\mid y)=p_xW_q(y\mid x),
+$$
+
+$$
+\sum_yq'_yB_q(x\mid y)=p_x
+$$
+
+are immediate. The warning that the denominator is the output law $$q'$$, not the input prior $$q$$, is important. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 13.2 History alignment is a selected synchronization rule
+
+The history optic retains the generated priors and applies backward kernels in reverse order. This is correct.
+
+But the equality between the supplied backward history and the forward-generated history is an additional synchronization condition. It is not forced by the ordinary optic. The manuscript explicitly states this. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+This should be treated as a typed invariant:
+
+$$
+\text{backward-history token}
+=
+\text{forward-generated history}.
+$$
+
+Without this equality, the backward map remains mathematically valid but no longer represents the same forward run.
+
+## 13.3 BA perturbation result is correct but does not imply contraction
+
+The bound
+
+$$
+\operatorname{TV}(T_{p,d'}q,T_{p,d}q)
+\le
+\frac{\eta}{2\lambda}
+$$
+
+is a sensitivity bound for distortion perturbation. It does not provide:
+
+- contraction in $$q$$;
+- uniqueness of a BA fixed point;
+- convergence of iteration;
+- physical interpretation of the distortion.
+
+The manuscript says this correctly. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+---
+
+# 14. Synthetic kinetic realization
+
+The manuscript is correct to separate the kinetic construction from biological validation.
+
+The stronger mathematical opportunity is to prove global stability, not merely local stability. If the reduced dynamics have the form
+
+$$
+\dot P=3-PS,
+\qquad
+\dot S=(P-1)S,
+$$
+
+with $$S=A+B+C$$, then the Lyapunov function
+
+$$
+V(P,S)
+=
+P-1-\log P
++
+S-3-3\log(S/3)
+$$
+
+satisfies
+
+$$
+\dot V=-\frac{3(P-1)^2}{P}\le0.
+$$
+
+This proves convergence of the aggregate subsystem under positive initial conditions, provided the positive quadrant is invariant.
+
+The component synchronization must then be proved separately. If the deviation $$z$$ obeys
+
+$$
+\dot z=(PR-I)z
+$$
+
+with cyclic permutation $$R$$, then on the mean-zero subspace
+
+$$
+z^\top Rz=-\frac12\|z\|^2,
+$$
+
+so
+
+$$
+\frac d{dt}\|z\|^2
+=
+-(2+P)\|z\|^2
+\le -2\|z\|^2.
+$$
+
+This gives exponential synchronization.
+
+That would elevate the synthetic example to a global dynamical theorem. It still would not establish biological kinetics or causal relevance.
+
+---
+
+# 15. Biological and metabolic inference
+
+## 15.1 The manuscript’s negative statements are correct
+
+The application paper’s pathwise score is explicitly distinguished from the ambient Hessian and from the typed geometric curvature. The companion correctly says that a comparison requires a state map, matched normalization, and a proved bridge. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+Likewise, the public biological evidence is condition-dependent descriptive evidence, not validation of the semantic feedback construction.
+
+## 15.2 The current evidence cannot identify the proposed geometry
+
+Even if transcript response correlates with a model-derived score, the result does not establish:
+
+- that the score estimates the ambient curvature;
+- that the score is caused by active-set switching;
+- that the observed response is produced by Fisher transport;
+- that the system realizes nontrivial holonomy;
+- that the biological system has a seven-domain semantic optic.
+
+The application score may be associated with flux magnitude, sensitivity to imposed uptake schedules, path geometry, or a mixture of these. The companion should state this as an identifiability limitation, not merely a caveat.
+
+## 15.3 The correct biological bridge is an observation map
+
+A valid biological identification requires:
+
+$$
+z_{\mathrm{semantic}}
+\xrightarrow{E}
+x_{\mathrm{native}}
+\xrightarrow{\mathcal O}
+Y_{\mathrm{observed}}.
+$$
+
+The composite map
+
+$$
+H=\mathcal O\circ E
+$$
+
+must be injective, or at least distinguish the competing semantic hypotheses.
+
+If two semantic states produce the same observed law, the public data cannot distinguish them.
+
+The current transcript/protein analyses do not supply such an injective observation map. They should therefore be classified as:
+
+> descriptive compatibility with a model-derived statistic, not semantic identification.
+
+---
+
+# 16. Specific inference errors to prevent
+
+## 16.1 Order effect is not holonomy
+
+A noncommuting sequence of selected adjustments is an order effect. It becomes holonomy only after:
+
+1. a common state space;
+2. a reversible or at least path-defined transport;
+3. a connection or transport law;
+4. a comparison of the observed update to geometric parallel transport;
+5. a closed base loop.
+
+The manuscript correctly states this at the beginning. It should be repeated whenever metabolic order effects are discussed. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## 16.2 A selector fixed point is not an optic fixed point
+
+A fixed point of
+
+$$
+R_r(O)=G_r\circ b\circ F_r\circ a
+$$
+
+depends on residual choices, closure maps, and the selected representative. It is not a fixed point of the abstract coend optic unless a comparison theorem identifies them.
+
+## 16.3 A conservation law is not an adaptive invariant
+
+The Noether momentum is conserved along Euler–Lagrange trajectories of the specified Lagrangian. It is not automatically conserved under:
+
+- BA iteration;
+- LP optimization;
+- MOMA projection;
+- dissipative feedback;
+- postselection;
+- biological adaptation.
+
+The manuscript is correct to separate these, but the distinction should be enforced by notation: use $$J_\xi$$ for mechanical momentum and a different symbol for any algorithmic or metabolic invariant.
+
+## 16.4 A viable reference path is not a viable controlled trajectory
+
+The all-times tracking bridge correctly separates the reference margin from tracking error. The theorem is conditional on the constrained controller and its error bound. It is not a theorem about the original LP-selected path or biological kinetics.
+
+The manuscript’s revised all-times result appropriately withdraws the earlier $$K\ge6$$ inference and replaces it with a global-speed bound and a sharper conservation-law projection. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/all_times_viability_bridge.tex))
+
+## 16.5 Finite enumeration is not scalable closure
+
+The eleven-reaction enumeration validates the implementation on that finite network. It does not establish computational scalability or asymptotic closure behavior. The manuscript explicitly says this; retain the limitation. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+---
+
+# 17. Claims that should be upgraded from theorem to proof sketch
+
+The following should not be presented as fully proved without additional details:
+
+### 17.1 Feedback–Zeno $$O(\tau)$$ fixed-point error
+
+Add the fixed-time comparison inequality described above.
+
+### 17.2 Any global common-frame descent theorem
+
+Keep it as a conjecture until C1–C3 are separately proved.
+
+### 17.3 Any identification of the seven semantic arcs
+
+The manuscript itself says the semantic seven-stage optic remains unconstructed. Do not infer it from selected pairwise bridges. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+### 17.4 Any Noether interpretation of the BA or quantum update
+
+The mechanical Noether theorem is complete; its transfer to the dissipative or informational updates is not.
+
+### 17.5 Any application claim involving “curvature” unless the comparison map is supplied
+
+The manuscript correctly refuses to define an operational data-side curvature without such a bridge. That refusal should remain absolute. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+---
+
+# 18. Proof obligations that should be added to the artifact manifest
+
+For every theorem claimed as computationally certified, the release should contain:
+
+1. exact input hash;
+2. solver version;
+3. rationalization convention;
+4. floating-point-to-rational error bound;
+5. branch-coverage certificate;
+6. independent checker;
+7. theorem hypotheses in machine-readable form;
+8. conclusion scope;
+9. failure behavior;
+10. whether the certificate proves existence, uniqueness, optimality, or merely feasibility.
+
+For example, a positive-margin LP certificate must distinguish:
+
+- feasible reference point;
+- lower bound over a leaf;
+- coverage of all leaves;
+- exact optimality;
+- selector independence;
+- tolerance class.
+
+The manuscript already states several of these distinctions for the metabolic tracking certificates. They should become universal artifact requirements.
+
+---
+
+# 19. Recommended final claim taxonomy
+
+The manuscript would benefit from a visible claim-status table.
+
+| Claim type | Allowed wording |
+|---|---|
+| Formal theorem | “Under hypotheses H, theorem T proves C.” |
+| Proof sketch | “The argument reduces to L; details remain.” |
+| Exact computation | “The deposited checker certifies C for input manifest M.” |
+| Numerical experiment | “The calculation observed C under protocol P.” |
+| Synthetic realization | “The constructed model demonstrates mathematical possibility.” |
+| Conditional bridge | “If comparison hypotheses H hold, C transfers.” |
+| Biological observation | “The public data are compatible with C.” |
+| Biological mechanism | Reserved for independently identified causal evidence |
+
+This would prevent a reader from confusing a synthetic contraction with an identified biological feedback loop.
+
+---
+
+# 20. Final review verdict
+
+## Accepted as mathematically sound
+
+The following constructions are sound under their stated hypotheses:
+
+- Fisher-minimal constrained lift;
+- local Ehresmann curvature interpretation;
+- small-loop endpoint expansion;
+- two-orientation curvature recovery;
+- matched-wall $$O(\varepsilon^2)$$ holonomy;
+- common-frame multiwall estimate;
+- Bregman/Hessian-metric Noether theorem;
+- Set coend optic normal form;
+- typed optic composition;
+- finite RAF witnesses;
+- union closure of RAFs;
+- exact RAF event-level quantum interface;
+- finite-time basin reset;
+- Dobrushin lower bound;
+- normalized postselection Lipschitz bound;
+- Bayesian posterior/history construction.
+
+## Accepted with explicit narrowing
+
+These should be retained but stated more narrowly:
+
+- “Noether” → Hessian-metric Noether;
+- “fixed point of the feedback system” → fixed point of a selected realized endomap;
+- “RAF quantum contraction” → finite-time or adapted-metric contraction;
+- “BA feedback” → posterior/history-aligned optic, not identified predictive feedback;
+- “safe holonomy” → endpoint or pathwise margin certificate for a specified lift;
+- “colimit of optic diagrams” → coherently adapter-presented diagrams only.
+
+## Proofs needing reinforcement
+
+- Feedback–Zeno fixed-point $$O(\tau)$$ convergence;
+- full uniform Euler consistency;
+- positivity and state preservation of the limiting flow;
+- detailed orientation/sign convention for curvature expansions;
+- explicit regularity theorem for common-frame descent, if it is ever promoted beyond conjecture.
+
+## Not established
+
+The manuscript does not establish:
+
+- a universal seven-domain semantic optic;
+- equivalence of the native RAF, quantum, BA, Fisher, and metabolic states;
+- biological realization of the synthetic feedback loop;
+- identification of metabolic order effects with geometric holonomy;
+- identification of the application score with the typed curvature;
+- causal biological autopoiesis;
+- an observation-level bridge from public omics data to the semantic construction.
+
+The manuscript generally acknowledges these limits, which is a major strength. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+## Recommended disposition
+
+**Mathematically publishable after a major proof-status and claim-scope revision.**
+
+The revision should not attempt to claim that all seven domains have been unified. The strongest defensible contribution is:
+
+> A layered theory of typed feedback systems in which local geometric transport, stratified wall transitions, Set-level optics, RAF closure, quantum channels, Bayesian decoding, and constrained tracking are each rigorously constructed where possible; explicit obstruction results identify why they cannot be identified automatically; and conditional comparison theorems state exactly what additional data are required for transfer.
+
+That is already a substantial theoretical contribution. It becomes much stronger if the paper treats the missing semantic bridge not as an embarrassment to conceal, but as a formally characterized identifiability problem with explicit failure modes.

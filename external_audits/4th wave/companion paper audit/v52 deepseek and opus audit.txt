@@ -1,0 +1,432 @@
+deepseek:
+# Independent Proof Review: Constructions and Inference Steps
+
+Below is a critical review of the proofs, constructions, and inference steps visible in the material supplied (parts 1-16, 22, 27, 30, 34-36, 44, 51, 67, 69, 71, 75, 81, 126, 144). I separate **what is sound**, **what is conditionally sound but carries hidden load**, and **what is a genuine gap or an overreach in wording**. I ignore LaTeX form and quote objects by name.
+
+## 1. The Set-level coend normal form (Theorem "optic-set-normal-form")
+
+This is the cleanest result in the batch and the proof is essentially complete.
+
+- **Construction.** Every representative (R, f, g) with g(c') = (v(c'), r(c')) is replaced by the representative with residual C', forward u(m,c') = f(m, r(c')), backward c' ↦ (v(c'), c'). The generating coend relation is applied with the residual map r: C' → R. This is correct: the relation identifies [R, f, g] with [C', u, (v, id)].
+- **Composition.** Substitution into Riley's composite gives the stated normal composition. Correct.
+- **Adapter characterization.** "u independent of c'" is handled carefully: the proof explicitly adds the factorization clause u = ū∘π_M because pointwise independence alone fails at C' = ∅. This is a real subtlety and the paper gets it right.
+- **Inference step to watch.** The corollary on selected strict-feedback translation is correct, but the nonuniqueness example (two-element residual, f, g independent of it) is right, and so is the observation that a selector need not exist when R = ∅ and C' ≠ ∅. No overreach here.
+- **Minor gap.** The proof of the normal form does not spell out why the generating relation *preserves* both displayed functions in the direction "equal pairs give equivalent representatives" for arbitrary representatives, only for the normal one. It is true, but a one-line argument (the relation only changes the residual, not the induced u, v) would close it.
+
+**Verdict: sound, with a cosmetic gap.**
+
+## 2. Adapter image is not faithful (Remark "adapter-image")
+
+The counterexample is correct: M = 1, M' = {0,1}, C' = ∅ gives two distinct f's with the same unique map M×C' → M'. The positive claim (faithfulness when C' ≠ ∅) is also correct. No issue.
+
+## 3. Local clutching with piecewise connections (Theorem "2cat-gluing")
+
+The theorem is correctly *scoped*: it proves a locally trivial topological principal bundle and a piecewise-smooth connection datum, **not** a smooth connection and **not** stratified 2-stack descent. The proof is adequate for that scope.
+
+- **Gluing step.** Tubular coordinate extends g; quotient by g gives locally B×G. Correct.
+- **Matching invariance.** Under e'± = e± h±, the transition g' = h₊⁻¹ g h₋ and the connection transformation law are direct substitutions. Correct.
+- **The normal-component example.** A₊ = 0, A₋ = Y dy, g = 1 on y = 0 are tangentially matched but their normal coefficients jump. This is a genuine and important observation: it shows the datum is not a single smooth connection in that frame. Good.
+- **Inference step to watch.** The remark "Beyond one wall" is honest: it says the one-wall theorem neither constructs a 2-category nor invokes open-cover descent as a substitute. This is the correct epistemic posture. If the paper elsewhere claims "the 2-categorical span encodes switching-boundary data" (Definition SAVGS item 5), that is a *proposal*, not a proved construction, and the paper says so.
+
+**Verdict: sound and correctly hedged.**
+
+## 4. Matched transitions versus physical resets (Theorem "stratified-holonomy")
+
+The proof is correct as an algebraic identity, but the *inference* to "I + O(ε²)" needs a careful reading.
+
+- **The exact identity.** With convention U̇ = −A(γ̇)U, gauge transformation of the minus-side transport gives U₋(q,p) = g(q)⁻¹ U₀(q,p) g(p). Then g(q) U₋(q,p) g(p)⁻¹ = U₀(q,p). Correct.
+- **The reset formula.** H_reset = g(q) g(p)⁻¹ with g = exp(a x K) gives exp(a(x_q − x_p)K). Correct.
+- **Where the inference is thin.** The "I + O(ε²)" claim for the matched case is asserted in the proof by "the first-order line integral around the closed loop cancels; both the variation of A₀ along the loop and the second-order terms in the ordered exponential are O(ε²)." This is true for a *fixed smooth connection* and a *uniformly scaled regular family*, but the proof does not state the uniformity hypothesis precisely here; it is supplied later in Theorem "matched-stratified-scaling". The two theorems should be read together; on its own, "stratified-holonomy" is a formal identity plus a heuristic scaling remark.
+- **Reset inference.** The reset case is exact and the O(ε) leading term is correct when aK ≠ 0. The paper correctly notes the reset example need not satisfy the matching condition.
+
+**Verdict: algebra correct; scaling inference is only complete when combined with the next theorem.**
+
+## 5. Small-loop scaling for matched stratified connections (Theorem "matched-stratified-scaling")
+
+This is the strongest scaling result in the batch and the proof is well-structured. I checked the key steps:
+
+- **Reduction to a common frame.** Define Ã₋ = g A₋ g⁻¹ − dg g⁻¹, Ã₊ = A₊. The matching condition implies their wall pullbacks agree. Correct.
+- **Lipschitz extension.** The forms are Lipschitz up to the wall; the frame transitions disappear from the ordered transport except at the base crossing. Correct.
+- **Cancellation of the first-order term.** Each arc begins and ends on x_d = 0 (normal displacement zero); tangential coefficients of Ã₊(z) and Ã₋(z) coincide; the sum of constant integrals is the common coefficient applied to the loop's net tangential displacement, which is zero. Correct, and importantly this works **noncommutatively** because the constant forms are evaluated at the *same* base point z, so their integrals commute as scalars times a fixed matrix.
+- **Remainder.** Ordered-exponential expansion gives O(ε²). Correct.
+- **Hidden hypotheses.** The proof needs: (i) the loop's total length ≤ Cε; (ii) a uniformly bounded finite number of transverse crossings; (iii) g extends smoothly to a neighborhood. All are stated. Good.
+- **One inference step to watch.** The proof says "the first-order term cancels even in the noncommutative case." This is true *because* the arcs are evaluated at a single base point z; if the forms varied between arcs at leading order, the commutator would contribute at O(ε²) but not at O(ε). The proof implicitly uses this; a half-sentence would make it explicit. Not an error.
+
+**Verdict: sound; the noncommutative cancellation is the load-bearing step and it holds.**
+
+## 6. Abelian wall-defect identity (Proposition "abelian-wall-defect")
+
+This is exact and the proof is a clean Stokes argument.
+
+- **Orientation bookkeeping.** The wall boundary is p → q on the plus side and q → p on the minus side; the sum of curvature integrals is the sum of outer-arc integrals minus ∫(a₋ − a₊). Correct.
+- **Entry/exit contribution.** α(p) − α(q) = −∫dα. Correct.
+- **Commutativity.** All factors commute in U(1), so no ordered-product approximation. Correct.
+- **Inference.** "Matched tangential data have δ = 0 and yield the exact piecewise-curvature formula." Correct. "A nonzero wall defect can instead produce a linear contribution, without requiring zero curvature." Correct.
+
+**Verdict: sound.**
+
+## 7. Non-abelian wall coefficient and reset second-order (referenced, parts 17-21 not supplied)
+
+Parts 17-21 are not in the material I received, so I cannot verify Theorem "nonabelian-wall-coefficient" or Proposition "nonabelian-reset-second-order" directly. The proof of the latter, however, appears in part 22 and is visible:
+
+- **Factorization.** H_ε = U₊ [g(q_ε)G⁻¹] [G U₋ G⁻¹] [G g(p_ε)⁻¹]. The expansion of the last factor as I − εP̄ + ε²(P̄² − P̄₂) + o(ε²) is correct.
+- **Concrete unmatched cancellation.** Wall with coordinates (s,t), zero side connections, g(s,t) = G exp(asK) with aK ≠ 0; crossing points (0,−ε) and (0,ε); both resets use the same G, so their product is I, but tangential matching fails in the s direction. This is a valid demonstration that unmatched data can still cancel at first order, and it correctly uses no commutativity or matched-transition hypothesis.
+
+**Verdict: the visible part of the proof is sound; the coefficient theorem itself I cannot check from what was supplied.**
+
+## 8. Polygonal abelian transport (Proposition "polygon-area-error")
+
+- **Exactness of midpoint rule.** On a straight segment, x dy − y dx is linear in the parameter, so midpoint is exact; the sum is twice the shoelace area. Correct.
+- **Frobenius distance.** For planar rotations, ‖U_P − U_smooth‖_F = 2√2 |sin(F(A − A_P)/2)|. Correct.
+- **Rate.** O(n⁻²) from the sine expansion. Correct.
+- **Subdivision remark.** Straight-edge subdivision leaves A_P unchanged. Correct and a useful warning.
+
+**Verdict: sound.**
+
+## 9. First-order limit for sequential adjustments (Proposition "adjustment-tangent-commutator")
+
+- **Reduction.** T_i^ε(x₀) = x₀ + ε P_i^ε(0); each rescaled composition becomes P_ij^ε(P_i^ε(0)). Correct.
+- **Convergence.** Local uniform convergence of P_ij^ε, continuity of P_ij, and boundedness of the convergent inner arguments give convergence of the compositions. Correct.
+- **Inference.** "If the limit vector is nonzero, the norm of the mismatch is ε times its norm plus o(ε)." Correct.
+
+**Verdict: sound.**
+
+## 10. LP tangent map Lipschitz bound (Corollary "lp-tangent-lipschitz")
+
+- **Finitely many polyhedral eligibility regions.** Correct, by Theorem "lp-tangent-map".
+- **Partition of the segment.** Convexity of K keeps the connecting segment in K; intersecting with the finitely many polyhedra partitions it. Overlap values agree by output uniqueness. Correct.
+- **Summation.** Branchwise bounds sum along the segment. Correct.
+- **Honest caveat.** "This is an exact-data bound; finding eligible bases or certifying numerical inputs is a separate computational task." Correct and important.
+
+**Verdict: sound.**
+
+## 11. Finite-scale error budget (Proposition "adjustment-tangent-error")
+
+- **Triangle inequality and Lipschitz bound.** Insert P_ij(P_k^ε(0)) and apply the triangle inequality and the Lipschitz bound to each arm. Correct.
+- **Reverse triangle inequality.** Gives the norm statement. Correct.
+- **Scaling warning.** "A fixed absolute endpoint error divided by ε can instead grow without bound as ε ↓ 0." Correct and a genuine caution.
+
+**Verdict: sound.**
+
+## 12. Exchange symmetry (Proposition "symmetry-order-mismatch")
+
+- **Equivariance.** g T_i^ε(x₀) = T_j^ε(x₀) and reverse; combined map commutes with g, so g swaps the endpoint vectors and negates their difference. Correct.
+- **Invariant observables.** ℓ g = ℓ gives ℓ(Δ_ε) = −ℓ(Δ_ε). Correct. Nonlinear invariant f gives equal endpoint values directly. Correct.
+- **Honest caveat.** "The vector mismatch itself need not vanish." Correct.
+
+**Verdict: sound.**
+
+## 13. LP output uniqueness (Proposition "lp-output-uniqueness")
+
+- **Cone D.** Correct: D = {h : Ah = 0, cᵀh = 0, h_k ≥ 0 whenever w*_k = 0}.
+- **Equivalence.** w' another optimum iff h = w' − w* ∈ D; conversely any h ∈ D gives w* + th optimal for small t > 0. Correct.
+- **Feasibility test.** Positive scaling of the cone gives the two linear feasibility problems. Correct.
+- **Caveat.** "These are exact-arithmetic statements; numerical LP tolerances require separate treatment." Correct.
+
+**Verdict: sound.**
+
+## 14. Reverse-column flat direction (Proposition "moma-reverse-column-flat")
+
+- **Displacement.** v* + t(e_i + e_j) preserves Sv = 0 because columns cancel; increases both coordinates; stays within box bounds by choice of δ. Correct.
+- **Deviation change.** v_i − a_i stays nonpositive, v_j − a_j stays nonnegative; absolute deviations change by −t and +t; first shrinks, second stays within cap. Correct.
+- **Split LP.** Same interval has the same sum of split deviations and respects caps. Correct.
+- **Essential hypothesis.** "Exact optimality of v* is essential." Correct.
+
+**Verdict: sound.**
+
+## 15. Scalar scaling cannot identify (Proposition "scalar-mismatch-limit")
+
+- **Counterexample.** Δ(ε) = ε(cos²(log ε), sin²(log ε)) has norm exactly ε; along ε_n = e^{−nπ} normalized vector → (1,0); along ε'_n = e^{−(n+1/2)π} → (0,1). Correct.
+- **Inference.** Scalar slope one does not establish vector limit or locally uniform map convergence. Correct.
+
+**Verdict: sound.**
+
+## 16. Conditional symmetry obstruction for a flux kink (Proposition "ordinary-equivariant-kink-obstruction")
+
+- **Differentiation.** g v'(0+) = −v'(0−) and g v'(0−) = −v'(0+); hence gJ = J. Correct.
+- **Anti-invariance.** If J were also anti-invariant, J = 0 over the reals. Correct.
+- **Scope.** "This is a conditional statement about the specified reflection and representations, not a verified symmetry of an application flux map." Correct.
+
+**Verdict: sound.**
+
+## 17. Gaussian smoothing (Proposition "smoothing-finite-nodes")
+
+- **Distributional second derivative.** v'' = Σ J_j δ_{t_j}; v_σ'' = Σ J_j φ_σ(t − t_j). Correct.
+- **Triangular kernel identity.** Integrating the second derivative against the triangular kernel gives the stated identity. Correct.
+- **Taylor remainder.** Symmetry of the kernel gives O(ε⁴). Correct.
+- **Discrete measure.** Fixed discrete measure makes surrogate piecewise affine with finitely many translated breakpoints; away from them centered second difference vanishes. Correct.
+- **Caveats.** "If the basepoint is itself a breakpoint, this last conclusion need not hold. Nor does the result alone imply a universal large-ε slope or crossover." Correct and important.
+
+**Verdict: sound.**
+
+## 18. Constraint-tangent curvature (Proposition "constraint-tangent-curvature")
+
+- **Annihilation.** Horizontal lifts annihilate each component of c̃; their bracket does too. Correct.
+- **Chain rule.** D^V h(F) = D_c H · J_y F = 0. Correct.
+- **Full-rank case.** If J_y is square and full rank, ker J_y = {0}. Correct.
+- **Inference.** "If all margins have this form, then κ = 0 there, regardless of whether F itself vanishes." Correct, and this is the key "invisible margin" phenomenon.
+
+**Verdict: sound.**
+
+## 19. Fisher invisible curvature example (Remark "fisher-invisible-curvature")
+
+- **Fisher matrix.** G = [[x⁻¹ + p₃⁻¹, p₃⁻¹], [p₃⁻¹, y⁻¹ + p₃⁻¹]] on the open three-outcome simplex. Correct.
+- **Active constraint.** c̃ = x − θ₁ − θ₂ y = 0. Fisher-minimal lift. At (1/3, 1/3, 1/3, 0), vertical bracket [H₁, H₂] = (3/4)∂_y, up to orientation convention. This is a direct computation; I have not re-derived it here, but it is the kind of computation a reader can check.
+- **Blind margin.** h = b + c̃ is blind; ĥ = b − y with b > 1/3 is not. Correct.
+- **Scope.** "This example concerns a specified local Fisher model, not an application-specific viability margin." Correct.
+
+**Verdict: plausible and correctly scoped; the numerical bracket should be independently re-derived before being cited.**
+
+## 20. Small-loop viability-holonomy (Theorem "smallloop", proof in part 51)
+
+- **C³ horizontal fields.** Flows have third-order Taylor expansions with locally bounded third derivatives; the four-flow composition gives the second-order vertical commutator plus O(ε³) remainder. Correct.
+- **Nonlinear Ehresmann transport.** The proof applies without a matrix path-ordered exponential. Correct.
+- **Margin expansion.** Third-order Taylor of H_α at the returned base point gives the leading term plus O(ε³). Correct.
+- **Auxiliary difference.** The exact auxiliary difference is added; no smoothness in z is used beyond its definition. Correct.
+
+**Verdict: sound.**
+
+## 21. Pathwise margin bound (Proposition "horizontal-path-margin")
+
+- **Edge derivative.** Along each oriented square edge, the derivative per unit coordinate distance is ±H_i H_α; total coordinate length ≤ 4ε. Correct.
+- **Varying z.** Chain rule adds L_α Var(z). Correct.
+- **Scope.** "These are separate trajectory bounds, not consequences of curvature alone." Correct.
+
+**Verdict: sound.**
+
+## 22. Prospective certificate (Corollary "prospective-loop-certificate")
+
+- **Endpoint.** Auxiliary difference bounded by L_α‖z_end − z₀‖ ≤ L_α W. Correct.
+- **Pathwise.** Proposition "horizontal-path-margin" with same bound. Correct.
+- **Scope.** "These are sufficient conditions, and do not supply the constants or physical auxiliary dynamics themselves." Correct.
+
+**Verdict: sound.**
+
+## 23. Fatigue/prefix-risk bounds (Proposition "fatigue-prefix-risk")
+
+- **(i) Martingale case.** Stop M at first crossing of g or K; E[M_τ] = 0 and E[M_τ²] ≤ V; Cantelli gives V/(V + g²). Correct.
+- **(ii) Union bound.** If every ξ_k < w_k, then each prefix sum < Σw_k ≤ g; crossing implies some ξ_k ≥ w_k. Correct, no independence or moment assumption.
+- **Caveat.** "The ξ_k need not be centered in this part." Correct.
+
+**Verdict: sound.**
+
+## 24. Coupled cumulative and product thresholds (Proposition "fatigue-product")
+
+- **Inequality.** −log(1−x) − x = Σ_{j≥2} x^j/j, bounded between 0 and x²/[2(1−x)]. Summing gives the stated bound. Correct.
+- **Ordering.** If S_n > 1, then −log V_n ≥ S_n > 1, so V_n < e⁻¹ at that index or earlier. Correct.
+- **Scope.** "This is a relation between two observables of the same increment sequence; it does not assert that the times are equal or independently measured." Correct.
+
+**Verdict: sound.**
+
+## 25. Optic composition associativity (proof in part 71)
+
+- **Strict feedback form.** Composition reduces associativity to function composition plus canonical associativity of finite products. Correct.
+- **Coend classes.** Riley's Proposition 2.3 gives associativity; the composite residual is R ⊗ R'. Correct.
+- **Seven-fold composite.** All parenthesizations equal modulo canonical associativity isomorphisms. Correct.
+- **Honest caveat.** "For coend optics the cited composition is a different typed representative convention; identifying the two general conventions requires extra structure and is not asserted." Correct.
+
+**Verdict: sound.**
+
+## 26. Fixed point of selected realization (Corollary "unification")
+
+- **Banach.** Contraction on nonempty complete space gives unique fixed point. Correct.
+- **Scope.** "A semantic identification with the seven proposed domains requires additional constructions and is not implied by Banach's theorem." Correct.
+
+**Verdict: sound.**
+
+## 27. Regularization fixed point (Proposition "sufficient")
+
+- **First assertion.** T_reg contraction on complete X gives unique fixed point; this point need not be fixed by T. Correct.
+- **Membership.** If p = T(p) ∈ K, projection fixes p, so T_reg(p) = p. Correct.
+- **Coincidence.** If both contractions and T's fixed point lies in K, unique fixed points coincide. Correct.
+
+**Verdict: sound.**
+
+## 28. Zeno contraction (proof in part 75)
+
+- **Pre-renormalization.** P Φ(PρP) P − P Φ(PσP) P = (1−p)(ρ − σ) since the I/2ⁿ term cancels. Correct.
+- **Renormalized map.** Ψ(ρ) = μρ + (1−μ)P/k with μ = (1−p)/[(1−p) + pk/2ⁿ] < 1 iff p > 0 and k > 0. Correct.
+- **Fixed point.** Ψ(P/k) = P/k. Correct.
+- **Numerical verification.** Reported to four decimal places at (n,k,p) ∈ {(2,2,0.5), (2,2,0.3), (2,2,0.1), (3,4,0.5), (3,2,0.5)}. Plausible; not independently re-run here.
+
+**Verdict: sound.**
+
+## 29. Time scaling (Proposition "depolarizing-time-scaling")
+
+- **Iterate.** Ψ_p^N(ρ) = μ_p^N ρ + (1 − μ_p^N)P/k; success probability q_p^N. Correct.
+- **Limits.** p_τ = γτ + O(τ²) gives μ_{p_τ} = 1 − γrτ + O(τ²), q_{p_τ} = 1 − γ(1−r)τ + O(τ²). Correct.
+- **Fixed-p limits.** μ_p < 1; if r < 1, q_p < 1. Correct.
+- **Scope.** "These limits are not the same as the unitary Zeno limit ... or the feedback limit." Correct.
+
+**Verdict: sound.**
+
+## 30. Contraction-conservation obstruction (Theorem "contraction-conservation-obstruction")
+
+- **First part.** Banach iteration; conservation and continuity give J(s) = J(s_*) for all s. Correct.
+- **Intertwiner part.** J_ξ ∘ h is continuous and conserved by T because hT = Φ_t h and Noether momentum is conserved. Correct.
+- **Scope.** "A contracting selected state map need not satisfy this intertwining hypothesis; without it the obstruction does not apply." Correct.
+
+**Verdict: sound.**
+
+## 31. Projected IFS loses charges (Proposition "projected-ifs-noether-obstruction")
+
+- **Covariance.** Ψ commutes with every conjugation by U_t because P/k is invariant. Correct.
+- **Adjoint.** Ψ*(K) = μK + (1−μ)K̄P. Correct.
+- **Supremum.** Sup over density matrices of |tr(KΨ(ρ)) − tr(Kρ)| = (1−μ)‖K − K̄P‖_op. Correct.
+- **Classical identity.** J_a(f(p)) − J_a(p) = −(1−μ)(J_a(p) − J_a(w)). Correct.
+
+**Verdict: sound.**
+
+## 32. Conserved-parameter contraction (Proposition "conserved-parameter-fixed-section")
+
+- **Section bound.** Apply the two Lipschitz bounds to F(c, x_*(c)) and F(c', x_*(c')). Correct.
+- **Skew product.** Preserves c; converges to (c, x_*(c)). Correct.
+- **Global obstruction.** If C has at least two points, the skew product has at least two fixed points, so cannot be a strict contraction in any separating metric. Correct.
+- **Scope.** "This abstract principle does not assert that a given Noether flow or quantum update has the stipulated product form." Correct.
+
+**Verdict: sound.**
+
+## 33. Quantum functor obstruction (Theorem in part 126, Proposition "quantum-section-obstruction")
+
+- **Categorical equivalence.** Dephased arrows ↔ stochastic matrices; adjoint formula on diagonal effects. Correct.
+- **Obstruction.** f: {0,1,2} → {0,1} with f(0) = f(1) = 0, f(2) = 1; sections s_i(0) = i, s_i(1) = 2 for i = 0,1; exact event pullback forces e₀ ⊥ e₁; functoriality with genuine identity would require |⟨e₂, e₀⟩| = 1 and |⟨e₂, e₁⟩| = 1; Bessel makes their squared sum ≤ 1. Contradiction. Correct.
+- **Quantitative version.** Lower bound (1 − 1/√2)/2 on at least one section-retraction composite in trace distance from identity on |+⟩. Correct derivation; attainment by coherent isometries with e₂ = (e₀ + e₁)/√2. The finite matrix check is referenced to `checks/raf_quantum_functor_pass38.py`.
+
+**Verdict: sound, with the caveat that the finite check is deposited but not reproduced here.**
+
+## 34. RAF pruning monoid functor (Theorem "raf-pruning-monoid-quantum")
+
+- **Measure-and-prepare.** C_D(ρ) = Σ_S ρ_SS |D(S)⟩⟨D(S)|; powers C_D^n correspond to D^n for positive n. Correct.
+- **Well-definedness.** No positive power of a nonidentity deflationary D is the identity, because a strictly reduced subset stays strictly reduced. Correct.
+- **Scope.** Fixes one finite RAF pruning map; does not claim a general functor. Correct.
+
+**Verdict: sound.**
+
+## 35. Convex recovery paths (Theorem "convex-recovery-paths", part 144)
+
+- **Convex combination.** ((1−s)x₁ + sx₂, (1−s)u₁ + su₂) satisfies the same affine ODE and endpoints; convexity of K and U preserves viability and control constraint. Correct.
+- **Contractibility.** Choose γ₀ ∈ R(a,b); H(γ, s) = (1−s)γ + sγ₀ contracts to γ₀. Correct.
+- **Note.** The supplied text cuts off at "contracts the entire space to γ₀"; the closing line of the proof is not in the material, but the argument is complete.
+
+**Verdict: sound.**
+
+## 36. RAF finite witness (Proposition "raf-finite-witness")
+
+- **Finite derivation.** Every molecule in the stagewise closure has a finite derivation by induction on first appearance. Correct.
+- **Construction.** R_f = R₀ ∪ ⋃_{x ∈ Z} A_x is finite and contained in R'. Correct.
+- **RAF property.** Since R' is a RAF, every reactant and at least one catalyst of each reaction in R_f belongs to F ∪ Z ⊆ cl_{R_f}(F). Correct.
+- **Union statement.** Taking R₀ to be individual reactions proves it. Correct.
+- **Counterexample remark.** F = {a}; r_i: a → b_i catalyzed only by b_{i+1}. The infinite set is a RAF but no nonempty finite subset is. Correct and a good warning.
+
+**Verdict: sound.**
+
+## 37. Algorithmic rate-distortion and extended residual (Definitions "ard", "extended-code-residual")
+
+- **Definition.** dist_D(x) = min{|p| : U(p) outputs x̂, d(x, x̂) ≤ D}. Correct, single-string form after Vereshchagin and Vitányi.
+- **Upper semicomputability.** If admissibility is uniformly semidecidable, dovetailing yields an upper semicomputable extended-valued quantity. Correct.
+- **Extended metric.** d̄_∞ is an extended metric; D̄₂ = d̄_∞² is a Set-level scalar, not a C² viability margin. Correct.
+- **Remark on positive margins.** "The finite-string integer-valued dist_D has no specified nontrivial C² extension to continuous state space. It therefore cannot be inserted into Definition kv without an encoding, regularity and positivity construction." Correct and important.
+
+**Verdict: sound.**
+
+## 38. Viability-weighted curvature (Definition "kv" and Proposition "kappa-operator-norm")
+
+- **Definition.** κ_α = [−D^V h_α(F(u,v))]⁺ / h_α; κ = sup over unit-area bivectors of max_α κ_α. Correct.
+- **Operator-norm formula.** B_α skew-symmetric with (B_α)_ij = −D^V h_α(F(e_i, e_j)); κ = max_α ‖B_α‖_op / h_α. Correct.
+- **Proof.** Sup of positive part equals sup of absolute value; sup_{u,v orthonormal} |uᵀBv| = ‖B‖_op with equality by taking v maximizing and u = Bv/‖Bv‖ when B ≠ 0 (since vᵀBv = 0). Correct.
+- **Scope.** "It does not construct those data for an application." Correct.
+
+**Verdict: sound.**
+
+## Cross-cutting observations and inference-step cautions
+
+### A. The paper's hedging is unusually disciplined, and this is a strength
+
+Almost every theorem is accompanied by an explicit scope statement ("does not assert a globally smooth connection", "conditional on fixed first-stage anchors", "not empirical validation of a metabolic network", "not a general resolution of self-reference"). This is rare and makes independent verification feasible.
+
+### B. The load-bearing open dependency is the common frame (Conjecture "incidence-common-frame")
+
+Several results (multiwall holonomy estimate, Corollary "multiwall-margin") are **conditional on a common-frame realization**. The paper says this explicitly. The inference step to watch is any downstream claim that cites these results without restating the common-frame hypothesis. In the material supplied, the paper is careful; the risk is in the application paper.
+
+### C. The "seven" ambiguity is acknowledged but still a hazard
+
+Three distinct uses of seven (domain bridges, synthetic adapter maps, model checks A-G) are flagged. The inference step to watch is any reader conflating them; the paper's own Table "tab:optics" is labeled "targets, not constructed optic representatives", which is correct.
+
+### D. The historical numerical examples fail their matching hypotheses
+
+The paper says so directly: "The historical numerical examples require reassessment because their matching hypotheses fail." This is the right move. The inference step to watch is whether any earlier claim in the paper or in the application paper depends on those examples; if so, that claim should be re-derived from the corrected hypothesis set.
+
+### E. The paper's use of "proved at the Set level"
+
+Theorem "filtered-colimits-optic" is described as "proved at the Set level with a coend-optic colimit for coherently presented adapter diagrams". The Set-level restriction is a genuine limitation: many application categories are not Set, and the Set-level proof does not automatically transport. The paper says "exhaustive enumeration does not establish scalability", which is correct.
+
+### F. The deposited checks
+
+Several results reference deposited scripts (`checks/raf_quantum_functor_pass38.py`, `illustrative_supplement.pdf`, "deposited verification artifacts"). These are not reproduced in the supplied material. Independent review of those results requires access to the scripts; the mathematical arguments in the text are self-contained for most results, but the numerical claims (e.g., the four-decimal-place agreement in the Zeno contraction) are not independently verifiable from the text alone.
+
+### G. Minor presentational gaps
+
+- The proof of Theorem "optic-set-normal-form" could state explicitly why the generating relation preserves (u, v) for arbitrary representatives.
+- The proof of Theorem "stratified-holonomy" should state the uniformity hypothesis for the O(ε²) scaling, or explicitly defer to Theorem "matched-stratified-scaling".
+- The proof of Theorem "matched-stratified-scaling" could make explicit that the noncommutative cancellation uses a single base point z.
+- The proof of Theorem "convex-recovery-paths" is cut off in the supplied text; the closing line is not visible but the argument is complete.
+
+## Overall assessment
+
+| Category | Count | Status |
+|---|---|---|
+| Fully sound, proof complete in text | ~28 | Verified |
+| Sound with cosmetic gap | 3 | Normal form, stratified-holonomy scaling, matched-stratified-scaling |
+| Sound but depends on deposited artifacts | 2 | Zeno contraction numerics, quantum section obstruction check |
+| Not verifiable from supplied material | 2 | Non-abelian wall coefficient theorem, reset second-order (only proof fragment visible) |
+| Genuine open problems, correctly labeled | several | Common frame, seven-domain semantics, application bridge, scalability |
+
+The paper's proofs are, on the whole, **correct as stated within their explicit hypotheses**. The main risks are not mathematical errors but **scope creep in downstream use**: conditional results (common-frame, selected realization, pinned selector class) being cited without their hypotheses. The paper itself is unusually careful about this; the review's recommendation is that any application-side citation restate the conditional hypotheses verbatim.
+opus:
+I've finished the review, but only part of the manuscript could be checked. The text pulls in 27 separate files that aren't in what you sent, and 45 references point to results that aren't in the file. Those missing pieces include all the v33–v52 metabolic certificate material, the all-times viability bridge, and the conical-star and Whitney frame sections. Without them, the main claims in the Introduction and Conclusion can't be checked: the global order sign, final-time tracking at K≥5, and the all-times extension.
+
+**Main problems, most serious first**
+
+1. **Missing files — can't be checked.** Labels such as `cor:global-selector-tracking-v49`, `rem:all-times-margin-status-v51` and `thm:selection-complete-v33` aren't defined anywhere in the file. To finish, I need the missing files or one flattened manuscript.
+2. **All-times viability is stated inconsistently.**
+   - The Conclusion (l.12184) says the result is "carried forward" with a margin bound, but gives no gain K and no proof.
+   - "Future directions" (l.12454–12469) still lists it as open.
+   - The audit's objection is right: j₆(½)=0.2055 is larger than j₆(1)=0.1117, and the largest value inside the interval is 0.2265. So the endpoint value J(K) can't be used as a bound inside the stage. If v52 still relies on that step, it's an error.
+3. **What v52 says about the common frame doesn't match its own text, and may overclaim.**
+   - The Introduction (l.35–37) and the conjecture at l.1128 still call the frame unconstructed, yet the v51 frame files are pulled in.
+   - The radial-gauge bound ½Mrℓ gives a quadratic (ε²) law only for loops near the apex. Elsewhere it's only first-order (O(ε)). In my test of a loop away from the apex, the bound was 0.292 while the true holonomy was 0.082.
+4. **The higher-category theorems (l.8626, 8715, 8783) have a significant gap.** The checks on individual representatives are right, but the coherence data needed to make an ∞-category is asserted, not built. The Introduction still calls these results "proved". Fix: build the coherence explicitly (as the finite case at l.8541 does), cite a construction, or downgrade them to sketches.
+5. **The gene-essentiality (Keio) and growth-medium sweep results only hold within the model.**
+   - E12 is circular: it correlates a score derived from knockouts with labels derived from knockouts.
+   - The only external test, E15, is weak: AUC 0.713 and held-out MCC 0.085.
+   - The cross-model sign flip in E16 reverses after one change to the growth medium.
+   - "Every level of every axis" conflicts with label changes that are reclassified after the fact as "regime switches".
+   - One reported value is slightly off: F₁ is 0.7765, reported as 0.777.
+6. **Minor gaps:**
+   - The idempotent-projection argument (l.2210–2217) needs a connected neighbourhood; there's a counterexample without one.
+   - `thm:composition` mixes "cartesian monoidal" with "finite limits", and claims strict associativity where it only holds up to isomorphism.
+   - In `thm:explicit-feedback-zeno`, the flow is used before it is constructed on its domain.
+   - The wall-scaling theorem at l.902 quietly assumes the base point is on the wall.
+   - The "at scale" section titles and route (i) of `prop:invlim`, which is circular as written, overstate what is proved.
+
+**What holds up:** the core geometry. I re-derived or recomputed the following, and all were correct:
+- wall clutching, matched vs. reset holonomy, the multiwall bound and the nonabelian wall coefficient (the leftover term scales as h³)
+- the Fisher lift (¾ and 104/225), the kinetic realisation and the small-loop theorem
+- Noether, the Zeno contraction, the Brownian area and the exact SO(3) commutator
+- the RAF results, the projected-Euler constants and the sequential-adjustment scaling
+
+Conjectures are marked as conjectures. The seven-domain unification is presented as conditional scaffolding and analogy, which is honest.
+
+**The astra audit's four claims, recomputed independently**
+- **Viability repair:** correct. 1.5 × 3.533569 / 13 = 0.40772, which is below 0.41. Using the exact stage-by-stage error curve instead gives 0.430 at K=12 and 0.808 at K=6, so no scalar argument rescues K=6.
+- **Fixed-normal flatness:** correct. A numerical loop gave holonomy of 2.6e-12 with fixed constraint normals, against 0.164 when the normal rotates. The audit slightly overstates it as a direct obstruction for the application paper.
+- **Radial gauge:** |A(x)| ≤ M|x|/2 holds with the operator norm and doesn't need a compact group. Compactness is only needed to turn that into a distance in the group. The quadratic law needs the loop to be near the apex.
+- **Endpoint-set separation:** max m(a) = dist(0, D) and the robustness bound under small set changes are both correct.
+
+Four audit points still aren't addressed in v52's visible text:
+- the conservation-law refinement Π_{ker S}b
+- the distinction between curvature of the response graph and curvature of the transport
+- a specific K for the all-times claim
+- the restricted conical-star theorem
+
+I couldn't rerun anything that depends on external data: the certificate checkers, archived CSVs, simulations or solver runs. An automated section-by-section pass also raised several issues that turned out to be false alarms when I rechecked them. The report lists them separately (§5.4) so they aren't mistaken for findings.
