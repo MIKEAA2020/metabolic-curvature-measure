@@ -1,0 +1,56 @@
+{
+  "review_date": "2026-12-07",
+  "status": "PASS_EXACT_PAIR_REGION_ENUMERATION_AND_WITNESS_LINKAGE",
+  "inputs": {
+    "verify_ijo1366_outer_vertex_region_enumeration.py": "0ba775167ec9cc40f292329ebb9dc44bf394fe9e7059e77d4ba5b288a55cac43",
+    "IJO1366_PGI_G6PDH2R_ENVIRONMENTAL_FAN_2026-12-07.json": "327b6cd0531f0495ae8b26d9e0219b34f6cde4cd2a414386cd05e6a89af2b79b",
+    "IJO1366_PGI_G6PDH2R_ADAPTIVE_REFINEMENT_ROUND2_2026-12-07.json": "79acc095021a3f64c637e17395901d7fe67387f680bd3dc8315b7a71a05bba81",
+    "IJO1366_PGI_G6PDH2R_OUTER_VERTEX_ATTAINMENT_2026-12-07.json": "26041a40e9c1c5e81c937d399429210835d7f74af28c58880d106b4e32431d82"
+  },
+  "coverage": {
+    "refined_environment_cell_count": 187,
+    "support_plane_pair_tests": 51612,
+    "pair_region_geometry_class_counts": {
+      "parallel": 1309,
+      "empty": 48202,
+      "positive_area": 2101
+    },
+    "positive_area_pair_regions_replayed": 2101,
+    "attainment_artifact_pair_region_records": 2101,
+    "pair_region_record_count_matches": true,
+    "attainment_region_record_counts_consistent": true,
+    "triangle_exact_area_cover_pass": true,
+    "nonempty_zero_area_pair_regions": 0,
+    "missing_pair_region_records": 0,
+    "pair_region_geometry_mismatches": 0,
+    "attainment_vertex_witnesses_pass": true,
+    "recorded_witness_count": 8323,
+    "witness_count_matches_attainment_summary": true,
+    "all_individual_witness_pass_flags": true,
+    "independent_geometry_kernel_used": true,
+    "witness_lp_solves_rerun_by_verifier": false,
+    "environmental_pair_region_enumeration_pass": true,
+    "full_exact_rational_primary_face_certified": false
+  },
+  "positive_area_pair_regions_by_primary_triangle": {
+    "0": 118,
+    "1": 9,
+    "2": 9,
+    "3": 10,
+    "4": 734,
+    "5": 776,
+    "6": 206,
+    "7": 223,
+    "8": 7,
+    "9": 9
+  },
+  "missing_records": [],
+  "geometry_mismatches": [],
+  "limitations": [
+    "The halfplane geometry is exact for stored binary-float directions and Fraction dual planes.",
+    "This verifies the finite 24-plane outer-polytope pair enumeration, not the exact-rational primary-optimal set.",
+    "The verifier links each serialized witness flag/count but does not rerun the LP witness solves.",
+    "Primal witness attainment remains tolerance-based as recorded in the linked attainment artifact."
+  ],
+  "runtime_seconds": 73.82964897155762
+}
