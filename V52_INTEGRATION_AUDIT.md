@@ -37,6 +37,14 @@ main-source inputs are `pedagogical_guide_v52.tex` and
   sequence-dependent antibiotic response. These illustrate particular
   structures and do not validate the manuscript's geometric,
   dynamical-closure, or biological-autopoiesis claims.
+- Visible claim-architecture repairs: the all-times/final-time
+  thresholds are stated with their hypotheses in the Conclusion;
+  general common-frame descent is distinguished from the proved
+  restricted frame constructions; the KKT horizontal space is
+  identified explicitly; the Noether section is titled as a
+  Hessian-metric result; response-graph curvature is distinguished
+  from transport curvature; and the Keio F1 value is corrected to
+  0.7765 with sampled-axis wording.
 - A concrete binary semantic realization over a common observable,
   with exact channel/Gibbs/Fisher identities, a contractive
   seven-stage cycle (`gain = 1/8`), a unique exactly enclosed fixed

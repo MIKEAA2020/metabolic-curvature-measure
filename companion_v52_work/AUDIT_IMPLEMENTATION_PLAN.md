@@ -79,14 +79,14 @@ rewritten as new results.
    - Clarify that the multiwall estimate's `dA` is the distributional
      exterior derivative and that its bound is not a full
      `F = dA + A wedge A` bound unless the nonlinear term is included.
-7. **Local proof gaps.**
-   - The idempotent-projection argument needs a connected
-     neighbourhood.
+7. **Local proof gaps and wording.**
    - `thm:composition` must use one category hypothesis consistently
      and distinguish strict coend associativity from associativity up
      to residual isomorphism on representatives.
-   - `thm:explicit-feedback-zeno` must construct the flow on `D_P`
-     before using it.
+   - `thm:explicit-feedback-zeno` already constructs the flow as a
+     uniform limit of state-preserving iterates and derives the
+     fixed-point error from one-step consistency. Verify those
+     estimates explicitly; do not assume the step is missing.
    - `thm:matched-stratified-scaling` must state that the base point
      lies on the wall and that wall-internal arcs use the common
      trace.
@@ -247,11 +247,14 @@ established one. Only if that fails, separate the proved Set-level
 and representative-level results from the unproved coherence
 assembly.
 
-For the Zeno result, first supply the uniform Euler estimate,
-closedness/positivity argument, and fixed-time error estimate. The
-contraction and normalization parts are already sound and must not be
-discarded. Demote only the specific rate statement if the estimates
-cannot be completed.
+For the Zeno result, first verify the estimates already present in
+the v52 text: uniform Euler consistency, closedness/positivity of the
+limiting density-matrix flow, and the one-step fixed-point error
+argument. Add explicit constants or a displayed fixed-time comparison
+only where the text is too compressed. The contraction and
+normalization parts are sound and must not be discarded. Demote only
+the specific rate statement if a genuine gap remains after this
+check.
 
 Acceptance: every theorem/proof-sketch/conjecture label matches the
 actual proof, every demotion has a documented obstruction, and no
@@ -336,3 +339,32 @@ pending. Do not mark the decision record approved.
 5. The v52 verifier, export sync, and new numerical checks pass in
    the pinned environment.
 6. The v51 package remains unchanged and valid.
+
+## Implementation status (2026-12-14)
+
+The following visible-consistency repairs have been applied to the
+v52 source and are pending final review:
+
+- the Conclusion now states the all-times sufficient thresholds
+  `K >= 9` (with the projection/envelope certificate) and `K >= 13`
+  (global-speed bound), distinct from the final-time `K >= 5` result;
+- the Introduction and Future directions distinguish the proved
+  restricted frame constructions from the open general
+  incidence-coherent descent;
+- the KKT horizontal space is identified explicitly as the
+  metric-orthogonal complement of the vertical space;
+- the Noether section is titled as a Hessian-metric result, and the
+  Hessian-dual velocity is distinguished from the Bregman dual
+  coordinate;
+- response-graph curvature is distinguished from transport
+  curvature;
+- the Keio F1 value is corrected to 0.7765 and the invariance wording
+  is limited to sampled axis levels.
+
+Still requiring separate proof work or archive access:
+
+- the homotopy-coherent assembly in the higher-categorical section
+  (Set-level and representative-level results are not in question);
+- archive-dependent Keio/medium claims and any unverified numerical
+  statements;
+- independent proof review and project-owner approval.

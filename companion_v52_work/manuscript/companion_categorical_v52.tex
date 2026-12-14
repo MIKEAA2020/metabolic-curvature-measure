@@ -281,12 +281,16 @@ transitions from physical resets. We prove local wall results,
 including a quantitative multiwall holonomy bound and conditional
 margin certificates when a common-frame realization is supplied, as
 well as a simplex-constrained Fisher lift and several conditional
-fixed-point and finite-network results. Constructing the required
-common frame from general incidence data, the seven-domain semantic
-optic, and the bridge to application data remain open; a selected
-synthetic contraction and the explicitly conditional feedback--Zeno
-family do not by themselves establish that those constructions
-describe the same system.
+fixed-point and finite-network results. The restricted
+conical-star and locally conical frame constructions of
+Sections~\ref{sec:conical-star-frame-v51} and
+\ref{sec:whitney-common-frame-v51} are proved under their stated
+coherence hypotheses. Constructing the required common frame from
+general incidence data, the seven-domain semantic optic, and the
+bridge to application data remain open; a selected synthetic
+contraction and the explicitly conditional feedback--Zeno family do
+not by themselves establish that those constructions describe the
+same system.
 
 \paragraph{Contributions.}
 Our core contributions are organized as follows:
@@ -2854,8 +2858,9 @@ unique minimizer. Since $\dot p^*=D\phi\dot y^*$, it lies in
 $T_p\Delta^{n-1}$ and satisfies the active constraint. Surjectivity
 of $J_y$ also shows that the projection of the constraint manifold to
 the control base is a submersion. Its vertical space is
-$\ker J_y$; the horizontal space is instead the span of the lifted
-base directions. These spaces are complementary. Smooth dependence
+$\ker J_y$; the KKT horizontal space is the $G_y$-orthogonal complement
+of $\ker J_y$ within the tangent space of the constraint manifold.
+These spaces are complementary. Smooth dependence
 and the stated curvature description follow from the explicit formula
 and the bracket definition of an Ehresmann connection.
 \end{proof}
@@ -4089,13 +4094,17 @@ ambient Hessian measure of the selected flux map; it does not identify
 the score as an estimate or contraction of that Hessian. Weak
 protein-change associations are not an equivalence test. The typed
 geometric quantity in Definition~\ref{def:kv} is distinct from both
-objects. A comparison requires a state map, matched normalization and
-a proved bridge, which are not supplied here.
+objects. The curvature of a response graph (how a readout changes
+with control parameters) and the curvature of the transport
+connection are likewise different objects; neither determines the
+other without a proved comparison theorem. A comparison requires a
+state map, matched normalization and a proved bridge, which are not
+supplied here.
 \end{remark}
 
 % =============================================================
 
-\section{Bregman-Divergence Noether Correspondence}\label{sec:noether}
+\section{Noether Conservation for Hessian-Metric Geodesic Mechanics}\label{sec:noether}
 % =============================================================
 
 Noether's theorem yields a conserved quantity from a continuous
@@ -4147,8 +4156,8 @@ the momentum
 is conserved along Euler--Lagrange trajectories of $S$: $\frac{d}{dt}
 J_\xi(q(t), \dot q(t)) = 0$ on-shell. Here
 $\dot q^{\mathrm{dual}} := \nabla^2\phi(q)\,\dot q$ is the
-Hessian-dual velocity --- the tangent-vector instance of the Bregman
-dual coordinate of Definition~\ref{def:bregman}.
+Hessian-dual velocity --- the time derivative of the Bregman dual
+coordinate $\nabla\phi(q)$ of Definition~\ref{def:bregman}.
 \end{proposition}
 
 \begin{proof}
@@ -10422,7 +10431,7 @@ GPR reactions $+0.364$ ($p=5.1\times10^{-44}$); bootstrap $95\%$
 CI $[0.351,0.389]$. Held-out $70/30$ logistic regression on
 $\log\kappa^{\mathrm{flux}}_V$ ($n=411$ test genes, $87$
 essential): ROC AUC $=0.953$, sensitivity $0.759$, specificity
-$0.948$, precision $0.795$, $F_1=0.777$, MCC $=0.719$; confusion
+$0.948$, precision $0.795$, $F_1=0.7765$, MCC $=0.719$; confusion
 $(\mathrm{tn},\mathrm{fp},\mathrm{fn},\mathrm{tp})=
 (307,17,21,66)$. Top-$K$ precision against the $21.1\%$ base rate:
 P@$200=0.805$ ($3.81\times$ lift), P@$100=0.680$,
@@ -11005,8 +11014,8 @@ nitrogen, phosphate, iron. No closure beyond the sampled levels is
 asserted: among the sampled supply
 perturbations described as preserving the growth regime, none moved a
 reported gene label across the $5\%$ relative line in either reconstruction
-($289/1{,}367$ and $286/1{,}516$ at every level of every axis;
-zero flips, $\kappa=1.000$), down to the deepest levels probed
+($289/1{,}367$ and $286/1{,}516$ at every sampled level of every
+axis; zero flips, $\kappa=1.000$), down to the deepest levels probed
 ($89\%$ wild-type reduction on phosphate, $84\%$ on iron). Beyond
 the count, the iron axis adds two structural facts. First, quota
 purity: because the two reconstructions share the iron quota
@@ -12430,7 +12439,7 @@ problem; it is not an exact active-set certificate.
 
 \section{Conclusion}
 Computational results~\ref{result:exact-first-optima-v42} and~\ref{result:global-extended-v42} certify two exact first-stage optima and a sharper, still positive selection-complete upper bound. Lemma~\ref{lem:dual-face-v43} exposes the corresponding optimal faces and quantifies near-optimality; the original named optimal witnesses meet only one of the two local anchor conditions (Computational result~\ref{result:local-optima-v43}); a second exact-optimal pair meets both and inherits joint-selection sign robustness (Computational result~\ref{result:exact-optima-local-sign-v43}). Computational result~\ref{result:asymmetric-v44} certifies sign and conditional tracking across an asymmetric region that includes points outside the earlier reverse ball. Computational result~\ref{result:global-sign-v46} goes beyond local anchors and proves a global sign for an explicit $10^{-6}$ first-stage tolerance and $10^{-5}$ joint tolerance. Computational result~\ref{result:global-sign-v47} proves a strict global sign for the wider $10^{-5}$ first-stage class and $10^{-5}$ conditional joint tolerance by retaining the joint endpoint in an exact outer LP. Computational result~\ref{result:global-joint-tolerance-v48} keeps that first-stage gap and proves the sign for a $10^{-2}$ conditional joint-stage gap. Corollary~\ref{cor:global-selector-tracking-v49} verifies the exact moving-polyhedron hypotheses and a rational convolution-error budget for that whole selector class, so the ideal constrained controller preserves the negative final biomass sign for every $K\ge5$. This final-time transfer does not depend on a local anchor or a sampled trajectory. The v50 audit-integration section states the exact quantifiers of these claims, distinguishes exact selectors from numerical realizations, and gives a checkable criterion for transferring the local tangent theorem to a finite depth. Cross-engine agreement is classified by the stages that were independently varied; it is not promoted to biological validation.
-The v51 all-times extension, carried forward in v52, is now accompanied by an exact reference-biomass lower bound exceeding the required margin; its transfer remains conditional on the pinned v49 displacement bounds, exact leaf cover, and constrained-tracking hypotheses (Remark~\ref{rem:all-times-margin-status-v51}).
+The v51 all-times extension, carried forward in v52, is now accompanied by an exact reference-biomass lower bound exceeding the required margin; its transfer remains conditional on the pinned v49 displacement bounds, exact leaf cover, and constrained-tracking hypotheses (Remark~\ref{rem:all-times-margin-status-v51}). With the conservation-law readout projection, the sufficient all-times threshold is $K\ge9$; without it, the global-speed estimate gives $K\ge13$. The final-time sign uses $K\ge5$. These are sufficient bounds for the pinned class, not necessary or sharp constants.
 Computational result~\ref{result:exact-branch-v41} gives a fully verified branch-and-bound certificate with a positive upper bound on that wider class; its earlier relaxation was inconclusive, and the subsequent direct endpoint certificate resolves the sign.
 Computational result~\ref{result:global-selector-v40} sharpens the certified global near-optimal-selector upper bound by more than a factor of eleven through exact stoichiometric interval propagation; its positive sign still leaves global negativity open.
 Computational result~\ref{result:global-selector-v38} gives an exact global upper bound over declared near-optimal first-stage sublevels for zwf--gnd at $\varepsilon=1/8$; because it is positive, it does not establish a global order sign.
@@ -12715,7 +12724,10 @@ active-margin endpoint coefficient; it is not a pathwise certificate.
 A single viability-weighted
 curvature that controls intermediate loop points without an independent
 pathwise bound remains open; flat-connection counterexamples require
-additional information.
+additional information. The separate pinned all-times tracking theorem
+of Section~\ref{sec:all-times-viability-v51} is proved under its own
+reference-margin, exact-leaf-cover, and constrained-tracking
+hypotheses; it is not a general pathwise curvature statistic.
 \item \emph{Certified selected optimization and finite-depth transfer.}
 The exact tangent and pathwise lifting results
 (Propositions~\ref{prop:tangent-sequential-v27} and~\ref{prop:finite-tangent-lift-v28})
