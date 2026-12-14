@@ -1,14 +1,30 @@
 #!/usr/bin/env python3
-"""Independent reconstruction of the finite two-rectangle V6 LP cover."""
+"""Post hoc witness audit for the finite two-rectangle V6 LP cover.
+
+This checker reuses the shared LPEngine matrix construction but independently
+recomputes witness KKT/duality, complementarity, active-rank, triangulation,
+and path-coverage checks. It performs no LP solves.
+"""
 from pathlib import Path
-import json,sys
+import hashlib,json,sys
 import numpy as np,scipy.sparse as sp,highspy,cobra
 from scipy.sparse.csgraph import structural_rank
 from scipy.sparse.linalg import splu
 from cobra.util.solver import linear_reaction_coefficients
-ROOT=Path(__file__).resolve().parent;BASE=ROOT/'revision_reproducibility';sys.path.insert(0,str(BASE/'scripts'))
+ROOT=Path(__file__).resolve().parent;BASE=ROOT/'revision_reproducibility';REPO=ROOT.parent
+sys.path.insert(0,str(BASE/'scripts'))
 from lp_engine import LPEngine
-model=cobra.io.load_json_model(str(BASE/'data/bigg_models/iJO1366.json'));co=linear_reaction_coefficients(model);cb=np.zeros(len(model.reactions))
+MODEL_PATH=BASE/'data/bigg_models/iJO1366.json'
+if not MODEL_PATH.exists():
+ MODEL_PATH=REPO/'data/bigg_models/iJO1366.json'
+if not MODEL_PATH.exists():raise FileNotFoundError('iJO1366.json absent from both the reproducibility bundle and repository data directory')
+LP_ENGINE_PATH=BASE/'scripts/lp_engine.py'
+def sha256(path):
+ h=hashlib.sha256()
+ with path.open('rb') as f:
+  for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+ return h.hexdigest()
+model=cobra.io.load_json_model(str(MODEL_PATH));co=linear_reaction_coefficients(model);cb=np.zeros(len(model.reactions))
 for r,c in co.items():cb[model.reactions.index(r)]=c
 w=np.random.default_rng(20240901).uniform(.5,1.5,len(model.reactions));e=LPEngine(model,w,cb);R=e.R;bio=e.index[list(co.keys())[0].id];ig=e.index['EX_glc__D_e'];io=e.index['EX_o2_e']
 pz=np.load(ROOT/'v6_glc_o2_lshaped_global_witnesses.npz');cert=json.loads((ROOT/'v6_glc_o2_lshaped_global_certificate.json').read_text());A3=sp.vstack([e.A_eq,e.A_ub],format='csr');qrows=[tuple(np.round(q,12)) for q in pz['q']]
@@ -102,5 +118,5 @@ Kmax=float(max(np.abs(x-y).sum() for x in Klist for y in Klist))
 iref=qid([5.0,22.0]);vref=pz['s3_x'][iref,:R];qarr=np.asarray(pz['q'],float);varr=pz['s3_x'][:,:R];common_plane_res=varr-vref-(qarr-qarr[iref])@Klist[0].T;global_plane_vertex_error=float(np.max(np.abs(common_plane_res)))
 resid={k:max(r['stage_checks'][s]['max_residuals'][k] for r in results for s in range(3)) for k in ['bound','row','stationarity','gap']}
 allpass=triangulation_exact and path_covered and branch_max<1e-10 and all(r['all_witness_checks_pass'] and r['fixed_tolerance_branches'] and r['stage3_full_column_rank'] for r in results)
-out={'verification':'Independent LP-matrix reconstruction, vertex KKT/duality, all cross-complementarity products, exact tolerance/bound reconstruction, stage-3 active-rank checks, and combinatorial rectangle/path coverage.','n_triangles':len(results),'n_unique_vertices':len(qrows),'rectangle_tiling_exact':triangulation_exact,'path_coverage_exact_by_segment_subdivision':path_covered,'max_reconstructed_LP_bound_error':branch_max,'all_regions_verified':allpass,'worst_residuals':resid,'max_cross_complementarity':max(r['stage_checks'][s]['cross_complementarity'] for r in results for s in range(3)),'min_stage3_gram_lu_pivot':min(r['stage3_gram_min_pivot'] for r in results),'max_pairwise_triangle_K_L1_difference':Kmax,'max_common_affine_plane_vertex_flux_error':global_plane_vertex_error,'stage1_mu_global_vertex_range':[min(min(r['mu_range']) for r in results),max(max(r['mu_range']) for r in results)],'stage2_s2_global_vertex_range':[min(min(r['s2_range']) for r in results),max(max(r['s2_range']) for r in results)],'path_subsegments':subsegments,'triangles':results}
+out={'verification':'Post hoc witness audit: matrices use the shared LPEngine construction; vertex KKT/duality, cross-complementarity, exact tolerance/bound reconstruction, stage-3 active-rank, and rectangle/path coverage are recomputed from stored witnesses.','shares_lp_engine_matrix_construction_with_certificate_generator':True,'certificate_scope':cert.get('description'),'certificate_solver':cert.get('solver'),'model_path':str(MODEL_PATH.relative_to(REPO)),'model_sha256':sha256(MODEL_PATH),'lp_engine_path':str(LP_ENGINE_PATH.relative_to(REPO)),'lp_engine_sha256':sha256(LP_ENGINE_PATH),'highspy_runtime_version':highspy.Highs().version(),'independent_checker_solves_no_LP':True,'independent_checker_lp_solves':0,'n_triangles':len(results),'n_unique_vertices':len(qrows),'rectangle_tiling_exact':triangulation_exact,'path_coverage_exact_by_segment_subdivision':path_covered,'max_reconstructed_LP_bound_error':branch_max,'all_regions_verified':allpass,'worst_residuals':resid,'max_cross_complementarity':max(r['stage_checks'][s]['cross_complementarity'] for r in results for s in range(3)),'min_stage3_gram_lu_pivot':min(r['stage3_gram_min_pivot'] for r in results),'max_pairwise_triangle_K_L1_difference':Kmax,'max_common_affine_plane_vertex_flux_error':global_plane_vertex_error,'stage1_mu_global_vertex_range':[min(min(r['mu_range']) for r in results),max(max(r['mu_range']) for r in results)],'stage2_s2_global_vertex_range':[min(min(r['s2_range']) for r in results),max(max(r['s2_range']) for r in results)],'path_subsegments':subsegments,'triangles':results}
 (ROOT/'v6_glc_o2_lshaped_global_independent_check.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps({k:v for k,v in out.items() if k not in ('triangles','path_subsegments')},indent=2))

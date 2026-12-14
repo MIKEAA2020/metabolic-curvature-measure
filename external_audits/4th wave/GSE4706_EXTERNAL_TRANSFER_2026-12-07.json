@@ -1,0 +1,3354 @@
+{
+  "analysis": "post hoc exploratory GSE4706 external-transfer screening analysis",
+  "plan": "GSE4706_EXTERNAL_TRANSFER_PLAN_2026-12-07.md",
+  "review_date": "2026-12-07",
+  "execution_status": "completed_posthoc_exploratory",
+  "software": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "blinding": "not blinded; earlier raw target values were visible, and before the final eligibility rule was settled the runner fitted three of five folds before a rank-deficient later fold stopped execution; no confirmatory interpretation is warranted",
+  "matrix_construction_diagnostics": {
+    "matrix_samples": [
+      "GSM106337",
+      "GSM106338",
+      "GSM106339",
+      "GSM106340",
+      "GSM106341",
+      "GSM106342"
+    ],
+    "matrix_probe_rows": 4608,
+    "mapped_probe_rows": 4286,
+    "unmapped_or_control_probe_rows": 322,
+    "mapped_genes_with_at_least_two_40h_arrays": 2140,
+    "mapped_genes_with_at_least_two_500h_arrays": 4140,
+    "mapped_genes_n": 4189,
+    "platform_mapped_candidate_gene_ids": [
+      "b0002",
+      "b0003",
+      "b0004",
+      "b0007",
+      "b0008",
+      "b0009",
+      "b0025",
+      "b0029",
+      "b0031",
+      "b0048",
+      "b0052",
+      "b0071",
+      "b0072",
+      "b0073",
+      "b0074",
+      "b0077",
+      "b0078",
+      "b0084",
+      "b0085",
+      "b0086",
+      "b0087",
+      "b0088",
+      "b0090",
+      "b0091",
+      "b0092",
+      "b0096",
+      "b0099",
+      "b0103",
+      "b0109",
+      "b0114",
+      "b0115",
+      "b0116",
+      "b0118",
+      "b0126",
+      "b0131",
+      "b0133",
+      "b0134",
+      "b0142",
+      "b0149",
+      "b0154",
+      "b0155",
+      "b0159",
+      "b0166",
+      "b0171",
+      "b0173",
+      "b0174",
+      "b0175",
+      "b0179",
+      "b0180",
+      "b0181",
+      "b0182",
+      "b0185",
+      "b0221",
+      "b0241",
+      "b0242",
+      "b0243",
+      "b0273",
+      "b0323",
+      "b0339",
+      "b0369",
+      "b0381",
+      "b0386",
+      "b0388",
+      "b0414",
+      "b0415",
+      "b0417",
+      "b0420",
+      "b0421",
+      "b0423",
+      "b0425",
+      "b0429",
+      "b0430",
+      "b0431",
+      "b0432",
+      "b0451",
+      "b0452",
+      "b0474",
+      "b0475",
+      "b0521",
+      "b0522",
+      "b0523",
+      "b0524",
+      "b0529",
+      "b0635",
+      "b0639",
+      "b0684",
+      "b0720",
+      "b0721",
+      "b0722",
+      "b0723",
+      "b0724",
+      "b0726",
+      "b0727",
+      "b0728",
+      "b0729",
+      "b0750",
+      "b0754",
+      "b0755",
+      "b0763",
+      "b0764",
+      "b0765",
+      "b0767",
+      "b0774",
+      "b0775",
+      "b0776",
+      "b0777",
+      "b0778",
+      "b0781",
+      "b0783",
+      "b0784",
+      "b0785",
+      "b0826",
+      "b0827",
+      "b0841",
+      "b0875",
+      "b0888",
+      "b0907",
+      "b0908",
+      "b0910",
+      "b0914",
+      "b0915",
+      "b0918",
+      "b0928",
+      "b0929",
+      "b0957",
+      "b1062",
+      "b1069",
+      "b1091",
+      "b1092",
+      "b1093",
+      "b1094",
+      "b1095",
+      "b1096",
+      "b1098",
+      "b1101",
+      "b1131",
+      "b1136",
+      "b1190",
+      "b1206",
+      "b1207",
+      "b1208",
+      "b1210",
+      "b1215",
+      "b1250",
+      "b1260",
+      "b1261",
+      "b1262",
+      "b1263",
+      "b1264",
+      "b1276",
+      "b1277",
+      "b1278",
+      "b1281",
+      "b1288",
+      "b1291",
+      "b1297",
+      "b1319",
+      "b1363",
+      "b1377",
+      "b1378",
+      "b1415",
+      "b1592",
+      "b1606",
+      "b1611",
+      "b1612",
+      "b1621",
+      "b1622",
+      "b1662",
+      "b1676",
+      "b1692",
+      "b1693",
+      "b1704",
+      "b1723",
+      "b1740",
+      "b1748",
+      "b1761",
+      "b1773",
+      "b1779",
+      "b1812",
+      "b1817",
+      "b1818",
+      "b1819",
+      "b1849",
+      "b1852",
+      "b1854",
+      "b1865",
+      "b2019",
+      "b2020",
+      "b2021",
+      "b2022",
+      "b2023",
+      "b2024",
+      "b2025",
+      "b2026",
+      "b2029",
+      "b2097",
+      "b2103",
+      "b2153",
+      "b2215",
+      "b2224",
+      "b2251",
+      "b2276",
+      "b2277",
+      "b2278",
+      "b2279",
+      "b2280",
+      "b2281",
+      "b2282",
+      "b2283",
+      "b2284",
+      "b2285",
+      "b2286",
+      "b2287",
+      "b2288",
+      "b2290",
+      "b2311",
+      "b2312",
+      "b2315",
+      "b2316",
+      "b2320",
+      "b2323",
+      "b2329",
+      "b2341",
+      "b2342",
+      "b2379",
+      "b2400",
+      "b2414",
+      "b2415",
+      "b2416",
+      "b2417",
+      "b2421",
+      "b2422",
+      "b2423",
+      "b2424",
+      "b2425",
+      "b2436",
+      "b2464",
+      "b2465",
+      "b2472",
+      "b2476",
+      "b2478",
+      "b2499",
+      "b2500",
+      "b2501",
+      "b2507",
+      "b2508",
+      "b2515",
+      "b2518",
+      "b2519",
+      "b2528",
+      "b2529",
+      "b2530",
+      "b2551",
+      "b2557",
+      "b2564",
+      "b2574",
+      "b2582",
+      "b2585",
+      "b2599",
+      "b2600",
+      "b2601",
+      "b2615",
+      "b2687",
+      "b2708",
+      "b2746",
+      "b2747",
+      "b2750",
+      "b2751",
+      "b2752",
+      "b2762",
+      "b2763",
+      "b2764",
+      "b2779",
+      "b2780",
+      "b2818",
+      "b2827",
+      "b2836",
+      "b2838",
+      "b2874",
+      "b2889",
+      "b2895",
+      "b2903",
+      "b2904",
+      "b2905",
+      "b2913",
+      "b2914",
+      "b2925",
+      "b2926",
+      "b2927",
+      "b2935",
+      "b2942",
+      "b2976",
+      "b2979",
+      "b2987",
+      "b3008",
+      "b3018",
+      "b3040",
+      "b3041",
+      "b3057",
+      "b3058",
+      "b3117",
+      "b3172",
+      "b3176",
+      "b3177",
+      "b3187",
+      "b3189",
+      "b3196",
+      "b3197",
+      "b3198",
+      "b3199",
+      "b3200",
+      "b3201",
+      "b3236",
+      "b3255",
+      "b3256",
+      "b3281",
+      "b3290",
+      "b3359",
+      "b3360",
+      "b3368",
+      "b3380",
+      "b3386",
+      "b3389",
+      "b3390",
+      "b3396",
+      "b3412",
+      "b3433",
+      "b3493",
+      "b3572",
+      "b3607",
+      "b3608",
+      "b3612",
+      "b3633",
+      "b3634",
+      "b3639",
+      "b3640",
+      "b3642",
+      "b3648",
+      "b3670",
+      "b3671",
+      "b3708",
+      "b3729",
+      "b3730",
+      "b3731",
+      "b3732",
+      "b3733",
+      "b3734",
+      "b3735",
+      "b3736",
+      "b3737",
+      "b3738",
+      "b3739",
+      "b3744",
+      "b3747",
+      "b3770",
+      "b3771",
+      "b3772",
+      "b3774",
+      "b3781",
+      "b3803",
+      "b3804",
+      "b3805",
+      "b3807",
+      "b3809",
+      "b3816",
+      "b3829",
+      "b3835",
+      "b3843",
+      "b3844",
+      "b3845",
+      "b3846",
+      "b3849",
+      "b3850",
+      "b3856",
+      "b3857",
+      "b3870",
+      "b3875",
+      "b3916",
+      "b3917",
+      "b3919",
+      "b3924",
+      "b3939",
+      "b3940",
+      "b3941",
+      "b3956",
+      "b3957",
+      "b3958",
+      "b3959",
+      "b3960",
+      "b3967",
+      "b3972",
+      "b3974",
+      "b3990",
+      "b3991",
+      "b3992",
+      "b3993",
+      "b3994",
+      "b3997",
+      "b4005",
+      "b4006",
+      "b4013",
+      "b4014",
+      "b4019",
+      "b4024",
+      "b4025",
+      "b4039",
+      "b4040",
+      "b4041",
+      "b4053",
+      "b4054",
+      "b4069",
+      "b4090",
+      "b4094",
+      "b4122",
+      "b4160",
+      "b4177",
+      "b4208",
+      "b4209",
+      "b4214",
+      "b4237",
+      "b4238",
+      "b4244",
+      "b4245",
+      "b4254",
+      "b4261",
+      "b4262",
+      "b4301",
+      "b4383",
+      "b4384",
+      "b4388",
+      "b4395"
+    ],
+    "mapped_gene_replicate_count_histograms": {
+      "40": {
+        "0": 769,
+        "1": 1280,
+        "2": 925,
+        "3": 1215
+      },
+      "500": {
+        "0": 12,
+        "1": 37,
+        "2": 2337,
+        "3": 1803
+      }
+    },
+    "probe_aggregation": "arithmetic mean of signed log2 ratios within gene and array",
+    "replicate_aggregation": "arithmetic mean of 2 or 3 available signed gene-array means, then log1p(abs(mean)); fewer than 2 excluded, no imputation"
+  },
+  "candidate_panel_replicate_coverage": {
+    "40": {
+      "candidate_panel_total": 433,
+      "n_ge_2_and_included": 2140,
+      "counts_by_nonmissing_arrays": {
+        "0": 75,
+        "1": 122,
+        "2": 101,
+        "3": 135
+      }
+    },
+    "500": {
+      "candidate_panel_total": 433,
+      "n_ge_2_and_included": 4140,
+      "counts_by_nonmissing_arrays": {
+        "0": 7,
+        "1": 4,
+        "2": 229,
+        "3": 193
+      }
+    }
+  },
+  "score_roster_n": 433,
+  "score_source": "download/deepseek_bridge/v7_P0_glucose_decline.csv",
+  "score_source_sha256": "751b497aeeaa4bb77031fe37bfb1823937c5a64961af8264ea0ffa20b4e5982e",
+  "historical_candidate_score_identity_audit_reference_sha256": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55",
+  "historical_candidate_score_identity_audit_matches_current_source": false,
+  "score_source_verification": {
+    "current_source_sha256": "751b497aeeaa4bb77031fe37bfb1823937c5a64961af8264ea0ffa20b4e5982e",
+    "historical_candidate_identity_audit_reference_sha256": "8c9e49798d21439acd56917366030aab3fc407f13af49f20c4083f012a020f55",
+    "historical_identity_audit_hash_matches_current_source": false,
+    "current_source_row_count": 433,
+    "current_source_gene_order_matches_frozen_feature_roster": true,
+    "max_abs_difference_current_p0_vs_outcome_free_rebuilt_score": 0.0,
+    "max_allowed_abs_difference": 1e-08,
+    "method": "Rowwise gene-key comparison of current P0 kappa_mu values against the outcome-free model_features.csv rebuild; historical audit hash retained as provenance for an earlier source snapshot."
+  },
+  "max_abs_difference_current_p0_vs_outcome_free_rebuilt_score": 0.0,
+  "predictor_standardization": {
+    "controls": "Training-fold mean and population standard deviation over all training genes; held-out genes transformed using those values.",
+    "log10_kappa_mu": "Training-fold mean and population standard deviation over nonzero training scores only; held-out nonzero scores use those values; zero-score rows remain exactly zero.",
+    "nonzero_indicator": "Unscaled binary indicator; score is positive iff indicator is one."
+  },
+  "score_roster_genes_without_probe": [
+    "b4407",
+    "b4467"
+  ],
+  "primary_40h_candidate_genes_without_eligible_outcome": [
+    "b0003",
+    "b0007",
+    "b0025",
+    "b0029",
+    "b0031",
+    "b0071",
+    "b0073",
+    "b0084",
+    "b0085",
+    "b0091",
+    "b0109",
+    "b0126",
+    "b0131",
+    "b0133",
+    "b0134",
+    "b0142",
+    "b0149",
+    "b0159",
+    "b0171",
+    "b0179",
+    "b0181",
+    "b0182",
+    "b0221",
+    "b0241",
+    "b0242",
+    "b0243",
+    "b0323",
+    "b0386",
+    "b0414",
+    "b0417",
+    "b0430",
+    "b0432",
+    "b0451",
+    "b0452",
+    "b0475",
+    "b0521",
+    "b0523",
+    "b0524",
+    "b0529",
+    "b0635",
+    "b0639",
+    "b0684",
+    "b0722",
+    "b0724",
+    "b0729",
+    "b0754",
+    "b0755",
+    "b0764",
+    "b0776",
+    "b0777",
+    "b0781",
+    "b0826",
+    "b0888",
+    "b0910",
+    "b0957",
+    "b1062",
+    "b1091",
+    "b1094",
+    "b1095",
+    "b1096",
+    "b1098",
+    "b1131",
+    "b1136",
+    "b1206",
+    "b1210",
+    "b1260",
+    "b1278",
+    "b1291",
+    "b1319",
+    "b1363",
+    "b1377",
+    "b1415",
+    "b1621",
+    "b1662",
+    "b1676",
+    "b1704",
+    "b1740",
+    "b1748",
+    "b1812",
+    "b1818",
+    "b1854",
+    "b1865",
+    "b2097",
+    "b2153",
+    "b2251",
+    "b2276",
+    "b2277",
+    "b2278",
+    "b2280",
+    "b2282",
+    "b2286",
+    "b2287",
+    "b2288",
+    "b2311",
+    "b2312",
+    "b2315",
+    "b2320",
+    "b2323",
+    "b2329",
+    "b2400",
+    "b2414",
+    "b2415",
+    "b2436",
+    "b2464",
+    "b2465",
+    "b2476",
+    "b2500",
+    "b2501",
+    "b2518",
+    "b2529",
+    "b2530",
+    "b2564",
+    "b2574",
+    "b2585",
+    "b2708",
+    "b2750",
+    "b2751",
+    "b2762",
+    "b2763",
+    "b2779",
+    "b2780",
+    "b2818",
+    "b2827",
+    "b2836",
+    "b2895",
+    "b2903",
+    "b2904",
+    "b2935",
+    "b2942",
+    "b2976",
+    "b2979",
+    "b2987",
+    "b3040",
+    "b3041",
+    "b3057",
+    "b3117",
+    "b3172",
+    "b3177",
+    "b3189",
+    "b3199",
+    "b3200",
+    "b3201",
+    "b3255",
+    "b3256",
+    "b3290",
+    "b3368",
+    "b3380",
+    "b3389",
+    "b3390",
+    "b3396",
+    "b3412",
+    "b3433",
+    "b3572",
+    "b3608",
+    "b3634",
+    "b3639",
+    "b3640",
+    "b3670",
+    "b3730",
+    "b3733",
+    "b3734",
+    "b3735",
+    "b3737",
+    "b3739",
+    "b3744",
+    "b3771",
+    "b3772",
+    "b3774",
+    "b3781",
+    "b3804",
+    "b3807",
+    "b3835",
+    "b3856",
+    "b3857",
+    "b3875",
+    "b3916",
+    "b3919",
+    "b3939",
+    "b3991",
+    "b4024",
+    "b4039",
+    "b4041",
+    "b4069",
+    "b4094",
+    "b4177",
+    "b4208",
+    "b4214",
+    "b4237",
+    "b4238",
+    "b4244",
+    "b4245",
+    "b4254",
+    "b4301",
+    "b4388",
+    "b4395",
+    "b4407",
+    "b4467"
+  ],
+  "primary_40h": {
+    "timepoint_hours": 40,
+    "n_panel_genes": 236,
+    "n_candidate_genes_without_eligible_outcome": 197,
+    "n_operon_clusters": 168,
+    "primary_metric_MSE_controls_only_minus_score_augmented": -0.012596987816046835,
+    "MSE_controls_only": 0.1917597847116563,
+    "MSE_score_augmented": 0.20435677252770315,
+    "MAE_controls_only": 0.36501424914508557,
+    "MAE_score_augmented": 0.3729566382466362,
+    "paired_operon_bootstrap_95pct_percentile_CI_conditional_on_fixed_OOF_predictions": [
+      -0.02963008724588989,
+      -0.0010112910440534801
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261207,
+    "all_leave_one_operon_improvements_positive": false,
+    "minimum_leave_one_operon_improvement": -0.0130348048147796,
+    "maximum_leave_one_operon_improvement": -0.0066385617725832355,
+    "Spearman_OOF_y_vs_controls_only": -0.09469796911447183,
+    "Spearman_OOF_y_vs_score_augmented": -0.12629652115562817,
+    "calibration_controls_only": {
+      "intercept": 0.8893078137566455,
+      "slope": -0.2970329417173544
+    },
+    "calibration_score_augmented": {
+      "intercept": 1.1251243221422293,
+      "slope": -0.6400662298216824
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 199,
+        "n_test": 37,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.4758638310253278,
+        "condition_number_score_augmented": 28.325680483250572,
+        "controls_only_training_means": [
+          1.6902862209376617,
+          9.654524542713562
+        ],
+        "controls_only_training_scales": [
+          5.208500252010863,
+          1.2199325653906161
+        ],
+        "score_augmented_training_means": [
+          1.6902862209376617,
+          9.654524542713562,
+          -2.0094670464495175
+        ],
+        "score_augmented_training_scales": [
+          5.208500252010863,
+          1.2199325653906161,
+          1.7026328378430537
+        ],
+        "score_augmented_nonzero_logk_training_mean": -2.0094670464495175,
+        "score_augmented_nonzero_logk_training_scale": 1.7026328378430537,
+        "score_augmented_nonzero_score_training_n": 198,
+        "score_augmented_zero_logk_codes_preserved": true
+      },
+      {
+        "fold": 1,
+        "n_train": 203,
+        "n_test": 33,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.3714570857159516,
+        "condition_number_score_augmented": 20.12484849131638,
+        "controls_only_training_means": [
+          1.4141253151245126,
+          9.668918266009847
+        ],
+        "controls_only_training_scales": [
+          3.85904364577993,
+          1.112878561419325
+        ],
+        "score_augmented_training_means": [
+          1.4141253151245126,
+          9.668918266009847,
+          -2.0038889865524263
+        ],
+        "score_augmented_training_scales": [
+          3.85904364577993,
+          1.112878561419325,
+          1.6919273237639443
+        ],
+        "score_augmented_nonzero_logk_training_mean": -2.0038889865524263,
+        "score_augmented_nonzero_logk_training_scale": 1.6919273237639443,
+        "score_augmented_nonzero_score_training_n": 201,
+        "score_augmented_zero_logk_codes_preserved": true
+      },
+      {
+        "fold": 2,
+        "n_train": 184,
+        "n_test": 52,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.4627442347420212,
+        "condition_number_score_augmented": 19.157892824738397,
+        "controls_only_training_means": [
+          1.9234510755628365,
+          9.640807989130431
+        ],
+        "controls_only_training_scales": [
+          5.635918558156893,
+          1.222984413721498
+        ],
+        "score_augmented_training_means": [
+          1.9234510755628365,
+          9.640807989130431,
+          -2.1025860880883496
+        ],
+        "score_augmented_training_scales": [
+          5.635918558156893,
+          1.222984413721498,
+          1.7212837562251342
+        ],
+        "score_augmented_nonzero_logk_training_mean": -2.1025860880883496,
+        "score_augmented_nonzero_logk_training_scale": 1.7212837562251342,
+        "score_augmented_nonzero_score_training_n": 182,
+        "score_augmented_zero_logk_codes_preserved": true
+      },
+      {
+        "fold": 3,
+        "n_train": 176,
+        "n_test": 60,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.6159187278773608,
+        "condition_number_score_augmented": 26.837155893300164,
+        "controls_only_training_means": [
+          2.0590089110267207,
+          9.646936136363633
+        ],
+        "controls_only_training_scales": [
+          5.564421298766145,
+          1.2352836851713564
+        ],
+        "score_augmented_training_means": [
+          2.0590089110267207,
+          9.646936136363633,
+          -1.9267801466359635
+        ],
+        "score_augmented_training_scales": [
+          5.564421298766145,
+          1.2352836851713564,
+          1.7285678825608009
+        ],
+        "score_augmented_nonzero_logk_training_mean": -1.9267801466359635,
+        "score_augmented_nonzero_logk_training_scale": 1.7285678825608009,
+        "score_augmented_nonzero_score_training_n": 175,
+        "score_augmented_zero_logk_codes_preserved": true
+      },
+      {
+        "fold": 4,
+        "n_train": 182,
+        "n_test": 54,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.5990345796204855,
+        "condition_number_score_augmented": 19.065069351203146,
+        "controls_only_training_means": [
+          2.2364868930592134,
+          9.593326736263728
+        ],
+        "controls_only_training_scales": [
+          5.881832642420302,
+          1.1635758028985461
+        ],
+        "score_augmented_training_means": [
+          2.2364868930592134,
+          9.593326736263728,
+          -1.851585827932671
+        ],
+        "score_augmented_training_scales": [
+          5.881832642420302,
+          1.1635758028985461,
+          1.6616444635302428
+        ],
+        "score_augmented_nonzero_logk_training_mean": -1.851585827932671,
+        "score_augmented_nonzero_logk_training_scale": 1.6616444635302428,
+        "score_augmented_nonzero_score_training_n": 180,
+        "score_augmented_zero_logk_codes_preserved": true
+      }
+    ],
+    "leave_one_operon_out": [
+      {
+        "operon_group": "accA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01264384457603801
+      },
+      {
+        "operon_group": "accD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650228120035552
+      },
+      {
+        "operon_group": "aceBAK",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012659774100764314
+      },
+      {
+        "operon_group": "acnA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012651719124877527
+      },
+      {
+        "operon_group": "acnB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012647718356457364
+      },
+      {
+        "operon_group": "adk",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012653207646274773
+      },
+      {
+        "operon_group": "alaA-yfbR",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012740005168675636
+      },
+      {
+        "operon_group": "alaC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012655362439841713
+      },
+      {
+        "operon_group": "alr",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01264317596678924
+      },
+      {
+        "operon_group": "aqpZ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012503861305215623
+      },
+      {
+        "operon_group": "argCBH",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.012757073397245564
+      },
+      {
+        "operon_group": "argD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012504636748593314
+      },
+      {
+        "operon_group": "argE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012593665941309668
+      },
+      {
+        "operon_group": "argF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012648439997793338
+      },
+      {
+        "operon_group": "aroF-tyrA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012657707212132857
+      },
+      {
+        "operon_group": "aroKB-damX-dam-rpe-gph-trpS",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012693303279234217
+      },
+      {
+        "operon_group": "aroL-yaiA-aroM",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012666661633987266
+      },
+      {
+        "operon_group": "aspC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650295777165041
+      },
+      {
+        "operon_group": "atoDAEB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012610935607001935
+      },
+      {
+        "operon_group": "atpIBEFHAGDC",
+        "n_genes": 4,
+        "MSE_improvement_without_group": -0.012799208180167969
+      },
+      {
+        "operon_group": "bamA-skp-lpxD-fabZ-lpxAB-rnhB-dnaE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012665564237623517
+      },
+      {
+        "operon_group": "bioA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012722705321860999
+      },
+      {
+        "operon_group": "bioBFCD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012727180479687763
+      },
+      {
+        "operon_group": "btuB-murI",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650595571255039
+      },
+      {
+        "operon_group": "cdsA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012642716164568947
+      },
+      {
+        "operon_group": "clcA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012647705854540685
+      },
+      {
+        "operon_group": "clcB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012653692386339387
+      },
+      {
+        "operon_group": "coaA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01265289585198895
+      },
+      {
+        "operon_group": "coaE-zapD-yacG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012661475964379401
+      },
+      {
+        "operon_group": "corA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650524518138405
+      },
+      {
+        "operon_group": "cynTSX",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012410306252516903
+      },
+      {
+        "operon_group": "cyoABCDE",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012705592371580934
+      },
+      {
+        "operon_group": "cysDNC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650331338230411
+      },
+      {
+        "operon_group": "cysE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012651838765877211
+      },
+      {
+        "operon_group": "cysJIH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012645535351358438
+      },
+      {
+        "operon_group": "cysPUWAM",
+        "n_genes": 5,
+        "MSE_improvement_without_group": -0.011691576747347663
+      },
+      {
+        "operon_group": "dadAX",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650882814278421
+      },
+      {
+        "operon_group": "dapA-bamC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012644469471985989
+      },
+      {
+        "operon_group": "dcuB-fumB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012326083317824418
+      },
+      {
+        "operon_group": "ddlA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650521546568287
+      },
+      {
+        "operon_group": "deoCABD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012201498683474152
+      },
+      {
+        "operon_group": "dxr",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01263608467913175
+      },
+      {
+        "operon_group": "epd-pgk-fbaA",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.012801238719760662
+      },
+      {
+        "operon_group": "fabI",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012645719190575336
+      },
+      {
+        "operon_group": "fadBA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012697075636301531
+      },
+      {
+        "operon_group": "fadIJ",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012712899944971132
+      },
+      {
+        "operon_group": "folA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0126500968511984
+      },
+      {
+        "operon_group": "folB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012643460991318604
+      },
+      {
+        "operon_group": "folP-glmM",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01265528962291221
+      },
+      {
+        "operon_group": "fpr",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012649318529449132
+      },
+      {
+        "operon_group": "fre",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012705238844589658
+      },
+      {
+        "operon_group": "fumAC",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012710493721156724
+      },
+      {
+        "operon_group": "gapA-yeaD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650453697116322
+      },
+      {
+        "operon_group": "gcvTHP",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650872362783413
+      },
+      {
+        "operon_group": "gdhA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012545094269542506
+      },
+      {
+        "operon_group": "glmUS",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01265945245587216
+      },
+      {
+        "operon_group": "glnALG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012624923061570306
+      },
+      {
+        "operon_group": "gltA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012607381212775683
+      },
+      {
+        "operon_group": "glyA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012683460959997308
+      },
+      {
+        "operon_group": "gmk",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012652818305248583
+      },
+      {
+        "operon_group": "gnd",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012656961531726692
+      },
+      {
+        "operon_group": "gpmM-envC-yibQ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012646868740473502
+      },
+      {
+        "operon_group": "guaBA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012651302083986314
+      },
+      {
+        "operon_group": "hemB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012649390718380591
+      },
+      {
+        "operon_group": "hemCDXY",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012700562990170208
+      },
+      {
+        "operon_group": "hemL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01270080221549279
+      },
+      {
+        "operon_group": "hisLGDCBHAFI",
+        "n_genes": 8,
+        "MSE_improvement_without_group": -0.013023881581949445
+      },
+      {
+        "operon_group": "idi",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0066385617725832355
+      },
+      {
+        "operon_group": "ilvIH",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012697349514145223
+      },
+      {
+        "operon_group": "ilvLXG_1G_2MEDA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01264842970927884
+      },
+      {
+        "operon_group": "iscRSUA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012660524960027264
+      },
+      {
+        "operon_group": "ispB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012655050288966642
+      },
+      {
+        "operon_group": "ispDF",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.01270395372356591
+      },
+      {
+        "operon_group": "ispG-sroE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012648030320734915
+      },
+      {
+        "operon_group": "ispU",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012655874679967514
+      },
+      {
+        "operon_group": "ivbL-ilvBN-uhpABC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012648055639331952
+      },
+      {
+        "operon_group": "kch",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012649393386643592
+      },
+      {
+        "operon_group": "kup",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012636517484322823
+      },
+      {
+        "operon_group": "lapAB-pyrF-yciH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012708142316206652
+      },
+      {
+        "operon_group": "leuLABCD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012712682866981522
+      },
+      {
+        "operon_group": "lolB-ispE-prs",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012711178297508915
+      },
+      {
+        "operon_group": "lptD-surA-pdxA-rsmA-apaGH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012625254182964975
+      },
+      {
+        "operon_group": "lptFG",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012706293606579577
+      },
+      {
+        "operon_group": "luxS",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012336459924132648
+      },
+      {
+        "operon_group": "lysA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012652794533003829
+      },
+      {
+        "operon_group": "malXY",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012645949503291136
+      },
+      {
+        "operon_group": "manXYZ",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012708803288966918
+      },
+      {
+        "operon_group": "map-glnD-dapD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012648718744137559
+      },
+      {
+        "operon_group": "mdh",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012652461844505235
+      },
+      {
+        "operon_group": "metA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012649663940100997
+      },
+      {
+        "operon_group": "metBL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012605988405295502
+      },
+      {
+        "operon_group": "metC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012648063693911325
+      },
+      {
+        "operon_group": "metE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650519655929638
+      },
+      {
+        "operon_group": "metF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650534364805947
+      },
+      {
+        "operon_group": "metH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012649005553284739
+      },
+      {
+        "operon_group": "moaABCDE",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.012779226157758857
+      },
+      {
+        "operon_group": "modABC",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012689875243493753
+      },
+      {
+        "operon_group": "moeAB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012637031655153662
+      },
+      {
+        "operon_group": "mog",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012635676378272915
+      },
+      {
+        "operon_group": "mraZ-rsmH-ftsLI-murEF-mraY-murD-ftsW-murGC-ddlB-ftsQAZ-lpxC",
+        "n_genes": 6,
+        "MSE_improvement_without_group": -0.012899051880673735
+      },
+      {
+        "operon_group": "murB-birA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012665349739049715
+      },
+      {
+        "operon_group": "murJ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012657623785140487
+      },
+      {
+        "operon_group": "nadA-pnuC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012682194115712588
+      },
+      {
+        "operon_group": "nadK",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012742041758603644
+      },
+      {
+        "operon_group": "nrdR-ribDE-nusB-thiL-pgpA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01264881244067231
+      },
+      {
+        "operon_group": "nudC-hemE-nfi",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012593269006423382
+      },
+      {
+        "operon_group": "nuoABCEFGHIJKLMN",
+        "n_genes": 5,
+        "MSE_improvement_without_group": -0.012930333674817997
+      },
+      {
+        "operon_group": "ompC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012658438602540494
+      },
+      {
+        "operon_group": "ompF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012640912065626467
+      },
+      {
+        "operon_group": "panE-yajL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012655695469291479
+      },
+      {
+        "operon_group": "pdhR-aceEF-lpd",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.012835320762025208
+      },
+      {
+        "operon_group": "pepQ-yigZ-trkH-hemG",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012609638522355707
+      },
+      {
+        "operon_group": "pfkB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012701299070593938
+      },
+      {
+        "operon_group": "pgi",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012714156514487256
+      },
+      {
+        "operon_group": "pgl",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012806482662097107
+      },
+      {
+        "operon_group": "pheLA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01264739595059735
+      },
+      {
+        "operon_group": "pitA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012647808155759627
+      },
+      {
+        "operon_group": "plsC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012647278593727098
+      },
+      {
+        "operon_group": "ppc",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012651999669279622
+      },
+      {
+        "operon_group": "psd-mscM",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012659176529663512
+      },
+      {
+        "operon_group": "ptsG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012646376936313559
+      },
+      {
+        "operon_group": "ptsHI-crr",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012696147452996848
+      },
+      {
+        "operon_group": "purEK",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012652141874640671
+      },
+      {
+        "operon_group": "purHD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0126483249962411
+      },
+      {
+        "operon_group": "purL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012528806588281585
+      },
+      {
+        "operon_group": "purMN",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012655257930722781
+      },
+      {
+        "operon_group": "purT",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012618316524753117
+      },
+      {
+        "operon_group": "puuAP",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012644040033756606
+      },
+      {
+        "operon_group": "ribA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012556281317655649
+      },
+      {
+        "operon_group": "rph-pyrE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012646592172772076
+      },
+      {
+        "operon_group": "rpiA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012602819806874796
+      },
+      {
+        "operon_group": "rpiB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012647167733792887
+      },
+      {
+        "operon_group": "sbp",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0130348048147796
+      },
+      {
+        "operon_group": "sdhCDAB-sucABCD",
+        "n_genes": 5,
+        "MSE_improvement_without_group": -0.012965017171186097
+      },
+      {
+        "operon_group": "secMA-mutT",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012636311423602114
+      },
+      {
+        "operon_group": "serA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012720430888590399
+      },
+      {
+        "operon_group": "serC-aroA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012852442308345103
+      },
+      {
+        "operon_group": "talB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.008661571115336348
+      },
+      {
+        "operon_group": "thiCEFSGH",
+        "n_genes": 4,
+        "MSE_improvement_without_group": -0.011829102064983136
+      },
+      {
+        "operon_group": "thiI",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012931915004898523
+      },
+      {
+        "operon_group": "thiMD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012646396541206617
+      },
+      {
+        "operon_group": "thrLABC",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012747396031666957
+      },
+      {
+        "operon_group": "tnaCAB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012651934608428277
+      },
+      {
+        "operon_group": "trpLEDCBA",
+        "n_genes": 4,
+        "MSE_improvement_without_group": -0.012813924126338567
+      },
+      {
+        "operon_group": "trxC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012494990173620525
+      },
+      {
+        "operon_group": "tyrB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012563742265508
+      },
+      {
+        "operon_group": "ubiCA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012646090228175443
+      },
+      {
+        "operon_group": "ubiD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01264551162372334
+      },
+      {
+        "operon_group": "waaA-coaD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01264821806151464
+      },
+      {
+        "operon_group": "xseB-ispA-dxs-yajO",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.01290797059781676
+      },
+      {
+        "operon_group": "ybjG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650546219824838
+      },
+      {
+        "operon_group": "ycaI-msbA-lpxK-ycaQ",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012700582785551027
+      },
+      {
+        "operon_group": "ycaR-kdsB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01265334692889837
+      },
+      {
+        "operon_group": "yceD-rpmF-plsX-fabHDG-acpP-fabF",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012707812848792358
+      },
+      {
+        "operon_group": "ychQA-kdsA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012649939292582246
+      },
+      {
+        "operon_group": "ydbK-ompN",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01273018331684576
+      },
+      {
+        "operon_group": "ydgI-folM",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012641034697427455
+      },
+      {
+        "operon_group": "ydiNB-aroD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.012700154498012293
+      },
+      {
+        "operon_group": "ydjLKJIHG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012642814118976727
+      },
+      {
+        "operon_group": "yffB-dapE-ypfN",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01275588329043877
+      },
+      {
+        "operon_group": "yfhM-pbpC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012651192668210326
+      },
+      {
+        "operon_group": "yhfG-fic-pabA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012738312369196068
+      },
+      {
+        "operon_group": "yifL-dapF-yigA-xerC-yigB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012665680443234005
+      },
+      {
+        "operon_group": "yqeA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01264740637897075
+      },
+      {
+        "operon_group": "yrbG-kdsDC-lptCAB-rpoN-hpf-ptsN-rapZ-npr",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.01276725296763147
+      },
+      {
+        "operon_group": "yrdD-tsaC-aroE-yrdB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012653677560604919
+      },
+      {
+        "operon_group": "ytfE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.012650426232350832
+      },
+      {
+        "operon_group": "zwf",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.01259096454613158
+      }
+    ]
+  },
+  "secondary_500h": {
+    "timepoint_hours": 500,
+    "n_panel_genes": 422,
+    "n_candidate_genes_without_eligible_outcome": 11,
+    "n_operon_clusters": 278,
+    "primary_metric_MSE_controls_only_minus_score_augmented": -0.0011850601444070015,
+    "MSE_controls_only": 0.22128329374160602,
+    "MSE_score_augmented": 0.222468353886013,
+    "MAE_controls_only": 0.3919382677963165,
+    "MAE_score_augmented": 0.39292830410700685,
+    "paired_operon_bootstrap_95pct_percentile_CI_conditional_on_fixed_OOF_predictions": [
+      -0.004357345734057679,
+      0.0016736369096305873
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261707,
+    "all_leave_one_operon_improvements_positive": false,
+    "minimum_leave_one_operon_improvement": -0.0017209940760011405,
+    "maximum_leave_one_operon_improvement": -7.856365087387204e-05,
+    "Spearman_OOF_y_vs_controls_only": -0.19832439812598168,
+    "Spearman_OOF_y_vs_score_augmented": -0.13977621543051189,
+    "calibration_controls_only": {
+      "intercept": 2.492346351315843,
+      "slope": -1.8200134051320176
+    },
+    "calibration_score_augmented": {
+      "intercept": 1.6623569953007138,
+      "slope": -0.879005141615571
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 351,
+        "n_test": 71,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.3069161696568012,
+        "condition_number_score_augmented": 15.352975085439368,
+        "controls_only_training_means": [
+          1.8540037262236162,
+          9.616806883190884
+        ],
+        "controls_only_training_scales": [
+          5.708976066421603,
+          1.2850569566336474
+        ],
+        "score_augmented_training_means": [
+          1.8540037262236162,
+          9.616806883190884,
+          -2.0651183170182916
+        ],
+        "score_augmented_training_scales": [
+          5.708976066421603,
+          1.2850569566336474,
+          1.6964660602487625
+        ],
+        "score_augmented_nonzero_logk_training_mean": -2.0651183170182916,
+        "score_augmented_nonzero_logk_training_scale": 1.6964660602487625,
+        "score_augmented_nonzero_score_training_n": 345,
+        "score_augmented_zero_logk_codes_preserved": true
+      },
+      {
+        "fold": 1,
+        "n_train": 356,
+        "n_test": 66,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.2673739717616859,
+        "condition_number_score_augmented": 13.322958944618668,
+        "controls_only_training_means": [
+          1.6248588662940917,
+          9.657354398876407
+        ],
+        "controls_only_training_scales": [
+          4.440210164295505,
+          1.1716141369337905
+        ],
+        "score_augmented_training_means": [
+          1.6248588662940917,
+          9.657354398876407,
+          -2.0509562663134346
+        ],
+        "score_augmented_training_scales": [
+          4.440210164295505,
+          1.1716141369337905,
+          1.6968383707632195
+        ],
+        "score_augmented_nonzero_logk_training_mean": -2.0509562663134346,
+        "score_augmented_nonzero_logk_training_scale": 1.6968383707632195,
+        "score_augmented_nonzero_score_training_n": 348,
+        "score_augmented_zero_logk_codes_preserved": true
+      },
+      {
+        "fold": 2,
+        "n_train": 323,
+        "n_test": 99,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.3184897688358388,
+        "condition_number_score_augmented": 11.950192086845009,
+        "controls_only_training_means": [
+          2.3684278247517416,
+          9.528198427244586
+        ],
+        "controls_only_training_scales": [
+          6.486003223981135,
+          1.2548123819887778
+        ],
+        "score_augmented_training_means": [
+          2.3684278247517416,
+          9.528198427244586,
+          -2.1065232732816273
+        ],
+        "score_augmented_training_scales": [
+          6.486003223981135,
+          1.2548123819887778,
+          1.7436075964367608
+        ],
+        "score_augmented_nonzero_logk_training_mean": -2.1065232732816273,
+        "score_augmented_nonzero_logk_training_scale": 1.7436075964367608,
+        "score_augmented_nonzero_score_training_n": 314,
+        "score_augmented_zero_logk_codes_preserved": true
+      },
+      {
+        "fold": 3,
+        "n_train": 334,
+        "n_test": 88,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.3959684487096466,
+        "condition_number_score_augmented": 14.907000063053845,
+        "controls_only_training_means": [
+          2.4734656913293196,
+          9.643829047904193
+        ],
+        "controls_only_training_scales": [
+          6.3310217133402364,
+          1.3022946112532572
+        ],
+        "score_augmented_training_means": [
+          2.4734656913293196,
+          9.643829047904193,
+          -1.957438176767369
+        ],
+        "score_augmented_training_scales": [
+          6.3310217133402364,
+          1.3022946112532572,
+          1.7513893019529072
+        ],
+        "score_augmented_nonzero_logk_training_mean": -1.957438176767369,
+        "score_augmented_nonzero_logk_training_scale": 1.7513893019529072,
+        "score_augmented_nonzero_score_training_n": 328,
+        "score_augmented_zero_logk_codes_preserved": true
+      },
+      {
+        "fold": 4,
+        "n_train": 324,
+        "n_test": 98,
+        "rank_controls_only": 3,
+        "rank_score_augmented": 5,
+        "condition_number_controls_only": 1.3572705156872868,
+        "condition_number_score_augmented": 13.575163209909444,
+        "controls_only_training_means": [
+          2.747665035345428,
+          9.657447456790122
+        ],
+        "controls_only_training_scales": [
+          6.688930676350294,
+          1.2563696021853437
+        ],
+        "score_augmented_training_means": [
+          2.747665035345428,
+          9.657447456790122,
+          -1.8518710267837635
+        ],
+        "score_augmented_training_scales": [
+          6.688930676350294,
+          1.2563696021853437,
+          1.7132592087406289
+        ],
+        "score_augmented_nonzero_logk_training_mean": -1.8518710267837635,
+        "score_augmented_nonzero_logk_training_scale": 1.7132592087406289,
+        "score_augmented_nonzero_score_training_n": 317,
+        "score_augmented_zero_logk_codes_preserved": true
+      }
+    ],
+    "leave_one_operon_out": [
+      {
+        "operon_group": "aas-lplT",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011878482503544549
+      },
+      {
+        "operon_group": "accA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011548316527099126
+      },
+      {
+        "operon_group": "accBC",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011668020952400424
+      },
+      {
+        "operon_group": "accD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012101053768402612
+      },
+      {
+        "operon_group": "aceBAK",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011536618950607443
+      },
+      {
+        "operon_group": "acnA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012316788601491025
+      },
+      {
+        "operon_group": "acnB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012693371114308705
+      },
+      {
+        "operon_group": "acs-yjcH-actP",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0013226378019694344
+      },
+      {
+        "operon_group": "adk",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001191871484169402
+      },
+      {
+        "operon_group": "alaA-yfbR",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011341252146522221
+      },
+      {
+        "operon_group": "alaC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001263029042218904
+      },
+      {
+        "operon_group": "aldA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011959388102039936
+      },
+      {
+        "operon_group": "alr",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011689631865369912
+      },
+      {
+        "operon_group": "amiA-hemF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012200399402857054
+      },
+      {
+        "operon_group": "aqpZ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011931623306814364
+      },
+      {
+        "operon_group": "argA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011902751063629087
+      },
+      {
+        "operon_group": "argCBH",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.001185502885347243
+      },
+      {
+        "operon_group": "argD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011922929589057124
+      },
+      {
+        "operon_group": "argE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001191576738920861
+      },
+      {
+        "operon_group": "argF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001223202619140485
+      },
+      {
+        "operon_group": "argG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001155916902617584
+      },
+      {
+        "operon_group": "argI",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011742454532126885
+      },
+      {
+        "operon_group": "aroF-tyrA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012000509737601795
+      },
+      {
+        "operon_group": "aroG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011545921201550706
+      },
+      {
+        "operon_group": "aroH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011526129816551958
+      },
+      {
+        "operon_group": "aroKB-damX-dam-rpe-gph-trpS",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.001157464450865517
+      },
+      {
+        "operon_group": "aroL-yaiA-aroM",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001175417251468367
+      },
+      {
+        "operon_group": "asd",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011828556993905882
+      },
+      {
+        "operon_group": "asnA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011746043403367474
+      },
+      {
+        "operon_group": "aspC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012355954997851429
+      },
+      {
+        "operon_group": "astCADBE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011951908125063815
+      },
+      {
+        "operon_group": "atoDAEB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012001098858096823
+      },
+      {
+        "operon_group": "atpIBEFHAGDC",
+        "n_genes": 9,
+        "MSE_improvement_without_group": -7.856365087387204e-05
+      },
+      {
+        "operon_group": "avtA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0008540816312781801
+      },
+      {
+        "operon_group": "bacA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011681863773016256
+      },
+      {
+        "operon_group": "bamA-skp-lpxD-fabZ-lpxAB-rnhB-dnaE",
+        "n_genes": 4,
+        "MSE_improvement_without_group": -0.0012020282336839495
+      },
+      {
+        "operon_group": "bioA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0010319431890410155
+      },
+      {
+        "operon_group": "bioBFCD",
+        "n_genes": 4,
+        "MSE_improvement_without_group": -0.0010299471722817245
+      },
+      {
+        "operon_group": "bioH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001029231914646708
+      },
+      {
+        "operon_group": "btuB-murI",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011816250861583367
+      },
+      {
+        "operon_group": "can",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012043736829858967
+      },
+      {
+        "operon_group": "cdsA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001186492847765124
+      },
+      {
+        "operon_group": "clcA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011868071929368612
+      },
+      {
+        "operon_group": "clcB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011880062782611807
+      },
+      {
+        "operon_group": "cmk-rpsA-ihfB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001194429815922396
+      },
+      {
+        "operon_group": "coaA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011814326160654706
+      },
+      {
+        "operon_group": "coaE-zapD-yacG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011787896520715053
+      },
+      {
+        "operon_group": "corA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011700847675786945
+      },
+      {
+        "operon_group": "cvpA-purF-ubiX",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011706280279408295
+      },
+      {
+        "operon_group": "cyaY",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011786917544252223
+      },
+      {
+        "operon_group": "cycA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011932188825712331
+      },
+      {
+        "operon_group": "cynTSX",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011969766350110242
+      },
+      {
+        "operon_group": "cyoABCDE",
+        "n_genes": 4,
+        "MSE_improvement_without_group": -0.0011908918316096745
+      },
+      {
+        "operon_group": "cysDNC",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.001116510097553655
+      },
+      {
+        "operon_group": "cysE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001191510470798264
+      },
+      {
+        "operon_group": "cysJIH",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0012000374442311245
+      },
+      {
+        "operon_group": "cysK",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011799337493647681
+      },
+      {
+        "operon_group": "cysPUWAM",
+        "n_genes": 5,
+        "MSE_improvement_without_group": -0.0012039566997358918
+      },
+      {
+        "operon_group": "cysQ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001165023931452237
+      },
+      {
+        "operon_group": "dadAX",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011764888814363003
+      },
+      {
+        "operon_group": "dapA-bamC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001205813459708926
+      },
+      {
+        "operon_group": "dapB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011855376035412334
+      },
+      {
+        "operon_group": "dauA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011944597844323202
+      },
+      {
+        "operon_group": "dcuB-fumB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001190908289258394
+      },
+      {
+        "operon_group": "ddlA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012168963726578452
+      },
+      {
+        "operon_group": "deoCABD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011942027481775534
+      },
+      {
+        "operon_group": "dfp",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012193146065612068
+      },
+      {
+        "operon_group": "dut-slmA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011785985285997628
+      },
+      {
+        "operon_group": "dxr",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011716390587200305
+      },
+      {
+        "operon_group": "epd-pgk-fbaA",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0012303545329046034
+      },
+      {
+        "operon_group": "fabB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011838616427524294
+      },
+      {
+        "operon_group": "fabI",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011536104066626755
+      },
+      {
+        "operon_group": "fadBA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0013385880476893465
+      },
+      {
+        "operon_group": "fadE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011426042058183907
+      },
+      {
+        "operon_group": "fadIJ",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011616647452739872
+      },
+      {
+        "operon_group": "fbaB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0013174669817485824
+      },
+      {
+        "operon_group": "fdrA-ylbEF-ybcF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012404616954228302
+      },
+      {
+        "operon_group": "fldA-uof-fur",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012100923123019654
+      },
+      {
+        "operon_group": "fldB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011854356492624865
+      },
+      {
+        "operon_group": "folA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011826618666945395
+      },
+      {
+        "operon_group": "folB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011682971584934798
+      },
+      {
+        "operon_group": "folC-dedD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012062049633591715
+      },
+      {
+        "operon_group": "folD-ybcJ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011652162205491989
+      },
+      {
+        "operon_group": "folE-yeiB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001231417189051842
+      },
+      {
+        "operon_group": "folP-glmM",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011908964080381717
+      },
+      {
+        "operon_group": "fpr",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011970627329987655
+      },
+      {
+        "operon_group": "fre",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011601058231451048
+      },
+      {
+        "operon_group": "fumAC",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0013516202430363898
+      },
+      {
+        "operon_group": "gapA-yeaD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012092278066975293
+      },
+      {
+        "operon_group": "gcvTHP",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0011265016043790614
+      },
+      {
+        "operon_group": "gdhA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011877954490910842
+      },
+      {
+        "operon_group": "glcDEFGBA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011867448685576217
+      },
+      {
+        "operon_group": "glmUS",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012341115358277675
+      },
+      {
+        "operon_group": "glnALG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012338885560973039
+      },
+      {
+        "operon_group": "glnK-amtB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001154039840447761
+      },
+      {
+        "operon_group": "gltA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011880400053041777
+      },
+      {
+        "operon_group": "gltX",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011724250189993845
+      },
+      {
+        "operon_group": "glyA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011802758062251745
+      },
+      {
+        "operon_group": "gmk",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001258013267189274
+      },
+      {
+        "operon_group": "gnd",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001180649144144937
+      },
+      {
+        "operon_group": "gpmA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011050134017181377
+      },
+      {
+        "operon_group": "gpmM-envC-yibQ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012082892194880295
+      },
+      {
+        "operon_group": "guaBA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.001196554554905161
+      },
+      {
+        "operon_group": "hemA-prfA-prmC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011963151831873163
+      },
+      {
+        "operon_group": "hemB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011473713777005404
+      },
+      {
+        "operon_group": "hemCDXY",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0012324871588653746
+      },
+      {
+        "operon_group": "hemH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012009651618334531
+      },
+      {
+        "operon_group": "hemL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011885344921359696
+      },
+      {
+        "operon_group": "hflD-purB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012212823209556706
+      },
+      {
+        "operon_group": "hisLGDCBHAFI",
+        "n_genes": 8,
+        "MSE_improvement_without_group": -0.0012268367181192167
+      },
+      {
+        "operon_group": "ibaG-murA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011768452565139602
+      },
+      {
+        "operon_group": "icd",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011100484946242957
+      },
+      {
+        "operon_group": "idi",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011114215363614032
+      },
+      {
+        "operon_group": "ilvC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011748264649488083
+      },
+      {
+        "operon_group": "ilvIH",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0010689378688638516
+      },
+      {
+        "operon_group": "ilvLXG_1G_2MEDA",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.00109090014220017
+      },
+      {
+        "operon_group": "iscRSUA",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0011427812357092816
+      },
+      {
+        "operon_group": "ispB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001206610364038158
+      },
+      {
+        "operon_group": "ispDF",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.00116720283725043
+      },
+      {
+        "operon_group": "ispG-sroE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011923647057294278
+      },
+      {
+        "operon_group": "ispU",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011878300483257203
+      },
+      {
+        "operon_group": "ivbL-ilvBN-uhpABC",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011374813271719955
+      },
+      {
+        "operon_group": "kch",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012053445863148258
+      },
+      {
+        "operon_group": "kup",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001219508518228945
+      },
+      {
+        "operon_group": "lapAB-pyrF-yciH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011606029923098818
+      },
+      {
+        "operon_group": "leuLABCD",
+        "n_genes": 4,
+        "MSE_improvement_without_group": -0.0011886734749078226
+      },
+      {
+        "operon_group": "leuS-lptE-holA-nadD-cobC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011737257378332127
+      },
+      {
+        "operon_group": "lgt-thyA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011947243763740245
+      },
+      {
+        "operon_group": "lolB-ispE-prs",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012081375551119145
+      },
+      {
+        "operon_group": "lptD-surA-pdxA-rsmA-apaGH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012089985249361642
+      },
+      {
+        "operon_group": "lptFG",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012551925663178904
+      },
+      {
+        "operon_group": "luxS",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011842164434484723
+      },
+      {
+        "operon_group": "lysA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011640391567925422
+      },
+      {
+        "operon_group": "malXY",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0010070086280479945
+      },
+      {
+        "operon_group": "manXYZ",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0012694171030699964
+      },
+      {
+        "operon_group": "map-glnD-dapD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012014973567068999
+      },
+      {
+        "operon_group": "mdh",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011948775285390318
+      },
+      {
+        "operon_group": "metA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012003202376724893
+      },
+      {
+        "operon_group": "metBL",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012445340124037244
+      },
+      {
+        "operon_group": "metC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012286476389718145
+      },
+      {
+        "operon_group": "metE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011850467396119315
+      },
+      {
+        "operon_group": "metF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011956702615679839
+      },
+      {
+        "operon_group": "metH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012293775386844345
+      },
+      {
+        "operon_group": "metK",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012291274049440093
+      },
+      {
+        "operon_group": "moaABCDE",
+        "n_genes": 4,
+        "MSE_improvement_without_group": -0.0011047926175768693
+      },
+      {
+        "operon_group": "mobAB",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.001157297358976586
+      },
+      {
+        "operon_group": "modABC",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0011829619384646642
+      },
+      {
+        "operon_group": "moeAB",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011706280434660653
+      },
+      {
+        "operon_group": "mog",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001187352652152794
+      },
+      {
+        "operon_group": "mraZ-rsmH-ftsLI-murEF-mraY-murD-ftsW-murGC-ddlB-ftsQAZ-lpxC",
+        "n_genes": 8,
+        "MSE_improvement_without_group": -0.0012726496751814386
+      },
+      {
+        "operon_group": "mrcA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011752009463419503
+      },
+      {
+        "operon_group": "mrcB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011859843566017908
+      },
+      {
+        "operon_group": "mtn-btuF-yadS",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001180070529767522
+      },
+      {
+        "operon_group": "murB-birA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011733167754712657
+      },
+      {
+        "operon_group": "murJ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011919212632062264
+      },
+      {
+        "operon_group": "nadA-pnuC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011824590972174531
+      },
+      {
+        "operon_group": "nadB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001185103703458651
+      },
+      {
+        "operon_group": "nadC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011833968299237475
+      },
+      {
+        "operon_group": "nadE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011848944653701308
+      },
+      {
+        "operon_group": "nadK",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011928153680708796
+      },
+      {
+        "operon_group": "ndk",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012124450780192904
+      },
+      {
+        "operon_group": "nirBDC-cysG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011808235459772262
+      },
+      {
+        "operon_group": "nrdDG",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011413219635184237
+      },
+      {
+        "operon_group": "nrdR-ribDE-nusB-thiL-pgpA",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0010791183055955623
+      },
+      {
+        "operon_group": "nudB-yebC-ruvC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001201790412535861
+      },
+      {
+        "operon_group": "nudC-hemE-nfi",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011574729560379269
+      },
+      {
+        "operon_group": "nudI",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011518574589617833
+      },
+      {
+        "operon_group": "nuoABCEFGHIJKLMN",
+        "n_genes": 13,
+        "MSE_improvement_without_group": -0.0010823618078093591
+      },
+      {
+        "operon_group": "ompA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012175789110468853
+      },
+      {
+        "operon_group": "ompC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011865888013748533
+      },
+      {
+        "operon_group": "ompF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0009394183794397599
+      },
+      {
+        "operon_group": "ompG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012024771380568153
+      },
+      {
+        "operon_group": "ompL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011885693302076564
+      },
+      {
+        "operon_group": "pabB-nudL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011893135596512214
+      },
+      {
+        "operon_group": "pabC-mltG-tmk-holB-ycfH",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.001132543388773275
+      },
+      {
+        "operon_group": "panBC",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012771893885943463
+      },
+      {
+        "operon_group": "panD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012027163861960584
+      },
+      {
+        "operon_group": "panE-yajL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011420517358932084
+      },
+      {
+        "operon_group": "pcnB-folK",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011840423916234287
+      },
+      {
+        "operon_group": "pdhR-aceEF-lpd",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.0011949306519075929
+      },
+      {
+        "operon_group": "pdxB-usg-truA-dedA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001190183606797786
+      },
+      {
+        "operon_group": "pepQ-yigZ-trkH-hemG",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012351512488785884
+      },
+      {
+        "operon_group": "pfkB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001252865061161064
+      },
+      {
+        "operon_group": "pgi",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011781371171875777
+      },
+      {
+        "operon_group": "pgl",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001194600306666287
+      },
+      {
+        "operon_group": "pgpB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011782854685341109
+      },
+      {
+        "operon_group": "pheLA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012153524086136972
+      },
+      {
+        "operon_group": "phnCDE_1E_2FGHIJKLMNOP",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0010861444601625802
+      },
+      {
+        "operon_group": "phoE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001185908042530052
+      },
+      {
+        "operon_group": "pitA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011643846644394905
+      },
+      {
+        "operon_group": "pitB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0010331869455427504
+      },
+      {
+        "operon_group": "plsB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.00117515199116827
+      },
+      {
+        "operon_group": "plsC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012441341738695063
+      },
+      {
+        "operon_group": "ppc",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012802418875870968
+      },
+      {
+        "operon_group": "ppiB-lpxH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011922499572204989
+      },
+      {
+        "operon_group": "ppk-ppx",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011838053409882823
+      },
+      {
+        "operon_group": "prmB-aroC-mepA-yfcA-epmC-yfcL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011663948068382926
+      },
+      {
+        "operon_group": "proBA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0010679244375970643
+      },
+      {
+        "operon_group": "proC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012104869376179908
+      },
+      {
+        "operon_group": "psd-mscM",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011954247761255827
+      },
+      {
+        "operon_group": "pssA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011554062047401175
+      },
+      {
+        "operon_group": "ptsG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001236661794245086
+      },
+      {
+        "operon_group": "ptsHI-crr",
+        "n_genes": 3,
+        "MSE_improvement_without_group": -0.001140603671524567
+      },
+      {
+        "operon_group": "purA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001182750110849978
+      },
+      {
+        "operon_group": "purEK",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0010968722458696263
+      },
+      {
+        "operon_group": "purHD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0013049841771858414
+      },
+      {
+        "operon_group": "purL",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001190361924824286
+      },
+      {
+        "operon_group": "purMN",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011268118633933372
+      },
+      {
+        "operon_group": "purT",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012234090135930724
+      },
+      {
+        "operon_group": "puuAP",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012339806445622215
+      },
+      {
+        "operon_group": "pykA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012748331528849232
+      },
+      {
+        "operon_group": "pykF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0013273386870220792
+      },
+      {
+        "operon_group": "pyrC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001147268379520186
+      },
+      {
+        "operon_group": "pyrG-eno",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011914839959427264
+      },
+      {
+        "operon_group": "pyrH",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011572013805292967
+      },
+      {
+        "operon_group": "pyrLBI",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011557552264927341
+      },
+      {
+        "operon_group": "ribA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012377398446664697
+      },
+      {
+        "operon_group": "ribC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012186637773461343
+      },
+      {
+        "operon_group": "ribF-ileS-lspA-fkpB-ispH",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011956426696662097
+      },
+      {
+        "operon_group": "rnc-era-recO-pdxJ-acpS",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011876051419611774
+      },
+      {
+        "operon_group": "rph-pyrE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.00111358998140334
+      },
+      {
+        "operon_group": "rpiA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011666002456381399
+      },
+      {
+        "operon_group": "rpiB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0013529240370226828
+      },
+      {
+        "operon_group": "rsfS-rlmH-mrdAB-rlpA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001183230684472096
+      },
+      {
+        "operon_group": "sapABCDF",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011660084993795553
+      },
+      {
+        "operon_group": "sbp",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001184619920818167
+      },
+      {
+        "operon_group": "sdhCDAB-sucABCD",
+        "n_genes": 8,
+        "MSE_improvement_without_group": -0.0009951520365023235
+      },
+      {
+        "operon_group": "secMA-mutT",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011881467567272138
+      },
+      {
+        "operon_group": "serA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011872197958439066
+      },
+      {
+        "operon_group": "serB-radA-nadR",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001212046006506795
+      },
+      {
+        "operon_group": "serC-aroA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011925025636342634
+      },
+      {
+        "operon_group": "srlAEBD-gutM-srlR-gutQ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011934180776884608
+      },
+      {
+        "operon_group": "sroG-ribB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011839711377207504
+      },
+      {
+        "operon_group": "talA-tktB",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0017209940760011405
+      },
+      {
+        "operon_group": "talB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011561580143407263
+      },
+      {
+        "operon_group": "tdcABCDEFG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001178247677496831
+      },
+      {
+        "operon_group": "tesB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012382695427954468
+      },
+      {
+        "operon_group": "thiCEFSGH",
+        "n_genes": 5,
+        "MSE_improvement_without_group": -0.001221093982278186
+      },
+      {
+        "operon_group": "thiI",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012006628645688747
+      },
+      {
+        "operon_group": "thiMD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011796904207121506
+      },
+      {
+        "operon_group": "thrLABC",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011670533144716641
+      },
+      {
+        "operon_group": "tktA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011836279232958467
+      },
+      {
+        "operon_group": "tnaCAB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012173851288044052
+      },
+      {
+        "operon_group": "trkA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011517494926881265
+      },
+      {
+        "operon_group": "trkG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011201970585971053
+      },
+      {
+        "operon_group": "trpLEDCBA",
+        "n_genes": 5,
+        "MSE_improvement_without_group": -0.0012493376075639656
+      },
+      {
+        "operon_group": "trxA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011871436372394594
+      },
+      {
+        "operon_group": "trxB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011829716555895099
+      },
+      {
+        "operon_group": "trxC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011854856893784768
+      },
+      {
+        "operon_group": "tyrB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011917431905774207
+      },
+      {
+        "operon_group": "ubiCA",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.001262396422048436
+      },
+      {
+        "operon_group": "ubiD",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011979589287420141
+      },
+      {
+        "operon_group": "ubiEJB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012167479473392966
+      },
+      {
+        "operon_group": "waaA-coaD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012069756139935048
+      },
+      {
+        "operon_group": "xseB-ispA-dxs-yajO",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012061852719168307
+      },
+      {
+        "operon_group": "yaaJ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001463275883905533
+      },
+      {
+        "operon_group": "yahIJ",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011806744143469526
+      },
+      {
+        "operon_group": "ybjG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012017138333534742
+      },
+      {
+        "operon_group": "ycaI-msbA-lpxK-ycaQ",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011317885577732069
+      },
+      {
+        "operon_group": "ycaR-kdsB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011984786408910332
+      },
+      {
+        "operon_group": "yceD-rpmF-plsX-fabHDG-acpP-fabF",
+        "n_genes": 5,
+        "MSE_improvement_without_group": -0.0013599934627814255
+      },
+      {
+        "operon_group": "ychQA-kdsA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011875973401787511
+      },
+      {
+        "operon_group": "ydbK-ompN",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0011364822726327073
+      },
+      {
+        "operon_group": "ydgI-folM",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011978854370668438
+      },
+      {
+        "operon_group": "ydiNB-aroD",
+        "n_genes": 2,
+        "MSE_improvement_without_group": -0.0012929880501423216
+      },
+      {
+        "operon_group": "ydjLKJIHG",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012861909646944883
+      },
+      {
+        "operon_group": "yffB-dapE-ypfN",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012190525130199932
+      },
+      {
+        "operon_group": "yfhM-pbpC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011880575631356667
+      },
+      {
+        "operon_group": "yhfG-fic-pabA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011992710808351296
+      },
+      {
+        "operon_group": "yhfXW-php-yhfUTS",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011854180765646985
+      },
+      {
+        "operon_group": "yifL-dapF-yigA-xerC-yigB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001203842245249144
+      },
+      {
+        "operon_group": "yqeA",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.001141107699149782
+      },
+      {
+        "operon_group": "yrbG-kdsDC-lptCAB-rpoN-hpf-ptsN-rapZ-npr",
+        "n_genes": 6,
+        "MSE_improvement_without_group": -0.0011897233419088731
+      },
+      {
+        "operon_group": "yrdD-tsaC-aroE-yrdB",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012662271199730898
+      },
+      {
+        "operon_group": "ytfE",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0012031082332797942
+      },
+      {
+        "operon_group": "ytjC",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011495429646517967
+      },
+      {
+        "operon_group": "zupT",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011572382266800882
+      },
+      {
+        "operon_group": "zwf",
+        "n_genes": 1,
+        "MSE_improvement_without_group": -0.0011897679547571078
+      }
+    ]
+  },
+  "files": {
+    "run_gse4706_external_transfer.py": "a00178c64e14e5437758c12d18ee7d87b7481e92b68fd9a5fed74efef4cab1a4",
+    "GSE4706_EXTERNAL_TRANSFER_PLAN_2026-12-07.md": "2e6b332009a78195b739b73317d590c0457f7f52037b50b72c348b61c81f62f3",
+    "GSE4706_series_matrix.txt.gz": "20c63edfdfd1619f2412ddfc7c34acaedc8ea88d8140cb3fa13e92cdbe0b3720",
+    "platform_GPL534_probe_gene_map.tsv": "12b61f62483f3136783fc9316cbc3fb9d12c19081dd1208141d97f25aa972c12",
+    "gse4706_sample_metadata.csv": "4e362d2c204b98b1ef5249ea10c08427945caf20c88a0a91312a1fd7bf747257",
+    "model_features.csv": "ca267dda03682b42d703e211cf08d966eaa464f4f162707b4dad839590b1de55",
+    "m3d_baseline_expression.csv": "2a13f7dd3388c9dfd4ef885958319298943ff6d088c1fccf3e790d0b7c5c49d6",
+    "frozen_gene_groups_folds.csv": "062cd12bfb54f69925d0bed214570dfa991b3905d01effc56d8defcabba3d117",
+    "candidate_score_identity_audit.json": "f93decfa6e5a81ae37470d45f40f0902fa42b7b06de823305da84b09155d7c09",
+    "model_feature_rebuild_audit.json": "afb3ea67ced0d9863b39caea0f4eb6d165dddf5205d0535cbb9b3d38109679cc",
+    "p0_feature_rebuild_environment_audit.json": "6aa03784fb44997b06a2167d2af7f4db50e40279d49dc3c9db6ffcbc50a1c55e",
+    "v7_P0_glucose_decline.csv": "751b497aeeaa4bb77031fe37bfb1823937c5a64961af8264ea0ffa20b4e5982e"
+  },
+  "limits": [
+    "A preliminary three-of-five-fold fit preceded the final eligibility rule; this is post hoc exploratory analysis, not preregistered confirmatory evidence.",
+    "One retrospective external study; no prospective or blinded validation.",
+    "GSE4706 does not report the uptake trajectory required for a matched P0 path replication.",
+    "The endpoint is transcript-response magnitude, not causal mechanism or metabolic-control coefficient change.",
+    "The paired cluster bootstrap is conditional on fixed OOF predictions and does not quantify study-to-study variation.",
+    "M3D/GSE4706 aliquot overlap is strongly disfavored by different platform/study metadata but cannot be categorically excluded.",
+    "No validation of cross-species localization or metabolite-mediated restoration-memory conjectures is possible from this expression dataset."
+  ]
+}

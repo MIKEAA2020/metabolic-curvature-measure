@@ -1,0 +1,462 @@
+{
+  "review_date": "2026-12-07",
+  "status": "PASS_SINGLETON_AT_DECLARED_NUMERICAL_TOLERANCE",
+  "certification_scope": "projection of the solver-reported primary-biomass face onto PGI/G6PDH2r at one fixed environment; no claim about the exact-rational primary-optimal set, full reaction-space fan, or environmental fan",
+  "fan_certificate_interpretation": "the computed normal fan is for this fixed 2D readout projection of the solver-reported biomass face; support widths are resolved at the stated tolerance, and exact affine dimension or exact LP optimality is not claimed",
+  "model_id": "iJO1366",
+  "model_path_from_repository_root": "data/bigg_models/iJO1366.json",
+  "model_sha256": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+  "model_n_reactions": 2583,
+  "model_n_metabolites": 1805,
+  "environment": {
+    "glucose_uptake_capacity": 5.0,
+    "oxygen_uptake_capacity": 22.0,
+    "glucose_exchange_id": "EX_glc__D_e",
+    "oxygen_exchange_id": "EX_o2_e",
+    "all_other_bounds": "unchanged from model JSON"
+  },
+  "primary_biomass_objective_reactions": [
+    "BIOMASS_Ec_iJO1366_core_53p95M"
+  ],
+  "optimal_set_definition": "The numerical support LPs pin c^T v to the stage-1 solver-reported objective value at this environment; this is a floating-point face slice, not an exact-rational primary optimum.",
+  "primary_biomass_objective_at_solver_primal": 0.48465335156067857,
+  "primary_biomass_dual_upper_bound_for_binary_float_lp_data": 0.48465335158819894,
+  "primary_biomass_solver_primal_to_dual_upper_gap": 2.7520374867862074e-11,
+  "stage1_primal_dual_residuals": {
+    "max_primal_bound_violation": 0.0,
+    "max_equality_residual": 3.770157797067242e-12,
+    "max_dual_stationarity_residual": 6.357761539454998e-16,
+    "max_lower_dual_sign_violation": 0.0,
+    "max_upper_dual_sign_violation": 0.0,
+    "primal_dual_objective_gap": 3.7192471324942744e-15,
+    "reconstructed_dual_objective_for_minimization": -0.4846533515606823,
+    "dual_sign_violation_bound_correction": 0.0,
+    "stationarity_residual_bound_correction": 2.7516619599922874e-11,
+    "outward_float_conversion_padding": 3.842797860393282e-17,
+    "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+    "residual_adjusted_dual_lower_bound_for_minimization": -0.48465335158819894,
+    "solver_success": true
+  },
+  "stage1_primal_dual_checks_pass": true,
+  "projection_reactions": [
+    "PGI",
+    "G6PDH2r"
+  ],
+  "projected_coordinate_width_certificates": [
+    {
+      "projected_coordinate": "PGI",
+      "lower_bound_from_negative_direction_dual": 3.0659738607936005,
+      "upper_bound_from_positive_direction_dual": 3.0659738903049534,
+      "certified_width_upper_bound": 2.9511352916955502e-08,
+      "positive_direction_support_certificate": {
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "point": [
+          3.0659738753112036,
+          1.934026124688796
+        ],
+        "support_primal": 3.0659738753112036,
+        "support_dual_upper": 3.0659738903049534,
+        "primal_dual_support_gap": 1.4993749797298506e-08,
+        "residuals": {
+          "max_primal_bound_violation": 0.0,
+          "max_equality_residual": 5.916100942471303e-13,
+          "max_dual_stationarity_residual": 1.2505552149377763e-12,
+          "max_lower_dual_sign_violation": 5.684341886080802e-14,
+          "max_upper_dual_sign_violation": 0.0,
+          "primal_dual_objective_gap": 2.1529444893531036e-12,
+          "reconstructed_dual_objective_for_minimization": -3.0659738753133565,
+          "dual_sign_violation_bound_correction": 2.5568436257117355e-10,
+          "stationarity_residual_bound_correction": 1.4735912541886275e-08,
+          "outward_float_conversion_padding": 4.072219771225338e-17,
+          "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+          "residual_adjusted_dual_lower_bound_for_minimization": -3.0659738903049534,
+          "solver_success": true
+        },
+        "passes_solver_tolerance_checks": true
+      },
+      "negative_direction_support_certificate": {
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "point": [
+          3.065973875281046,
+          1.934026124691905
+        ],
+        "support_primal": -3.065973875281046,
+        "support_dual_upper": -3.0659738607936005,
+        "primal_dual_support_gap": 1.4487445465505289e-08,
+        "residuals": {
+          "max_primal_bound_violation": 0.0,
+          "max_equality_residual": 4.586331314726522e-13,
+          "max_dual_stationarity_residual": 5.4569682106375694e-12,
+          "max_lower_dual_sign_violation": 2.2737367544323206e-13,
+          "max_upper_dual_sign_violation": 0.0,
+          "primal_dual_objective_gap": 3.4630076584107883e-12,
+          "reconstructed_dual_objective_for_minimization": 3.065973875277583,
+          "dual_sign_violation_bound_correction": 5.897504706808832e-10,
+          "stationarity_residual_bound_correction": 1.3894231586314492e-08,
+          "outward_float_conversion_padding": 2.7989134623619785e-16,
+          "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+          "residual_adjusted_dual_lower_bound_for_minimization": 3.0659738607936005,
+          "solver_success": true
+        },
+        "passes_solver_tolerance_checks": true
+      },
+      "passes_tolerance_check": true
+    },
+    {
+      "projected_coordinate": "G6PDH2r",
+      "lower_bound_from_negative_direction_dual": 1.9340261091070765,
+      "upper_bound_from_positive_direction_dual": 1.93402614064571,
+      "certified_width_upper_bound": 3.1538633482597334e-08,
+      "positive_direction_support_certificate": {
+        "direction": [
+          0.0,
+          1.0
+        ],
+        "point": [
+          3.0659738752723853,
+          1.9340261247276147
+        ],
+        "support_primal": 1.9340261247276147,
+        "support_dual_upper": 1.93402614064571,
+        "primal_dual_support_gap": 1.591809528633803e-08,
+        "residuals": {
+          "max_primal_bound_violation": 0.0,
+          "max_equality_residual": 4.035660694512444e-13,
+          "max_dual_stationarity_residual": 1.8189894035458565e-12,
+          "max_lower_dual_sign_violation": 5.684341886080802e-14,
+          "max_upper_dual_sign_violation": 3.552713678800501e-15,
+          "primal_dual_objective_gap": 4.8877124569912667e-11,
+          "reconstructed_dual_objective_for_minimization": -1.9340261246787376,
+          "dual_sign_violation_bound_correction": 9.445777493510832e-10,
+          "stationarity_residual_bound_correction": 1.502239459652872e-08,
+          "outward_float_conversion_padding": 1.4779348935893933e-16,
+          "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+          "residual_adjusted_dual_lower_bound_for_minimization": -1.93402614064571,
+          "solver_success": true
+        },
+        "passes_solver_tolerance_checks": true
+      },
+      "negative_direction_support_certificate": {
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "point": [
+          3.065973875308093,
+          1.934026124691907
+        ],
+        "support_primal": -1.934026124691907,
+        "support_dual_upper": -1.9340261091070765,
+        "primal_dual_support_gap": 1.5584830537207495e-08,
+        "residuals": {
+          "max_primal_bound_violation": 0.0,
+          "max_equality_residual": 1.930157422780354e-12,
+          "max_dual_stationarity_residual": 1.3642420526593924e-12,
+          "max_lower_dual_sign_violation": 1.1368683772161603e-13,
+          "max_upper_dual_sign_violation": 0.0,
+          "primal_dual_objective_gap": 8.705924869900628e-12,
+          "reconstructed_dual_objective_for_minimization": 1.9340261246832011,
+          "dual_sign_violation_bound_correction": 4.078959392472825e-10,
+          "stationarity_residual_bound_correction": 1.5168228480168162e-08,
+          "outward_float_conversion_padding": 1.265378547763345e-16,
+          "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+          "residual_adjusted_dual_lower_bound_for_minimization": 1.9340261091070765,
+          "solver_success": true
+        },
+        "passes_solver_tolerance_checks": true
+      },
+      "passes_tolerance_check": true
+    }
+  ],
+  "projection_indices_in_model_order": [
+    2076,
+    1282
+  ],
+  "projection_ambient_dimension": 2,
+  "projection_affine_dimension_at_declared_tolerance": 0,
+  "projection_dimension_interpretation": "singleton resolved at coordinate-support tolerance",
+  "polygon_vertex_count": 1,
+  "polygon_edge_count": 0,
+  "projected_polygon_vertices_ccw_or_singleton_representative": [
+    [
+      3.0659738752937202,
+      1.9340261246978894
+    ]
+  ],
+  "polygon_area": 0.0,
+  "normal_fan_vertex_cones": [
+    {
+      "vertex_index": 0,
+      "projected_flux_vertex_representative": [
+        3.0659738752937202,
+        1.9340261246978894
+      ],
+      "normal_cone": "R^2 at the singleton scale resolved by the declared tolerance",
+      "fan_type": "single full-dimensional normal cone; no polygon edges"
+    }
+  ],
+  "initial_support_queries": 8,
+  "unique_support_queries_cached": 8,
+  "support_oracle_certificates": [
+    {
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "point": [
+        3.0659738753112036,
+        1.934026124688796
+      ],
+      "support_primal": 3.0659738753112036,
+      "support_dual_upper": 3.0659738903049534,
+      "primal_dual_support_gap": 1.4993749797298506e-08,
+      "residuals": {
+        "max_primal_bound_violation": 0.0,
+        "max_equality_residual": 5.916100942471303e-13,
+        "max_dual_stationarity_residual": 1.2505552149377763e-12,
+        "max_lower_dual_sign_violation": 5.684341886080802e-14,
+        "max_upper_dual_sign_violation": 0.0,
+        "primal_dual_objective_gap": 2.1529444893531036e-12,
+        "reconstructed_dual_objective_for_minimization": -3.0659738753133565,
+        "dual_sign_violation_bound_correction": 2.5568436257117355e-10,
+        "stationarity_residual_bound_correction": 1.4735912541886275e-08,
+        "outward_float_conversion_padding": 4.072219771225338e-17,
+        "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+        "residual_adjusted_dual_lower_bound_for_minimization": -3.0659738903049534,
+        "solver_success": true
+      },
+      "passes_solver_tolerance_checks": true
+    },
+    {
+      "direction": [
+        -1.0,
+        0.0
+      ],
+      "point": [
+        3.065973875281046,
+        1.934026124691905
+      ],
+      "support_primal": -3.065973875281046,
+      "support_dual_upper": -3.0659738607936005,
+      "primal_dual_support_gap": 1.4487445465505289e-08,
+      "residuals": {
+        "max_primal_bound_violation": 0.0,
+        "max_equality_residual": 4.586331314726522e-13,
+        "max_dual_stationarity_residual": 5.4569682106375694e-12,
+        "max_lower_dual_sign_violation": 2.2737367544323206e-13,
+        "max_upper_dual_sign_violation": 0.0,
+        "primal_dual_objective_gap": 3.4630076584107883e-12,
+        "reconstructed_dual_objective_for_minimization": 3.065973875277583,
+        "dual_sign_violation_bound_correction": 5.897504706808832e-10,
+        "stationarity_residual_bound_correction": 1.3894231586314492e-08,
+        "outward_float_conversion_padding": 2.7989134623619785e-16,
+        "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+        "residual_adjusted_dual_lower_bound_for_minimization": 3.0659738607936005,
+        "solver_success": true
+      },
+      "passes_solver_tolerance_checks": true
+    },
+    {
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "point": [
+        3.0659738752723853,
+        1.9340261247276147
+      ],
+      "support_primal": 1.9340261247276147,
+      "support_dual_upper": 1.93402614064571,
+      "primal_dual_support_gap": 1.591809528633803e-08,
+      "residuals": {
+        "max_primal_bound_violation": 0.0,
+        "max_equality_residual": 4.035660694512444e-13,
+        "max_dual_stationarity_residual": 1.8189894035458565e-12,
+        "max_lower_dual_sign_violation": 5.684341886080802e-14,
+        "max_upper_dual_sign_violation": 3.552713678800501e-15,
+        "primal_dual_objective_gap": 4.8877124569912667e-11,
+        "reconstructed_dual_objective_for_minimization": -1.9340261246787376,
+        "dual_sign_violation_bound_correction": 9.445777493510832e-10,
+        "stationarity_residual_bound_correction": 1.502239459652872e-08,
+        "outward_float_conversion_padding": 1.4779348935893933e-16,
+        "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+        "residual_adjusted_dual_lower_bound_for_minimization": -1.93402614064571,
+        "solver_success": true
+      },
+      "passes_solver_tolerance_checks": true
+    },
+    {
+      "direction": [
+        0.0,
+        -1.0
+      ],
+      "point": [
+        3.065973875308093,
+        1.934026124691907
+      ],
+      "support_primal": -1.934026124691907,
+      "support_dual_upper": -1.9340261091070765,
+      "primal_dual_support_gap": 1.5584830537207495e-08,
+      "residuals": {
+        "max_primal_bound_violation": 0.0,
+        "max_equality_residual": 1.930157422780354e-12,
+        "max_dual_stationarity_residual": 1.3642420526593924e-12,
+        "max_lower_dual_sign_violation": 1.1368683772161603e-13,
+        "max_upper_dual_sign_violation": 0.0,
+        "primal_dual_objective_gap": 8.705924869900628e-12,
+        "reconstructed_dual_objective_for_minimization": 1.9340261246832011,
+        "dual_sign_violation_bound_correction": 4.078959392472825e-10,
+        "stationarity_residual_bound_correction": 1.5168228480168162e-08,
+        "outward_float_conversion_padding": 1.265378547763345e-16,
+        "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+        "residual_adjusted_dual_lower_bound_for_minimization": 1.9340261091070765,
+        "solver_success": true
+      },
+      "passes_solver_tolerance_checks": true
+    },
+    {
+      "direction": [
+        0.7071067811865475,
+        0.7071067811865475
+      ],
+      "point": [
+        3.065973875305814,
+        1.9340261246923842
+      ],
+      "support_primal": 3.5355339059314637,
+      "support_dual_upper": 3.5355339106570645,
+      "primal_dual_support_gap": 4.72560079955997e-09,
+      "residuals": {
+        "max_primal_bound_violation": 1.801225835151854e-12,
+        "max_equality_residual": 6.185330025942903e-13,
+        "max_dual_stationarity_residual": 5.684341886080802e-14,
+        "max_lower_dual_sign_violation": 1.1368683772161603e-13,
+        "max_upper_dual_sign_violation": 0.0,
+        "primal_dual_objective_gap": 9.192646643896296e-14,
+        "reconstructed_dual_objective_for_minimization": -3.535533905931555,
+        "dual_sign_violation_bound_correction": 7.104317134576377e-10,
+        "stationarity_residual_bound_correction": 4.015077478500111e-09,
+        "outward_float_conversion_padding": 3.030345811234196e-16,
+        "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+        "residual_adjusted_dual_lower_bound_for_minimization": -3.5355339106570645,
+        "solver_success": true
+      },
+      "passes_solver_tolerance_checks": true
+    },
+    {
+      "direction": [
+        0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "point": [
+        3.065973875328829,
+        1.93402612467117
+      ],
+      "support_primal": 0.8004079304388897,
+      "support_dual_upper": 0.8004079526169039,
+      "primal_dual_support_gap": 2.2178014202900442e-08,
+      "residuals": {
+        "max_primal_bound_violation": 0.0,
+        "max_equality_residual": 1.0964631980137085e-12,
+        "max_dual_stationarity_residual": 1.2505552149377763e-12,
+        "max_lower_dual_sign_violation": 1.1368683772161603e-13,
+        "max_upper_dual_sign_violation": 0.0,
+        "primal_dual_objective_gap": 2.692657208314131e-11,
+        "reconstructed_dual_objective_for_minimization": -0.800407930411963,
+        "dual_sign_violation_bound_correction": 6.934453011808728e-10,
+        "stationarity_residual_bound_correction": 2.1511495513369503e-08,
+        "outward_float_conversion_padding": 1.615653011973344e-17,
+        "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+        "residual_adjusted_dual_lower_bound_for_minimization": -0.8004079526169039,
+        "solver_success": true
+      },
+      "passes_solver_tolerance_checks": true
+    },
+    {
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865475
+      ],
+      "point": [
+        3.065973875272343,
+        1.9340261247276571
+      ],
+      "support_primal": -0.8004079303590059,
+      "support_dual_upper": -0.8004079068637567,
+      "primal_dual_support_gap": 2.34952491906526e-08,
+      "residuals": {
+        "max_primal_bound_violation": 0.0,
+        "max_equality_residual": 3.183009411600324e-13,
+        "max_dual_stationarity_residual": 2.8421709430404007e-12,
+        "max_lower_dual_sign_violation": 1.1368683772161603e-13,
+        "max_upper_dual_sign_violation": 3.552713678800501e-15,
+        "primal_dual_objective_gap": 6.100242533335631e-11,
+        "reconstructed_dual_objective_for_minimization": 0.8004079304200084,
+        "dual_sign_violation_bound_correction": 1.3890000261085333e-09,
+        "stationarity_residual_bound_correction": 2.2167251544501935e-08,
+        "outward_float_conversion_padding": 6.282853590303552e-17,
+        "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+        "residual_adjusted_dual_lower_bound_for_minimization": 0.8004079068637567,
+        "solver_success": true
+      },
+      "passes_solver_tolerance_checks": true
+    },
+    {
+      "direction": [
+        -0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "point": [
+        3.0659738752700423,
+        1.9340261246916808
+      ],
+      "support_primal": -3.5355339059056714,
+      "support_dual_upper": -3.535533888303313,
+      "primal_dual_support_gap": 1.7602358237667204e-08,
+      "residuals": {
+        "max_primal_bound_violation": 0.0,
+        "max_equality_residual": 5.692113447253178e-13,
+        "max_dual_stationarity_residual": 3.410605131648481e-13,
+        "max_lower_dual_sign_violation": 5.684341886080802e-14,
+        "max_upper_dual_sign_violation": 0.0,
+        "primal_dual_objective_gap": 3.1742608541662776e-11,
+        "reconstructed_dual_objective_for_minimization": 3.535533905937414,
+        "dual_sign_violation_bound_correction": 4.218847493575595e-10,
+        "stationarity_residual_bound_correction": 1.721221569753121e-08,
+        "outward_float_conversion_padding": 1.9073512030150114e-16,
+        "dual_bound_evaluation": "exact Fraction arithmetic on the binary-float LP inputs and dual multipliers; result converted to float rounded downward",
+        "residual_adjusted_dual_lower_bound_for_minimization": 3.535533888303313,
+        "solver_success": true
+      },
+      "passes_solver_tolerance_checks": true
+    }
+  ],
+  "completion_iterations": [
+    {
+      "iteration": 1,
+      "classification": "singleton_at_declared_support_tolerance",
+      "n_initial_support_points": 8,
+      "n_distinct_support_points_at_1e-10": 1,
+      "max_coordinate_width_upper_bound": 3.1538633482597334e-08
+    }
+  ],
+  "final_edge_support_certificates": [],
+  "max_projected_width_or_edge_support_excess": 3.1538633482597334e-08,
+  "support_tolerance": 5e-07,
+  "primal_residual_tolerance": 2e-07,
+  "dual_residual_tolerance": 2e-07,
+  "all_projected_set_support_checks_pass": true,
+  "numerical_method": "SciPy linprog with HiGHS; dual lower bounds are re-evaluated with exact Fraction arithmetic on the binary-float LP inputs and solver multipliers, then converted downward; primal feasibility, model construction, and the stage-1 face pin remain floating-point",
+  "limits": [
+    "This is not a full fan in all reaction coordinates.",
+    "It does not certify the environmental fan over a 2D glucose\u2013oxygen domain.",
+    "The projected set is the solver-reported primary-biomass face, not the exact-rational primary-optimal set, pFBA face, or tolerance-banded lexicographic set.",
+    "Exact rational evaluation of the dual residual correction does not make primal feasibility or stage-1 optimality exact; this remains a solver-tolerance numerical certificate."
+  ]
+}

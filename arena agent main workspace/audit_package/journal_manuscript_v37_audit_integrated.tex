@@ -404,6 +404,26 @@ Methods follow it. The quantitative refinement--resolution theorem is
 in Appendix~\ref{sec:theoremB}, with its proofs in the following
 appendices.
 
+\begin{table}[htbp]
+\centering
+\small
+\caption{Claim ledger: mathematical results, computational certificates,
+and biological evidence are reported at separate levels. Detailed
+hypotheses and numerical tolerances remain in the cited sections.}
+\label{tab:claim-ledger}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}X}
+\toprule
+Claim & Object & Hypothesis or evidence scope & Status & Location \\
+\midrule
+Finite piecewise-affine selector & Fixed lexicographic optimizer & Fixed constraint matrix, piecewise-affine right-hand sides, nonempty compact fibers, and a unique final optimizer & Proved conditionally & Proposition~\ref{prop:lexpwa}; Appendix~\ref{sec:techproofs} \\
+Reference-domain response & Stage-3 selected flux map & iJO1366, fixed E22 physiology and selector, on the declared domain $\mathcal D$ & Numerically certified to stated tolerances; outside $\mathcal D$ remains open & Section~\ref{sec:computational}; certificate notes in the repository \\
+Pathwise observation & Sampled second differences and path events & Continuous piecewise-affine trajectory; stencil coverage and nonoverlap conditions as stated & Proved under stated sampling hypotheses & Definition~\ref{def:kmu}; Proposition~\ref{prop:pathdecomp} \\
+Transcript association & Gene-level score and expression response & One matched \emph{E.~coli} carbon-depletion panel; observational comparison & Empirical association; not causal or independent validation & Section~\ref{sec:empirical} \\
+Complete optimal-set fan & Full admissible optimal-flux correspondence & Requires coverage of all readout directions (and, for environmental claims, all cells of the declared domain) & Not certified in this study & Open beyond the selected-map certificate on $\mathcal D$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 % =====================================================================
 \section{The model, pathwise score, and ambient measure}
 \label{sec:measure}
@@ -760,7 +780,7 @@ selection-dependent by construction; the declared tie-break is a
 protocol choice, not an eliminated source of variation. The reported
 robustness analyses compare this protocol with selected alternative
 rules and paths. For the locked reference path, the path/map event split
-is now quantified on $\mathcal D$; the alternative paths are not
+is quantified on $\mathcal D$; the alternative paths are not
 primal--dual certified, and neither the split nor the score is invariant
 by theorem over all paths or selectors. The ambient value--flux coupling
 theorem gives the distributional value--flux decomposition, including
@@ -840,10 +860,7 @@ is atomic on the zero-dimensional cells, with
 where $\mathcal L^p$ is $p$-dimensional Lebesgue measure. Here and
 below, $\det D^2f(\{v\})$ denotes the Monge--Amp\`ere atom at $\{v\}$,
 not the determinant of a matrix-valued Hessian measure. The atom is
-zero if this convex hull is lower-dimensional. In the measured
-$p=2$ canonical fan, the atom is $0.5$ and the vertex-tube Hessian
-mass has log--log slope $1.000$.
-\end{proposition}
+zero if this convex hull is lower-dimensional. \end{proposition}
 
 \begin{proposition}[Dual optimal face identity]\label{prop:dualface}
 Let the affine bounds be $u(\theta)=u_0+U\theta$ and
@@ -870,13 +887,7 @@ its $p$-volume is zero if it is lower-dimensional. This is an
 interior formula. At a boundary point, the extended-real
 subdifferential may also contain the (possibly unbounded) normal cone
 of the parameter domain, so no finite boundary-atom formula is
-asserted. For the verified two-parameter max-flow example, $L=0$;
-the dual-face image for the superdifferential of $\Phi$ is
-$U^\top w^+$, and reflection gives the subdifferential of $-\Phi$
-with the same area. The exact triple-tie solve, LP value, chamber fan,
-and 16-direction optimal-face image agree to the reported numerical
-tolerance; these checks are specific to that example, not a
-verification of every parameterized LP.
+asserted.
 \end{proposition}
 
 \begin{remark}[Layer separation and PhPP positioning]\label{rem:layersep}
@@ -1028,39 +1039,44 @@ for $D^2\Phi$ additionally requires $D^2e=0$. Per-gene attribution
 from an objective contraction alone is not generally defined without
 an additional gene-to-objective attribution rule.
 
-On the deposited examples, the reported selected-biomass gaps at the
-sampled points are at or below the stated $10^{-9}$ tolerance, and the
-reported event-level identities agree to solver precision. These are
-numerical checks only: they do not show that $e$ is affine between
-samples, establish $D^2e=0$, or prove the global regularity assumption.
-The finite selector certificate remains restricted to $\mathcal D$
-and the stated numerical protocol; regularity outside that domain is
-unverified.
 \end{theorem}
 
+\begin{remark}[Numerical checks for the value--flux identity]
+On the deposited examples, selected-biomass gaps at sampled points are
+at or below the stated $10^{-9}$ tolerance, and event-level identities
+agree to solver precision. These checks do not show that $e$ is affine
+between samples, establish $D^2e=0$, or prove the global regularity
+assumption. The finite selector certificate is restricted to $\mathcal D$
+and the stated numerical protocol; regularity outside that domain is
+unverified.
+\end{remark}
+
 \begin{proposition}[Semiconvexity and signed Hessians]\label{prop:semiconvex}
-A continuous piecewise-affine function is semiconvex iff it is convex,
-and semiconcave iff it is concave. For the LP value functions studied
-here, the required semiconvexity constant grows like $1/(2h)$ as the
-smoothing scale $h$ decreases, so semiconvexity gives no uniform
-weakening. Numerically, $\lambda h_{\max}=0.500$ for
-$\lambda\in[1,10^6]$, matching $h_{\max}=1/(2\lambda)$; the numerical
-grid floors above $\lambda\approx10^7$. Nevertheless
-every continuous piecewise-affine $\Phi$, for any GPR structure,
-carries a finite \emph{signed} symmetric Radon Hessian measure on
-its crease skeleton with per-crease sign flags: for the OR-plus-cap
-value function $\min(\max(\theta_1,\theta_2), K)$, the diagonal
-crease density is positive semidefinite (eigenvalues
-$\{0,\sqrt2\}$) and the cap crease negative semidefinite
+On an open convex parameter domain, a continuous piecewise-affine
+function is semiconvex iff it is convex, and semiconcave iff it is
+concave. Every continuous piecewise-affine scalar value function
+carries a locally finite \emph{signed} symmetric Radon Hessian measure
+on its crease skeleton, with per-crease sign flags. For example, for
+the OR-plus-cap value function $\min(\max(\theta_1,\theta_2), K)$,
+the diagonal crease density is positive semidefinite (eigenvalues
+$\{0,\sqrt2\}$) and the cap crease is negative semidefinite
 ($\{-1,0\}$). Concavity is required only by the
 Monge--Amp\`ere layer and the dual-face identity; the signed Hessian
-layer applies to all genes. Under multiplicative activity scaling
-with $\ell \le 0 \le u$, $\Phi = \Psi(a(\theta))$ with $\Psi$
-concave nondecreasing: AND-only (min-tree) GPRs retain concavity,
-top-level OR nodes can break it, and disaggregating isozymes into
-separate reactions restores affine bounds while replacing
-max-semantics by sum-semantics (capacity $1$ vs $2$ at full
-expression) --- a different biological model, not a regularization.
+layer applies to every continuous piecewise-affine value function.
+For finite min/max GPRs with affine activity inputs, assume the
+fixed-matrix LP is feasible with a finite optimum throughout the domain.
+A reference-anchored single-gene knockdown axis $t\in[0,1]$ then makes
+every gate bound affine or constant, so concavity is retained on that
+axis.
+AND-only GPRs also retain concavity when the activity-scaled reaction
+intervals contain zero, $\ell\le0\le u$, because the induced capacity
+map is concave and the LP value is coordinatewise nondecreasing and
+concave in capacities. Concavity can fail under simultaneous
+multi-gene perturbations with OR rules; for example,
+$\max(\theta_1,\theta_2)$ is not concave. For OR-containing rules,
+finite branch refinement gives a continuous piecewise-affine value
+function with the signed crease measure above. The Alexandrov
+Monge--Amp\`ere construction requires the concave class.
 \end{proposition}
 
 \begin{proposition}[Monge--Amp\`ere atoms are determinants, not
@@ -1073,16 +1089,12 @@ $\tfrac12|\det(j_1, j_2)| =
 |\operatorname{conv}\{g_i\}| =
 \tfrac12 |j_1| |j_2| \sin\angle$; the product $|j_1||j_2|$
 overestimates by $2/\sin\angle \ge 2$, with equality iff the jumps
-are orthogonal (measured on $400$ random max-of-affine vertices:
-determinant $=$ fan area to $8.9 \times 10^{-16}$; product/atom
-median $3.296$, minimum exactly $2.000$ (the orthogonal edge case;
-$2.000031$ over random vertices); the $2/\sin\angle$ law to
-$2.5 \times 10^{-12}$; in $p$ dimensions, if exactly $p+1$ cells
+are orthogonal. In $p$ dimensions, if exactly $p+1$ cells
 meet at $v$ and the fan is a simplex with gradients
 $g_0,\ldots,g_p$ and edge matrix
 $J=[g_1-g_0,\ldots,g_p-g_0]$, its atom is
 $|\det J|/p!$. For a nonsimplicial fan, the atom is the full convex-hull
-volume from Proposition~\ref{prop:twolayer}, not a single determinant).
+volume from Proposition~\ref{prop:twolayer}, not a single determinant.
 \end{proposition}
 
 \begin{remark}[Sign and normalization conventions]\label{rem:conventions}
@@ -1097,10 +1109,11 @@ measure coincides with the Alexandrov Hessian measure; outside it,
 the same definition produces the signed layer. All masses in this
 manuscript are unsigned total variations (entrywise $1$-norm for
 matrix atoms, trajectory sums for $\kmu$); Monge--Amp\`ere atoms are
-unsigned $\tfrac12|\det(j_1, j_2)|$ equal to the normal-fan volume,
-normalized to $(1/p!)|\det(j_1,\dots,j_p)|$ for simplex fans in
-dimension $p$ (Proposition~\ref{prop:maatom}). Signed determinants
-appear only in the concave class, where they are nonnegative.
+unsigned subdifferential-polytope volumes, equal in the generic
+planar three-gradient case to $\tfrac12|\det(j_1, j_2)|$ and, for
+simplex fans in dimension $p$, to $(1/p!)|\det(j_1,\dots,j_p)|$
+(Proposition~\ref{prop:maatom}). The normal fan is a distinct object
+in readout-direction space; it is not the Monge--Amp\`ere atom.
 \end{remark}
 
 \begin{remark}[Scope of the value--flux identity]\label{rem:closes}
@@ -1906,7 +1919,7 @@ energy modules (DhaR/Mlc, Crp-2, ArcA-1, ArcA-2).
 \emph{Value-layer comparison.} Under the analyzed protocols, the
 value-attribution diagnostics are sparse and the shadow-price
 associations are weak, while the pathwise score is associated with the
-transcript response. The certified value-slope kinks are now reconstructed at
+transcript response. The certified value-slope kinks are reconstructed at
 the same path corners as $c^\top K\Delta\tau$, but the shadow-price
 proxy and gene-level peak statistic still do not share a validated
 gene-level event estimand. The present comparison therefore does not
@@ -2573,8 +2586,12 @@ protein-state storage, and the static score, protein changes, and
 sequential cycle residual are different objects. Metabolite pools,
 post-translational modifications, protein abundance/turnover, and
 solver-selection effects are distinct hypotheses that require direct
-measurements or targeted perturbations. We state the leading candidate
-mechanism as a falsifiable experimental conjecture, not as a result:
+measurements or targeted perturbations. Prior work has described a
+metabolic flux sensor in \emph{E. coli} (\citep{kochanowski2013}); this
+provides context for flux-associated sensing, not evidence for the
+restoration-memory mechanism considered here. We state the leading
+candidate mechanism as a falsifiable experimental conjecture, not as a
+result:
 \begin{conjecture}[Metabolite-mediated restoration memory]
 Under controlled nutrient transitions and genotype-restoration
 cycles, prespecified branch-metabolite trajectories will explain
@@ -2990,13 +3007,18 @@ Let $\mu_h = D^2 u_h$ and $\mu = D^2u \dvol$. Then:
       $A_F=[\nabla u_h]_F\otimes n_F\,\HH^{p-1}(F)$; these are point
       atoms only when $p=1$. There is no additional Hessian mass on
       lower-dimensional strata.
-\item \textbf{(Weak convergence.)} As the mesh is refined ($h \to 0$),
-      $\mu_h$ converges weakly to the smooth measure: for every
-      smooth test window $\varphi \in C_c^\infty(\Omega)$, the average
-      behavior matches, $\langle \mu_h, \varphi \rangle \to
-      \langle \mu, \varphi \rangle$. Furthermore, this convergence
-      holds in the compactly supported flat
-      Kantorovich--Rubinstein norm ($\|\mu_h - \mu\|_{\KR} \to 0$).
+\item \textbf{(Weak and flat-dual convergence.)} For each matrix entry
+      and each fixed smooth test $\varphi\in C_c^\infty(\Omega)$,
+      $|\langle\mu_h-\mu,\varphi\rangle|
+      \le C h^2\|u\|_{C^2(\Omega)}\|D^2\varphi\|_{L^1(\Omega)}$.
+      For each scalar entry, define the compactly supported
+      Kantorovich--Rubinstein norm by the supremum over
+      $\psi\in C_c^{0,1}(\Omega)$ with $\|\psi\|_\infty\le1$ and
+      $\operatorname{Lip}(\psi)\le1$. Then
+      $\|\mu_h-\mu\|_{\KR}\le
+      C h|\Omega|\|D^2u\|_{L^\infty(\Omega)}$ componentwise.
+      In particular, both weak convergence and compactly supported
+      flat-dual convergence hold as $h\to0$; the rates are different.
 \item \textbf{(Total variation: the exact statement.)} Despite weak
       convergence, the total variation norm of $\mu_h$ does
       \emph{not} converge to the smooth total variation:
@@ -3139,25 +3161,25 @@ $A_{\mathrm{vert}} = (a-b) h^2\, e_x \otimes e_x$,
 $A_{\mathrm{horiz}} = (c-b) h^2\, e_y \otimes e_y$ (there are
 $n(n-1)$ interior edges of each axis orientation and $n^2$ diagonals);
 their \emph{sum} is
-exactly $h^2 H$ (machine-verified to $0.0$), while the entrywise total
-variation per cell is $|a-b| + |c-b| + 4|b|$ against the target
+exactly $h^2 H$ by direct addition, while the entrywise total variation
+per cell is $|a-b| + |c-b| + 4|b|$ against the target
 $|a| + |c| + 2|b|$. These jumps sum algebraically to the correct net
 curvature, but their absolute magnitudes add up with extra geometric
 overhead --- exactly like navigating a grid-based city street layout
 instead of walking as the crow flies. Hence for $u = xy$ the ratio of
 discrete to continuous total variation is exactly $3 - 1/n$, for
 the strictly convex $u = 2x^2 - xy + 2y^2$ it is $1.4 - 1/n$ (measured:
-$2.9922$ and $1.3922$ at $n=128$), and for generic smooth maps $3.6$--$4.4$.
-Total-variation convergence fails generically --- including under
-convexity. The interpolant of a convex function need not be convex on
-this two-dimensional mesh: the diagonal atom can be negative
-semidefinite, so convexity does not create one-signedness. The
-one-dimensional interval case is special because its slopes are
-monotone. Weak convergence against fixed smooth tests holds at rate
-$O(h^2)$ by the interpolation bound. Bounded-Lipschitz and flat-norm
-convergence follows from density of smooth tests plus the uniform
-mass bound; no rate is claimed for those norms here. These are
-different test classes.
+$2.9922$ and $1.3922$ at $n=128$), and the tested smooth-map cases
+range from $3.6$ to $4.4$. These examples show that total-variation
+convergence can fail, including for convex targets. The interpolant of
+a convex function need not be convex on this two-dimensional mesh: the
+diagonal atom can be negative semidefinite, so convexity does not
+create one-signedness. The one-dimensional interval case is special
+because its slopes are monotone. Weak convergence against fixed smooth
+tests holds at rate $O(h^2)$ by the interpolation bound. For the
+componentwise compactly supported bounded-Lipschitz (flat-dual)
+metric, Theorem~\ref{thm:Bprime}(ii) gives an $O(h)$ bound under the
+stated shape-regularity hypotheses. These are different test classes.
 \end{remark}
 
 \begin{proposition}[Two-layer separation and the planar sec law]
@@ -3445,9 +3467,9 @@ measurement of the reconstructed measure; its additional
 reconstruction-to-facet discrepancy is bounded by
 Proposition~\ref{prop:localized-reconstruction}. These finite-range
 density results suggest persistent relative bias but do not prove
-asymptotic nonconvergence. Strong $L^1$ convergence of the raw density
-on general meshes still requires a corrected dual-diamond
-reconstruction. By contrast, Corollary~\ref{cor:smoothed-cell-reconstruction}
+asymptotic nonconvergence. The available argument does not establish strong $L^1$ convergence of
+the raw density on general meshes; a dual-diamond reconstruction with
+a separate stability and consistency proof would be needed. By contrast, Corollary~\ref{cor:smoothed-cell-reconstruction}
 proves strong $L^1$ convergence after matched smoothing under explicit
 scale conditions, without that dual-diamond assumption.
 
@@ -3510,10 +3532,9 @@ of the LP data $(c, S, \ell, u)$ alone: no optimal-flux selection
 rule enters either object. Every measurable selection $v^{*}$ of
 optima reproduces the same $\Phi = c^{\top}v^{*}$, so
 $D^{2}(-\Phi)$ is selection-invariant; the selection acts only on
-the flux layer $D^{2}v^{*}$, whose mass moves by ten orders of
-magnitude between two lexicographic tie-breaks while the value
-layer stays exactly invariant (the controlled follower-variable
-experiment, \S\ref{sec:m1}).
+the flux layer $D^{2}v^{*}$. The controlled follower-variable
+comparison of alternative selections is reported separately in
+\S\ref{sec:v1}.
 
 For the GPR structure, recall that under multiplicative activity
 scaling the capacity of a GPR-constrained reaction is built from
@@ -3539,8 +3560,7 @@ capacity $\max(\theta_{1}, \theta_{2})$, all else unbounded, gives
 $\Phi(\theta_{1},\theta_{2}) = \max(\theta_{1},\theta_{2})$, which
 is convex and concave only if affine: at $\theta_{A} = (1,0)$ and
 $\theta_{B} = (0,1)$ the midpoint $(\tfrac12,\tfrac12)$ violates
-concavity by exactly $\tfrac12$ (the canonical measured violation;
-the random off-diagonal two-gene probe violates by $0.548$).
+concavity by exactly $\tfrac12$.
 \emph{OR-containing rules:} the value function is the maximum of
 finitely many concave piecewise-affine functions, one per branch
 selection, hence continuous piecewise affine, and it carries the
@@ -3573,8 +3593,13 @@ interior of a $k$-cell, the active-gradient hull has dimension at most
 $p-k$; its $p$-volume therefore vanishes when $k>0$. At a vertex $v$,
 the subdifferential is the convex hull of gradients of affine pieces
 active at $v$, and its $p$-volume is the atomic mass there, including
-zero volume in a degenerate fan. In the planar canonical example, the
-atom is $0.5$ and vertex-tube Hessian scaling has slope $1.000$. \qed
+zero volume in a degenerate fan. \qed
+
+\paragraph{Numerical illustration (separate from the proposition).}
+For the canonical planar fan, the computed Monge--Amp\`ere atom is
+$0.5$ and the vertex-tube Hessian-mass scaling has log--log slope
+$1.000$. These finite numerical checks do not establish the general
+polyhedral identities.
 
 \subsection{Proof of Proposition~\ref{prop:dualface}}
 
@@ -3636,6 +3661,62 @@ $x=0$ is the unbounded ray $(-\infty,0]$, whereas at every interior
 $x>0$ the only active slope is $0$. The ray at the boundary is exactly
 the normal-cone contribution that the proposition excludes. \qed
 
+\paragraph{Numerical check for the two-parameter example.}
+In the verified max-flow example, $L=0$; the dual-face image for the
+superdifferential of $\Phi$ is $U^\top w^+$, and reflection gives the
+subdifferential image of $-\Phi$ with the same area. The exact
+triple-tie solve, LP value, chamber fan, and 16-direction optimal-face
+image agree to the reported numerical tolerance. These checks concern
+that example only, not every parameterized LP.
+
+\subsection{Proof of Proposition~\ref{prop:semiconvex}}
+
+For a continuous piecewise-affine scalar function on the open domain,
+cellwise integration by parts gives the signed facet Hessian measure
+$D^2f=\sum_F[\nabla f]_F\otimes n_F\,\HH^{p-1}|_F$. If $f$ is
+convex, its subgradient is monotone, so each facet jump is
+$[\nabla f]_F=\alpha_F n_F$ with $\alpha_F\ge0$; hence every facet
+density is positive semidefinite.
+Conversely, if $f$ is semiconvex, then for some $C\ge0$ the
+distribution $D^2f+C I\,\mathcal L^p$ is positive semidefinite. The
+second term is absolutely continuous with respect to Lebesgue measure,
+whereas the facet Hessian is singular; therefore it cannot cancel any
+negative singular facet density. All facet densities of $D^2f$ must be
+positive semidefinite, so $D^2f$ itself is a positive-semidefinite
+distribution and $f$ is convex. Applying the same argument to $-f$
+proves the semiconcave statement.
+
+For the GPR clauses, assume the fixed-matrix LP remains feasible with a
+finite optimum on the domain, and collect the activity-scaled reaction
+bounds into a capacity vector $a$. When $\ell\le0\le u$, increasing a
+capacity relaxes the feasible set, so the LP value $\Psi(a)$ is
+coordinatewise nondecreasing. The dual representation expresses
+$\Psi$ as an infimum of affine functions of the bound right-hand sides,
+hence $\Psi$ is concave. The composition rule for a concave
+nondecreasing function shows that concave activity maps preserve
+concavity. A finite AND (min) tree of affine activities is concave. On
+a reference-anchored single-gene axis, every other activity equals $1$
+and the varied activity lies in $[0,1]$; each finite min/max node then
+reduces to the varied affine branch or a constant, so the induced
+bounds are affine or constant. In contrast, for the OR capacity
+$a(\theta)=\max(\theta_1,\theta_2)$ and the identity value map
+$\Psi(a)=a$, the resulting value is not concave: its midpoint value
+$1/2$ is below the endpoint average $1$. Finally, a finite min/max GPR map has finitely many polyhedral branch
+cells. On each branch the bounds are affine, and fixed-matrix duality
+gives a continuous piecewise-affine value function of those bounds.
+Refining each branch by its finite LP chamber subdivision gives a
+finite piecewise-affine composition; continuity of the GPR bounds and
+of the value function makes the assembled function continuous across
+branch boundaries. The cellwise integration-by-parts formula above
+therefore supplies its signed Hessian measure, irrespective of global
+concavity. \qed
+
+\paragraph{Numerical semiconvexity check.}
+For the plotted smoothed example, $\lambda h_{\max}=0.500$ over
+$\lambda\in[1,10^6]$, matching $h_{\max}=1/(2\lambda)$; the numerical
+grid floors above $\lambda\approx10^7$. This finite-resolution check
+illustrates the stated example and is not part of the general proof.
+
 \subsection{Proof of Proposition~\ref{prop:maatom}}
 
 At a generic codimension-two vertex of a convex PWL $f$ on
@@ -3656,10 +3737,14 @@ $g_0,\ldots,g_p$, its volume is
 $|\det(g_1-g_0,\ldots,g_p-g_0)|/p!$ by the simplex-volume formula.
 For a nonsimplicial polytope, use its convex-hull volume (or a
 nonoverlapping triangulation), as in Proposition~\ref{prop:twolayer}.
-Machine verification: 400 random max-of-affine vertices,
-determinant $=$ subdifferential-polytope area to $8.9 \times 10^{-16}$, the
-$2/\sin\angle$ law to $2.5 \times 10^{-12}$, orthogonal edge case
-exactly $2$. \qed
+\qed
+
+\paragraph{Numerical checks for the determinant identities.}
+On 400 random max-of-affine vertices, the determinant and
+subdifferential-polytope area agreed to $8.9 \times 10^{-16}$, and the
+$2/\sin\angle$ law agreed to $2.5 \times 10^{-12}$. The orthogonal
+edge case gave exactly $2$. These finite checks supplement, but do not
+replace, the geometric proof.
 
 \subsection{Proof of Theorem~\ref{thm:Bprime}}
 
@@ -3924,11 +4009,9 @@ $d_H(\{x^*(\theta)\},\{x^*(\theta')\})=\|x^*(\theta)-x^*(\theta')\|$,
 so the selector is Lipschitz; the same argument applies to $\pi x^*$.
 \end{proof}
 
-The previous coordinate-pinning proof was withdrawn because its
-projection argument did not encode the universal minimum condition.
-Proposition~\ref{prop:lexpwa} repairs the finite-piecewise-affine
+Proposition~\ref{prop:lexpwa} states the finite-piecewise-affine
 claim under an explicit all-parameter uniqueness hypothesis. The
-model-specific uniqueness obligations are now verified for the fixed
+model-specific uniqueness obligations are certified for the fixed
 reference-physiology protocol on the finite domain
 $\mathcal D=([2,5]\times[9.25,22])\cup([1,2.5]\times[5,22])$ by a
 16-triangle primal--dual certificate, including the full reference
