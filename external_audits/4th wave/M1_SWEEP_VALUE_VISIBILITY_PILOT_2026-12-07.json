@@ -1,0 +1,273 @@
+{
+  "status": "completed_finite_grid_descriptive_pilot",
+  "design": {
+    "parameter_sweep_families": 13,
+    "grid_resolution": "250 points for the three named wild-type environment sweeps; 121 points for the ten deposited knockdown sweeps",
+    "flux_layer_definition": "At each interior sampled node, sum_r |right secant slope_r - left secant slope_r|; event label if this sum exceeds the absolute threshold.",
+    "value_layer_definition": "At the same interior node, absolute difference of the right and left biomass-growth secant slopes; kink label if it exceeds the same absolute threshold.",
+    "threshold": 1e-06,
+    "denominator": "Interior sampled nodes across the 13 archived paths; not independent biological replicates or distinct certified polyhedral events."
+  },
+  "aggregate": {
+    "sweeps": 13,
+    "sweeps_with_any_flux_slope_jump": 11,
+    "sweeps_with_any_biomass_value_kink": 11,
+    "interior_sample_nodes": 1934,
+    "flux_slope_jump_sites": 91,
+    "biomass_value_slope_jump_sites": 41,
+    "coincident_flux_and_value_sites": 41,
+    "flux_only_vs_value_sites": 50,
+    "value_only_vs_flux_sites": 0,
+    "flux_sites_coincident_fraction": 0.45054945054945056,
+    "flux_only_fraction": 0.5494505494505495,
+    "flux_site_fraction_of_all_interior_nodes": 0.04705274043433299
+  },
+  "per_sweep": [
+    {
+      "sweep": "ijo_glucose",
+      "source_file": "download/m1_m3/m1_ijo_glucose.npz",
+      "n_samples": 250,
+      "n_interior_sample_nodes": 248,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 0,
+      "biomass_value_slope_jump_sites": 0,
+      "coincident_flux_and_value_sites": 0,
+      "flux_only_vs_value_sites": 0,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": []
+    },
+    {
+      "sweep": "iml_glucose",
+      "source_file": "download/m1_m3/m1_iml_glucose.npz",
+      "n_samples": 250,
+      "n_interior_sample_nodes": 248,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 6,
+      "biomass_value_slope_jump_sites": 2,
+      "coincident_flux_and_value_sites": 2,
+      "flux_only_vs_value_sites": 4,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.05622489959839358,
+        0.06024096385542169
+      ]
+    },
+    {
+      "sweep": "iml_o2",
+      "source_file": "download/m1_m3/m1_iml_o2.npz",
+      "n_samples": 250,
+      "n_interior_sample_nodes": 248,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 14,
+      "biomass_value_slope_jump_sites": 7,
+      "coincident_flux_and_value_sites": 7,
+      "flux_only_vs_value_sites": 7,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.20883534136546186,
+        0.21285140562248997,
+        0.45381526104417674,
+        0.45783132530120485,
+        0.4618473895582329,
+        0.7309236947791165,
+        0.7349397590361446
+      ]
+    },
+    {
+      "sweep": "kd_aceA",
+      "source_file": "download/m1_m3/m1_kd_aceA.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 0,
+      "biomass_value_slope_jump_sites": 0,
+      "coincident_flux_and_value_sites": 0,
+      "flux_only_vs_value_sites": 0,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": []
+    },
+    {
+      "sweep": "kd_eno",
+      "source_file": "download/m1_m3/m1_kd_eno.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 24,
+      "biomass_value_slope_jump_sites": 11,
+      "coincident_flux_and_value_sites": 11,
+      "flux_only_vs_value_sites": 13,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.21666666666666656,
+        0.22500000000000003,
+        0.3333333333333333,
+        0.3416666666666667,
+        0.4583333333333333,
+        0.4666666666666666,
+        0.475,
+        0.8499999999999999,
+        0.8583333333333333,
+        0.9583333333333333,
+        0.9666666666666667
+      ]
+    },
+    {
+      "sweep": "kd_gltA",
+      "source_file": "download/m1_m3/m1_kd_gltA.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 17,
+      "biomass_value_slope_jump_sites": 6,
+      "coincident_flux_and_value_sites": 6,
+      "flux_only_vs_value_sites": 11,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.6499999999999999,
+        0.6583333333333333,
+        0.8499999999999999,
+        0.8583333333333333,
+        0.95,
+        0.9583333333333333
+      ]
+    },
+    {
+      "sweep": "kd_gnd",
+      "source_file": "download/m1_m3/m1_kd_gnd.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 4,
+      "biomass_value_slope_jump_sites": 2,
+      "coincident_flux_and_value_sites": 2,
+      "flux_only_vs_value_sites": 2,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.8749999999999999,
+        0.8833333333333333
+      ]
+    },
+    {
+      "sweep": "kd_pfkA",
+      "source_file": "download/m1_m3/m1_kd_pfkA.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 7,
+      "biomass_value_slope_jump_sites": 2,
+      "coincident_flux_and_value_sites": 2,
+      "flux_only_vs_value_sites": 5,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.8416666666666666,
+        0.8499999999999999
+      ]
+    },
+    {
+      "sweep": "kd_pgi",
+      "source_file": "download/m1_m3/m1_kd_pgi.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 8,
+      "biomass_value_slope_jump_sites": 2,
+      "coincident_flux_and_value_sites": 2,
+      "flux_only_vs_value_sites": 6,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.6166666666666667,
+        0.6249999999999999
+      ]
+    },
+    {
+      "sweep": "kd_ppc",
+      "source_file": "download/m1_m3/m1_kd_ppc.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 2,
+      "biomass_value_slope_jump_sites": 2,
+      "coincident_flux_and_value_sites": 2,
+      "flux_only_vs_value_sites": 0,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.8666666666666666,
+        0.8749999999999999
+      ]
+    },
+    {
+      "sweep": "kd_rpe",
+      "source_file": "download/m1_m3/m1_kd_rpe.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 2,
+      "biomass_value_slope_jump_sites": 2,
+      "coincident_flux_and_value_sites": 2,
+      "flux_only_vs_value_sites": 0,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.95,
+        0.9583333333333333
+      ]
+    },
+    {
+      "sweep": "kd_tktA",
+      "source_file": "download/m1_m3/m1_kd_tktA.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 3,
+      "biomass_value_slope_jump_sites": 3,
+      "coincident_flux_and_value_sites": 3,
+      "flux_only_vs_value_sites": 0,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.9666666666666667,
+        0.975,
+        0.9916666666666666
+      ]
+    },
+    {
+      "sweep": "kd_zwf",
+      "source_file": "download/m1_m3/m1_kd_zwf.npz",
+      "n_samples": 121,
+      "n_interior_sample_nodes": 119,
+      "threshold": 1e-06,
+      "flux_slope_jump_sites": 4,
+      "biomass_value_slope_jump_sites": 2,
+      "coincident_flux_and_value_sites": 2,
+      "flux_only_vs_value_sites": 2,
+      "value_only_vs_flux_sites": 0,
+      "coincident_normalized_times": [
+        0.8749999999999999,
+        0.8833333333333333
+      ]
+    }
+  ],
+  "crosscheck": "Per-sweep flux and value counts reproduce the deposited E32 M1 summary at the same 1e-6 threshold.",
+  "input_sha256": {
+    "download/m1_m3/m1_ijo_glucose.npz": "d3f704224d8e88ab663d5e7deac5dfb77612ad594a55280513c5c52ea2ca0878",
+    "download/m1_m3/m1_iml_glucose.npz": "58791818db535cf3dc032359c9687c324a1a7cb7e58deae3c09df2927433eb2b",
+    "download/m1_m3/m1_iml_o2.npz": "85f27c2e8a4ec8311ac9570967172e8829eaf50daf51bed9276e7ddbf726a8bd",
+    "download/m1_m3/m1_kd_aceA.npz": "c3b208b38e5b4475750dcd3b4c05036e972038a03d6a5c26d9a5ac5b33c791e9",
+    "download/m1_m3/m1_kd_eno.npz": "cde1a653a6db2484125fd980f3849a036b202e2ebf6f311ae0b60481ec5aed56",
+    "download/m1_m3/m1_kd_gltA.npz": "d3f05a31a0e06c331db309f3fbf5dcb25a159da291e5a32ab59e1c812c4c6d2b",
+    "download/m1_m3/m1_kd_gnd.npz": "3561c58c25f71bcab06cba25a9916293654601e9b52eb51025dba1fb54aeca61",
+    "download/m1_m3/m1_kd_pfkA.npz": "3d170d50f5b893e29e54e8783f320fd1c852957cbd0f9a809cbae85b7869ab56",
+    "download/m1_m3/m1_kd_pgi.npz": "afd99c4ae6e68e0c6bb2ad79d167055444d41960e8dbcf53099e9257411d8470",
+    "download/m1_m3/m1_kd_ppc.npz": "d30c86f41d31fca4028aebc5d79f53e7552038223d42f2dae109d378cf49fdd9",
+    "download/m1_m3/m1_kd_rpe.npz": "020f59742c8754020d8094f24b44711018e396567440e53db818422eeddf0edc",
+    "download/m1_m3/m1_kd_tktA.npz": "934a145bc570b8737d59685c7cb22de7e6284057d02f1bcc68ea334182451b25",
+    "download/m1_m3/m1_kd_zwf.npz": "a1b033f89bb48ea702079a6cf53613b23afbf10b2974b80c3498c107f62d514f",
+    "download/m1_m3/m1_summary.json": "f3523a9d8da413b28745dd47f13ededfece2583f9f78e1144bbd51c097d08b4f",
+    "download/deepseek_bridge/e32_event_measure_stabilization.json": "126c17643fa80df70eb9d2904665815012cfba171895c2a8769ea7037b3649ed"
+  },
+  "interpretation_limits": [
+    "These are sampled finite-difference node labels; a single underlying event may create multiple adjacent stencil labels, and off-grid events are phase-dependent.",
+    "Co-location means coincidence at the same sampled node only; it is not a proof of exact event alignment.",
+    "The sweep panel is purposive and small (13 families), not a random sample of models, conditions, or genes.",
+    "The 50 flux-only labels are not FVA-only events and do not establish a selector-only mechanism; they are only not accompanied by a biomass kink at the same grid node under this sampled output.",
+    "No alternate-optimum ranges were computed, and these paths do not certify the full environmental or optimal-set fan."
+  ]
+}

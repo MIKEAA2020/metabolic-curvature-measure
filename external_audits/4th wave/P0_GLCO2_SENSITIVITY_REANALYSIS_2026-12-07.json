@@ -1,0 +1,142 @@
+{
+  "status": "completed_retrospective_descriptive_posthoc",
+  "design": {
+    "question": "Does the deposited P0 score equal the sampled schedule's input-velocity curvature applied to a fixed selected-flux Jacobian, and how do the resulting glucose-sensitivity ranks compare with maximum associated-flux burden?",
+    "model": "iJO1366 from data/bigg_models/iJO1366.json",
+    "jacobian": "Archived arithmetic mean of eight Jacobians reconstructed from certified stage-3 corner triangles; the source analysis reports pairwise corner-Jacobian max L1 difference 4.27e-10 and locked-path max flux residual 2.18e-11.",
+    "gene_score": "Maximum over reactions associated with each gene; frozen 433-gene roster.",
+    "biological_responses": "Existing V37 M3D table and completed GSE4706 evaluator outcomes; no new outcome fitting.",
+    "posthoc": true
+  },
+  "input_sha256": {
+    "data/bigg_models/iJO1366.json": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+    "arena agent main workspace/v6_path_geometry_common_affine_jacobian.npz": "e9ab6901da56aa5500dc89f73de499890940162249090763f986db9cd2500578",
+    "arena agent main workspace/revision_reproducibility/download/deepseek_bridge_rebuilt/v6_locked_path_fluxes.npz": "27acc2c6614896f08d21560a696b9deca9fcc7f5c812f01cfe86d6b425da4132",
+    "download/deepseek_bridge/v7_P0_glucose_decline.csv": "751b497aeeaa4bb77031fe37bfb1823937c5a64961af8264ea0ffa20b4e5982e",
+    "arena agent main workspace/audit_package/prediction_test/gse4706/model_features.csv": "ca267dda03682b42d703e211cf08d966eaa464f4f162707b4dad839590b1de55",
+    "arena agent main workspace/audit_package/V37_M3D_RESPONSE_PER_GENE.csv": "f1a866d07aa123340be1d26db3d322d41bef1484211297d8dacf0d6132cd9e22",
+    "external_audits/4th wave/GSE4706_EXTERNAL_TRANSFER_PER_GENE_2026-12-07.csv": "397b12ca677cf15f9070fdeb87cc89e86a22be3ce3ea3f3349b97c5dac501767"
+  },
+  "schedule": {
+    "glucose_uptake_capacity_anchors": [
+      5.0,
+      4.2,
+      3.4,
+      2.7,
+      2.0,
+      1.5,
+      1.2,
+      1.0
+    ],
+    "oxygen_uptake_capacity_anchors": [
+      22.0,
+      18.5,
+      15.0,
+      12.0,
+      9.0,
+      7.0,
+      5.5,
+      5.0
+    ],
+    "n_samples": 57,
+    "uniform_time_step": 0.017857142857142856,
+    "max_abs_second_difference_glucose_input_per_h": 1.399999999999995,
+    "max_abs_second_difference_oxygen_input_per_h": 7.0,
+    "note": "The deposited P0 schedule's observed second-difference directions are not environmental random probes."
+  },
+  "algebraic_score_replay": {
+    "n_roster_genes": 433,
+    "n_nonzero_deposited_scores": 424,
+    "n_zero_deposited_scores": 9,
+    "max_abs_error_deposited_vs_K_schedule_replay": 5.886202636418147e-11,
+    "max_abs_associated_oxygen_sensitivity": 1.6547407051912376e-12,
+    "max_oxygen_schedule_contribution_upper_bound": 1.1583184936338663e-11,
+    "interpretation": "For this sampled P0 path, the score is numerically the glucose-sensitivity feature times the prescribed input-velocity change; this is an algebraic model/path identity, not a biological mechanism or crease-specific signal."
+  },
+  "positive_score_feature_comparison": {
+    "denominator": "424/433 genes with nonzero deposited P0 score",
+    "feature_correlations_on_log10_scale": {
+      "glucose_sensitivity_vs_score": {
+        "n": 424,
+        "pearson_r": 0.9999999999999998,
+        "spearman_rho": 0.999889094391982
+      },
+      "score_vs_maximum_flux_burden": {
+        "n": 424,
+        "pearson_r": 0.9999608736179432,
+        "spearman_rho": 0.9999814931935812
+      },
+      "glucose_sensitivity_vs_maximum_flux_burden": {
+        "n": 424,
+        "pearson_r": 0.9999608736179382,
+        "spearman_rho": 0.999876889015908
+      }
+    },
+    "absolute_percentile_rank_gap_glucose_sensitivity_vs_flux_burden": {
+      "median": 0.0,
+      "p90": 0.004716981132075454,
+      "maximum": 0.02712264150943397,
+      "n_genes": 424
+    },
+    "M3D_response_correlations": {
+      "outcome": "max_abs_4time",
+      "n_genes": 424,
+      "predictor_scale": "log10 predictor; outcome as deposited",
+      "correlations": {
+        "glucose_sensitivity": {
+          "n": 424,
+          "pearson_r": 0.39535087217143855,
+          "spearman_rho": 0.42899768501053875
+        },
+        "deposited_score": {
+          "n": 424,
+          "pearson_r": 0.39535087217138326,
+          "spearman_rho": 0.4295826874585082
+        },
+        "maximum_flux_burden": {
+          "n": 424,
+          "pearson_r": 0.396552815222244,
+          "spearman_rho": 0.4300057155088072
+        }
+      },
+      "limitation": "Gene rows share operons and response compilation; these are descriptive associations, not independent validation."
+    }
+  },
+  "GSE4706_outcome_correlations": {
+    "40": {
+      "n_genes": 236,
+      "array_replicate_counts": {
+        "2": 101,
+        "3": 135
+      },
+      "spearman_rho_with_outcome": {
+        "glucose_sensitivity": 0.07907690966761857,
+        "deposited_score": 0.07930264097401761,
+        "maximum_flux_burden": 0.08000917075207499
+      },
+      "posthoc_note": "Descriptive rank correlations only; GSE4706 was already used in the retrospective evaluator and this feature comparison was not pre-specified."
+    },
+    "500": {
+      "n_genes": 422,
+      "array_replicate_counts": {
+        "2": 229,
+        "3": 193
+      },
+      "spearman_rho_with_outcome": {
+        "glucose_sensitivity": -0.049730493189925395,
+        "deposited_score": -0.04988805181457496,
+        "maximum_flux_burden": -0.049649100995661076
+      },
+      "posthoc_note": "Descriptive rank correlations only; GSE4706 was already used in the retrospective evaluator and this feature comparison was not pre-specified."
+    }
+  },
+  "per_gene_csv": "external_audits/4th wave/P0_GLCO2_SENSITIVITY_PER_GENE_2026-12-07.csv",
+  "limitations": [
+    "The glucose-sensitivity feature is algebraically tied to the P0 score on this affine path, so it is not an independent predictor.",
+    "The positive-score P0 genes show almost no sensitivity-versus-burden rank discordance; this panel has little leverage to distinguish those hypotheses.",
+    "The M3D response is retrospective and shares the original compendium context; gene-level dependence is not removed by these correlations.",
+    "GSE4706 is retrospective/post hoc, has no measured uptake trajectory for matching P0, and the separate evaluator's positive-screen gate failed.",
+    "No flux-crease-specific biological prediction is testable on P0 because the audited reference path has no resolved selected-flux Jacobian change.",
+    "This script does not fit new prediction models, perform raw-read processing, or certify a full optimal-set/environmental fan."
+  ]
+}

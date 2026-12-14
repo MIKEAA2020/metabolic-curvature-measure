@@ -905,6 +905,56 @@ gives the distributional decomposition; the pure contraction requires
 $D^2e=0$, which is not implied by the sampled tolerance checks.
 \end{remark}
 
+\subsection{The projected optimal set and its readouts}
+
+A selected flux vector is only one readout of the optimal feasible set.
+Fix an environment $\theta$ and let $P_{\rm bio}(\theta)$ be the
+nonempty compact set of exact primary-biomass-optimal fluxes, before
+parsimonious optimization or a final tie-break. For a fixed linear
+projection $\pi$ to a declared collection of reaction fluxes, write
+$Q(\theta)=\pi P_{\rm bio}(\theta)$ and define its support function
+$H(\theta,w)=\max_{q\in Q(\theta)} w^\top q$.
+
+\begin{proposition}[Support readouts determine a projected optimal set]
+\label{prop:support-set}
+For every nonempty compact convex projected set $Q(\theta)$,
+\[
+Q(\theta)=\bigcap_{w\in\mathbb R^m}
+\{q\in\mathbb R^m:w^\top q\le H(\theta,w)\},
+\qquad
+\partial_w H(\theta,w)=\operatorname*{argmax}_{q\in Q(\theta)}w^\top q.
+\]
+Thus all linear readouts determine the projected set, while one fixed
+readout exposes only one face. Coordinate flux-variability bounds use
+the directions $\pm e_r$; they need not identify joint trade-offs in
+other directions. A finite sample of readout directions can witness a
+difference between two projected sets, but does not certify equality
+of the sets without complete direction coverage or another proof.
+\end{proposition}
+
+\begin{proof}
+The support-function subgradient formula~\citep{danskin1967,rockafellar1970}
+gives the face maximizing $w^\top q$; because $Q(\theta)$ is convex,
+this face equals the stated subdifferential. The inclusion of
+$Q(\theta)$ in the intersection is immediate. If $q\notin Q(\theta)$,
+strict separation of a point from a compact convex set
+\citep{rockafellar1970} supplies a direction $w$ with
+$w^\top q>\max_{x\in Q(\theta)}w^\top x$, excluding $q$ from the
+intersection. \qed
+\end{proof}
+
+The set definition is part of the claim: the exact primary-biomass
+face, the exact growth-and-parsimony face, and a tolerance-banded
+implemented face are different objects. The accompanying iJO1366
+numerical audit concerns only the $(\mathrm{PGI},\mathrm{G6PDH2r})$
+projection at one fixed environment $(5,22)$, pinned to the
+solver-reported primary objective and resolved at its declared
+floating-point tolerance. It is not an exact-rational description of
+$P_{\rm bio}$, a full reaction-space normal fan, or an environmental
+fan. The manuscript's certified flux-map statements therefore remain
+about the declared selector on $\mathcal D$; universal optimal-set
+geometry is not inferred from them.
+
 \subsection{The value--flux coupling}
 
 Under Assumption~\ref{ass:lex}, write
@@ -3959,12 +4009,12 @@ polyhedral and all preceding optimal values are affine on $C$. Then
 $F_{k-1}(\theta)$ is described by fixed linear inequalities in $x$
 with right-hand sides affine in $\theta$. The stage-$k$ problem is
 therefore a multiparametric LP on $C$. Standard basis enumeration (or
-the multiparametric-LP chamber theorem) gives a finite polyhedral
-refinement on which its optimal value is affine and its optimal-face
-graph is polyhedral. The cellwise affine value formulas agree on cell
-boundaries because the parametric LP value is Lipschitz (Hoffman's
-lemma, formalized below), so the induction may pass to a common
-refinement. Finitely many cells at each stage and finitely many stages
+the multiparametric-LP chamber theorem; see~\citep{borrelli2003}) gives
+a finite polyhedral refinement on which its optimal value is affine and
+its optimal-face graph is polyhedral. The cellwise affine value formulas
+agree on cell boundaries because the parametric LP value is Lipschitz by
+Hoffman's lemma (formalized below; see~\citep{hoffman1952}), so the
+induction may pass to a common refinement. Finitely many cells at each stage and finitely many stages
 give a finite common refinement. At the final stage, the
 fiber is a singleton by hypothesis; on each final cell the unique
 optimizer is the affine basic solution associated with an optimal
@@ -3999,7 +4049,7 @@ On each cell, write the stage-$k$ feasible correspondence as
 $F_k(\theta)=\{x:M_kx\le q_k(\theta)\}$ with $M_k$ fixed and
 $q_k$ Lipschitz; the stage value and cutoff functions are Lipschitz by
 the induction above. Hoffman's lemma for a fixed matrix and nonempty
-compact polyhedra gives
+compact polyhedra~\citep{hoffman1952} gives
 $d_H(F_k(\theta),F_k(\theta'))\le\kappa_k\|q_k(\theta)-q_k(\theta')\|$.
 Every stage correspondence is therefore Hausdorff-Lipschitz. The same
 is true after a linear projection, whose projected H-representation
