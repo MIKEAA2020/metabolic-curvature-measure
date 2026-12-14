@@ -134,6 +134,53 @@ engine bracket mismatch; and the BA-prior sectional-curvature
 wording. Do not alter correct manuscript content in response to
 them.
 
+## Opposing recommendations adjudicated
+
+Where the reviews disagree, the following dispositions are binding.
+The default is to strengthen the manuscript by supplying the missing
+proof or hypothesis. A claim is demoted only when the required proof
+is genuinely unavailable, and never merely because a reviewer could
+not see an input file.
+
+| Issue | Review positions | Disposition |
+|---|---|---|
+| Set coend normal form vs. higher coherence | The Set-level normal form and representative-level dinaturality are correct; the higher homotopy coherences are not constructed. | Keep the Set theorem as proved. Attempt a strict/rigidified construction of the higher assembly. If that cannot be completed, split the higher statement into a proof sketch or conjecture while retaining the Set result. |
+| Zeno contraction vs. Zeno limit | The one-step contraction and normalization estimate are sound; the uniform Euler, positivity, and fixed-point rate estimates are incomplete. | First supply the three estimates and retain the convergence theorem. Demote only if the estimates cannot be proved. |
+| Common frame | General incidence-coherent descent is open, while restricted conical-star, controlled-contraction, and locally conical frame results are proved. | State both facts together. Do not call the frame wholly unconstructed, and do not present the restricted theorem as general descent. |
+| Radial-gauge scaling | The bound `d_G(H,I) <= M r ell/2` is correct; it is quadratic only when `r = O(epsilon)`. | Keep the bound and state both regimes. Away from the apex it is `O(epsilon)`, not `O(epsilon^2)`. |
+| Fixed-normal flatness | The transport theorem is correct; it does not by itself obstruct an application-specific identification. | Retain the theorem. Require a comparison map before drawing application conclusions; do not weaken the mathematical result. |
+| All-times viability | The endpoint `J(K)` is not an interior bound; the global-speed and projection/envelope repairs are valid. | Use `K >= 9` with the certified margin and projection, `K >= 13` without the projection, and `K >= 5` only for final-time tracking. Do not revive `K >= 6` or claim necessity/sharpness. |
+| RAF finite enumeration | The union/finite-witness results are correct; scalability is not proved. | Retain the theorems and retitle ``at scale'' language. Do not delete the results or claim asymptotic scalability. |
+| Keio/medium battery | Arithmetic is mostly correct, but E12 is model-relative, E15 is weak, and E16 is medium-dependent. | Verify against the archive. Retain supported numbers, correct the `F_1` rounding, account for dropped calls/genes, and label the evidence model-relative/descriptive rather than causal. |
+| MOMA ordering | The alleged contradiction is false, but ``the latter'' is ambiguous. | Clarify the wording without changing the mathematics. |
+| Nonabelian wall coefficient | The formula is correct in the stated frame; matrix coefficients are frame-dependent. | Add the conjugation law and distinguish invariant norms/spectral quantities from matrix entries. |
+| RAF basin contraction | The finite-time reset and adapted-metric contraction are correct; trace-norm contraction is not implied. | State the metric and timescale explicitly. |
+| Noether theorem | The Hessian-metric theorem is correct; it is not a general Bregman-dynamics result. | Retitle and separate mechanical momentum `J_xi` from algorithmic or metabolic invariants. |
+| BA history and perturbation | The posterior/history identities and distortion-sensitivity bound are correct. | Treat history alignment as a synchronization invariant; do not infer contraction, fixed-point uniqueness, or physical distortion semantics. |
+| Filtered colimits/adapters | The adapter-presented colimit is correct; arbitrary residual-dependent diagrams can fail. | Retitle the theorem and keep the counterexample. Do not present it as a general optic-diagram colimit. |
+| Seven semantic arcs | The Set normal form and binary realization are proved; unrestricted native/semantic identification is not. | Keep the concrete realization with its scope. Do not claim a universal seven-domain identification or biological realization. |
+
+Additional proof obligations to include in the revision:
+
+- state the finite nonfood-closure hypothesis in the RAF witness
+  theorem and retain the infinite counterexample;
+- qualify the RAF quantum fixed-state statement by finite deflationary
+  pruning;
+- make the one-wall scaling theorem's base-point-on-wall and
+  wall-internal-arc hypotheses explicit;
+- state that the noncommutative first-order cancellation uses a
+  single base point;
+- add the one-line proof that the coend relation preserves the normal
+  form for arbitrary representatives;
+- clarify the SO(3) ``coordinate plane'' scope, including translated
+  planes;
+- clarify the MOMA ``the latter'' wording without changing the
+  numbers or the mathematical verdict;
+- distinguish response-graph curvature from transport curvature in
+  the application-facing paragraph;
+- state the independent-product versus jointly-realizable quantifier
+  wherever endpoint separation is used.
+
 ## Implementation workstreams
 
 ### W1. Self-contained review bundle (priority 0)
@@ -180,30 +227,35 @@ Update the Introduction, Conclusion, and Future directions so that:
 Acceptance: no visible statement contradicts the input theorems or
 uses a threshold/status that differs from the cited bridge.
 
-### W3. Proof repairs and status downgrades (priority 1)
+### W3. Proof construction, repair, and claim-strength calibration (priority 1)
 
 Implement the repairs listed under "Confirmed defects or proof gaps"
 that are local to the v52 source. For each item:
 
 1. state the exact missing hypothesis or proof step;
-2. either add the proof/hypothesis or downgrade the environment to a
-   proposition/proof sketch/conjecture;
-3. update all narrative references to the theorem's status;
-4. add a regression check where the statement is machine-checkable.
+2. first attempt the proof or construction, using the strongest
+   available formulation rather than weakening the claim;
+3. if the proof is genuinely out of reach, isolate the proved part
+   and mark only the remaining assembly as a proof sketch, conjecture,
+   or future-work item;
+4. update all narrative references to the theorem's status;
+5. add a regression check where the statement is machine-checkable.
 
-For the higher-categorical results, prefer a strict/rigidified
-construction or an explicit citation to an established
-one. If that is not available, mark the coherence assembly as a
-conjecture and keep only the representative-level algebra as a
-proposition.
+For the higher-categorical results, first attempt a
+strict/rigidified construction or an explicit citation to an
+established one. Only if that fails, separate the proved Set-level
+and representative-level results from the unproved coherence
+assembly.
 
-For the Zeno result, supply the three estimates (uniform Euler,
-closedness/positivity, fixed-time error) or downgrade the convergence
-rate claim.
+For the Zeno result, first supply the uniform Euler estimate,
+closedness/positivity argument, and fixed-time error estimate. The
+contraction and normalization parts are already sound and must not be
+discarded. Demote only the specific rate statement if the estimates
+cannot be completed.
 
 Acceptance: every theorem/proof-sketch/conjecture label matches the
-actual proof, and no later section cites a downgraded result as
-proved.
+actual proof, every demotion has a documented obstruction, and no
+later section cites a downgraded result as proved.
 
 ### W4. Certificate and empirical-scope audit (priority 1)
 
@@ -280,7 +332,7 @@ pending. Do not mark the decision record approved.
    an input, false alarm, or not-checkable with archive dependency.
 3. The main text and all inputs agree on K values, common-frame
    status, theorem strength, and claim scope.
-4. Proof-gap repairs are implemented or the claims are downgraded.
+4. Proof-gap repairs are implemented; every demotion has a documented obstruction.
 5. The v52 verifier, export sync, and new numerical checks pass in
    the pinned environment.
 6. The v51 package remains unchanged and valid.
