@@ -31,7 +31,13 @@ def bootstrap_verify_env():
              f"import sympy; assert sympy.__version__ == '{PINNED_SYMPY}'"],
             capture_output=True)
         if check.returncode == 0:
-            if Path(sys.executable).resolve() != python.resolve():
+            # Compare without resolving symlinks: a venv's bin/python is a
+            # symlink to the base interpreter, so .resolve() would make the
+            # provisioned environment and the calling interpreter compare
+            # equal and the re-exec below would be skipped, leaving the
+            # caller (e.g. a system python3 without pinned sympy) to run
+            # the checks.
+            if Path(sys.executable).absolute() != python.absolute():
                 os.execv(str(python),
                          [str(python), str(Path(__file__).resolve()),
                           *sys.argv[1:]])
