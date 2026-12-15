@@ -167,3 +167,24 @@ Each ledger claim is classified as one of:
 
 Project-owner approval and biological validation are explicitly pending.
 The proposed decision record is not approved.
+
+## Errata (v52, inherited-from-v51 immutable inputs)
+
+The all-times viability envelope certificate display in
+`all_times_viability_bridge.tex:179` states
+
+`c_bE(9)\le 0.7051\cdot0.5752849867537252 <0.4056334432<\eta_{\rm ref}`
+
+but exact rational arithmetic gives
+`0.7051\cdot0.5752849867537252 = 0.40563344416005163852\ldots`,
+which is **not** `<0.4056334432`. The displayed constant `0.4056334432` is
+over-sharp by `1.16005163852...e-09`; the substantive inequality
+`...\approx0.4056334441600516 < \eta_{\rm ref}=0.43048181205` holds.
+
+`all_times_viability_bridge.tex` is an inherited v51 input preserved
+byte-for-byte (see `SHA256SUMS_v52.txt`); it cannot be edited without
+breaking `verify_release_v52.py` v51 preservation. The v52-side
+arithmetic checker `check_viability_arithmetic.py` asserts the correct
+bound `0.4056334441600516... < \eta_{\rm ref}`. Regenerated exports
+copy this display verbatim from the immutable input and therefore also
+retain `0.4056334432`; treat the erratum as authoritative for that line.
