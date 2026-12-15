@@ -1,0 +1,2043 @@
+I would distinguish the two obligations. The ∞-coherent assembly admits a substantially more definitive resolution than the general stratified gluing conjecture. For gluing, I can give a constructive theorem that goes significantly beyond the present one-wall result, including an explicit obstruction criterion, a common-frame construction, and a route to eliminating the general-position restriction on Lipschitz fillings.
+
+I have examined the actual v52 manuscript on your **`arena/9dd14687-metabolic-curvature-measure`** branch, particularly the higher-optics constructions around lines 8227–8460 and the stratified descent problem around lines 792–1130. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/9dd14687-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+My recommendation is not to patch the existing proof sketches. **Replace their underlying mathematical constructions.**
+
+## 1. Executive assessment
+
+| Proof obligation | Proposed resolution | Assessment |
+|---|---|---|
+| Cartesian homotopy-coend ∞-coherent assembly | Indexed categories of trivial bundles constructed inside presheaf slices | **Closable** |
+| General monoidal homotopy-coend optics | Day convolution and free modules over a canonical associative algebra | **Closable** |
+| Compatibility of co-Yoneda normalization with composition | Transport of enriched category structure along an equivalence of quivers | **Closable** |
+| Selected higher feedback over arbitrary cartesian bases | Separate coherent residual construction | Additional proof required |
+| Nonabelian gluing cocycle on finite incidences | Exact incidence groupoid and cycle obstruction | **Closable** |
+| Common-frame construction on finite polyhedral or smoothly conical stars | Radial parallel-transport gauge | **Closable** |
+| Distributional derivative and weak Stokes | Trace cancellation and mollification | **Closable under explicit regularity** |
+| Arbitrary finite Whitney stratification as currently formulated | Requires additional geometric and analytic work | Not yet reliably closed |
+| Seven-domain semantic realization | Requires actual compatible mathematical data | Independent obligation |
+
+These are mathematical assessments, not claims of machine-checked verification or repository integration.
+
+---
+
+# Part I — Closing the ∞-coherent assembly
+
+## 2. The root problem in v52
+
+The manuscript currently establishes the natural equivalence
+
+$$
+\begin{aligned}
+\mathcal O((M,C),(M',C'))
+&=
+\int^{R\in\mathcal C}
+\operatorname{Map}(M\times R,M')
+\times
+\operatorname{Map}(C',C\times R)
+\\
+&\simeq
+\operatorname{Map}(M\times C',M')
+\times
+\operatorname{Map}(C',C).
+\end{aligned}
+$$
+
+This part is correct under the stated cartesian hypotheses.
+
+However, the theorem explicitly records the coherent assembly as unfinished, while the end of its proof appeals to a co-Kleisli construction and effectively asserts that the assembly has been obtained. The preceding general monoidal result is also explicitly presented as a conjecture. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/9dd14687-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+The underlying issue is fundamental:
+
+$$
+\boxed{
+\text{Natural equivalence of mapping spaces}
+\not\Rightarrow
+\text{equivalence of enriched categories}.
+}
+$$
+
+The missing structure includes all composition maps, units, higher associativity homotopies, their compatibility with equivalences of residuals, and the compatibility of those coherences with the coend normalization.
+
+The right solution is to **construct the ∞-category first**, using an established ambient construction, and subsequently compute its mapping spaces.
+
+That reverses the present proof strategy.
+
+---
+
+## 3. Theorem A — Cartesian optic assembly by indexed trivial bundles
+
+This is my preferred proof for the cartesian case. It avoids having to develop an independent theory of parametrized co-Kleisli ∞-categories.
+
+### Theorem
+
+Let $$\mathcal C$$ be a small ∞-category with finite products.
+
+There exists an ∞-category
+
+$$
+\operatorname{Opt}_{\times}(\mathcal C)
+$$
+
+with objects interface pairs $$(M,C)$$ and natural mapping-space equivalences
+
+$$
+\boxed{
+\operatorname{Map}_{\operatorname{Opt}_{\times}(\mathcal C)}
+((M,C),(M',C'))
+\simeq
+\operatorname{Map}_{\mathcal C}(M\times C',M')
+\times
+\operatorname{Map}_{\mathcal C}(C',C).
+}
+$$
+
+Under these equivalences, composition is represented by
+
+$$
+(u_2,v_2)\circ(u_1,v_1)
+=
+\left(
+u_2\circ
+\left\langle
+u_1\circ(\operatorname{id}_M\times v_2),
+\pi_{C''}
+\right\rangle,
+v_1\circ v_2
+\right),
+$$
+
+with identity
+
+$$
+(\pi_M,\operatorname{id}_C).
+$$
+
+These operations carry all higher associative and unital coherences.
+
+Moreover, the homotopy-coend expressions in v52 admit an ∞-coherent category structure for which the co-Yoneda normalizations constitute an equivalence of enriched ∞-categories.
+
+### Proof
+
+#### Step A1. Embed into a category where base change is canonical
+
+Let
+
+$$
+\mathcal P(\mathcal C)
+=
+\operatorname{Fun}(\mathcal C^{op},\mathcal S)
+$$
+
+be the presheaf ∞-category, with Yoneda embedding
+
+$$
+y:\mathcal C\longrightarrow\mathcal P(\mathcal C).
+$$
+
+The Yoneda embedding is fully faithful and preserves existing finite products.
+
+For each $$C$$, consider the slice
+
+$$
+\mathcal P(\mathcal C)_{/yC}.
+$$
+
+Define $$\mathcal T_C$$ as the full subcategory of this slice spanned by the trivial projections
+
+$$
+yM\times yC\longrightarrow yC.
+$$
+
+The use of presheaves is deliberate. The original category need not possess arbitrary pullbacks.
+
+#### Step A2. Compute the fiber mapping spaces
+
+By the universal property of products,
+
+$$
+\begin{aligned}
+&\operatorname{Map}_{\mathcal T_C}
+(yM\times yC,yM'\times yC)
+\\
+&\qquad\simeq
+\operatorname{Map}_{\mathcal P(\mathcal C)}
+(yM\times yC,yM')
+\\
+&\qquad\simeq
+\operatorname{Map}_{\mathcal C}(M\times C,M').
+\end{aligned}
+$$
+
+Thus $$\mathcal T_C$$ realizes precisely the intended contextual computation category.
+
+Importantly, we have not defined composition by hand. It is inherited from an existing ∞-category.
+
+#### Step A3. Obtain coherent substitution
+
+For every arrow
+
+$$
+v:C'\longrightarrow C,
+$$
+
+pullback along $$yv$$ induces
+
+$$
+(yv)^*:
+\mathcal P(\mathcal C)_{/yC}
+\longrightarrow
+\mathcal P(\mathcal C)_{/yC'}.
+$$
+
+Because
+
+$$
+(yM\times yC)\times_{yC}yC'
+\simeq
+yM\times yC',
+$$
+
+this restricts to
+
+$$
+v^*:\mathcal T_C\longrightarrow\mathcal T_{C'}.
+$$
+
+The indexed slice construction is already coherently functorial.
+
+We consequently obtain a genuine functor
+
+$$
+\boxed{
+\mathcal T:
+\mathcal C^{op}\longrightarrow\operatorname{Cat}_\infty.
+}
+$$
+
+This is the decisive point. Substitution coherence is inherited from actual pullback in a presheaf ∞-category, rather than asserted on the basis of generalized-element calculations.
+
+#### Step A4. Unstraighten
+
+Form the cocartesian Grothendieck construction
+
+$$
+\operatorname{Opt}_{\times}(\mathcal C)
+:=
+\int_{\mathcal C^{op}}\mathcal T.
+$$
+
+Its objects are pairs $$(C,M)$$, written in the manuscript's ordering as $$(M,C)$$.
+
+A morphism over $$v:C'\to C$$ is a morphism
+
+$$
+v^*(yM\times yC)
+\longrightarrow
+yM'\times yC'
+$$
+
+in $$\mathcal T_{C'}$$.
+
+The canonical identification of this pullback with the corresponding trivial projection is natural in $$v$$. Therefore the family of fiberwise mapping spaces over the base mapping space is canonically constant up to coherent equivalence.
+
+Consequently,
+
+$$
+\begin{aligned}
+&\operatorname{Map}_{\operatorname{Opt}_{\times}(\mathcal C)}
+((M,C),(M',C'))
+\\
+&\quad\simeq
+\operatorname{Map}_{\mathcal C}(C',C)
+\times
+\operatorname{Map}_{\mathcal C}(M\times C',M').
+\end{aligned}
+$$
+
+This proves the required mapping-space formula.
+
+#### Step A5. Compute composition
+
+Consider
+
+$$
+(M,C)
+\xrightarrow{(u_1,v_1)}
+(M',C')
+\xrightarrow{(u_2,v_2)}
+(M'',C'').
+$$
+
+Cocartesian composition first substitutes $$v_2$$ into the first forward map and then composes in the slice over $$yC''$$.
+
+Its generalized-element expression is
+
+$$
+\boxed{
+(m,c'')
+\longmapsto
+u_2\bigl(u_1(m,v_2(c'')),c''\bigr).
+}
+$$
+
+The backward component is
+
+$$
+c''\longmapsto v_1(v_2(c'')).
+$$
+
+This is exactly the normal-form composition required by v52.
+
+Associativity and unitality, including all higher homotopies, follow from the Grothendieck construction.
+
+They do not require an additional coherence induction.
+
+#### Step A6. Transfer the structure to the homotopy coends
+
+For a chosen set of interface objects, let $$Q_{\mathrm{coend}}$$ denote the space-valued quiver defined by the homotopy coends, and let $$Q_{\mathrm{normal}}$$ denote the quiver just constructed.
+
+The product decomposition and ∞-categorical co-Yoneda lemma give an equivalence of underlying quivers
+
+$$
+\eta:Q_{\mathrm{coend}}\simeq Q_{\mathrm{normal}}.
+$$
+
+The latter carries an associative algebra structure in the monoidal ∞-category of space-valued quivers under convolution.
+
+Transport this associative algebra structure along $$\eta$$.
+
+Explicitly, the resulting binary composition is equivalent to
+
+$$
+\mu_{\mathrm{coend}}
+\simeq
+\eta^{-1}
+\circ\mu_{\mathrm{normal}}
+\circ(\eta\otimes\eta).
+$$
+
+But the transport is performed on the **entire associative algebra structure**, not merely its binary operation.
+
+Hence all higher coherences are transported simultaneously.
+
+The theory of enriched ∞-categories via nonsymmetric ∞-operads supplies the appropriate setting for this construction. ([sas.rochester.edu](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/gepner-haugseng2.pdf?utm_source=openai#page=31))
+
+This proves the theorem. $$\square$$
+
+### Why this resolves the actual obligation
+
+The distinction is important:
+
+- The existing proof identifies the prospective mapping spaces.
+- This proof constructs their ambient ∞-category.
+- The coherent assembly is then inherited and transported, not postulated.
+
+No assumption of cartesian closedness is required.
+
+No assumption of arbitrary pullbacks in $$\mathcal C$$ is required.
+
+No truncation to ordinary categories is required.
+
+**I would promote the cartesian coherent-assembly statement from a proof obligation to a theorem using this construction.**
+
+---
+
+# Part II — A stronger result: closing the noncartesian monoidal conjecture
+
+The previous theorem is sufficient for the cartesian normal form. But the manuscript has a substantially more ambitious conjecture immediately before it.
+
+It asks whether
+
+$$
+\int^{R\in\mathcal V}
+\operatorname{Map}(M\otimes R,M')
+\times
+\operatorname{Map}(C',C\otimes R)
+$$
+
+defines coherent optic mapping spaces for an arbitrary small monoidal ∞-category, without cartesian structure or colimit preservation by the original tensor product. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/9dd14687-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+I think this can also be resolved, using a different construction.
+
+## 4. Theorem B — Optics as the opposite category of free modules
+
+### Statement
+
+Let $$(\mathcal V,\otimes,\mathbb 1)$$ be a small monoidal ∞-category, not necessarily symmetric.
+
+There exists a space-enriched ∞-category with interface objects $$(M,C)$$, whose mapping spaces are naturally equivalent to
+
+$$
+\boxed{
+\operatorname{Opt}_{\mathcal V}(X,Y)
+\simeq
+\int^{R\in\mathcal V}
+\operatorname{Map}_{\mathcal V}(M\otimes R,M')
+\times
+\operatorname{Map}_{\mathcal V}(C',C\otimes R).
+}
+$$
+
+Composition is the residual tensor-product composition in v52, with the declared order $$R\otimes S$$.
+
+### Construction
+
+Define
+
+$$
+\mathcal D=\mathcal V\times\mathcal V^{op},
+$$
+
+with componentwise monoidal structure. Here the second factor is the categorical opposite with the **same tensor order**, not the reversed monoidal product.
+
+Represent an interface $$X=(M,C)$$ by
+
+$$
+d_X=(C,M)\in\mathcal D.
+$$
+
+Equip
+
+$$
+\mathcal P(\mathcal D)
+=
+\operatorname{Fun}(\mathcal D^{op},\mathcal S)
+$$
+
+with Day convolution, written $$\star$$.
+
+The important properties are
+
+$$
+y(d)\star y(e)\simeq y(d\otimes e)
+$$
+
+and separate colimit preservation of $$\star$$.
+
+These belong to the presheaf construction, not to the original tensor product in $$\mathcal V$$. The general operadic Day-convolution framework is available precisely for this purpose. ([arxiv.org](https://arxiv.org/abs/2101.09538?utm_source=openai))
+
+### Step B1. Construct the canonical algebra
+
+Define the presheaf
+
+$$
+A(C,M)=\operatorname{Map}_{\mathcal V}(C,M).
+$$
+
+Its multiplication is induced by tensoring arrows:
+
+$$
+\operatorname{Map}(C,M)
+\times
+\operatorname{Map}(D,N)
+\longrightarrow
+\operatorname{Map}(C\otimes D,M\otimes N).
+$$
+
+Its unit is
+
+$$
+\operatorname{id}_{\mathbb 1}.
+$$
+
+This is a lax monoidal functor
+
+$$
+\mathcal V^{op}\times\mathcal V
+\longrightarrow\mathcal S,
+$$
+
+because the monoidal structure of $$\mathcal V$$ coherently tensors arbitrary finite strings of arrows.
+
+Under the Day-convolution correspondence, it determines an associative algebra
+
+$$
+A\in\operatorname{Alg}_{E_1}(\mathcal P(\mathcal D)).
+$$
+
+This is the central construction.
+
+**The residual calculus is encoded by an actual associative algebra object.**
+
+### Step B2. Identify the algebra as the diagonal homotopy coend
+
+There is a natural equivalence
+
+$$
+A\simeq\int^{R\in\mathcal V}y(R,R),
+$$
+
+where the diagonal expression is understood as the coend of the appropriate two-variable representable diagram, not as a covariant diagonal functor into $$\mathcal V\times\mathcal V^{op}$$.
+
+Indeed, evaluation at $$(C,M)$$ gives
+
+$$
+\begin{aligned}
+\left(\int^R y(R,R)\right)(C,M)
+&\simeq
+\int^R
+\operatorname{Map}(C,R)
+\times
+\operatorname{Map}(R,M)
+\\
+&\simeq
+\operatorname{Map}(C,M).
+\end{aligned}
+$$
+
+The second equivalence is co-Yoneda.
+
+The twisted-arrow formulation of ∞-categorical coends gives a precise model for this expression. ([arxiv.org](https://arxiv.org/abs/2008.03758?utm_source=openai))
+
+### Step B3. Construct free modules
+
+For each interface $$X$$, define the free right $$A$$-module
+
+$$
+F_X=y(d_X)\star A.
+$$
+
+Let
+
+$$
+\mathcal F_A
+\subset
+\operatorname{RMod}_A(\mathcal P(\mathcal D))
+$$
+
+be the full subcategory spanned by these modules.
+
+Define
+
+$$
+\boxed{
+\operatorname{Opt}_{\mathcal V}
+=
+\mathcal F_A^{op}.
+}
+$$
+
+The opposite is essential for obtaining the manuscript's variance convention.
+
+### Step B4. Compute the mapping spaces
+
+By free–forgetful adjunction,
+
+$$
+\begin{aligned}
+\operatorname{Map}_{\operatorname{Opt}}(X,Y)
+&\simeq
+\operatorname{Map}_{\operatorname{RMod}_A}
+(F_Y,F_X)
+\\
+&\simeq
+\operatorname{Map}_{\mathcal P(\mathcal D)}
+(y(d_Y),y(d_X)\star A)
+\\
+&\simeq
+(y(d_X)\star A)(d_Y).
+\end{aligned}
+$$
+
+Using the coend presentation of $$A$$,
+
+$$
+y(d_X)\star A
+\simeq
+\int^R
+y\bigl((C,M)\otimes(R,R)\bigr).
+$$
+
+Evaluating gives
+
+$$
+\begin{aligned}
+\operatorname{Map}_{\operatorname{Opt}}(X,Y)
+&\simeq
+\int^R
+\operatorname{Map}_{\mathcal D}
+((C',M'),(C\otimes R,M\otimes R))
+\\
+&\simeq
+\int^R
+\operatorname{Map}_{\mathcal V}(C',C\otimes R)
+\\
+&\hspace{24mm}\times
+\operatorname{Map}_{\mathcal V}(M\otimes R,M').
+\end{aligned}
+$$
+
+This is exactly the desired homotopy coend.
+
+### Step B5. Recover representative composition
+
+An optic representative with residual $$R$$ is a map
+
+$$
+d_Y\longrightarrow d_X\otimes(R,R).
+$$
+
+A second representative with residual $$S$$ is a map
+
+$$
+d_Z\longrightarrow d_Y\otimes(S,S).
+$$
+
+Composition of their free-module extensions is represented by
+
+$$
+\begin{aligned}
+d_Z
+&\longrightarrow d_Y\otimes(S,S)
+\\
+&\longrightarrow
+(d_X\otimes(R,R))\otimes(S,S)
+\\
+&\longrightarrow
+d_X\otimes(R\otimes S,R\otimes S).
+\end{aligned}
+$$
+
+The last operation is induced by the algebra multiplication of $$A$$; on the diagonal representable generators this multiplication tensors identity arrows.
+
+Unpacking the two components gives
+
+$$
+\widetilde f
+=
+f'\circ(f\otimes\operatorname{id}_S)
+\circ\alpha^{-1}_{M,R,S}
+$$
+
+and
+
+$$
+\widetilde g
+=
+\alpha_{C,R,S}
+\circ(g\otimes\operatorname{id}_S)
+\circ g'.
+$$
+
+These are precisely the formulas in v52.
+
+The unit is represented by
+
+$$
+[\mathbb 1,\rho_M,\rho_C^{-1}].
+$$
+
+All higher coherences are inherited from the right-module ∞-category.
+
+That completes the construction. $$\square$$
+
+---
+
+## 5. Why Theorem B is particularly valuable
+
+It gives a structural interpretation of the optic coend:
+
+$$
+\boxed{
+\text{Full-residual optics}
+=
+\text{opposite of the free-module sector of a canonical Day algebra}.
+}
+$$
+
+The coend is no longer an isolated formula whose coherence must be independently justified at every arity.
+
+It is the mapping-space calculation of an already existing algebraic construction.
+
+It also explains why the original hypotheses are sufficient:
+
+| Requirement | Needed? |
+|---|---|
+| Cartesian tensor | No |
+| Symmetric tensor | No |
+| Closed monoidal structure | No |
+| Dualizable objects | No |
+| Colimits in $$\mathcal V$$ | No |
+| Original tensor preserves colimits | No |
+| Suitable smallness/universe convention | Yes |
+
+For a research manuscript, I would prefer this result to a lengthy informal induction on parenthesizations.
+
+I would nevertheless subject the nonsymmetric Day-convolution conventions and the identification of algebra multiplication with the diagonal generators to dedicated independent proof review before final publication.
+
+---
+
+## 6. What this does not automatically solve
+
+The manuscript separately proposes a selected higher-feedback category with mapping spaces
+
+$$
+\operatorname*{colim}_{R\in\mathcal C^\simeq}
+\operatorname{Map}(M\times R,M')
+\times
+\operatorname{Map}(R\times C',C)
+\times
+\operatorname{Map}(C',R).
+$$
+
+This is not the same construction as the full-residual homotopy coend. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/9dd14687-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+In particular, one retains residual automorphisms, while the other imposes relations involving arbitrary residual morphisms.
+
+The finite counterexample in v52 is important and should be preserved.
+
+The correct logical hierarchy is
+
+$$
+\text{selected feedback}
+\longrightarrow
+\text{coend optics}
+\longrightarrow
+\text{normal-form semantics},
+$$
+
+where the first comparison need not be an equivalence.
+
+Neither Theorem A nor B should be used to claim that selected-feedback coherence has automatically been proved.
+
+---
+
+# Part III — Closing the gluing cocycle
+
+## 7. The root geometric issue
+
+The current manuscript proves one-wall clutching and gives a conditional multiwall holonomy theorem. It then conjectures that suitable incidence coherence, link trivializability, and bounded piecewise connection data imply the required local common-frame structure on a finite Whitney stratification. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/9dd14687-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+This is actually a collection of distinct problems:
+
+1. **Algebraic descent:** Do different sequences of frame identifications agree?
+2. **Topological descent:** Does the quotient form a locally trivial principal bundle?
+3. **Regularity descent:** Can common frames be chosen with controlled derivatives?
+4. **Distributional descent:** Does the resulting connection have singular interface derivatives?
+5. **Surface descent:** Does Stokes hold for the actual Lipschitz fillings used in the holonomy argument?
+
+The existing conjecture bundles all five together.
+
+A reliable resolution should separate them and then prove their relationship.
+
+The most important observation is that the gluing cocycle itself has an exact nonabelian obstruction theory in finite incidence geometry.
+
+---
+
+## 8. Theorem C — Exact nonabelian incidence-cocycle criterion
+
+Consider a finite face-to-face decomposition into closed chambers
+
+$$
+K_1,\ldots,K_N
+$$
+
+of a neighborhood.
+
+For each point $$x$$, let
+
+$$
+I_x=\{i:x\in K_i\}.
+$$
+
+Form the incidence graph $$\Gamma_x$$:
+
+- Its vertices are chambers containing $$x$$.
+- Its edges are chamber adjacencies whose shared wall contains $$x$$.
+- Each oriented edge $$i\to j$$ carries a transition matrix $$g_{ij}(x)\in G$$.
+
+Use the frame convention
+
+$$
+e_j=e_i g_{ij}.
+$$
+
+Assume
+
+$$
+g_{ji}=g_{ij}^{-1}.
+$$
+
+For a path
+
+$$
+p=(i_0,i_1,\ldots,i_k)
+$$
+
+define its ordered transition
+
+$$
+G(p;x)=
+g_{i_0i_1}(x)
+g_{i_1i_2}(x)
+\cdots
+g_{i_{k-1}i_k}(x).
+$$
+
+### Theorem
+
+Suppose $$\Gamma_x$$ is connected.
+
+The following are equivalent:
+
+1. Every closed incidence path has trivial transition product:
+
+   $$
+   G(p;x)=I.
+   $$
+
+2. The transition product between two chambers is independent of the chosen incidence path.
+
+3. There exist matrices $$h_i(x)\in G$$ such that
+
+   $$
+   \boxed{
+   g_{ij}(x)=h_i(x)h_j(x)^{-1}.
+   }
+   $$
+
+4. The transformed frames
+
+   $$
+   \widetilde e_i=e_i h_i
+   $$
+
+   agree at $$x$$ under every incidence identification.
+
+Furthermore, it suffices to check the fundamental cycles associated with a spanning tree of $$\Gamma_x$$.
+
+### Proof
+
+Choose a root chamber $$r$$.
+
+For each chamber $$i$$, choose a path $$p_{ri}$$ from $$r$$ to $$i$$.
+
+Set
+
+$$
+h_i=G(p_{ri};x)^{-1}.
+$$
+
+If all closed path products are trivial, these matrices are path independent.
+
+For every edge $$i\to j$$,
+
+$$
+G(p_{rj};x)=G(p_{ri};x)g_{ij}(x).
+$$
+
+Therefore,
+
+$$
+h_j=g_{ij}^{-1}h_i,
+$$
+
+or equivalently,
+
+$$
+g_{ij}=h_i h_j^{-1}.
+$$
+
+Conversely, this factorization makes every closed product telescope.
+
+Finally, every closed path in a connected graph is generated by the fundamental cycles associated with its non-tree edges. Since the transition products define a group-valued path representation, triviality on these generators implies triviality on every cycle.
+
+$$\square$$
+
+### Exact obstruction
+
+For every non-tree edge $$e$$, define
+
+$$
+\mathfrak D_e(x)=G(p_e;x),
+$$
+
+where $$p_e$$ is its associated fundamental cycle.
+
+Under changes of frames these defects transform by conjugation at the cycle's base vertex.
+
+Therefore,
+
+$$
+\boxed{
+\mathfrak D_e(x)=I
+}
+$$
+
+is gauge invariant.
+
+This provides an explicit, computable obstruction to gluing.
+
+For a connected incidence graph with $$V$$ vertices and $$E$$ edges, precisely
+
+$$
+E-V+1
+$$
+
+fundamental cycle tests suffice at a fixed point.
+
+This statement does not require commutativity of $$G$$.
+
+---
+
+## 9. A counterexample that should be included in the manuscript
+
+Take three planar sectors meeting at the origin.
+
+Let
+
+$$
+A_1=A_2=A_3=0.
+$$
+
+Choose constant transitions
+
+$$
+g_{12}=I,\qquad
+g_{23}=I,\qquad
+g_{31}=Q\neq I.
+$$
+
+Every pairwise tangential matching equation holds:
+
+$$
+0=g_{ij}^{-1}0g_{ij}+g_{ij}^{-1}dg_{ij}.
+$$
+
+Nevertheless,
+
+$$
+g_{12}g_{23}g_{31}=Q\neq I.
+$$
+
+Hence the three frames cannot be consistently identified at the common vertex.
+
+This demonstrates that even perfect pairwise matching does not imply incidence descent.
+
+It also identifies the physical significance of the obstruction: an unsatisfied junction cocycle can produce a nonvanishing limiting loop transformation even when every chamber connection is zero.
+
+That is qualitatively different from ordinary bounded-curvature small-loop holonomy.
+
+**This is not a small technical defect. It separates three genuinely different sources of order effects:**
+
+- smooth curvature;
+- physical resets;
+- inconsistent incidence identifications.
+
+---
+
+# Part IV — Constructing the common frame rather than assuming one
+
+Theorem C is pointwise. The harder issue is whether one obtains regular frames throughout a neighborhood.
+
+For a broad and scientifically meaningful class of stratifications, the answer is yes.
+
+## 10. Theorem D — Constructive common-frame descent by radial gauge
+
+### Geometric hypotheses
+
+Let $$U=B_\rho(0)\subset\mathbb R^d$$ have a finite face-to-face conical chamber decomposition
+
+$$
+U=\bigcup_{i=1}^N K_i.
+$$
+
+Assume:
+
+1. Each chamber is invariant under radial contraction:
+
+   $$
+   x\in K_i,\quad 0\le t\le1
+   \Longrightarrow tx\in K_i.
+   $$
+
+2. Each chamber carries a matrix Lie-group connection $$A_i$$ extending $$C^1$$ to its closure, with uniformly bounded coefficients and first derivatives.
+
+3. Every adjacent pair carries a transition $$g_{ij}$$ extending regularly to the closed wall.
+
+4. Tangential matching holds:
+
+   $$
+   \iota^*A_j=
+   g_{ij}^{-1}(\iota^*A_i)g_{ij}
+   +g_{ij}^{-1}d_Wg_{ij}.
+   $$
+
+5. The apex incidence graph is connected and its transition cocycle is trivial.
+
+6. There are no independent physical reset maps.
+
+### Conclusion
+
+There exist compatible sidewise $$C^1$$ frames $$h_i$$, uniformly bounded along with their inverses and first derivatives, such that
+
+$$
+\boxed{
+h_i^{-1}g_{ij}h_j=I
+}
+$$
+
+on every shared wall.
+
+In the resulting common frame,
+
+$$
+B_i=h_i^{-1}A_i h_i+h_i^{-1}dh_i
+$$
+
+have matching tangential traces and satisfy the radial gauge condition
+
+$$
+\boxed{
+B_i(x)[x]=0.
+}
+$$
+
+Their distributional exterior derivative is bounded and has no singular interface contribution.
+
+### Proof
+
+#### Step D1. Solve the cocycle once, at the apex
+
+By Theorem C, there are constants $$H_i\in G$$ satisfying
+
+$$
+g_{ij}(0)=H_iH_j^{-1}.
+$$
+
+Equivalently,
+
+$$
+g_{ij}(0)H_j=H_i.
+$$
+
+#### Step D2. Extend the apex frames by radial parallel transport
+
+For $$x\in K_i$$, solve
+
+$$
+\frac{d}{dt}P_i(t,x)
+=
+-A_i(tx)[x]P_i(t,x),
+$$
+
+with
+
+$$
+P_i(0,x)=I.
+$$
+
+Define
+
+$$
+h_i(x)=P_i(1,x)H_i.
+$$
+
+Radial invariance ensures the entire path remains in the chamber.
+
+Uniform coefficient bounds give
+
+$$
+\|P_i(t,x)\|,\;
+\|P_i(t,x)^{-1}\|
+\le e^{M_0t|x|}.
+$$
+
+Differentiation of the parameter-dependent ODE gives bounded first derivatives of $$h_i$$.
+
+More explicitly, for a direction $$w$$,
+
+$$
+D_x(A_i(tx)[x])[w]
+=
+t\,DA_i(tx)[w][x]+A_i(tx)[w],
+$$
+
+whose norm is bounded by
+
+$$
+(M_0+\rho M'_0)\|w\|.
+$$
+
+Variation of constants then supplies uniform derivative bounds.
+
+#### Step D3. Prove that matching propagates from the apex
+
+Let $$x\in K_i\cap K_j$$.
+
+The radial path lies entirely in the shared incidence.
+
+The matching identity rearranges to
+
+$$
+d_Wg_{ij}
+=
+g_{ij}A_j-A_i g_{ij}
+$$
+
+on tangent vectors.
+
+Along the radial path,
+
+$$
+\frac{d}{dt}g_{ij}(tx)
+=
+g_{ij}(tx)A_j(tx)[x]
+-
+A_i(tx)[x]g_{ij}(tx).
+$$
+
+Now differentiate
+
+$$
+g_{ij}(tx)P_j(t,x)H_j.
+$$
+
+The $$A_j$$ terms cancel, leaving
+
+$$
+\frac{d}{dt}
+\bigl(g_{ij}(tx)P_j(t,x)H_j\bigr)
+=
+-A_i(tx)[x]
+\bigl(g_{ij}(tx)P_j(t,x)H_j\bigr).
+$$
+
+At $$t=0$$, this has initial value
+
+$$
+g_{ij}(0)H_j=H_i.
+$$
+
+By uniqueness of the matrix ODE,
+
+$$
+g_{ij}(tx)P_j(t,x)H_j
+=
+P_i(t,x)H_i.
+$$
+
+Setting $$t=1$$,
+
+$$
+\boxed{
+g_{ij}(x)h_j(x)=h_i(x).
+}
+$$
+
+Thus the transformed transitions are exactly the identity throughout every shared wall.
+
+#### Step D4. Construct the actual principal bundle
+
+Form the quotient
+
+$$
+P=
+\left(
+\bigsqcup_i K_i\times G
+\right)/\sim
+$$
+
+using the declared transition identifications.
+
+The compatible frames constructed above define a common trivialization
+
+$$
+P\simeq U\times G.
+$$
+
+The finite closed-cover pasting property gives continuity of the resulting local coordinate maps and their inverses.
+
+Hence the quotient is an actual locally trivial principal bundle, not merely a collection of compatible pointwise fibers.
+
+#### Step D5. Prove boundedness of the transformed derivative
+
+Curvature transforms as
+
+$$
+F_{B_i}=h_i^{-1}F_{A_i}h_i.
+$$
+
+Therefore, in the weak sense,
+
+$$
+\boxed{
+dB_i
+=
+h_i^{-1}F_{A_i}h_i-B_i\wedge B_i.
+}
+$$
+
+Both terms on the right are bounded.
+
+This step is especially important because it avoids incorrectly claiming that $$C^1$$ regularity of the original connection automatically gives a $$C^2$$ radial gauge.
+
+Only the exterior derivative of $$B_i$$ is needed, and the curvature identity supplies it without demanding all second derivatives of $$h_i$$.
+
+#### Step D6. Eliminate the interface distribution
+
+On a shared face, the new transition is the identity, so
+
+$$
+\iota^*B_i=\iota^*B_j.
+$$
+
+The surface contribution to the distributional exterior derivative is proportional to
+
+$$
+\nu^\flat\wedge(B_i-B_j).
+$$
+
+Tangential matching means the jump is conormal-valued. Thus
+
+$$
+\nu^\flat\wedge(B_i-B_j)=0.
+$$
+
+For the finite regular chamber decomposition, integration by parts produces no additional lower-dimensional term.
+
+Hence
+
+$$
+\boxed{
+dB=\sum_i\mathbf 1_{K_i^\circ}dB_i\in L^\infty.
+}
+$$
+
+This proves the theorem. $$\square$$
+
+---
+
+## 11. A stronger consequence: the cocycle only needs to be checked at the apex
+
+The preceding proof produces an improvement over the assumptions currently suggested by the manuscript.
+
+For conical incidence geometry, once tangential matching holds,
+
+$$
+\boxed{
+\text{Apex cocycle consistency}
+\Longrightarrow
+\text{full radial incidence consistency}.
+}
+$$
+
+One does not need to independently verify the entire continuum of transition-cycle identities on the conical neighborhood.
+
+The ODE propagates the compatibility automatically.
+
+Equivalently, if $$\mathfrak D_p(tx)$$ denotes a closed incidence-cycle defect along a ray where the entire cycle is defined, then
+
+$$
+\mathfrak D_p(tx)
+=
+P_i(t,x)\mathfrak D_p(0)P_i(t,x)^{-1}.
+$$
+
+In particular,
+
+$$
+\mathfrak D_p(0)=I
+\Longrightarrow
+\mathfrak D_p(tx)=I.
+$$
+
+This is a mathematically useful result because it converts an infinite family of compatibility requirements into a finite nonabelian consistency certificate.
+
+It also gives a much clearer interpretation of what a computational verifier should test.
+
+---
+
+# Part V — A more profound improvement: bypassing weak Stokes for the principal scaling result
+
+This is arguably the strongest geometric improvement available here.
+
+The current manuscript establishes
+
+$$
+H_\varepsilon=I+O(\varepsilon^2)
+$$
+
+by bounding a first line integral through weak Stokes and controlling the higher ordered-integral terms. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/9dd14687-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+That method is valid under its explicit premises. However, the radial gauge construction permits a more direct proof on the conical domain.
+
+## 12. Theorem E — Quadratic holonomy directly from radial curvature control
+
+Under the hypotheses of Theorem D, suppose the common-frame curvature satisfies
+
+$$
+\|F_B\|_\infty\le K.
+$$
+
+Let $$\gamma_\varepsilon$$ be an absolutely continuous loop contained in
+
+$$
+B(0,R\varepsilon)
+$$
+
+with length at most
+
+$$
+L\varepsilon.
+$$
+
+Then
+
+$$
+\boxed{
+\|H_\varepsilon-I\|
+\le
+\exp\left(\frac{KRL}{2}\varepsilon^2\right)-1.
+}
+$$
+
+In particular,
+
+$$
+H_\varepsilon=I+O(\varepsilon^2).
+$$
+
+This conclusion does not require:
+
+- a bounded number of chamber crossings;
+- transverse crossings;
+- an independently constructed filling surface;
+- a general-position assumption;
+- commutativity of the structure group.
+
+### Proof
+
+In radial gauge, the reconstruction identity is
+
+$$
+\boxed{
+B_i(x)[v]
+=
+\int_0^1
+tF_{B_i}(tx)[x,v]\,dt.
+}
+$$
+
+It follows by differentiating the radial-gauge condition and integrating along the ray. With the stated $$C^1$$ input regularity, the same identity follows from differentiation of radial parallel transport, or by smooth chamberwise approximation.
+
+Consequently,
+
+$$
+\|B_i(x)\|
+\le
+\int_0^1tK|x|\,dt
+=
+\frac K2|x|.
+$$
+
+The common tangential traces give the same bound for transport along incidences.
+
+Therefore,
+
+$$
+\begin{aligned}
+\int_{\gamma_\varepsilon}\|B\|
+&\le
+\frac K2
+\sup_t|\gamma_\varepsilon(t)|
+\operatorname{Length}(\gamma_\varepsilon)
+\\
+&\le
+\frac{KRL}{2}\varepsilon^2.
+\end{aligned}
+$$
+
+The ordered-exponential estimate gives
+
+$$
+\|H_\varepsilon-I\|
+\le
+\exp\left(\int_{\gamma_\varepsilon}\|B\|\right)-1.
+$$
+
+Substitution finishes the proof. $$\square$$
+
+### Why this matters
+
+The present common-frame theorem estimates
+
+$$
+\left\|\oint_\gamma A\right\|
+$$
+
+by invoking weak Stokes.
+
+The new proof estimates the complete ordered exponential directly through a gauge in which
+
+$$
+\boxed{B(x)=O(|x|).}
+$$
+
+It therefore resolves the scientific objective of the multiwall scaling result even before the most general version of the weak-Stokes problem has been addressed.
+
+The constants also become curvature-controlled in the chosen radial frame.
+
+That is conceptually cleaner than separately bounding $$dA$$ and the Dyson-series remainder.
+
+---
+
+# Part VI — Removing the general-position restriction for Lipschitz fillings
+
+Although Theorem E avoids needing weak Stokes for small-loop scaling, the broader differential-geometric result remains worth proving.
+
+The manuscript's existing finite-cell proposition assumes general position for the filling. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/9dd14687-metabolic-curvature-measure/companion_v52_work/manuscript/companion_categorical_v52.txt))
+
+There is a way to go further.
+
+## 13. Theorem F — Weak Stokes on arbitrary Lipschitz simplices
+
+Suppose a finite polyhedral decomposition carries piecewise continuous matrix-valued forms $$B_i$$ and $$D_i$$, extending continuously to their closed cells, such that:
+
+1. $$dB_i=D_i$$ distributionally in each chamber.
+2. Tangential traces of the $$B_i$$ agree on every incidence.
+3. Tangential traces of the $$D_i$$ agree on every incidence.
+4. Both families are uniformly bounded.
+
+Define their values on a lower stratum by their common tangential restrictions.
+
+Then for every compactly supported Lipschitz singular $$2$$-simplex
+
+$$
+\sigma:\Delta^2\longrightarrow U
+$$
+
+one has
+
+$$
+\boxed{
+\int_{\partial\Delta^2}\sigma^*B
+=
+\int_{\Delta^2}\sigma^*D.
+}
+$$
+
+The same holds for finite Lipschitz chains.
+
+### Proof
+
+By distributional interface cancellation,
+
+$$
+dB=D.
+$$
+
+Let $$\rho_\delta$$ be a smooth approximate identity inside the chart, and put
+
+$$
+B_\delta=\rho_\delta*B,
+\qquad
+D_\delta=\rho_\delta*D.
+$$
+
+Then
+
+$$
+dB_\delta=D_\delta.
+$$
+
+Ordinary Stokes for smooth forms and Lipschitz simplices gives
+
+$$
+\int_{\partial\Delta^2}\sigma^*B_\delta
+=
+\int_{\Delta^2}\sigma^*D_\delta.
+$$
+
+It remains to pass to the limit.
+
+At almost every parameter point $$z$$ for which $$\sigma(z)$$ lies in a stratum $$S$$,
+
+$$
+D\sigma_z(T_z\Delta^2)
+\subseteq
+T_{\sigma(z)}S.
+$$
+
+This follows at differentiability and density points of the corresponding preimage of $$S$$, using local defining functions for the stratum.
+
+Because there are finitely many cells and their traces agree on vectors tangent to $$S$$, mollification converges on those tangent vectors even when the ambient normal coefficients jump.
+
+Therefore,
+
+$$
+\sigma^*B_\delta\longrightarrow\sigma^*B,
+\qquad
+\sigma^*D_\delta\longrightarrow\sigma^*D
+$$
+
+almost everywhere in the relevant dimensions, with the analogous statement on the boundary.
+
+Uniform boundedness of the forms and the Lipschitz bound on $$\sigma$$ give integrable dominating functions.
+
+Dominated convergence yields the required identity. $$\square$$
+
+### Application to the radial construction
+
+For Theorem D, define
+
+$$
+D_i=h_i^{-1}F_{A_i}h_i-B_i\wedge B_i.
+$$
+
+These forms extend continuously to the closed chambers under the stated extension regularity.
+
+On a shared face, matching of the connection induces matching of its tangential curvature, by the gauge transformation law restricted to that face. Together with matching of $$B_i$$, this supplies the tangential matching of $$D_i$$.
+
+For clean implementation, I would explicitly require the regularity needed to differentiate the restricted matching identities, or derive them distributionally on each face.
+
+The conclusion is then weak Stokes for arbitrary Lipschitz fillings, including fillings containing two-dimensional portions of interfaces.
+
+### Why the extra trace argument is essential
+
+An ambient $$L^\infty$$ equivalence class alone does not canonically specify its pullback to an arbitrary lower-dimensional surface.
+
+Thus
+
+$$
+dB\in L^\infty
+$$
+
+by itself is insufficient justification for every Lipschitz-surface integral appearing in the manuscript.
+
+The matched stratified representatives are what make the stronger assertion meaningful.
+
+---
+
+# Part VII — The actual categorical gluing construction
+
+The previous results solve concrete geometric descent. The manuscript also seeks a categorical formulation of the gluing operation.
+
+There is a clean construction that does not require inventing a general higher-stack theory of singular connections.
+
+## 14. Theorem G — Effective incidence descent as an equivalence of groupoids
+
+Fix a finite regular polyhedral decomposition $$K$$.
+
+For every closed face $$F$$, let
+
+$$
+\mathsf{Conn}_G(F)
+$$
+
+be the groupoid whose:
+
+- objects are principal $$G$$-bundles on $$F$$ with connections of the declared regularity;
+- arrows are connection-preserving bundle isomorphisms.
+
+For each incidence $$F\subseteq K_i$$, let restriction mean tangential pullback.
+
+Define the incidence-descent groupoid $$\mathsf{Desc}_G(K)$$ to consist of:
+
+1. Chamber bundles with connections $$(P_i,A_i)$$.
+2. Connection-preserving identifications on shared faces.
+3. Compatible induced identifications on all lower faces.
+4. Identity and cocycle equations on actual multiple incidences.
+
+Morphisms are chamberwise bundle isomorphisms intertwining all incidence identifications.
+
+Let $$\mathsf{PWConn}_G(|K|)$$ be the groupoid of locally trivial global principal bundles with piecewise connections and the declared matching regularity, with chamberwise regular gauge isomorphisms.
+
+Then, under the local conical hypotheses above,
+
+$$
+\boxed{
+\mathsf{PWConn}_G(|K|)
+\simeq
+\mathsf{Desc}_G(K).
+}
+$$
+
+### Proof
+
+The restriction functor is immediate.
+
+**Essential surjectivity.** Given descent data, glue the chamber bundles using the incidence identifications. The cocycle equations make the local fiber identifications consistent. Theorem D supplies common local frames around each incidence point, proving local triviality of the quotient. The matched sidewise connections define the required piecewise connection.
+
+**Full faithfulness.** A compatible family of chamberwise bundle isomorphisms respects the quotient relation and therefore descends to a unique global bundle isomorphism. Conversely, every global isomorphism restricts to a compatible family.
+
+Thus restriction is fully faithful and essentially surjective. $$\square$$
+
+### Higher-coherence interpretation
+
+The nerve of a groupoid is a $$1$$-truncated space.
+
+Consequently, for this declared geometry, the higher simplices of the nerve encode compositions of ordinary isomorphisms, and no independent higher automorphism data are required beyond the groupoid descent laws.
+
+This gives a genuine coherent categorical realization of the clutching problem for ordinary principal bundles with piecewise connections.
+
+It does **not** claim descent for arbitrary higher bundles, noninvertible transitions, gerbes, or an unrestricted stratified $$2$$-stack.
+
+This distinction is mathematically beneficial: the categorical dimension is dictated by the geometric objects actually being glued.
+
+---
+
+# Part VIII — How far can we generalize beyond conical stars?
+
+## 15. Replace radial geometry with a controlled contraction
+
+The conical assumption is not the deepest hypothesis in the proof.
+
+What is actually needed is an incidence-preserving contraction
+
+$$
+H:[0,1]\times U\longrightarrow U
+$$
+
+satisfying
+
+$$
+H(0,x)=x_0,\qquad H(1,x)=x,
+$$
+
+and
+
+$$
+H(t,K_i)\subseteq K_i.
+$$
+
+For the quantitative result, assume
+
+$$
+\|\partial_tH(t,x)\|
+\le a|x-x_0|
+$$
+
+and
+
+$$
+\|D_xH(t,x)\|\le b(t)
+$$
+
+with
+
+$$
+b\in L^1([0,1]).
+$$
+
+Assume additionally sufficient chamberwise regularity and derivative control for parameter-dependent parallel transport.
+
+Then one transports compatible initial frames along
+
+$$
+t\longmapsto H(t,x)
+$$
+
+instead of radial segments.
+
+The curvature variation formula gives
+
+$$
+B(x)[v]
+=
+\int_0^1
+\widehat F(t,x)
+\bigl[
+\partial_tH(t,x),D_xH(t,x)v
+\bigr]\,dt,
+$$
+
+where $$\widehat F$$ denotes curvature expressed in the transported frame.
+
+Hence
+
+$$
+\boxed{
+\|B(x)\|
+\le
+aK\|b\|_{L^1}|x-x_0|.
+}
+$$
+
+The resulting holonomy bound is
+
+$$
+\boxed{
+\|H_\varepsilon-I\|
+\le
+\exp\left(
+aK\|b\|_{L^1}RL\varepsilon^2
+\right)-1.
+}
+$$
+
+The radial construction is recovered by taking
+
+$$
+a=1,\qquad b(t)=t.
+$$
+
+This is the real generalization of Theorem D.
+
+It covers smoothly conical coordinate images with controlled coordinate derivatives and potentially considerably more general stratified neighborhoods.
+
+### The remaining Whitney issue
+
+What I would **not** do is claim that every finite Whitney stratification automatically has a contraction satisfying all these metric and derivative estimates.
+
+Topological conicality and quantitatively controlled differentiable conicality are different statements.
+
+The present conjecture invokes finite Whitney stratification and bounded connection data, but the regularity of the geometric trivializations is itself part of what must be proved.
+
+That is where a genuine remaining mathematical problem lies.
+
+The strongest defensible status is therefore:
+
+$$
+\boxed{
+\begin{array}{c}
+\text{Finite polyhedral stars: proved}\\
+\text{Controlled conical stars: proved under explicit regularity}\\
+\text{Controlled stratified contractions: proved under explicit regularity}\\
+\text{Arbitrary finite Whitney stratifications: unresolved}
+\end{array}
+}
+$$
+
+This is not merely narrowing the claim. It identifies a precise geometric mechanism and removes several previously assumed conclusions.
+
+---
+
+# Part IX — Computational certificate and falsification strategy
+
+## 16. What should be independently executable
+
+The gluing result has an advantage over the abstract higher-category construction: substantial portions admit exact computational certificates.
+
+I would introduce the following artifact structure for the next manuscript revision.
+
+```text
+companion_v53_work/
+  higher_optics/
+    cartesian_indexed_slice_proof.md
+    day_algebra_free_module_proof.md
+    variance_and_coherence_audit.md
+    residual_composition_fixture.py
+    independent_optic_checker.py
+
+  incidence_descent/
+    incidence_descent_theorem.md
+    controlled_contraction_theorem.md
+    incidence_schema.json
+    verify_incidence_cocycle.py
+    verify_radial_gauge.py
+    verify_distributional_matching.py
+    independent_incidence_checker.py
+
+  certificates/
+    nonabelian_positive_fixture.json
+    nonabelian_obstruction_fixture.json
+    junction_cycle_certificate.json
+    radial_curvature_bounds.json
+
+  proof_status/
+    dependency_graph.json
+    theorem_acceptance_matrix.md
+    independent_review.md
+```
+
+The numerical parts must be carefully distinguished from the general theorems.
+
+### Exact nonabelian fixture
+
+Choose
+
+$$
+H_1=I,
+$$
+
+$$
+H_2=
+\begin{pmatrix}
+1&0&0\\
+0&0&-1\\
+0&1&0
+\end{pmatrix},
+\qquad
+H_3=
+\begin{pmatrix}
+0&0&1\\
+0&1&0\\
+-1&0&0
+\end{pmatrix}.
+$$
+
+These are noncommuting rotations in $$SO(3)$$.
+
+Set
+
+$$
+g_{ij}=H_iH_j^{-1}.
+$$
+
+Then
+
+$$
+g_{12}g_{23}g_{31}=I
+$$
+
+exactly, with integer matrix entries.
+
+A negative fixture is obtained by replacing one transition, together with its inverse, so that the fundamental-cycle product becomes nonidentity.
+
+An exact checker needs no floating-point tolerance for this example.
+
+### Minimal exact reference verifier
+
+```python
+from collections import deque
+
+
+I = (
+    (1, 0, 0),
+    (0, 1, 0),
+    (0, 0, 1),
+)
+
+
+def mul(A, B):
+    return tuple(
+        tuple(
+            sum(A[i][k] * B[k][j] for k in range(3))
+            for j in range(3)
+        )
+        for i in range(3)
+    )
+
+
+def transpose(A):
+    return tuple(zip(*A))
+
+
+def det(A):
+    a, b, c = A[0]
+    d, e, f = A[1]
+    g, h, i = A[2]
+
+    return (
+        a * (e * i - f * h)
+        - b * (d * i - f * g)
+        + c * (d * h - e * g)
+    )
+
+
+def check_so3(A):
+    if mul(transpose(A), A) != I or det(A) != 1:
+        raise ValueError("Not an exact SO(3) matrix")
+
+
+def verify_incidence(vertices, edges, root):
+    """
+    edges[(i,j)] = g_ij, with both orientations supplied.
+    Exact integer SO(3) fixture verifier.
+    """
+    vertices = set(vertices)
+
+    if root not in vertices:
+        raise ValueError("Invalid root")
+
+    adjacency = {v: [] for v in vertices}
+
+    for (i, j), gij in edges.items():
+        if i not in vertices or j not in vertices:
+            raise ValueError("Unknown vertex")
+
+        check_so3(gij)
+
+        if edges.get((j, i)) != transpose(gij):
+            raise ValueError("Inverse transition mismatch")
+
+        adjacency[i].append(j)
+
+    H = {root: I}
+    queue = deque([root])
+
+    while queue:
+        i = queue.popleft()
+
+        for j in adjacency[i]:
+            if j not in H:
+                H[j] = mul(transpose(edges[i, j]), H[i])
+                queue.append(j)
+
+    if set(H) != vertices:
+        raise ValueError("Disconnected incidence graph")
+
+    defects = {}
+
+    for (i, j), gij in edges.items():
+        defect = mul(mul(transpose(H[i]), gij), H[j])
+
+        if defect != I:
+            defects[i, j] = defect
+
+    return {
+        "consistent": not defects,
+        "frames": H,
+        "defects": defects,
+    }
+
+
+Rx = (
+    (1, 0, 0),
+    (0, 0, -1),
+    (0, 1, 0),
+)
+
+Ry = (
+    (0, 0, 1),
+    (0, 1, 0),
+    (-1, 0, 0),
+)
+
+assert mul(Rx, Ry) != mul(Ry, Rx)
+
+H = {1: I, 2: Rx, 3: Ry}
+
+edges = {
+    (i, j): mul(H[i], transpose(H[j]))
+    for i in H
+    for j in H
+    if i != j
+}
+
+positive = verify_incidence(H, edges, 1)
+assert positive["consistent"]
+
+bad = dict(edges)
+bad[3, 1] = I
+bad[1, 3] = I
+
+negative = verify_incidence(H, bad, 1)
+assert not negative["consistent"]
+```
+
+This verifies the exact algebraic part of the incidence certificate for the declared fixture.
+
+It does not prove the infinite-dimensional regularity theorem, and I have not executed or committed this code.
+
+### Required falsification tests
+
+| Test | Required outcome |
+|---|---|
+| Consistent noncommuting transitions | Pass |
+| Single corrupted transition with matching inverse | Fail |
+| Correct pairwise wall matching but incorrect junction cycle | Fail |
+| Gauge conjugation of consistent data | Pass |
+| Gauge conjugation of inconsistent data | Fail |
+| Disconnected incidence graph | Report insufficient connectivity |
+| Physical reset presented as a transition | Reject or separately classify |
+| Normal jump with matched tangential traces | Pass |
+| Tangential jump | Fail distributional matching |
+| Residual permutation symmetry in selected optics | Retain automorphism |
+| Full finite cartesian coend normalization | Homotopically discrete |
+
+The last two tests are important because the higher-optics construction must preserve the non-equivalence already demonstrated by the manuscript.
+
+---
+
+# Part X — Recommended manuscript decisions
+
+## 17. Replace the current obligations with a dependency hierarchy
+
+I would organize the categorical results as
+
+$$
+\begin{array}{c}
+\text{Day convolution}\\
+\downarrow\\
+\text{Canonical mapping-space algebra}\\
+\downarrow\\
+\text{Free-module optic construction}\\
+\downarrow\\
+\text{Full-residual monoidal optic ∞-category}\\
+\downarrow\\
+\text{Cartesian co-Yoneda normal form}\\
+\downarrow\\
+\text{Indexed trivial-bundle interpretation}.
+\end{array}
+$$
+
+The geometric results should be organized independently:
+
+$$
+\begin{array}{c}
+\text{Incidence graph and transition data}\\
+\downarrow\\
+\text{Exact nonabelian cycle obstruction}\\
+\downarrow\\
+\text{Compatible initial frames}\\
+\downarrow\\
+\text{Controlled parallel-transport extension}\\
+\downarrow\\
+\text{Effective principal-bundle descent}\\
+\downarrow\\
+\text{Radial curvature reconstruction}\\
+\downarrow\\
+\text{Quadratic multiwall holonomy}.
+\end{array}
+$$
+
+Weak Stokes should then appear as a complementary theorem, rather than as the only available route to small-loop scaling.
+
+---
+
+## 18. Final proof-status recommendation
+
+| Current v52 result | Proposed disposition |
+|---|---|
+| Homotopy-coend optics in a monoidal ∞-category | Replace conjecture with Theorem B, subject to independent categorical review |
+| Homotopy coend normal form over a cartesian higher base | Upgrade to coherent assembly theorem via Theorem A |
+| Finite selected-feedback comparison | Retain |
+| General selected higher feedback | Keep separate until its residual-groupoid coherences are established |
+| Local one-wall clutching | Retain as elementary special case |
+| General incidence-common-frame conjecture | Split into exact obstruction, constructive descent, and remaining Whitney regularity question |
+| Finite-cell weak Stokes | Strengthen via matched traces and mollification |
+| Common-frame multiwall estimate | Retain and supplement with direct radial curvature estimate |
+| General stratified categorical gluing | Prove effective ordinary bundle-groupoid descent on controlled stars |
+| Seven-domain common realization | Keep as an independent construction obligation |
+
+## Bottom line
+
+I believe there are **two particularly substantial mathematical improvements** here.
+
+First,
+
+$$
+\boxed{
+\operatorname{Opt}_{\mathcal V}
+\simeq
+\left(
+\text{free-module sector of the canonical Day algebra}
+\right)^{op}.
+}
+$$
+
+This addresses the root of the ∞-coherence obligation by realizing the entire optic category inside an already coherent algebraic framework.
+
+Second,
+
+$$
+\boxed{
+\text{Trivial incidence defect}
++
+\text{matched radial transport}
+\Longrightarrow
+\text{common frame}
+\Longrightarrow
+\text{quadratic holonomy}.
+}
+$$
+
+This turns the gluing problem into an explicit obstruction-and-construction theorem, with a finite certificate in the conical setting.
+
+**I would regard the cartesian ∞-coherent assembly and the finite controlled-incidence gluing problem as mathematically closable, rather than as speculative future work.** The stronger unrestricted Whitney assertion should remain a precisely isolated open question until its geometric regularity assumptions are independently resolved.
+
+That is a considerably stronger position than v52 presently occupies, without conflating a proposed proof, an independently reviewed theorem, an executable certificate, and a biological realization.
