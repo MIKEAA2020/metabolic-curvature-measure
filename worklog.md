@@ -8313,3 +8313,37 @@ Stage Summary:
   (download/ and scripts/audit_companion_v21/) and the repository
   (committed as c06acd4 and pushed to origin/main together with this
   worklog entry). Manuscript v21 unchanged.
+
+---
+Task ID: v52-decision-record-review-adjudication
+Agent: main agent
+Task: User pasted, without an instruction, an external review verdict on the
+v52 "proposed decision record: binary semantic realization".
+
+Work Log:
+- Located the reviewed record: companion_v52_work/semantic_realization/
+  DECISION_RECORD_PROPOSED.md (123 lines, blob a5382f0d) on the arena
+  branches arena/9dd14687 and arena/c19b87ca (up to 597b5e8). Not on main,
+  not in the workspace. A 129-line replacement (blob acb6c28d) was
+  committed on arena/c19b87ca at 2e6a1da (2026-12-17) with a regenerated
+  manifest.
+- Read both record versions, the three verification scripts (408, 81, 128
+  lines; identical on both branches), their result files and the
+  manuscript section they transcribe (semantic_realization_v52.tex, 232
+  lines). Reran the three scripts: all PASS (Python 3.12.16, sympy 1.14.0,
+  the pinned version). Recomputed every number independently with exact
+  rationals (scripts/v52_record_review_checks.py).
+- Outcome: all 23 points of the review hold. Against the 17 December
+  version: 3 resolved, 7 improved, 13 open; 10 new inaccuracies, the
+  substantive one being DR-03 branch probabilities that sum to 1 - 2q/3.
+  Numbers worth recording: the optimal contraction constant of the cycle
+  on Z is 38753280/418079809 (about 0.0927), 1/8 being an upper bound;
+  the 8/7 Fisher multiplier belongs to the 3/10 -> 2/5 leg (whole chain
+  32/25); the RAF fixture has three fixed points of the pruning map; the
+  unitary path leaves the diagonal family between its endpoints.
+- No arena branch, record or manifest was modified.
+
+Stage Summary:
+- Delivered download/v52_decision_record_review_adjudication.md (chat
+  workspace and repository); the record on arena/c19b87ca should not be
+  ratified as it stands. Manuscript files unchanged.
