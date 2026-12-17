@@ -8,6 +8,8 @@
 
 - **Historical genome-wide scan: complete.** The final archived JSON covers all 1,517 tasks. The separate 2026-12-07 refresh is **not confirmed complete**: the last recorded checkpoint was 988/1,517 and its output directory is absent in this checkout.
 - **Projected fan: complete to solver tolerances for the scoped 2D object.** This is an exact-Fraction enumeration of the finite support outer polygon's normal cones for iJO1366 `(PGI, G6PDH2r)` over `q_glc ∈ [1,5]`, `q_O2 ∈ [5,22]`, with solver-pinned affine biomass planes. It is not an exact-rational proof of the true primary-optimal face or the full 2,583-reaction fan.
+- **Extended random-cut study: complete.** 120 common cuts/model × 17 nodes across three models; all 360 model-cut rows passed the `1e-6` residual gate (30,600 LP solves). Estimates and threshold sensitivity are in §3.
+- **Exact fan-chord sweep: complete.** 5,000 iJO1366 cuts; 5000-cut event estimates and a 120-cut matched finite-grid crosswalk are in §4.
 - **Independent biological validation: not established.** Existing GSE4706 results are post hoc and fail the positive-screen criterion. New model-based cut prevalence must not be called biological prevalence.
 
 ## 1. Genome-wide scan
@@ -41,17 +43,43 @@ Results:
 
 The geometry is exact over stored binary-float support directions and residual-corrected dual planes. LP-derived attainment and nonemptiness remain tolerance-based. The independent pair replay does not rerun LPs. **No exact-rational primary-face or full reaction-space fan certificate is claimed.**
 
-## 3. Random-cut prevalence: completed pilot and larger follow-up
+## 3. Extended paired multi-model random-cut study (completed)
 
-A completed pilot used 24 common random cuts/model and 9 nodes/cut across iJO1366, iML1515, and iAF1260. At thresholds `1e-6` through `1e-4`, biomass-value/PGI-G6PDH2r endpoint kink labels appeared on 6/24 cuts for iJO1366 and 13/24 for iML1515. For iAF1260, at `1e-6`, value kinks appeared on 10/24 and any coordinate-FVA endpoint kink on 13/24 (3 endpoint-only cuts); at `1e-5` and `1e-4`, both were 10/24. All pilot rows passed the `1e-6` residual gate. These are finite-grid computational cut frequencies only.
+`run_multimodel_projected_range_random_cut_extended_2026-12-07.py` extended the pilot to **120 common cuts/model × 17 points/cut** (seed `20261207`). The original 24 cuts are nested and the old 9-node locations are retained. It records biomass optimum plus min/max FVA endpoints for PGI and G6PDH2r; event labels are interior secant-slope jumps relative to each channel's scale. The earlier 24×9 pilot had 6/24 iJO1366 and 13/24 iML1515 value/endpoint cuts at thresholds `1e-5`–`1e-4`; for iAF1260 it had 10/24 value versus 13/24 endpoint cuts at `1e-6` (10/24 each at the larger thresholds). Those smaller finite-grid counts are superseded by this nested higher-resolution analysis.
 
-To make a material improvement rather than stop at that small pilot, `run_multimodel_projected_range_random_cut_extended_2026-12-07.py` is running **120 common cuts/model × 17 points/cut** with the same seed and endpoint-sampling law. Thus the original 24 cuts are nested, all original 9-point locations are retained, and the new analysis adds 96 cuts and doubles the point resolution. It measures biomass value plus min/max FVA endpoints of PGI and G6PDH2r, reports threshold sensitivity, and adds paired cross-model risk differences, bootstrap intervals, and unadjusted exact McNemar tests. Outputs are `MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.json` and `.jsonl`; the final estimates will be added after completion.
+- **360/360 model-cut rows passed** the declared `1e-6` residual gate; 6,120 sampled model-points and 30,600 LP solves. No failed rows.
+- Max equality / bound residuals by model: iJO1366 `1.48e-11 / 3.05e-10`; iML1515 `5.65e-11 / 2.24e-10`; iAF1260 `2.96e-7 / 1.32e-7`. Biomass pin residual was zero in all three summaries.
+- Cut counts out of 120 (biomass-value kink / any of four projected FVA endpoint kinks; endpoint-only in parentheses):
 
-Even this larger follow-up is **model-based, not biological prevalence**: the three models are related E. coli reconstructions; finite secant grids may miss/alias walls; four coordinate endpoints do not characterize the full joint projected polygon; and paired inference is conditional on the sampled cuts.
+| Model | threshold `1e-6` | `1e-5` | `1e-4` |
+|---|---:|---:|---:|
+| iJO1366 | 20/20 (0) | 20/20 (0) | 20/20 (0) |
+| iML1515 | 62/62 (0) | 62/62 (0) | 61/62 (1) |
+| iAF1260 | 39/115 (76) | 39/39 (0) | 38/39 (1) |
+
+The `iAF1260` endpoint result is highly threshold-sensitive: at `1e-6`, 115/120 cuts have an endpoint event, versus 39/120 at `1e-5`. No model had value-only cuts at any tested threshold. These are finite-grid, model-specific event frequencies—not biological prevalence.
+
+At threshold `1e-6`, paired cross-model bootstrap risk differences (20,000 resamples; unadjusted exploratory McNemar tests) were:
+
+- iJO1366 minus iML1515: biomass and endpoint outcomes both `-35.0` percentage points (95% bootstrap interval `[-43.3,-26.7]` pp).
+- iJO1366 minus iAF1260: biomass `-15.8` pp (`[-22.5,-9.2]`); projected endpoint `-79.2` pp (`[-85.8,-71.7]`).
+- iML1515 minus iAF1260: biomass `+19.2` pp (`[+12.5,+26.7]`); projected endpoint `-44.2` pp (`[-53.3,-35.0]`).
+
+The paired contrasts condition on these 120 random cuts and are not population-level comparisons. Full per-row results and summaries are `MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.jsonl` and `.json`.
+
+## 4. Exact projected-fan random chords and finite-grid crosswalk
+
+`analyze_ijo1366_exact_fan_random_chords_2026-12-07.py` swept **5,000** random chords (same endpoint law and seed) across all 2,101 positive-area iJO1366 fan regions using exact `Fraction` clipping. It independently replayed all 405 open-interval midpoints on the first 40 cuts; every replay passed. All chord intervals partitioned exactly, and each open interval had one primary solver triangle. Mean exact region intersections were 58.95/cut. This is exact geometry over the stored, tolerance-attained finite fan—not an exact-rational LP certificate.
+
+- A primary **envelope-cell** change occurred on `706/5,000` cuts: **14.12%** (Wilson 95% CI `13.18–15.11%`).
+- A projected **support-pair incidence** change occurred on `3,188/5,000`: **63.76%** (Wilson 95% CI `62.42–65.08%`). The support-pair event tracks changes in the projected polygon's vertex structure; it is distinct from a biomass-value kink or a kink in four scalar FVA endpoints.
+- The 120 iJO1366 cuts matched exactly, endpoint-for-endpoint, to the completed 17-node LP study. Exact envelope-cell changes and sampled biomass-value kinks both flagged 20/120 at each threshold (`1e-6`, `1e-5`, `1e-4`), with 120/120 agreement. By contrast, exact support-pair incidence changed on 77/120, while the 17-node coordinate-FVA endpoint rule flagged 20/120: 57 exact-only, zero sampled-only, and 63/120 overall agreement (52.5%, Wilson 95% CI `43.63–61.22%`). This is an estimand/resolution comparison—not evidence that one label is biologically correct and the other wrong.
+
+The full fan sweep and matched-cut audit are `IJO1366_PGI_G6PDH2R_EXACT_FAN_RANDOM_CHORD_PREVALENCE_2026-12-07.json` and `IJO1366_EXACT_FAN_VS_FINITE_GRID_CROSSWALK_2026-12-07.json`. The fan frequencies are conditional on iJO1366, the solver-pinned face, the declared fan tolerance scope, and the uniform-endpoint chord law. They are not biological prevalence and do not generalize to other models or to the full reaction-space projection.
 
 Prior context: the 13 purposive sweeps have 1,934 interior sample nodes, 91 flux-slope-jump sites, 41 coincident with biomass-value kinks, 50 flux-only sites, and zero value-only sites at the existing threshold. The earlier iML1515 screen used 4,000 random cuts and 25,107 sampled active-set-signature labels on a 34×34 grid, but lacked per-event growth-value slopes and projected-range readouts.
 
-## 4. Biological comparison and validation
+## 5. Biological comparison and validation
 
 No new independent biological validation was performed. Existing evidence remains retrospective/descriptive:
 
@@ -73,4 +101,18 @@ PYTHONPATH=/tmp/fan-deps python -B 'arena agent main workspace/audit_package/opt
   --input-dir /tmp/fan-inputs \
   --feasibility-json 'arena agent main workspace/audit_package/optimal_set_fan/IJO1366_PGI_G6PDH2R_SOLVER_PINNED_FACE_CELL_FEASIBILITY_2026-12-07.json' \
   --output /tmp/fan-replayed.json
+
+# Exact-fan random-chord sweep and independent interval-midpoint replay
+PYTHONPATH=/tmp/fan-deps python -B 'arena agent main workspace/audit_package/optimal_set_fan/analyze_ijo1366_exact_fan_random_chords_2026-12-07.py' \
+  --cuts 5000 --verify-cuts 40 --output /tmp/exact-fan-chords.json
+
+# Re-run the paired three-model 17-node LP study (writes 360 JSONL rows)
+PYTHONPATH=/tmp/fan-deps python -B 'external_audits/4th wave/run_multimodel_projected_range_random_cut_extended_2026-12-07.py' \
+  --cuts 120 --points 17 --seed 20261207 \
+  --output /tmp/multimodel-random-cut.json --jsonl /tmp/multimodel-random-cut.jsonl
+
+# Matched exact-fan vs finite-grid crosswalk on the nested iJO1366 cuts
+PYTHONPATH=/tmp/fan-deps python -B 'external_audits/4th wave/compare_exact_fan_and_finite_grid_cut_labels_2026-12-07.py' \
+  --fan-sweep /tmp/exact-fan-chords.json --lp-jsonl /tmp/multimodel-random-cut.jsonl \
+  --output /tmp/fan-vs-grid-crosswalk.json
 ```

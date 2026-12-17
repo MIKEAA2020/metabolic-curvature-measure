@@ -1,0 +1,207 @@
+{
+  "review_date": "2026-12-07",
+  "status": "COMPLETED_MATCHED_CUT_METHOD_CROSSWALK",
+  "inputs": {
+    "exact_fan_sweep_sha256": "657e84951ea77bc722d4f0ce81f54a1db6c3dbca33b5dc6882d9a2417b02225f",
+    "multimodel_lp_jsonl_sha256": "75ccd8bb41d8bf5068fd648fcf9dc9a14a7180132ea66b3f3c910d1da7360206"
+  },
+  "design": {
+    "model": "iJO1366",
+    "matched_cut_id_range": [
+      0,
+      119
+    ],
+    "n_matched_cuts": 120,
+    "fan_method": "Exact Fraction line-segment sweep over the certified finite projected fan; primary envelope-cell and projected support-pair incidence changes.",
+    "LP_method": "17-node secant-slope event labels from biomass value and four coordinate FVA endpoints, at thresholds 1e-6, 1e-5, and 1e-4.",
+    "paired_cut_identity": "Exact endpoint equality checked for each of the 120 nested cut IDs; each LP row passed the declared 1e-6 residual gate.",
+    "purpose": "Resolution/estimand agreement diagnostic, not a test of biological prevalence or an exact-rational LP proof."
+  },
+  "comparisons": [
+    {
+      "threshold": 1e-06,
+      "comparison": "primary_envelope_cell_change_vs_sampled_biomass_value_kink",
+      "matched_cuts": 120,
+      "both": 20,
+      "exact_only": 0,
+      "sampled_only": 0,
+      "neither": 100,
+      "exact_frequency": 0.16666666666666666,
+      "exact_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "sampled_frequency": 0.16666666666666666,
+      "sampled_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "agreement_fraction": 1.0,
+      "agreement_wilson_95_interval": [
+        0.9689808335812966,
+        1.0
+      ],
+      "discordance_fraction": 0.0,
+      "discordance_wilson_95_interval": [
+        0.0,
+        0.031019166418703486
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 1.0
+    },
+    {
+      "threshold": 1e-06,
+      "comparison": "exact_projected_vertex_pair_change_vs_sampled_FVA_endpoint_kink",
+      "matched_cuts": 120,
+      "both": 20,
+      "exact_only": 57,
+      "sampled_only": 0,
+      "neither": 43,
+      "exact_frequency": 0.6416666666666667,
+      "exact_wilson_95_interval": [
+        0.5527053600179013,
+        0.7218392094967996
+      ],
+      "sampled_frequency": 0.16666666666666666,
+      "sampled_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "agreement_fraction": 0.525,
+      "agreement_wilson_95_interval": [
+        0.43626995305824834,
+        0.6121790886208165
+      ],
+      "discordance_fraction": 0.475,
+      "discordance_wilson_95_interval": [
+        0.3878209113791835,
+        0.5637300469417518
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 1.3877787807814457e-17
+    },
+    {
+      "threshold": 1e-05,
+      "comparison": "primary_envelope_cell_change_vs_sampled_biomass_value_kink",
+      "matched_cuts": 120,
+      "both": 20,
+      "exact_only": 0,
+      "sampled_only": 0,
+      "neither": 100,
+      "exact_frequency": 0.16666666666666666,
+      "exact_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "sampled_frequency": 0.16666666666666666,
+      "sampled_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "agreement_fraction": 1.0,
+      "agreement_wilson_95_interval": [
+        0.9689808335812966,
+        1.0
+      ],
+      "discordance_fraction": 0.0,
+      "discordance_wilson_95_interval": [
+        0.0,
+        0.031019166418703486
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 1.0
+    },
+    {
+      "threshold": 1e-05,
+      "comparison": "exact_projected_vertex_pair_change_vs_sampled_FVA_endpoint_kink",
+      "matched_cuts": 120,
+      "both": 20,
+      "exact_only": 57,
+      "sampled_only": 0,
+      "neither": 43,
+      "exact_frequency": 0.6416666666666667,
+      "exact_wilson_95_interval": [
+        0.5527053600179013,
+        0.7218392094967996
+      ],
+      "sampled_frequency": 0.16666666666666666,
+      "sampled_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "agreement_fraction": 0.525,
+      "agreement_wilson_95_interval": [
+        0.43626995305824834,
+        0.6121790886208165
+      ],
+      "discordance_fraction": 0.475,
+      "discordance_wilson_95_interval": [
+        0.3878209113791835,
+        0.5637300469417518
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 1.3877787807814457e-17
+    },
+    {
+      "threshold": 0.0001,
+      "comparison": "primary_envelope_cell_change_vs_sampled_biomass_value_kink",
+      "matched_cuts": 120,
+      "both": 20,
+      "exact_only": 0,
+      "sampled_only": 0,
+      "neither": 100,
+      "exact_frequency": 0.16666666666666666,
+      "exact_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "sampled_frequency": 0.16666666666666666,
+      "sampled_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "agreement_fraction": 1.0,
+      "agreement_wilson_95_interval": [
+        0.9689808335812966,
+        1.0
+      ],
+      "discordance_fraction": 0.0,
+      "discordance_wilson_95_interval": [
+        0.0,
+        0.031019166418703486
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 1.0
+    },
+    {
+      "threshold": 0.0001,
+      "comparison": "exact_projected_vertex_pair_change_vs_sampled_FVA_endpoint_kink",
+      "matched_cuts": 120,
+      "both": 20,
+      "exact_only": 57,
+      "sampled_only": 0,
+      "neither": 43,
+      "exact_frequency": 0.6416666666666667,
+      "exact_wilson_95_interval": [
+        0.5527053600179013,
+        0.7218392094967996
+      ],
+      "sampled_frequency": 0.16666666666666666,
+      "sampled_wilson_95_interval": [
+        0.11055996367984616,
+        0.24345281393262286
+      ],
+      "agreement_fraction": 0.525,
+      "agreement_wilson_95_interval": [
+        0.43626995305824834,
+        0.6121790886208165
+      ],
+      "discordance_fraction": 0.475,
+      "discordance_wilson_95_interval": [
+        0.3878209113791835,
+        0.5637300469417518
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 1.3877787807814457e-17
+    }
+  ],
+  "limits": [
+    "The two methods target related but nonidentical events: the finite LP rule is thresholded and sampled; the fan rule detects changes in the solver-derived finite projected map.",
+    "Wilson intervals summarize cut proportions under the sampled chord law; McNemar p-values are unadjusted exploratory diagnostics.",
+    "All results remain conditional on iJO1366, the solver-pinned face, and declared tolerance scope."
+  ]
+}

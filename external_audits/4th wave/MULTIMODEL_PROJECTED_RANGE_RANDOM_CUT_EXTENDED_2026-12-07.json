@@ -1,0 +1,1092 @@
+{
+  "review_date": "2026-12-07",
+  "status": "COMPLETED_EXTENDED_PAIRED_RANDOM_CUT_STUDY",
+  "software": {
+    "python": "3.11.2",
+    "cobra": "0.32.1",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1"
+  },
+  "design": {
+    "models": "iJO1366, iML1515, iAF1260",
+    "cuts_per_model": 120,
+    "points_per_cut": 17,
+    "seed": 20261207,
+    "sampling_unit": "Straight chord with independent uniform endpoints over the q_glc/q_O2 rectangle; same cuts paired across all models.",
+    "domain": {
+      "q_glc": [
+        1.0,
+        5.0
+      ],
+      "q_O2": [
+        5.0,
+        22.0
+      ],
+      "uptake_bounds": "EX_glc__D_e=-q_glc; EX_o2_e=-q_O2; other model bounds unchanged."
+    },
+    "primary_value": "Maximum biomass objective.",
+    "projected_range_readouts": "FVA minima/maxima of PGI and G6PDH2r on the biomass-optimal face; four scalar endpoints.",
+    "event_rule": "At an interior node, compare adjacent secant slopes in normalized chord parameter; event if the absolute slope jump exceeds threshold fraction times max(1,max absolute channel value).",
+    "relative_thresholds": [
+      1e-06,
+      1e-05,
+      0.0001
+    ],
+    "denominator": "One cut counted once if a channel has >=1 detected interior sampled-node event.",
+    "nesting": "With the prior seed, cuts 0-23 reproduce the earlier 24-cut draw; every old 9-node location is retained among the 17 nodes."
+  },
+  "inputs": [
+    {
+      "model_id": "iJO1366",
+      "model_file": "data/bigg_models/iJO1366.json",
+      "model_sha256": "2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f",
+      "n_reactions": 2583,
+      "n_metabolites": 1805,
+      "biomass_objective_reactions": [
+        "BIOMASS_Ec_iJO1366_core_53p95M"
+      ],
+      "readout_equations": {
+        "PGI": "g6p_c <=> f6p_c",
+        "G6PDH2r": "g6p_c + nadp_c <=> 6pgl_c + h_c + nadph_c"
+      },
+      "readout_bounds": {
+        "PGI": [
+          -1000.0,
+          1000.0
+        ],
+        "G6PDH2r": [
+          -1000.0,
+          1000.0
+        ]
+      }
+    },
+    {
+      "model_id": "iML1515",
+      "model_file": "data/bigg_models/iML1515.json",
+      "model_sha256": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256",
+      "n_reactions": 2719,
+      "n_metabolites": 1919,
+      "biomass_objective_reactions": [
+        "Ec_biomass_iML1515_core_75p37M"
+      ],
+      "readout_equations": {
+        "PGI": "g6p_c <=> f6p_c",
+        "G6PDH2r": "g6p_c + nadp_c <=> 6pgl_c + h_c + nadph_c"
+      },
+      "readout_bounds": {
+        "PGI": [
+          -1000.0,
+          1000.0
+        ],
+        "G6PDH2r": [
+          -1000.0,
+          1000.0
+        ]
+      }
+    },
+    {
+      "model_id": "iAF1260",
+      "model_file": "data/bigg_models/iAF1260.xml",
+      "model_sha256": "621ca0ac9d2d49931f8a3d22d03256f80b1f6df562160d23a9f7e9a727c24fcb",
+      "n_reactions": 2382,
+      "n_metabolites": 1668,
+      "biomass_objective_reactions": [
+        "BIOMASS_Ec_iAF1260_core_59p81M"
+      ],
+      "readout_equations": {
+        "PGI": "g6p_c <=> f6p_c",
+        "G6PDH2r": "g6p_c + nadp_c <=> 6pgl_c + h_c + nadph_c"
+      },
+      "readout_bounds": {
+        "PGI": [
+          -999999.0,
+          999999.0
+        ],
+        "G6PDH2r": [
+          -999999.0,
+          999999.0
+        ]
+      }
+    }
+  ],
+  "total_model_cut_rows": 360,
+  "total_sampled_model_points": 6120,
+  "total_lp_solves": 30600,
+  "per_model_summary": [
+    {
+      "model_id": "iJO1366",
+      "valid_model_cut_rows": 120,
+      "failed_model_cut_rows": 0,
+      "lp_solves": 10200,
+      "max_equality_residual": 1.4778503074075466e-11,
+      "max_bound_violation": 3.0540370232756686e-10,
+      "max_biomass_pin_residual": 0.0,
+      "threshold_sensitivity": [
+        {
+          "relative_channel_slope_jump_threshold": 1e-06,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 20,
+            "projected_FVA_endpoint_kink_cuts": 20,
+            "both_somewhere_on_cut": 20,
+            "endpoint_only_cuts": 0,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        },
+        {
+          "relative_channel_slope_jump_threshold": 1e-05,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 20,
+            "projected_FVA_endpoint_kink_cuts": 20,
+            "both_somewhere_on_cut": 20,
+            "endpoint_only_cuts": 0,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        },
+        {
+          "relative_channel_slope_jump_threshold": 0.0001,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 20,
+            "projected_FVA_endpoint_kink_cuts": 20,
+            "both_somewhere_on_cut": 20,
+            "endpoint_only_cuts": 0,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.16666666666666666,
+              "wilson_95_interval": [
+                0.11055996367984616,
+                0.24345281393262286
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        }
+      ]
+    },
+    {
+      "model_id": "iML1515",
+      "valid_model_cut_rows": 120,
+      "failed_model_cut_rows": 0,
+      "lp_solves": 10200,
+      "max_equality_residual": 5.644373857194296e-11,
+      "max_bound_violation": 2.2319257553249372e-10,
+      "max_biomass_pin_residual": 0.0,
+      "threshold_sensitivity": [
+        {
+          "relative_channel_slope_jump_threshold": 1e-06,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 62,
+            "projected_FVA_endpoint_kink_cuts": 62,
+            "both_somewhere_on_cut": 62,
+            "endpoint_only_cuts": 0,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.5166666666666667,
+              "wilson_95_interval": [
+                0.4281358041299209,
+                0.6041635569894558
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.5166666666666667,
+              "wilson_95_interval": [
+                0.4281358041299209,
+                0.6041635569894558
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.5166666666666667,
+              "wilson_95_interval": [
+                0.4281358041299209,
+                0.6041635569894558
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        },
+        {
+          "relative_channel_slope_jump_threshold": 1e-05,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 62,
+            "projected_FVA_endpoint_kink_cuts": 62,
+            "both_somewhere_on_cut": 62,
+            "endpoint_only_cuts": 0,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.5166666666666667,
+              "wilson_95_interval": [
+                0.4281358041299209,
+                0.6041635569894558
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.5166666666666667,
+              "wilson_95_interval": [
+                0.4281358041299209,
+                0.6041635569894558
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.5166666666666667,
+              "wilson_95_interval": [
+                0.4281358041299209,
+                0.6041635569894558
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        },
+        {
+          "relative_channel_slope_jump_threshold": 0.0001,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 61,
+            "projected_FVA_endpoint_kink_cuts": 62,
+            "both_somewhere_on_cut": 61,
+            "endpoint_only_cuts": 1,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.5083333333333333,
+              "wilson_95_interval": [
+                0.4200253978366605,
+                0.5961242827230276
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.5166666666666667,
+              "wilson_95_interval": [
+                0.4281358041299209,
+                0.6041635569894558
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.5083333333333333,
+              "wilson_95_interval": [
+                0.4200253978366605,
+                0.5961242827230276
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.008333333333333333,
+              "wilson_95_interval": [
+                0.0014725557333420923,
+                0.045696291245049675
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        }
+      ]
+    },
+    {
+      "model_id": "iAF1260",
+      "valid_model_cut_rows": 120,
+      "failed_model_cut_rows": 0,
+      "lp_solves": 10200,
+      "max_equality_residual": 2.9613983840220883e-07,
+      "max_bound_violation": 1.3236422091722488e-07,
+      "max_biomass_pin_residual": 0.0,
+      "threshold_sensitivity": [
+        {
+          "relative_channel_slope_jump_threshold": 1e-06,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 39,
+            "projected_FVA_endpoint_kink_cuts": 115,
+            "both_somewhere_on_cut": 39,
+            "endpoint_only_cuts": 76,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.325,
+              "wilson_95_interval": [
+                0.24775854910601952,
+                0.4130981591405268
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.9583333333333334,
+              "wilson_95_interval": [
+                0.9061591476629647,
+                0.9820732831198906
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.325,
+              "wilson_95_interval": [
+                0.24775854910601952,
+                0.4130981591405268
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.6333333333333333,
+              "wilson_95_interval": [
+                0.5442242408550699,
+                0.7141706480999424
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        },
+        {
+          "relative_channel_slope_jump_threshold": 1e-05,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 39,
+            "projected_FVA_endpoint_kink_cuts": 39,
+            "both_somewhere_on_cut": 39,
+            "endpoint_only_cuts": 0,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.325,
+              "wilson_95_interval": [
+                0.24775854910601952,
+                0.4130981591405268
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.325,
+              "wilson_95_interval": [
+                0.24775854910601952,
+                0.4130981591405268
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.325,
+              "wilson_95_interval": [
+                0.24775854910601952,
+                0.4130981591405268
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        },
+        {
+          "relative_channel_slope_jump_threshold": 0.0001,
+          "valid_random_cuts": 120,
+          "counts": {
+            "biomass_value_kink_cuts": 38,
+            "projected_FVA_endpoint_kink_cuts": 39,
+            "both_somewhere_on_cut": 38,
+            "endpoint_only_cuts": 1,
+            "value_only_cuts": 0
+          },
+          "cut_level_proportions_and_wilson_95_intervals": {
+            "biomass_value_kink_cuts": {
+              "proportion": 0.31666666666666665,
+              "wilson_95_interval": [
+                0.24022834604198925,
+                0.40447868164486867
+              ]
+            },
+            "projected_FVA_endpoint_kink_cuts": {
+              "proportion": 0.325,
+              "wilson_95_interval": [
+                0.24775854910601952,
+                0.4130981591405268
+              ]
+            },
+            "both_somewhere_on_cut": {
+              "proportion": 0.31666666666666665,
+              "wilson_95_interval": [
+                0.24022834604198925,
+                0.40447868164486867
+              ]
+            },
+            "endpoint_only_cuts": {
+              "proportion": 0.008333333333333333,
+              "wilson_95_interval": [
+                0.0014725557333420923,
+                0.045696291245049675
+              ]
+            },
+            "value_only_cuts": {
+              "proportion": 0.0,
+              "wilson_95_interval": [
+                0.0,
+                0.031019166418703486
+              ]
+            }
+          },
+          "interpretation": "Finite-grid cut-level frequency under the frozen random-chord design; conditional on this model and solver."
+        }
+      ]
+    }
+  ],
+  "paired_cross_model_comparisons": [
+    {
+      "threshold": 1e-06,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 42,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": -0.3500000000000001,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.43333333333333335,
+        -0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 4.547473508864641e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-06,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 42,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": -0.3500000000000001,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.43333333333333335,
+        -0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 4.547473508864641e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-06,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 42,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": -0.3500000000000001,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.43333333333333335,
+        -0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 4.547473508864641e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-06,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 19,
+      "neither": 81,
+      "paired_prevalence_difference_A_minus_B": -0.15833333333333335,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.225,
+        -0.0916666666666667
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 3.814697265625e-06,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-06,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 95,
+      "neither": 5,
+      "paired_prevalence_difference_A_minus_B": -0.7916666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.8583333333333334,
+        -0.7166666666666667
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 5.048709793414476e-29,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-06,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 19,
+      "neither": 81,
+      "paired_prevalence_difference_A_minus_B": -0.15833333333333335,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.225,
+        -0.09999999999999998
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 3.814697265625e-06,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-06,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 39,
+      "A_only": 23,
+      "B_only": 0,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": 0.1916666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        0.125,
+        0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 2.384185791015625e-07,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-06,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 61,
+      "A_only": 1,
+      "B_only": 54,
+      "neither": 4,
+      "paired_prevalence_difference_A_minus_B": -0.44166666666666665,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.5333333333333333,
+        -0.35
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 3.1086244689504383e-15,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-06,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 39,
+      "A_only": 23,
+      "B_only": 0,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": 0.1916666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        0.125,
+        0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 2.384185791015625e-07,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 42,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": -0.3500000000000001,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.43333333333333335,
+        -0.2666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 4.547473508864641e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 42,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": -0.3500000000000001,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.44166666666666665,
+        -0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 4.547473508864641e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 42,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": -0.3500000000000001,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.43333333333333335,
+        -0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 4.547473508864641e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 19,
+      "neither": 81,
+      "paired_prevalence_difference_A_minus_B": -0.15833333333333335,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.225,
+        -0.09999999999999998
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 3.814697265625e-06,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 19,
+      "neither": 81,
+      "paired_prevalence_difference_A_minus_B": -0.15833333333333335,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.225,
+        -0.09999999999999998
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 3.814697265625e-06,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 19,
+      "neither": 81,
+      "paired_prevalence_difference_A_minus_B": -0.15833333333333335,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.225,
+        -0.09999999999999998
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 3.814697265625e-06,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 39,
+      "A_only": 23,
+      "B_only": 0,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": 0.1916666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        0.125,
+        0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 2.384185791015625e-07,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 39,
+      "A_only": 23,
+      "B_only": 0,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": 0.1916666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        0.125,
+        0.2666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 2.384185791015625e-07,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 1e-05,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 39,
+      "A_only": 23,
+      "B_only": 0,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": 0.1916666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        0.125,
+        0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 2.384185791015625e-07,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 41,
+      "neither": 59,
+      "paired_prevalence_difference_A_minus_B": -0.3416666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.42500000000000004,
+        -0.2583333333333333
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 9.094947017729282e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 42,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": -0.3500000000000001,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.43333333333333335,
+        -0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 4.547473508864641e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iJO1366",
+      "model_B": "iML1515",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 41,
+      "neither": 59,
+      "paired_prevalence_difference_A_minus_B": -0.3416666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.42500000000000004,
+        -0.2583333333333333
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 9.094947017729282e-13,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 18,
+      "neither": 82,
+      "paired_prevalence_difference_A_minus_B": -0.15,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.21666666666666667,
+        -0.09166666666666667
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 7.62939453125e-06,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 19,
+      "neither": 81,
+      "paired_prevalence_difference_A_minus_B": -0.15833333333333335,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.225,
+        -0.0916666666666667
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 3.814697265625e-06,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iJO1366",
+      "model_B": "iAF1260",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 20,
+      "A_only": 0,
+      "B_only": 18,
+      "neither": 82,
+      "paired_prevalence_difference_A_minus_B": -0.15,
+      "paired_bootstrap_95_percentile_interval": [
+        -0.21666666666666667,
+        -0.09166666666666667
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 7.62939453125e-06,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "biomass_value",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 38,
+      "A_only": 23,
+      "B_only": 0,
+      "neither": 59,
+      "paired_prevalence_difference_A_minus_B": 0.19166666666666665,
+      "paired_bootstrap_95_percentile_interval": [
+        0.125,
+        0.26666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 2.384185791015625e-07,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "projected_FVA_endpoint",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 39,
+      "A_only": 23,
+      "B_only": 0,
+      "neither": 58,
+      "paired_prevalence_difference_A_minus_B": 0.1916666666666667,
+      "paired_bootstrap_95_percentile_interval": [
+        0.125,
+        0.2666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 2.384185791015625e-07,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    },
+    {
+      "threshold": 0.0001,
+      "model_A": "iML1515",
+      "model_B": "iAF1260",
+      "outcome": "both_anywhere",
+      "matched_valid_cuts": 120,
+      "both_event_cuts": 38,
+      "A_only": 23,
+      "B_only": 0,
+      "neither": 59,
+      "paired_prevalence_difference_A_minus_B": 0.19166666666666665,
+      "paired_bootstrap_95_percentile_interval": [
+        0.125,
+        0.2666666666666666
+      ],
+      "mcnemar_exact_two_sided_p_unadjusted": 2.384185791015625e-07,
+      "note": "Exploratory matched-cut comparison; percentile bootstrap conditions on these random cuts and tests are unadjusted."
+    }
+  ],
+  "artifacts": {
+    "json": "/home/user/metabolic-curvature-measure/external_audits/4th wave/MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.json",
+    "jsonl": "/home/user/metabolic-curvature-measure/external_audits/4th wave/MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.jsonl"
+  },
+  "interpretation_limits": [
+    "Computational model-level cut frequencies, not biological prevalence or experimental validation.",
+    "Only three related E. coli reconstructions; not a random sample of model organisms.",
+    "Even 17-node secant labels can miss/alias nearby walls; not a certified wall census.",
+    "Coordinate FVA ranges are not the full joint projected polygon or a selector-only readout.",
+    "Face pins and LP endpoints are floating-point; the exact-rational primary face is not certified.",
+    "Paired intervals condition on sampled cuts; McNemar tests are exploratory and unadjusted."
+  ],
+  "runtime_seconds": 1362.6504395008087
+}
