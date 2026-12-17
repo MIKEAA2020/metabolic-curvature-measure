@@ -1,0 +1,3386 @@
+astra 6.3:
+The v53 master manuscript still references `semantic_realization_v52` and `universal_semantic_identification_v52`. I could retrieve their v52 sources, but not the separate copies inside the v53 directory. Consequently, I distinguish defects established directly in the decision record and verification programs from issues that might already have been addressed in those two v53 inclusions. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md))
+
+My assessment is that **the construction has substantially more mathematical potential than the proposed decision record currently realizes**.
+
+The central problem is no longer whether seven functions can be composed on an interval. They can. The problem is whether those functions constitute a genuinely integrated semantic feedback system, rather than seven independently selected operations that happen to admit a common scalar representation.
+
+I would not approve the current record unchanged. But I would also strongly oppose resolving its difficulties merely by weakening its claims.
+
+There is a constructive path toward a much stronger result.
+
+# 1. Executive scientific assessment
+
+| Component | Current assessment | Recommended resolution |
+|---|---|---|
+| Common observable | Valid continuous parameterization, incorrectly described as finite | Define finite-alphabet, continuum-state realization |
+| Universal realization | Correct elementary limit construction, insufficient dynamical conclusion for this example | Replace with a phase-indexed dynamical realization theorem |
+| DR-01 RAF | **Verifier implements a different closure from the manuscript** | Separate RAF from constructive autocatalytic reachability |
+| DR-02 quantum | Valid diagonal restriction | Establish information-preserving encoding and characterize discarded coherence |
+| DR-03 IFS | **Incorrect branch probabilities in record; incomplete joint realization in verifier** | Construct a single generative coupling inducing all declared marginals |
+| DR-04 Noether | Correct conservation, but informationally degenerate on the chosen carrier | Introduce a nontrivial conserved coordinate or prove its invisibility |
+| DR-05 BA | Valid scalar update, but not a sequential channel on the incoming law | Construct a source-refresh and proposal-coupling realization |
+| DR-06 WCIG | Correct inverse representation, but potentially tautological | Prove a forward-generative compatibility characterization |
+| DR-07 Fisher | Correct unit-frame transport, but not dynamically integrated with endpoint differentiation | Separate parallel transport, policy derivative and information contraction |
+| Seven-stage feedback | Scalar composition exists | Construct the complete path law and backward decoder |
+| Contraction | Correct conservative bound | Derive the sharp gain and stronger perturbation theorem |
+| Error propagation | Declared but not implemented by the scalar cycle | Construct a total typed execution semantics |
+| Computational verification | Useful but contains coverage and independence limitations | Independent symbolic derivation and adversarial mutation testing |
+| Biological interpretation | Appropriately excluded | Develop a separately identifiable observation interface |
+
+The most important improvements are the ones that change the mathematical object being studied.
+
+---
+
+# 2. The deepest problem: common coordinates are not common semantics
+
+The current realization is based on maps
+
+$$
+E_i:Z\longrightarrow D_i,
+\qquad
+P_i:D_i\longrightarrow Z,
+\qquad
+P_iE_i=\operatorname{id}_Z.
+$$
+
+The resulting compatibility maps are
+
+$$
+H_{ij}=E_jP_i|_{S_i},
+\qquad S_i=E_i(Z).
+$$
+
+The compatibility theorem establishes
+
+$$
+H_{jk}H_{ij}=H_{ik}.
+$$
+
+That theorem is correct. The universal realization section then constructs the compatible-family limit and introduces a dynamics theorem under the additional intertwining condition
+
+$$
+H_{ij}T_i=T_jH_{ij}.
+$$
+
+These are the actual mathematical premises of the available realization sources. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/semantic_realization_v52.tex))
+
+However, there is a fundamental distinction between the two constructions.
+
+## 2.1 The present compatibility condition is too easy to satisfy
+
+Suppose I choose seven completely unrelated systems, each containing a copy of an interval.
+
+I can choose embeddings and retractions and obtain exactly the same compatibility identities.
+
+The identities do not establish that the dynamics, observables, uncertainty, backward maps, or conserved quantities are compatible.
+
+This is not an error in the theorem. It is a limitation of what that theorem proves.
+
+More seriously, the additional dynamics hypothesis generally **fails for the seven concrete stages**.
+
+### Proposition — Obstruction to simultaneous dynamical identification
+
+Suppose
+
+$$
+P_iE_i=\operatorname{id}_Z
+$$
+
+and the native restricted dynamics $$A_i:S_i\to S_i$$ satisfy
+
+$$
+A_iE_i=E_iT_i.
+$$
+
+If
+
+$$
+H_{ij}A_i=A_jH_{ij}
+$$
+
+for every $$i,j$$, then necessarily
+
+$$
+\boxed{T_i=T_j\quad\text{for every }i,j.}
+$$
+
+### Proof
+
+Evaluating the intertwining identity at $$E_i(z)$$,
+
+$$
+H_{ij}A_iE_i(z)=A_jH_{ij}E_i(z).
+$$
+
+Using the realization equations gives
+
+$$
+E_jT_i(z)=E_jT_j(z).
+$$
+
+Since $$E_j$$ is injective,
+
+$$
+T_i(z)=T_j(z).
+$$
+
+This holds for every $$z$$. $$\square$$
+
+But the proposed stages include
+
+$$
+T_1(q)=q,
+\qquad
+T_2(q)=\frac14+\frac q2,
+\qquad
+T_4(q)=1-q.
+$$
+
+They are not the same map.
+
+Hence the simultaneous universal-dynamics theorem cannot be invoked to establish the seven-stage cycle by interpreting the seven stages as its component endomorphisms.
+
+**This is the first issue I would resolve in v53.**
+
+The correct construction is not a simultaneous identification of seven endomorphisms. It is a cyclic diagram of seven different morphisms.
+
+---
+
+# 3. Replace universal identification with a phase-indexed dynamical realization
+
+## 3.1 Theorem I — Cyclic realization and coherent return dynamics
+
+Let
+
+$$
+Z_0,\ldots,Z_6
+$$
+
+be copies of the common observable space, with indices interpreted cyclically.
+
+For each phase $$i$$, let
+
+$$
+E_i:Z_i\longrightarrow D_i,
+\qquad
+P_i:D_i\longrightarrow Z_i
+$$
+
+be realization maps satisfying
+
+$$
+P_iE_i=\operatorname{id}_{Z_i}.
+$$
+
+Let
+
+$$
+T_i:Z_{i-1}\longrightarrow Z_i
+$$
+
+be the observable dynamics, and let
+
+$$
+A_i:D_{i-1}\longrightarrow D_i
+$$
+
+be independently specified native or adapter dynamics.
+
+Require the commuting square
+
+$$
+\boxed{
+A_iE_{i-1}=E_iT_i.
+}
+$$
+
+More generally, when the selected image is not invariant, require only
+
+$$
+\boxed{
+P_iA_iE_{i-1}=T_i.
+}
+$$
+
+The first condition is an exact invariant realization. The second is an observable realization with a possible hidden-state residual.
+
+For the exact case, define
+
+$$
+F=T_7T_6\cdots T_1
+$$
+
+and
+
+$$
+\mathcal A=A_7A_6\cdots A_1.
+$$
+
+Then
+
+$$
+\boxed{\mathcal AE_0=E_0F.}
+$$
+
+Consequently:
+
+1. Every fixed point of $$F$$ lifts to a periodic native realization.
+2. Every observable orbit lifts coherently through the selected carriers.
+3. The native return map restricted to $$E_0(Z_0)$$ is conjugate to $$F$$.
+4. If $$F$$ is a contraction on a complete nonempty $$Z_0$$, the selected periodic realization is unique.
+
+### Proof
+
+Repeatedly apply the commuting squares:
+
+$$
+\begin{aligned}
+\mathcal AE_0
+&=A_7\cdots A_2E_1T_1\\
+&=A_7\cdots E_2T_2T_1\\
+&=\cdots\\
+&=E_0T_7\cdots T_1\\
+&=E_0F.
+\end{aligned}
+$$
+
+The remaining conclusions follow from injectivity of $$E_0$$, the fixed-point equation, and the contraction theorem. $$\square$$
+
+### Important qualification
+
+Under the weaker observable condition alone, the exact native orbit conclusion does not follow. One must either insert explicit re-encoding maps between stages or control the evolution of the hidden residuals.
+
+This distinction is particularly important for the IFS and quantum stages.
+
+## 3.2 The appropriate categorical object
+
+Instead of a diagram containing an identification between every pair of stages, use the directed cycle
+
+$$
+D_0\xrightarrow{A_1}
+D_1\xrightarrow{A_2}
+D_2\xrightarrow{A_3}
+\cdots
+\xrightarrow{A_7}D_0.
+$$
+
+Its category of paths records the composable operations.
+
+The corresponding observable representation is
+
+$$
+Z_0\xrightarrow{T_1}
+Z_1\xrightarrow{T_2}
+\cdots
+\xrightarrow{T_7}Z_0.
+$$
+
+The embeddings form a natural transformation between these diagrams when the strong commuting conditions hold.
+
+The compatible-family limit of the cyclic dynamics is then
+
+$$
+\boxed{
+\mathcal L_{\mathrm{cycle}}
+=
+\left\{(q_0,\ldots,q_6):
+q_i=T_i(q_{i-1}),\;
+q_0=T_7(q_6)
+\right\}.
+}
+$$
+
+There is a canonical bijection
+
+$$
+\boxed{
+\mathcal L_{\mathrm{cycle}}\cong\operatorname{Fix}(F).
+}
+$$
+
+Under contraction, this limit is a singleton.
+
+This is a substantially more informative universal property than the current static identification of seven copies of an interval.
+
+It identifies the **coherent periodic behavior**, not merely the common coordinate.
+
+---
+
+# 4. DR-01: the RAF verification currently contradicts the manuscript
+
+This is the most concrete scientific error I found.
+
+The v53 manuscript defines food closure by adding products whenever the reactants are available. It then tests catalyst availability using the resulting closure. This is also the basis of its deflationary pruning operator. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v53_work/manuscript/companion_categorical_v53.tex))
+
+However, `verify_native_interfaces.py` requires both reactants and catalysts to be available before adding a reaction's products. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/verify_native_interfaces.py))
+
+These operations are not equivalent.
+
+## 4.1 The supplied fixture demonstrates the difference
+
+The verifier specifies
+
+$$
+F=\{f\},
+$$
+
+with reactions
+
+$$
+r_1:f\longrightarrow a,\qquad \operatorname{cat}(r_1)=f,
+$$
+
+$$
+r_2:a\longrightarrow b,\qquad \operatorname{cat}(r_2)=a,
+$$
+
+$$
+r_3:b\longrightarrow c,\qquad \operatorname{cat}(r_3)=c.
+$$
+
+Under the manuscript's food closure,
+
+$$
+\{f\}
+\longrightarrow
+\{f,a\}
+\longrightarrow
+\{f,a,b\}
+\longrightarrow
+\{f,a,b,c\}.
+$$
+
+Thus
+
+$$
+\operatorname{cl}_{\{r_1,r_2,r_3\}}(F)
+=
+\{f,a,b,c\}.
+$$
+
+The catalyst of $$r_3$$ belongs to this closure.
+
+Consequently,
+
+$$
+\boxed{
+D(\{r_1,r_2,r_3\})
+=
+\{r_1,r_2,r_3\}.
+}
+$$
+
+The maximal RAF is the full three-reaction set.
+
+The verifier instead reports
+
+$$
+\{r_1,r_2\},
+$$
+
+because it refuses to initiate $$r_3$$ before a molecule $$c$$ is already available.
+
+The decision record additionally describes $$c$$ as never produced, although the verifier explicitly makes $$c$$ the product of $$r_3$$. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md))
+
+The verifier is therefore not verifying the RAF operator stated in the manuscript.
+
+## 4.2 Do not discard this example — turn it into a separation theorem
+
+This discrepancy can be transformed into a useful scientific result.
+
+Define two operators.
+
+### Structural food closure
+
+$$
+C_{\mathrm{RAF}}(S)
+=
+\operatorname{lfp}
+\left[
+A\mapsto
+A\cup
+\bigcup_{\substack{r\in S\\
+\operatorname{react}(r)\subseteq A}}
+\operatorname{prod}(r)
+\right],
+$$
+
+starting from $$F$$.
+
+### Constructively catalyzed reachability
+
+$$
+C_{\mathrm{start}}(S)
+=
+\operatorname{lfp}
+\left[
+A\mapsto
+A\cup
+\bigcup_{\substack{r\in S\\
+\operatorname{react}(r)\subseteq A\\
+\operatorname{cat}(r)\cap A\ne\varnothing}}
+\operatorname{prod}(r)
+\right],
+$$
+
+again starting from $$F$$.
+
+Then
+
+$$
+\boxed{
+C_{\mathrm{start}}(S)
+\subseteq
+C_{\mathrm{RAF}}(S).
+}
+$$
+
+The supplied three-reaction example proves strict inclusion.
+
+This distinction separates:
+
+- structural autocatalytic organization;
+- autonomous startup from the food set;
+- persistence given a catalytic seed.
+
+These are scientifically different notions.
+
+## 4.3 Introduce a genuinely nontrivial RAF observable
+
+Let
+
+$$
+A=\{r_1,r_2\},
+\qquad
+B=\{r_1,r_2,r_3\}.
+$$
+
+Under the manuscript's actual RAF definition, both are nonempty fixed points.
+
+Define
+
+$$
+E_{\mathrm{RAF}}(q)
+=
+(1-q)\delta_A+q\delta_B.
+$$
+
+Define the observable
+
+$$
+P_{\mathrm{RAF}}(\mu)
+=
+\Pr_\mu(r_3\in S).
+$$
+
+Then
+
+$$
+P_{\mathrm{RAF}}E_{\mathrm{RAF}}(q)=q.
+$$
+
+The induced structural pruning map satisfies
+
+$$
+T_{\mathrm{RAF}}(q)=q.
+$$
+
+The constructive-startup operator, however, sends both alternatives to $$A$$ in the absence of a seed, yielding
+
+$$
+T_{\mathrm{start}}(q)=0.
+$$
+
+If a catalytic seed is supplied independently with probability $$s$$, the induced availability model becomes
+
+$$
+\boxed{T_{\mathrm{seed}}(q)=sq}
+$$
+
+under the stipulated rule that the additional reaction is retained exactly when it is present and seeded.
+
+Now the RAF stage is not simply an identity chosen because it is convenient.
+
+It is the structural member of a family distinguishing three qualitatively different organizations.
+
+A realization using $$sq$$ must either enlarge the common state space or impose an interval-invariance condition. That is a genuine new decision, not something to hide by clipping outputs.
+
+## 4.4 Replacement verifier
+
+The two closure notions should be implemented separately.
+
+```python
+def food_closure(S, reactions, food, require_catalyst=False):
+    available = set(food)
+
+    while True:
+        previous = available.copy()
+
+        for rid in S:
+            r = reactions[rid]
+
+            if not r["substrates"] <= previous:
+                continue
+
+            if require_catalyst:
+                if not (r["catalysts"] & previous):
+                    continue
+
+            available |= r["products"]
+
+        if available == previous:
+            return available
+
+
+def raf_step(S, reactions, food):
+    available = food_closure(
+        S, reactions, food,
+        require_catalyst=False,
+    )
+
+    return {
+        rid for rid in S
+        if reactions[rid]["substrates"] <= available
+        and reactions[rid]["catalysts"] & available
+    }
+
+
+def max_raf(S, reactions, food):
+    S = set(S)
+
+    while True:
+        next_S = raf_step(S, reactions, food)
+
+        if next_S == S:
+            return S
+
+        S = next_S
+```
+
+The supplied network should then satisfy
+
+```python
+assert max_raf(
+    {"r1", "r2", "r3"}, REACTIONS, FOOD
+) == {"r1", "r2", "r3"}
+
+assert food_closure(
+    {"r1", "r2", "r3"},
+    REACTIONS,
+    FOOD,
+    require_catalyst=True,
+) == {"f", "a", "b"}
+```
+
+Add a separate negative reaction with a catalyst genuinely absent from all available products to test RAF pruning outside the certified support.
+
+**This is a mandatory correction before any mathematical approval of DR-01.**
+
+---
+
+# 5. DR-03: construct one joint probabilistic mechanism, not two matching marginals
+
+The record describes an IFS with branches
+
+$$
+f_0(x)=\frac x2,
+\qquad
+f_1(x)=\frac{1+x}{2},
+$$
+
+and nominal probabilities $$1/3,2/3$$.
+
+However, its displayed branch probabilities are
+
+$$
+p_0=\frac{1-q}{3},
+$$
+
+$$
+p_1=\frac q3+\frac{2(1-q)}3.
+$$
+
+Their sum is
+
+$$
+p_0+p_1
+=
+1-\frac{2q}{3},
+$$
+
+which is not one on the realized interval.
+
+The verifier uses the intended constant branch probabilities, but its branch-history construction computes $$z$$ from the parameter $$q$$, not from the sampled incoming binary state $$x$$. It separately verifies the matrix $$K_3$$. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md))
+
+This establishes agreement of output means, not that both constructions arise from the same joint probability law.
+
+There is an exact solution.
+
+## 5.1 Theorem II — Generative IFS–channel realization
+
+Let
+
+$$
+X\sim\operatorname{Bernoulli}(q),
+$$
+
+and independently let
+
+$$
+B\sim\operatorname{Bernoulli}(2/3).
+$$
+
+Define
+
+$$
+Z'=\frac{X+B}{2}.
+$$
+
+Finally sample
+
+$$
+Y\mid X,B
+\sim
+\operatorname{Bernoulli}(Z').
+$$
+
+Then:
+
+1. $$Z'$$ is the random affine IFS output applied to $$X$$.
+2. Its mean is
+
+   $$
+   \mathbb E[Z']
+   =
+   \frac13+\frac q2.
+   $$
+
+3. The conditional channel from $$X$$ to $$Y$$ is exactly
+
+   $$
+   \boxed{
+   K_3=
+   \begin{pmatrix}
+   2/3&1/6\\
+   1/3&5/6
+   \end{pmatrix}.
+   }
+   $$
+
+4. The posterior decoder is induced by that same joint law.
+
+### Proof
+
+For $$x\in\{0,1\}$$,
+
+$$
+\Pr(Y=1\mid X=x)
+=
+\mathbb E\left[\frac{x+B}{2}\right]
+=
+\frac x2+\frac13.
+$$
+
+Thus
+
+$$
+\Pr(Y=1\mid X=0)=\frac13,
+$$
+
+and
+
+$$
+\Pr(Y=1\mid X=1)=\frac56.
+$$
+
+These are exactly the columns of the declared channel.
+
+The marginal follows from the law of total probability. $$\square$$
+
+This is a complete generative bridge, rather than a correspondence between two independently chosen formulas.
+
+---
+
+## 5.2 Stronger theorem — Extend to arbitrary IFS input measures
+
+The above is not restricted to binary input.
+
+Let
+
+$$
+\mu\in\mathcal P([0,1]),
+\qquad
+m(\mu)=\int x\,d\mu(x).
+$$
+
+Define the IFS Markov operator
+
+$$
+\mathcal M\mu
+=
+\frac13(f_0)_\#\mu+
+\frac23(f_1)_\#\mu.
+$$
+
+Define the binary observation channel
+
+$$
+R(x)=\operatorname{Bernoulli}(x).
+$$
+
+Then
+
+$$
+R_\#\mu
+=
+\operatorname{Bernoulli}(m(\mu)),
+$$
+
+where the notation denotes the action of the stochastic kernel $$R$$.
+
+The following identity is exact:
+
+$$
+\boxed{
+R_\#\mathcal M\mu
+=
+K_3R_\#\mu.
+}
+$$
+
+### Proof
+
+Both sides are binary laws. The probability of their second outcome is determined by
+
+$$
+\begin{aligned}
+m(\mathcal M\mu)
+&=
+\int
+\left[
+\frac13\frac x2+
+\frac23\frac{1+x}{2}
+\right]d\mu(x)\\
+&=
+\frac13+\frac12m(\mu).
+\end{aligned}
+$$
+
+This is the second coordinate of $$K_3R_\#\mu$$. $$\square$$
+
+By induction,
+
+$$
+\boxed{
+R_\#\mathcal M^n
+=
+K_3^nR_\#.
+}
+$$
+
+This proves exact observable compatibility for **every probability measure on the interval and every iteration depth**.
+
+It is much stronger than five rational sample evaluations.
+
+## 5.3 A further improvement: characterize what the observable forgets
+
+For the same IFS,
+
+$$
+Z'=\frac{X+B}{2},
+$$
+
+with independent $$B$$ of variance $$2/9$$, so
+
+$$
+\operatorname{Var}(Z')
+=
+\frac14\operatorname{Var}(X)+\frac1{18}.
+$$
+
+Hence the stationary variance is
+
+$$
+v_*=\frac14v_*+\frac1{18},
+$$
+
+or
+
+$$
+\boxed{v_*=\frac2{27}.}
+$$
+
+The stationary mean is
+
+$$
+m_*=\frac23.
+$$
+
+An input measure concentrated at $$2/3$$ and the stationary IFS measure have the same mean, but different variances.
+
+Thus the binary observation cannot distinguish them.
+
+The manuscript can now give both:
+
+- an exact all-measures semiconjugacy theorem;
+- an exact obstruction showing that this semiconjugacy is not a full dynamical equivalence.
+
+That is a genuinely substantive bridge.
+
+---
+
+# 6. DR-04: the Noether stage currently conserves an invisible quantity
+
+The supplied verifier constructs
+
+$$
+U(t)=\cos t\,I-i\sin t\,X
+$$
+
+and the conserved observables
+
+$$
+A=aI+bX.
+$$
+
+The conservation statement
+
+$$
+U(t)^\dagger AU(t)=A
+$$
+
+is correct. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/verify_native_interfaces.py))
+
+However, the realized density matrices are diagonal:
+
+$$
+\rho(q)=
+\begin{pmatrix}
+1-q&0\\
+0&q
+\end{pmatrix}.
+$$
+
+Therefore,
+
+$$
+\operatorname{tr}(\rho(q)X)=0
+$$
+
+for every $$q$$, and
+
+$$
+\boxed{
+\operatorname{tr}(\rho(q)A)=a.
+}
+$$
+
+The entire conserved algebra produces constant expectation values on the realized carrier.
+
+This means that the Noether conservation law, though mathematically true, imposes no nontrivial restriction on the selected scalar dynamics.
+
+## 6.1 A useful impossibility theorem
+
+Let $$A$$ be a Hermitian $$2\times2$$ observable commuting with $$X$$.
+
+Then
+
+$$
+A=aI+bX.
+$$
+
+For every diagonal state $$\rho(q)$$,
+
+$$
+\operatorname{tr}(\rho(q)A)=a.
+$$
+
+Consequently, there is no nonconstant observable of the diagonal Bernoulli parameter generated by a conserved expectation in this commutant.
+
+This is an exact observability obstruction.
+
+It should be proved explicitly rather than obscured by the successful symbolic conservation check.
+
+## 6.2 Construct a nontrivial conserved extension
+
+Enlarge the state to
+
+$$
+\rho(q,c)=
+\begin{pmatrix}
+1-q&c\\
+c&q
+\end{pmatrix},
+$$
+
+with real coherence satisfying
+
+$$
+c^2\le q(1-q).
+$$
+
+Then
+
+$$
+\operatorname{tr}(\rho(q,c)X)=2c.
+$$
+
+At the swap endpoint,
+
+$$
+X\rho(q,c)X
+=
+\rho(1-q,c).
+$$
+
+Therefore the exact lifted endpoint map is
+
+$$
+\boxed{
+(q,c)\longmapsto(1-q,c).
+}
+$$
+
+Now the symmetry conserves a coordinate that genuinely varies between admissible states.
+
+For fixed $$c$$, positivity is guaranteed throughout $$Z$$ whenever
+
+$$
+|c|\le\frac{\sqrt7}{8}.
+$$
+
+This produces a family of invariant-coherence selected carriers.
+
+The complete continuous unitary orbit may introduce imaginary coherence, so the ambient orbit should accommodate complex off-diagonal entries even though the endpoint preserves the selected real section.
+
+## 6.3 Connect it to DR-02
+
+The depolarizing channel associated with the declared quantum stage is
+
+$$
+\mathcal E(\rho)=\frac12\rho+\frac14I.
+$$
+
+Thus
+
+$$
+(q,c)\longmapsto
+\left(\frac14+\frac q2,\frac c2\right).
+$$
+
+The Noether stage preserves $$c$$, while depolarization attenuates it.
+
+This gives a meaningful distinction between:
+
+- conservation within one stage;
+- dissipation under another stage;
+- information retained by the scalar observation.
+
+If the remaining stages transmit $$c$$ unchanged as a declared residual, the full cycle becomes
+
+$$
+(q,c)\longmapsto(F(q),c/2).
+$$
+
+Its unique fixed coherence is zero.
+
+This is no longer a conservation law added decoratively to an otherwise unrelated scalar example. It is an exact statement about a hidden mode of the feedback system.
+
+The residual transmission through the intermediate classical stages must be explicitly specified; it does not follow from their scalar definitions.
+
+---
+
+# 7. DR-05: construct a genuine sequential BA channel
+
+This is probably the most important missing probabilistic construction.
+
+The manuscript correctly distinguishes BA source distributions from reproduction priors and explicitly warns that fresh-source BA epochs are not automatically sequential channel dynamics. The current semantic verifier uses a uniform BA source independently of the incoming scalar law. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v53_work/manuscript/companion_categorical_v53.tex))
+
+For the proposed BA stage, define
+
+$$
+p_0(q)=\frac{q}{2-q},
+\qquad
+p_1(q)=\frac{2q}{1+q}.
+$$
+
+The BA update is
+
+$$
+T_5(q)=\frac12[p_0(q)+p_1(q)].
+$$
+
+Its conditional channel is
+
+$$
+W_q(y\mid x).
+$$
+
+But
+
+$$
+W_q\pi(q)\neq\pi(T_5(q))
+$$
+
+in general.
+
+The correct BA marginal is
+
+$$
+W_q\pi(1/2)=\pi(T_5(q)).
+$$
+
+Thus the BA source variable is not the incoming reproduction sample.
+
+One cannot simply multiply $$W_q$$ by the preceding channel and call the result the semantic-cycle channel.
+
+There is, however, a more interesting solution than merely refreshing the source and discarding the incoming sample.
+
+## 7.1 Theorem III — BA realization by acceptance and residual resampling
+
+Let the incoming reproduction proposal be
+
+$$
+Y_0\sim\pi(q).
+$$
+
+Independently sample a fresh source
+
+$$
+X\sim\pi(1/2).
+$$
+
+Let
+
+$$
+a(x,y)=2^{-\mathbf1_{\{x\ne y\}}}.
+$$
+
+Equivalently,
+
+$$
+a(x,y)=
+\begin{cases}
+1,&x=y,\\
+1/2,&x\ne y.
+\end{cases}
+$$
+
+For fixed $$x$$, the BA Gibbs distribution is
+
+$$
+W_q(y\mid x)
+=
+\frac{\pi_y(q)a(x,y)}
+{\sum_z\pi_z(q)a(x,z)}.
+$$
+
+Construct an output $$Y_1$$ as follows:
+
+1. Accept the incoming proposal $$Y_0$$ with probability $$a(X,Y_0)$$.
+2. If accepted, set $$Y_1=Y_0$$.
+3. Otherwise sample $$Y_1$$ from $$W_q(\cdot\mid X)$$.
+
+The resampling step can itself be implemented by repeated independent proposals and acceptance trials.
+
+Then
+
+$$
+\boxed{
+\Pr(Y_1=y\mid X=x)=W_q(y\mid x).
+}
+$$
+
+### Proof
+
+Write
+
+$$
+Z_x(q)=\sum_z\pi_z(q)a(x,z).
+$$
+
+Then
+
+$$
+\begin{aligned}
+\Pr(Y_1=y\mid X=x)
+&=
+\pi_y(q)a(x,y)
++
+[1-Z_x(q)]W_q(y\mid x)\\
+&=
+Z_x(q)W_q(y\mid x)
++
+[1-Z_x(q)]W_q(y\mid x)\\
+&=
+W_q(y\mid x).
+\end{aligned}
+$$
+
+Therefore
+
+$$
+Y_1\sim\pi(T_5(q)).
+$$
+
+$$\square$$
+
+## 7.2 The induced sequential channel
+
+Marginalizing the fresh source gives a legitimate channel from the incoming proposal $$Y_0$$ to the output $$Y_1$$:
+
+$$
+\boxed{
+K_5(q)(y\mid z)
+=
+\frac12\sum_{x=0}^1
+\left[
+a(x,z)\mathbf1_{\{y=z\}}
++
+(1-a(x,z))W_q(y\mid x)
+\right].
+}
+$$
+
+For the present binary case this simplifies to
+
+$$
+\boxed{
+K_5(q)=
+\begin{pmatrix}
+1-\dfrac{p_1(q)}4&
+\dfrac{1-p_0(q)}4\\[2mm]
+\dfrac{p_1(q)}4&
+\dfrac{3+p_0(q)}4
+\end{pmatrix}.
+}
+$$
+
+It satisfies
+
+$$
+\boxed{
+K_5(q)\pi(q)=\pi(T_5(q)).
+}
+$$
+
+Unlike an independent refresh channel, its columns are not identical. The incoming sample retains a nontrivial statistical relationship with the output.
+
+At
+
+$$
+q=\frac12,
+$$
+
+we have
+
+$$
+p_0=\frac13,\qquad p_1=\frac23,
+$$
+
+and
+
+$$
+K_5(1/2)=
+\begin{pmatrix}
+5/6&1/6\\
+1/6&5/6
+\end{pmatrix}.
+$$
+
+The original BA source channel at that same point is
+
+$$
+W_{1/2}=
+\begin{pmatrix}
+2/3&1/3\\
+1/3&2/3
+\end{pmatrix}.
+$$
+
+These two channels have the same required output marginal under their respective inputs but different conditional semantics.
+
+That difference is exactly what the manuscript needs to represent.
+
+## 7.3 There are now two legitimate backward witnesses
+
+The native BA decoder is
+
+$$
+B^{\mathrm{source}}_q(x\mid y)
+=
+\frac{\frac12 W_q(y\mid x)}
+{\pi_y(T_5(q))}.
+$$
+
+The sequential decoder is
+
+$$
+B^{\mathrm{proposal}}_q(z\mid y)
+=
+\frac{\pi_z(q)K_5(q)(y\mid z)}
+{\pi_y(T_5(q))}.
+$$
+
+They answer different questions:
+
+- Which fresh source likely generated this output?
+- Which incoming proposal likely preceded this output?
+
+Both arise from the same generative construction.
+
+This resolves the BA interface mismatch without misidentifying reproduction priors with source distributions.
+
+It is one of the strongest improvements I would recommend incorporating.
+
+---
+
+# 8. DR-06: turn inverse Gibbs compatibility into a falsifiable theorem
+
+The existing WCIG construction sets
+
+$$
+r=Kp,
+\qquad
+\ell_y(p)=\log\frac{r_y}{p_y}.
+$$
+
+The update then reproduces $$r$$.
+
+This is correct, and the original realization source establishes the score ambiguity up to sectorwise additive constants. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/semantic_realization_v52.tex))
+
+However, the construction will work for essentially any strictly positive target distribution.
+
+Therefore, by itself, the identity
+
+$$
+\Phi_W(p,\ell(p))=Kp
+$$
+
+does not show that a WCIG mechanism independently predicts the channel.
+
+## 8.1 Characterize when a score field really is channel-compatible
+
+Suppose a binary score difference is given independently:
+
+$$
+d(q)=\ell_1(q)-\ell_0(q).
+$$
+
+The induced WCIG update is
+
+$$
+G_d(q)=
+\frac{qe^{d(q)}}{1-q+qe^{d(q)}}.
+$$
+
+Ask whether there exists one fixed binary stochastic channel $$K$$ satisfying
+
+$$
+K\pi(q)=\pi(G_d(q))
+$$
+
+for every $$q\in Z$$.
+
+### Theorem IV — Fixed-channel representability of binary WCIG
+
+For a twice continuously differentiable score difference $$d$$, such a stochastic channel exists if and only if
+
+$$
+\boxed{G_d''(q)=0\quad\text{on }Z}
+$$
+
+and the affine extension
+
+$$
+G_d(q)=a+bq
+$$
+
+satisfies
+
+$$
+0\le a\le1,
+\qquad
+0\le a+b\le1.
+$$
+
+The representing channel is then unique:
+
+$$
+\boxed{
+K=
+\begin{pmatrix}
+1-a&1-a-b\\
+a&a+b
+\end{pmatrix}.
+}
+$$
+
+### Proof
+
+Every fixed binary stochastic channel acts affinely on the probability of the second state:
+
+$$
+(K\pi(q))_1
+=
+K_{10}(1-q)+K_{11}q.
+$$
+
+Hence its second derivative is zero.
+
+Conversely, if $$G_d$$ is affine and its endpoint extension lies in the probability interval, the displayed matrix is stochastic and produces the required output.
+
+Knowledge of an affine function on any nondegenerate interval determines its two coefficients uniquely. $$\square$$
+
+## 8.2 Apply it to the proposed WCIG mechanism
+
+The declared channel is
+
+$$
+K_6=
+\begin{pmatrix}
+9/10&1/10\\
+1/10&9/10
+\end{pmatrix}.
+$$
+
+Its output is
+
+$$
+G(q)=\frac1{10}+\frac45q.
+$$
+
+Consequently its required score difference is
+
+$$
+\boxed{
+d(q)=
+\log
+\frac{(1+8q)(1-q)}
+{q(9-8q)}.
+}
+$$
+
+This can now be treated as a candidate score field specified independently of the channel implementation.
+
+The verifier should derive $$G_d$$, prove its affine character, recover $$K_6$$, and compare the reconstructed matrix to the declared mechanism.
+
+### Negative control
+
+Perturb the score difference by
+
+$$
+d_\varepsilon(q)=d(q)+\varepsilon q(1-q).
+$$
+
+Its induced update will generally cease to be affine.
+
+The fixed-channel compatibility test should reject it, despite the existence of an inverse Gibbs representation at every individual $$q$$.
+
+This transforms the WCIG bridge from a guaranteed representation into a **testable structural property**.
+
+## 8.3 An even stronger result: state-independent Gibbs scores cannot produce the proposed mixing
+
+Suppose
+
+$$
+d(q)\equiv d_0.
+$$
+
+Then
+
+$$
+G(q)=\frac{qe^{d_0}}{1-q+qe^{d_0}},
+$$
+
+and
+
+$$
+G''(q)=
+-\frac{
+2e^{d_0}(e^{d_0}-1)
+}{
+[1+(e^{d_0}-1)q]^3
+}.
+$$
+
+The only affine case is
+
+$$
+d_0=0,
+$$
+
+which produces the identity channel action.
+
+Thus:
+
+$$
+\boxed{
+\text{A nonidentity fixed stochastic mixing channel cannot be represented by a fixed binary multiplicative Gibbs score.}
+}
+$$
+
+The proposed WCIG mixing mechanism necessarily uses state-dependent scores.
+
+This is an actual mechanistic constraint and should be part of the theory.
+
+---
+
+# 9. Construct the complete seven-stage stochastic feedback system
+
+With the preceding repairs, something considerably stronger becomes possible.
+
+The current verifier defines seven scalar functions and tests certain channel identities on a rational grid. It does not construct a single path law running through all seven stages. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/verify_semantic_cycle.py))
+
+We can now supply one.
+
+## 9.1 Declare the sequential kernels
+
+Let
+
+$$
+q_0=q,
+\qquad
+q_i=T_i(q_{i-1}),
+$$
+
+and
+
+$$
+p_i=\pi(q_i).
+$$
+
+Use the following kernels.
+
+| Stage | Sequential kernel | Additional native witness |
+|---|---|---|
+| RAF | $$K_1=I$$ | Two nonempty structural RAF alternatives |
+| Quantum | $$K_2$$ | CPTP realization on diagonal states |
+| IFS | $$K_3$$ | Independent branch and Bernoulli observation |
+| Noether | $$K_4=X$$ | Unitary swap endpoint |
+| BA | $$K_5(q_4)$$ | Fresh source and acceptance/resampling history |
+| WCIG | $$K_6$$ | Independently specified score field |
+| Fisher | $$K_7=K_2$$ | Endpoint policy and separate parallel transport |
+
+The final kernel is a declared stochastic realization of the affine Fisher endpoint policy. It is not the Fisher parallel-transport operator.
+
+Every stage satisfies
+
+$$
+\boxed{
+K_i(q_{i-1})p_{i-1}=p_i.
+}
+$$
+
+The dependence on the current law must be retained for the BA kernel.
+
+## 9.2 Theorem V — Path-space realization and posterior composition
+
+Define the joint law
+
+$$
+\boxed{
+\mathbb P_q(x_0,\ldots,x_7)
+=
+p_0(x_0)
+\prod_{i=1}^7
+K_i(q_{i-1})(x_i\mid x_{i-1}).
+}
+$$
+
+Then:
+
+1. Every marginal is the declared observable law:
+
+   $$
+   X_i\sim\pi(q_i).
+   $$
+
+2. The final marginal realizes the complete scalar return map:
+
+   $$
+   X_7\sim\pi(F(q)).
+   $$
+
+3. Each local posterior is
+
+   $$
+   B_i(x_{i-1}\mid x_i)
+   =
+   \frac{p_{i-1}(x_{i-1})
+   K_i(x_i\mid x_{i-1})}
+   {p_i(x_i)}.
+   $$
+
+4. The composed backward decoder is
+
+   $$
+   \boxed{
+   B_{\mathrm{cycle}}=B_1B_2\cdots B_7.
+   }
+   $$
+
+5. The composed forward channel is
+
+   $$
+   K_{\mathrm{cycle}}(q)
+   =
+   K_7K_6K_5(q_4)K_4K_3K_2K_1.
+   $$
+
+6. The global posterior identity holds:
+
+   $$
+   \boxed{
+   B_{\mathrm{cycle}}
+   =
+   \operatorname{diag}(p_0)
+   K_{\mathrm{cycle}}(q)^\top
+   \operatorname{diag}(p_7)^{-1}.
+   }
+   $$
+
+### Proof
+
+The marginal statements follow by summing over intermediate states and applying the local marginal equations.
+
+Write
+
+$$
+D_i=\operatorname{diag}(p_i).
+$$
+
+Then
+
+$$
+B_i=D_{i-1}K_i^\top D_i^{-1}.
+$$
+
+Multiplying all local decoders,
+
+$$
+\begin{aligned}
+B_1\cdots B_7
+&=
+D_0K_1^\top D_1^{-1}
+D_1K_2^\top D_2^{-1}
+\cdots
+D_6K_7^\top D_7^{-1}\\
+&=
+D_0K_1^\top\cdots K_7^\top D_7^{-1}\\
+&=
+D_0(K_7\cdots K_1)^\top D_7^{-1}.
+\end{aligned}
+$$
+
+All inverses exist because the realized marginals are strictly positive. $$\square$$
+
+This provides a genuine compositional semantic result.
+
+The native BA source decoder remains an additional witness, not a substitute for $$B_5$$.
+
+## 9.3 A periodic probability law at the fixed point
+
+Let $$q_*$$ be the unique fixed point of $$F$$.
+
+Then
+
+$$
+K_{\mathrm{cycle}}(q_*)\pi(q_*)=\pi(q_*).
+$$
+
+Therefore the frozen periodic sequence of seven kernels defines a phase-periodic stochastic process.
+
+Equivalently, on
+
+$$
+\{0,\ldots,6\}\times\{0,1\},
+$$
+
+define the phase-advancing chain with transition kernels determined by the periodic orbit.
+
+Its invariant distribution is
+
+$$
+\boxed{
+\nu(i,x)=\frac17\pi_x(q_i^*).
+}
+$$
+
+Indeed,
+
+$$
+\sum_z\nu(i-1,z)K_i(x\mid z)
+=
+\frac17\pi_x(q_i^*).
+$$
+
+This yields an invariant probability law for the complete phase-augmented system.
+
+The phase coordinate is periodic, so convergence of the full chain without phase averaging is a separate matter.
+
+Nevertheless, the construction supplies something the present record lacks:
+
+> A complete statistical feedback process whose forward marginals, native mechanisms, posterior witnesses, and periodic organization are jointly specified.
+
+---
+
+# 10. A deeper result: distinguish population feedback from individual information transmission
+
+Once the kernel realization exists, the manuscript can investigate a genuinely interesting question.
+
+Does contraction of the probability-law dynamics coincide with contraction of information propagated along individual trajectories?
+
+In general, no.
+
+For a binary stochastic kernel $$K$$, define its signed transmission coefficient
+
+$$
+\lambda(K)=K_{11}-K_{10}.
+$$
+
+Its absolute value is the binary total-variation contraction coefficient.
+
+For a fixed channel,
+
+$$
+q'=K_{10}+\lambda(K)q,
+$$
+
+so
+
+$$
+\frac{dq'}{dq}=\lambda(K).
+$$
+
+But for a state-dependent channel $$K(q)$$,
+
+$$
+q'=K_{10}(q)+\lambda(K(q))q,
+$$
+
+giving
+
+$$
+\boxed{
+\frac{dq'}{dq}
+=
+\lambda(K(q))
++
+K_{10}'(q)
++
+q\lambda'(K(q)).
+}
+$$
+
+The derivative contains both:
+
+- direct transmission of an incoming sample;
+- adaptation of the channel to the incoming population law.
+
+## 10.1 Exact separation in the repaired BA stage
+
+The sequential BA channel above has
+
+$$
+\lambda_5(q)
+=
+\frac{3+p_0(q)-p_1(q)}4.
+$$
+
+At $$q=1/2$$,
+
+$$
+\lambda_5(1/2)=\frac23.
+$$
+
+However,
+
+$$
+T_5'(1/2)
+=
+\frac89.
+$$
+
+Therefore
+
+$$
+\boxed{
+T_5'(1/2)-\lambda_5(1/2)=\frac29.
+}
+$$
+
+The BA update's observable sensitivity exceeds the direct transmission coefficient of the individual-state channel.
+
+The additional $$2/9$$ is generated by the law dependence of the transition mechanism.
+
+## 10.2 Complete-cycle separation
+
+All remaining kernels in the selected construction are fixed.
+
+The product of their signed transmission coefficients excluding BA is
+
+$$
+1\cdot\frac12\cdot\frac12\cdot(-1)
+\cdot\frac45\cdot\frac12
+=
+-\frac1{10}.
+$$
+
+Consequently,
+
+$$
+\boxed{
+F'(q)
+=
+-\frac1{10}T_5'(q_4),
+}
+$$
+
+whereas the individual trajectory transmission is
+
+$$
+\boxed{
+\lambda(K_{\mathrm{cycle}}(q))
+=
+-\frac1{10}\lambda_5(q_4).
+}
+$$
+
+These quantities need not agree.
+
+This is a scientifically meaningful new result: population-level feedback and sample-level memory are different observables of the same realized system.
+
+It connects the categorical feedback construction to information-theoretic dynamics without assuming that the two forms of contraction are identical.
+
+---
+
+# 11. DR-07: distinguish three fundamentally different Fisher objects
+
+The record correctly computes the squared transport multiplier
+
+$$
+\frac{r(1-r)}{q(1-q)}.
+$$
+
+It also records the endpoint policy
+
+$$
+T_7(q)=\frac14+\frac q2.
+$$
+
+The scalar verifier itself distinguishes the endpoint policy from isometric transport, but the distinction is not fully developed in the decision record's account of the perturbation result. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md))
+
+There are three different structures.
+
+## 11.1 Fisher metric
+
+For a Bernoulli family,
+
+$$
+g_q(v,v)=\frac{v^2}{q(1-q)}.
+$$
+
+Thus
+
+$$
+w(q)=q(1-q)
+$$
+
+is the reciprocal metric coefficient, not the metric coefficient itself.
+
+The positive unit frame is
+
+$$
+e(q)=\sqrt{q(1-q)}\,\partial_q.
+$$
+
+## 11.2 Levi-Civita parallel transport
+
+Parallel transport from $$q$$ to $$r$$ acts as
+
+$$
+\boxed{
+\mathcal P_{q\to r}v
+=
+\sqrt{\frac{w(r)}{w(q)}}\,v.
+}
+$$
+
+It is an isometry.
+
+## 11.3 Endpoint-policy derivative
+
+The actual derivative of the endpoint policy is
+
+$$
+DT_7(q)v=\frac12v.
+$$
+
+This is generally not the same as parallel transport.
+
+For the proposed fixture
+
+$$
+q=\frac3{10},
+\qquad
+r=\frac25,
+$$
+
+the squared parallel-transport multiplier is
+
+$$
+\frac87.
+$$
+
+But the squared ordinary derivative multiplier is
+
+$$
+\frac14.
+$$
+
+The squared Fisher norm ratio under the endpoint derivative is
+
+$$
+\frac{
+g_r(DT_7v,DT_7v)
+}{
+g_q(v,v)
+}
+=
+\frac14\frac{w(q)}{w(r)}
+=
+\boxed{\frac7{32}}.
+$$
+
+These three values are distinct.
+
+| Quantity | Value |
+|---|---:|
+| Squared parallel-transport coordinate multiplier | $$8/7$$ |
+| Squared endpoint derivative | $$1/4$$ |
+| Squared Fisher norm contraction under the endpoint derivative | $$7/32$$ |
+| Squared norm ratio under parallel transport | $$1$$ |
+
+The distinction should be a theorem, not merely a verbal qualification.
+
+---
+
+## 11.4 Theorem VI — Intrinsic derivative decomposition
+
+For any differentiable policy
+
+$$
+T:(0,1)\to(0,1),
+$$
+
+define its signed Fisher gain
+
+$$
+\gamma_T(q)=
+T'(q)
+\sqrt{\frac{q(1-q)}{T(q)(1-T(q))}}.
+$$
+
+Then
+
+$$
+\boxed{
+DT(q)=
+\mathcal P_{q\to T(q)}\circ
+\gamma_T(q)\operatorname{id}.
+}
+$$
+
+Moreover,
+
+$$
+\boxed{
+\gamma_{S\circ T}(q)=
+\gamma_S(T(q))\gamma_T(q).
+}
+$$
+
+### Proof
+
+The first identity follows by cancellation of the square-root factors.
+
+For composition,
+
+$$
+\begin{aligned}
+\gamma_{S\circ T}(q)
+&=
+S'(T(q))T'(q)
+\sqrt{\frac{w(q)}{w(S(T(q)))}}\\
+&=
+\left[
+S'(T(q))
+\sqrt{\frac{w(T(q))}{w(S(T(q)))}}
+\right]\\
+&\quad\cdot
+\left[
+T'(q)\sqrt{\frac{w(q)}{w(T(q))}}
+\right].
+\end{aligned}
+$$
+
+This is the desired product. $$\square$$
+
+At a periodic point of the seven-stage cycle,
+
+$$
+F(q_*)=q_*,
+$$
+
+so
+
+$$
+\boxed{
+\prod_{i=1}^7\gamma_{T_i}(q_{i-1}^*)
+=
+F'(q_*).
+}
+$$
+
+The metric-coordinate factors telescope exactly.
+
+This proves a genuine geometric statement: the multiplier of the periodic scalar feedback orbit is invariant under the choice between probability and Fisher arc-length coordinates.
+
+That is a much more meaningful connection between DR-07 and the seven-stage contraction result.
+
+---
+
+# 12. Replace the conservative contraction estimate with the exact dynamical theorem
+
+The record currently reports
+
+$$
+\Lambda=\frac18
+$$
+
+and a perturbation amplification bound
+
+$$
+\frac1{1-\Lambda}=\frac87.
+$$
+
+The product bound is valid, but it misses the actual behavior of this cycle. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md))
+
+## 12.1 Exact reduction of the seven-stage composition
+
+The first four stages reduce to
+
+$$
+\begin{aligned}
+T_4T_3T_2T_1(q)
+&=
+1-\left[
+\frac13+\frac12
+\left(\frac14+\frac q2\right)
+\right]\\
+&=
+\frac{13}{24}-\frac q4.
+\end{aligned}
+$$
+
+Write
+
+$$
+x(q)=\frac{13}{24}-\frac q4.
+$$
+
+The final two stages reduce to
+
+$$
+T_7T_6(u)=\frac3{10}+\frac25u.
+$$
+
+Hence
+
+$$
+\boxed{
+F(q)=
+\frac3{10}
++
+\frac15
+\left[
+\frac{x(q)}{2-x(q)}
++
+\frac{2x(q)}{1+x(q)}
+\right].
+}
+$$
+
+Simplification gives the rational map
+
+$$
+\boxed{
+F(q)=
+\frac{6667-1092q-180q^2}
+{12950+120q-360q^2}.
+}
+$$
+
+Its denominator is strictly positive on $$Z$$.
+
+Consequently,
+
+$$
+F(q)-q
+=
+\frac{
+360q^3-300q^2-14042q+6667
+}{
+12950+120q-360q^2
+}.
+$$
+
+This independently derives the cubic used by the existing verifier, rather than taking the cubic as a separate starting assertion.
+
+## 12.2 The actual BA input interval
+
+The BA stage does not receive the whole interval $$Z$$.
+
+It receives
+
+$$
+x(Z)
+=
+\boxed{
+\left[\frac{31}{96},\frac{49}{96}\right].
+}
+$$
+
+This matters.
+
+The BA derivative is
+
+$$
+T_5'(x)
+=
+\frac1{(1+x)^2}
++
+\frac1{(2-x)^2}.
+$$
+
+It is symmetric around $$1/2$$ and minimized there.
+
+Therefore,
+
+$$
+\min_{x\in x(Z)}T_5'(x)=\frac89,
+$$
+
+and
+
+$$
+\max_{x\in x(Z)}T_5'(x)
+=
+\frac{96^2}{127^2}
++
+\frac{96^2}{161^2}.
+$$
+
+Since
+
+$$
+F'(q)=-\frac1{10}T_5'(x(q)),
+$$
+
+the exact optimal scalar Lipschitz constant on $$Z$$ is
+
+$$
+\boxed{
+L_*=
+\frac{96^2}{10}
+\left(
+\frac1{127^2}+\frac1{161^2}
+\right)
+\approx0.092693498145.
+}
+$$
+
+This improves the reported bound
+
+$$
+0.125
+$$
+
+by about 25.8%.
+
+More importantly,
+
+$$
+\boxed{
+-L_*\le F'(q)\le-\frac4{45}<0.
+}
+$$
+
+The full cycle is strictly decreasing with its slope bounded away from zero.
+
+This gives several stronger conclusions.
+
+---
+
+## 12.3 Theorem VII — Global alternating convergence
+
+Let $$q_*$$ denote the unique fixed point.
+
+For every $$q\ne q_*$$,
+
+$$
+\operatorname{sign}(F(q)-q_*)
+=
+-\operatorname{sign}(q-q_*).
+$$
+
+Moreover,
+
+$$
+\boxed{
+\frac4{45}|q-q_*|
+\le
+|F(q)-q_*|
+\le
+L_*|q-q_*|.
+}
+$$
+
+Hence the iterates alternate around the fixed point, with the even and odd subsequences converging monotonically from opposite sides.
+
+### Proof
+
+Strict decrease determines the sign.
+
+The mean value theorem gives
+
+$$
+F(q)-F(q_*)=F'(\xi)(q-q_*).
+$$
+
+The derivative bounds yield the two-sided estimate. Since $$L_*<1$$, successive absolute deviations strictly decrease. $$\square$$
+
+The record can therefore describe not only existence and uniqueness, but also the actual global transient structure.
+
+---
+
+## 12.4 Theorem VIII — Negative feedback suppresses fixed-point perturbations
+
+The present perturbation estimate uses
+
+$$
+\frac1{1-\Lambda}.
+$$
+
+That is the correct general Banach bound, but the proposed cycle is negatively oriented.
+
+Let
+
+$$
+G(q)=q-F(q).
+$$
+
+Then
+
+$$
+G'(q)=1-F'(q)
+\ge
+1+\frac4{45}
+=
+\frac{49}{45}.
+$$
+
+Suppose a perturbed map $$\widetilde F$$ satisfies
+
+$$
+\sup_{q\in Z}
+|\widetilde F(q)-F(q)|
+\le\varepsilon,
+$$
+
+and has a fixed point $$\widetilde q_*\in Z$$.
+
+Then
+
+$$
+|G(\widetilde q_*)|
+=
+|\widetilde F(\widetilde q_*)-F(\widetilde q_*)|
+\le\varepsilon.
+$$
+
+Since $$G(q_*)=0$$, the mean value theorem gives
+
+$$
+\boxed{
+|\widetilde q_*-q_*|
+\le
+\frac{45}{49}\varepsilon.
+}
+$$
+
+This is strictly less than $$\varepsilon$$.
+
+For the decision-record perturbation
+
+$$
+\varepsilon=\frac1{1000},
+$$
+
+we obtain
+
+$$
+\boxed{
+|\widetilde q_*-q_*|
+\le
+\frac9{9800}
+\approx0.00091836735.
+}
+$$
+
+Compare:
+
+| Estimate | Bound |
+|---|---:|
+| Existing generic contraction bound | $$0.00114285714$$ |
+| New negative-feedback bound | $$0.00091836735$$ |
+
+The improvement is not principally numerical.
+
+It changes the scientific interpretation from possible perturbation amplification to **guaranteed perturbation attenuation at equilibrium**.
+
+For a constant positive perturbation $$\delta$$, the stronger two-sided result is
+
+$$
+\boxed{
+\frac{\delta}{1+L_*}
+\le
+\widetilde q_*-q_*
+\le
+\frac{45}{49}\delta.
+}
+$$
+
+This is an immediate consequence of the same derivative estimates.
+
+The appearance of $$8/7$$ in both the existing perturbation estimate and the Fisher fixture is therefore coincidental. The perturbation estimate does not derive from Fisher parallel transport.
+
+---
+
+# 13. Strengthen the construction beyond one hand-selected cycle
+
+A critical reviewer could reasonably ask:
+
+> Were the parameters chosen because they make the cycle contract, or does the theory successfully characterize when a family of such cycles contracts?
+
+The current fixture does not answer that question.
+
+I would add a parameter-family theorem.
+
+## 13.1 General affine–BA feedback family
+
+Let
+
+$$
+T_2(q)=a_2+b_2q,
+$$
+
+$$
+T_3(q)=a_3+b_3q,
+$$
+
+$$
+T_4(q)=1-q,
+$$
+
+$$
+T_6(q)=a_6+b_6q,
+$$
+
+$$
+T_7(q)=a_7+b_7q.
+$$
+
+Assume all maps preserve the specified domains.
+
+Allow the BA distortion weight to vary through
+
+$$
+s=e^{-\beta}\in(0,1].
+$$
+
+Then the uniform-source binary BA update is
+
+$$
+B_s(q)
+=
+\frac12
+\left[
+\frac{sq}{1-q+sq}
++
+\frac{q}{s(1-q)+q}
+\right].
+$$
+
+The proposed instance corresponds to
+
+$$
+s=\frac12.
+$$
+
+Its derivative is
+
+$$
+B_s'(q)
+=
+\frac{s}{2}
+\left[
+\frac1{(1-(1-s)q)^2}
++
+\frac1{(s+(1-s)q)^2}
+\right].
+$$
+
+The maximum on the full unit interval is
+
+$$
+\boxed{
+\max_{q\in[0,1]}B_s'(q)
+=
+\frac12(s+s^{-1}).
+}
+$$
+
+The derivative minimum is
+
+$$
+\boxed{
+\min_{q\in[0,1]}B_s'(q)
+=
+\frac{4s}{(1+s)^2}.
+}
+$$
+
+These follow from symmetry and convexity of the derivative.
+
+Let
+
+$$
+b=b_2b_3b_6b_7,
+$$
+
+assuming the RAF stage remains the identity and the affine slopes are nonnegative.
+
+Then
+
+$$
+F_s'(q)=-bB_s'(x(q)).
+$$
+
+Therefore a sufficient full-domain contraction condition is
+
+$$
+\boxed{
+\frac b2(s+s^{-1})<1.
+}
+$$
+
+Using the actual reachable BA interval gives the exact Lipschitz criterion.
+
+## 13.2 A distinction worth emphasizing
+
+For every admissible member of this family satisfying
+
+$$
+b>0,
+$$
+
+the cycle is decreasing.
+
+If it maps a compact interval into itself, it has exactly one fixed point even when the contraction criterion is not satisfied.
+
+Thus:
+
+- existence and uniqueness follow from orientation and interval invariance;
+- global iterative convergence follows under additional conditions;
+- quantitative robustness follows from derivative bounds;
+- loss of contraction does not automatically imply loss of equilibrium uniqueness.
+
+This separation is much more scientifically valuable than a single Banach-theorem application.
+
+It also gives a natural research direction: characterize the onset of period-two behavior as the feedback parameters vary.
+
+---
+
+# 14. The common observable is uncountable, and the obstruction needs reformulation
+
+The proposed decision record repeatedly describes
+
+$$
+Z=[1/8,7/8]
+$$
+
+as a finite carrier. It also uses this assertion in its finite-versus-uncountable obstruction argument. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md))
+
+That is incorrect.
+
+The alphabet
+
+$$
+\{0,1\}
+$$
+
+is finite.
+
+The parameter space
+
+$$
+Z
+$$
+
+is uncountable.
+
+The family of probability laws
+
+$$
+\{\pi(q):q\in Z\}
+$$
+
+is also uncountable.
+
+The Fisher section is a continuous one-dimensional family, and its coordinates need not be rational even when $$q$$ is.
+
+For example,
+
+$$
+\sigma(1/4)=\left(\frac14,\frac{\sqrt3}{4}\right).
+$$
+
+Thus the proposed requirement of an exact rational bijection between all realized subcarriers is inappropriate.
+
+## 14.1 Replace the carrier taxonomy
+
+| Object | Mathematical type |
+|---|---|
+| Reaction universe | Finite set |
+| Native reaction-subset lattice | Finite poset |
+| Two selected RAF alternatives | Finite alphabet |
+| Probability laws on the selected alternatives | One-dimensional simplex |
+| $$Z$$ | Compact real interval |
+| Rational verifier grid | Finite subset of $$Z$$ |
+| Diagonal density-matrix family | Real affine submanifold with boundary |
+| Fisher unit-frame section | Real algebraic section |
+| BA and channel update maps | Rational maps on the interior domain |
+
+The appropriate description is:
+
+> A finite-alphabet, finite-stage, continuum-state mathematical realization admitting exact symbolic and rational computational certificates.
+
+## 14.2 A stronger native-domain obstruction
+
+The original manuscript correctly distinguishes the finite reaction-subset lattice from the full density-operator space. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/semantic_realization_v52.tex))
+
+However, once the RAF carrier is replaced by probability laws, cardinality no longer provides the desired general obstruction.
+
+A more robust theorem uses convex geometry.
+
+### Proposition — No affine equivalence of classical and quantum state spaces
+
+Let
+
+$$
+\Delta^{n-1}
+$$
+
+be a finite classical probability simplex, and let
+
+$$
+\mathcal D(\mathbb C^d)
+$$
+
+be the density-matrix space for $$d\ge2$$.
+
+There is no affine bijection between these convex state spaces.
+
+### Proof
+
+An affine bijection maps extreme points bijectively to extreme points.
+
+A finite probability simplex has exactly $$n$$ extreme points.
+
+A quantum density-matrix space has uncountably many rank-one pure-state extreme points whenever $$d\ge2$$.
+
+Hence no affine bijection exists. $$\square$$
+
+This remains valid even if the two state spaces happen to have the same dimension.
+
+It is considerably stronger than the current record's mistaken cardinality argument for $$Z$$.
+
+---
+
+# 15. Replace the static common-coordinate theorem with a predictive sufficiency criterion
+
+This is the improvement I would prioritize after completing the path-space construction.
+
+A semantic observable should not merely be a coordinate. It should retain the information needed to determine the declared future behavior.
+
+## 15.1 Theorem IX — Exact observable closure
+
+Let
+
+$$
+P:D\to Z
+$$
+
+be a surjective observable, and let
+
+$$
+A:D\to D
+$$
+
+be native dynamics.
+
+There exists a unique map
+
+$$
+T:Z\to Z
+$$
+
+satisfying
+
+$$
+PA=TP
+$$
+
+if and only if
+
+$$
+\boxed{
+P(x)=P(y)
+\Longrightarrow
+P(Ax)=P(Ay).
+}
+$$
+
+### Proof
+
+Necessity follows immediately from the commuting identity.
+
+Conversely, define
+
+$$
+T(z)=P(Ax)
+$$
+
+for any $$x\in P^{-1}(z)$$.
+
+The fiber condition makes this well-defined. Surjectivity gives uniqueness. $$\square$$
+
+This theorem turns the semantic bridge into a falsifiable property of native dynamics.
+
+## 15.2 Apply the criterion to the seven stages
+
+| Stage | Observable closure question |
+|---|---|
+| RAF | Do all organizations sharing the chosen label probability have the same next label probability? |
+| Quantum | Do states sharing the same diagonal observable have the same output diagonal after the declared channel? |
+| IFS | Do measures with the same mean have the same next mean? |
+| Noether | Does the declared symmetry endpoint act independently of unobserved coherence? |
+| BA | Are the source, distortion and reproduction-prior residuals sufficient to determine the update? |
+| WCIG | Do the declared score and synchronization variables uniquely determine the next marginal? |
+| Fisher | Does the endpoint policy depend only on the base point, or also on unobserved tangent information? |
+
+The IFS theorem above proves a strong affirmative result.
+
+The quantum depolarizing endpoint and swap endpoint also give affirmative results for their diagonal readouts.
+
+Other implementations can fail this criterion, making it a meaningful test rather than another definition guaranteed to hold by construction.
+
+---
+
+## 15.3 Quantify failure of semantic closure
+
+Define the fiberwise oscillation
+
+$$
+\Delta_P(A)
+=
+\sup_{\substack{x,y\in D\\P(x)=P(y)}}
+d_Z(P(Ax),P(Ay)).
+$$
+
+Then
+
+$$
+\Delta_P(A)=0
+$$
+
+is equivalent to exact observable closure.
+
+When the observable is real-valued, define
+
+$$
+m(z)=\inf_{P(x)=z}P(Ax),
+\qquad
+M(z)=\sup_{P(x)=z}P(Ax).
+$$
+
+Any scalar approximation $$T$$ must satisfy
+
+$$
+\sup_{x\in D}|P(Ax)-T(Px)|
+\ge
+\frac12\Delta_P(A).
+$$
+
+The midpoint choice
+
+$$
+T_{\mathrm{mid}}(z)=\frac{m(z)+M(z)}2
+$$
+
+attains this bound, provided the fiber ranges are bounded.
+
+Thus
+
+$$
+\boxed{
+\inf_T
+\sup_x|P(Ax)-T(Px)|
+=
+\frac12\Delta_P(A).
+}
+$$
+
+This gives an exact minimax measure of semantic information loss.
+
+It can be combined with the stage-error theorem already present in the manuscript to derive a bound from native observation loss to equilibrium displacement. The existing source establishes the generic stagewise accumulation inequality. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/manuscript/semantic_realization_v52.tex))
+
+For stagewise semantic defects $$\Delta_i$$, and midpoint representatives satisfying the required stability bounds,
+
+$$
+\varepsilon_{\mathrm{cycle}}
+\le
+\frac12\sum_{i=1}^7
+\Delta_i\prod_{j>i}L_j.
+$$
+
+For the proposed negatively oriented cycle,
+
+$$
+\boxed{
+|\widetilde q_*-q_*|
+\le
+\frac{45}{98}
+\sum_{i=1}^7
+\Delta_i\prod_{j>i}L_j,
+}
+$$
+
+whenever the accumulated error estimate applies to the compared return dynamics and a perturbed equilibrium exists in the declared interval.
+
+This is an actual bridge from semantic adequacy to feedback robustness.
+
+---
+
+# 16. The computational verification requires a deeper redesign
+
+I examined the verification code rather than relying only on the decision record's description of it.
+
+Several listed verification claims are stronger than the actual assertions I found.
+
+## 16.1 Concrete discrepancies
+
+| Decision-record assertion | What the inspected code establishes |
+|---|---|
+| RAF pruning outside certified support | Catalyst-gated startup closure, not the v53 RAF closure |
+| Two certified RAF alternatives | The verifier explicitly checks the empty fixed point and one nonempty selected fixed point; the alternative encoding is not constructed |
+| IFS branch realization | Separate mean and channel marginal checks, without the common conditional joint mechanism |
+| Exact Kraus completeness for $$K_2,K_3,K_4,K_6$$ | The secondary symbolic script constructs the depolarizing Kraus family; the remaining matrices are checked as classical stochastic channels |
+| BA derivative bound on the realized interval | Derivative formula and endpoint calculations on $$[0,1]$$; no explicit exact realized-interval maximum assertion |
+| Posterior returns a tuple $$(p,q^+,B)$$ | The function returns the posterior matrix or an error string |
+| First-error propagation by the full seven-stage cycle | The scalar `cycle` composes scalar functions and asserts interval membership; it does not compose tagged-result objects |
+| Complete verification of `ERROR_TYPE` | The implementation contains type/error branches, but the displayed main negative fixtures do not exercise the full declared type-error contract |
+| Independent derivation of fixed-point polynomial | The secondary script hardcodes the cubic and imports the primary implementation of the cycle |
+
+These discrepancies follow directly from the three supplied programs. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/verify_semantic_cycle.py))
+
+They do not invalidate all existing calculations. They invalidate the stronger interpretation that the existing suite establishes the complete semantic contract.
+
+## 16.2 A numerical bound in the record is also incorrectly rounded
+
+The exact maximum of the BA derivative on $$Z$$ is
+
+$$
+T_5'(1/8)
+=
+\frac{64}{81}+\frac{64}{225}
+=
+\frac{2176}{2025}
+\approx1.074567901234568.
+$$
+
+Therefore,
+
+$$
+T_5'(q)\le1.0745
+$$
+
+is false.
+
+A valid rounded upper bound is
+
+$$
+1.0746.
+$$
+
+Prefer the exact rational expression.
+
+The original global bound $$5/4$$ remains valid.
+
+---
+
+# 17. Construct total execution semantics for the seven stages
+
+Instead of maintaining ordinary scalar functions alongside separate posterior error checks, define a typed stage result.
+
+A successful transition should contain at least
+
+$$
+\mathsf{Success}_i=
+(q_{\mathrm{in}},q_{\mathrm{out}},K_i,B_i,R_i),
+$$
+
+where $$R_i$$ carries the native residual witness.
+
+A failure should contain
+
+$$
+\mathsf{Failure}_i=
+(i,\text{error tag},\text{input},\text{witness}).
+$$
+
+The composite execution is then a sequence of transitions that terminates at the first failure.
+
+A schematic implementation is:
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Success:
+    stage: int
+    q_in: object
+    q_out: object
+    kernel: object
+    posterior: object
+    residual: object
+
+
+@dataclass(frozen=True)
+class Failure:
+    stage: int
+    tag: str
+    witness: object
+
+
+def execute_cycle(q, stages):
+    history = []
+
+    for index, stage in enumerate(stages, start=1):
+        result = stage(q)
+
+        if isinstance(result, Failure):
+            return result, tuple(history)
+
+        if not isinstance(result, Success):
+            return Failure(
+                index, "ERROR_TYPE", result
+            ), tuple(history)
+
+        if result.q_in != q:
+            return Failure(
+                index, "ERROR_DESYNC",
+                (q, result.q_in)
+            ), tuple(history)
+
+        history.append(result)
+        q = result.q_out
+
+    return q, tuple(history)
+```
+
+The real implementation should additionally verify:
+
+- synchronization between the numeric state and the probability law;
+- kernel dimensions and normalization;
+- endpoint membership in the stage-specific domain;
+- posterior factorization;
+- native residual consistency;
+- exact error precedence;
+- composition of backward witnesses.
+
+In particular, checking only
+
+```python
+q0 == state
+```
+
+does not establish
+
+```python
+p == law(state)
+```
+
+when those quantities are supplied independently.
+
+The synchronization contract must bind all three representations.
+
+## 17.1 Distinguish two zero-output cases
+
+The current posterior routine rejects zero output probabilities, including the case where the corresponding joint probability is also zero. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/verify_semantic_cycle.py))
+
+These situations should be distinguished mathematically:
+
+1. **Inconsistent output:** the declared output probability is zero while the joint mass is positive.
+2. **Null-event posterior:** the output probability and all corresponding joint masses are zero.
+
+The first violates consistency.
+
+The second admits no uniquely determined conditional probability at that null event.
+
+For the present strictly positive binary realization, both can be excluded. For a generalized carrier theorem, the second should be handled by a support-restricted decoder or an explicitly selected null-event convention.
+
+---
+
+# 18. Independent executable proof obligations
+
+I would replace the current verification organization with a dependency structure in which each important conclusion can fail independently.
+
+## 18.1 Proposed artifact structure
+
+```text
+companion_v53_work/
+  semantic_realization/
+
+    decisions/
+      DR01_structural_and_startup_RAF.md
+      DR02_quantum_observation.md
+      DR03_IFS_joint_realization.md
+      DR04_Noether_observability.md
+      DR05_BA_sequential_coupling.md
+      DR06_WCIG_representability.md
+      DR07_Fisher_dynamic_gain.md
+      DR08_path_space_composition.md
+      DR09_observable_sufficiency.md
+
+    mathematics/
+      phase_indexed_realization.md
+      semantic_defect_theorem.md
+      coherent_path_law.md
+      sharp_feedback_dynamics.md
+      population_vs_sample_gain.md
+
+    reference/
+      native_stages.py
+      sequential_kernels.py
+      typed_execution.py
+      posterior_composition.py
+
+    independent/
+      derive_cycle_symbolically.py
+      enumerate_path_law.py
+      verify_raf_definition.py
+      verify_wcig_reconstruction.py
+      verify_fisher_gain.py
+
+    adversarial/
+      mutation_tests.py
+      negative_fixtures.json
+
+    certificates/
+      exact_cycle.json
+      path_law.json
+      semantic_defects.json
+      sharp_gain.json
+      proof_dependency_graph.json
+```
+
+The reference implementations and independent implementations should not import one another's mathematical stage definitions.
+
+Shared frozen inputs are appropriate. Shared implementations of the claims being independently tested are not.
+
+## 18.2 Required acceptance tests
+
+| ID | Acceptance condition |
+|---|---|
+| A01 | Structural closure retains the self-catalytic third reaction |
+| A02 | Constructive startup excludes it without a seed |
+| A03 | Both selected nonempty RAF alternatives are genuine fixed points |
+| A04 | The complete IFS joint law induces its branch, observation, and posterior marginals |
+| A05 | Arbitrary-measure mean semiconjugacy is symbolically derived |
+| A06 | Noether expectation is constant on the diagonal carrier |
+| A07 | The enlarged coherence carrier has a nonconstant conserved observable |
+| A08 | BA proposal channel reproduces the BA marginal on the actual incoming law |
+| A09 | BA source and proposal posteriors are separately verified |
+| A10 | WCIG score field independently reconstructs $$K_6$$ |
+| A11 | A nonlinear score perturbation fails fixed-channel representability |
+| A12 | Fisher parallel transport and endpoint derivative are tested separately |
+| A13 | The full seven-kernel joint law has all eight required marginals |
+| A14 | The product of local sequential posteriors equals the global posterior |
+| A15 | The cycle cubic is derived symbolically from the stage formulas |
+| A16 | The sharp gain is proved using the reachable BA interval |
+| A17 | The negative-feedback perturbation bound is verified with rational interval endpoints |
+| A18 | The phase-periodic invariant law is checked |
+| A19 | All declared error types propagate through the actual seven-stage execution |
+| A20 | Deliberate semantic mutations are detected by independent checks |
+
+The path-space check is particularly tractable here: there are only
+
+$$
+2^8=256
+$$
+
+binary observable histories from $$X_0$$ through $$X_7$$.
+
+The full observable path law can therefore be enumerated exactly at rational fixtures with no Monte Carlo approximation.
+
+Additional source, branch and acceptance variables can be enumerated separately or retained in a larger finite joint law.
+
+---
+
+# 19. A proposed independent symbolic verifier for the strengthened dynamical theorem
+
+The following candidate verifier derives the mathematical identities from the declared stage formulas without importing the current cycle implementation.
+
+```python
+import sympy as sp
+
+q = sp.symbols("q", real=True)
+Q = sp.Rational
+
+lo = Q(1, 8)
+hi = Q(7, 8)
+
+
+def T1(x):
+    return x
+
+
+def T2(x):
+    return Q(1, 4) + x / 2
+
+
+def T3(x):
+    return Q(1, 3) + x / 2
+
+
+def T4(x):
+    return 1 - x
+
+
+def T5(x):
+    return (
+        x / (2 - x) + 2 * x / (1 + x)
+    ) / 2
+
+
+def T6(x):
+    return Q(1, 10) + Q(4, 5) * x
+
+
+def T7(x):
+    return Q(1, 4) + x / 2
+
+
+stages = (T1, T2, T3, T4, T5, T6, T7)
+
+F = q
+history = [q]
+
+for stage in stages:
+    F = sp.cancel(stage(F))
+    history.append(F)
+
+# Actual BA input.
+x = history[4]
+
+assert sp.cancel(
+    x - (Q(13, 24) - q / 4)
+) == 0
+
+assert x.subs(q, lo) == Q(49, 96)
+assert x.subs(q, hi) == Q(31, 96)
+
+# Exact independent rational reduction.
+N = 6667 - 1092*q - 180*q**2
+D = 12950 + 120*q - 360*q**2
+
+assert sp.cancel(F - N / D) == 0
+
+# Fixed-point polynomial derived from F.
+P = sp.expand(N - q * D)
+
+assert P == (
+    360*q**3
+    - 300*q**2
+    - 14042*q
+    + 6667
+)
+
+assert P.subs(q, lo) > 0
+assert P.subs(q, hi) < 0
+
+# Exact root count.
+assert sp.Poly(P, q).count_roots(lo, hi) == 1
+
+# BA derivative and exact reachable maximum.
+z = sp.symbols("z", real=True)
+
+Bprime = sp.cancel(sp.diff(T5(z), z))
+
+expected = (
+    1 / (1 + z)**2
+    + 1 / (2 - z)**2
+)
+
+assert sp.cancel(Bprime - expected) == 0
+
+Bsecond = sp.factor(sp.diff(Bprime, z))
+
+assert sp.cancel(
+    Bsecond
+    - 2 * (2*z - 1) * (z**2 - z + 7)
+    / ((2-z)**3 * (1+z)**3)
+) == 0
+
+# The remaining numerator factor is globally positive.
+assert sp.expand(
+    z**2 - z + 7
+    - ((z - Q(1, 2))**2 + Q(27, 4))
+) == 0
+
+left = Q(31, 96)
+right = Q(49, 96)
+
+Bmax = max(
+    Bprime.subs(z, left),
+    Bprime.subs(z, right),
+)
+
+Bmin = Bprime.subs(z, Q(1, 2))
+
+assert Bmin == Q(8, 9)
+
+L = Bmax / 10
+
+assert L == (
+    Q(96**2, 10)
+    * (Q(1, 127**2) + Q(1, 161**2))
+)
+
+assert L < Q(1, 8)
+
+# Signed feedback derivative.
+assert sp.cancel(
+    sp.diff(F, q)
+    + Bprime.subs(z, x) / 10
+) == 0
+
+# Negative-feedback disturbance bound.
+minimum_abs_slope = Bmin / 10
+
+attenuation = 1 / (1 + minimum_abs_slope)
+
+assert attenuation == Q(45, 49)
+
+delta = Q(1, 1000)
+
+assert attenuation * delta == Q(9, 9800)
+
+print({
+    "fixed_point_polynomial": str(P),
+    "BA_input_interval": [str(left), str(right)],
+    "sharp_gain": str(L),
+    "gain_decimal": str(sp.N(L, 20)),
+    "minimum_abs_slope": str(minimum_abs_slope),
+    "disturbance_attenuation": str(attenuation),
+})
+```
+
+This is proposed reference code, not an independently executed certificate. I have not executed it or modified the repository.
+
+The exact symbolic calculation is valuable because the original secondary checker hardcodes the cubic and uses numerical root approximations to classify roots before checking its exact sign enclosure. Its perturbation check also compares the original root interval to the midpoint of the perturbed interval rather than bounding the two complete intervals against one another. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/arena/c19b87ca-metabolic-curvature-measure/companion_v52_work/semantic_realization/verify_semantic_cycle_checks.py))
+
+A fully interval-certified perturbation test should use
+
+$$
+\max\{
+|a_{\mathrm{pert}}-b_{\mathrm{orig}}|,
+|b_{\mathrm{pert}}-a_{\mathrm{orig}}|
+\}
+$$
+
+as the rigorous upper bound on the displacement between the two enclosed roots.
+
+---
+
+# 20. What should replace the current approval decision?
+
+I would not ask the project owner to approve all seven DRs as a single undifferentiated construction.
+
+There are several logically independent decisions.
+
+## 20.1 Recommended approval matrix
+
+| Decision | Recommended status |
+|---|---|
+| Binary alphabet and real parameter interval | Accept after correcting the carrier definition |
+| DR-01 current RAF fixture interpretation | **Reject and reconstruct** |
+| DR-02 diagonal quantum realization | Accept mathematically after explicit channel identification |
+| DR-03 current branch specification | **Reject and replace by joint realization** |
+| DR-04 endpoint symmetry | Accept as an endpoint operation |
+| DR-04 nontrivial conservation on existing diagonal carrier | Reject; prove invisibility or adopt coherence extension |
+| DR-05 BA scalar update | Accept as a population-law update |
+| DR-05 sequential sample realization | Adopt acceptance/resampling construction, pending independent review |
+| DR-06 inverse Gibbs representation | Accept as an algebraic representation |
+| DR-06 mechanism compatibility | Require independent fixed-channel reconstruction |
+| DR-07 unit-frame transport | Accept after separating metric and cometric |
+| DR-07 dynamical identification | Require intrinsic derivative decomposition |
+| Seven-stage scalar contraction | Accept with stronger sharp-gain theorem |
+| Universal simultaneous stage dynamics | Do not apply to these unequal stage maps |
+| Phase-indexed realization | Adopt as the correct categorical construction |
+| Complete path-space realization | Require joint-law verification |
+| Biological identification | Remains separate and unestablished |
+
+## 20.2 Proposed replacement decision statement
+
+> **Decision requested.** Adopt the finite-alphabet, continuum-state, phase-indexed semantic realization over the Bernoulli observable $$Z=[1/8,7/8]$$, subject to the independently reviewed stage contracts.
+>
+> Each stage must specify its native mechanism, input and output observable maps, sequential transition kernel where applicable, additional residual variables, backward witnesses, and the exact or bounded commutation relation connecting native and observable dynamics.
+>
+> The realization is accepted as a coherent feedback system only when the seven local constructions admit a common path law whose marginal dynamics reproduce the declared return map and whose sequential posterior decoders compose to the global posterior.
+>
+> Static carrier compatibility, observable semiconjugacy, exact native realization, periodic feedback coherence, computational certification, and empirical identification are separate mathematical or scientific claims and shall not substitute for one another.
+
+This is a substantially stronger acceptance condition than the existing proposal.
+
+---
+
+# 21. The most important new scientific direction: semantic minimality
+
+If the manuscript is intended to develop a general theory of categorical feedback rather than simply exhibit one seven-component example, I would ultimately pursue the following question:
+
+> What is the smallest observable that preserves the declared future predictions and interventions of the native systems?
+
+The current binary parameter is chosen manually.
+
+A deeper construction would derive it from observational equivalence.
+
+Let $$\mathcal W$$ be an admissible family of future experimental or computational protocols. Let $$O$$ be the declared observable.
+
+Define
+
+$$
+x\sim y
+$$
+
+when
+
+$$
+O(A_wx)=O(A_wy)
+$$
+
+for every admissible future protocol $$w\in\mathcal W$$.
+
+For stochastic observations, replace equality of values by equality of induced observation laws.
+
+Then form the quotient
+
+$$
+\boxed{
+Z_{\min}=D/{\sim}.
+}
+$$
+
+When the protocol family is closed under the relevant compositions, the relation is preserved by the allowed dynamics, and those dynamics descend to the quotient.
+
+Any other prediction-preserving state representation $$P:D\to Z$$ must satisfy
+
+$$
+P(x)=P(y)\Longrightarrow x\sim y.
+$$
+
+It therefore induces a canonical surjection from its realized image to $$Z_{\min}$$.
+
+This gives a genuine minimality property.
+
+## 21.1 Application to the proposed construction
+
+For the affine IFS:
+
+- If the admissible future observations are only means, the mean quotient is sufficient.
+- If variance is also observable, the mean alone fails and a larger state is needed.
+- If all bounded continuous test functions are admissible, the full probability measure is distinguishable.
+
+For the quantum stage:
+
+- If observations are restricted to diagonal populations and the allowed operations preserve diagonal observability, $$q$$ can be sufficient.
+- If coherence-sensitive operations or measurements are permitted, $$q$$ is insufficient.
+- The new coherence variable constructed above provides one explicit refinement.
+
+For the RAF stage:
+
+- Structural membership, seeded availability, and autonomous startup can require different observables even on the same reaction universe.
+
+For BA:
+
+- A reproduction probability may be sufficient for the declared fixed source and distortion.
+- If source distributions or distortion parameters vary as unobserved residuals, it generally ceases to be sufficient.
+
+This approach would make the seven-domain observable a mathematically justified reduction relative to a stated experimental or computational language.
+
+It would also give the manuscript a principled way to determine when a purported unification fails.
+
+That is much more profound than simply embedding seven state spaces into a common coordinate system.
+
+---
+
+# 22. Recommended order of work for v53
+
+I would implement these changes in the following order.
+
+### Priority 0 — Resolve contradictions that invalidate the current decision
+
+1. Correct the RAF definition/verifier discrepancy.
+2. Construct two actual nonempty RAF alternatives.
+3. Correct the IFS branch probabilities.
+4. Correct the finite-versus-continuum carrier description.
+5. Correct the realized BA derivative bound.
+6. Reconcile the verification traceability claims with the actual assertions.
+7. Separate the static realization theorem from the unequal-stage dynamical cycle.
+
+### Priority 1 — Establish genuine semantic composition
+
+8. Implement the joint IFS realization.
+9. Implement the sequential BA proposal coupling.
+10. Construct all seven sequential kernels.
+11. Establish the complete path law and posterior composition theorem.
+12. Construct the phase-periodic invariant distribution.
+13. Implement first-error propagation through actual stage results.
+
+### Priority 2 — Establish the stronger mathematical results
+
+14. Derive the sharp reachable-domain contraction constant.
+15. Prove negative-feedback equilibrium attenuation.
+16. Prove the Fisher intrinsic derivative decomposition.
+17. Prove the distinction between population sensitivity and sample transmission.
+18. Establish fixed-channel WCIG representability.
+19. Establish the Noether observability obstruction and optional coherence extension.
+
+### Priority 3 — Generalize beyond the fixture
+
+20. Prove the parameterized affine–BA feedback theorem.
+21. Introduce the observable sufficiency and minimax-defect theorems.
+22. Develop predictive minimality relative to an admissible intervention language.
+23. Conduct independent categorical, probabilistic and geometric proof review.
+24. Execute independent checkers and mutation tests before ratification.
+
+---
+
+# Final assessment
+
+The present decision record appears to be aiming for the statement
+
+$$
+\boxed{
+\text{Seven selected domains admit a common binary observable.}
+}
+$$
+
+That is achievable, but by itself it is not sufficiently strong to carry the scientific ambition of this manuscript.
+
+I would instead aim for the following result:
+
+$$
+\boxed{
+\begin{gathered}
+\text{Seven independently specified native mechanisms}\\
+\Downarrow\\
+\text{Exact or quantified observable reductions}\\
+\Downarrow\\
+\text{Compatible sequential kernels and residuals}\\
+\Downarrow\\
+\text{One coherent path law with compositional posteriors}\\
+\Downarrow\\
+\text{A unique phase-periodic feedback organization}\\
+\Downarrow\\
+\text{Quantified information loss, memory, and robustness}.
+\end{gathered}
+}
+$$
+
+The most valuable proposed results are:
+
+1. **The obstruction showing why the current universal dynamics theorem cannot identify unequal stage maps.**
+2. **The exact cyclic realization theorem replacing that interpretation.**
+3. **The separation between structural RAF membership and autonomous startup.**
+4. **The all-measures IFS semiconjugacy and its explicit information-loss witness.**
+5. **The BA sequential proposal coupling, which resolves the fresh-source mismatch constructively.**
+6. **The global path-space posterior composition theorem.**
+7. **The distinction between individual statistical memory and population-level feedback sensitivity.**
+8. **The negative-feedback attenuation bound $$45/49$$, replacing the generic $$8/7$$ amplification interpretation.**
+9. **The predictive sufficiency and semantic-defect framework, which makes the common observable falsifiable.**
+
+These are not editorial improvements, additional terminology, or decorative categorical reformulations. They change the mathematical content of the realization, correct genuine inconsistencies, and establish new mechanisms that can be independently proved or refuted.
+
+**My recommendation is major mathematical reconstruction of the semantic realization, not abandonment of it and not mere qualification of the claims.** The existing binary example is unusually suitable for this reconstruction because the entire observable path law, its individual kernels, its fixed-point polynomial, and most of its proposed falsification tests are small enough to admit exact independent verification.
+
+astra 6.2:
+## Review verdict
+
+**Keep the record proposed.** Its strongest feature is the distinction between approving a scoped mathematical construction, validating a verifier run, and certifying a manuscript for release. The main weakness is that an approver cannot tell exactly which mathematical statements their signature would endorse. In particular, the record moves between **a binary state space and an interval of laws**, **a shared observable and an isomorphism**, and **finite checks and interval-wide bounds** without always stating the condition that justifies the move.
+
+This review covers the **complete v52 file supplied in the conversation**, not the v53 manuscript or the contents of the referenced scripts. A missing proof *in this record* is not necessarily a missing proof in the project. In most cases, a precise statement and a stable proof reference would suffice.
+
+## Line-level findings: decision and constructions
+
+| Passage | Finding | Recommended change |
+|---|---|---|
+| Opening: “finite mathematical realization” | `Z = [1/8, 7/8]` contains uncountably many points. The outcome space can be binary while the family of probability laws is uncountable. “Finite” is therefore misleading unless it modifies the number of outcomes, interfaces, or fixtures. This matters because the record later invokes a cardinality obstruction. | Say **“a realization of DR-01 through DR-07 on a one-parameter family of binary laws.”** Reserve “finite” for the specific object that is finite. |
+| “Approval would authorize … its stated exact identities” vs. “Mathematical targets” | An identity, an upper bound, a uniqueness theorem, and a fixture evaluation are different claims. It is unclear whether the targets are approval criteria, results being endorsed, or goals left for future work. | Give each claim a status such as *proposed*, *proved at [reference]*, *checked on fixture*, or *pending review*. State which claims the decision covers. |
+| DR-01: “two-state carrier on `Z`”; “identity map … on the declared certified support” | There are at least three objects here: the two alternatives, a law on them, and its scalar coordinate `q`. An identity on the alternatives is not literally the identity on `Z`; the latter may be an induced map. The verification row also mentions an “empty fixed point” without saying whether it is one of the alternatives or merely a closure test. | Name both alternatives, define which has probability `q`, and state separately what closure fixes and what map it induces on laws. Clarify the empty fixture's role without assuming an empty closure fixed point qualifies as a RAF. |
+| DR-02: `T_2(q)=1/4+q/2` | The formula is consistent with the declared interval: `T_2(Z)=[5/16,11/16] ⊂ Z`. What is missing is the encoding that connects this scalar calculation to the channel. Kraus completeness alone does not establish the stated observable action. | Define the diagonal state `ρ(q)` and state the equation `Φ(ρ(q))=ρ(T_2(q))`. Trace completeness and observable action to their respective checks. |
+| DR-03: “Uses the mean as the shared observable” | The displayed map is also closed on the interval: `T_3(Z)=[19/48,37/48] ⊂ Z`. The deeper issue is that equal means do **not** imply equal measures. Mean semiconjugacy, even if proved everywhere, does not by itself supply the subcarrier isomorphism later proposed. | Identify the realized family of measures and its inverse parametrization if one exists. Otherwise describe this interface as a semiconjugacy or observable quotient, not an isomorphism. |
+| DR-04: “Continuous unitary swap symmetry”; “preserves the declared commuting observables” | The endpoint swap sends `q` to `1-q`; it does not conserve `q` except at `1/2`. Preserving the diagonal observable **algebra** is also not the same as fixing each observable. Moreover, a continuous unitary path from identity to swap cannot preserve the entire diagonal algebra at every intermediate time: its induced permutation cannot change continuously from identity to transposition. | Separate three claims: the ambient continuous unitary evolution, the endpoint action on diagonal states, and the specific observables conserved throughout. If only the endpoint acts on the realized carrier, say so. This is the most important wording correction. |
+| DR-05: “explicit rational update `T_5`”; “displayed derivative and endpoint bound” | Neither the update nor its derivative is displayed **here**. An endpoint calculation establishes a global derivative bound only with a reason that the maximum of `abs(T_5′)` occurs there. “log-2 Hamming distortion” also leaves the scaling convention unclear. | Give the formula or an equation reference, specify the distortion and log convention, and cite the interval-wide derivative argument. Distinguish a symbolic maximum proof from endpoint evaluations. |
+| DR-06: synchronization makes “the Gibbs update equal[] the channel output and the Bayes inverse … well-typed” | Synchronization settles which prior is used. By itself it neither proves the Gibbs equality nor makes a posterior unique at an output of zero probability. The equality may be a useful compatibility result, but the record should distinguish what is **imposed** from what is **derived**. | Identify the prior, channel, induced output law, and posterior. State the compatibility equation and either prove output positivity on the realized carrier or specify the zero-output convention. |
+| DR-07 and the fixture `1/4 -> 3/10 -> 2/5` | The figure `8/7` is consistent with transport **from `3/10` to `2/5`**: the ratio of squared coordinate-frame components is `(2/5)(3/5) / [(3/10)(7/10)] = 8/7`. It is not the endpoint ratio for the whole chain, which is `32/25`. Nor is it amplification of the intrinsic Fisher norm: parallel transport preserves that norm. | Label each arrow. Say **“squared coordinate multiplier on the Fisher leg”** and specify the coordinate and metric convention. This preserves the numerical result while removing two plausible misreadings. |
+| Alternatives: cardinality and dimension “obstruction” | These arguments rule out different things. Cardinality can preclude a bijection; dimension can preclude a diffeomorphism without precluding a set bijection. The finite RAF object must also be distinguished from its uncountable family of laws. | For each obstruction, name the two objects, the proposed kind of equivalence, and the source proposition ruling it out. |
+
+## Contract amendments and quantitative targets
+
+**“Realized-subcarrier isomorphisms over a common observable” needs an acceptance criterion.** For each interface, identify its realized carrier `Cᵢ`, observable `oᵢ: Cᵢ → Z`, and any section `sᵢ: Z → Cᵢ`. The equation `oᵢ ∘ sᵢ = id_Z` establishes recovery of the observable. The reverse equation on `Cᵢ` is what establishes that the observable recovers the realized state. Even both equations give a bijection, not automatically preservation of dynamics, metric, or probabilistic structure. State which additional structure each interface promises to preserve. This one clarification would resolve much of the ambiguity in DR-01 and DR-03.
+
+| Passage | What needs to change |
+|---|---|
+| “Backward posterior witnesses … separately from observable pullbacks” | Give one typed example of each. A reverse conditional kernel maps an observed output to a law on inputs; a pullback acts on observables. A sentence identifying their inputs and outputs would explain what error the amendment prevents. |
+| “Error values are tagged and propagated under composition” | Specify whether “error” means a failure value or numerical deviation. State the composition rule and link a test of a failure across **two** interfaces. Do not leave readers to infer that this is what the perturbation bound measures. |
+| “Composite Lipschitz bound: `1/8`” | Name the ordered composite `F`, its domain and metric, and the proof that `F(Z) ⊆ Z`. State whether `1/8` is an upper bound or the optimal constant. The two displayed affine maps and the swap can be checked directly; they do not settle the other stages. |
+| “Unique fixed point with exact rational enclosure” | Print the rational endpoints and identify the map. Distinguish existence and uniqueness by contraction from certification that the point lies between those endpoints. “Exact rational enclosure” need not mean the fixed point is rational. |
+| “Perturbation amplification bound: `8/7`” | If this comes from `1/(1-1/8)`, say which perturbation result is meant. For example, the residual estimate `abs(x-x*) ≤ (8/7) abs(x-F(x))` is not the same statement as stability under replacing `F` by another map. Neither is the Fisher coordinate ratio, despite the identical number. |
+
+## Verification and release language
+
+- **“They establish only the listed finite checks.”** Distinguish a finite *execution* from a finite *sample*. Exact symbolic verification of an identity can cover an entire domain when its assumptions are established; checking rational test points cannot. Add an evidence-type column: *sample evaluation*, *exact fixture*, *symbolic identity*, or *analytic proof reference*. The DR-03 row already makes this distinction well.
+- **DR-07 verification row.** Move fixed-point enclosure and perturbation stability to a **composite-cycle** row unless they actually concern the Fisher map alone. The current placement implies that evidence for a local transport calculation verifies a global cycle property.
+- **Artifact paths and environment.** The file already gives a command, a dependency pin, and an audit reference. The actionable gap is that paths alternate between repository-relative and apparently directory-relative forms. Declare one path base. Also distinguish the pinned SymPy version from the full environment used for the recorded run, particularly when an existing `.venv` may be reused.
+- **Synthetic kinetic example.** Its limit is stated appropriately, but its role in this decision is not. Mark it either **required acceptance evidence** or **contextual evidence outside DR-01 through DR-07**. A failing unrelated example should not silently determine whether this construction is approved.
+- **Manifest and ratification.** The warning against a self-referential manifest hash is sound. One ambiguity remains: recording approval *inside* the frozen decision file would change its hash. Freeze the proposed record and manifest first, then record the approval in a separate attestation referencing both. State that edits invalidate that attestation for the changed version.
+- **“Required before any release claim.”** The biological observation-map bullet is conditional; its heading sounds unconditional. Separate mathematical release gates from gates for a future biological claim. Also distinguish proposing an observation map from supplying evidence that validates it.
+- **v52 versus v53.** The supplied file is internally consistent in identifying itself as v52. The open question is applicability, not a version typo: if v53 relies on this decision, add a v53 disposition saying which constructions, proofs, and checks are unchanged and which require renewed review.
+
+**Priority before ratification:** resolve the DR-04 path-versus-endpoint claim, establish which observable maps really are isomorphisms, and give the composite theorem and the Fisher fixture separate statements with separate evidence. Those changes matter more than adding administrative detail: they determine what the owner would actually be approving.
