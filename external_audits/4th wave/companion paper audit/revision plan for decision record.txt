@@ -1,0 +1,367 @@
+## Joint Evaluation of the 3 Audits
+
+**The three sources:** (1) `astra decisions record audit.txt` (ASTRA), (2) `sonnet decision record audit.txt` (Sonnet), (3) `companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md` (the record, now strengthened at 129 lines and committed at `2e6a1da`).
+
+### Areas of full consensus (all three agree)
+
+| Defect | Astra | Sonnet | Status in strengthened record |
+|---|---|---|---|
+| DR-01 RAF closure: verifier requires catalyst before product; manuscript's food closure does not | Explicit ("most concrete scientific error") | Silent | Not yet fixed |
+| DR-03 branch probabilities sum to `1−2q/3`; script uses constant `1/3, 2/3`; not same joint law | Explicit | Explicit | Not yet fixed |
+| Traceability table overstated: exact Kraus completeness checked for K2 only | Explicit | Explicit | Not yet fixed |
+| Error-propagation claim not implemented (amendments 2 & 4) | Explicit | Explicit | Not yet fixed |
+| `gibbs_weights(q, r/p)==r` holds for any channel (tautological) | Explicit | Explicit | Not yet fixed |
+| 8/7 "amplification bound" is wrong/conservative | Conservative, derive sharp gain | Wrong — actual attenuation `45δ/49 ≈ 0.918δ` | Not yet fixed |
+| Promotion outruns gates (missing `proof_status/`, etc.) | Explicit | Explicit | Not yet fixed |
+| Verifier portability (writes to absolute `/home/amin/...` paths at import) | Silent | Explicit | Not yet fixed |
+
+### Conflicts / opposing points — adjudicated
+
+1. **Finite vs. continuum framing.** Astra calls "common observable … incorrectly described as finite"; the record claims a "finite mathematical realization" on `Z=[1/8,7/8]`. **Adjudication:** keep the binary-carrier formulation but re-label precisely: finite alphabet `{0,1}`, continuum parameter `q∈Z`. Drop "finite" alone; say "binary-state scalar realization on `Z=[1/8,7/8]`."
+
+2. **8/7 bound: amplification vs. attenuation.** Sonnet recomputes `F'` over the actually-visited range `[0.323, 0.510]` where `T5'≤0.927`, giving perturbation `≤45δ/49≈0.918δ` (attenuation). Astra treats 8/7 as a valid but loose product bound `1/(1−1/8)`. **Adjudication:** retain `8/7` only as the coarse product-of-constants bound explicitly labeled "conservative," and add the sharp result `F'(q*)∈[−0.0927,−0.0889]` → `|q̃−q*|≤45δ/49`. The fixture ratio `(6/25)/(21/100)=8/7` is a coincidence (Sonnet) — state that explicitly.
+
+3. **Simultaneous dynamical identification.** Astra proves obstruction: if `A_iE_i=E_iT_i` and `H_ijA_i=A_jH_ij` for all i,j, then `T_i=T_j` for all i,j — impossible since `T1=id`, `T2=1/4+q/2`, `T4=1−q`. **Adjudication:** reject simultaneous endomorphism identification; adopt phase-indexed cyclic diagram (Astra Theatre I, Theorem I).
+
+---
+
+## Revision Plan (no files changed)
+
+This plan orders corrective work; nothing in the repo is modified by this plan itself.
+
+### Phase 1 — Checkable factual corrections (do first)
+
+**R1. DR-01 RAF separation theorem.** Replace the single `prune()` with two operators:
+- `C_RAF(S)` = structural food closure (products added when substrates available; catalyst tested afterward) — matches manuscript.
+- `C_start(S)` = constructively catalyzed reachability (both substrate and catalyst must be present to fire) — matches current verifier.
+Prove `C_start(S) ⊆ C_RAF(S)` with strict inclusion on the `{f,a,b,c}` fixture. Fix the record's statement "`c` is never produced" (it is `r3`'s product). Implement both in `verify_native_interfaces.py`; keep current fixture as a negative test.
+
+**R2. DR-03 IFS joint law.** Either (a) align written branch probabilities `(1−q)/3` and `q/3+2(1−q)/3` with the script's constants `1/3, 2/3`, or (b) adopt Astra Theatre II: single generative coupling `X~Bernoulli(q)`, `B~Bernoulli(2/3)`, `Z'=(X+B)/2`, `Y|X,B~Bernoulli(Z')`, inducing exactly `K3`. Replace 5-point grid checks with the all-measures identity `R_# M μ = K3 R_# μ` (Theorem II, inductively `K3^n`).
+
+**R3. Traceability table correction.** Re-read `verify_semantic_cycle.py`: exact Kraus completeness is checked for `K2` only (`verify_semantic_cycle_checks.py` line ~41). Change the table rows for DR-02 ("K2, K3, K4, K6") to "K2 only". Remove contract amendments 2 ("explicit type labels in scripts") and 4 ("error tags propagated under composition") — neither exists; `cycle()` uses asserts, only `posterior()` returns error strings.
+
+**R4. Perturbation bound.** Replace "amplification bound 8/7" with: coarse product bound `1/(1−1/8)=8/7` (conservative), plus sharp result `F'(q*)∈[−0.0927,−0.0889]`, `|q̃−q*|≤δ/(1+4/45)=45δ/49≈0.918δ` (attenuation). Certify `T5'` range `[0.323,0.510]≤0.927` exactly via interval arithmetic / `count_roots` instead of grid.
+
+**R5. Portability.** Remove writes at import time in `verify_incidence_cocycle.py` and `falsification_matrix.py`; use relative output paths; make all scripts runnable on any machine.
+
+### Phase 2 — Structural strengthening (change the mathematical object)
+
+**R6. Phase-indexed dynamical realization.** Replace static seven-copy identification with Astra Theorem I: cycle `Z_0→T1 Z_1→T2 …→T7 Z_0`, carriers `D_i`, commuting squares `A_i E_{i-1}=E_i T_i` (or weaker `P_i A_i E_{i-1}=T_i` with hidden residuals). Compose `F=T_7∘…∘T_1`, `𝒜=A_7∘…∘A_1`, `𝒜E_0=E_0F`. Construct coherent return dynamics / cyclic limit.
+
+**R7. DR-02 quantum coherence.** Characterize discarded coherence on diagonal carrier `ρ(q)=diag(1−q,q)`: `tr(ρX)=0`. Either introduce nontrivial conserved coordinate `ρ(q,c)` with `c²≤q(1−q)` (Astra §6.2), endpoint map `(q,c)↦(1−q,c)`, or prove invisibility of the `aI+bX` algebra.
+
+**R8. DR-04 Noether non-degeneracy.** Sonnet: conserved observable reduces to constant `a` on diagonal states. Astra: prove the observability obstruction explicitly, then connect depolarization `(q,c)↦(1/4+q/2,c/2)` vs Noether preservation of `c`; full cycle `(q,c)↦(F(q),c/2)` has fixed coherence `0`.
+
+**R9. DR-05 sequential BA channel.** Adopt Astra Theorem III: acceptance `a(x,y)=1` if `x=y` else `1/2`; if rejected, resample from `W_q(·|X)`. Yields channel `K5(q)` with `K5(q)π(q)=π(T5(q))`, columns not identical (incoming sample retains statistical relationship). Two backward witnesses: `B^source` vs `B^proposal`.
+
+**R10. DR-06 WCIG fixed-channel theorem.** Adopt Astra Theorem IV: fixed binary stochastic channel exists iff `G_d''=0` (affine). For `K6`, score field `d(q)=log((1+8q)(1−q)/(q(9−8q)))`. Negative control: perturb `d_ε=d+εq(1−q)` — should be rejected. State-dependent scores are necessary for nonidentity mixing.
+
+**R11. DR-07 Fisher separation.** Distinguish three objects (Astra §11): (i) squared parallel-transport coordinate multiplier `8/7` for `(3/10→2/5)`; (ii) squared endpoint derivative `1/4`; (iii) squared Fisher norm contraction under endpoint derivative `7/32`. Theorem VI: `γ_{S∘T}=γ_S(T)·γ_T`; at periodic point `∏γ_Ti = F'(q*)`.
+
+**R12. Complete path-law system.** Astra Theorem V: joint law `P_q(x_0,…,x_7)=p_0(x_0)∏K_i(q_{i-1})(x_i|x_{i-1})`; every marginal `X_i~π(q_i)`; composed backward decoder `B_cycle=B_1…B_7`; invariant periodic law `ν(i,x)=(1/7)π_x(q_i^*)`.
+
+### Phase 3 — v53 manuscript gates (do not approve v53 until resolved)
+
+**R13. Gauge conventions.** Sonnet: (iii) `g_ij=h_i⁻¹h_j` vs (iv) `ẽ_i=e_i h_i` — (iv) fails as printed, holds with `h_i⁻¹`. Descent theorem uses `h_i⁻¹g_ij h_j=I` (opposite convention). Remark propagation `H_j=H_i g_ij⁻¹` with `D_ij=H_i⁻¹g_ij H_j` gives non-identity defect on depth-2 path; verifier's `H_j=g_ij⁻¹H_i` is correct. Fixtures are complete graphs on 3 vertices (BFS depth 1), error invisible.
+
+**R14. Missing gate artifacts.** `proof_status/`, `day_algebra_free_module_proof.md`, `variance_and_coherence_audit.md` are absent; checkpoint box still reads "v52 working revision"; v53 cannot build in place (ten `\input`s and figures live in v52 folder).
+
+**R15. Promotion gating.** Monoidal-optics theorem is "proposed, pending independent Day review" in the plan but the v53 abstract already claims it is constructed. Keep status "proposed" until review artifact exists.
+
+### Phase 4 — Approval criteria
+
+Only after R1–R15 complete:
+- All six verification scripts pass from a clean checkout (no absolute paths).
+- Exhaustive finite check: Sonnet verified 13,824 triangle assignments over rotation group (0 mismatches, 0.2s) — extend to depth ≥2 graphs and vertex-gauge orbits.
+- Non-abelian radial-gauge fixture (current one is abelian `so(2)`, commutator never exercised).
+- Independent symbolic derivation for all rational maps (replace grid checks); `count_roots` + monotonicity for fixed point.
+- Approval bound to one frozen commit containing manuscript + certificates + verifiers; record manifest digest externally (avoid self-referential hash).
+- Independent proof review + project-owner ratification recorded against the frozen commit.
+
+---
+
+**Bottom line:** All three audits converge that the record is internally correct for finite checks but overstates its mathematical scope. The record should not be approved unchanged; the constructive path is Phase 1 factual fixes → Phase 2 structural strengthening → Phase 3 v53 gate closure → approval at a frozen commit.
+
+The four sources are:
+
+1. **Astra 6.3** (constructive strengthening audit, `astra decisions record audit.txt` lines 1–3341)
+2. **Astra 6.2** (verdict/line-level audit, same file lines 3342–end)
+3. **Sonnet decision record audit** (`sonnet decision record audit.txt`)
+4. **The decision record itself** (`DECISION_RECORD_PROPOSED.md`, strengthened to 129 lines at commit `2e6a1da`)
+
+Here is the joint evaluation, conflict adjudication, and revision plan. No files are changed by this plan.
+
+---
+
+## 1. Four-source inventory
+
+| Source | Character | Core claim |
+|---|---|---|
+| **Astra 6.3** | Constructive strengthening | Seven-stage composition is real but not an integrated semantic system; replace static identification with phase-indexed cyclic dynamics; repair DR-01/03/04/05/06/07 with specific theorems |
+| **Astra 6.2** | Verdict + line-level findings | "Keep proposed" but approver can't tell what's endorsed; "finite" misleading; 8/7 ambiguity; DR-04 path-vs-endpoint; separate evidence types |
+| **Sonnet** | Defect demonstration + improvements | 8/7 is attenuation not amplification (45δ/49); DR-03 branch-probability mismatch; traceability overstates; gauge convention bugs in v53; verifier portability; promotion outruns gates |
+| **Decision record** (subject) | The artifact under review | 129-line strengthened record committing to scoped binary realization on Z=[1/8,7/8], seven DR stages, contract amendments, mathematical targets |
+
+---
+
+## 2. Areas of full consensus (all four sources)
+
+| Defect | Sources |
+|---|---|
+| DR-01 RAF closure mismatch: verifier demands catalyst before product; manuscript's food closure adds products on substrate availability alone | Astra 6.2, Astra 6.3 |
+| DR-03 branch probabilities sum to `1−2q/3`; script uses constants `1/3, 2/3`; not a shared joint law | Astra 6.2, Astra 6.3, Sonnet |
+| Traceability table overstates: exact Kraus completeness checked for K2 only | Astra 6.2, Astra 6.3, Sonnet |
+| Error-propagation contract amendments not implemented in scripts (cycle() uses asserts; only posterior() returns error strings) | Astra 6.2, Astra 6.3, Sonnet |
+| `gibbs_weights(q, r/p)==r` holds for any channel (tautological); Fisher isometry/composition/inversion restate the definition | Astra 6.2, Sonnet |
+| 8/7 bound is conservative product bound; actual perturbation behavior needs separate sharp statement | Astra 6.2, Astra 6.3, Sonnet |
+| Promotion outruns gates: missing `proof_status/`, `day_algebra_free_module_proof.md`, `variance_and_coherence_audit.md`; checkpoint box still "v52 working revision"; v53 cannot build in place | Astra 6.3, Sonnet |
+| Verifier portability: writes to absolute `/home/amin/...` paths at import | Sonnet |
+
+---
+
+## 3. Conflicts and opposing points — adjudicated
+
+### 3.1 "Finite" framing
+**Conflict:** Astra 6.2 calls "finite" misleading since `Z=[1/8,7/8]` is uncountable. Astra 6.3 says "continuous parameterization, incorrectly described as finite → define finite-alphabet, continuum-state realization." The record uses "finite mathematical realization on Z."
+
+**Adjudication:** Keep the binary-carrier formulation but re-label precisely. Say: **finite alphabet `{0,1}`, continuum parameter `q∈Z=[1/8,7/8]`, "one-parameter family of binary laws" / "binary-state scalar realization on Z."** Reserve "finite" for outcomes, interfaces, and fixtures — not for the interval itself. This preserves both the record's intent and Astra's precision.
+
+### 3.2 8/7: amplification vs attenuation
+**Conflict:** Record labels 8/7 "perturbation amplification bound." Sonnet recomputes `F'` over the actually-visited range `[0.323,0.510]` where `T5'≤0.927`, giving `|q̃−q*|≤δ/(1+4/45)=45δ/49≈0.918δ` — **attenuation**, not amplification. Astra 6.2 says the residual estimate `abs(x−x*)≤(8/7)abs(x−F(x))` is a different statement from stability under map replacement; Astra 6.3 accepts 8/7 only as coarse bound and demands sharp gain.
+
+**Adjudication:** Present both, explicitly distinguished:
+- Coarse product bound `1/(1−1/8)=8/7`, labeled "conservative."
+- Sharp result `F'(q*)∈[−0.0927,−0.0889]`, `|q̃−q*|≤45δ/49≈0.918δ` (attenuation).
+- The fixture ratio `(6/25)/(21/100)=8/7` is a **coincidence** (Sonnet); state this explicitly.
+
+### 3.3 Simultaneous dynamical identification
+**Conflict:** Astra 6.3 proves the obstruction: if `A_iE_i=E_iT_i` and `H_ijA_i=A_jH_ij` for all i,j, then `T_i=T_j` for all i,j — impossible since `T1=id`, `T2=1/4+q/2`, `T4=1−q`. Therefore the seven stages cannot be simultaneous endomorphisms on one copy of Z. The record currently uses scalar composition `cycle(q)=t7∘...∘t1`.
+
+**Adjudication:** Adopt Astra's **phase-indexed cyclic diagram**: `Z_0→T1 Z_1→T2 …→T7 Z_0`, carriers `D_i`, commuting squares `A_i E_{i-1}=E_i T_i` (or weaker `P_i A_i E_{i-1}=T_i` with hidden residuals). Compose `F=T_7∘…∘T_1`, `𝒜=A_7∘…∘A_1`, `𝒜E_0=E_0F`. Construct coherent return dynamics / cyclic limit `L_cycle ≅ Fix(F)`. Reject simultaneous endomorphism identification.
+
+### 3.4 DR-04 Noether: path vs endpoint
+**Conflict:** Astra 6.2: endpoint swap `q→1−q` doesn't conserve `q` except at `1/2`; a continuous unitary path from identity to swap cannot preserve the entire diagonal algebra at every intermediate time (permutation can't change continuously). Astra 6.3: conserved algebra `aI+bX` produces constant expectations `tr(ρA)=a` on diagonal states — observability obstruction. Record says "conserved algebra aI+bX."
+
+**Adjudication:** Separate three claims explicitly: (1) ambient continuous unitary evolution `U(t)`, (2) endpoint action `T4(q)=1−q` on diagonal states, (3) specific observables conserved throughout. Add the observability obstruction theorem; optionally the conserved-coherence extension `ρ(q,c)` with `(q,c)↦(1−q,c)`.
+
+### 3.5 Isomorphism vs semiconjugacy (DR-01, DR-03)
+**Conflict:** Astra 6.2: equal means don't imply equal measures; mean semiconjugacy is not an isomorphism; name realized carriers `C_i`, observables `o_i:C_i→Z`, sections `s_i:Z→C_i`, state which structure is preserved. Record uses "isomorphism" loosely.
+
+**Adjudication:** For each interface, explicitly name `C_i`, `o_i`, `s_i`, the equation `o_i∘s_i=id_Z`, and which additional structure (dynamics, metric, probability) is preserved. DR-03 is a semiconjugacy/observable quotient, not an isomorphism, unless proven otherwise.
+
+### 3.6 What counts as "verified"
+**Conflict:** Astra 6.2 demands an evidence-type column (*sample evaluation / exact fixture / symbolic identity / analytic proof reference*). Record table currently blends these. Astra 6.3 and Sonnet agree the table overstates coverage.
+
+**Adjudication:** Add evidence-type column; move fixed-point enclosure and perturbation stability to a **composite-cycle** row (not under DR-07 Fisher); correct Kraus scope to K2 only.
+
+---
+
+## 4. Prioritized revision plan (no files changed)
+
+### Phase 1 — Checkable factual corrections (do first)
+
+| ID | Action | Sources |
+|---|---|---|
+| **R1** | DR-01: Replace single `prune()` with two operators — `C_RAF` (structural food closure, catalyst tested after products) and `C_start` (constructive reachability, both required). Prove `C_start ⊆ C_RAF`, strict on `{f,a,b,c}` fixture. Fix record's false claim "`c` is never produced." | Astra 6.2, Astra 6.3 |
+| **R2** | DR-03: Adopt generative coupling `X~Bernoulli(q)`, `B~Bernoulli(2/3)`, `Z'=(X+B)/2`, `Y|X,B~Bernoulli(Z')` inducing exactly `K3`. Replace 5-point grid with all-measures identity `R_# M μ = K3 R_# μ` (inductively `K3^n`). | Astra 6.3, Sonnet |
+| **R3** | Traceability table: correct Kraus scope to K2 only; add evidence-type column; remove unimplemented contract amendments 2 and 4. | Astra 6.2, Astra 6.3, Sonnet |
+| **R4** | Perturbation: present coarse product bound `8/7` (conservative) AND sharp `45δ/49≈0.918δ` (attenuation) with `F'(q*)∈[−0.0927,−0.0889]`; certify `T5'` range `[0.323,0.510]≤0.927` exactly via interval arithmetic/`count_roots`. State fixture ratio `8/7` is coincidence. | Astra 6.2, Astra 6.3, Sonnet |
+| **R5** | Portability: remove writes at import time; use relative output paths; scripts runnable on any machine. | Sonnet |
+
+### Phase 2 — Structural strengthening (change the mathematical object)
+
+| ID | Action | Sources |
+|---|---|---|
+| **R6** | Phase-indexed cyclic realization (Astra Theorem I): `Z_0→T1…→T7 Z_0`, commuting squares `A_iE_{i-1}=E_iT_i`; compose `F` and `𝒜`; `𝒜E_0=E_0F`; cyclic limit `L_cycle≅Fix(F)`. | Astra 6.3 |
+| **R7** | DR-02 quantum coherence: characterize discarded coherence on diagonal carrier `tr(ρX)=0`; either prove observability obstruction or introduce conserved-coherence extension. | Astra 6.3 |
+| **R8** | DR-04: separate ambient evolution / endpoint action / conserved observables; observability obstruction theorem; optional `(q,c)↦(1−q,c)` extension connecting depolarization `(q,c)↦(1/4+q/2,c/2)` vs Noether preservation of `c`; full cycle `(q,c)↦(F(q),c/2)` fixed coherence `0`. | Astra 6.2, Astra 6.3, Sonnet |
+| **R9** | DR-05: sequential BA channel via acceptance `a(x,y)=1` if `x=y` else `1/2`; if rejected resample from `W_q(·|X)`; channel `K5(q)` with `K5(q)π(q)=π(T5(q))`, columns not identical; two backward witnesses `B^source` vs `B^proposal`. | Astra 6.3, Sonnet |
+| **R10** | DR-06: fixed-channel representability (Theorem IV): fixed binary stochastic channel exists iff `G_d''=0` (affine); score field `d(q)=log((1+8q)(1−q)/(q(9−8q)))`; negative control `d_ε=d+εq(1−q)` rejected; state-dependent scores necessary. | Astra 6.3 |
+| **R11** | DR-07: separate three objects — squared parallel-transport coordinate multiplier `8/7` (on leg `3/10→2/5`), squared endpoint derivative `1/4`, squared Fisher norm contraction `7/32`; Theorem VI `γ_{S∘T}=γ_S(T)·γ_T`; at periodic point `∏γ_Ti=F'(q*)`. | Astra 6.2, Astra 6.3 |
+| **R12** | Complete path-law system (Theorem V): joint law `P_q(x_0,…,x_7)=p_0(x_0)∏K_i(q_{i-1})(x_i|x_{i-1})`; marginals `X_i~π(q_i)`; composed backward decoder `B_cycle=B_1…B_7`; invariant periodic law `ν(i,x)=(1/7)π_x(q_i^*)`. | Astra 6.3 |
+
+### Phase 3 — v53 manuscript gates (do not approve v53 until resolved)
+
+| ID | Action | Sources |
+|---|---|---|
+| **R13** | Gauge conventions: (iii) `g_ij=h_i⁻¹h_j` vs (iv) `ẽ_i=e_i h_i` — (iv) fails as printed, holds with `h_i⁻¹`; descent uses opposite convention; Remark propagation defect on depth-2 path invisible on depth-1 fixtures; verifier's `H_j=g_ij⁻¹H_i` is correct. | Sonnet |
+| **R14** | Missing gate artifacts: `proof_status/`, `day_algebra_free_module_proof.md`, `variance_and_coherence_audit.md`; checkpoint box still "v52 working revision"; v53 cannot build in place (ten `\input`s + figures in v52 folder). | Astra 6.3, Sonnet |
+| **R15** | Promotion gating: monoidal-optics theorem "proposed, pending independent Day review" but v53 abstract claims constructed. Keep "proposed" until review artifact exists. | Sonnet |
+
+### Phase 4 — Approval criteria / exit conditions
+
+Only after R1–R15 complete:
+- All six verification scripts pass from a clean checkout (no absolute paths).
+- Exhaustive finite check: Sonnet verified 13,824 triangle assignments over rotation group (0 mismatches, 0.2s) — extend to depth ≥2 graphs and vertex-gauge orbits.
+- Non-abelian radial-gauge fixture (current one is abelian `so(2)`, commutator never exercised).
+- Independent symbolic derivation for all rational maps; `count_roots` + monotonicity for fixed point.
+- Approval bound to **one frozen commit** containing manuscript + certificates + verifiers; record manifest digest externally (avoid self-referential hash); record approval in a **separate attestation** referencing both frozen record and manifest (edits invalidate attestation).
+- Independent proof review + project-owner ratification recorded against the frozen commit.
+- Separate mathematical release gates from gates for a future biological observation-map claim.
+
+---
+
+## Bottom line
+
+All four sources converge: the record is internally correct for finite checks but overstates its mathematical scope. **Do not approve unchanged.** The constructive path is Phase 1 factual fixes → Phase 2 structural strengthening → Phase 3 v53 gate closure → approval at a frozen commit with separate attestation.
+
+## Part 1 — Remaining points from all four documents, adjudicated
+
+Four sources reviewed:
+1. **Astra 6.3** (constructive strengthening audit, `astra decisions record audit.txt`)
+2. **Astra 6.2** (verdict + line-level audit, same file)
+3. **Sonnet decision record audit** (`sonnet decision record audit.txt`)
+4. **The decision record itself** (`DECISION_RECORD_PROPOSED.md`, committed at `2e6a1da`)
+
+Below are the points **not yet incorporated** in the revision plan I delivered, grouped by source-theme. Each gets an adjudication: **Incorporate** (belongs in the plan), **Defer** (belongs to a later phase/v53), or **Remove** (rejected/already settled).
+
+---
+
+### DR-01 (RAF) — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R1b | **`T_seed(q)=sq`**: if a catalytic seed is supplied independently with probability `s`, the induced availability model is `T_seed(q)=sq`; a realization using `sq` must either enlarge the common state space or impose an interval-invariance condition — a genuine new decision, not something to hide by clipping outputs. | Astra 6.3 §4.3 | **Incorporate** into R1 (Phase 1). |
+| R1c | Add a **negative reaction with a catalyst genuinely absent from all available products** to test RAF pruning outside certified support. | Astra 6.3 §4.4 | **Incorporate** into R1 (Phase 1). |
+
+### DR-03 (IFS) — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R2b | **All-measures semiconjugacy theorem**: exact identity `R_# M μ = K3 R_# μ` for every measure `μ`, inductive `R_# M^n = K3^n R_#`, not merely a 5-point rational grid. | Astra 6.3 §5.2 | **Incorporate** into R2 (Phase 1). |
+| R2c | **Stationary IFS variance obstruction**: stationary variance `v_*=2/27`, stationary mean `m_*=2/3`; an input measure concentrated at `2/3` and the stationary IFS measure share a mean but differ in variance — binary observation cannot distinguish them. | Astra 6.3 §5.3 | **Incorporate** into R2 (Phase 1). |
+
+### DR-02 / DR-04 (quantum / Noether) — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R7b | **Conserved-coherence extension**: lifted state `ρ(q,c)` with real coherence `c`, `c² ≤ q(1−q)`; swap endpoint `(q,c)↦(1−q,c)`; positivity guaranteed throughout `Z` when `|c| ≤ √7/8`. | Astra 6.3 §6.2 | **Incorporate** into R7 (Phase 2). |
+| R7c | **Depolarizing vs Noether**: depolarizing `(q,c)↦(1/4+q/2,c/2)` attenuates `c` while Noether preserves `c`; full cycle `(q,c)↦(F(q),c/2)` has fixed coherence `0`. | Astra 6.3 §6.3 | **Incorporate** into R8 (Phase 2). |
+
+### DR-05 (BA) — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R9b | **K5(q) matrix** and comparison at `q=1/2`: `K5(1/2)=[[5/6,1/6],[1/6,5/6]]` vs `W_{1/2}=[[2/3,1/3],[1/3,2/3]]` — same output marginal, different conditional semantics. | Astra 6.3 §7.2 | **Incorporate** into R9 (Phase 2). |
+| R9c | **Two backward witnesses**: `B^source_q(x|y)` (which fresh source likely generated output) vs `B^proposal_q(z|y)` (which incoming proposal likely preceded output). | Astra 6.3 §7.3 | **Incorporate** into R9 (Phase 2). |
+
+### DR-06 (WCIG) — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R10b | **Score-field characterization** of K6: `d(q)=log((1+8q)(1−q)/(q(9−8q)))`; negative control `d_ε=d+εq(1−q)` must be rejected by fixed-channel compatibility test. | Astra 6.3 §8.2 | **Incorporate** into R10 (Phase 2). |
+| R10c | **Fixed score is insufficient**: if `d(q)≡d_0` then `G''(q)≠0` except `d_0=0` (identity channel). | Astra 6.3 §8.3 | **Incorporate** into R10 (Phase 2). |
+
+### DR-07 (Fisher) — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R11b | **Three distinct objects**: squared parallel-transport coordinate multiplier `8/7` (leg `3/10→2/5`); squared endpoint derivative `1/4`; squared Fisher norm contraction under endpoint derivative `7/32`. | Astra 6.2 + §11 | **Incorporate** into R11 (Phase 2). |
+| R11c | **Theorem VI derivative decomposition**: `γ_{S∘T}=γ_S(T)·γ_T`; at periodic point `∏γ_Ti(q_{i-1}^*)=F'(q*)` — scalar-cycle multiplier invariant under probability vs Fisher arc-length coordinates. | Astra 6.3 §11.4 | **Incorporate** into R11 (Phase 2). |
+
+### Seven-stage system — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R12b | **Complete path law** `P_q(x_0,…,x_7)=p_0(x_0)∏K_i(q_{i-1})(x_i|x_{i-1})`; every marginal `X_i~π(q_i)`; composed backward decoder `B_cycle=B_1…B_7`; invariant periodic law `ν(i,x)=(1/7)π_x(q_i^*)`. | Astra 6.3 §9 | **Incorporate** into R12 (Phase 2). |
+| R13 | **Population vs individual transmission**: fixed channel `λ(K)=K_11−K_10`, `dq'/dq=λ`; state-dependent channel `dq'/dq = λ(K(q)) + K_10'(q) + qλ'(K(q))`; exact BA separation `T_5'(1/2)−λ_5(1/2)=2/9`; complete-cycle separation product excluding BA = `−1/10`; `F'(q)=−1/10 T_5'(q_4)` vs individual trajectory `λ(K_cycle(q))=−1/10 λ_5(q_4)` — need not agree. | Astra 6.3 §10 | **Incorporate** into R12 (Phase 2). |
+
+### Traceability / verification / record language — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R3b | **Evidence-type column** in traceability table: *sample evaluation / exact fixture / symbolic identity / analytic proof reference*. | Astra 6.2 + Sonnet | **Incorporate** into R3 (Phase 1). |
+| R3c | **Move fixed-point enclosure & perturbation stability** to a composite-cycle row (not under DR-07 Fisher). | Astra 6.2 | **Incorporate** into R3 (Phase 1). |
+| R3d | **Per-claim status**: give each mathematical target a status (`proposed`, `proved at [reference]`, `checked on fixture`, `pending review`) and state which claims the decision covers. | Astra 6.2 | **Incorporate** into Phase 1 record edits. |
+| R14 | **Isomorphism acceptance criteria per interface**: for each interface name carrier `C_i`, observable `o_i:C_i→Z`, section `s_i:Z→C_i`; `o_i∘s_i=id_Z`; reverse equation recovers realized state; state which additional structure each promises to preserve (dynamics/metric/probabilistic). | Astra 6.2 | **Incorporate** into Phase 1 contract-amendment edits. |
+| R15 | **Typed examples**: backward posterior witness (reverse conditional kernel maps output → law on inputs) vs observable pullback (acts on observables); identify inputs/outputs of each. | Astra 6.2 | **Incorporate** into Phase 1 contract-amendment edits. |
+| R16 | **Error semantics**: define whether "error" means failure value or numerical deviation; state composition rule; link a test of a failure across **two** interfaces. | Astra 6.2 | **Incorporate** into Phase 1 contract-amendment edits. |
+| R17 | **Sharp product bound**: product bound `1/(1−1/8)=8/7` is one perturbation result; distinct from residual estimate `abs(x−x*)≤(8/7)abs(x−F(x))` and distinct from Fisher coordinate ratio. | Astra 6.2 + Sonnet | **Incorporate** into R4 (Phase 1). |
+| R18 | **Artifact path base**: declare one path base; distinguish pinned SymPy version from full recorded environment (especially when `.venv` reused). | Astra 6.2 | **Incorporate** into Phase 1. |
+| R19 | **Synthetic kinetic example role**: mark either *required acceptance evidence* or *contextual evidence outside DR-01..DR-07*. | Astra 6.2 | **Incorporate** into Phase 1. |
+| R20 | **Freeze then attest**: freeze proposed record + manifest first; record project-owner approval in a **separate attestation** referencing both (edits invalidate attestation for changed version). | Astra 6.2 | **Incorporate** into Phase 4. |
+| R21 | **Separate release gates**: mathematical release gates vs gates for a future biological observation-map claim (proposing an observation map ≠ supplying validating evidence). | Astra 6.2 | **Incorporate** into Phase 4. |
+
+### v53 manuscript gates — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| R13b | **Gauge convention**: (iii) `g_ij=h_i⁻¹h_j` vs (iv) `ẽ_i=e_i h_i` — (iv) fails as printed, holds with `h_i⁻¹`; descent uses opposite convention; Remark propagation `H_j=H_i g_ij⁻¹` with `D_ij=H_i⁻¹g_ij H_j` gives non-identity defect on depth-2 path; verifier's `H_j=g_ij⁻¹H_i` correct; fixtures complete graphs on 3 vertices (depth 1) so error invisible. | Sonnet | **Incorporate** into R13 (Phase 3). |
+| R14b | **Missing gate artifacts**: `proof_status/`, `day_algebra_free_module_proof.md`, `variance_and_coherence_audit.md` absent; checkpoint box still "v52 working revision"; v53 cannot build in place (ten `\input`s + figures in v52 folder). | Astra 6.3 + Sonnet | **Incorporate** into R14 (Phase 3). |
+| R15b | **Promotion gating**: monoidal-optics theorem "proposed, pending independent Day review" but v53 abstract claims it constructed — keep "proposed" until review artifact exists. | Sonnet | **Incorporate** into R15 (Phase 3). |
+
+### v53 strengthening items (Sonnet §2) — remaining points
+
+| # | Point | Source | Adjudication |
+|---|-------|--------|--------------|
+| V1 | **Bayesian inversion (optic) law**: `(L∘K)†ₚ = K†ₚ ∘ L†_{Kp}` — backward composition; the `q0=state` sync condition is its prior-propagation requirement; verify across K2,K3,K4,K6 and BA with channel evaluated at current state (dependent lens). Citations: Cho–Jacobs, Smithe, Braithwaite–Hedges (verify citations before using). | Sonnet §2 item 1 | **Incorporate** into R12 (Phase 2) as a forward item. |
+| V2 | **Lift beyond binary alphabet**: ternary alphabet → spherical-octant Fisher metric, non-commuting 3×3 channels. | Sonnet §2 item 1 | **Defer** (Phase 2 follow-up / v53). |
+| V3 | **Symbolic identities over grids**: all maps low-degree rational; replace grid checks with symbolic identities using `count_roots` and monotonicity for fixed point instead of `nroots`. | Sonnet §2 item 4 | **Incorporate** into R4/R5 (Phase 1). |
+| V4 | **Sign structure**: F decreasing; uniqueness from strict monotonicity of `F(q)−q`; report sharp stability margin `45/49`; certify `T5'` range by exact interval. | Sonnet §2 item 2 | **Incorporate** into R4 (Phase 1). |
+| V5 | **Incidence stratum-parallel theorem**: codimension-2 stratum E meeting chambers i,j,k; matching relations compose `C=g_ij g_jk g_ki` with `dC=[C,A_i|_E]`; C=I at one point of E ⇒ C=I along E; triviality at vertices of compact polyhedral decomposition gives everywhere; apex corollary gets real proof; verifier finite certificate `E−V+1` cycles per vertex; isolates Whitney problem regularity of frames. | Sonnet §2 item 3 | **Defer** (belongs to v53 incidence work, not decision-record Phase 1). |
+| V6 | **Theorem E data-driven**: bound `K` through `F_B=h⁻¹F_A h`, `‖F_B‖ ≤ e^{2M₀ρ}‖F_A‖` up to seed-frame constants; estimate local to apex; one worked instance with explicit `M₀,M₀′,K` vs n=4 loop holonomy. | Sonnet §2 item 4 | **Defer** (v53 incidence work). |
+
+---
+
+### Full adjudication summary
+
+| Adjudication | Count | Destination |
+|--------------|-------|-------------|
+| **Incorporate** | ~21 items | Revision plan Phases 1–4 (mostly Phase 1 record edits + R2b/c, R7b/c, R9b/c, R10b/c, R11b/c, R12b, R13, R13b, R14b, R15b) |
+| **Defer** | ~4 items | v53 incidence/wavelet/holonomy work (V2, V5, V6) |
+| **Remove** | — | None; all remaining points are valid |
+
+---
+
+## Part 2 — Does the plan merit improvements?
+
+**Yes.** The plan I delivered earlier is sound in structure (4 phases) but incomplete relative to the four audit documents. It misses several deliverable-within-scope items and bundles things that should be separate. The specific improvements needed:
+
+1. **Phase 1 record edits need substantive detail** — not just "update the table" but concrete per-claim statuses, isomorphism acceptance criteria per interface (`C_i/o_i/s_i`), typed witness examples, error semantics definition, evidence-type column, moving fixed-point enclosure to composite-cycle row, sharp-bound separation.
+2. **Phase 1 should add DR-03 all-measures identity** (`R_# M μ = K3 R_# μ`) and stationary variance obstruction (`v_*=2/27`), which are proven deliverables, not future work.
+3. **Phase 2 should add the full population-vs-individual transmission separation** (`T_5'(1/2)−λ_5(1/2)=2/9`, `F'(q)=−1/10 T_5'(q_4)` vs `λ(K_cycle)=−1/10 λ_5(q_4)`) — this is the strongest new mathematical content in the audits and deserves its own plan item.
+4. **Phase 3 needs the gauge-convention fix** explicitly listed as a blocking issue for v53.
+5. **Phase 4 needs the freeze-then-attest mechanism** (record + manifest frozen, separate attestation) and separate biological-gate language.
+
+---
+
+### Improved revision plan (still no files changed)
+
+**Phase 1 — Record factual edits (blocking for ratification)**
+
+- R1: DR-01 RAF separation (`C_RAF` vs `C_start`, strict inclusion proof, `max_raf({r1,r2,r3})=all`, `food_closure(...,require_catalyst=True)=={f,a,b}`, `T_seed(q)=sq`, negative reaction for pruning test).
+- R2: DR-03 generative coupling + all-measures semiconjugacy `R_# M μ = K3 R_# μ`, `R_# M^n = K3^n R_#`; stationary variance obstruction `v_*=2/27, m_*=2/3`.
+- R3: Traceability table with **evidence-type column**; correct Kraus scope (K2 only); move fixed-point enclosure & perturbation to composite-cycle row.
+- R3d: **Per-claim status** for every mathematical target (`proposed/proved/checked/pending`).
+- R4: Sharp perturbation bound (`45δ/49≈0.918δ` attenuation) alongside conservative product bound `8/7`; exact `T5'` range certification; product bound vs residual estimate vs Fisher ratio are distinct.
+- R5: Script portability (relative paths, no writes at import); symbolic identities via `count_roots`/monotonicity instead of grids.
+- R14–R18: Contract amendments — isomorphism acceptance criteria (`C_i/o_i/s_i`), typed witness examples, error semantics + cross-interface failure test, artifact path base, synthetic kinetic example role.
+- R19: One-parameter family of binary laws phrasing (reserve "finite" for outcomes/interfaces/fixtures).
+
+**Phase 2 — Structural strengthening**
+
+- R6: Phase-indexed cyclic realization (Theorem I).
+- R7/R8: DR-02 quantum coherence + Noether conserved-coherence extension (`c²≤q(1−q)`, `|c|≤√7/8`, full cycle `(q,c)↦(F(q),c/2)`).
+- R9: DR-05 sequential BA channel (`K5(q)`, two backward witnesses, `K5(1/2)` vs `W_{1/2}`).
+- R10: DR-06 fixed-channel representability theorem (score `d(q)`, negative control, state-dependent scores necessary).
+- R11: DR-07 three Fisher objects (`8/7`, `1/4`, `7/32`) + Theorem VI derivative decomposition.
+- R12: Complete path-law system (Theorem V) + population-vs-individual transmission separation (`T_5'(1/2)−λ_5(1/2)=2/9`, `F'(q)=−1/10 T_5'(q_4)` vs `−1/10 λ_5(q_4)`).
+
+**Phase 3 — v53 gates**
+
+- R13: Gauge convention fix (verify (iv) holds with `h_i⁻¹`, depth-2 defect visible only on depth≥2 graphs).
+- R14: Missing gate artifacts (`proof_status/`, proofs), checkpoint box, v53 in-place build.
+- R15: Promotion gating (monoidal-optics theorem remains "proposed").
+- V1: Bayesian inversion optic law across K2,K3,K4,K6 and BA (verify citations).
+
+**Phase 4 — Approval criteria**
+
+- R20: Freeze record+manifest; separate attestation referencing both; edits invalidate attestation.
+- R21: Separate mathematical release gates from biological observation-map gates.
+- R22: Exhaustive finite check extension (depth ≥2 graphs, vertex-gauge orbits); non-abelian radial-gauge fixture; approval bound to one frozen commit with external manifest digest.
+
+**Deferred to v53 incidence/wavelet work:** ternary Fisher lift (V2), stratum-parallel theorem / E−V+1 certificate (V5), Theorem E data-driven worked instance (V6).
+
+---
+
+I've incorporated every remaining point from all four documents into this adjudicated plan; none was dropped without justification. The plan merits improvement precisely because Phase 1 now covers deliverable proofs (all-measures semiconjugacy, stationary variance obstruction) and Phase 2 now carries the strongest new mathematical content (population-vs-individual transmission separation), which the first version of the plan omitted.
