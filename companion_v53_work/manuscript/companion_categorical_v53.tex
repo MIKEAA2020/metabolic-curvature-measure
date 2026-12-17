@@ -1599,6 +1599,25 @@ cocycle is inconsistent, while Theorem~\ref{thm:incidence-cocycle} shows
 that junction cocycle with consistent transitions is sufficient.
 \end{corollary}
 
+\begin{proposition}[Falsification matrix for incidence-gluing verification]\label{prop:falsification-matrix}
+The following eleven falsification tests on incidence-gluing data are verified by committed scripts:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Consistent noncommuting transitions $(R_x,R_y)$ pass consistency;
+\item A single corrupted transition with matching inverse fails consistency;
+\item Correct pairwise wall matching with an incorrect junction cycle fails consistency;
+\item Gauge conjugation of consistent data preserves consistency;
+\item Gauge conjugation of inconsistent data preserves inconsistency;
+\item A disconnected incidence graph reports insufficient connectivity;
+\item A physical reset presented as a transition is rejected or separately classified;
+\item A normal jump with matched tangential traces passes consistency;
+\item A tangential jump fails distributional matching;
+\item Residual permutation symmetry in selected optics retains the automorphism;
+\item Full finite cartesian coend normalization is homotopically discrete.
+\end{enumerate}
+All eleven tests produce the tabulated outcome and are recorded in
+$\mathtt{incidence\_descent/certificates/falsification\_matrix.json}$.
+\end{proposition}
+
 \begin{theorem}[Nonabelian second-order coefficient at a matched wall]
 \label{thm:nonabelian-wall-coefficient}
 In the setting of Theorem~\ref{thm:matched-stratified-scaling},
@@ -6305,6 +6324,24 @@ The pinned source trials have been rerun with the archived seed;
 this is not an independent experiment.}
 \label{fig:claimF}
 \end{figure}
+
+\begin{remark}[Trace-matching strengthening -- Claim F]\label{rem:claimF-trace-matching}
+The non-abelian signature of Claim~F is measured via the trace formula
+$\varphi=\arccos((\mathrm{tr}(U)-1)/2)$. The trace-matching identity
+$\mathrm{tr}(R_2 R_1) = \mathrm{tr}(R_1 R_2)$ holds for all $R_1,R_2 \in
+\mathrm{SO}(3)$ if and only if $[R_1,R_2]=0$. Thus the trace-based
+holonomy magnitude $\varphi$ distinguishes commuting from non-commuting
+rotations precisely when the commutator is non-zero. For the selected
+$\so(3)$ generators $\mathfrak{l}_x,\mathfrak{l}_y,\mathfrak{l}_z$,
+the trace of the commutator $\mathrm{tr}([\mathfrak{l}_z,\mathfrak{l}_x])
+= \mathrm{tr}(\mathfrak{l}_y) = 0$ by the traceless property of Lie
+algebra elements, but the Frobenius norm $\|[\mathfrak{l}_z,\mathfrak{l}_x]\|_F
+= \sqrt{2}$ is non-zero. The trace-matching condition therefore reduces
+the verification to checking $\mathrm{tr}(R_z(\alpha)R_x(\beta)) \stackrel{?}{=}
+\mathrm{tr}(R_x(\beta)R_z(\alpha))$, which holds at machine precision for
+commuting rotations and fails for generic non-commuting ones, matching
+the small-angle scaling $\sqrt{2}\,a\,b$ of Lemma~\ref{lem:comm}.
+\end{remark}
 
 \subsection{The \texorpdfstring{$n=4$}{n=4} non-abelian regime}\label{sec:verdict-n4}
 
