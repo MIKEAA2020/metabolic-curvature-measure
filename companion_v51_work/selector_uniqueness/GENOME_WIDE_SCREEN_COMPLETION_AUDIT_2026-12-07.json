@@ -1,0 +1,61 @@
+{
+  "review_date": "2026-12-07",
+  "status": "ARCHIVED_GENOME_WIDE_SCREEN_COMPLETE_SEPARATE_REFRESH_NOT_PRESENT",
+  "archived_screen": {
+    "expected_tasks_from_model": 1517,
+    "genes_in_model": 1516,
+    "rows": 1517,
+    "counts": {
+      "ok": 1517,
+      "unique": 1517,
+      "nonunique": 0,
+      "inconclusive": 0,
+      "lex_infeasible": 0,
+      "errors": 0
+    },
+    "elapsed_seconds": 1486.7141189575195,
+    "row_status_counts": {
+      "ok": 1517
+    },
+    "numerically_unique_stage3_counts": {
+      "True": 1517
+    },
+    "duplicates": 0,
+    "missing_tasks": [],
+    "extra_tasks": [],
+    "all_final_rows_passed_numerical_two_probe_screen": true,
+    "jsonl_rows": 1517,
+    "jsonl_parse_errors": [],
+    "jsonl_task_keys_match_final_json": true,
+    "jsonl_final_row_differences": [
+      {
+        "ko": [
+          "b0116"
+        ],
+        "differing_fields": [
+          "direction_test",
+          "initial_direction_test",
+          "numerically_unique_stage3"
+        ]
+      }
+    ],
+    "interpretation": "The consolidated JSON is authoritative; its b0116 row includes successful retries absent from the append-only stream."
+  },
+  "separate_refresh_20261207": {
+    "directory_exists": false,
+    "files": [],
+    "last_recorded_checkpoint_rows": 988,
+    "expected_tasks": 1517,
+    "completion_established": false,
+    "interpretation": "The distinct refresh directory/output is absent in this checkout; historical completion does not imply refresh completion."
+  },
+  "sha256": {
+    "companion_v51_work/selector_uniqueness/genome_wide_screen_v51.json": "9a65d3c17d4b65e1277c9a39a1b0fe5b971a6fe2903e2fdefd0e3373ebee43f8",
+    "companion_v51_work/selector_uniqueness/genome_wide_screen_v51.jsonl": "89f192e1e9388693ed776c76e92a78d38196b9da45eadf785b3132730b799ef5",
+    "data/bigg_models/iML1515.json": "009bcd4030ff221e041eefb6ce7609bce239743c7d6fcb63556bf7e46764e256"
+  },
+  "limits": [
+    "Recorded numerical/tolerance screen only; this script does not rerun the LPs.",
+    "No exact uniqueness certificate is claimed."
+  ]
+}
