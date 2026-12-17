@@ -1,0 +1,39 @@
+{
+  "schema": "metabolic-companion/incidence-data/v53",
+  "description": "Finite incidence data for stratified connection gluing (Theorem C/D verifier input).",
+  "type": "object",
+  "required": ["vertices", "edges", "root"],
+  "properties": {
+    "vertices": {
+      "type": "array",
+      "description": "Chamber/stratum indices (integers).",
+      "items": {"type": "integer"}
+    },
+    "root": {
+      "type": "integer",
+      "description": "Base vertex for spanning-tree propagation."
+    },
+    "edges": {
+      "type": "object",
+      "description": "Keyed by 'i,j'; value is the transition g_ij in the exact matrix representation (e.g., 3x3 integer SO(3)). Both orientations (i,j) and (j,i) must be supplied with g_ji = g_ij^T.",
+      "patternProperties": {
+        "^[0-9]+,[0-9]+$": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    },
+    "tangential_traces": {
+      "type": "object",
+      "description": "Optional: per-face tangential trace data used to certify matching (Theorem F).",
+      "additionalProperties": true
+    }
+  },
+  "invariants": [
+    "check_so3(g_ij): g_ij^T g_ij = I and det(g_ij) = 1 (exact integers).",
+    "g_ji = g_ij^T for every edge.",
+    "incidence graph (vertices, edges) is connected for a well-posed problem.",
+    "Defect D_ij = H_i^{-1} g_ij H_j with H_j = g_ij^{-1} H_i (BFS from root).",
+    "Apex cocycle condition: for every fundamental cycle, the ordered product of transitions is I."
+  ]
+}

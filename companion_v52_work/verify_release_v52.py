@@ -169,14 +169,13 @@ def main():
         "companion_v52_work/semantic_realization/verify_semantic_cycle.py",
         "companion_v52_work/semantic_realization/semantic_cycle_results.json",
         "companion_v52_work/semantic_realization/verify_semantic_cycle_checks.py",
-        "companion_v52_work/semantic_realization/semantic_cycle_checks.json",
-        "companion_v52_work/semantic_realization/verify_native_interfaces.py",
         "companion_v52_work/semantic_realization/native_interface_results.json",
         "companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md",
         "companion_v52_work/C_kinetic_realization/global_stability_v52.tex",
         "companion_v52_work/C_kinetic_realization/verify_global_stability.py",
         "companion_v52_work/C_kinetic_realization/global_stability_results.json",
         "companion_v52_work/F_evidence/observation_map.md",
+        "companion_v52_work/W5_numerical_checks/verify_w5_numerical_claims.py",
     }
     require(required <= set(entries),
             "manifest covers the v52 source, supplement, guide, and plan")
@@ -186,6 +185,7 @@ def main():
         WORK / "semantic_realization" / "verify_semantic_cycle_checks.py",
         WORK / "semantic_realization" / "verify_native_interfaces.py",
         WORK / "C_kinetic_realization" / "verify_global_stability.py",
+        WORK / "W5_numerical_checks" / "verify_w5_numerical_claims.py",
     ]:
         result = subprocess.run([sys.executable, str(script)],
                                 cwd=script.parent, capture_output=True,

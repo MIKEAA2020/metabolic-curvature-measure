@@ -1,0 +1,155 @@
+{
+  "j_K": {
+    "checks": {
+      "K=5": {
+        "s=0.25": 0.1052656117,
+        "s=0.25_ode_resid": 2e-10,
+        "s=0.5": 0.2315805595,
+        "s=0.5_ode_resid": 1e-10,
+        "s=0.75": 0.2569019626,
+        "s=0.75_ode_resid": 0.0,
+        "max_on_01": 0.2627485316,
+        "j_at_0": 0.0,
+        "j_at_1": 0.1462639502,
+        "j_at_0_near_zero": true
+      },
+      "K=9": {
+        "s=0.25": 0.0810443742,
+        "s=0.25_ode_resid": 1e-10,
+        "s=0.5": 0.1512115141,
+        "s=0.5_ode_resid": 0.0,
+        "s=0.75": 0.1456821372,
+        "s=0.75_ode_resid": 0.0,
+        "max_on_01": 0.1588104625,
+        "j_at_0": 0.0,
+        "j_at_1": 0.0576243416,
+        "j_at_0_near_zero": true
+      },
+      "K=13": {
+        "s=0.25": 0.0649133722,
+        "s=0.25_ode_resid": 1e-10,
+        "s=0.5": 0.1099842101,
+        "s=0.5_ode_resid": 0.0,
+        "s=0.75": 0.0988303352,
+        "s=0.75_ode_resid": 0.0,
+        "max_on_01": 0.1126763225,
+        "j_at_0": 0.0,
+        "j_at_1": 0.0300410575,
+        "j_at_0_near_zero": true
+      }
+    }
+  },
+  "flatness": {
+    "checks": {
+      "zero_background": {
+        "zTeta_values_constant": true,
+        "zTeta_variance": 0.0,
+        "expected": 8.0,
+        "constant": true
+      },
+      "rotating_normal": {
+        "zTeta_variance": 32.8986,
+        "not_constant": true
+      }
+    },
+    "conclusion": {
+      "zero_background_invariance": true,
+      "rotating_normal_fails_flatness": true,
+      "flatness_holds": false,
+      "zero_bg_invariant_and_rotating_fails": true
+    }
+  },
+  "radial_gauge": {
+    "checks": {
+      "norm_bound": {
+        "M_over_2": 1.0,
+        "norm_Ax_samples": [
+          1.1460636184,
+          0.6389477395,
+          0.280394156,
+          0.4948105782,
+          2.6085935355,
+          0.8722398109,
+          2.3885793655,
+          1.3813083663,
+          1.0344019405,
+          0.4298454488,
+          0.8840181355,
+          1.4606907009,
+          1.4779193185,
+          1.9234179287,
+          0.2703562039,
+          1.6651935947,
+          1.05477435,
+          2.762463502,
+          0.1058447853,
+          2.3504790464
+        ],
+        "bound_satisfied": true
+      },
+      "loop_bound": {
+        "loop_radius": 0.5,
+        "loop_length": 3.1415926536,
+        "enclosed_area": 0.7853981634,
+        "actual_holonomy_angle": 1.5707963268,
+        "bound_angle": 1.5707963268,
+        "bound_holds": true
+      },
+      "loop_location_dep": {
+        "small_loop_radius": 0.1,
+        "small_angle": 0.0628318531,
+        "small_bound": 0.0628318531,
+        "large_loop_radius": 1.0,
+        "large_angle": 6.2831853072,
+        "large_bound": 6.2831853072,
+        "angle_ratio": 100.0,
+        "bound_ratio": 100.0,
+        "quadratic_confirmed": true
+      }
+    }
+  },
+  "endpoint_separation": {
+    "checks": {
+      "max_m_vs_dist": {
+        "d_star": [
+          3.0,
+          1.0
+        ],
+        "dist_0_D": 3.1622776602,
+        "max_m_numerical": 3.1622776602,
+        "cauchy_sche_max": 3.1622776602,
+        "match": true
+      },
+      "hausdorff_robustness": {
+        "perturbation_delta": [
+          0.1,
+          0.1
+        ],
+        "old_m": 3.0,
+        "new_m": 3.1,
+        "delta_m": 0.1,
+        "bound_loose_2||a||*||\u03b4||": 0.2828427125,
+        "bound_holds_loose": true,
+        "tighter_bound_||a||*||\u03b4||": 0.1414213562,
+        "tighter_holds": true
+      }
+    }
+  },
+  "semantic_cycle": {
+    "checks": {
+      "semantic_cycle_files_exist": true,
+      "cycle_gain": "1/8",
+      "fixed_point_lower": "558093919701164160581/1180591620717411303424",
+      "fixed_point_upper": "2232375678804656642327/4722366482869645213696",
+      "enclosure_width": "3/4722366482869645213696"
+    }
+  },
+  "label_consistency": {
+    "checks": {
+      "manifest_exists": true,
+      "companion_v52_work/verify_release_v52.py_match": true,
+      "companion_v52_work/VERIFICATION.md_match": true,
+      "companion_v52_work/MASTER_REVISION_PLAN.md_match": true
+    }
+  }
+}

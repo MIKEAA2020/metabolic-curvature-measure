@@ -1,0 +1,8 @@
+{
+  "checks": {
+    "manifest_exists": true,
+    "companion_v52_work/verify_release_v52.py_match": true,
+    "companion_v52_work/VERIFICATION.md_match": true,
+    "companion_v52_work/MASTER_REVISION_PLAN.md_match": true
+  }
+}

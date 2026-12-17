@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "norm_bound": {
+      "M_over_2": 1.0,
+      "norm_Ax_samples": [
+        1.1460636184,
+        0.6389477395,
+        0.280394156,
+        0.4948105782,
+        2.6085935355,
+        0.8722398109,
+        2.3885793655,
+        1.3813083663,
+        1.0344019405,
+        0.4298454488,
+        0.8840181355,
+        1.4606907009,
+        1.4779193185,
+        1.9234179287,
+        0.2703562039,
+        1.6651935947,
+        1.05477435,
+        2.762463502,
+        0.1058447853,
+        2.3504790464
+      ],
+      "bound_satisfied": true
+    },
+    "loop_bound": {
+      "loop_radius": 0.5,
+      "loop_length": 3.1415926536,
+      "enclosed_area": 0.7853981634,
+      "actual_holonomy_angle": 1.5707963268,
+      "bound_angle": 1.5707963268,
+      "bound_holds": true
+    },
+    "loop_location_dep": {
+      "small_loop_radius": 0.1,
+      "small_angle": 0.0628318531,
+      "small_bound": 0.0628318531,
+      "large_loop_radius": 1.0,
+      "large_angle": 6.2831853072,
+      "large_bound": 6.2831853072,
+      "angle_ratio": 100.0,
+      "bound_ratio": 100.0,
+      "quadratic_confirmed": true
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "max_m_vs_dist": {
+      "d_star": [
+        3.0,
+        1.0
+      ],
+      "dist_0_D": 3.1622776602,
+      "max_m_numerical": 3.1622776602,
+      "cauchy_sche_max": 3.1622776602,
+      "match": true
+    },
+    "hausdorff_robustness": {
+      "perturbation_delta": [
+        0.1,
+        0.1
+      ],
+      "old_m": 3.0,
+      "new_m": 3.1,
+      "delta_m": 0.1,
+      "bound_loose_2||a||*||\u03b4||": 0.2828427125,
+      "bound_holds_loose": true,
+      "tighter_bound_||a||*||\u03b4||": 0.1414213562,
+      "tighter_holds": true
+    }
+  }
+}

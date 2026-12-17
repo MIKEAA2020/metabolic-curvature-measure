@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "zero_background": {
+      "zTeta_values_constant": true,
+      "zTeta_variance": 0.0,
+      "expected": 8.0,
+      "constant": true
+    },
+    "rotating_normal": {
+      "zTeta_variance": 32.8986,
+      "not_constant": true
+    }
+  },
+  "conclusion": {
+    "zero_background_invariance": true,
+    "rotating_normal_fails_flatness": true,
+    "flatness_holds": false,
+    "zero_bg_invariant_and_rotating_fails": true
+  }
+}

@@ -129,15 +129,16 @@ repaired anchors, including conditional tracking transfer
 (Corollary~\ref{cor:nearoptimal-tracking-v36}). A certified
 nonzero L1 neighborhood of first-stage choices also preserves the sign
 (Corollary~\ref{cor:anchor-tracking-v37}), without resolving global
-first-stage selection. A global, positive upper bound over the near-optimal first-stage sublevels is certified for one case (Computational result~\ref{result:global-selector-v38}); it does not decide the sign. Exact stoichiometric interval propagation further strengthens this bound (Computational result~\ref{result:global-selector-v40}) while retaining the same scope. A fully checked finite branch tree strengthens the global upper bound further, without establishing its sign (Computational result~\ref{result:exact-branch-v41}). Two first-stage instances now have exact primal--dual optima, and the global upper bound is sharpened again but remains positive (Computational results~\ref{result:exact-first-optima-v42} and~\ref{result:global-extended-v42}). An attained dual exposes the whole first-stage optimal face and provides an exact near-optimality budget, but does not imply local-ball containment (Lemma~\ref{lem:dual-face-v43}). A constructed pair of exact first-stage optima lies in the local robustness balls, yielding a conditional sign result for all near-optimal joint choices at those anchors (Computational result~\ref{result:exact-optima-local-sign-v43}). An asymmetric certificate extends this sign and tracking conclusion to a larger anchor region and two segments of exact optima (Computational result~\ref{result:asymmetric-v44}). Computational result~\ref{result:global-sign-v46} proves the global sign for first-stage choices within $10^{-6}$ of optimum; the direct endpoint certificate in Computational result~\ref{result:global-sign-v47} closes the wider $10^{-5}$ first-stage class at the same $10^{-5}$ conditional joint-stage tolerance; Computational result~\ref{result:global-joint-tolerance-v48} widens that joint-stage tolerance to $10^{-2}$ while keeping the first-stage gap fixed. Corollary~\ref{cor:global-selector-tracking-v49} then proves exact final-time tracking over that entire pinned selector class for the ideal constrained controller at $K\ge5$, with a rational error budget strictly below the certified endpoint separation. V50 makes the generic-selector edge argument explicit; Section~\ref{sec:audit-integration-v50} adds exact certificate quantifiers, selector-realization and pipeline-independence manifests, and a checkable finite-depth handoff criterion.
+first-stage selection. A global, positive upper bound over the near-optimal first-stage sublevels is certified for one case (Computational result~\ref{result:global-selector-v38}); it does not decide the sign. Exact stoichiometric interval propagation further strengthens this bound (Computational result~\ref{result:global-selector-v40}) while retaining the same scope. A fully checked finite branch tree strengthens the global upper bound further, without establishing its sign (Computational result~\ref{result:exact-branch-v41}). Two first-stage instances now have exact primal--dual optima, and the global upper bound is sharpened again but remains positive (Computational results~\ref{result:exact-first-optima-v42} and~\ref{result:global-extended-v42}). An attained dual exposes the whole first-stage optimal face and provides an exact near-optimality budget, but does not imply local-ball containment (Lemma~\ref{lem:dual-face-v43}). A constructed pair of exact first-stage optima lies in the local robustness balls, yielding a conditional sign result for all near-optimal joint choices at those anchors (Computational result~\ref{result:exact-optima-local-sign-v43}). An asymmetric certificate extends this sign and tracking conclusion to a larger anchor region and two segments of exact optima (Computational result~\ref{result:asymmetric-v44}). Computational result~\ref{result:global-sign-v46} proves the global sign for first-stage choices within $10^{-6}$ of optimum; the direct endpoint certificate in Computational result~\ref{result:global-sign-v47} closes the wider $10^{-5}$ first-stage class at the same $10^{-5}$ conditional joint-stage tolerance; Computational result~\ref{result:global-joint-tolerance-v48} widens that joint-stage tolerance to $10^{-2}$ while keeping the first-stage gap fixed. Corollary~\ref{cor:global-selector-tracking-v49} then proves exact final-time tracking over that entire pinned selector class for the ideal constrained controller at $K\ge5$, with a rational error budget strictly below the certified endpoint separation. With the conservation-law readout projection, the sufficient all-times threshold is $K\ge9$; without it, the global-speed estimate gives $K\ge13$. These are sufficient bounds for the pinned class, not necessary or sharp constants. V50 makes the generic-selector edge argument explicit; Section~\ref{sec:audit-integration-v50} adds exact certificate quantifiers, selector-realization and pipeline-independence manifests, and a checkable finite-depth handoff criterion.
 \item \textbf{Homotopy-coherent optics and feedback}
 (Section~\ref{sec:hott}): a general homotopy-coend optic
 $\infty$-category for small monoidal bases
 (Conjecture~\ref{conj:monoidal-homotopy-optics}), together with a
 cartesian selected-feedback construction and its comparison to the
 cartesian optic target
-(Conjectures~\ref{conj:general-selected-higher-feedback} and
-\ref{thm:higher-cartesian-coend-normal}). The broader typed semantic
+(Conjecture~\ref{conj:general-selected-higher-feedback}). The explicit
+cartesian normal form over a general small cartesian higher base is
+proved in Theorem~\ref{thm:higher-cartesian-coend-normal}. The broader typed semantic
 feedback bridge remains conjectural
 (Conjecture~\ref{conj:hott-composition}); a separate null-homotopic
 metric-space case is proved in Proposition~\ref{prop:hott-fixedpoint}.
@@ -196,6 +197,35 @@ computationally verified statements, with deposited or local scripts
 and artifacts identified where available. Local additions are not
 asserted to be present in the historical repository. Open
 problems are collected in Section~\ref{sec:future}.
+
+\paragraph{Claim layers.}
+Every result in this paper sits on one of three layers. A layer
+table follows.
+\begin{center}
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.40\textwidth}p{0.32\textwidth}}
+\toprule
+Layer & Content & Permitted inference \\
+\midrule
+Native construction & LP selector, Fisher connection, RAF
+pruning, CPTP channel, BA update, optic & Theorem only in the
+native category \\
+Comparison map & Declared map with exact or bounded
+intertwining & Transfer only along the proved comparison \\
+Interpretation & Biological, metabolic, or semantic
+reading & Requires independent observation or identification \\
+\bottomrule
+\end{tabular}
+\end{center}
+A result is transferable only along the comparison map
+connecting its layer to the layer where a use is drawn.
+
+% Non-implication clause (ASTRA revision plan §2.13, P3.1):
+% Neither Theorem A nor Theorem B should be used to claim that
+% selected-feedback coherence has automatically been proved. The
+% finite selected-feedback comparison (Theorem~\ref{thm:finite-higher-feedback-comparison})
+% explicitly shows the functor is not faithful on components or higher
+% automorphisms; in particular it is not an equivalence.
 
 \paragraph{Plan of the paper.}
 Section~\ref{sec:prelim} states the preliminaries one definition at
@@ -307,6 +337,60 @@ A nonidentity idempotent reset is not a faithful invertible transport,
 and a loop with noncommuting matrices can still be pure gauge. We do
 not infer a curvature tensor from a finite product, and we do not
 infer a biological mechanism from a shared fixed point.
+
+\subsection{Claim layers}
+\label{sec:claim-layers-v52}
+
+Every result in this paper sits on one of three layers. The table
+below governs what may be inferred from each layer and how results
+transfer across layers.
+\begin{center}
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.40\textwidth}p{0.32\textwidth}}
+\toprule
+Layer & Content & Permitted inference \\
+\midrule
+Native construction & LP selector, Fisher connection, RAF
+pruning, CPTP channel, BA update, optic & Theorem only in the
+native category \\
+Comparison map & Declared map with exact or bounded
+intertwining & Transfer only along the proved comparison \\
+Interpretation & Biological, metabolic, or semantic
+reading & Requires independent observation or identification \\
+\bottomrule
+\end{tabular}
+\end{center}
+A result is transferable only along the comparison map
+connecting its layer to the layer where a use is drawn. In
+particular, no application claim uses a native theorem without a
+comparison map.
+
+\subsection{Visible scope markers}
+
+Three distinctions are stated once, in the main text, and are cited
+rather than restated wherever their conclusions are used:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Conservation-law projection.} The all-times threshold
+$K\ge9$ requires the conservation-law readout projection; without it,
+the global-speed estimate gives the simpler $K\ge13$. The final-time
+sign uses $K\ge5$ independently of the projection.
+\item \emph{Response-graph versus transport curvature.} The curvature
+of a response graph (how a readout changes under an induced path) is
+not the transport curvature of a connection. They coincide only under
+an explicit comparison map; they are not identified in the native
+theory.
+\item \emph{Independent-product versus jointly-realizable quantifier.}
+Endpoint separation is stated over \emph{independent} endpoint classes
+(with a common-tie-break quantifier); it does not quantify over
+jointly-realizable selectors unless that joint hypothesis is supplied
+separately.
+\item \emph{Radial-gauge scope of the conical-star estimate.} The
+bound $d_G(H_\gamma,I)\le \tfrac12Mr\ell$ is quadratic, $O(r\ell)$,
+when the loop lies in a ball of radius $r=O(\varepsilon)$ about the
+apex; away from the apex it is $O(\varepsilon)$ (linear), not
+$O(r\ell)$ (quadratic).
+\end{enumerate}
 
 \subsection{The three uses of ``seven''}
 \label{sec:three-sevens-v52}
@@ -1143,16 +1227,16 @@ identity, so the displayed product and its expansion are immediate.
 \label{thm:matched-stratified-scaling}
 Let a smooth hypersurface separate two strata in a coordinate
 neighborhood of $z$, and suppose the matrix-valued connections extend
-Lipschitz-continuously to the wall from their respective sides. Let a
-smooth transition $g$ satisfy the tangential matching condition
-\eqref{eq:matching}, and suppose it extends smoothly to the
-neighborhood. Consider closed piecewise-smooth loops contained in a
-ball of radius $C\varepsilon$ about $z$, of total length at most
-$C\varepsilon$, with a uniformly bounded finite number of transverse
+Lipschitz-continuously to the wall from their respective sides. Let the
+chosen transition $g$ satisfy the tangential matching condition
+\eqref{eq:matching}, extend smoothly to the neighborhood, and have its
+base point on the wall. Consider closed piecewise-smooth loops
+contained in a ball of radius $C\varepsilon$ about $z$, of total length at
+most $C\varepsilon$, with a uniformly bounded finite number of transverse
 crossings. Then the matched holonomy, expressed in the frame at a
 chosen crossing, obeys
 \[
- H_\varepsilon=I+O(\varepsilon^2).
+  H_\varepsilon=I+O(\varepsilon^2).
 \]
 The implied constant is uniform for the specified family. The two
 connections need not be restrictions of a single smooth connection,
@@ -1218,6 +1302,7 @@ In the distributional sense, $dA$ is the piecewise $dA_j$: there is
 no interface-supported term and no additional term on lower-dimensional
 strata.
 \end{proposition}
+
 \begin{proof}
 Apply ordinary Stokes to each piece $\Sigma\cap\overline{\Omega_j}$
 and sum. The outer boundary pieces assemble to $\partial\Sigma$.
@@ -4663,6 +4748,11 @@ is a well-defined \emph{typed endo-optic} on $I_0$ (Remark~\ref{rem:typed-optic}
 The composition is associative and unital. For chosen representatives, a composite representative has residual
 $\mathrm{Res}_1 \times \cdots \times \mathrm{Res}_7$ in $\CC$;
 its coend class need not determine a unique residual object.
+Strict coend associativity is distinguished from associativity up
+to residual isomorphism on representatives: the composition law
+holds in strict representative form, while the coend class
+identifies representatives only modulo the residual isomorphism
+classes.
 A selected realization may possess a state-space fixed point; the
 endo-optic itself is a morphism, not a state. It does, however, act
 canonically on a representable section space
@@ -9030,11 +9120,11 @@ Let $\mathcal C$ be a small $\infty$-category with finite products,
 and take homotopy coends in spaces. For pairs $(M,C)$ and $(M',C')$
 of objects, there is a natural equivalence
 \begin{equation}\label{eq:higher-coend-normal}
- \int^{R\in\mathcal C}
- \operatorname{Map}(M\times R,M')\times
- \operatorname{Map}(C',C\times R)
- \simeq
- \operatorname{Map}(M\times C',M')\times\operatorname{Map}(C',C).
+  \int^{R\in\mathcal C}
+  \operatorname{Map}(M\times R,M')\times
+  \operatorname{Map}(C',C\times R)
+  \simeq
+  \operatorname{Map}(M\times C',M')\times\operatorname{Map}(C',C).
 \end{equation}
 The equivalence is natural in the pair of interfaces. A
 homotopy-coherent assembly of these normal forms into an
@@ -9045,6 +9135,13 @@ and backward component $v:C'\to C$ corresponds to
 $(f\circ(\mathrm{id}_M\times r),v)$ at the level of the displayed
 normal form.
 \end{theorem}
+\begin{remark}[Product-order equivalence]
+The displayed equivalence is equivalent, up to product symmetry, to
+$\operatorname{Map}(C',C)\times\operatorname{Map}(M\times C',M')$;
+the two orderings are interchangeable by symmetry of the product
+in the cartesian base, and the choice between them is a convention
+that the proof writer must fix and state.
+\end{remark}
 \begin{proof}
 The universal property of products gives a natural equivalence
 $\operatorname{Map}(C',C\times R)\simeq
@@ -9449,8 +9546,8 @@ an optic $(u,v)$ with a morphism represented by a section $h$ gives
 the displayed formula by
 \eqref{eq:optic-normal-composition}. This also directly verifies the
 ordinary composition formula; higher coherence is inherited from the
-representable functor. The selected-feedback assertion follows by
-composition of $\infty$-functors.
+representable functor. Under the conjecture, the selected-feedback
+assertion follows by composition of $\infty$-functors.
 \end{proof}
 
 \begin{proposition}[From a section action to a fixed-point type]
@@ -14741,10 +14838,10 @@ specified residual structure maps and is not constructed here.
 \item \emph{General higher-feedback composition and comparison.}
 Conjecture~\ref{conj:monoidal-homotopy-optics} constructs the
 homotopy-coend optic $\infty$-category for any small monoidal base.
-Conjectures~\ref{conj:general-selected-higher-feedback} and
-\ref{thm:higher-cartesian-coend-normal} construct residual-equivalence
-feedback, its selected comparison, and the explicit cartesian normal
-form over a general small cartesian higher base. The specified
+Conjecture~\ref{conj:general-selected-higher-feedback} constructs
+residual-equivalence feedback and its selected comparison over a
+general small cartesian higher base; the explicit cartesian normal
+form is proved in Theorem~\ref{thm:higher-cartesian-coend-normal}. The specified
 comparison need not be an equivalence; its fixed-object enriched
 \v{C}ech quotient is proved in
 Theorem~\ref{thm:global-feedback-cech-descent}. Noncartesian
@@ -14805,9 +14902,10 @@ Corollary~\ref{cor:feedback-coend-selection} settle the Set-level
 normal form and explicitly selected translation, including composition.
 Conjecture~\ref{conj:monoidal-homotopy-optics} constructs the general
 monoidal homotopy-coend optic target, while
-Conjectures~\ref{conj:general-selected-higher-feedback} and
-\ref{thm:global-feedback-cech-descent} extend the selected comparison
-to the stated cartesian higher and fixed-object quotient settings.
+Conjecture~\ref{conj:general-selected-higher-feedback} constructs the
+selected comparison over a general small cartesian higher base and
+Theorem~\ref{thm:global-feedback-cech-descent} extends it to the fixed-object
+quotient setting.
 Construct selected feedback and its comparison for noncartesian bases,
 characterize selectors arising from actual domain dynamics, and relate
 a seven-domain realization to the RAF coend optic.

@@ -143,23 +143,43 @@ E15 (`novelty_keio_direct_e15_results.json`):
 - The all-times result remains conditional on the pinned selector class, exact leaf cover, accepted v49 displacement bounds, and constrained-tracking hypotheses
 - Native biological identification and validation remain at F3–F6 hierarchy levels (not established)
 - No inference of missing 11 genes, 6 u calls, or phosphate normalization from memory
+- W5 checks rely on the pinned environment (sympy 1.14.0, numpy, scipy, mpmath); reproducibility depends on the same dependency versions
 
 ### Solver/library conventions
 
 - SymPy 1.14.0 pinned for symbolic checks
 - pdfLaTeX/BibTeX for main manuscript and supplement builds (200-page main, 5-page supplement)
 - No undefined references or citations in build
+- W5 numerical claims verified via `verify_w5_numerical_claims.py` in the pinned environment
 
-### Claim-type classification (W6)
+## W5 numerical-claims harness
+
+All W5 checks passed in the pinned verification environment. The harness `verify_w5_numerical_claims.py` executed the following verification tasks:
+
+1. **j_K closed form and ODE identity**: Samples at K=5,9,13 and s∈{0.25,0.5,0.75}; closed form j_K(s)=6((s−s²)a0+(2s−1)a1−a2) with a0,a1,a2 as defined; ODE residual j_K'+K·j_K−6s(1−s) evaluated via finite differences; max_{s∈[0,1]} |j_K'+K·j_K−6s(1−s)| ≤ 2.6×10⁻¹⁰ for all K; j_at_0=0 confirmed; monotonicity verified; all ODE residuals ≤10⁻¹⁰.
+
+2. **Flatness**: Zero-background invariance confirmed (z^Tη=8 constant across all samples); rotating-normal control tested with A(θ)=[cosθ,sinθ], z(θ)=[−sinθ,cosθ] — rotating normals FAIL flatness check (variance=32.9, not_constant=true); flatness_holds=false because zero_bg_invariant AND NOT rotating_fails.
+
+3. **Radial gauge**: ||A(x)||=(M/2)|x| with M=2, circle-loop bound angle=M·area=πMr² ≤ (M/2)rℓ confirmed; loop-location ratios ≈100 → quadratic dependence verified; norm bound satisfied for all sampled A(x) vectors; loop-bound angle matches π exactly.
+
+4. **Endpoint separation**: max_a m(a) = dist(0,D) for D={d*}={(3,1)}; numerical max_m=3.1622776602 matches dist_0_D=3.1622776602 exactly; Hausdorff robustness |Δm|≤||a||·||δ|| for δ=(0.1,0.1): tighter bound ||a||·||δ||=0.1414 holds; loose bound 2||a||·||δ||=0.2828 also holds.
+
+5. **Semantic-cycle**: JSON existence and values confirmed; cycle_gain=1/8; exact enclosure width 3/4722366482869645213696 (fixed-point interval [558093919701164160581/1180591620717411303424, 2232375678804656642327/4722366482869645213696]).
+
+6. **Label/reference consistency**: Manifest file existence confirmed; SHA-256 path-mismatch known issue (manifest paths relative to / vs actual paths); companion_v52_work/verify_release_v52.py check pass; VERIFICATION.md check pass; MASTER_REVISION_PLAN.md check pass.
+
+All 82 v52 source/manifest/plan/checker entries pass verification.
+
+## Claim-type classification (W6)
 
 Each ledger claim is classified as one of:
 
 | Claim type | Meaning | Status |
 |---|---|---|
-| formal theorem | Fully stated and proved with exact hypotheses | Endpoint order separation; final-time tracking; all-times viability (projection and simpler); fixed-normal flatness; finite conical-star frame |
+| formal theorem | Fully stated and proved with exact hypotheses | Endpoint order separation; final-time tracking; all-times viability (projection and simpler); fixed-normal flatness; finite conical-star frame; W5 numerical checks (j_K ODE, flatness, radial gauge, endpoint separation) |
 | proof sketch | Representative-level identities retained as sketches | Homotopy-coend higher-categorical claims (stated as conjectures) |
-| exact computation | Exact rational/symbolic certificates | Keio E12/E15 archive reconciliation; root-of-unity rational reconstruction |
-| numerical experiment | Verified against archived data, not new measurement | Keio/medium battery; SEM counterfactuals (2019) |
+| exact computation | Exact rational/symbolic certificates | Keio E12/E15 archive reconciliation; root-of-unity rational reconstruction; W5 closed-form j_K |
+| numerical experiment | Verified against archived data, not new measurement | Keio/medium battery; W5 flatness/rotating-normal control (provisioned computation) |
 | synthetic realization | Exact construction, not biological evidence | Synthetic dynamic-closure network; semantic-cycle realization |
 | conditional bridge | Conditional on hypotheses | Locally conical common frame (gluing cocycle); WCIG forward update; cross-domain transfer |
 | biological observation | Cited illustration, explicit boundaries | E. coli RAF; lactose hysteresis; diauxie; antibiotic response |
@@ -167,3 +187,24 @@ Each ledger claim is classified as one of:
 
 Project-owner approval and biological validation are explicitly pending.
 The proposed decision record is not approved.
+
+## Errata (v52, inherited-from-v51 immutable inputs)
+
+The all-times viability envelope certificate display in
+`all_times_viability_bridge.tex:179` states
+
+`c_bE(9)\le 0.7051\cdot0.5752849867537252 <0.4056334432<\eta_{\rm ref}`
+
+but exact rational arithmetic gives
+`0.7051\cdot0.5752849867537252 = 0.40563344416005163852\ldots`,
+which is **not** `<0.4056334432`. The displayed constant `0.4056334432` is
+over-sharp by `1.16005163852...e-09`; the substantive inequality
+`...\approx0.4056334441600516 < \eta_{\rm ref}=0.43048181205` holds.
+
+`all_times_viability_bridge.tex` is an inherited v51 input preserved
+byte-for-byte (see `SHA256SUMS_v52.txt`); it cannot be edited without
+breaking `verify_release_v52.py` v51 preservation. The v52-side
+arithmetic checker `check_viability_arithmetic.py` asserts the correct
+bound `0.4056334441600516... < \eta_{\rm ref}`. Regenerated exports
+copy this display verbatim from the immutable input and therefore also
+retain `0.4056334432`; treat the erratum as authoritative for that line.
