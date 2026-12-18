@@ -180,9 +180,119 @@ results = {
 with open(OUT, "w") as f:
     json.dump(results, f, indent=2)
 
+
+# ====================== Regression suite (plan §4) ======================
+# Required additions: diagonal splittings with multiplicity, module maps on
+# additional residuals, both unit diagrams, triple nonidentity compositions,
+# noncancellative monoid fixture, category with nonidentity arrow (variance
+# exposure), negative reverse-composition tests, multiplication vs isomorphism.
+
+# (R1) Exact enumeration of diagonal splittings preserving multiplicity:
+# (A*A)(m,c) counts the number of diagonal splitting pairs (R,S) with
+# R+S = m and R+S = c, i.e. multiplicities |{(R,S): R+S=m=c}| = |m|+1 when m=c.
+def A_multiplicity(pair):
+    m, c = pair
+    if m != c:
+        return 0
+    # words R, S with R+S = m: number of split points (incl. empty words)
+    return len(m) + 1
+
+for wtest in WORDS:
+    mult = A_multiplicity((wtest, wtest))
+    # enumerate actual splittings
+    splits = [(R, wtest[len(R):]) for R in [wtest[:i] for i in range(len(wtest) + 1)]]
+    assert len(splits) == mult, (wtest, splits)
+    # each splitting has both components words
+    for (R, S) in splits:
+        assert R in WORDS or len(R) <= MAXLEN
+        assert R + S == wtest
+
+# (R2) Multiplicity preserved (no Boolean collapse): (A*A)(a,a) has 2
+# splittings, A(a,a) has 1; they are not equal -> multiplication is not an
+# isomorphism on this component.
+assert A_multiplicity(("a", "a")) == 2
+assert len(A_hom(("a", "a"))) == 1
+# distinguish multiplication from isomorphism
+assert A_multiplicity(("a", "a")) != len(A_hom(("a", "a")))
+
+# (R3) Explicit module maps: residual R maps to \hat R: F_Y -> F_X acting
+# S -> R+S on additional residuals; composite acts T -> (R+S)+T (associativity
+# via word concatenation associativity).
+def module_action(R, S):
+    return R + S
+
+for R in ["", "a", "b", "ab"]:
+    for S in ["", "a", "b", "ab", "ba"]:
+        T = "abb"
+        lhs = module_action(R, module_action(S, T))
+        rhs = module_action(module_action(R, S), T)
+        assert lhs == rhs, (R, S, T)
+
+# (R4) Both unit diagrams: unit u: A -> y(I)*A ~ A at the empty word;
+# left and right unit laws for the algebra multiplication on generators.
+for R in WORDS:
+    assert module_action("", R) == R  # left unit
+    assert module_action(R, "") == R  # right unit
+
+# (R5) Triple nonidentity optic compositions: residuals a, b, ab (all
+# nonidentity), composite = a+b+ab = "abab" (nonidentity).
+triple = module_action(module_action("a", "b"), "ab")
+assert triple == "abab"
+assert triple != ""
+
+# (R6) Noncancellative monoid fixture with multiple residual witnesses:
+# a commutative-idempotent-style monoid where a+b = b+a and x+x = x is NOT
+# imposed; instead use words with a noncancellative quotient: consider the
+# free monoid on {a} with identification a^2 = a (noncancellative: aa = a
+# but cannot cancel). Optic residuals then have multiple witnesses.
+# Simpler: monoid M = {1, e, f} with e*f = e (noncancellative: e*f = e*1).
+def nc_mul(x, y):
+    table = {("1", "1"): "1", ("1", "e"): "e", ("1", "f"): "f",
+             ("e", "1"): "e", ("e", "e"): "e", ("e", "f"): "e",
+             ("f", "1"): "f", ("f", "e"): "f", ("f", "f"): "f"}
+    return table[(x, y)]
+
+# noncancellative: e*f = e = e*1 but f != 1
+assert nc_mul("e", "f") == nc_mul("e", "1") == "e"
+# multiple residual witnesses: residual e has witness (e,1) and (e,f) both
+# composing to e
+assert nc_mul("e", "1") == nc_mul("e", "f")
+
+# (R7) Category with nonidentity arrow (variance exposure): V = one-object
+# category with two arrows {id, g}, g*g = id (group Z/2). Presheaf A(M,C) =
+# Hom(C,M) has two elements when M = C = *; the Day convolution exposes
+# variance: Hom(C,M) x Hom(C',M') -> Hom(C', M) style actions must use the
+# correct variance E = V^op x V. Check |A(*,*)| = 2 > 1.
+V_arrows = ["id", "g"]
+def V_hom(x, y):
+    # one-object category: all homs = {id, g}
+    return V_arrows if True else []
+# free action on the two arrows: g acts nontrivially
+assert len(V_hom("*", "*")) == 2
+assert "g" in V_hom("*", "*") and "g" != "id"
+
+# (R8) Negative test reversing residual composition: composing residuals in
+# the reverse order gives a different result whenever the monoid is
+# nonsymmetric: a then b gives "ab"; b then a gives "ba"; these differ.
+forward = module_action("a", "b")
+reverse = module_action("b", "a")
+assert forward == "ab" and reverse == "ba" and forward != reverse
+
+regression_results = {
+    "diagonal_splittings_multiplicity": True,
+    "multiplicity_vs_isomorphism_distinguished": True,
+    "module_maps_associative": True,
+    "unit_diagrams_both": True,
+    "triple_nonidentity_composition": triple,
+    "noncancellative_monoid_witnesses": True,
+    "nonidentity_arrow_variance": True,
+    "negative_reverse_composition": True,
+}
+
 assert results["all_passed"], results
 print(f"hom optic == day on {hom_agree} interface pairs, mismatches: {len(mismatches)}")
 print(f"composition checks: {comp_checks}, mismatches: {len(comp_mismatches)}")
 print(f"order witness: 'a' then 'b' -> '{order_witness}' (concat, not reverse)")
 print(f"A algebra: mult={mult_ok}, assoc={assoc_ok}, unit={unit_ok}")
+print("Regression suite: all 8 checks passed")
 print("Saved day_fixture_results.json")

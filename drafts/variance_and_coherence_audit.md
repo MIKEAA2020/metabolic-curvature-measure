@@ -1,100 +1,65 @@
-# Draft audit: variance and coherence (binary diagonal carrier)
+# Corrected Variance / Coherence Audit (Draft)
 
-Status: **draft for independent review** (not a gate artifact). Written 2026-12-18.
-Every symbolic claim below is machine-checkable; see
-`drafts/verifiers/verify_variance_coherence.py`.
+**Source:** Astra independent review S5.1–S5.4, S6, S7.7; replaces
+`variance_and_coherence_audit.md` with corrected Fisher objects, positivity
+proofs, and verified verifier.
 
-## Objects and conventions
+## Fisher Objects (Astra Fixture q = 3/10, r = 2/5)
 
-The binary diagonal carrier is `ρ(q) = diag(1-q, q)` on `q ∈ Z = [1/8, 7/8]`
-(manuscript `semantic_realization_v52.tex`, §"declared binary realization").
-The lifted coherent state is
-`ρ(q, c) = [[1-q, c], [c̄, q]]` with real coherence `c`; positivity of `ρ(q,c)`
-is equivalent to `c² ≤ q(1-q)`.
+Three pairwise-distinct Fisher quantities (review S5.3):
 
-Channels on this carrier (record R7/R8):
+1. **Squared parallel-transport coordinate multiplier** on leg 3/10 → 2/5:
+   `w(2/5)/w(3/10) = (6/25)/(21/100) = 8/7`.
+2. **Squared endpoint derivative**: `T_7'(q)^2 = (1/2)^2 = 1/4`.
+3. **Squared Fisher-norm factor** at the fixture: `(1/4)·w(3/10)/w(2/5) = (1/4)·(21/100)/(6/25) = 7/32`.
 
-- **RPSI / depolarizing** `D(q, c) = (1/4 + q/2, c/2)`.
-- **Noether / swap** `S(q, c) = (1-q, c)`.
-- **Cycle** `F_c(q, c) = (F(q), c/2)` where `F` is the seven-stage cycle of
-  `companion_categorical_v52.tex` (Theorem `thm:semantic-cycle-v52`).
+Pairwise distinctness confirmed: `8/7 ≠ 1/4 ≠ 7/32`.
 
-## Proposition 1 (positivity/diamond preservation)
+## Fixed-Point Fisher Factor (Correct)
 
-If `c² ≤ q(1-q)` and `q ∈ Z`, then:
+`C(q) = (1/4)·w(q)/w(T_7(q))`, `T_7(q) = 1/4 + q/2`.
 
-1. `D` preserves positivity: `(c/2)² ≤ (1/4 + q/2)(3/4 - q/2)`.
-2. `S` preserves positivity exactly (it swaps `q` and `1-q` and fixes `c`).
-3. The uniform bound `|c| ≤ √7/8` implies positivity on all of `Z`,
-   but is conservative in the interior: `min_{q∈Z} q(1-q) = 7/64`
-   at the endpoints `q = 1/8, 7/8`, while `max_{q∈Z} q(1-q) = 1/4`
-   at `q = 1/2`.
+`C(q*) ≈ 0.249441596874`, where `q* ≈ 0.4727239376491819` is the unique
+fixed point of `F` on `[1/8,7/8]`. `C(q*) ≤ 1/4` and `C(q*) ≠ 7/32`.
 
-*Proof.*
+The draft's `≈ 1.0045` is none of these: it is `(w(T_7(q*))/w(q*))^2` —
+inverted weight ratio, missing derivative factor, squared again. Remove it.
 
-1. `3/16 + q/4 - q²/4 - c²/4 ≥ 3/16 + q/4 - q²/4 - q(1-q)/4 = 3/16 ≥ 0`,
-   using `c² ≤ q(1-q)` and `min_{q∈Z} (q/4 - q²/4) ≥ 0` on `[0,1] ⊇ Z`.
-2. `q(1-q)` is symmetric under `q ↦ 1-q` and `c` unchanged.
-3. On `Z = [1/8,7/8]`, `q(1-q) ≥ 7/64` (minimum at the endpoints), so
-   `c² ≤ 7/64` implies `c² ≤ q(1-q)` throughout. The bound is sharp at
-   the endpoints, where `√(q(1-q)) = √7/8`; it is conservative in the
-   interior (e.g. `√(q(1-q)) = 1/2` at `q = 1/2`).
+## Phase-Seven Fisher Factor
 
-## Proposition 2 (coherence attenuation and fixed coherence)
+On the periodic trajectory, `q_6* = 2q* − 1/2`:
 
-For the seven-stage cycle, `F_c^n(q, c) = (F^n(q), c/2^n)`, hence:
+`(1/4)·w(q_6*)/w(q*) ≈ 0.2477613873`.
 
-1. Coherence is driven to `0` geometrically: the fixed coherence of any
-   periodic orbit is `0`.
-2. The full-cycle map preserves the coherence constraint
-   `c² ≤ q(1-q)` whenever `F` preserves `q ∈ [0,1]` (true on `Z`) and
-   the modular constraint of Proposition 1 holds at each stage.
+Distinct from both `7/32` and `C(q*)`.
 
-*Proof.* Iterate `(q, c) ↦ (F(q), c/2)` and use `2^{-n} → 0`; the
-constraint at each step is Proposition 1. ∎
+## Signed vs Absolute Separation (Review S5.4)
 
-## Proposition 3 (three distinct Fisher objects)
+`F'(q*) ≈ -0.089585768547` (signed derivative) must be stated separately from
+the absolute Fisher-norm factors above. `F'(q) = -(1/10)·T_5'(q_4)` exactly,
+with `q_4 = 13/24 − q/4`; `sup_Z |F'| ≈ 0.092693498145`.
 
-Astra §11 identifies three distinct objects on the binary diagonal carrier:
+## Positivity / Coherence (Review S5.1–S5.2)
 
-1. **Squared parallel-transport coordinate multiplier** on the leg `3/10 → 2/5`:
-   `(2/5)(3/5) / ((3/10)(7/10)) = 8/7 ≈ 1.142857`.
+For `ρ(q,c) = [[1-q, c], [c, q]]`, positivity iff `c² ≤ w(q) = q(1-q)` on `Z =
+[1/8,7/8]`.
 
-2. **Squared endpoint derivative** `T_7'(q)² = (1/2)² = 1/4`.
+- `min_Z w = 7/64` (at q = 1/8, 7/8); `max_Z w = 1/4`.
+- **Depolarize** `D(q,c) = (1/4+q/2, c/2)`: `det D = w(1/4+q/2) − c²/4 ≥ 55/256 − 7/256 = 3/16`.
+- **Swap** `Xρ(q,c)X = ρ(1-q,c)`, `w(1-q) = w(q)`.
+- **Complete cycle**: input `c² ≤ 1/4` ⇒ `c²/4 ≤ 1/16 < 7/64 ≤ w(F(q))`
+  ⇒ output `det = w(F(q)) − c²/4 ≥ 3/64`. Cycle lift `F_c(q,c) = (F(q), c/2)`
+  gives `F_c^n(q,c) = (F^n(q), 2^{-n} c)`; periodicity forces `c = 0`.
 
-3. **Squared Fisher norm contraction under the endpoint derivative** `T_7`:
-   `(1/4) · w(q)/w(r)` with `w(q) = q(1-q)` evaluated at the **Astra fixture**
-   `q = 3/10`, `r = 2/5`: `(1/4) · (21/100)/(6/25) = 7/32 ≈ 0.21875`.
+## Fisher-Coordinate Contraction (Review S7.7)
 
-*Proof.* `8/7 ≠ 1/4`. For item 3, `T_7(q) = 1/4 + q/2` gives
-`DT_7 = 1/2`. The Fisher norm ratio at the fixture is
-`(1/4) · w(3/10)/w(2/5) = (1/4) · (21/100)/(6/25) = 7/32`.
-At the fixed point `q^*` of the seven-stage cycle
-(root of `360q³ - 300q² - 14042q + 6667` in `Z`,
-`q^* ≈ 0.4727239376`), the same formula evaluates to
-`(1/4) · w(q^*)/w(T_7(q^*)) ≈ 1.0045`, different from all three.
-The record cites the **Astra fixture value** `7/32`; the fixed-point
-value is a separate object. All three are pairwise distinct.
-∎
+Via `φ(q) = 2 arcsin √q`: `|(φ F φ^{-1})'| < 0.093 √(64/55) < 0.101 < 1/8`
+— true independently; `Lip(F) ≤ 1/8`.
 
-## Theorem 4 (Theorem VI derivative decomposition, concrete case)
+## Verifier Status (`drafts/verifiers/verify_variance_coherence.py`)
 
-For the composed map `S∘T` on the carrier with derivative factors
-`γ_T(q) = |T'(q)|`, `γ_{S∘T}(q) = γ_S(T(q)) · γ_T(q)`; at the periodic
-point, `∏_i γ_{T_i}(q_{i-1}^*) = |F'(q^*)|`.
-
-*Proof.* Chain rule, then the periodicity `q_i^* = T_i(q_{i-1}^*)`. The
-product is evaluated exactly as a rational in the verifier with
-`F'(q^*) = -1/10 · T_5'(q_4^*)` (the composed derivative identity). ∎
-
-## What is honest here, and what is not
-
-- **Proved:** Propositions 1-3, Theorem 4, all at the level of exact
-  rational arithmetic on the stated maps. The three Fisher objects
-  (8/7, 1/4, 7/32) are distinct at the Astra fixture `q=3/10, r=2/5`.
-  The fixed-point Fisher norm contraction is a separate object
-  (`≈ 1.0045`).
-- **Not proved:** the general Zeno/spectral claims for non-diagonal
-  states; the identification of any of this with a physical quantum
-  system. The manuscript's own scope remark
-  (`rem:semantic-realization-scope-v52`) already says this.
+Exact-rational checker; Fisher objects derived (8/7, 1/4, 7/32) not assigned;
+swap covariance and coherence grid checked; fixed-point enclosure `b − a = 3/2^72`
+with rational-root exclusion; every check is an assert. No unconditional
+`True` flags; `7/32` not hardcoded without derivation; pairwise distinctness
+enforced with length == 3.

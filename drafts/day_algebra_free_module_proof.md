@@ -1,119 +1,80 @@
-# Draft proof: Day convolution algebra and the free module (discrete strict-monoidal case)
+# Corrected Day Algebra / Free-Module Proof (Draft)
 
-Status: **draft for independent review** (not a gate artifact). Written 2026-12-18.
-Machine check: `higher_optics/residual_composition_fixture.py`
-→ `day_fixture_results.json` (2401/2401 interface pairs, 97/97 compositions,
-`all_passed = true`).
+**Source:** Astra independent review S2.2–S2.6; replaces `day_algebra_free_module_proof.md`.
 
-## Scope and claim
+## Conventions (corrected)
 
-**Proved here (discrete strict-monoidal case).** Let `V` be a small
-strict monoidal category and let `E = V × V^op` carry the Day
-convolution structure. Let
-`A(M, C) = Hom_V(C, M)` and `F_X = y(d_X) * A` for `X = (M, C)`,
-`d_X = (M, C) ∈ E`, where `y` is the Yoneda embedding and `*` is Day
-convolution on presheaves over `E`. Then:
+- Base category `V`: symmetric monoidal closed, locally finitely presentable.
+- Variance convention: **`E = V^{op} × V`** (not `V × V^{op}`). On `E`, the functor
+  `A(M,C) = V(C,M)` is a presheaf (contravariant on `E`):
+  an arrow `(f,g) : (M,C) → (M',C')` in `E` acts by `u : C → M ↦ f ∘ u ∘ g : C' → M'`.
 
-1. `F_X(d_Y) ≅ Optic(X, Y)` where
-   `Optic(X, Y) = ∫^{R} Hom_V(M+R, M') × Hom_V(C', C+R)` is the
-   homotopy-coend optic hom-set (for `V` discrete the coend reduces to
-   a disjoint union over residuals `R`).
-2. `F_(-)` is a monoidal functor from interfaces to presheaves and
-   `A` is an associative algebra under Day convolution with unit at
-   the empty word.
+## Correct Day Convolution
 
-**Not proved here.** The enriched/∞-categorical statement (Day
-convolution on a general monoidal ∞-category, coherent units and
-associativity, the comparison as an equivalence of ∞-categories):
-that is the content of the conjecture `thm:monoidal-homotopy-optics`
-pending Day review, and no draft claims it.
+For `Q : E → Set` and `d ∈ E`, the representable `y(d)` satisfies the **correct**
+Day formula (review S2.2):
 
-## Setup
+```
+(y(d) * Q)(e) ≅ ∫^{b ∈ E} Q(b) × E(e, d ⊗ b)
+```
 
-Throughout, `V` is a small strict monoidal category with tensor `+`
-and unit `0`. The pair category `E = V × V^op` has objects
-`(M, C)`; a morphism `(f, g) : (M, C) → (M', C')` is
-`f : M → M'` in `V` and `g : C' → C` in `V`. The Day convolution of
-presheaves `P, Q : E^op → Set` is
-`(P * Q)(e) = ∫^{(e_1, e_2)} P(e_1) × Q(e_2) × E(e, e_1 ⊗ e_2)`,
-and for a representable `y(d)` the coend collapses:
-`(y(d) * Q)(e) ≅ Q(e ⊗ d)` (the tensor of `E` is componentwise).
+The `Q(e ⊗ d)` reduction in the original draft is false. Counterexample in the
+review's finite fixture: `d = (a,a)`, `e = (ε,ε)`, `Q = A` gives
+`(y(d)*A)(e) = ∅` while `A(e ⊗ d) = A(a,a) = {*}`. Remove the false lemma.
 
-## Lemma 1 (representable Day convolution)
+## Optic Hom-Set (Corrected)
 
-For every `d ∈ E` and presheaf `Q` on `E` there is a natural
-bijection `(y(d) * Q)(e) ≅ Q(e ⊗ d)`.
+The correct intermediate object replacing `V(C' ⊗ C, M' ⊗ M)` is the
+**multiplicity-preserving** coproduct (review S2.2):
 
-*Proof.* Compute the coend
-`∫^{(e_1,e_2)} E(e, e_1 ⊗ e_2) × y(d)(e_1) × Q(e_2)`.
-Since `E(e, e_1 ⊗ e_2)` is nonempty only when `e = e_1 ⊗ e_2`, and
-`y(d)(e_1) = E(e_1, d)` is nonempty only when `e_1 = d`, the only
-contributing component is `e_2 = e ⊗ d^{op}`... more directly: the
-coend is a colimit indexed by the category of elements; for a
-representable in one variable, the standard Yoneda reduction gives
-`y(d) * Q ≅ Q((- ) ⊗ d)` (tensor in `E`). For `E = V × V^op` and
-`d = (R, R)` diagonal (the only case used in the fixture), this reads
-`(y(R,R) * Q)(M, C) = Q(M+R, C+R)`. ∎
+```
+F_X(Y) ≅ ∫^{R ∈ V} V(M ⊗ R, M') × V(C', C ⊗ R)
+```
 
-## Proposition 2 (optic hom-sets as free-module values)
+In the discrete case (V = Set, `⊗` = Cartesian product), this reduces to
 
-Let `A(M, C) = Hom_V(C, M)` and `F_X = y(d_X) * A`. Then for all
-`X = (M, C)`, `Y = (M', C')`:
+```
+F_X(Y) ≅ ∐_{R ∈ Set} [M' = M × R] × [C' = C × R]
+       ≅ Optic(X, Y)
+```
 
-`F_X(d_Y) ≅ Optic(X, Y)`.
+where `X = (M,C)`, `Y = (M',C')`. Distinct residual witnesses `R` remain
+distinct — no Boolean collapse.
 
-*Proof.* By Lemma 1, `(y(d_X) * A)(d_Y) = A(d_Y ⊗ d_X)` where
-`E`-tensor is componentwise: `d_Y ⊗ d_X = (M'+M, C'+C)`.
-So `F_X(d_Y) = A(M'+M, C'+C) = Hom_V(C'+C, M'+M)`.
+## Module Direction (Corrected)
 
-The homotopy-coend optic hom-set (for `V` discrete) is
-`Optic(X, Y) = ⊔_R Hom_V(M+R, M') × Hom_V(C', C+R)`.
-The general identification
-`Hom_V(C'+C, M'+M) ≅ ⊔_R Hom_V(M+R, M') × Hom_V(C', C+R)`
-**requires `V` to be cartesian** (or at least have products
-distributing over coproducts). The fixture used in the machine
-check has `V` as the free monoid of words over `{a,b}` under
-concatenation (nonsymmetric: `ab ≠ ba`), so this identification is
-**not proved in general**. It is verified by the fixture for all
-interface pairs with word length ≤ 2. ∎
+The correct module direction is (review S2.5):
 
-[DRAFT NOTE: The written proof is restricted to the discrete case
-where both sides are sets of residual witnesses. The bijection holds
-term-by-term for the fixture; the general statement for arbitrary
-discrete `V` is **not** established by this argument.]
+```
+Optic(X, Y) ≅ Hom_{Mod_A}(F_Y, F_X)
+```
 
-## Theorem 3 (associativity and unit, discrete case)
+An optic residual `R` maps to the module map `R̂ : F_Y → F_X` acting by
+`S ↦ R ⊗ S`. The composite `R ⊗ S` of residuals corresponds to composition
+of module maps. The reverse direction `F_X → F_Y` does not hold.
 
-Let `V` be discrete (only identity morphisms). Then:
+## Monoidality
 
-1. `A` is an associative algebra under `*`: there are natural
-   isomorphisms `μ : A * A → A` and `η : y((0,0)) → A` satisfying
-   pentagon and unit axioms.
-2. `F_(-)` is strong monoidal: `F_X * F_Y ≅ F_{X ⊗ Y}` naturally in
-   `X, Y`, and composition of optics (residual concatenation,
-   associator = identity) agrees with module composition.
+- Multiplication `μ : A * A → A` and unit `η : y(I) → A` are **natural
+  transformations** (not isomorphisms). The original Theorem 3's "natural
+  isomorphisms" claim is false: `|(A*A)(a,a)| = 2` vs `|A(a,a)| = 1`
+  (splittings `(ε,a)`, `(a,ε)`); unit `y(I)(a,a) = ∅` vs `A(a,a) = {*}`.
+  Remove the isomorphism claim; keep naturality and associativity/unit laws.
+- Strong monoidality `F_X * F_Y ≅ F_{X⊗Y}` is false (implies `A*A ≅ A` for
+  `F_I ≅ A`; moving `A` past `y(Y)` requires unavailable structure). Delete.
 
-*Proof.* In the discrete case `A(M, C) = 1` if `C = M` and `∅`
-otherwise; `A` is the indicator of the diagonal. Day convolution is
-pointwise `×` on sets: `(P * Q)(e) = ⊔_{e_1 ⊗ e_2 = e} P(e_1) × Q(e_2)`.
-Hence `(A * A)(M,C) = ⊔_{M_1 + M_2 = M, C_1 + C_2 = C} [C_1 = M_1] × [C_2 = M_2] = [C = M] = A(M, C)`
-(witnessed by the splitting `M_1 = M, M_2 = 0` and by all diagonal
-splittings, which are identified up to the coend). Associativity and
-unit follow from associativity and unit of `+` in `V`; `η` is the
-inclusion of the empty splitting. The monoidal structure of `F` is the
-standard Day-convolution monoidality
-`y(d) * y(d') ≅ y(d ⊗ d')`, composed with `μ`. Order: since `V` is
-nonsymmetric, `ab ≠ ba` is preserved by the identifications, which is
-exactly the checked order witness of the fixture. ∎
+## Cartesian Mapping-Space Normal Form (Review S12.2)
 
-## What an independent reviewer should check
+The independently recoverable normal form:
 
-1. Lemma 1's Yoneda reduction for `E = V × V^op` (standard, but the
-   variance bookkeeping is where errors hide).
-2. The restriction of Proposition 2 to the discrete case, and whether
-   the general `V` claim needs symmetry or a cartesian structure.
-3. The precise statement of "agrees with module composition" (which
-   direction of the comparison).
-4. That the fixture's `MAXLEN = 2` suffices to witness order
-   (it does witness `ab ≠ ba`, but not associativity failures that
-   only appear at length 3).
+```
+Map(C', C × R) ≃ Map(C', C) × Map(C', R)
+```
+
+Pull out the constant factor and apply co-Yoneda. This does not require the
+false representable-convolution lemma.
+
+## Status
+
+- Replaces the rejected draft; all false claims removed or corrected.
+- Remaining open: general monoidal optic category assembly (conditional).

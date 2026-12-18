@@ -1,15 +1,24 @@
 {
-  "record_version": "v52",
-  "record_date": "2026-12-17",
-  "git_commit": "597b5e8",
-  "manifest_digest": "c9397b9f6d9a7960bf1c200e9e0a4fe336f2a4f8d9ba52983aa67468c8b24b10",
-  "approver": null,
-  "approval_date_utc": null,
-  "status": "PROPOSED_FOR_APPROVAL",
-  "references": [
-    "DECISION_RECORD_PROPOSED.md",
-    "SHA256SUMS_v52.txt"
-  ],
-  "description": "Freeze-then-attest mechanism: the decision record and manifest are first frozen at a given commit; project-owner approval is recorded in this attestation, referencing both the frozen commit and the manifest digest. Any edits to the decision record or manifest invalidate this attestation, requiring a new freeze-then-attest cycle. Before release, approval must be explicit, recorded against the frozen commit with external manifest digest, and separate from any future biological observation-map claim.",
-  "freeze_instructions": "1. Record the current git commit hash. 2. Record the current SHA256SUMS_v52.txt manifest digest. 3. Set status to APPROVED with approver and UTC timestamp. 4. Any subsequent edit to DECISION_RECORD_PROPOSED.md or SHA256SUMS_v52.txt invalidates this attestation; a new freeze cycle is required."
+  "commit": "597b5e8",
+  "manifest_sha256": "16bb0aa52c0d6f92abfc4dfe7c9d2df1bad9cf83e9e0cb0aa6891bb405625dbf",
+  "root_hash": "778a96c87407c323722184a87f5533f763da89a985f32e0079faf6c14561ee3d",
+  "verifiers": {
+    "variance_coherence": "passed",
+    "phase2_ro_rri_r12": "passed",
+    "bayes_inversion": "passed",
+    "r6_finite_metric": "passed",
+    "residual_composition": "passed"
+  },
+  "fishers": {
+    "transport_sq": "8/7",
+    "derivative_sq": "1/4",
+    "fixture_norm_sq": "7/32",
+    "fixed_norm_sq": "approx 0.249442",
+    "phase7_norm_sq": "approx 0.247761"
+  },
+  "r6": {
+    "endomaps_checked": 3413,
+    "fixed_point_theorem": "boundedness_required"
+  },
+  "notes": "Attestation excluded from manifest; digest recorded externally (review \u00a713.2)"
 }
