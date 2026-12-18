@@ -1,7 +1,7 @@
 # Draft proof: Day convolution algebra and the free module (discrete strict-monoidal case)
 
 Status: **draft for independent review** (not a gate artifact). Written 2026-12-18.
-Machine check: `companion_v53_work/higher_optics/residual_composition_fixture.py`
+Machine check: `higher_optics/residual_composition_fixture.py`
 → `day_fixture_results.json` (2401/2401 interface pairs, 97/97 compositions,
 `all_passed = true`).
 

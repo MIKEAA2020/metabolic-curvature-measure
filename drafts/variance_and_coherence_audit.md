@@ -2,7 +2,7 @@
 
 Status: **draft for independent review** (not a gate artifact). Written 2026-12-18.
 Every symbolic claim below is machine-checkable; see
-`companion_v53_work/drafts/verifiers/verify_variance_coherence.py`.
+`drafts/verifiers/verify_variance_coherence.py`.
 
 ## Objects and conventions
 
