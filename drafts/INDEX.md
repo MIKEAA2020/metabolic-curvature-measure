@@ -27,10 +27,15 @@ independent reviewer; these drafts live outside it.
 
 ## Reproduce
 
+Run from the root of this branch (no `companion_v53_work/` prefix needed here):
+
 ```bash
-cd companion_v53_work/drafts/verifiers
+cd drafts/verifiers
 python3 verify_variance_coherence.py
 python3 verify_phase2_ro_rri_r12.py
 python3 verify_bayes_inversion.py
-cd ../../higher_optics && python3 residual_composition_fixture.py
+cd ../..
+cd higher_optics && python3 residual_composition_fixture.py
 ```
+
+All scripts use only Python 3 standard library (`fractions`, `json`, `os`, `itertools`) — no pip installs or proof assistants required.

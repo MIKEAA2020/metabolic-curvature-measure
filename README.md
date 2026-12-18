@@ -6,6 +6,10 @@ This package contains all draft materials requiring independent reviewer promoti
 
 **Gate condition**: `proof_status/` stays empty until an independent reviewer promotes or rejects any of this material (per `drafts/INDEX.md:23-26`).
 
+## Self-containment
+
+This branch is self-contained: all files needed for independent review are present. A reviewer can `git clone` just this branch and has everything required — no other GitHub branches, no local directories, no external dependencies beyond Python 3 standard library.
+
 ## Contents
 
 ### Drafts (`drafts/`)
@@ -33,7 +37,9 @@ This package contains all draft materials requiring independent reviewer promoti
 - `manuscript/companion_categorical_v53.tex` — Latest v53 manuscript (R15 edits applied: checkpoint box `v52→v53`; Abstract lines with `"(proposed, pending Day review)"`)
 - `decision_record/DECISION_RECORD_PROPOSED.md` — R1–R22 status table; Phase 2 (R6–R12, V1) items; R20 attestation
 - `attestation/V52_ATTESTATION.json` — R20 attestation: reference commit `597b5e8`, digest `c9397b9f6d9a7960bf1c200e9e0a4fe336f2a4f8d9ba52983aa67468c8b24b10`, status `PROPOSED_FOR_APPROVAL`
-- `manifest/SHA256SUMS_v52.txt` — 92 entries, 91 matching hashes
+- `manifest/SHA256SUMS_v52.txt` — Reference manifest from the full v52 tree: 92 entries, 91 matching hashes (1 missing `.gitignore` entry left unresolved). Note: this review branch contains only the files needed for independent review; the manifest's referenced files are not all present here, so the manifest is reference-only and should not be run with `sha256sum -c`.
+
+All verifier and fixture scripts use only Python 3 standard library (`fractions`, `json`, `os`, `itertools`) — no pip installs, no Lean/Coq/Isabelle required.
 
 ## Review Task
 
