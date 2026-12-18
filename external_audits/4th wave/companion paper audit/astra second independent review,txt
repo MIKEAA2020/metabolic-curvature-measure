@@ -1,0 +1,1200 @@
+## Overall decision
+
+The updated branch is **substantially improved**. It correctly removes or qualifies several errors identified previously:
+
+- the false $$Q(e\otimes d)$$ Day reduction;
+- the reversed variance convention;
+- the false algebra-isomorphism claim;
+- the false strong-monoidality claim;
+- the $$1.0045$$ Fisher quantity;
+- the unbounded-contraction theorem;
+- the false weak hidden-residual composition claim;
+- the unconditional verifier success flags.
+
+However, the branch is **not yet acceptable as an independently verified release**.
+
+The main remaining problems are:
+
+1. The corrected Day proof still contains an ill-typed variance description and an imprecise/possibly class-sized “discrete case.”
+2. The higher-optics fixture still tests only a much narrower discrete model and does not actually test variance, naturality, module maps, or higher coherence.
+3. The updated Phase 2 verifier still contains tautological checks and does not verify the advertised fixed-point cycle transmission or phase-indexed invariant law.
+4. The R6 verifier prints some metric conclusions rather than testing them.
+5. The decision record remains materially stale and inconsistent with the updated verifiers and branch contents.
+6. Several referenced verification artifacts are not present at the paths named by the decision record and manifest.
+
+### Disposition
+
+| Artifact | Updated disposition |
+|---|---|
+| Corrected Day proof | **RETURN FOR REVISION** |
+| Corrected variance/coherence audit | **ACCEPTED with verifier and scope qualifications** |
+| Corrected R6 proof | **RETURN FOR REVISION** |
+| `verify_variance_coherence.py` | **ACCEPT as finite regression evidence; not a complete proof gate** |
+| `verify_phase2_ro_rri_r12.py` | **REJECT as complete R9/R11/R12 evidence** |
+| `verify_bayes_inversion.py` | **ACCEPT with convention and coverage qualifications** |
+| `verify_r6_finite_metric.py` | **REJECT as theorem verifier; acceptable as partial regression script** |
+| `residual_composition_fixture.py` | **ACCEPT only as a discrete smoke test** |
+| Proposed decision record | **REJECT pending synchronization** |
+| Full manuscript promotion | **BLOCKED** |
+
+The README now claims a self-contained 14-file branch, that all verifiers pass, and that the revised verifiers test the corrected Fisher, R6, BA and Bayes claims. Those assertions are only partly supported by the contents inspected here. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/README.md))
+
+---
+
+# 1. What was successfully repaired
+
+The update does incorporate many of the previous review's corrections.
+
+## 1.1 Corrected Day formula
+
+The updated Day draft now states
+
+$$
+(y(d)\star Q)(e)
+\cong
+\int^{b}Q(b)\times E(e,d\otimes b),
+$$
+
+and explicitly removes the false reduction
+
+$$
+(y(d)\star Q)(e)\cong Q(e\otimes d).
+$$
+
+That correction is mathematically necessary and correctly reflects the residual coend. The original finite counterexample is retained. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/day_algebra_free_module_proof.md))
+
+## 1.2 Corrected algebra status
+
+The updated draft correctly changes
+
+$$
+\mu:A\star A\to A,\qquad
+\eta:y(I)\to A
+$$
+
+from alleged natural isomorphisms to natural transformations satisfying algebra laws. It also deletes the false strong-monoidality claim. This is correct. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/day_algebra_free_module_proof.md))
+
+## 1.3 Corrected Fisher quantities
+
+The updated variance audit correctly distinguishes:
+
+$$
+\frac87,\qquad
+\frac14,\qquad
+\frac7{32},
+$$
+
+and separately records the fixed-point and phase-seven Fisher factors near $$0.24944$$ and $$0.24776$$. It also correctly separates signed $$F'(q^*)$$ from absolute norm factors. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/variance_and_coherence_audit.md))
+
+## 1.4 Corrected bounded-contraction theorem
+
+The R6 draft now states boundedness explicitly:
+
+> If $$Z$$ is bounded and complete and $$F$$ is a contraction, then $$P(F)=\operatorname{Fix}(F)=\{q^*\}$$.
+
+That correction is necessary. The $$\mathbb R,\;F(x)=x/2$$ negative control is also mathematically appropriate. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/r6_finite_equalizer.md))
+
+## 1.5 Improved scalar and channel verifiers
+
+The updated variance verifier derives the Fisher quantities instead of assigning them, enforces pairwise distinctness, checks rational fixed-point endpoint signs, and removes unconditional `True` flags. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/verifiers/verify_variance_coherence.py))
+
+The updated Phase 2 verifier now derives the sequential BA kernel
+
+$$
+a(q)=\frac{q}{2(1+q)},\qquad
+b(q)=1-\frac{1-q}{2(2-q)},
+$$
+
+and checks its marginal realization of $$T_5$$. That is a legitimate repair of the earlier ambiguity, provided the decision record is updated to use this kernel consistently. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/verifiers/verify_phase2_ro_rri_r12.py))
+
+---
+
+# 2. Day algebra and free modules
+
+## 2.1 The variance convention is still written incorrectly
+
+The updated draft says:
+
+> Base category $$V$$: … $$E=V^{op}\times V$$.  
+> An arrow $$(f,g):(M,C)\to(M',C')$$ in $$E$$ acts by  
+> $$u:C\to M\mapsto f\circ u\circ g:C'\to M'$$.
+
+This is still ill-typed.
+
+For
+
+$$
+E=V^{op}\times V,
+$$
+
+an arrow
+
+$$
+(M,C)\longrightarrow(M',C')
+$$
+
+consists of
+
+$$
+f:M'\to M
+\quad\text{in }V,
+\qquad
+g:C\to C'
+\quad\text{in }V.
+$$
+
+For
+
+$$
+u':C'\to M',
+$$
+
+the induced presheaf map must be
+
+$$
+A(M',C')\to A(M,C),
+\qquad
+u'\longmapsto f\circ u'\circ g.
+$$
+
+The updated draft instead gives the arrow directions appropriate to $$V\times V^{op}$$, while claiming to use $$V^{op}\times V$$.
+
+### Correct statement
+
+Write explicitly:
+
+$$
+\begin{aligned}
+E&=V^{op}\times V,\\
+(f,g)&:(M,C)\to(M',C')\\
+&\Longleftrightarrow
+f:M'\to M,\quad g:C\to C',
+\end{aligned}
+$$
+
+and define
+
+$$
+A(f,g):
+V(C',M')\to V(C,M),
+\qquad
+u'\mapsto f\circ u'\circ g.
+$$
+
+This is not cosmetic. The updated proof claims that variance has been repaired, but its displayed arrow typing still has the old variance.
+
+**Severity: Critical.**
+
+---
+
+## 2.2 The “discrete case $$V=\mathrm{Set}$$” is confused
+
+The updated draft says:
+
+$$
+V=\mathrm{Set},\quad \otimes=\times
+$$
+
+and then writes
+
+$$
+F_X(Y)
+\cong
+\coprod_{R\in\mathrm{Set}}
+[M'=M\times R]\times[C'=C\times R].
+$$
+
+This needs correction in at least three ways.
+
+### First problem: Set is not a small discrete monoidal category
+
+The finite fixture uses a **discrete category of words**, not Set. In the fixture:
+
+- objects are finitely many words;
+- there are only identity morphisms;
+- tensor is concatenation.
+
+That is a discrete monoidal category.
+
+Set with Cartesian product is not discrete and has many nonidentity morphisms. The coend is therefore not reduced to a simple coproduct over object equalities.
+
+### Second problem: the coproduct over all sets is class-sized
+
+The notation
+
+$$
+\coprod_{R\in\mathrm{Set}}
+$$
+
+requires a universe or smallness convention. Without one, it is not an ordinary Set-valued coproduct.
+
+### Third problem: equality brackets suppress map data
+
+In Set, the relevant terms are not merely equality propositions. They involve sets of functions
+
+$$
+\operatorname{Set}(M\times R,M')
+\times
+\operatorname{Set}(C',C\times R),
+$$
+
+followed by the appropriate coend quotienting.
+
+### Required repair
+
+Use one of these two separate statements:
+
+1. **Discrete word-monoid fixture:**  
+   Let $$V$$ be the discrete monoidal category of words under concatenation. Then the coend is a coproduct over residual words.
+
+2. **Cartesian Set case:**  
+   State the mapping-space normal form separately, using
+
+   $$
+   \operatorname{Set}(C',C\times R)
+   \cong
+   \operatorname{Set}(C',C)\times
+   \operatorname{Set}(C',R),
+   $$
+
+   followed by co-Yoneda, with explicit universe assumptions.
+
+The current text improperly merges those two cases.
+
+**Severity: High.**
+
+---
+
+## 2.3 The corrected formula is not yet a complete proof of the general theorem
+
+The formula
+
+$$
+F_X(Y)
+\cong
+\int^{R}
+V(M\otimes R,M')
+\times
+V(C',C\otimes R)
+$$
+
+is the right target expression under the corrected convention.
+
+But the updated draft only states the formula; it does not fully derive the presheaf decomposition
+
+$$
+A\simeq \int^R y(R,R)
+$$
+
+with the corrected variance, nor does it exhibit the natural maps in the coend.
+
+A complete proof should proceed as follows:
+
+$$
+A(M,C)=V(C,M)
+\cong
+\int^R V(R,M)\times V(C,R),
+$$
+
+then identify the factors as the representable $$y(R,R)$$ in the corrected category, and finally use Day convolution associativity:
+
+$$
+\begin{aligned}
+F_X(Y)
+&=(y(X)\star A)(Y)\\
+&\simeq
+\int^R(y(X)\star y(R,R))(Y)\\
+&\simeq
+\int^R E(Y,X\otimes(R,R)).
+\end{aligned}
+$$
+
+Only after writing the variance of each term should the final optic expression be asserted.
+
+**Disposition:** mathematically plausible, but not yet independently complete.
+
+---
+
+## 2.4 The updated higher-optics fixture still uses the old variance convention
+
+The corrected proof says
+
+$$
+E=V^{op}\times V.
+$$
+
+The fixture still says
+
+$$
+E=V\times V^{op},
+\qquad
+A(M,C)=\operatorname{Hom}(C,M).
+$$
+
+Because its base category is discrete, this mistake is invisible in the fixture's equality checks. The fixture therefore cannot validate the corrected general variance claim.
+
+This is a direct branch-internal inconsistency. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/day_algebra_free_module_proof.md))
+
+**Required repair:** change the fixture's declared convention and add a nonidentity-arrow test that checks the actual contravariant action of $$A$$, not merely the cardinality of a hom-set.
+
+---
+
+# 3. Higher-optics fixture and regression suite
+
+The updated fixture is better than the previous version, but it still does not test what its documentation claims.
+
+## 3.1 What it actually verifies
+
+It verifies, within a finite discrete free-word monoid:
+
+- residual enumeration;
+- agreement between a residual-based optic calculation and a residual-based free-module calculation;
+- residual concatenation order;
+- associativity of string concatenation;
+- unit behavior of string concatenation;
+- multiplicity of diagonal splittings in a small free-word example.
+
+Those are useful smoke tests.
+
+They do **not** establish:
+
+- variance;
+- naturality in a category with nonidentity arrows;
+- actual module morphisms;
+- Day associators;
+- algebra unit diagrams as natural transformations;
+- coend dinaturality;
+- higher coherence;
+- strong monoidality;
+- the general non-discrete theorem.
+
+The fixture's own comments acknowledge that these are intended regression additions, but several additions remain only placeholder assertions. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/higher_optics/residual_composition_fixture.py))
+
+---
+
+## 3.2 R3 tests string associativity, not module maps
+
+The code defines
+
+```python
+def module_action(R, S):
+    return R + S
+```
+
+and then checks
+
+```python
+R + (S + T) == (R + S) + T.
+```
+
+This verifies associativity of Python string concatenation.
+
+It does not construct:
+
+- a free $$A$$-module;
+- a module morphism $$\widehat R:F_Y\to F_X$$;
+- the action on an element of $$F_Y$$;
+- preservation of the module action.
+
+The test is therefore a correct algebraic smoke test but not a module-map test.
+
+### Required replacement
+
+Represent finite free-module elements explicitly, e.g.
+
+$$
+(X,S)
+$$
+
+for interface $$X$$ and residual $$S$$, and define
+
+$$
+\widehat R(X,S)=(X,R\otimes S).
+$$
+
+Then check:
+
+$$
+\widehat R(S\cdot a)=\widehat R(S)\cdot a
+$$
+
+for a sufficiently rich set of algebra elements $$a$$, and verify
+
+$$
+\widehat R\circ \widehat S=\widehat{R\otimes S}.
+$$
+
+---
+
+## 3.3 R4 does not test Day unit diagrams
+
+The code checks
+
+```python
+module_action("", R) == R
+module_action(R, "") == R
+```
+
+This is string-level unit arithmetic.
+
+It does not test the natural diagrams
+
+$$
+A\star I\to A,
+\qquad
+I\star A\to A,
+$$
+
+or their compatibility with the algebra multiplication.
+
+In the discrete fixture, those diagrams can be represented explicitly by residual splittings and should be tested as maps between finite enumerated sets, not as equalities of strings.
+
+---
+
+## 3.4 R6 does not test multiple residual witnesses
+
+The noncancellative section defines a multiplication table with
+
+$$
+e\cdot f=e=e\cdot1,
+$$
+
+but only asserts the equality of products:
+
+```python
+assert nc_mul("e", "1") == nc_mul("e", "f")
+```
+
+It does not construct an optic hom-set containing two distinct residual witnesses. Therefore it does not actually test multiplicity preservation in a noncancellative monoid.
+
+### Required test
+
+Construct a finite monoidal category or monoid in which two distinct residuals $$R_1\ne R_2$$ satisfy the same interface equations, then assert
+
+$$
+|\operatorname{Optic}(X,Y)|\ge2
+$$
+
+and verify that the free-module value preserves both witnesses rather than collapsing them to a Boolean.
+
+---
+
+## 3.5 R7 does not test variance
+
+The purported variance test defines
+
+```python
+def V_hom(x, y):
+    return V_arrows if True else []
+```
+
+and checks only that the hom-set has two elements.
+
+This cannot distinguish:
+
+- covariant;
+- contravariant;
+- mixed-variance;
+- trivial;
+- incorrectly composed actions.
+
+The test must define the action of the nonidentity arrow $$g$$ on $$A(*,*)$$, and then check the presheaf functoriality equation.
+
+For the one-object group with $$g^2=1$$, verify that the action satisfies
+
+$$
+A(g)\circ A(g)=\mathrm{id}
+$$
+
+and that the direction of the action matches
+
+$$
+A(g):A(e')\to A(e)
+$$
+
+for $$E=V^{op}\times V$$.
+
+As written, R7 is only a cardinality check.
+
+---
+
+## 3.6 The finite fixture still checks support more than structure
+
+The initial fixture compares residual lists, not the full hom-sets with their forward and backward maps. In this free-word discrete setting, there is at most one map for a given equality, so this is harmless locally, but it should not be described as a general hom-set equivalence.
+
+The updated branch should explicitly scope the fixture:
+
+> “This verifies support-level equality in a finite discrete cancellative word monoid, not the general Day/free-module theorem.”
+
+That qualification is necessary.
+
+---
+
+# 4. Variance/coherence audit
+
+The corrected mathematical content is mostly sound, but the updated verifier still has coverage limitations.
+
+## 4.1 Scalar cycle and Fisher values
+
+The following claims remain accepted:
+
+$$
+F(q)=
+\frac3{10}
++\frac15
+\left(
+\frac{13-6q}{35+6q}
++
+\frac{2(13-6q)}{37-6q}
+\right),
+$$
+
+$$
+F'(q)
+=
+-\frac{288}{5}
+\left(
+\frac1{(35+6q)^2}
++
+\frac1{(37-6q)^2}
+\right),
+$$
+
+$$
+P(q)=360q^3-300q^2-14042q+6667,
+$$
+
+and the fixed-point enclosure.
+
+The exact fixture values
+
+$$
+\frac87,\qquad\frac14,\qquad\frac7{32}
+$$
+
+are correctly derived. The fixed-point and phase-seven factors are also correctly bounded. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/verifiers/verify_variance_coherence.py))
+
+## 4.2 Grid checking is not a proof of universal positivity
+
+The updated verifier checks $$21$$ rational grid points for:
+
+- carrier preservation;
+- swap covariance;
+- coherence positivity;
+- depolarization;
+- full-cycle determinant.
+
+The analytic inequalities are simple and should be stated as proofs. The grid is useful regression evidence, but it does not prove the universal statements.
+
+For example, the full-cycle positivity assertion is implemented as
+
+$$
+w(F(q))-\frac1{16}\ge\frac3{64}
+$$
+
+on the grid. The proof should instead use
+
+$$
+F(q)\in Z
+\quad\Longrightarrow\quad
+w(F(q))\ge\frac7{64},
+$$
+
+then
+
+$$
+w(F(q))-\frac{c^2}{4}
+\ge
+\frac7{64}-\frac1{16}
+=
+\frac3{64}.
+$$
+
+The draft already contains the relevant idea; the verifier should not be presented as certifying the universal theorem by sampling.
+
+---
+
+# 5. Phase 2 verifier
+
+This is the most important remaining verifier defect.
+
+## 5.1 The cycle-transmission assertion is tautological
+
+The code defines
+
+```python
+expected = -Q(1, 10) * lambda_trans(K5_q4)
+```
+
+and then asserts
+
+```python
+assert expected == -Q(1, 10) * lambda_trans(proposal_BA(q4))
+```
+
+But `K5_q4` was just assigned as
+
+```python
+K5_q4 = proposal_BA(q4)
+```
+
+Therefore the assertion is of the form
+
+$$
+x=x.
+$$
+
+The same tautology is repeated in `check_r12()`.
+
+It does not compare the claimed cycle transmission with the actual product transmission
+
+$$
+\lambda(K_7K_6K_5K_4K_3K_2K_1).
+$$
+
+The verifier does compute that product earlier, but only checks
+
+$$
+\lambda(K_7\cdots K_1)
+=
+\prod_i\lambda(K_i).
+$$
+
+It never checks the specific claim
+
+$$
+\lambda(K_7\cdots K_1)
+=
+-\frac1{10}\lambda(K_5(q_4)).
+$$
+
+### Required replacement
+
+At the fixed-point phase, compute:
+
+```python
+M = identity()
+for K in kernels_at_fixed_point:
+    M = mat_mul(K, M)
+
+actual = lambda_trans(M)
+expected = -Q(1, 10) * lambda_trans(proposal_BA(q4))
+
+assert actual == expected
+```
+
+This is the missing load-bearing assertion.
+
+**Severity: Critical.**
+
+---
+
+## 5.2 The alleged phase-indexed invariant law is only normalized
+
+The verifier constructs
+
+$$
+\nu(i,x)=\frac17\pi(q_i^*)_x
+$$
+
+but checks only:
+
+```python
+nu >= 0
+total_nu == 1
+```
+
+That proves normalization and nonnegativity, not invariance.
+
+To verify invariance, it must check for each phase $$i$$:
+
+$$
+K_{i+1}\pi(q_i^*)=\pi(q_{i+1}^*),
+$$
+
+and then verify the phase transition:
+
+$$
+\sum_x\nu(i,x)
+K_{i+1}(y\mid x)
+=
+\nu(i+1,y).
+$$
+
+The stage-kernel construction checks the marginal equality at $$q_0=1/2$$, but the “invariant law” portion uses a separate fixed-point orbit and does not apply the kernels to that orbit.
+
+Thus the docstring overstates what is tested. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/verifiers/verify_phase2_ro_rri_r12.py))
+
+---
+
+## 5.3 The path-law test is not a cyclic path law
+
+`check_path_law()` starts at
+
+$$
+q_0=\frac12
+$$
+
+and constructs a seven-stage path
+
+$$
+q_0\to q_1\to\cdots\to q_7.
+$$
+
+It verifies normalization and intermediate marginals, which is valid.
+
+But it does not check
+
+$$
+q_7=q_0.
+$$
+
+At $$q_0=1/2$$, that equality is not generally true. Therefore the test verifies a finite forward chain, not a cyclic stationary path law.
+
+The fixed-point orbit is constructed separately, but the path enumeration is not repeated at $$q^*$$.
+
+### Required distinction
+
+Call the current test:
+
+> “Seven-stage forward path law from $$q_0=1/2$$.”
+
+Then add a separate fixed-point path-law test at the certified fixed point.
+
+---
+
+## 5.4 Notation is inconsistent with implementation
+
+The verifier documentation says:
+
+$$
+\pi(q)K=\pi(T(q)).
+$$
+
+The implementation treats distributions as column vectors and computes
+
+$$
+K\pi(q).
+$$
+
+This is not merely stylistic because the backward-kernel and matrix-composition conventions depend on it.
+
+Use one convention throughout:
+
+$$
+p' = Kp,
+$$
+
+with
+
+$$
+K[y,x]=P(Y=y\mid X=x),
+$$
+
+and then write all matrix products accordingly.
+
+---
+
+# 6. Bayes inversion verifier
+
+The Bayes inversion proof and the positive-support qualification are correct. The updated script also adds BA–BA composition and distinguishes the fresh-source and sequential constructions. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/verifiers/verify_bayes_inversion.py))
+
+## 6.1 Remaining issue: row-stochastic language is wrong
+
+The script states that for $$q\ne1/2$$, the sequential proposal kernel is “not row-stochastic,” and treats this as a problem.
+
+But the script's convention is column-stochastic:
+
+$$
+\sum_yK[y,x]=1
+$$
+
+for every input $$x$$.
+
+A channel need not have rows summing to one. The fact that the rows do not sum to one is irrelevant and should not be used as a validity test.
+
+The proper check is:
+
+```python
+for x in range(2):
+    assert sum(K[y][x] for y in range(2)) == 1
+```
+
+The updated `proposal_BA(q)` is in fact constructed with columns summing to one for every admissible $$q$$. The documentation should say that it is a valid column-stochastic channel, not that it fails because it is not row-stochastic.
+
+This is a semantic error in the verifier commentary, even if the underlying BA distinction is now correctly recognized.
+
+---
+
+## 6.2 Fresh-source versus sequential BA is still inconsistent across artifacts
+
+The decision record describes DR-05 as a uniform-source BA channel:
+
+$$
+\operatorname{marginal}(\operatorname{ba\_channel}(q),(1/2,1/2))
+=
+\operatorname{law}(T_5(q)).
+$$
+
+The updated Phase 2 verifier instead uses the sequential proposal channel satisfying
+
+$$
+\operatorname{marginal}(K_5(q),\operatorname{law}(q))
+=
+\operatorname{law}(T_5(q)).
+$$
+
+These are different channel families except at $$q=1/2$$.
+
+The branch must choose one of the following:
+
+1. retain both and name them distinctly;
+2. amend DR-05 to specify the sequential channel;
+3. state that the scalar BA map admits two different channel realizations with different source conventions.
+
+At present, the branch still presents them as if they were one construction.
+
+---
+
+# 7. R6 proof and verifier
+
+## 7.1 The finite dynamical theorem is improved
+
+The updated R6 draft correctly separates:
+
+- finite persistent image $$P(F)$$;
+- periodic points $$\operatorname{Per}(F)$$;
+- fixed points $$\operatorname{Fix}(F)$$;
+- bounded contraction;
+- unbounded negative control.
+
+The finite enumeration over $$3413$$ endomaps is a legitimate exhaustive regression for set sizes $$1$$ through $$5$$. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/r6_finite_equalizer.md))
+
+## 7.2 “Left Kan extension $$L_{\leftarrow}(F)$$” is still undefined or misleading
+
+The opening sentence says:
+
+> “For arbitrary sets/maps, the left Kan extension $$L_{\leftarrow}(F)$$ is the eventual permutation on each cycle.”
+
+This is not a standard or sufficiently defined statement in the surrounding context.
+
+If the intended object is the inverse limit
+
+$$
+\varprojlim(\cdots\xleftarrow F X\xleftarrow F X),
+$$
+
+call it the inverse limit.
+
+If the intended object is the persistent image, call it the persistent image.
+
+If the intended object is a categorical limit of a finite cyclic diagram, define the diagram and its cone.
+
+“Left Kan extension” is not justified here and risks reintroducing the prior conflation between finite cyclic limits and infinite inverse limits.
+
+**Required action:** remove that phrase or define the construction formally.
+
+---
+
+## 7.3 The bounded metric verifier does not actually verify the theorem
+
+The R6 verifier's bounded case prints estimates:
+
+```python
+bound = lam ** n * diam_Z
+assert bound >= 0
+```
+
+This checks only that the displayed bound is nonnegative.
+
+It does not:
+
+- define a finite approximation to $$F^n(Z)$$;
+- calculate a persistent image;
+- prove or test $$P(F)=\{0\}$$;
+- verify that every point of the bounded carrier is eventually constrained to the fixed point.
+
+Similarly, the negative control is printed as a mathematical observation but not encoded as an assertion.
+
+This is acceptable as a demonstration script, but not as evidence that the verifier tests the theorem it claims.
+
+### Required replacement
+
+For the bounded example $$Z=[0,1]$$, $$F(x)=x/2$$, add a symbolic or interval argument:
+
+$$
+F^n(Z)=[0,2^{-n}],
+$$
+
+therefore
+
+$$
+\bigcap_nF^n(Z)=\{0\}.
+$$
+
+For the unbounded negative control, assert:
+
+$$
+F^n(\mathbb R)=\mathbb R
+$$
+
+symbolically by the explicit inverse $$x\mapsto2^nx$$.
+
+At present the script checks only presentation-level facts. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/drafts/verifiers/verify_r6_finite_metric.py))
+
+---
+
+# 8. Decision record
+
+The proposed decision record remains the largest branch-level traceability problem.
+
+## 8.1 It calls $$Z=[1/8,7/8]$$ a finite carrier
+
+The interval
+
+$$
+Z=[1/8,7/8]
+$$
+
+is uncountable. The record later describes the realization as finite in the sense of finite checks and restricted scope, but the wording repeatedly calls $$Z$$ a “finite carrier.”
+
+That is mathematically misleading.
+
+Use:
+
+> “restricted one-dimensional carrier”
+
+or
+
+> “finite-scope realization”
+
+rather than “finite carrier.”
+
+The record itself correctly says that the construction is not an unrestricted native-domain identification, but the terminology should be fixed. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/decision_record/DECISION_RECORD_PROPOSED.md))
+
+---
+
+## 8.2 The perturbation bound is valid but misattributed
+
+The record states
+
+$$
+|\widetilde q-q^*|\le\frac87\delta
+$$
+
+for the perturbed map
+
+$$
+\widetilde F(q)=F(q)+\delta.
+$$
+
+This bound is valid under the Euclidean contraction modulus $$1/8$$, because
+
+$$
+|\widetilde q-q^*|
+\le
+|F(\widetilde q)-F(q^*)|+|\delta|
+\le
+\frac18|\widetilde q-q^*|+|\delta|,
+$$
+
+so
+
+$$
+|\widetilde q-q^*|
+\le
+\frac{8}{7}|\delta|.
+$$
+
+But the record says this follows from “the unit-frame Fisher geometry.” That is not the necessary derivation and conflates the Fisher transport ratio $$8/7$$ with the contraction-resolvent factor $$1/(1-1/8)=8/7$$.
+
+The numerical constants coincide for unrelated reasons. State the Euclidean contraction proof explicitly and do not identify the two constants conceptually.
+
+---
+
+## 8.3 The decision record still references unavailable or different artifacts
+
+The record cites:
+
+- `companion_v52_work/verify_release_v52.py`;
+- `semantic_realization/verify_native_interfaces.py`;
+- `verify_semantic_cycle.py`;
+- `verify_semantic_cycle_checks.py`.
+
+The updated branch README lists the four draft verifiers and the higher-optics fixture, not those files. The raw paths corresponding to the unprefixed semantic verifiers were not available in the supplied branch view. The manifest instead lists them under `companion_v52_work/semantic_realization/`. ([]())
+
+This creates a reproducibility ambiguity:
+
+- Are the `companion_v52_work` artifacts part of the updated branch?
+- Are they external historical artifacts?
+- Are the draft verifiers replacements for them?
+- Which exact files were used for the stated pass result?
+
+The record must use branch-relative paths that exist in the reviewed branch, or explicitly label the older artifacts as external reference material.
+
+---
+
+## 8.4 The manifest is still a historical reference manifest
+
+The manifest has 90 lines and includes `.gitignore`, consistent with the revised README count. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/drafts-for-independent-review/manifest/SHA256SUMS_v52.txt))
+
+However, its entries are overwhelmingly paths under
+
+```text
+companion_v52_work/
+```
+
+rather than the updated branch's visible `drafts/`, `higher_optics/`, `manuscript/`, `decision_record/`, and `proof_status/` paths.
+
+Therefore it is not a manifest of the updated review branch unless the branch contains an omitted `companion_v52_work` subtree that is not represented in the supplied branch listing.
+
+The record should distinguish:
+
+- historical v52 manifest;
+- updated review-branch manifest;
+- external release metadata.
+
+Do not describe the historical manifest as validating the updated branch.
+
+---
+
+## 8.5 The decision record still mixes the two BA semantics
+
+As noted above, DR-05 uses a uniform-source BA channel, while the updated Phase 2 verifier uses the sequential proposal channel.
+
+The record needs a table such as:
+
+| Name | Input law | Channel | Output |
+|---|---|---|---|
+| Fresh-source BA | $$(1/2,1/2)$$ | $$W_q$$ | $$\operatorname{law}(T_5(q))$$ |
+| Sequential proposal BA | $$\operatorname{law}(q)$$ | $$K_q$$ | $$\operatorname{law}(T_5(q))$$ |
+
+Without this distinction, the claimed semantic realization is underdetermined.
+
+---
+
+# 9. Corrected mathematical status
+
+| Claim | Updated status |
+|---|---|
+| Scalar seven-stage map | **Accepted** |
+| Closed form and cubic | **Accepted** |
+| Fixed-point enclosure | **Accepted** |
+| Euclidean contraction $$1/8$$ | **Accepted** |
+| Fisher fixture $$8/7,1/4,7/32$$ | **Accepted** |
+| Fixed-point and phase-seven Fisher factors | **Accepted** |
+| Full-cycle coherence attenuation | **Accepted for the declared lift** |
+| Native quantum-channel interpretation of every stage | **Not established** |
+| Corrected bounded contraction theorem | **Accepted mathematically** |
+| R6 finite persistent-image theorem | **Accepted mathematically** |
+| R6 verifier's bounded example | **Partial evidence only** |
+| Positive-support Bayes inversion law | **Accepted** |
+| Sequential BA kernel family | **Accepted as one explicit realization** |
+| Fresh-source BA interpretation | **Accepted separately** |
+| R9 same-marginal/different-channel fixture | **Accepted** |
+| R11 Fisher distinction | **Accepted** |
+| R12 derivative/transmission separation $$2/9$$ | **Accepted for the specified $$K_5$$** |
+| R12 full cycle transmission verifier | **Rejected: tautological assertion remains** |
+| R12 phase-indexed invariant-law verifier | **Rejected: normalization only** |
+| Day representable-convolution correction | **Accepted** |
+| Corrected variance convention in prose | **Rejected pending typing repair** |
+| Discrete fixture optic/free-module agreement | **Accepted as smoke test** |
+| General Day/free-module theorem | **Not yet certified** |
+| Fixture variance test | **Not established** |
+| Fixture noncancellative multiplicity test | **Not established** |
+| General higher coherence | **Not established** |
+| Decision record traceability | **Rejected pending synchronization** |
+
+---
+
+# 10. Required remediation
+
+## Priority 0 — blockers
+
+1. Correct the arrow typing for $$E=V^{op}\times V$$ in the Day proof.
+2. Separate the discrete word-monoid fixture from the Cartesian Set case.
+3. Add universe/smallness assumptions to the general coend statement.
+4. Replace the tautological R12 cycle-transmission assertion with comparison to the actual composed matrix.
+5. Verify phase-indexed invariance, not merely normalization.
+6. Distinguish the $$q_0=1/2$$ forward path law from the fixed-point cyclic path law.
+7. Remove or define the ambiguous “left Kan extension” terminology in R6.
+8. Make the R6 bounded and unbounded examples actual assertions rather than printed claims.
+9. Reconcile fresh-source BA and sequential BA throughout the record.
+10. Synchronize all branch-relative verifier paths with the decision record.
+
+## Priority 1 — fixture coverage
+
+11. Implement actual module-map objects and module-linearity checks.
+12. Implement Day unit and multiplication diagrams as maps of finite enumerated sets.
+13. Implement a genuine noncancellative optic with two distinct residual witnesses.
+14. Implement a genuine nonidentity-arrow variance test.
+15. Add a negative test for reversed residual composition.
+16. Add a test that fails if `A*A -> A` is incorrectly treated as an isomorphism.
+17. State explicitly that the fixture does not verify the general higher theorem.
+
+## Priority 2 — documentation and release
+
+18. Replace “finite carrier” by “restricted interval carrier” or “finite-scope realization.”
+19. State that the perturbation constant $$8/7$$ comes from $$1/(1-\lambda)$$, not Fisher transport.
+20. Create a manifest for the actual updated branch.
+21. Keep the historical v52 manifest clearly labelled as historical/reference-only.
+22. Resolve the missing manuscript retrieval/build issue before manuscript promotion.
+23. Add a final acceptance table recording which claims are proven, computationally checked, conditional, or open.
+
+---
+
+# 11. Recommended revised decision
+
+The updated branch should not be rejected wholesale. A more accurate decision is:
+
+```yaml
+decision:
+  branch: drafts-for-independent-review
+  date: "2026-12-19"
+  disposition: RETURN_FOR_REVISION
+
+  accepted:
+    - scalar_cycle_formula
+    - fixed_point_polynomial
+    - fixed_point_enclosure
+    - euclidean_contraction_bound
+    - corrected_fisher_fixture
+    - corrected_coherence_lift
+    - bounded_contraction_theorem
+    - finite_persistent_image_theorem
+    - positive_support_bayes_inversion
+    - explicit_sequential_BA_kernel
+
+  blocked:
+    - general_day_free_module_theorem
+    - general_higher_optic_assembly
+    - variance_claim_as_written
+    - R12_cycle_transmission_verifier
+    - phase_indexed_invariant_law_verifier
+    - R6_metric_verifier
+    - complete_manifest_traceability
+    - manuscript_release
+
+  required_before_promotion:
+    - correct_E_arrow_typing
+    - separate_discrete_and_Set_cases
+    - replace_tautological_R12_assertions
+    - verify_fixed_point_phase_invariance
+    - implement_actual_module_map_tests
+    - implement_actual_variance_action_test
+    - synchronize_decision_record_and_branch_paths
+```
+
+## Final conclusion
+
+The updated branch is a meaningful correction and is no longer in the same state as the earlier submission. The main scalar mathematics is now in good shape, and the variance/coherence draft is substantially repaired.
+
+But the branch still does **not** meet the user's requested standard that verifiers “actually test what drafts claim.” The most decisive remaining failure is the R12 verifier: it advertises full path-law, invariant-law, and cycle-transmission verification, while the cycle-transmission check is tautological and the invariant-law check tests only normalization.
+
+The correct current status is therefore:
+
+> **Scalar construction: largely accepted.  
+> Corrected finite mathematical subclaims: mostly accepted.  
+> Day/general higher-categorical proof: not yet certified.  
+> Verification package: improved but still not reliable as a complete acceptance gate.  
+> Branch promotion: blocked pending the listed repairs.**
