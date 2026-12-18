@@ -26,6 +26,7 @@ This branch is self-contained: all files needed for independent review are prese
 - `verify_variance_coherence.py` — Positivity, coherence, Fisher objects (incl. 7/32), Theorem VI
 - `verify_phase2_ro_rri_r12.py` — R9 channel semantics, R11 three Fisher objects, R12 separation `2/9` and `F'(q) = -T5'(q4)/10`
 - `verify_bayes_inversion.py` — V1: `(L∘K)†ₚ = K†ₚ ∘ L†_{Kp}` on K2,K3,K4,K6 and BA at rational points
+- `verify_r6_finite_metric.py` — R6 case (A) finite-set example and case (B) contraction example
 
 ### Higher Optics Fixture
 
