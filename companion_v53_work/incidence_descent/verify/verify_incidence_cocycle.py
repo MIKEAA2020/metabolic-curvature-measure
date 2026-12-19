@@ -6,6 +6,9 @@ Part IX §16 (Exact nonabelian fixture + Minimal exact reference verifier).
 All operations are exact integer arithmetic: no floating-point tolerance.
 """
 from collections import deque
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 import json
 
 
@@ -157,16 +160,57 @@ for (i, j), gij in edges_negative.items():
 gauged_inconsistent = verify_incidence(H, edges_gauged_inconsistent, 1)
 assert gauged_inconsistent["consistent"] is False
 
+# ── R13 gauge-convention test: depth-2 path graph ──
+# Convention: g_ij = H_i H_j^{-1}  <=>  H_j = g_ij^{-1} H_i (the verifier's rule).
+# The wrong convention H_j = H_i g_ij^{-1} agrees at depth 1 but differs at depth 2.
+# Build a depth-2 path graph: vertices 1-2-3.
+frames_depth2 = {1: I, 2: Rx, 3: Ry}
+edges_depth2 = {
+    (i, j): mul(frames_depth2[i], transpose(frames_depth2[j]))
+    for (i, j) in [(1, 2), (2, 1), (2, 3), (3, 2)]
+}
+for (i, j), g in edges_depth2.items():
+    check_so3(g)
+
+# Verify with correct convention.
+correct_depth2 = verify_incidence(set(frames_depth2), edges_depth2, 1)
+assert correct_depth2["consistent"] is True
+assert correct_depth2["frames"][1] == list(map(list, I))
+assert correct_depth2["frames"][2] == list(map(list, Rx))
+assert correct_depth2["frames"][3] == list(map(list, Ry))
+
+# Wrong convention: H_j = H_i * g_ij^{-1}.
+def mat_mul(A, B):
+    return mul(A, B)
+
+H_wrong = {1: I}
+g12_inv = transpose(edges_depth2[(1, 2)])
+H_wrong[2] = mat_mul(I, g12_inv)
+g23_inv = transpose(edges_depth2[(2, 3)])
+H_wrong[3] = mat_mul(H_wrong[2], g23_inv)
+
+def mat_to_list(m):
+    return [list(r) for r in m]
+
+# At depth 1 (vertex 2), the wrong convention happens to agree.
+assert mat_to_list(H_wrong[2]) == list(map(list, Rx))
+# At depth 2 (vertex 3), the wrong convention gives a different frame.
+assert mat_to_list(H_wrong[3]) != list(map(list, Ry))
+
 results = {
     "positive_fixture": positive,
     "negative_fixture": negative,
     "gauged_consistent": gauged_consistent,
     "gauged_inconsistent": gauged_inconsistent,
+    "depth2_gauge_convention": {
+        "correct_convention_consistent": correct_depth2["consistent"],
+        "correct_convention_frames": correct_depth2["frames"],
+        "wrong_convention_depth2_differs": mat_to_list(H_wrong[3]) != list(map(list, Ry)),
+    },
 }
 
 with open(
-    "/home/amin/Downloads/metabolic-curvature-measure/metabolic companion/companion_v53_work/"
-    "incidence_descent/certificates/nonabelian_positive_fixture.json",
+    str(HERE.parent / "certificates" / "nonabelian_positive_fixture.json"),
     "w",
 ) as f:
     json.dump(results, f, indent=2)

@@ -300,5 +300,62 @@
       ]
     },
     "defect_count": 2
+  },
+  "depth2_gauge_convention": {
+    "correct_convention_consistent": true,
+    "correct_convention_frames": {
+      "1": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "2": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "3": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ]
+    },
+    "wrong_convention_depth2_differs": true
   }
 }

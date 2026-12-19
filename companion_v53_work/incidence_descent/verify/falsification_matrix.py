@@ -9,6 +9,10 @@ import json
 from collections import deque
 from typing import Dict, Tuple, Any
 
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
 from verify_incidence_cocycle import (
     mul, transpose, det, check_so3, verify_incidence, I, Rx, Ry
 )
@@ -209,8 +213,7 @@ def run_all_tests():
 
     print(f"\nAll tests passed: {all_passed}")
     with open(
-        "/home/amin/Downloads/metabolic-curvature-measure/metabolic companion/companion_v53_work/"
-        "incidence_descent/certificates/falsification_matrix.json",
+        str(HERE.parent / "certificates" / "falsification_matrix.json"),
         "w"
     ) as f:
         json.dump({
