@@ -1,0 +1,1269 @@
+# Full-repository audit and mathematical closure package
+
+**Repository/branch reviewed:** `MIKEAA2020/metabolic-curvature-measure`, `post-sync-branch`  
+**Review date:** December 19, 2026  
+**Scope:** visible branch contents, branch manifest, updated drafts, all listed verifiers, higher-optics fixture, decision record, and the complete `companion_categorical_v53.tex`.
+
+The branch now contains 31 visible files and claims that the updated regression suite covers the corrected Day convention, composed cycle transmission, phase-indexed invariance, BA reconciliation, module-map tests, nonidentity-arrow variance, and noncancellative multiplicity. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/README.md))
+
+The manuscript itself has correctly demoted the general monoidal optic construction to a conjectural/proposed result in several locations, while separately claiming the cartesian homotopy-coend normal form as proved. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+## Final disposition
+
+The remaining gaps can be divided into three categories:
+
+1. **Actually closable mathematical gaps.**
+2. **Verifier defects that must be repaired before claiming certification.**
+3. **Genuinely external semantic/biological questions that cannot be closed mathematically from this repository alone.**
+
+### Overall result
+
+| Area | Status after this review |
+|---|---|
+| General monoidal homotopy-coend optic $$\infty$$-category | **Can be proved; current manuscript proof needs replacement** |
+| Enriched Day/free-module comparison | **Can be proved with corrected variance and universe assumptions** |
+| Cartesian homotopy-coend normal form | **Proved, subject to notation correction** |
+| General hidden-residual R6 | **Can be proved under explicit invariant-image hypotheses** |
+| Native CPTP realization of all seven scalar stages | **Can be constructed explicitly, but it changes the current coherence attenuation claim** |
+| Current exact fixed-point cyclic-law verifier | **Still incomplete** |
+| Current regression checker | **Still contains non-tests and missing assertions** |
+| General selected-feedback comparison | **Not generally an equivalence; the manuscript is correct to leave it conditional** |
+| Biological identification / physiological kinetics | **Cannot be closed from this repository and remains out of scope** |
+
+The most important conclusion is:
+
+> The general monoidal optic theorem and the hidden-residual R6 theorem can now be closed mathematically. The native quantum realization can also be supplied explicitly. The branch's verifiers and manuscript must then be synchronized to those corrected theorems.
+
+---
+
+# 1. Remaining defects in the current branch
+
+## 1.1 The manuscript still labels a theorem as a conjecture internally
+
+At the theorem statement, `thm:monoidal-homotopy-optics` is declared as a theorem, but its text says:
+
+> “This conjecture constructs the optic target.”
+
+The introduction also alternates between “constructed,” “proposed,” and “conjecture.” ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+After the proof supplied below, this should become an actual theorem under explicit smallness assumptions. The selected-feedback comparison must remain a separate conjecture.
+
+---
+
+## 1.2 The manuscript's Day-convolution category still has the wrong variance
+
+The corrected draft correctly uses
+
+$$
+E=V^{op}\times V.
+$$
+
+But the manuscript's Day-convolution proof later writes
+
+$$
+\mathcal E=V\times V^{op}
+$$
+
+and treats
+
+$$
+A(M,C)=\operatorname{Map}_V(C,M)
+$$
+
+as the relevant presheaf. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+That is inconsistent with the corrected proof and should be changed to
+
+$$
+\boxed{
+E=V^{op}\times V.
+}
+$$
+
+For
+
+$$
+(f,g):(M,C)\to(M',C')
+$$
+
+in $$E$$, the underlying maps in $$V$$ are
+
+$$
+f:M'\to M,\qquad g:C\to C'.
+$$
+
+Then
+
+$$
+A(f,g):
+\operatorname{Map}_V(C',M')
+\longrightarrow
+\operatorname{Map}_V(C,M)
+$$
+
+is
+
+$$
+u'\longmapsto f\circ u'\circ g.
+$$
+
+This is the presheaf action.
+
+The manuscript must not retain both conventions.
+
+---
+
+## 1.3 The updated fixture still overclaims its noncancellative test
+
+The fixture now includes a noncancellative multiplication table and asserts that $$1\neq f$$, but the alleged optic/free-module multiplicity test still checks the free-word concatenation fixture rather than constructing a free module over the noncancellative monoid. Its core loop only verifies:
+
+```python
+assert len(valid) >= 1
+```
+
+It does not establish two distinct valid residuals for the noncancellative example. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/higher_optics/residual_composition_fixture.py))
+
+The correct test must construct a finite monoidal category $$V_{\mathrm{nc}}$$ with objects $$\{1,e,f\}$$, calculate the actual optic hom-set and the actual free-module value, and assert that both contain two distinct residual witnesses.
+
+---
+
+## 1.4 The variance test still hides direction in a one-object group
+
+The updated R7 test uses the one-object group $$\mathbb Z/2$$. It verifies that the action $$u\mapsto u\circ g$$ is an involution, but because the category has only one object, it cannot expose source/target direction.
+
+The test therefore verifies an action law, not the full presheaf variance.
+
+A proper test should use a category with at least two objects and one noninvertible arrow
+
+$$
+h:x\to y.
+$$
+
+Then, for $$E=V^{op}\times V$$, the induced presheaf map must visibly have direction
+
+$$
+A(y,x)\longrightarrow A(x,y)
+$$
+
+according to the chosen object ordering. Without two objects, this distinction disappears.
+
+---
+
+## 1.5 The regression checker still contains incomplete tests
+
+The root regression checker is not yet an acceptance-grade verifier.
+
+### Fixed-point polynomial
+
+`check_fixed_point_polynomial()` defines $$P$$, $$a$$, and $$b$$, checks only the interval width, and then returns. It does **not** assert
+
+$$
+P(a)>0,\qquad P(b)<0.
+$$
+
+The comments state that these signs are intended to be checked, but the code does not check them. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/drafts/regression_checker.py))
+
+### Path law
+
+The root regression checker constructs only six channels, produces seven marginal values, and explicitly says:
+
+> “Full path law: $$2^8=256$$ entries”  
+> “This is a sanity check — exact enumeration not required here.”
+
+That is not a path-law verifier. It does not enumerate paths, normalize a joint law, check all eight marginals, construct backward kernels, or test cycle transmission. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/drafts/regression_checker.py))
+
+### Permutation invariance
+
+`check_permutation_invariance()` returns `True` without performing a test. It delegates to another script by comment only. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/drafts/regression_checker.py))
+
+These must be fixed or the README must stop describing the root regression checker as an independent certificate.
+
+---
+
+## 1.6 The fixed-point “cyclic” path law is not exactly cyclic
+
+The Phase 2 verifier uses a rational approximation
+
+$$
+q_{\mathrm{approx}}
+=
+\frac{4571905390191936803483509}
+{9671406556917033397649408}.
+$$
+
+It checks that both $$q_0$$ and $$q_7$$ lie in the certified enclosure, but it does not assert
+
+$$
+q_7=q_0.
+$$
+
+Thus the constructed law is an exact seven-stage **open-chain** law at the rational approximation, not an exact cyclic law.
+
+The code correctly verifies phase-transition invariance for the finite sequence
+
+$$
+q_0,\dots,q_7,
+$$
+
+but exact cyclic stationarity requires either:
+
+1. working over the algebraic fixed point $$q^*$$, defined as the unique real root of $$P$$ in the certified interval; or
+2. explicitly calling the rational construction an approximate cyclic law and supplying an error bound.
+
+The current code calls it a “fixed-point cyclic path law” while checking only enclosure membership. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/drafts/verifiers/verify_phase2_ro_rri_r12.py))
+
+---
+
+# 2. New theorem: general monoidal homotopy-coend optics
+
+The manuscript's current proof has the right idea—construct coherent $$n$$-ary compositions from residual tensors—but it invokes an abstract convolution-algebra correspondence before fully defining the operations and retains the inconsistent Day variance convention. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+The following replacement gives a complete theorem.
+
+## Theorem A — monoidal homotopy-coend optic $$\infty$$-category
+
+Let $$(\mathcal V,\otimes,\mathbb 1)$$ be a small monoidal $$\infty$$-category, and let $$\mathsf O$$ be a small collection of objects
+
+$$
+X=(M_X,C_X)\in\mathcal V\times\mathcal V.
+$$
+
+For $$X=(M,C)$$ and $$Y=(M',C')$$, define
+
+$$
+\mathsf{Opt}_{\mathcal V}(X,Y)
+=
+\int^{R\in\mathcal V}
+\operatorname{Map}_{\mathcal V}(M\otimes R,M')
+\times
+\operatorname{Map}_{\mathcal V}(C',C\otimes R).
+$$
+
+Then these spaces are the mapping spaces of an $$\infty$$-category $$\mathsf{Opt}_{\mathcal V}(\mathsf O)$$.
+
+No cartesian, symmetric, closed, or colimit-preserving hypothesis on $$\otimes$$ is required.
+
+---
+
+## Proof
+
+### Step 1: representative object
+
+For a finite composable string
+
+$$
+X_0\xrightarrow{}X_1\xrightarrow{}\cdots\xrightarrow{}X_n,
+$$
+
+with residuals $$R_1,\dots,R_n$$, define the representative space
+
+$$
+D(R_1,\dots,R_n)
+=
+\prod_{i=1}^{n}
+\left[
+\operatorname{Map}(M_{i-1}\otimes R_i,M_i)
+\times
+\operatorname{Map}(C_i,C_{i-1}\otimes R_i)
+\right].
+$$
+
+The $$n$$-fold optic composition map sends a representative to residual
+
+$$
+R_1\otimes\cdots\otimes R_n.
+$$
+
+The forward component is
+
+$$
+\begin{aligned}
+M_0\otimes(R_1\otimes\cdots\otimes R_n)
+&\simeq
+(\cdots((M_0\otimes R_1)\otimes R_2)\cdots)\otimes R_n\\
+&\xrightarrow{f_1\otimes\mathrm{id}\otimes\cdots}
+M_1\otimes R_2\otimes\cdots\otimes R_n\\
+&\xrightarrow{f_2\otimes\mathrm{id}\otimes\cdots}
+\cdots\\
+&\xrightarrow{f_n}
+M_n.
+\end{aligned}
+$$
+
+The backward component is
+
+$$
+\begin{aligned}
+C_n
+&\xrightarrow{g_n}
+C_{n-1}\otimes R_n\\
+&\xrightarrow{g_{n-1}\otimes\mathrm{id}}
+(C_{n-2}\otimes R_{n-1})\otimes R_n\\
+&\longrightarrow\cdots\\
+&\longrightarrow
+C_0\otimes(R_1\otimes\cdots\otimes R_n),
+\end{aligned}
+$$
+
+with associators inserted according to the chosen parenthesization.
+
+---
+
+### Step 2: descent through the coend
+
+The coend identifies residual changes
+
+$$
+h_i:R_i\to R_i'.
+$$
+
+For the forward map, the relation is
+
+$$
+f_i'
+\circ
+(\mathrm{id}_{M_{i-1}}\otimes h_i)
+\simeq
+f_i.
+$$
+
+For the backward map, the residual action is
+
+$$
+(\mathrm{id}_{C_{i-1}}\otimes h_i)
+\circ g_i
+\simeq
+g_i'.
+$$
+
+The $$n$$-fold representative map respects each relation because:
+
+1. tensoring is functorial;
+2. associators are natural;
+3. the residual map in the composite is
+
+$$
+\mathrm{id}\otimes\cdots\otimes h_i\otimes\cdots\otimes\mathrm{id}.
+$$
+
+Therefore the representative-level composition descends to the homotopy coend.
+
+No tensor-colimit interchange is required at this stage. The coend universal property is used only after the map has been shown to be dinatural in each residual variable.
+
+---
+
+### Step 3: associativity
+
+For three representatives with residuals $$R,S,T$$, both parenthesizations yield a representative with residual
+
+$$
+(R\otimes S)\otimes T
+\quad\text{or}\quad
+R\otimes(S\otimes T).
+$$
+
+The two residuals are related by the associator
+
+$$
+\alpha_{R,S,T}.
+$$
+
+The forward maps agree after the associator coherence diagram for
+
+$$
+M\otimes R\otimes S\otimes T.
+$$
+
+The backward maps agree after the corresponding coherence diagram for
+
+$$
+C\otimes R\otimes S\otimes T.
+$$
+
+The pentagon identity gives equality of the two 3-fold compositions in the homotopy-coherent sense. The same argument for $$n$$-fold strings is supplied by the associativity operad of $$\mathcal V$$.
+
+---
+
+### Step 4: units
+
+The unit optic at $$X=(M,C)$$ is represented by
+
+$$
+(\mathbb 1,\rho_M,\rho_C^{-1}),
+$$
+
+where
+
+$$
+\rho_M:M\otimes\mathbb 1\simeq M,
+\qquad
+\rho_C^{-1}:C\simeq C\otimes\mathbb 1.
+$$
+
+The triangle identities for the monoidal structure imply left and right unit laws.
+
+---
+
+### Step 5: Segal-space construction
+
+Define a simplicial space $$N_\bullet$$ by
+
+$$
+N_n
+=
+\coprod_{X_0,\dots,X_n\in\mathsf O}
+\mathsf{Opt}(X_0,X_1)
+\times\cdots\times
+\mathsf{Opt}(X_{n-1},X_n).
+$$
+
+The $$n$$-ary operations above define the composition maps
+
+$$
+N_n\to N_1
+$$
+
+and the unit maps $$N_0\to N_1$$. The associativity and unit coherences prove the Segal equivalences
+
+$$
+N_n
+\simeq
+N_1\times_{N_0}\cdots\times_{N_0}N_1.
+$$
+
+Hence $$N_\bullet$$ is the nerve of an $$\infty$$-category with the claimed mapping spaces. ∎
+
+---
+
+## Required manuscript change
+
+Replace the current theorem/proof block at lines 8616–8731 with the theorem above, or state the current proof as a proof sketch and add the missing explicit residual-action equations.
+
+The current proof's sentence
+
+> “for $$h:R\to R'$$, the coend relation … identifies $$(f,g)$$ with $$(f\circ(\mathrm{id}_M\otimes h),g)$$”
+
+is incomplete because the backward component must transform simultaneously. The correct relation changes both components.
+
+---
+
+# 3. Corrected Day/free-module theorem
+
+The current draft is close, but the general statement should be made precise.
+
+## Theorem B — enriched Day/free-module comparison
+
+Let $$\mathcal V$$ be a small monoidal $$\infty$$-category, and define
+
+$$
+E=\mathcal V^{op}\times\mathcal V.
+$$
+
+Let
+
+$$
+A(M,C)=\operatorname{Map}_{\mathcal V}(C,M)
+$$
+
+as a presheaf
+
+$$
+A:E^{op}\to\mathcal S.
+$$
+
+For an interface $$X=(M,C)$$, let
+
+$$
+F_X=y_X\star A
+$$
+
+be the free right $$A$$-module under Day convolution.
+
+Then there is a natural equivalence
+
+$$
+\boxed{
+\operatorname{Map}_{\operatorname{Mod}_A}(F_Y,F_X)
+\simeq
+\int^{R\in\mathcal V}
+\operatorname{Map}_{\mathcal V}(M\otimes R,M')
+\times
+\operatorname{Map}_{\mathcal V}(C',C\otimes R).
+}
+$$
+
+Consequently,
+
+$$
+\boxed{
+\operatorname{Opt}_{\mathcal V}(X,Y)
+\simeq
+\operatorname{Map}_{\operatorname{Mod}_A}(F_Y,F_X).
+}
+$$
+
+The optic category is therefore equivalent to the opposite of the full subcategory of free $$A$$-modules generated by the interface objects.
+
+---
+
+## Proof sketch with the corrected variance
+
+The Yoneda decomposition of $$A$$ is
+
+$$
+A
+\simeq
+\int^{R\in\mathcal V}y_{(R,R)}.
+$$
+
+Indeed, evaluation at $$(M,C)$$ gives
+
+$$
+\begin{aligned}
+\int^R
+\operatorname{Map}(R,M)\times
+\operatorname{Map}(C,R)
+&\simeq
+\operatorname{Map}(C,M)
+\end{aligned}
+$$
+
+by co-Yoneda.
+
+Then
+
+$$
+\begin{aligned}
+F_X
+&=y_X\star A\\
+&\simeq
+\int^R y_X\star y_{(R,R)}\\
+&\simeq
+\int^R y_{X\otimes(R,R)}.
+\end{aligned}
+$$
+
+Evaluating at $$Y=(M',C')$$ gives
+
+$$
+\begin{aligned}
+F_X(Y)
+&\simeq
+\int^R
+\operatorname{Map}_E
+\bigl(Y,X\otimes(R,R)\bigr)\\
+&\simeq
+\int^R
+\operatorname{Map}_{\mathcal V}(M\otimes R,M')
+\times
+\operatorname{Map}_{\mathcal V}(C',C\otimes R).
+\end{aligned}
+$$
+
+The free-module adjunction gives
+
+$$
+\operatorname{Map}_{\operatorname{Mod}_A}(F_Y,F_X)
+\simeq F_X(Y).
+$$
+
+This proves the result.
+
+### Important correction
+
+The current manuscript's Day paragraph uses
+
+$$
+E=\mathcal V\times\mathcal V^{op}
+$$
+
+at lines 8712–8719. That must be replaced by
+
+$$
+E=\mathcal V^{op}\times\mathcal V.
+$$
+
+The finite word fixture can remain unchanged only as a discrete-support implementation, not as evidence for the general enriched theorem. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+---
+
+# 4. Cartesian normal form
+
+The manuscript's cartesian normal form is mathematically correct under the stated hypotheses:
+
+$$
+\int^R
+\operatorname{Map}(M\times R,M')
+\times
+\operatorname{Map}(C',C\times R)
+\simeq
+\operatorname{Map}(M\times C',M')
+\times
+\operatorname{Map}(C',C).
+$$
+
+The proof correctly uses
+
+$$
+\operatorname{Map}(C',C\times R)
+\simeq
+\operatorname{Map}(C',C)\times
+\operatorname{Map}(C',R)
+$$
+
+and co-Yoneda. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+The only required modification is logical wording:
+
+- The cartesian normal form is proved independently.
+- Its assembly into an $$\infty$$-category should cite Theorem A, once Theorem A is promoted from conjecture to theorem.
+- The selected-feedback comparison remains non-equivalent in general, as the manuscript's residual-symmetry counterexample correctly shows. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+---
+
+# 5. New theorem: hidden-residual R6
+
+The repository correctly identifies that the weak condition
+
+$$
+P_iA_iE_{i-1}=T_i
+$$
+
+does not compose. The strong commuting-square condition is sufficient, but the exact fixed-point conclusion needs an invariant-image hypothesis.
+
+Here is the complete result.
+
+## Theorem C — hidden-residual cyclic realization
+
+Let
+
+$$
+Z_0,\dots,Z_{n-1}
+$$
+
+be state spaces and
+
+$$
+E_0,\dots,E_{n-1}
+$$
+
+be extended state spaces.
+
+Suppose there are maps
+
+$$
+e_i:Z_i\to E_i,
+\qquad
+p_i:E_i\to Z_i
+$$
+
+with
+
+$$
+p_i e_i=\mathrm{id}_{Z_i}.
+$$
+
+Let
+
+$$
+T_i:Z_{i-1}\to Z_i,
+\qquad
+A_i:E_{i-1}\to E_i
+$$
+
+satisfy the strong intertwining equations
+
+$$
+\boxed{
+A_i e_{i-1}=e_iT_i.
+}
+$$
+
+Define the scalar cycle
+
+$$
+F=T_n\circ\cdots\circ T_1
+$$
+
+and extended cycle
+
+$$
+\widehat F=A_n\circ\cdots\circ A_1.
+$$
+
+Then
+
+$$
+\boxed{
+\widehat F e_0=e_0F.
+}
+$$
+
+Therefore $$e_0$$ maps scalar fixed points into extended fixed points:
+
+$$
+e_0:
+\operatorname{Fix}(F)
+\longrightarrow
+\operatorname{Fix}(\widehat F).
+$$
+
+---
+
+## Proof
+
+Repeated substitution gives
+
+$$
+\begin{aligned}
+\widehat F e_0
+&=
+A_n\cdots A_2A_1e_0\\
+&=
+A_n\cdots A_2e_1T_1\\
+&=
+A_n\cdots A_3e_2T_2T_1\\
+&=\cdots\\
+&=
+e_0T_n\cdots T_1\\
+&=
+e_0F.
+\end{aligned}
+$$
+
+If $$F(z)=z$$, then
+
+$$
+\widehat F(e_0z)
+=
+e_0F(z)
+=
+e_0z.
+$$
+
+∎
+
+---
+
+## Restricted equivalence
+
+Define invariant embedded subspaces
+
+$$
+E_i^\ast=e_i(Z_i)\subseteq E_i.
+$$
+
+The strong squares imply
+
+$$
+A_i(E_{i-1}^\ast)\subseteq E_i^\ast.
+$$
+
+Because $$p_i e_i=\mathrm{id}$$, each $$e_i$$ is injective and gives a bijection
+
+$$
+Z_i\cong E_i^\ast.
+$$
+
+Hence the cyclic systems
+
+$$
+Z_0\xrightarrow{T_1}Z_1\to\cdots\to Z_0
+$$
+
+and
+
+$$
+E_0^\ast\xrightarrow{A_1}E_1^\ast\to\cdots\to E_0^\ast
+$$
+
+are isomorphic as cyclic diagrams.
+
+Therefore
+
+$$
+\boxed{
+\operatorname{Fix}(F)
+\cong
+\operatorname{Fix}(\widehat F|_{E_0^\ast}).
+}
+$$
+
+### Full extended fixed points
+
+To identify all extended fixed points, not merely the embedded ones, add:
+
+$$
+\boxed{
+\operatorname{Fix}(\widehat F)\subseteq E_0^\ast.
+}
+$$
+
+Equivalently, require the extended dynamics to have no fixed points outside the reachable embedded carrier.
+
+Without this condition, the extended system may have additional hidden-residual fixed points unrelated to $$F$$.
+
+---
+
+## Homotopy version
+
+Let all $$Z_i,E_i$$ be spaces. Replace equations by specified homotopies
+
+$$
+A_i e_{i-1}\simeq e_iT_i.
+$$
+
+If each
+
+$$
+e_i:Z_i\overset{\simeq}{\longrightarrow}E_i^\ast
+$$
+
+is an equivalence onto an $$A_i$$-invariant subspace, then the cyclic homotopy limits are equivalent:
+
+$$
+\boxed{
+\operatorname{holim}(\text{scalar cyclic diagram})
+\simeq
+\operatorname{holim}(\text{embedded extended cyclic diagram}).
+}
+$$
+
+This follows because homotopy limits preserve objectwise equivalences of diagrams.
+
+The full extended homotopy fixed-point space is equivalent only if the inclusion of the embedded cyclic diagram into the full extended diagram is itself a homotopy equivalence, or if an independent deformation-retraction argument is supplied.
+
+This closes the general R6 gap without making the invalid claim that hidden residuals are automatically irrelevant.
+
+---
+
+# 6. Native quantum-channel realization of all seven stages
+
+The repository currently establishes binary-channel identities but leaves the native quantum-channel interpretation open. The following construction closes that specific mathematical gap, while exposing an important correction: the resulting native CPTP cycle does **not** have coherence attenuation $$c\mapsto c/2$$.
+
+## 6.1 General binary population channel
+
+For an affine map
+
+$$
+T(q)=a+(b-a)q,
+\qquad 0\le a,b\le1,
+$$
+
+define the column-stochastic channel
+
+$$
+K_{a,b}
+=
+\begin{pmatrix}
+1-a&1-b\\
+a&b
+\end{pmatrix}.
+$$
+
+For
+
+$$
+\rho(q,c)=
+\begin{pmatrix}
+1-q&c\\
+c&q
+\end{pmatrix},
+$$
+
+define
+
+$$
+\Phi_{a,b,\eta}(\rho(q,c))
+=
+\begin{pmatrix}
+1-T(q)&\eta c\\
+\eta c&T(q)
+\end{pmatrix}.
+$$
+
+For real $$\eta$$, the Choi matrix is
+
+$$
+J(\Phi)=
+\begin{pmatrix}
+1-a&0&0&\eta\\
+0&a&0&0\\
+0&0&1-b&0\\
+\eta&0&0&b
+\end{pmatrix}.
+$$
+
+Thus complete positivity is equivalent to
+
+$$
+\boxed{
+0\le a,b\le1,
+\qquad
+\eta^2\le(1-a)b.
+}
+$$
+
+Trace preservation is automatic.
+
+---
+
+## 6.2 Explicit seven-stage CPTP realization
+
+Use the following population parameters.
+
+| Stage | $$a$$ | $$b$$ | coherence action |
+|---|---:|---:|---|
+| $$T_1(q)=q$$ | $$0$$ | $$1$$ | unitary identity, $$c\mapsto c$$ |
+| $$T_2(q)=1/4+q/2$$ | $$1/4$$ | $$3/4$$ | $$\eta=1/2$$ |
+| $$T_3(q)=1/3+q/2$$ | $$1/3$$ | $$5/6$$ | $$\eta=1/2$$ |
+| $$T_4(q)=1-q$$ | $$1$$ | $$0$$ | unitary swap $$X\rho X$$, $$c\mapsto c$$ for real $$c$$ |
+| $$T_5$$ | $$a(q)=\frac{q}{2(1+q)}$$ | $$b(q)=1-\frac{1-q}{2(2-q)}$$ | $$\eta=1/2$$ |
+| $$T_6(q)=1/10+4q/5$$ | $$1/10$$ | $$9/10$$ | $$\eta=1/2$$ |
+| $$T_7(q)=1/4+q/2$$ | $$1/4$$ | $$3/4$$ | $$\eta=1/2$$ |
+
+For $$T_5$$, on
+
+$$
+q\in[1/8,7/8],
+$$
+
+we have
+
+$$
+a(q)\le\frac7{30},
+\qquad
+b(q)\ge\frac{23}{30}.
+$$
+
+Therefore
+
+$$
+(1-a(q))b(q)
+\ge
+\left(\frac{23}{30}\right)^2
+=
+\frac{529}{900}
+>
+\frac14.
+$$
+
+Thus $$\eta=1/2$$ satisfies the CP condition.
+
+For $$T_2,T_3,T_6,T_7$$, the same condition is immediate:
+
+$$
+\begin{aligned}
+T_2,T_7:&\quad (1-a)b=\frac{9}{16}>\frac14,\\
+T_3:&\quad (1-a)b=\frac59>\frac14,\\
+T_6:&\quad (1-a)b=\frac{81}{100}>\frac14.
+\end{aligned}
+$$
+
+Hence every stage has an explicit CPTP realization.
+
+---
+
+## 6.3 Resulting native coherence cycle
+
+The identity and swap preserve real coherence. The other five stages multiply it by $$1/2$$. Thus the native CPTP cycle gives
+
+$$
+\boxed{
+c\longmapsto \frac{c}{32}.
+}
+$$
+
+It does **not** give
+
+$$
+c\longmapsto\frac c2.
+$$
+
+Therefore the manuscript must choose between:
+
+1. retain the existing abstract lift $$c\mapsto c/2$$, clearly labelled as a stipulated non-native lift; or
+2. adopt the explicit native CPTP realization above and replace the cycle attenuation claim by $$c\mapsto c/32$$.
+
+The second option closes the “native quantum-channel interpretation of every stage” gap rigorously.
+
+---
+
+# 7. Exact fixed-point cyclic-law repair
+
+The current fixed-point verifier uses a rational approximation and checks only enclosure membership. The exact mathematical repair is to define $$q^\ast$$ as an algebraic real number.
+
+Let
+
+$$
+P(q)=360q^3-300q^2-14042q+6667.
+$$
+
+The certified signs at the rational endpoints establish a unique root
+
+$$
+q^\ast\in[a,b].
+$$
+
+Define
+
+$$
+q_0^\ast=q^\ast,
+\qquad
+q_i^\ast=T_i(q_{i-1}^\ast).
+$$
+
+Because
+
+$$
+F(q^\ast)=q^\ast,
+$$
+
+we have
+
+$$
+q_7^\ast=q_0^\ast
+$$
+
+exactly.
+
+Define stage kernels $$K_i(q_{i-1}^\ast)$$ over the ordered real-algebraic field generated by $$q^\ast$$. Then
+
+$$
+K_i(q_{i-1}^\ast)\pi(q_{i-1}^\ast)
+=
+\pi(q_i^\ast).
+$$
+
+The exact phase-indexed law is
+
+$$
+\nu(i,x)=\frac17\pi(q_i^\ast)_x.
+$$
+
+Then
+
+$$
+\sum_x
+\nu(i,x)K_{i+1}(y\mid x)
+=
+\frac17\pi(q_{i+1}^\ast)_y
+=
+\nu(i+1,y),
+$$
+
+including the cyclic boundary $$i=6\to0$$.
+
+### Verifier options
+
+A standard-library exact implementation can avoid algebraic-number support by verifying the following symbolic identities:
+
+1. $$P(q^\ast)=0$$.
+2. $$q_7^\ast-q_0^\ast$$ reduces to a multiple of $$P(q^\ast)$$.
+3. Each marginal identity reduces to a multiple of $$P(q^\ast)$$.
+4. The cycle transmission identity is a rational function identity in $$q^\ast$$, hence is checked symbolically before substitution.
+
+For example, the cycle transmission identity is
+
+$$
+\lambda_{\mathrm{cycle}}(q)
+=
+-\frac1{10}\lambda(K_5(q_4))
+$$
+
+for every admissible $$q$$, not merely at the fixed point. The current verifier checks this numerically at the approximation, but the identity should be proven symbolically.
+
+---
+
+# 8. Correct verifier changes
+
+## 8.1 Fixed-point sign assertions
+
+Replace the current `check_fixed_point_polynomial()` body with:
+
+```python
+assert P(lo) > 0
+assert P(hi) < 0
+assert hi - lo == Q(3, 2**72)
+```
+
+Also assert denominator positivity:
+
+```python
+assert 35 + 6*lo > 0
+assert 37 - 6*hi > 0
+```
+
+---
+
+## 8.2 Exact cyclic law
+
+Do not call the rational approximation an exact fixed point.
+
+Use one of:
+
+```python
+assert q7 == q0
+```
+
+only if working in an exact algebraic representation, or rename the check:
+
+```python
+# approximate orbit from rational enclosure point
+assert abs(q7 - q0) <= certified_residual_bound
+```
+
+The current enclosure-only assertion is insufficient for an exact cyclic-law claim.
+
+---
+
+## 8.3 Regression checker path law
+
+The root regression checker should either call the already stronger Phase 2 verifier or implement the complete $$2^8$$-path enumeration. It should not return a list of seven marginals and call that a path-law check.
+
+At minimum:
+
+```python
+assert len(channels) == 7
+qs = [q0]
+for K in channels:
+    qs.append(marginal(K, pi(qs[-1]))[1])
+
+joint = {}
+total = Q(0)
+
+for path in product((0, 1), repeat=8):
+    p = pi(qs[0])[path[0]]
+    for i, K in enumerate(channels):
+        p *= K[path[i+1]][path[i]]
+    joint[path] = p
+    total += p
+
+assert total == 1
+
+for i in range(8):
+    for x in (0, 1):
+        assert sum(p for path, p in joint.items()
+                   if path[i] == x) == pi(qs[i])[x]
+```
+
+---
+
+## 8.4 Noncancellative fixture
+
+Add a separate finite monoidal implementation:
+
+```python
+NC = ("1", "e", "f")
+
+def nc_mul(x, y):
+    table = {
+        ("1","1"):"1", ("1","e"):"e", ("1","f"):"f",
+        ("e","1"):"e", ("e","e"):"e", ("e","f"):"e",
+        ("f","1"):"f", ("f","e"):"f", ("f","f"):"f",
+    }
+    return table[x, y]
+
+def nc_optic_hom(X, Y):
+    M, C = X
+    Mp, Cp = Y
+    out = []
+    for R in NC:
+        if nc_mul(M, R) == Mp and nc_mul(Cp, R) == C:
+            out.append(R)
+    return out
+```
+
+Then choose interfaces for which both $$R=1$$ and $$R=f$$ satisfy the equations and assert:
+
+```python
+witnesses = nc_optic_hom(X, Y)
+assert set(witnesses) == {"1", "f"}
+```
+
+This would test actual multiplicity rather than merely checking that $$1\neq f$$.
+
+---
+
+# 9. What remains genuinely open
+
+## 9.1 Selected higher-feedback equivalence
+
+The manuscript is correct not to claim a general equivalence between selected feedback and coend optics. The residual $$S_2$$-automorphism example demonstrates that the selected mapping space can retain higher loops absent from the ordinary coend target. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+The correct theorem is:
+
+$$
+\text{selected feedback}
+\longrightarrow
+\text{coend optic}
+$$
+
+is generally a functor with a mapping-space section in the cartesian normal form, but need not be fully faithful or essentially an equivalence.
+
+This should remain a conjecture only if a specific selected-feedback model is desired. The general coend optic theorem itself no longer needs to remain conjectural after adopting Theorem A.
+
+---
+
+## 9.2 Biological identification and physiological kinetics
+
+These cannot be closed by further category theory or verifier work.
+
+The manuscript explicitly states that the noncartesian semantic bridge, physiological kinetics, cross-model identification, and independent biological validation remain open. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+The mathematically correct closure is a negative one:
+
+> No theorem in the repository identifies the seven interfaces with a physiological system, and no finite verifier can establish that identification.
+
+The proper replacement is a conditional bridge theorem:
+
+If a declared biological state space $$B_i$$, observation map $$o_i$$, intervention map $$a_i$$, and comparison equivalence satisfy the explicit commuting diagrams, then the mathematical invariants transfer along those diagrams.
+
+Without such maps, there is no transfer theorem.
+
+---
+
+# 10. Recommended final proof-status ledger
+
+| Claim | Status after the proposed repairs |
+|---|---|
+| Set-level optic normal form | **Proved** |
+| Cartesian higher coend normal form | **Proved** |
+| General monoidal homotopy-coend optic $$\infty$$-category | **Proved by Theorem A** |
+| General enriched Day/free-module comparison | **Proved by Theorem B** |
+| Finite discrete word fixture | **Verified smoke test** |
+| General non-discrete fixture | **Not needed for theorem once proof is supplied; useful regression only** |
+| Selected-feedback equivalence | **False in general; retain non-equivalence theorem** |
+| Hidden-residual R6 on invariant embedded carriers | **Proved by Theorem C** |
+| Full hidden-residual fixed-point equivalence | **Requires no-extra-fixed-points hypothesis** |
+| Native CPTP realization of all seven stages | **Constructed explicitly** |
+| Current $$c\mapsto c/2$$ native-cycle claim | **Reject; replace by $$c\mapsto c/32$$ for the explicit realization** |
+| Exact phase-indexed cyclic law | **Proved over the algebraic fixed point; current rational verifier insufficient** |
+| Biological/physiological identification | **Open and out of scope** |
+
+---
+
+# Final decision
+
+The branch is no longer blocked on the **general Day/free-module theorem** or on the **general monoidal homotopy-coend optic category** at the level of mathematics. Those can be closed with the explicit constructions above.
+
+It remains blocked on **release certification** until the implementation and manuscript are synchronized:
+
+1. replace the current monoidal theorem proof with Theorem A;
+2. correct the Day category from $$V\times V^{op}$$ to $$V^{op}\times V$$ everywhere;
+3. add the enriched free-module proof as Theorem B;
+4. add Theorem C for hidden residuals;
+5. replace the current native quantum-channel claim with the explicit CPTP construction and $$c\mapsto c/32$$, or clearly retain $$c\mapsto c/2$$ as a non-native stipulated lift;
+6. repair the root regression checker;
+7. implement a genuine noncancellative optic fixture;
+8. distinguish exact algebraic fixed points from rational approximations;
+9. preserve the biological bridge as explicitly conditional and unproved.
+
+The resulting status should be:
+
+> **General optic mathematics: closed under stated hypotheses.  
+> Cartesian normal form: closed.  
+> Hidden-residual R6: closed on invariant embedded carriers.  
+> Native binary CPTP realization: constructively closed, with corrected coherence attenuation.  
+> Verification package: not yet release-ready until the listed tests are made non-tautological and exact.  
+> Biological identification: correctly remains open.**
