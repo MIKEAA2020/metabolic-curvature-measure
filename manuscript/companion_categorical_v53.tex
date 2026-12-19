@@ -535,6 +535,8 @@ evidence for application-specific semantic or physical identifications.
 \section{Preliminaries}\label{sec:prelim}
 % =============================================================
 
+This section develops the core mathematical components of the framework: the viability depth functional, the structure group of the policy bundle, the optic category, and the RAF, CPTP, Bregman, and algorithmic rate-distortion notions, up to the viability-weighted curvature itself.
+
 To ensure precision while remaining accessible across disciplines,
 we first define the core mathematical components of the framework,
 one definition at a time: the viability depth functional (and its
@@ -732,6 +734,9 @@ An optic is an adapter precisely when $u(m,c')$ is independent of
 $c'$ (including the empty-domain edge cases, interpreted as existence
 of an appropriate factorization $u=\bar u\circ\pi_M$).
 \end{theorem}
+This theorem states the Set-level normal form of Definition~\ref{def:optic};
+it uses that definition and the representative composition law, and it
+characterizes adapters by independence of $c'$.
 \begin{proof}
 The generating coend relation preserves both displayed functions.
 Conversely every representative is equivalent to the one with
@@ -1021,6 +1026,8 @@ application analogue likewise requires a separate comparison theorem.
 \section{The SAVGS Framework}\label{sec:savgs}
 % =============================================================
 
+This section assembles the Preliminary components into the Stratified Autopoietic Viability Geometric System (SAVGS), the minimal object on which the viability-weighted curvature can be stated with its type structure, gauge behavior, and premises explicit.
+
 We now assemble the components into a single mathematical
 structure: the Stratified Autopoietic Viability Geometric System
 (SAVGS) --- the minimal object on which the viability-weighted
@@ -1114,6 +1121,9 @@ up to isomorphism for the given local clutching data. They do not
 assert a globally smooth connection or a general stratified
 $2$-stack descent theorem.
 \end{theorem}
+This theorem uses Definition~\ref{def:stcon} and the local matched-wall
+data; it establishes local clutching of piecewise connections but does
+not assert a globally smooth connection or general stratified descent.
 \begin{proof}
 A tubular wall coordinate provides a smooth extension of $g$ to a
 neighborhood on either side. Use it to express both half-bundles in a
@@ -1142,7 +1152,9 @@ category. The one-wall theorem above neither constructs such a
 $2$-category nor invokes ordinary open-cover descent as a substitute
 for wall trace matching. Extending it to a well-typed stratified
 descent theorem remains an open problem. The matched-wall and
-physical-reset holonomy results below are independent local results.
+physical-reset holonomy results below are independent local results,
+corresponding to the two distinct regimes of frame transitions versus
+physical resets that organize the global holonomy formula.
 \end{remark}
 
 \begin{theorem}[Matched transitions versus physical resets]
@@ -1168,9 +1180,15 @@ $H_{\mathrm{reset}}=\exp(a(x_q-x_p)K)$, so a nonzero wall-coordinate
 separation of order $\varepsilon$ yields a genuine $O(\varepsilon)$
 leading term when $aK\ne0$. The physical-reset example need not
 satisfy the matching condition~\eqref{eq:matching}; its reset is not
-merely a change of frame.
+merely a change of frame. This frame-transition-versus-physical-reset
+split is the organizing distinction of the piecewise-holonomy law: a
+matched frame transition cancels to curvature control, while a
+physical reset leaves a first-order holonomy term.
 \end{theorem}
-
+This theorem constructs matched and reset piecewise holonomy formulas;
+it uses Definition~\ref{def:kv} (curvature) and Definition~\ref{def:struct}
+(structure group), and it compares against the physical-reset contrast
+above.
 \begin{proof}
 With the convention $\dot U=-A(\dot\gamma)U$, gauge transformation
 of the transport along the minus-side arc gives
@@ -1206,7 +1224,9 @@ The implied constant is uniform for the specified family. The two
 connections need not be restrictions of a single smooth connection,
 and the structure group need not be abelian.
 \end{theorem}
-
+This theorem uses Theorem~\ref{thm:stratified-holonomy} and the
+matching condition~\eqref{eq:matching}; it extends the quadratic scaling
+to bounded-crossing loop families.
 \begin{proof}
 Flatten the wall to $x_d=0$ in a local chart and extend $g$. Express
 the minus-side connection in the plus frame by
@@ -3574,7 +3594,9 @@ neighborhood. The auxiliary term is an exact accounting difference,
 not an independently determined physical effect or a curvature bound;
 the policy connection must remain the stated one along the loop.
 \end{theorem}
-
+This theorem uses Proposition~\ref{prop:kkt} (local horizontal lifts),
+Definition~\ref{def:kv} (viability margin), and Theorem~\ref{thm:stratified-holonomy}
+(matched piecewise holonomy).
 \begin{proof}
 The $C^3$ horizontal fields have flows with third-order Taylor
 expansions and locally bounded, uniformly continuous third derivatives
@@ -4328,6 +4350,8 @@ supplied here.
 \section{Noether Conservation for Hessian-Metric Geodesic Mechanics}\label{sec:noether}
 % =============================================================
 
+This section develops the Noether conserved quantity from the Bregman generator's positive-definite Hessian and its interface with the transport curvature established above.
+
 Noether's theorem yields a conserved quantity from a continuous
 variational symmetry under its dynamical hypotheses. A Bregman
 generator supplies a Hessian tensor, and, when positive definite, a
@@ -4503,6 +4527,8 @@ Noether momentum.
 
 \section{Seven Model Checks}\label{sec:hierarchy}
 % =============================================================
+
+This section proposes the seven quantitative model checks, with an intended ordering by cost and potential informativeness, and ties each check to the components and theorems established above.
 
 We propose seven quantitative model checks, with an intended
 ordering by cost and potential informativeness. A failed prediction
@@ -4703,6 +4729,8 @@ assumptions; F and G are not established as universal prerequisites.
 \section{Conditional Optic Composition}\label{sec:composition}
 % =============================================================
 
+This section connects the description levels --- chemical reaction networks, Bayesian information processing, fractals, and conservation laws --- through conditional optic composition, building on the SAVGS framework components.
+
 A central challenge in systems biology is connecting wildly
 different levels of description: chemical reaction networks,
 Bayesian information processing, fractals, conservation laws, and
@@ -4862,7 +4890,9 @@ under the extra closure data of Definition~\ref{def:realization}.
 The illustrative supplement proves contraction for one selected
 synthetic instance, not for arbitrary realizations.
 \end{theorem}
-
+This theorem uses Definition~\ref{def:hierarchy} (typed model checks),
+Definition~\ref{def:realization} (closure data), Theorem~\ref{thm:optic-set-normal-form}
+(representative composition), and Remark~\ref{rem:typed-optic} (typed endo-optics).
 \begin{proof}[Proof]
 Optic composition is associative and unital: in the strict feedback
 form of Remark~\ref{rem:optic-strict} the composition
@@ -4967,6 +4997,8 @@ that fixed-set operator (Remark~\ref{rem:cloud-vs-fixed}).
 
 \section{Conditional Contraction and Projected Models}\label{sec:lipschitz}
 % =============================================================
+
+This section develops the conditional contraction criteria for the seven-domain feedback loop, building on the conditional optic composition established above.
 
 Does this elaborate seven-domain feedback loop actually stabilize,
 or can it drift or oscillate? A direct analysis gives a conditional
@@ -5122,7 +5154,9 @@ trace-distance metric. This establishes only this postselected
 depolarizing model; it does not establish a general resolution of
 self-reference.
 \end{theorem}
-
+This theorem uses the depolarizing channel~\eqref{eq:depolarizing} and
+the projected renormalization~\eqref{eq:psi-renorm}, applying the Banach
+fixed-point theorem to the projected state space.
 \begin{proof}
 For any two density matrices $\rho,\sigma$ supported on the range of
 $P$ (so $P\rho P=\rho$, $P\sigma P=\sigma$), compute the linear
@@ -6264,6 +6298,8 @@ preserves the already changed sector weights. Finite checks are in
 \section{Selected Synthetic and Mathematical Checks}\label{sec:verdicts}
 % ==============================================================
 
+This section reports the selected synthetic and mathematical checks of the seven model checks, following the conditional contraction analysis above.
+
 Definition~\ref{def:hierarchy} proposes tests of several distinct
 models. The historical calculations below are reported numerical
 outputs; a finite computation can challenge a specified prediction
@@ -7397,6 +7433,8 @@ the rotated maps.}
 % ==============================================================
 
 \section{The Smooth Envelope of Algorithmic Rate-Distortion
+This section develops the finite-code family as a smooth model, with precise soft-minimum, regularity, and active-direction properties, building on the extended algorithmic residual from the Preliminaries.
+
 Surrogates}\label{sec:smooth-envelope}
 
 The finite-code family below provides a smooth model, not a proved
@@ -7708,6 +7746,8 @@ Definition~\ref{def:kappa-depth}.
 
 \section{Filtered-Colimit Construction of RAFs}\label{sec:invlim}
 % =============================================================
+
+This section describes the Set-level union of RAF inclusion diagrams and constructs a typed adapter lift, building on the RAF notion from the Preliminaries.
 
 This section describes the Set-level union of RAF inclusion diagrams
 and constructs a typed adapter lift. Food reachability ignores
@@ -8195,6 +8235,8 @@ require further construction.}
 \input{raf_channel_bridge}
 
 \section{The Terminal-Coalgebra Characterization of the Maximal
+This section identifies the maximal RAF as a terminal coalgebra over the filtered colimit, building on the filtered-colimit construction above.
+
 RAF}\label{sec:terminal-coalgebra}
 % ==============================================================
 
@@ -8265,6 +8307,8 @@ With $U$ finite:
   in the explicitly encoded finite network size.
 \end{enumerate}
 \end{theorem}
+This theorem uses Definition~\ref{def:raf} and the filtered-colimit
+construction of Section~\ref{sec:invlim}.
 
 The proof is deferred to Appendix~\ref{app:terminal-coalgebra}.
 
@@ -8285,6 +8329,8 @@ lattice, and the full subposet of fixed points is coreflective. It
 contains the empty set and the RAFs. In contrast, one parallel pruning
 step $D$ need not be idempotent.
 \end{theorem}
+This theorem uses Definition~\ref{def:raf} (RAF sets) and the
+deflationary operator $D$ from Theorem~\ref{thm:maxraf-terminal}.
 \begin{proof}
 Finiteness and deflationarity make iteration from $S$ stabilize. If
 $Q=D(Q)\subseteq S$, monotonicity gives $Q\subseteq D^n(S)$ for every
@@ -8985,6 +9031,8 @@ shifts of $\mathbb Z/4$ illustrate equivariance only.
 \section{\texorpdfstring{$\infty$}{Infinity}-Categorical Extension via Homotopy Type Theory}\label{sec:hott}
 % =============================================================
 
+This section extends the composition framework to homotopy-coherent optics and feedback, building on the finite homotopy-coherent strict-feedback category and the optic normal forms above.
+
 This section extends the composition framework to homotopy-coherent
 optics and feedback. Conjecture~\ref{thm:monoidal-homotopy-optics}
 states the homotopy-coend optic $\infty$-category target for any
@@ -9065,6 +9113,9 @@ $v_2(c'')=g_2(r_2(c''),c'')$, the composite selector is
 Both constructions recover the finite strict-feedback composition on
 representatives, modulo residual isomorphism.
 \end{theorem}
+This theorem uses Definition~\ref{def:optic} (optic representatives)
+and the representative composition law \eqref{eq:feedback-comp}, together
+with residual isomorphism of feedback representatives.
 \begin{proof}
 Use finite ordinals as a skeleton and encode ordered products
 lexicographically. Product cardinalities, encodings and the singleton
@@ -9343,6 +9394,13 @@ Theorem~\ref{thm:finite-higher-feedback-comparison} proves failure of
 full faithfulness. This conclusion concerns the specified comparison,
 not every possible higher-feedback construction.
 \end{proof}
+
+The non-equivalence at the finite selected level is exactly why the
+exact tracking certificates later in the paper certify selectors and
+margins directly, rather than transferring them from an ordinary coend
+equivalence: the selected comparison itself does not preserve higher
+automorphisms, so any certificate passed through it would inherit that
+loss of faithfulness.
 
 \begin{conjecture}[Selected higher feedback over a cartesian base]
 \label{conj:general-selected-higher-feedback}
@@ -10144,6 +10202,8 @@ solver checks discussed in Remark~\ref{rem:projected-certificates}.
 % =====================================================================
 
 \section{Operational Network Benchmarks of the Closure Test}
+This section reports the archived network battery results for designed biochemical networks and comparisons with external data, following the operational models above.
+
 \label{sec:network-battery}
 % ==============================================================
 
@@ -12315,6 +12375,8 @@ closure criterion.
 % ==============================================================
 
 \section{A tangent bridge for stateful optimization and order effects}
+This section develops the local polyhedral result that makes the interface between the order-dependent and order-independent quantities explicit.
+
 \label{sec:tangent-order-v27}
 The sequential L1 experiment of Remark~\ref{rem:metabolic-loop-v25}
 and the smooth transport formula of Proposition~\ref{prop:maintained-readout-v23}
@@ -12490,6 +12552,8 @@ finite-depth model results.
 
 
 \section{From tangent histories to finite-depth certificates}
+This section develops a sharper path-specific tangent history test, following the uniform tangent bounds from the previous section.
+
 \label{sec:tangent-finite-v28}
 Proposition~\ref{prop:tangent-sequential-v27} supplies a uniform
 radius for all optimizer histories, but its proof bounds entire
@@ -12593,6 +12657,8 @@ are recorded with the scripts and results.
 
 
 \section{Reference sensitivity and selector-independent outer bounds}
+This section bounds all second-stage selections without asserting a single canonical optimizer, following the selection sensitivity analysis above.
+
 \label{sec:selection-reference-v29}
 The numerical comparison in Remark~\ref{rem:face-selection-v28} leaves
 open both the active reference state and selection over the entire
@@ -12865,6 +12931,8 @@ fixed-point type or the historical recovery diagnostic is proved.
 \end{remark}
 
 \section{Future directions and open problems}\label{sec:future}
+
+This section lists the open problems that remain after the proved results above.
 
 The following problems are open.
 

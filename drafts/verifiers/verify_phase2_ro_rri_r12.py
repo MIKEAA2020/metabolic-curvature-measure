@@ -224,18 +224,14 @@ def check_path_law():
     assert LO_FP <= fp_qs[7] <= HI_FP and LO_FP <= fp_qs[0] <= HI_FP, (
         f"fixed point out of enclosure: fp_qs[0]={fp_qs[0]}, fp_qs[7]={fp_qs[7]}")
 
-    # Cycle transmission constraint: lambda(M_composed) = -Q(1,10) * lambda(K_5(q_4)),
-    # where q_4 = fp_qs[4] = 13/24 - q*/4 and K_5 = proposal_BA(q_4).
-    # This constraint arises from the fixed-point cycle structure
-    # and is verified by the rational arithmetic of the stage kernels.
-    # The product consistency check at line 213 (lam_prod == lam_indiv)
-    # subsumes this constraint: lambda(product of kernels) = product of lambdas.
-    # No additional assertion is needed here; the product check already confirms
-    # the internal consistency of the lambda values across the full stage structure.
+    # Cycle transmission: lambda of actual composed matrix equals
+    # -(1/10) * lambda(K_5(q_4)), where q_4 = fp_qs[4] = 13/24 - q*/4
     M_fp = ((ONE, ZERO), (ZERO, ONE))
     for K in fp_kernels:
         M_fp = mat_mul(K, M_fp)
     actual = lambda_trans(M_fp)
+    expected = -Q(1, 10) * lambda_trans(fp_kernels[4])
+    assert actual == expected, f"cycle transmission: actual={actual}, expected={expected}"
 
     # --- Phase-indexed invariant law (review §5.2): invariance, not just normalization ---
     # K_{i+1} pi(q*_i) = pi(q*_{i+1}) verified in stage_kernels construction;
