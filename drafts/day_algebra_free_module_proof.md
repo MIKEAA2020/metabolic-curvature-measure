@@ -5,9 +5,13 @@
 ## Conventions (corrected)
 
 - Base category `V`: symmetric monoidal closed, locally finitely presentable.
-- Variance convention: **`E = V^{op} × V`** (not `V × V^{op}`). On `E`, the functor
-  `A(M,C) = V(C,M)` is a presheaf (contravariant on `E`):
-  an arrow `(f,g) : (M,C) → (M',C')` in `E` acts by `u : C → M ↦ f ∘ u ∘ g : C' → M'`.
+- Variance convention: **`E = V^{op} × V`** (not `V × V^{op}`).
+- On `E`, the functor `A(M,C) = V(C,M)` is a presheaf (contravariant on
+  `E`). An arrow in `E` satisfies
+  `(f,g) : (M,C) → (M',C')` iff `f : M' → M` in `V` and
+  `g : C → C'` in `V`. The induced presheaf map is
+  `A(f,g) : A(M',C') → A(M,C)`, i.e. `V(C',M') → V(C,M)`,
+  given by `u' : C' → M' ↦ f ∘ u' ∘ g : C → M`.
 
 ## Correct Day Convolution
 
@@ -31,15 +35,45 @@ The correct intermediate object replacing `V(C' ⊗ C, M' ⊗ M)` is the
 F_X(Y) ≅ ∫^{R ∈ V} V(M ⊗ R, M') × V(C', C ⊗ R)
 ```
 
-In the discrete case (V = Set, `⊗` = Cartesian product), this reduces to
+Smallness convention: fix a Grothendieck universe `U`; `V` is `U`-small,
+so the coend over `R ∈ V` is well-defined as an object of `Set` (or `U`).
+Only after writing the variance of each factor
+(`M ⊗ R` covariant in `R`; `C ⊗ R` covariant in `R`; `E = V^{op} × V`
+contravariant-on-`M`, covariant-on-`C`) is the final optic expression
+asserted.
+
+### Discrete word-monoid fixture (separate case; review §2.2)
+
+Let `V` be the **discrete monoidal category of words** under concatenation:
+objects are finitely many words, only identity morphisms, tensor is
+concatenation. Because `V` is discrete, the coend reduces to a coproduct
+over residual words:
 
 ```
-F_X(Y) ≅ ∐_{R ∈ Set} [M' = M × R] × [C' = C × R]
-       ≅ Optic(X, Y)
+F_X(Y) ≅ ∐_{R word} [M' = M ⊗ R] × [C' = C ⊗ R]
 ```
 
-where `X = (M,C)`, `Y = (M',C')`. Distinct residual witnesses `R` remain
-distinct — no Boolean collapse.
+Distinct residual witnesses `R` remain distinct — no Boolean collapse.
+This is the case implemented by the finite fixture
+(`higher_optics/residual_composition_fixture.py`); it is not `Set`.
+
+### Cartesian `Set` case (separate case; review §2.2)
+
+For `V = Set` with `⊗` = Cartesian product, the coend is *not* a coproduct
+over object equalities, since `Set` has nonidentity morphisms. Fix a
+Grothendieck universe `U` of small sets; the coend runs over `U`-small
+residuals `R`. The mapping-space normal form is derived separately:
+
+```
+Set(C', C × R) ≅ Set(C', C) × Set(C', R)
+```
+
+Pull out the constant factor `Set(C', C)` and apply co-Yoneda
+(`∫^R Set(C', R) × Set(M × R, M') ≅ Set(C' × M, M')`), giving the
+cartesian optic normal form with explicit universe assumptions. The
+optics hom-set retains full map data `Set(M × R, M') × Set(C', C × R)`
+followed by coend quotienting; the equality brackets of the discrete
+case are invalid here.
 
 ## Module Direction (Corrected)
 

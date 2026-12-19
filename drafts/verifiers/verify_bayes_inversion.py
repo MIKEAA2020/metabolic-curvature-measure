@@ -90,8 +90,8 @@ def check_fresh_vs_sequential():
     """
     Distinguish fresh-source kernel K_fresh (constant) from sequential
     proposal channel K_seq(q) (defined via recomputed BA parameters).
-    At q=1/2 they coincide; for q != 1/2 the sequential kernel is not
-    row-stochastic, showing it is only valid at the matching point.
+    At q=1/2 they coincide; the sequential channel uses a column-stochastic
+    convention (columns sum to 1) for every admissible q.
     """
     K_fresh = ((Q(5, 6), Q(1, 6)), (Q(1, 6), Q(5, 6)))
     p = (Q(1, 2), Q(1, 2))
@@ -118,11 +118,11 @@ def check_fresh_vs_sequential():
     b = 1 - (1 - q) / (2 * (2 - q))
     assert a == Q(1, 6) and b == Q(5, 6)
 
-    # For q != 1/2 the sequential kernel is not row-stochastic
-    for q_other in (Q(1, 4), Q(3, 4)):
-        K_other = proposal_BA(q_other)
-        for row in K_other:
-            assert sum(row) != Q(1), f"q={q_other}: sequential kernel not stochastic"
+    # Column-stochastic check: for each input column y, sum_x K[x][y] = 1
+    for y in range(2):
+        col_sum = K_seq[0][y] + K_seq[1][y]
+        assert col_sum == Q(1), f"column {y} sum = {col_sum} != 1"
+
     return 4  # 4 identity checks
 
 

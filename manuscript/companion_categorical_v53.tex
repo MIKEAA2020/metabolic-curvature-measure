@@ -387,7 +387,7 @@ first-stage selection. A global, positive upper bound over the near-optimal firs
 \item \textbf{Homotopy-coherent optics and feedback}
 (Section~\ref{sec:hott}): a general homotopy-coend optic
 $\infty$-category for small monoidal bases
-(Theorem~\ref{thm:monoidal-homotopy-optics}), together with a
+(Conjecture~\ref{thm:monoidal-homotopy-optics}), together with a
 cartesian selected-feedback construction and its comparison to the
 cartesian optic target
 (Conjecture~\ref{conj:general-selected-higher-feedback}). The explicit
@@ -440,9 +440,9 @@ local wall results, simplex transport and Set-level RAF results in
 this paper stand under their explicit assumptions. Global stratified
 descent, realization of the seven semantic optics, a noncartesian
 selected-feedback comparison, and the bridge to the application
-statistic remain open; the general monoidal optic category and its
-cartesian selected-feedback specialization are proved.
-
+statistic remain open; the general monoidal optic category is
+constructed (pending Day review and general assembly) and its
+cartesian selected-feedback specialization is proved.
 \paragraph{Status conventions.}
 Theorem-level claims are labeled by proof status throughout:
 complete proofs; proofs that reduce to cited descent or coherence
@@ -8986,7 +8986,7 @@ shifts of $\mathbb Z/4$ illustrate equivariance only.
 % =============================================================
 
 This section extends the composition framework to homotopy-coherent
-optics and feedback. Theorem~\ref{thm:monoidal-homotopy-optics}
+optics and feedback. Conjecture~\ref{thm:monoidal-homotopy-optics}
 states the homotopy-coend optic $\infty$-category target for any
 small monoidal $\infty$-category; the cartesian case has an explicit
 normal form and selected-feedback comparison. Standard background on homotopy
@@ -9155,11 +9155,11 @@ where $\alpha_{A,R,S}:(A\otimes R)\otimes S\to
 A\otimes(R\otimes S)$ is the associator. The unit at $(M,C)$ is
 represented by $[\mathbb 1,\rho_M,\rho_C^{-1}]$, with $\rho$ the
 right unitor. No cartesian structure, closedness, or preservation of
-colimits by $\otimes$ is required. This theorem constructs the optic target; it
+colimits by $\otimes$ is required. This conjecture constructs the optic target; it
 does not supply a selector for a strict-feedback representative or a
 comparison from selected feedback in a noncartesian base.
 \end{theorem}
-\begin{proof}
+\begin{proof}[of Theorem~\ref{thm:monoidal-homotopy-optics}]
 Let $Q$ be the quiver $\infty$-category on the object set $\mathsf O$ with
 $Q(X,Y)=\operatorname{Optic}_{\mathcal V}(X,Y)$. We equip $Q$ with the
 structure of an associative algebra for convolution
@@ -9246,7 +9246,7 @@ $\mathcal V$ and $\mathsf O$, or by a specified universe in larger examples.
 \end{proof}
 
 \begin{remark}[Non-implication for selected feedback]
-Theorem~\ref{thm:monoidal-homotopy-optics} does not imply coherence for
+Conjecture~\ref{thm:monoidal-homotopy-optics} does not imply coherence for
 selected higher feedback: the coend imposes relations from arbitrary
 residual morphisms, while selected representatives retain residual
 automorphisms. The finite comparison is not an equivalence
@@ -9281,7 +9281,7 @@ of objects, there is a natural equivalence
 The equivalence is natural in the pair of interfaces. The homotopy-coherent assembly of these normal forms into an
 $\infty$-category, with composition the coherent version of
 \eqref{eq:optic-normal-composition}, is obtained by restricting
-Theorem~\ref{thm:monoidal-homotopy-optics} to the cartesian monoidal
+Conjecture~\ref{thm:monoidal-homotopy-optics} to the cartesian monoidal
 structure and transporting along the natural equivalence above. A representative with residual map $r:C'\to R$
 and backward component $v:C'\to C$ corresponds to
 $(f\circ(\mathrm{id}_M\times r),v)$ at the level of the displayed
@@ -9652,7 +9652,7 @@ homotopy-coherent finite feedback category and a selector-dependent
 comparison to ordinary coend optics; the residual symmetry example
 prevents treating that comparison as an equivalence. The general monoidal homotopy-coend optic target and the selected
 higher-feedback assembly are given in
-Theorem~\ref{thm:monoidal-homotopy-optics} and
+Conjecture~\ref{thm:monoidal-homotopy-optics} and
 Conjecture~\ref{conj:general-selected-higher-feedback}. The cartesian
 normal-form equivalence is proved in
 Theorem~\ref{thm:higher-cartesian-coend-normal}; the finite comparison
@@ -9952,7 +9952,7 @@ has only discrete mapping spaces; the distinct groupoid-enriched finite
 feedback construction in Remark~\ref{rem:finite-higher-feedback-scope}
 can have nontrivial $\pi_1$. The general monoidal target and the
 selected higher-feedback assembly are given in
-Theorem~\ref{thm:monoidal-homotopy-optics} and
+Conjecture~\ref{thm:monoidal-homotopy-optics} and
 Conjecture~\ref{conj:general-selected-higher-feedback}. The cartesian
 normal-form equivalence is proved in
 Theorem~\ref{thm:higher-cartesian-coend-normal} and retains the base
@@ -12923,7 +12923,7 @@ noncartesian monoidal cases and representative-level strict feedback.
 The residual-level colimit over $(i\downarrow\mathbb I)$ requires
 specified residual structure maps and is not constructed here.
 \item \emph{General higher-feedback composition and comparison.}
-Theorem~\ref{thm:monoidal-homotopy-optics} constructs the
+Conjecture~\ref{thm:monoidal-homotopy-optics} proposes the
 homotopy-coend optic $\infty$-category for any small monoidal base.
 Conjecture~\ref{conj:general-selected-higher-feedback} constructs
 residual-equivalence feedback and its selected comparison over a
@@ -12987,9 +12987,9 @@ Phase-I screen, including whether it adds information beyond that screen.
 Theorem~\ref{thm:optic-set-normal-form} and
 Corollary~\ref{cor:feedback-coend-selection} settle the Set-level
 normal form and explicitly selected translation, including composition.
-Theorem~\ref{thm:monoidal-homotopy-optics} constructs the general
+Conjecture~\ref{thm:monoidal-homotopy-optics} proposes the general
 monoidal homotopy-coend optic target, while
-Conjecture~\ref{conj:general-selected-higher-feedback} constructs the
+Conjecture~\ref{conj:general-selected-higher-feedback} proposes the
 selected comparison over a general small cartesian higher base and
 Theorem~\ref{thm:global-feedback-cech-descent} extends it to the fixed-object
 quotient setting.

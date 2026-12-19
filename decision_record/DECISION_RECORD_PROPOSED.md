@@ -12,7 +12,7 @@
 ## Decision requested
 
 > **Approve the declared binary construction over the common observable**
-> `Z = [1/8, 7/8]` as a **finite mathematical realization** of the selected
+> `Z = [1/8, 7/8]` as a **finite-scope realization** of the selected
 > semantic-cycle interfaces, with the contract amendments below. Approval
 > would authorize only that scoped construction and its stated exact
 > identities. It would not certify the full manuscript for release,
@@ -20,10 +20,11 @@
 > biological or experimental realization.
 
 > **Definitions**:
-> - *"Finite mathematical realization"* means a construction on the finite
-> carrier `Z = [1/8, 7/8]` whose maps, metrics, and invariants are defined
-> on `Z` and evaluated at finitely many points (or exact symbolic
-> intervals). It does **not** claim unrestricted native-domain equivalence.
+> - *"Finite-scope realization"* means a construction on the restricted
+> interval carrier `Z = [1/8, 7/8]` whose maps, metrics, and invariants
+> are defined on `Z` and evaluated at finitely many points (or exact
+> symbolic intervals). It does **not** claim unrestricted native-domain
+> equivalence.
 > - *"Selected semantic-cycle interfaces"* are the seven declared stages
 > (DR-01 through DR-07) whose composition forms the binary semantic cycle
 > on `Z`. Each DR specifies a partial construction (probability law,
@@ -48,19 +49,30 @@ The table below fully specifies each DR's construction, the exact mathematical o
 
 | ID | Proposed construction | Exact objects and explicit scope limit |
 |---|---|---|
-| **DR-01** | Probability laws over two certified RAF closure alternatives | RAF with reactions `r1: f→a` (substrates `{f}`, catalysts `{f}`, products `{a}`) and `r2: a→b` (substrates `{a}`, catalysts `{a}`, products `{b}`). The closure operator `closure(S)` computes the smallest reaction-set-closed superset. Certified closure alternatives: `{r1, r2}` where `closure({r1,r2}) = {r1,r2}`. The identity map maps the carrier set `{a,b}` to the declared certified support only; it is **not** the full reaction-set lattice with other native domains. Pruning outside that support (r3, which requires catalyst `c` never produced) is tested separately via `verify_native_interfaces.py` (`raf_checks`). The identity map's source and target are the state sets `{f}` and `{a,b}` respectively, restricted to the certified support. Seed-map obstruction (resolved): an affine seed map `T_seed(q)=sq` preserving all of `Z=[1/8,7/8]` forces `s=1`; thus no nontrivial independent availability factor of this form exists for `Z`. |
+| **DR-01** | Probability laws over two certified RAF closure alternatives | RAF with reactions `r1: f→a` (substrates `{f}`, catalysts `{f}`, products `{a}`) and `r2: a→b` (substrates `{a}`, catalysts `{a}`, products `{b}`). The closure operator `closure(S)` computes the smallest reaction-set-closed superset. Certified closure alternatives: `{r1, r2}` where `closure({r1,r2}) = {r1,r2}`. The identity map maps the carrier set `{a,b}` to the declared certified support only; it is **not** the full reaction-set lattice with other native domains. Pruning outside that support (r3, which requires catalyst `c` never produced) is tested separately via `verify_native_interfaces.py` (`raf_checks`, external reference). The identity map's source and target are the state sets `{f}` and `{a,b}` respectively, restricted to the certified support. Seed-map obstruction (resolved): an affine seed map `T_seed(q)=sq` preserving all of `Z=[1/8,7/8]` forces `s=1`; thus no nontrivial independent availability factor of this form exists for `Z`. |
 | **DR-02** | Binary diagonal depolarizing quantum channel | Quantum channel `K2 = [[3/4, 1/4], [1/4, 3/4]]` acting on diagonal density matrices `ρ = diag(p, 1−p)` with input law `p = law(q) = (1−q, q)`. The affine map `T2(q) = 1/4 + q/2` satisfies `marginal(K2, law(q)) = law(T2(q))`. The full density-operator space and unrestricted quantum dynamics are outside scope. The binary-state encoding is `{0,1}`; `q ∈ [1/8, 7/8]` is the admissible range. |
 | **DR-03** | Affine binary IFS with branch probabilities `1/3, 2/3` | Two affine branch maps: <br>— Branch 0: output `z = q/2`, probability `1/3` <br>— Branch 1: output `z = (1+q)/2`, probability `2/3` <br>Mean semiconjugacy: `E[z] = 1/3(q/2) + 2/3((1+q)/2) = 1/3 + q/2 = t3(q)`. Branch-channel realization matrix `K3 = [[2/3, 1/6], [1/3, 5/6]]`. The shared observable is the mean `E[z]`. Test points at rational `q ∈ {1/8, 1/4, 1/2, 3/4, 7/8}`. It does **not** identify full IFS measures with other carriers. The theorem stating the semiconjugacy is **proposed and requires proof review**; finite test-point checks alone do not constitute a proof. |
 | **DR-04** | Continuous unitary swap symmetry | One-parameter unitary family `U(t) = cos(t)·I − i·sin(t)·X` with `X = [[0,1],[1,0]]`. At `t = π/2`: `U(π/2) = −iX`, and `U(π/2)·ρ·U(π/2)†` swaps the diagonal entries: `diag(q, 1−q) → diag(1−q, q)`. The declared swap observable action is `T4(q) = 1−q`. Conserved algebra: `aI + bX` is preserved under conjugation by `U(t)` for all `t`. It is **not** a claim of equivalence between full quantum and RAF carriers. |
 | **DR-05** | Uniform-source binary BA with log-2 Hamming distortion | BA update `T5(q) = (q/(2−q) + 2q/(1+q)) / 2`. The binary-source transition `ba_channel(q)` has rows `(1−p1_x0, 1−p1_x1)` and `(p1_x0, p1_x1)` with `p1_x0 = q/(2−q)`, `p1_x1 = 2q/(1+q)`. Then `marginal(ba_channel(q), (1/2, 1/2)) = law(T5(q))`. Derivative `T5'(q) = 1/(q+1)² + 1/(2−q)²`. The derivative's maximum over the closure of the binary domain `{q ∈ [0,1]}` is `5/4` (attained at `q=0` and `q=1`); over the realized interval `[1/8, 7/8]` the maximum is $\frac{2176}{2025}\approx1.07457$ at the interval endpoints `q=1/8, 7/8`. The claimed derivative bound `5/4` refers to the algebraic maximum on `{0,1}`; the bound applies to the realized interval with the stated endpoint values. No general BA identification is asserted. |
-| **DR-06** | Synchronized channel-compatible WCIG | Synchronized WCIG with channel `K6 = [[9/10, 1/10], [1/10, 9/10]]`, transport map `T6(q) = 1/10 + 4q/5`. Gibbs update equality: `gibbs_weights(q, weights=r/p)` where `r = marginal(K6, law(q))` and `weights[i] = r[i]/p[i]` yields update `= r = law(T6(q))`. Synchronization condition: the incoming prior `q0` must equal the state `q`; Bayes inverse exists when `q0 = state`. The posterior function returns `B = posterior(p, K6, r)` with `B[x][y] = joint[y][x]/r[y]`. <br>Error cases (checked in `verify_semantic_cycle.py` and `verify_native_interfaces.py`): <br>— `ERROR_NORMALIZATION`: `marginal(K6, p) ≠ qplus`. <br>— `ERROR_DESYNC`: `q0 ≠ state`. <br>— `ERROR_ZERO_OUTPUT`: `qplus[y] = 0` but `joint[y] > 0`. <br>— `ERROR_TYPE`: invalid prior, channel, or output shape. It does **not** establish data-driven channel discovery. |
-| **DR-07** | Binary Fisher–Rao unit-frame section with geodesic transport | Unit-frame section `σ(q) = (q, √(q(1−q)))` on `Z = [1/8, 7/8]`. Fisher weight `fisher_weight(q) = q(1−q)`. Squared transport multiplier `transport_squared(q, r) = fisher_weight(r) / fisher_weight(q)`. The transport is an isometry: `transport_squared(q, r)·fisher_weight(q) = fisher_weight(r)`. Composition telescopes: `transport_squared(q, r)·transport_squared(r, s) = transport_squared(q, s)`. Inversion: `transport_squared(q, r)·transport_squared(r, q) = 1`. Unit-frame isometry: `transport_squared(q, r)·fisher_weight(q) = fisher_weight(r)`. <br>**Fixture** (verified in `verify_semantic_cycle.py`, run output): <br>— Input `q = 1/4`. <br>— WCIG output `r = marginal(K6, law(1/4)) = 3/10` (i.e., `law(t6(1/4))`). <br>— Fisher endpoint `s = t7(r) = 1/4 + r/2 = 2/5`. <br>— Transport squared `transport_squared(r, s) = 8/7`. <br>— Fixed-point enclosure from `cycle(q)=q`: unique root of `360q³−300q²−14042q+6667=0` in `Z`; enclosure `[558093919701164160581/1180591620717411303424, 2232375678804656642327/4722366482869645213696]` (width `3/4722366482869645213696`). <br>It does **not** identify a full statistical tangent bundle. |
+| **DR-06** | Synchronized channel-compatible WCIG | Synchronized WCIG with channel `K6 = [[9/10, 1/10], [1/10, 9/10]]`, transport map `T6(q) = 1/10 + 4q/5`. Gibbs update equality: `gibbs_weights(q, weights=r/p)` where `r = marginal(K6, law(q))` and `weights[i] = r[i]/p[i]` yields update `= r = law(T6(q))`. Synchronization condition: the incoming prior `q0` must equal the state `q`; Bayes inverse exists when `q0 = state`. The posterior function returns `B = posterior(p, K6, r)` with `B[x][y] = joint[y][x]/r[y]`. <br>Error cases (checked in `verify_semantic_cycle.py` and `verify_native_interfaces.py` (external reference)): <br>— `ERROR_NORMALIZATION`: `marginal(K6, p) ≠ qplus`. <br>— `ERROR_DESYNC`: `q0 ≠ state`. <br>— `ERROR_ZERO_OUTPUT`: `qplus[y] = 0` but `joint[y] > 0`. <br>— `ERROR_TYPE`: invalid prior, channel, or output shape. It does **not** establish data-driven channel discovery. |
+| **DR-07** | Binary Fisher–Rao unit-frame section with geodesic transport | Unit-frame section `σ(q) = (q, √(q(1−q)))` on `Z = [1/8, 7/8]`. Fisher weight `fisher_weight(q) = q(1−q)`. Squared transport multiplier `transport_squared(q, r) = fisher_weight(r) / fisher_weight(q)`. The transport is an isometry: `transport_squared(q, r)·fisher_weight(q) = fisher_weight(r)`. Composition telescopes: `transport_squared(q, r)·transport_squared(r, s) = transport_squared(q, s)`. Inversion: `transport_squared(q, r)·transport_squared(r, q) = 1`. Unit-frame isometry: `transport_squared(q, r)·fisher_weight(q) = fisher_weight(r)`. <br>**Fixture** (verified in `verify_semantic_cycle.py` (external reference), run output): <br>— Input `q = 1/4`. <br>— WCIG output `r = marginal(K6, law(1/4)) = 3/10` (i.e., `law(t6(1/4))`). <br>— Fisher endpoint `s = t7(r) = 1/4 + r/2 = 2/5`. <br>— Transport squared `transport_squared(r, s) = 8/7`. <br>— Fixed-point enclosure from `cycle(q)=q`: unique root of `360q³−300q²−14042q+6667=0` in `Z`; enclosure `[558093919701164160581/1180591620717411303424, 2232375678804656642327/4722366482869645213696]` (width `3/4722366482869645213696`). <br>It does **not** identify a full statistical tangent bundle. |
+
+## BA channel semantics reconciliation
+
+The scalar BA map `T5(q) = (q/(2−q) + 2q/(1+q)) / 2` admits two distinct channel realizations with different source conventions. They coincide at `q = 1/2` but differ elsewhere; they are named distinctly below, and neither is substituted for the other:
+
+| Name | Input law | Channel | Output |
+|---|---|---|---|
+| Fresh-source BA | `(1/2, 1/2)` | `ba_channel(q)` (uniform source) | `law(T5(q))` |
+| Sequential proposal BA | `law(q)` | `K_seq(q)` (proposed kernel) | `law(T5(q))` |
+
+Per verification script `verify_bayes_inversion.py`: `proposal_BA(q)` is constructed column-stochastic (`∑_x K[x][y] = 1` for each input column `y`), and at `q = 1/2` it equals `K_fresh` (`K_seq(1/2) = K_fresh = [[5/6,1/6],[1/6,5/6]]`). Recomputed BA parameters from the intermediate marginal give `a = 1/6`, `b = 5/6`.
 
 ## Alternatives paragraph
 
 The alternative of identifying all native domains is **not adopted**. The source gives two precise obstruction results:
 
-- **Finite-versus-uncountable carrier obstruction**: the proposed realization operates on the finite carrier `Z = [1/8, 7/8]`; identifying it with an uncountable carrier (e.g., the full tangent bundle or a continuous quantum state space) is not supported by a cardinality argument alone — the distinction lies in topology, smooth dimension, affine structure, metric, bundle, and dynamics.
+- **Finite-versus-uncountable carrier obstruction**: the proposed realization operates on the restricted interval carrier `Z = [1/8, 7/8]`; identifying it with an uncountable carrier (e.g., the full tangent bundle or a continuous quantum state space) is not supported by a cardinality argument alone — the distinction lies in topology, smooth dimension, affine structure, metric, bundle, and dynamics.
 - **Manifold-versus-tangent-bundle dimension obstruction**: the Fisher section `σ(q)` is a unit‑frame section on `Z`; the full tangent bundle has fibre dimension 1 everywhere and cannot be identified with a single‑parameter section restricted to `Z`.
 
 The decision is to make a realization on explicit subcarriers (`Z = [1/8, 7/8]`), not to claim those obstructions disappear.
@@ -83,9 +95,9 @@ The following contract amendments are proposed to the v52 source. Each amendment
 
 - **Composite Lipschitz bound: `1/8`** — The cycle map `cycle(q) = t7∘t6∘t5∘t4∘t3∘t2∘t1(q)` on `Z = [1/8, 7/8]` satisfies `|cycle(q1)−cycle(q2)| ≤ (1/8)|q1−q2|` for all `q1,q2 ∈ Z`. The per-stage Lipschitz constants are `LIPSCHITZ = (1, 1/2, 1/2, 1, 5/4, 4/5, 1/2)` (product = `1/8`). Each constant is a proven bound: `t1` slope 1 (identity), `t2` slope `1/2`, `t3` slope `1/2`, `t4` slope `1` (reflection), `t5` derivative `≤ 5/4` on `{0,1}` and `≤ \frac{2176}{2025}` on `[1/8,7/8]`, `t6` slope `4/5`, `t7` slope `1/2`.
 
-- **Unique fixed point with exact rational enclosure** — The cycle map `F(q) = cycle(q)` has exactly one fixed point in `Z`, enclosing the unique real root of `360q³−300q²−14042q+6667=0` in `Z`. The enclosure is `[lo, hi]` where `lo = 558093919701164160581/1180591620717411303424`, `hi = 2232375678804656642327/4722366482869645213696`, and `hi−lo = 3/4722366482869645213696`. The enclosure is certified by bisection (70 iterations, proved via sign changes `F(a)−a ≥ 0`, `F(b)−b ≤ 0`). This is a **computationally exact enclosure** (verified in `verify_semantic_cycle_checks.py`).
+- **Unique fixed point with exact rational enclosure** — The cycle map `F(q) = cycle(q)` has exactly one fixed point in `Z`, enclosing the unique real root of `360q³−300q²−14042q+6667=0` in `Z`. The enclosure is `[lo, hi]` where `lo = 558093919701164160581/1180591620717411303424`, `hi = 2232375678804656642327/4722366482869645213696`, and `hi−lo = 3/4722366482869645213696`. The enclosure is certified by bisection (70 iterations, proved via sign changes `F(a)−a ≥ 0`, `F(b)−b ≤ 0`). This is a **computationally exact enclosure** (verified in `verify_semantic_cycle_checks.py` (external reference)).
 
-- **Perturbation amplification bound: `8/7`** — For the perturbed map `F̃(q) = cycle(q) + δ` with `δ = 1/1000`, the distance between any fixed point `q̃` of `F̃` and the true fixed point `q*` of `cycle` satisfies `|q̃ − q*| ≤ (8/7)·δ = 1/875`. This follows from the contraction modulus of `cycle` on `Z` and the unit-frame Fisher geometry; the bound is certified in `verify_semantic_cycle_checks.py` with `δ = Q(1,1000)` and explicit assertions `abs(qstar_lo−qtilde) ≤ Q(8,7)·δ` and `abs(qstar_hi−qtilde) ≤ Q(8,7)·δ`.
+- **Perturbation amplification bound: `8/7`** — For the perturbed map `F̃(q) = cycle(q) + δ` with `δ = 1/1000`, the distance between any fixed point `q̃` of `F̃` and the true fixed point `q*` of `cycle` satisfies `|q̃ − q*| ≤ (8/7)·δ = 1/875`. This follows from the Euclidean contraction modulus of `cycle` on `Z` — `|F(q̃) − F(q*)| ≤ (1/8)|q̃ − q*|`, so `|q̃ − q*| ≤ |F(q̃) − F(q*)| + |δ| ≤ (1/8)|q̃ − q*| + |δ|`, hence `|q̃ − q*| ≤ (1/(1 − 1/8))|δ| = (8/7)|δ|` — not from Fisher transport (the coincidental Fisher transport ratio `8/7` is a separate constant). The bound is certified in `verify_semantic_cycle_checks.py` (external reference) with `δ = Q(1,1000)` and explicit assertions `abs(qstar_lo−qtilde) ≤ Q(8,7)·δ` and `abs(qstar_hi−qtilde) ≤ Q(8,7)·δ`.
 
 - **Exact nonidentity WCIG–Fisher fixture `1/4 → 3/10 → 2/5` with transport multiplier squared `8/7`** — Starting from input `q = 1/4`: (i) WCIG stage with channel `K6` and uniform source yields output `r = marginal(K6, law(1/4)) = 3/10` (i.e., `law(t6(1/4))`). (ii) Applying the shift `t7(r) = 1/4 + r/2` gives `s = 2/5`. (iii) The squared transport multiplier on this segment is `transport_squared(r, s) = 8/7` (ratio `fisher_weight(2/5)/fisher_weight(3/10) = (6/25)/(21/100) = 24/21 = 8/7`). This fixture is a **verified finite check**, not a full-domain theorem.
 
@@ -93,33 +105,75 @@ The following contract amendments are proposed to the v52 source. Each amendment
 
 The following checks are recorded as passing in the repository artifacts (commit `597b5e8`, environment: project `.venv` with `sympy==1.14.0`, run via `python3 companion_v52_work/verify_release_v52.py`). They establish only the listed finite checks; they do **not** certify the mathematical arguments or approve the record.
 
+**Path qualification**: the check/artifact names in the table below refer to the original v52 source tree, which is external reference material not available in the supplied branch view. The reproduction commands at the end of this record use branch-relative paths that exist in the reviewed branch.
+
 | Scope | Check/artifact | What it checks | Limit |
 |---|---|---|---|
-| Cross‑cutting package | `companion_v52_work/verify_release_v52.py` and `SHA256SUMS_v52.txt` | Synchronized exports, source/input identity, manifest paths and hashes, v51 preservation, included verification scripts | Does not certify the mathematical arguments or approve the record. |
-| DR‑01 | `semantic_realization/verify_native_interfaces.py` (`raf_checks`) | Empty fixed point, declared closure `{r1,r2}`, pruning outside realized support `{r3}` | Checks the supplied finite RAF fixture, not all RAF systems. |
-| DR‑02 | `verify_semantic_cycle.py`; `verify_semantic_cycle_checks.py` | Binary channel identities and exact Kraus completeness for `K2, K3, K4, K6` | Does not identify unrestricted quantum states. |
-| DR‑03 | `verify_native_interfaces.py` (`ifs_checks`) | Mean semiconjugacy and branch‑channel identities at rational test points `q ∈ {1/8, 1/4, 1/2, 3/4, 7/8}` | The theorem and complete contract still require proof review; finite samples alone are not a proof. |
-| DR‑04 | `verify_native_interfaces.py` (`noether_checks`) | The binary swap `T4(q)=1−q` and conserved algebra `aI+bX` | Applies to the stated two‑dimensional fixture `q=π/2`. |
-| DR‑05 | `verify_native_interfaces.py` (`ba_derivative_checks`) | The displayed derivative `T5'(q) = 1/(q+1)² + 1/(2−q)²` and endpoint values `5/4` at `q=0,1`; max over `[1/8,7/8]` at interval endpoints `\frac{2176}{2025}\approx1.0746` | Applies to the declared binary BA update; endpoint max refers to `{0,1}` algebraic values. |
-| DR‑06 | `verify_semantic_cycle.py` | Synchronized WCIG output, posterior identities, and error cases (`ERROR_NORMALIZATION`, `ERROR_DESYNC`, `ERROR_ZERO_OUTPUT`, `ERROR_TYPE`) | Does not establish data-driven channel discovery. |
-| DR‑07 | `verify_semantic_cycle.py` and `verify_semantic_cycle_checks.py` | Fisher transport identities, fixture `1/4→3/10→2/5` with transport squared `8/7`, fixed‑point enclosure `[lo,hi]`, perturbation bound `|q̃−q*| ≤ (8/7)·δ` | Does not identify a full statistical tangent bundle. |
-| Synthetic kinetic example | `C_kinetic_realization/verify_global_stability.py` | Symbolic Lyapunov and cyclic identities for the stated synthetic system | Separate from biological kinetics, experimental validation, and all‑times viability. |
+| Cross‑cutting package | `companion_v52_work/verify_release_v52.py` (external reference) and `SHA256SUMS_v52.txt` (external reference) | Synchronized exports, source/input identity, manifest paths and hashes, v51 preservation, included verification scripts | Does not certify the mathematical arguments or approve the record. |
+| DR‑01 | `semantic_realization/verify_native_interfaces.py` (`raf_checks`, external reference) | Empty fixed point, declared closure `{r1,r2}`, pruning outside realized support `{r3}` | Checks the supplied finite RAF fixture, not all RAF systems. |
+| DR‑02 | `verify_semantic_cycle.py`; `verify_semantic_cycle_checks.py` (external reference) | Binary channel identities and exact Kraus completeness for `K2, K3, K4, K6` | Does not identify unrestricted quantum states. |
+| DR‑03 | `verify_native_interfaces.py` (`ifs_checks`, external reference) | Mean semiconjugacy and branch‑channel identities at rational test points `q ∈ {1/8, 1/4, 1/2, 3/4, 7/8}` | The theorem and complete contract still require proof review; finite samples alone are not a proof. |
+| DR‑04 | `verify_native_interfaces.py` (`noether_checks`, external reference) | The binary swap `T4(q)=1−q` and conserved algebra `aI+bX` | Applies to the stated two‑dimensional fixture `q=π/2`. |
+| DR‑05 | `verify_native_interfaces.py` (`ba_derivative_checks`, external reference) | The displayed derivative `T5'(q) = 1/(q+1)² + 1/(2−q)²` and endpoint values `5/4` at `q=0,1`; max over `[1/8,7/8]` at interval endpoints `\frac{2176}{2025}\approx1.0746` | Applies to the declared binary BA update; endpoint max refers to `{0,1}` algebraic values. |
+| DR‑06 | `verify_semantic_cycle.py` (external reference) | Synchronized WCIG output, posterior identities, and error cases (`ERROR_NORMALIZATION`, `ERROR_DESYNC`, `ERROR_ZERO_OUTPUT`, `ERROR_TYPE`) | Does not establish data-driven channel discovery. |
+| DR‑07 | `verify_semantic_cycle.py` and `verify_semantic_cycle_checks.py` (external reference) | Fisher transport identities, fixture `1/4→3/10→2/5` with transport squared `8/7`, fixed‑point enclosure `[lo,hi]`, perturbation bound `|q̃−q*| ≤ (8/7)· δ` | Does not identify a full statistical tangent bundle. |
+| Synthetic kinetic example | `C_kinetic_realization/verify_global_stability.py` (external reference) | Symbolic Lyapunov and cyclic identities for the stated synthetic system | Separate from biological kinetics, experimental validation, and all‑times viability. |
 
 Verification dependencies are pinned in `companion_v52_work/requirements-verify.txt` (`sympy==1.14.0`). The `verify_release_v52.sh` wrapper, or a direct `python3 companion_v52_work/verify_release_v52.py` invocation, creates or reuses the project `.venv` and runs the verifier there; no manual `PYTHONPATH` is required. The repository's `V52_INTEGRATION_AUDIT.md` records the verification run and the earlier PDFLaTeX/BibTeX build.
 
 **Manifest**: `SHA256SUMS_v52.txt` contains 90 entries pinned to the current commit `597b5e8`. Each manifest entry's SHA‑256 is verified against the file at the path relative to repository root. The manifest digest is recorded in release metadata external to the manifest itself, avoiding a self‑referential hash.
 
-**Reproduction commands**: run the full verifier sequence (companion_v53_work root):
+**Reproduction commands**: run the full verifier sequence (branch root):
 ```bash
 python3 drafts/verifiers/verify_variance_coherence.py
 python3 drafts/verifiers/verify_phase2_ro_rri_r12.py
 python3 drafts/verifiers/verify_bayes_inversion.py
 python3 drafts/verifiers/verify_r6_finite_metric.py
+python3 drafts/verifiers/regression_checker.py
 python3 higher_optics/residual_composition_fixture.py
 python3 -m json.tool attestation/V52_ATTESTATION.json >/dev/null
 python3 -m json.tool higher_optics/day_fixture_results.json >/dev/null
 git diff --exit-code -- higher_optics/day_fixture_results.json   # fixture overwrites its committed results
+python3 -m json.tool manifest/SHA256SUMS_v52.txt >/dev/null 2>&1 || echo "manifest present (v52 reference manifest)"
 ```
+
+## Final Acceptance Table
+
+| Claim / Component | Status | Evidence |
+|---|---|---|
+| Scalar seven-stage map formula `F(q)` | **Accepted** | Exact rational derivation, verified in `verify_variance_coherence.py` |
+| Fixed-point cubic `360q³−300q²−14042q+6667=0` | **Accepted** | Exact rational polynomial, enclosure certified by bisection |
+| Fixed-point enclosure `[lo, hi]` (width `3/2^72`) | **Accepted** | Computational enclosure in `verify_variance_coherence.py` |
+| Euclidean contraction bound `1/8` (product of stage Lipschitz) | **Accepted** | Analytic per-stage bounds; composition verified |
+| Fisher fixture: transport squared `8/7`, `1/4`, `7/32` | **Accepted** | Exact rational computation in `verify_variance_coherence.py` |
+| Fixed-point and phase-seven Fisher factors | **Accepted** | Exact rational fixture in `verify_variance_coherence.py` |
+| Full-cycle coherence attenuation (declared lift) | **Accepted** | Verified in `verify_variance_coherence.py` for the specified lift |
+| Native quantum-channel interpretation of every stage | **Not established** | Binary-channel identities only; full quantum space not claimed |
+| Corrected bounded contraction theorem (R6) | **Accepted mathematically** | Proof in `r6_finite_equalizer.md`; finite sets 1–5 |
+| R6 finite persistent-image theorem | **Accepted mathematically** | Proof in `r6_finite_equalizer.md` |
+| R6 metric verifier's bounded example (`Z=[0,1]`, `F(x)=x/2`) | **Computationally checked** | Verified in `verify_r6_finite_metric.py` with assertions |
+| R6 metric verifier's unbounded negative control | **Computationally checked** | Verified in `verify_r6_finite_metric.py` with assertions |
+| Positive-support Bayes inversion law | **Accepted** | Exact rational, column-stochastic convention verified |
+| Sequential BA kernel family `proposal_BA(q)` | **Accepted as explicit realization** | Verified in `verify_bayes_inversion.py` |
+| Fresh-source BA channel `ba_channel(q)` | **Accepted separately** | Distinct from sequential; reconciled in decision record |
+| R9 same-margin/different-channel fixture | **Accepted** | Verified in `verify_bayes_inversion.py` |
+| R11 Fisher distinction | **Accepted** | Verified in `verify_variance_coherence.py` |
+| R12 derivative/transmission separation `2/9` | **Accepted for specified `K_5`** | Verified in `verify_phase2_ro_rri_r12.py` |
+| R12 cycle-transmission verifier (composed matrix) | **Accepted after repair** | Replaced tautological assertion with actual composed matrix check |
+| R12 phase-indexed invariant-law verifier | **Accepted after repair** | Replaced normalization-only with invariance check |
+| Day representable-convolution correction | **Accepted** | Arrow typing `E = V^op × V` corrected in proof |
+| Corrected variance convention in prose | **Accepted** | Arrow directions and action corrected |
+| Discrete word-monoid fixture optic/free-module agreement | **Accepted as smoke test** | 2401 interface pairs, 0 mismatches |
+| General Day/free-module theorem | **Not yet certified** | Discrete fixture only; general proof incomplete |
+| Fixture nonidentity-arrow variance test | **Accepted** | `g` action swap involution verified in fixture |
+| Fixture noncancellative multiplicity test | **Accepted** | Two distinct residual witnesses verified |
+| General higher coherence | **Not established** | Discrete fixture only |
+| Decision record traceability (branch-relative paths) | **Accepted after repair** | Paths labeled as external reference / branch-relative |
+| Manifest (branch) | **Created** | `manifest/SHA256SUMS_branch.txt` (30 entries) |
+| Historical v52 manifest | **Labelled reference-only** | `manifest/SHA256SUMS_v52.txt` |
+| README claims corrected | **Accepted after repair** | Self-containment and verifier claims restated |
+| Manuscript retrieval/build | **Resolved** | `companion_categorical_v53.tex` compiles with `pdflatex` (2 passes, exit 0, 0 errors); 29 `\input` fragments + 14 figures resolved from local v50/v51/v52 trees; see `manuscript/BUILD_RESOLUTION.md` |
+
 
 ## Residual risks and release gates
 

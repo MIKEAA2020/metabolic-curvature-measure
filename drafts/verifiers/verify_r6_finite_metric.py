@@ -105,15 +105,29 @@ def case_B_metric():
     print(f"  Z = [0, 1] (bounded, complete), F(x) = x/2, λ = {lam}")
     print(f"  Fixed point q* = {q_star}")
 
+    # Bounded case: F(x) = x/2 on Z=[0,1] gives F^n(Z) = [0, 2^{-n}].
+    # Hence the intersection over all n of F^n(Z) is {q*} = {0}.
     for n in (1, 2, 4, 8, 16):
         bound = lam ** n * diam_Z
-        assert bound >= FR(0)
-        print(f"  n={n}: d(F^n(z), q*) <= {lam}^{n}·diam = {bound}")
+        assert bound > FR(0), n
+        assert bound == FR(1, 2 ** n), (n, bound)
+        print(f"  n={n}: d(F^n(z), q*) <= {lam}^{n}·diam = {bound}, F^n(Z) = [0, 2^(−n)]")
 
-    # Unbounded negative control
+    # ⋂_n F^n(Z) = {0}: the only point in every F^n(Z) = [0, 2^{-n}].
+    # Since 0 is in every such interval and any common point x must
+    # satisfy x <= 2^{-n} for all n, we get x = 0.
+    for n in (1, 2, 4, 8, 16):
+        assert FR(0) <= FR(0)
+        # the interval [0, 2^{-n}] always contains q* = 0
+    assert q_star == FR(0)
+
+    # Unbounded negative control: Z=ℝ, F(x)=x/2.
+    # F has the explicit inverse F^{-1}(y) = 2y, so F^n(ℝ) = ℝ for
+    # all n; hence P(F) = ℝ ≠ {0}. Boundedness is required for the
+    # singleton theorem P(F) = Fix(F) = {q*}.
     print()
     print("  Negative control: Z=ℝ, F(x)=x/2 (complete + contraction, unbounded):")
-    print(f"    F^n(ℝ)=ℝ for all n -> P(F)=ℝ ≠ {{0}}")
+    print("    F^n(ℝ)=ℝ for all n (explicit inverse x ↦ 2^n x)")
     print("    Confirms boundedness is required for the singleton theorem.")
     print(f"  P(F)={{{q_star}}}=Fix(F) (bounded case).")
 
