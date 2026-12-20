@@ -1,0 +1,4028 @@
+# v54 mathematical closure and revision package
+
+**Target repository:** `MIKEAA2020/metabolic-curvature-measure`  
+**Target branch:** `post-sync-branch`  
+**Manuscript:** `companion_categorical_v53.tex` → proposed v54 revision  
+
+Two particularly important mathematical conclusions:
+
+1. **The general Day/free-module construction can be established without cartesian, symmetric, closed, or locally presentable hypotheses on the small monoidal base.** The clean proof constructs the coherent algebra first and obtains the optic category from its right modules. It does not attempt to manufacture higher coherence from representative-level associativity.
+2. **The coherence law $$c\mapsto c/2$$ admits a stronger resolution than the previous review suggested.** It is a valid positive state-space lift. A controlled CPTP realization with exactly that total real-coherence multiplier is also possible if the off-diagonal extensions of the population kernels are chosen appropriately. However, the original depolarizing second stage and subsequent exact coherence preservation cannot all be retained simultaneously. Moreover, the nonlinear BA stage excludes an autonomous single-copy CPTP realization.
+
+I also found several remaining inconsistencies in the publicly accessible branch that are important for the next revision.
+
+---
+
+## Executive disposition
+
+| # | Pending item | Mathematical resolution | Repository action |
+|---|---|---|---|
+| 1 | Theorem B / Day convolution | **Proof supplied below** | Replace existing proof |
+| 2 | Meta-commentary exclusion | **Preserve requirement** | Keep review material outside manuscript |
+| 3 | CPTP $$c/2$$ section | **Positive lift proved; controlled CPTP construction and no-go theorem supplied** | Insert scoped propositions |
+| 4 | Day category section | **Existing manuscript location identified** | Replace by label, not historical line number |
+| 5 | Two-object variance test | **Complete executable test supplied** | Add to higher-optics fixture |
+| 6 | Meta-commentary grep | **Partial inspection performed; comprehensive check supplied** | Run against final source and PDF |
+| 7 | R6 corrections | **General theorem and stronger hidden-residual theorem supplied** | Replace draft and integrate statements |
+| 8 | Theorem B variance | **Resolved mathematically** | Synchronize every occurrence |
+| 9 | Decision-record traceability | **Specific residual inconsistencies identified and replacement text supplied** | Synchronize record and manifests |
+| 10 | Proof-status synchronization | **Replacement language supplied** | Apply throughout manuscript |
+| 11 | Branch promotion | **Not independently authorized yet** | Requires application, clean rebuild, and final independent review |
+
+**Important distinction:** the mathematical constructions below are proposed replacement proofs, not a claim that the repository has already been modified or that an independent reviewer has ratified their exact final implementation.
+
+---
+
+# Part I — Theorem B and general homotopy-coend optics
+
+## 1. Independent reassessment of the actual Day problem
+
+The earlier review correctly disproved three proposed identities:
+
+$$
+(y(d)\star Q)(e)\cong Q(e\otimes d),
+$$
+
+$$
+A\star A\cong A,
+$$
+
+and
+
+$$
+F_X\star F_Y\cong F_{X\otimes Y}.
+$$
+
+None of those identities is needed for the correct theorem.
+
+The relevant established foundations are:
+
+- coloured and nonsymmetric higher Day convolution;
+- monoidal Yoneda embeddings;
+- homotopy coends and their Fubini theorem;
+- free-module adjunctions for associative algebras in monoidal $$\infty$$-categories.
+
+These are available in the work of Chu–Haugseng, Hinich, Haugseng, and Lurie. In particular, the free-module mapping-space equivalence is an established higher-algebra result, not an additional coherence conjecture. ([arxiv.org](https://arxiv.org/pdf/2006.08269?utm_source=openai#page=12))
+
+The corrected branch draft has already repaired the principal arrow-direction convention, but it retains several technical problems:
+
+- It describes $$Q$$ as a covariant functor on $$E$$ in the representable-convolution formula, although $$Q$$ must be a presheaf.
+- It simultaneously imposes smallness and locally finitely presentable symmetric monoidal closed hypotheses without distinguishing universes or explaining why these stronger assumptions are required.
+- It describes finitely many words under ordinary concatenation as a monoidal category. A finite truncation of the free-word monoid is not closed under concatenation.
+- It states the desired coend and module comparison without constructing the full coherent algebra that makes the comparison meaningful. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/drafts/day_algebra_free_module_proof.md))
+
+The following proof addresses these issues.
+
+---
+
+## 2. Theorem B — corrected general statement
+
+### Theorem B.1 — The optic Day algebra
+
+Let
+
+$$
+(\mathcal V,\otimes,\mathbb 1)
+$$
+
+be a small monoidal $$\infty$$-category.
+
+Let
+
+$$
+\mathcal E=\mathcal V^{op}\times\mathcal V
+$$
+
+with componentwise tensor product, and let
+
+$$
+\mathcal P(\mathcal E)
+=
+\operatorname{Fun}(\mathcal E^{op},\mathcal S)
+$$
+
+be its $$\infty$$-category of space-valued presheaves, equipped with Day convolution.
+
+Then the presheaf
+
+$$
+A(M,C)=\operatorname{Map}_{\mathcal V}(C,M)
+$$
+
+admits a canonical associative unital algebra structure
+
+$$
+A\in\operatorname{Alg}_{E_1}
+\bigl(\mathcal P(\mathcal E),\star\bigr).
+$$
+
+Moreover, there is a canonical equivalence of presheaves
+
+$$
+\boxed{
+A\simeq\int^{R\in\mathcal V}y(R,R).
+}
+$$
+
+Here the displayed coend denotes the diagonal coend of the bifunctor obtained from the Yoneda embedding
+
+$$
+y:\mathcal V^{op}\times\mathcal V
+\longrightarrow
+\mathcal P(\mathcal E).
+$$
+
+No symmetry, cartesian structure, closedness, or existence of colimits in $$\mathcal V$$ is assumed.
+
+---
+
+### Proof
+
+#### Step 1 — Correct variance
+
+For an arrow
+
+$$
+(f,g):(M,C)\longrightarrow(M',C')
+$$
+
+of $$\mathcal E$$, the underlying arrows in $$\mathcal V$$ are
+
+$$
+f:M'\to M,\qquad g:C\to C'.
+$$
+
+Consequently,
+
+$$
+A(f,g):
+\operatorname{Map}_{\mathcal V}(C',M')
+\longrightarrow
+\operatorname{Map}_{\mathcal V}(C,M)
+$$
+
+is given by
+
+$$
+u'\longmapsto f\circ u'\circ g.
+$$
+
+This is the ordinary mapping-space bifunctor, with its variables reordered.
+
+In particular, $$A$$ is contravariant on $$\mathcal E$$, exactly as required.
+
+#### Step 2 — Coherent lax monoidality
+
+For every $$n\geq 0$$, the $$n$$-ary tensor functor of $$\mathcal V$$ induces natural maps
+
+$$
+\begin{aligned}
+&\prod_{i=1}^{n}
+\operatorname{Map}_{\mathcal V}(C_i,M_i)\\
+&\qquad\longrightarrow
+\operatorname{Map}_{\mathcal V}
+\left(
+\bigotimes_{i=1}^{n}C_i,
+\bigotimes_{i=1}^{n}M_i
+\right),
+\end{aligned}
+$$
+
+sending
+
+$$
+(u_1,\ldots,u_n)
+\longmapsto
+u_1\otimes\cdots\otimes u_n.
+$$
+
+The nullary operation selects
+
+$$
+\operatorname{id}_{\mathbb 1}.
+$$
+
+These operations form a lax monoidal functor
+
+$$
+A:\mathcal E^{op}\to\mathcal S^\times.
+$$
+
+The key point is that this is not merely a list of binary operations satisfying a pentagon.
+
+The mapping-space construction is functorial in functors of $$\infty$$-categories and compatible with finite products:
+
+$$
+\operatorname{Map}_{\mathcal V^n}
+\bigl((C_i),(M_i)\bigr)
+\simeq
+\prod_i\operatorname{Map}_{\mathcal V}(C_i,M_i).
+$$
+
+Applying this construction to every operation in the associative monoidal structure of $$\mathcal V$$ transports all substitution, unit, and higher coherence data simultaneously.
+
+Thus the lax associative structure is inherited from the given monoidal $$\infty$$-category.
+
+#### Step 3 — Day algebra
+
+By the operadic universal property of Day convolution, a lax monoidal functor
+
+$$
+\mathcal E^{op}\longrightarrow\mathcal S^\times
+$$
+
+determines an associative algebra object in
+
+$$
+(\mathcal P(\mathcal E),\star).
+$$
+
+The required Day convolution exists because spaces admit small colimits and cartesian product preserves colimits separately in each variable.
+
+The resulting multiplication
+
+$$
+\mu:A\star A\longrightarrow A
+$$
+
+has the following description.
+
+Let
+
+$$
+a=(M_1,C_1),\quad
+b=(M_2,C_2),\quad
+e=(M,C).
+$$
+
+A representative of the Day convolution at $$e$$ consists of
+
+$$
+u_i:C_i\to M_i
+$$
+
+and an arrow
+
+$$
+e\to a\otimes b
+$$
+
+in $$\mathcal E$$, equivalently
+
+$$
+p:M_1\otimes M_2\to M,
+\qquad
+r:C\to C_1\otimes C_2.
+$$
+
+Its image under multiplication is
+
+$$
+\boxed{
+p\circ(u_1\otimes u_2)\circ r:C\to M.
+}
+$$
+
+The unit
+
+$$
+\eta:y(\mathbb 1,\mathbb 1)\to A
+$$
+
+is classified by
+
+$$
+\operatorname{id}_{\mathbb 1}
+\in
+A(\mathbb 1,\mathbb 1).
+$$
+
+The associative algebra coherences are supplied by the Day-convolution correspondence used above.
+
+Neither $$\mu$$ nor $$\eta$$ is claimed to be an equivalence.
+
+#### Step 4 — The diagonal coend
+
+Evaluation of presheaves preserves colimits.
+
+Thus
+
+$$
+\begin{aligned}
+\left(\int^R y(R,R)\right)(M,C)
+&\simeq
+\int^R
+\operatorname{Map}_{\mathcal E}
+\bigl((M,C),(R,R)\bigr)\\
+&\simeq
+\int^R
+\operatorname{Map}_{\mathcal V}(R,M)
+\times
+\operatorname{Map}_{\mathcal V}(C,R).
+\end{aligned}
+$$
+
+The homotopy co-Yoneda lemma gives
+
+$$
+\int^R
+\operatorname{Map}_{\mathcal V}(R,M)
+\times
+\operatorname{Map}_{\mathcal V}(C,R)
+\simeq
+\operatorname{Map}_{\mathcal V}(C,M).
+$$
+
+The equivalence is induced by composition and is natural in both $$M$$ and $$C$$.
+
+Therefore
+
+$$
+\boxed{
+A\simeq\int^R y(R,R).
+}
+$$
+
+This proves Theorem B.1. $$\square$$
+
+The use of the operadic Day correspondence and homotopy co-Yoneda here is essential: it replaces an unsupported appeal to binary associativity by existing higher-categorical infrastructure. ([arxiv.org](https://arxiv.org/pdf/2006.08269?utm_source=openai#page=12))
+
+---
+
+## 3. Theorem B.2 — free modules and general optics
+
+For $$X=(M,C)\in\mathcal E$$, define the free right $$A$$-module
+
+$$
+F_X=y(X)\star A.
+$$
+
+Let $$\mathsf O$$ be a small collection of interface objects.
+
+Let
+
+$$
+\mathcal F_A(\mathsf O)
+\subseteq
+\operatorname{RMod}_A(\mathcal P(\mathcal E))
+$$
+
+be the full subcategory spanned by these free modules.
+
+Define
+
+$$
+\boxed{
+\mathsf{Opt}_{\mathcal V}(\mathsf O)
+=
+\mathcal F_A(\mathsf O)^{op}.
+}
+$$
+
+If distinct interface labels must be retained, take the corresponding labelled model equivalent to this full subcategory.
+
+Then, naturally in
+
+$$
+X=(M,C),\qquad Y=(M',C'),
+$$
+
+there are equivalences
+
+$$
+\boxed{
+\begin{aligned}
+\operatorname{Map}_{\mathsf{Opt}_{\mathcal V}}(X,Y)
+&\simeq
+\operatorname{Map}_{\operatorname{RMod}_A}(F_Y,F_X)\\
+&\simeq F_X(Y)\\
+&\simeq
+\int^{R\in\mathcal V}
+\operatorname{Map}_{\mathcal V}(M\otimes R,M')
+\times
+\operatorname{Map}_{\mathcal V}(C',C\otimes R).
+\end{aligned}
+}
+$$
+
+### Proof
+
+By the free-right-module adjunction,
+
+$$
+\begin{aligned}
+\operatorname{Map}_{\operatorname{RMod}_A}
+(F_Y,F_X)
+&\simeq
+\operatorname{Map}_{\mathcal P(\mathcal E)}
+(y(Y),UF_X)\\
+&\simeq
+UF_X(Y).
+\end{aligned}
+$$
+
+Here $$U$$ denotes the forgetful functor, and the second equivalence is Yoneda.
+
+The right-module version follows equivalently from the left-module result with the tensor order reversed. The relevant free-module adjunction is established in *Higher Algebra*, §4.2.4, especially Corollaries 4.2.4.6 and 4.2.4.8. ([math.ias.edu](https://www.math.ias.edu/~lurie/papers/HA.pdf))
+
+Since Day convolution preserves colimits separately,
+
+$$
+\begin{aligned}
+UF_X
+&=y(X)\star A\\
+&\simeq
+y(X)\star\left(\int^R y(R,R)\right)\\
+&\simeq
+\int^R y(X)\star y(R,R).
+\end{aligned}
+$$
+
+The monoidal Yoneda equivalence gives
+
+$$
+y(X)\star y(R,R)
+\simeq
+y(X\otimes(R,R)).
+$$
+
+Consequently,
+
+$$
+UF_X\simeq
+\int^R
+y(M\otimes R,C\otimes R).
+$$
+
+Evaluate at $$Y$$:
+
+$$
+\begin{aligned}
+UF_X(Y)
+&\simeq
+\int^R
+\operatorname{Map}_{\mathcal E}
+\bigl(
+(M',C'),
+(M\otimes R,C\otimes R)
+\bigr)\\
+&\simeq
+\int^R
+\operatorname{Map}_{\mathcal V}(M\otimes R,M')
+\times
+\operatorname{Map}_{\mathcal V}(C',C\otimes R).
+\end{aligned}
+$$
+
+This is exactly the required optic mapping space.
+
+$$\square$$
+
+---
+
+## 4. Theorem B.3 — identification of composition and higher coherence
+
+Establishing the mapping-space formula alone is insufficient. The composition must correspond to the optic residual composition, and the construction must supply all higher coherences.
+
+### Statement
+
+Let
+
+$$
+X=(M,C),\quad Y=(M',C'),\quad Z=(M'',C'').
+$$
+
+Suppose an optic $$X\to Y$$ is represented by
+
+$$
+(R,f,g)
+$$
+
+with
+
+$$
+f:M\otimes R\to M',
+\qquad
+g:C'\to C\otimes R,
+$$
+
+and an optic $$Y\to Z$$ is represented by
+
+$$
+(S,f',g')
+$$
+
+with
+
+$$
+f':M'\otimes S\to M'',
+\qquad
+g':C''\to C'\otimes S.
+$$
+
+Then the composition induced by the opposite free-module category is represented by
+
+$$
+\boxed{
+(R\otimes S,\widetilde f,\widetilde g)
+}
+$$
+
+where
+
+$$
+\widetilde f
+=
+f'\circ(f\otimes\operatorname{id}_S)
+\circ\alpha^{-1}_{M,R,S}
+$$
+
+and
+
+$$
+\widetilde g
+=
+\alpha_{C,R,S}
+\circ(g\otimes\operatorname{id}_S)
+\circ g'.
+$$
+
+The unit is represented by
+
+$$
+(\mathbb 1,\rho_M,\rho_C^{-1}).
+$$
+
+### Proof
+
+Under the mapping-space equivalence of Theorem B.2, the first optic classifies a map
+
+$$
+u:y(Y)\to y(X)\star A.
+$$
+
+Its free right-module extension is the composite
+
+$$
+\begin{aligned}
+y(Y)\star A
+&\xrightarrow{u\star\operatorname{id}_A}
+(y(X)\star A)\star A\\
+&\simeq
+y(X)\star(A\star A)\\
+&\xrightarrow{\operatorname{id}\star\mu}
+y(X)\star A.
+\end{aligned}
+$$
+
+Write this module map as
+
+$$
+\widehat u:F_Y\to F_X.
+$$
+
+Likewise the second optic gives
+
+$$
+v:y(Z)\to F_Y
+$$
+
+and its extension
+
+$$
+\widehat v:F_Z\to F_Y.
+$$
+
+The composite optic is classified by
+
+$$
+y(Z)\xrightarrow{v}F_Y
+\xrightarrow{\widehat u}F_X.
+$$
+
+Using the diagonal coend decomposition, the first representative supplies a factor $$y(R,R)$$, and the second supplies a factor $$y(S,S)$$.
+
+Their product under the multiplication of $$A$$ is induced by
+
+$$
+y(R,R)\star y(S,S)
+\simeq
+y(R\otimes S,R\otimes S)
+\longrightarrow A,
+$$
+
+where the final map is classified by
+
+$$
+\operatorname{id}_{R\otimes S}.
+$$
+
+Thus the residual tensor order is $$R\otimes S$$, not $$S\otimes R$$.
+
+Expanding the resulting arrow
+
+$$
+Z\to X\otimes(R\otimes S,R\otimes S)
+$$
+
+in $$\mathcal E$$ gives exactly $$\widetilde f,\widetilde g$$.
+
+The identity module map is classified by the algebra unit and gives the stated unit representative.
+
+All these maps are maps in the actual $$\infty$$-category of right modules. Therefore all higher associativity and unit coherences are inherited from that category.
+
+No separate inference from a binary pentagon to arbitrary higher coherence is necessary.
+
+$$\square$$
+
+---
+
+## 5. The remaining equivalence-of-$$\infty$$-categories qualification
+
+There is a logical distinction worth preserving in the manuscript.
+
+The preceding construction proves:
+
+> There exists an $$\infty$$-category of optics with the prescribed homotopy-coend mapping spaces and residual composition. A model is the opposite of the specified full subcategory of free right modules.
+
+It does **not**, by itself, prove an equivalence with an independently defined second optic $$\infty$$-category whose complete higher structure has not been specified.
+
+If the manuscript wants a genuine comparison theorem, use the following.
+
+### Corollary B.4 — Comparison criterion
+
+Let $$\mathcal C$$ be a separately constructed $$\infty$$-category with the same interface labels.
+
+Suppose there is a functor
+
+$$
+J:\mathcal C
+\longrightarrow
+\mathcal F_A(\mathsf O)^{op}
+$$
+
+such that:
+
+1. $$J(X)=F_X$$;
+2. its maps on mapping spaces are the equivalences of Theorem B.2;
+3. these equivalences are induced by the coherent free-module extension construction.
+
+Then $$J$$ is an equivalence of $$\infty$$-categories.
+
+### Proof
+
+Condition 2 implies full faithfulness.
+
+Condition 1 implies essential surjectivity onto the full subcategory generated by the $$F_X$$.
+
+A fully faithful and essentially surjective functor of $$\infty$$-categories is an equivalence. $$\square$$
+
+**Do not replace condition 3 with an assertion that the binary composition formulas agree.** Agreement on binary representatives is not, in general, enough to construct an $$\infty$$-functor.
+
+For the current manuscript, the simplest approach is to adopt the Day-module category as the construction itself.
+
+---
+
+## 6. Why the earlier counterexamples do not obstruct the corrected theorem
+
+In the free-word monoid, for a diagonal word $$w$$,
+
+$$
+(A\star A)(w,w)
+\simeq
+\coprod_{uv=w}\{*\}.
+$$
+
+Hence
+
+$$
+|(A\star A)(w,w)|=|w|+1,
+$$
+
+while
+
+$$
+|A(w,w)|=1.
+$$
+
+Multiplication sends every splitting to the single diagonal witness.
+
+This is a legitimate algebra multiplication.
+
+The fact that multiplication is not invertible is completely compatible with the construction of free right modules.
+
+Similarly,
+
+$$
+(y(d)\star Q)(e)
+\simeq
+\int^b Q(b)\times\operatorname{Map}_{\mathcal E}(e,d\otimes b)
+$$
+
+is the correct representable-Day formula. The new proof uses precisely this residual information.
+
+**The revised theorem does not contradict the earlier independent rejection. It avoids all three disproved assertions.**
+
+---
+
+## 7. Required manuscript integration location
+
+Contrary to the statement that no Day content exists in the public v53 source, the version I retrieved contains a Day-convolution paragraph around lines **8769–8783**.
+
+It explicitly takes
+
+$$
+\mathcal E=\mathcal V\times\mathcal V^{op},
+$$
+
+which is the wrong variance for the indicated presheaf.
+
+The theorem begins around line 8675 with the label
+
+```latex
+\label{thm:monoidal-homotopy-optics}
+```
+
+and is followed around line 8791 by the selected-feedback non-implication remark. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+Your local source may differ from the retrieved public snapshot, or a literal search for a particular heading may have missed the hyphenated form.
+
+**Use structural anchors rather than historical line numbers.**
+
+Recommended replacement boundary:
+
+```latex
+\begin{theorem}[Homotopy-coend optics in a monoidal $\infty$-category]
+\label{thm:monoidal-homotopy-optics}
+```
+
+through the end of its proof, immediately before:
+
+```latex
+\begin{remark}[Non-implication for selected feedback]
+```
+
+Use the following internal labels:
+
+```latex
+\label{lem:optic-day-algebra}
+\label{lem:optic-free-module-evaluation}
+\label{thm:monoidal-homotopy-optics}
+\label{cor:optic-day-composition}
+```
+
+Preserve the existing main theorem label so that earlier references remain valid.
+
+### Bibliographic additions
+
+The revised proof should cite primary references for:
+
+- Chu and Haugseng, *Free algebras through Day convolution*.
+- Hinich, *Colimits in enriched $$\infty$$-categories and Day convolution*.
+- Haugseng, *On (co)ends in $$\infty$$-categories*.
+- Lurie, *Higher Algebra*, §4.2.4.
+
+These references support the underlying machinery; the application to the specific variance convention and residual construction is the argument given above. ([arxiv.org](https://arxiv.org/pdf/2006.08269?utm_source=openai#page=12))
+
+---
+
+# Part II — The quantum coherence problem
+
+## 8. Correct terminology and distinction
+
+The standard acronym is **CPTP**, meaning completely positive and trace-preserving, not CPTC.
+
+The existing manuscript already distinguishes a CPTP feedback operation from the generally nonlinear state-dependent update that may result when parameters depend on the current state. That distinction is directly relevant here. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+There are four different mathematical claims:
+
+1. The scalar-coherence map preserves density-matrix positivity.
+2. The entire map is one linear CPTP channel.
+3. The map is realized by a family of CPTP channels with externally supplied classical parameters.
+4. The original specified seven stage channels preserve the claimed coherence at every intermediate stage.
+
+These claims are not equivalent.
+
+---
+
+## 9. Proposition Q.1 — exact positive coherence lift
+
+Let
+
+$$
+Z=[1/8,7/8]
+$$
+
+and let
+
+$$
+\mathscr D_Z=
+\left\{
+(q,c):
+q\in Z,\ c\in\mathbb R,\ c^2\le q(1-q)
+\right\}.
+$$
+
+Associate to $$(q,c)$$ the real-coherence density matrix
+
+$$
+\rho(q,c)=
+\begin{pmatrix}
+1-q&c\\
+c&q
+\end{pmatrix}.
+$$
+
+Let $$F:Z\to Z$$ be the seven-stage scalar cycle.
+
+Define
+
+$$
+\boxed{
+F_c(q,c)=(F(q),c/2).
+}
+$$
+
+Then $$F_c$$ preserves $$\mathscr D_Z$$, and its output satisfies the uniform determinant bound
+
+$$
+\boxed{
+\det\rho(F(q),c/2)\ge\frac3{64}.
+}
+$$
+
+### Proof
+
+Since the input is positive,
+
+$$
+c^2\le q(1-q)\le\frac14.
+$$
+
+Therefore
+
+$$
+\frac{c^2}{4}\le\frac1{16}.
+$$
+
+Since $$F(q)\in Z$$,
+
+$$
+F(q)(1-F(q))\ge\frac7{64}.
+$$
+
+Subtracting,
+
+$$
+\det\rho(F(q),c/2)
+=
+F(q)(1-F(q))-\frac{c^2}{4}
+\ge
+\frac7{64}-\frac4{64}
+=
+\frac3{64}.
+$$
+
+$$\square$$
+
+### Stagewise version
+
+The stipulated extension
+
+$$
+\widehat T_i(q,c)=
+\begin{cases}
+(T_i(q),c/2),&i=2,\\
+(T_i(q),c),&i\ne2,
+\end{cases}
+$$
+
+preserves admissibility along the reachable sequence.
+
+Indeed, after stage two,
+
+$$
+|c|_{\rm new}\le\frac14.
+$$
+
+Every subsequent population parameter remains in $$Z$$, where
+
+$$
+\sqrt{q(1-q)}\ge\frac{\sqrt7}{8}>\frac14.
+$$
+
+Thus all intermediate reachable matrices are positive.
+
+This proves the exact positive-lift statement requested in the original independent review.
+
+It does not yet prove a CPTP extension of each stage.
+
+---
+
+## 10. Proposition Q.2 — contraction and an exact fixed-state identification
+
+This is an additional useful consequence not required in the earlier review.
+
+### Statement
+
+Suppose
+
+$$
+\operatorname{Lip}(F)\le\frac18.
+$$
+
+Then $$F_c$$ is a contraction of $$\mathscr D_Z$$ in the Euclidean coordinate metric
+
+$$
+d((q,c),(r,d))
+=
+\sqrt{(q-r)^2+(c-d)^2}
+$$
+
+with exact Lipschitz constant $$1/2$$.
+
+It has the unique fixed state
+
+$$
+\boxed{
+\rho^*=
+\begin{pmatrix}
+1-q^*&0\\
+0&q^*
+\end{pmatrix},
+}
+$$
+
+where $$q^*$$ is the unique scalar fixed point.
+
+### Proof
+
+For any two admissible states,
+
+$$
+\begin{aligned}
+d(F_c(q,c),F_c(r,d))^2
+&=
+|F(q)-F(r)|^2+\frac14|c-d|^2\\
+&\le
+\frac1{64}|q-r|^2+\frac14|c-d|^2\\
+&\le
+\frac14d((q,c),(r,d))^2.
+\end{aligned}
+$$
+
+Hence the Lipschitz constant is at most $$1/2$$.
+
+Taking two different coherence values at the same $$q$$ attains $$1/2$$.
+
+The carrier is a closed subset of a compact rectangle and is therefore complete.
+
+The contraction principle gives a unique fixed point.
+
+The fixed-point equations are
+
+$$
+F(q)=q,\qquad c/2=c,
+$$
+
+so $$q=q^*$$ and $$c=0$$. $$\square$$
+
+### Exact trace-distance interpretation
+
+For two real-coherence states,
+
+$$
+\rho(q,c)-\rho(r,d)
+=
+\begin{pmatrix}
+r-q&c-d\\
+c-d&q-r
+\end{pmatrix}.
+$$
+
+Its eigenvalues are
+
+$$
+\pm\sqrt{(q-r)^2+(c-d)^2}.
+$$
+
+Consequently,
+
+$$
+\frac12\|\rho(q,c)-\rho(r,d)\|_1
+=
+\sqrt{(q-r)^2+(c-d)^2}.
+$$
+
+Therefore the preceding contraction constant is also the **exact trace-distance contraction constant of the nonlinear lifted map on this restricted carrier**.
+
+This provides a genuine quantitative extension of the scalar contraction result.
+
+---
+
+## 11. Theorem Q.3 — impossibility of one autonomous CPTP realization
+
+### Statement
+
+There is no single linear CPTP channel $$\Phi$$ on a qubit satisfying
+
+$$
+\Phi(\rho(q,c))
+=
+\rho(F(q),c/2)
+$$
+
+for every admissible $$(q,c)\in\mathscr D_Z$$.
+
+There is likewise no single linear qubit channel realizing the BA population update $$T_5(q)$$ on every diagonal state in the interval.
+
+### Proof
+
+Restrict to $$c=0$$.
+
+Then
+
+$$
+\rho(q,0)
+=
+(1-q)|0\rangle\langle0|
++
+q|1\rangle\langle1|.
+$$
+
+If $$\Phi$$ is linear, the probability of output state $$1$$ is
+
+$$
+\operatorname{tr}
+\left(
+|1\rangle\langle1|\Phi(\rho(q,0))
+\right)
+=
+a+(b-a)q
+$$
+
+for constants $$a,b$$.
+
+Thus any such output population is affine in $$q$$.
+
+But
+
+$$
+T_5(q)=
+\frac12
+\left(
+\frac q{2-q}+\frac{2q}{1+q}
+\right)
+$$
+
+has derivative
+
+$$
+T_5'(q)
+=
+\frac1{(2-q)^2}+\frac1{(1+q)^2},
+$$
+
+which is nonconstant.
+
+Similarly,
+
+$$
+F'(q)
+=
+-\frac{288}{5}
+\left(
+\frac1{(35+6q)^2}
++
+\frac1{(37-6q)^2}
+\right)
+$$
+
+is nonconstant.
+
+Neither $$T_5$$ nor $$F$$ is affine, contradicting the necessary linear-channel property. $$\square$$
+
+### Stronger finite-copy obstruction
+
+The obstruction persists if one permits any fixed finite number $$n$$ of independent identical input copies and a deterministic CPTP operation followed by a fixed measurement.
+
+For diagonal inputs,
+
+$$
+\rho(q,0)^{\otimes n}
+$$
+
+has entries that are polynomials in $$q$$ of degree at most $$n$$.
+
+Linearity of the operation and measurement implies that its output probability is also a polynomial of degree at most $$n$$.
+
+The rational map $$T_5$$ is not a polynomial: its rational continuation has nonremovable poles at $$q=2$$ and $$q=-1$$.
+
+The same applies to the composite $$F$$.
+
+Equality on any nonempty interval would imply an identity of rational functions, which is impossible.
+
+Thus
+
+$$
+\boxed{
+\text{No finite-copy deterministic, parameter-independent CPTP scheme}
+}
+$$
+
+can exactly produce these population updates on the full interval.
+
+This does not exclude approximation, external classical control, or conditional postselection.
+
+---
+
+## 12. Theorem Q.4 — sharp coherence capacity of a binary population channel
+
+This is the useful new mathematical ingredient for resolving the $$c/2$$ issue.
+
+Let
+
+$$
+T(q)=a+(b-a)q,\qquad 0\le a,b\le1.
+$$
+
+Consider a qubit CPTP channel satisfying
+
+$$
+\Phi(\rho(q,c))
+=
+\rho(T(q),\eta c)
+$$
+
+for all real-coherence states in a nonempty parameter region with interior.
+
+Define
+
+$$
+\boxed{
+\kappa(a,b)
+=
+\sqrt{(1-a)b}
++
+\sqrt{a(1-b)}.
+}
+$$
+
+### Theorem
+
+Such a CPTP extension exists if and only if
+
+$$
+\boxed{
+|\eta|\le\kappa(a,b).
+}
+$$
+
+Furthermore,
+
+$$
+\kappa(a,b)\le1,
+$$
+
+with equality precisely when
+
+$$
+a+b=1.
+$$
+
+The Choi positivity characterization used in the proof is standard; the two-block capacity and its application below follow by direct calculation. ([johnwatrous.com](https://johnwatrous.com/wp-content/uploads/TQI.pdf?utm_source=openai#page=97))
+
+### Proof — necessity
+
+Write
+
+$$
+B=\Phi(|0\rangle\langle1|).
+$$
+
+The specified population action implies
+
+$$
+\Phi(|0\rangle\langle0|)
+=
+\begin{pmatrix}
+1-a&0\\
+0&a
+\end{pmatrix},
+$$
+
+and
+
+$$
+\Phi(|1\rangle\langle1|)
+=
+\begin{pmatrix}
+1-b&0\\
+0&b
+\end{pmatrix}.
+$$
+
+Although the original domain need not include $$q=0,1$$, linearity and agreement on a nonempty interval determine these endpoint values.
+
+The Choi matrix is
+
+$$
+J_\Phi=
+\begin{pmatrix}
+\Phi(|0\rangle\langle0|)&B\\
+B^\dagger&\Phi(|1\rangle\langle1|)
+\end{pmatrix}.
+$$
+
+Positive semidefiniteness of its principal minors gives
+
+$$
+|B_{01}|^2\le(1-a)b,
+$$
+
+and
+
+$$
+|B_{10}|^2\le a(1-b).
+$$
+
+The real-coherence multiplier satisfies
+
+$$
+\eta=B_{01}+\overline{B_{10}}.
+$$
+
+Therefore
+
+$$
+|\eta|
+\le
+|B_{01}|+|B_{10}|
+\le
+\sqrt{(1-a)b}+\sqrt{a(1-b)}.
+$$
+
+### Proof — sufficiency
+
+Choose real numbers $$u,v$$ satisfying
+
+$$
+u+v=\eta,
+$$
+
+$$
+u^2\le(1-a)b,
+\qquad
+v^2\le a(1-b).
+$$
+
+Such numbers exist whenever $$|\eta|\le\kappa(a,b)$$.
+
+For example, if $$\kappa(a,b)>0$$, choose
+
+$$
+u=
+\eta\frac{\sqrt{(1-a)b}}{\kappa(a,b)},
+\qquad
+v=
+\eta\frac{\sqrt{a(1-b)}}{\kappa(a,b)}.
+$$
+
+If $$\kappa=0$$, choose $$u=v=0$$.
+
+Define the Choi matrix
+
+$$
+\boxed{
+J_{a,b,u,v}=
+\begin{pmatrix}
+1-a&0&0&u\\
+0&a&v&0\\
+0&v&1-b&0\\
+u&0&0&b
+\end{pmatrix}.
+}
+$$
+
+After a simultaneous permutation of rows and columns, this is the direct sum of
+
+$$
+\begin{pmatrix}
+1-a&u\\
+u&b
+\end{pmatrix}
+$$
+
+and
+
+$$
+\begin{pmatrix}
+a&v\\
+v&1-b
+\end{pmatrix}.
+$$
+
+The determinant inequalities establish positive semidefiniteness.
+
+The output partial trace is the identity, proving trace preservation.
+
+The induced map sends the complex off-diagonal entry $$z$$ to
+
+$$
+uz+v\bar z,
+$$
+
+and therefore sends real $$c$$ to
+
+$$
+(u+v)c=\eta c.
+$$
+
+Finally,
+
+$$
+\kappa(a,b)
+=
+\left\langle
+(\sqrt{1-a},\sqrt a),
+(\sqrt b,\sqrt{1-b})
+\right\rangle.
+$$
+
+Both vectors have norm one, so Cauchy–Schwarz yields
+
+$$
+\kappa(a,b)\le1.
+$$
+
+Equality holds exactly when the two nonnegative unit vectors agree, equivalently
+
+$$
+1-a=b.
+$$
+
+$$\square$$
+
+---
+
+## 13. Consequence — why the original prescribed CPTP stage sequence fails
+
+For stage three,
+
+$$
+a=\frac13,\qquad b=\frac56.
+$$
+
+Its sharp real-coherence capacity is
+
+$$
+\begin{aligned}
+\kappa_3
+&=
+\sqrt{\frac23\frac56}
++
+\sqrt{\frac13\frac16}\\
+&=
+\frac{\sqrt5}{3}+\frac{\sqrt2}{6}\\
+&=
+\frac{2\sqrt5+\sqrt2}{6}\\
+&<1.
+\end{aligned}
+$$
+
+Thus no fixed CPTP channel having this population action can preserve real coherence exactly.
+
+If stage two is fixed to the depolarizing channel
+
+$$
+\rho(q,c)\longmapsto
+\rho\left(\frac14+\frac q2,\frac c2\right),
+$$
+
+and all later stages have the qubit, real-coherence multiplier form of Theorem Q.4, then
+
+$$
+|\eta_{\rm cycle}|
+\le
+\frac12\kappa_3
+<
+\frac12.
+$$
+
+In fact,
+
+$$
+\boxed{
+|\eta_{\rm cycle}|
+\le
+\frac{2\sqrt5+\sqrt2}{12}
+\approx0.490529.
+}
+$$
+
+This is an obstruction even before accounting for other stages that might have strict coherence loss.
+
+Therefore the desired combination
+
+- fixed original depolarizing stage two;
+- original stage-three population kernel;
+- exact preservation of coherence after stage two;
+- total CPTP coherence multiplier $$1/2$$;
+
+is impossible in this class.
+
+The positive state-space lift of Proposition Q.1 remains valid.
+
+---
+
+## 14. Theorem Q.5 — constructive controlled CPTP realization with exact $$c/2$$
+
+A stronger alternative is available if the specified scalar population maps, rather than their particular off-diagonal implementations, are the invariant contract.
+
+For each stage choose a channel of the Choi form in Theorem Q.4.
+
+Use the sequential BA kernel
+
+$$
+a_5(q)=\frac{q}{2(1+q)},
+$$
+
+$$
+b_5(q)=
+1-\frac{1-q}{2(2-q)}.
+$$
+
+The parameter $$q$$ is supplied externally as the synchronized incoming BA-stage population.
+
+Choose the following coefficients:
+
+| Stage | $$a$$ | $$b$$ | $$u$$ | $$v$$ | Real-coherence multiplier |
+|---|---:|---:|---:|---:|---:|
+| 1 | $$0$$ | $$1$$ | $$1$$ | $$0$$ | $$1$$ |
+| 2 | $$1/4$$ | $$3/4$$ | $$3/4$$ | $$1/4$$ | $$1$$ |
+| 3 | $$1/3$$ | $$5/6$$ | $$7/10$$ | $$1/20$$ | $$3/4$$ |
+| 4 | $$1$$ | $$0$$ | $$0$$ | $$1$$ | $$1$$ |
+| 5 | $$a_5(q)$$ | $$b_5(q)$$ | $$2/3$$ | $$0$$ | $$2/3$$ |
+| 6 | $$1/10$$ | $$9/10$$ | $$9/10$$ | $$1/10$$ | $$1$$ |
+| 7 | $$1/4$$ | $$3/4$$ | $$3/4$$ | $$1/4$$ | $$1$$ |
+
+### Verification
+
+For stages one, two, four, six and seven, the two Choi inequalities are immediate, generally with equality.
+
+For stage three,
+
+$$
+u^2=\frac{49}{100}<\frac59=(1-a)b,
+$$
+
+and
+
+$$
+v^2=\frac1{400}<\frac1{18}=a(1-b).
+$$
+
+For stage five, on $$Z$$,
+
+$$
+a_5(q)\le\frac7{30},
+\qquad
+b_5(q)\ge\frac{23}{30}.
+$$
+
+Therefore
+
+$$
+(1-a_5(q))b_5(q)
+\ge
+\frac{529}{900}
+>
+\frac49=u^2.
+$$
+
+The other inequality is immediate because $$v=0$$.
+
+Every frozen-parameter channel is CPTP.
+
+The stage-five population output is
+
+$$
+(1-q)a_5(q)+qb_5(q)=T_5(q).
+$$
+
+The total real-coherence multiplier is
+
+$$
+\begin{aligned}
+\eta_{\rm cycle}
+&=
+1\cdot1\cdot\frac34\cdot1
+\cdot\frac23\cdot1\cdot1\\
+&=\boxed{\frac12}.
+\end{aligned}
+$$
+
+Hence this controlled realization gives exactly
+
+$$
+\boxed{
+(q,c)\longmapsto(F(q),c/2).
+}
+$$
+
+### Scope
+
+This construction retains all seven population updates.
+
+It changes the off-diagonal implementations, especially the second stage. That stage is now the bit-flip mixture
+
+$$
+\Phi_2(\rho)
+=
+\frac34\rho+\frac14X\rho X,
+$$
+
+rather than the original depolarizing channel.
+
+For real coherence, this mixture preserves $$c$$, while still implementing
+
+$$
+q\longmapsto\frac14+\frac q2.
+$$
+
+Stage five is classically controlled by the known population parameter.
+
+Thus the complete nonlinear map is **not** one autonomous CPTP channel on an unknown input state.
+
+This construction improves upon the earlier $$c/32$$ example: that example was one possible controlled realization, not a universal coherence restriction.
+
+---
+
+## 15. Executable exact-rational CPTP checker
+
+Recommended addition:
+
+```text
+drafts/verifiers/verify_cptp_coherence.py
+```
+
+```python
+from fractions import Fraction as Q
+from functools import reduce
+from operator import mul
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+LO = Q(1, 8)
+HI = Q(7, 8)
+
+
+def check_choi(a, b, u, v):
+    require(0 <= a <= 1, "invalid a")
+    require(0 <= b <= 1, "invalid b")
+
+    # Exact positivity of both 2x2 Choi blocks.
+    require(
+        (1-a)*b - u*u >= 0,
+        ("first Choi block", a, b, u)
+    )
+    require(
+        a*(1-b) - v*v >= 0,
+        ("second Choi block", a, b, v)
+    )
+
+    # Output partial trace.
+    require((1-a)+a == 1, "trace column 0")
+    require((1-b)+b == 1, "trace column 1")
+
+    return u + v
+
+
+def t5(q):
+    return (q/(2-q) + 2*q/(1+q))/2
+
+
+def ba_parameters(q):
+    a = q/(2*(1+q))
+    b = 1-(1-q)/(2*(2-q))
+    return a, b
+
+
+def population(a, b, q):
+    return (1-q)*a + q*b
+
+
+def stage_data(q4):
+    a5, b5 = ba_parameters(q4)
+
+    return [
+        (Q(0), Q(1), Q(1), Q(0)),
+        (Q(1,4), Q(3,4), Q(3,4), Q(1,4)),
+        (Q(1,3), Q(5,6), Q(7,10), Q(1,20)),
+        (Q(1), Q(0), Q(0), Q(1)),
+        (a5, b5, Q(2,3), Q(0)),
+        (Q(1,10), Q(9,10), Q(9,10), Q(1,10)),
+        (Q(1,4), Q(3,4), Q(3,4), Q(1,4)),
+    ]
+
+
+def scalar_stages(q):
+    xs = [q]
+
+    xs.append(xs[-1])
+    xs.append(Q(1,4) + xs[-1]/2)
+    xs.append(Q(1,3) + xs[-1]/2)
+    xs.append(1-xs[-1])
+    xs.append(t5(xs[-1]))
+    xs.append(Q(1,10) + Q(4,5)*xs[-1])
+    xs.append(Q(1,4) + xs[-1]/2)
+
+    return xs
+
+
+def check_cycle(q):
+    xs = scalar_stages(q)
+    stages = stage_data(xs[4])
+
+    multipliers = []
+
+    for i, (a,b,u,v) in enumerate(stages):
+        eta = check_choi(a,b,u,v)
+        multipliers.append(eta)
+
+        require(
+            population(a,b,xs[i]) == xs[i+1],
+            ("incorrect population", i+1, q)
+        )
+
+    require(
+        reduce(mul, multipliers, Q(1)) == Q(1,2),
+        ("incorrect total coherence", q)
+    )
+
+    for c0 in (Q(0), Q(1,8), -Q(1,8), Q(1,4)):
+        if c0*c0 > q*(1-q):
+            continue
+
+        c = c0
+
+        for i, eta in enumerate(multipliers):
+            c *= eta
+
+            require(
+                c*c <= xs[i+1]*(1-xs[i+1]),
+                ("intermediate positivity", i+1, q, c0)
+            )
+
+        require(c == c0/2, "incorrect coherence output")
+
+
+def check_uniform_ba_bound():
+    # Monotonicity of a and b is proved analytically.
+    a_hi, _ = ba_parameters(HI)
+    _, b_lo = ba_parameters(LO)
+
+    require(a_hi == Q(7,30), "a endpoint")
+    require(b_lo == Q(23,30), "b endpoint")
+
+    require(
+        (1-a_hi)*b_lo == Q(529,900),
+        "uniform BA Choi bound"
+    )
+
+    require(
+        Q(529,900) > Q(4,9),
+        "BA coherence margin"
+    )
+
+
+def check_negative_controls():
+    rejected = False
+
+    try:
+        check_choi(Q(1,3), Q(5,6), Q(1), Q(0))
+    except AssertionError:
+        rejected = True
+
+    require(rejected, "invalid stage-three Choi accepted")
+
+    # Sharp stage-three capacity squared is
+    # (22 + 4 sqrt(10))/36 < 1.
+    # Equivalent positive rational comparison:
+    # 4 sqrt(10) < 14.
+    require(
+        16*10 < 14*14,
+        "stage-three capacity must be strictly below one"
+    )
+
+    # The BA map must not be affine.
+    a = Q(1,8)
+    b = Q(1,2)
+    m = (a+b)/2
+
+    require(
+        2*t5(m) != t5(a)+t5(b),
+        "BA unexpectedly affine on witness interval"
+    )
+
+
+if __name__ == "__main__":
+    check_uniform_ba_bound()
+    check_negative_controls()
+
+    for i in range(65):
+        q = LO + (HI-LO)*Q(i,64)
+        check_cycle(q)
+
+    print("CPTP coherence regression checks passed.")
+```
+
+This checker uses only rational arithmetic. It tests the Choi-block determinants, actual seven-stage populations, total coherence, intermediate positivity, and negative controls.
+
+It must still be executed locally; the analytic proof above, rather than the finite grid, establishes the universal result.
+
+---
+
+# Part III — General R6 and hidden residuals
+
+## 16. Current R6 draft status
+
+The retrieved `drafts/r6_finite_equalizer.md` already contains:
+
+- the boundedness assumption;
+- the unbounded counterexample;
+- the distinction between persistent images and periodic points;
+- the weak-residual warning;
+- the Fisher-coordinate contraction estimate.
+
+Consequently, the most serious original R6 error has already been partially repaired in the accessible branch.
+
+However, the draft still does not supply a complete general cyclic-limit theorem or an exact hidden-residual construction. It also calls boundedness necessary, which is too strong: boundedness is sufficient but not individually necessary for every contraction. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/drafts/r6_finite_equalizer.md))
+
+The following replaces the remaining incomplete argument.
+
+---
+
+## 17. Theorem R6.1 — equalizer of a finite directed cycle
+
+Let $$\mathcal C$$ be an ordinary category.
+
+Let
+
+$$
+Z_0\xrightarrow{T_1}Z_1
+\xrightarrow{T_2}\cdots
+\xrightarrow{T_n}Z_0
+$$
+
+be a cyclic diagram indexed by the free category on the directed $$n$$-cycle.
+
+Define
+
+$$
+F=T_n\circ\cdots\circ T_1.
+$$
+
+Suppose the equalizer
+
+$$
+e:L\longrightarrow Z_0
+$$
+
+of
+
+$$
+\operatorname{id}_{Z_0},F
+$$
+
+exists.
+
+Then $$L$$ is a limit of the cyclic diagram.
+
+### Proof
+
+Define
+
+$$
+e_0=e,
+$$
+
+and for $$1\le i<n$$,
+
+$$
+e_i=T_i\circ\cdots\circ T_1\circ e.
+$$
+
+The equalizer equation implies
+
+$$
+T_ne_{n-1}=Fe=e=e_0.
+$$
+
+Thus $$(e_i)$$ is a cone.
+
+Given any other cone
+
+$$
+x_i:X\to Z_i,
+$$
+
+the cone equations imply
+
+$$
+x_i=T_i\cdots T_1x_0.
+$$
+
+The final compatibility equation gives
+
+$$
+Fx_0=x_0.
+$$
+
+By the universal property of the equalizer, there exists a unique
+
+$$
+u:X\to L
+$$
+
+such that
+
+$$
+eu=x_0.
+$$
+
+Then
+
+$$
+e_iu=T_i\cdots T_1eu=x_i.
+$$
+
+Uniqueness follows from the uniqueness at $$Z_0$$.
+
+Therefore $$L$$ is the desired limit. $$\square$$
+
+### Set-level consequence
+
+In sets,
+
+$$
+\boxed{
+L_{\rm cyc}\cong\operatorname{Fix}(F).
+}
+$$
+
+No boundedness, finiteness, continuity, contractivity, or invertibility is required.
+
+---
+
+## 18. Theorem R6.2 — homotopy-coherent version
+
+Let the $$Z_i$$ be spaces, with maps forming a diagram indexed by the free directed cycle.
+
+Then
+
+$$
+\boxed{
+\operatorname{holim}D
+\simeq
+\operatorname{Eq}^{h}
+(\operatorname{id}_{Z_0},F).
+}
+$$
+
+Equivalently,
+
+$$
+\operatorname{holim}D
+\simeq
+\sum_{z:Z_0}\operatorname{Path}_{Z_0}(Fz,z).
+$$
+
+### Proof
+
+A homotopy-coherent cone over a free directed cycle consists of points $$z_i$$ and compatible paths
+
+$$
+p_i:T_i(z_{i-1})\simeq z_i
+$$
+
+with the final edge returning to $$z_0$$.
+
+Because the indexing category is freely generated by the cycle edges, the coherences for composite edges are determined up to contractible choice by the generating-edge data.
+
+For a fixed $$z_0$$, the type
+
+$$
+\sum_{z_1:Z_1}
+\operatorname{Path}(T_1z_0,z_1)
+$$
+
+is contractible.
+
+Transport along $$p_1$$ eliminates $$z_1$$ from the remaining data.
+
+Repeating this elimination through $$z_{n-1}$$ leaves exactly one closing path
+
+$$
+F(z_0)\simeq z_0.
+$$
+
+Therefore the homotopy limit is the homotopy equalizer stated above. $$\square$$
+
+### Important non-discrete counterexample
+
+Take
+
+$$
+Z=S^1,\qquad F=\operatorname{id}_{S^1}.
+$$
+
+The ordinary fixed-point space is $$S^1$$, whereas the homotopy equalizer is
+
+$$
+\operatorname{Map}(S^1,S^1),
+$$
+
+the free loop space of $$S^1$$.
+
+It has components indexed by $$\mathbb Z$$.
+
+Therefore
+
+$$
+\operatorname{Fix}(F)
+\not\simeq
+\operatorname{Eq}^{h}(\operatorname{id},F)
+$$
+
+in general.
+
+This qualification is essential in a manuscript making HoTT or higher-categorical claims.
+
+---
+
+## 19. Theorem R6.3 — finite persistent images and inverse limits
+
+For a finite set $$X$$ and endomap $$F:X\to X$$, define
+
+$$
+P(F)=\bigcap_{m\ge0}F^m(X).
+$$
+
+Then
+
+$$
+\boxed{
+P(F)=\operatorname{Per}(F).
+}
+$$
+
+Moreover,
+
+$$
+\boxed{
+\varprojlim
+(\cdots\xleftarrow{F}X\xleftarrow{F}X)
+\cong P(F).
+}
+$$
+
+### Proof
+
+The descending sequence
+
+$$
+X\supseteq F(X)\supseteq F^2(X)\supseteq\cdots
+$$
+
+stabilizes because $$X$$ is finite.
+
+Write its stable value as $$Y$$.
+
+Then
+
+$$
+F(Y)=Y.
+$$
+
+The restricted map $$F|_Y:Y\to Y$$ is a surjection of a finite set and hence a permutation.
+
+Every element of $$Y$$ is periodic.
+
+Conversely, if $$x$$ is periodic, its cycle provides a preimage of every finite depth. Hence $$x\in P(F)$$.
+
+Finally, every complete backward orbit lies entirely in $$Y$$. Since $$F|_Y$$ is invertible, each $$y\in Y$$ has a unique complete backward orbit.
+
+Projection to the zeroth coordinate is therefore a bijection. $$\square$$
+
+This theorem is separate from Theorem R6.1.
+
+The exact characterization is
+
+$$
+L_{\rm cyc}\cong L_{\leftarrow}
+$$
+
+via the canonical fixed-point inclusion precisely when the eventual permutation has no nontrivial cycles.
+
+---
+
+## 20. Theorem R6.4 — eventual boundedness is sufficient
+
+A stronger formulation than the corrected bounded-space theorem is available.
+
+### Statement
+
+Let $$Z$$ be a nonempty complete metric space and $$F:Z\to Z$$ a contraction with constant
+
+$$
+0\le\lambda<1.
+$$
+
+Suppose there exists $$m\ge0$$ such that
+
+$$
+\operatorname{diam}(F^m(Z))<\infty.
+$$
+
+Then
+
+$$
+\boxed{
+P(F)=\operatorname{Fix}(F)=\{q^*\}.
+}
+$$
+
+The infinite inverse limit is also a singleton.
+
+### Proof
+
+Banach's theorem gives a unique fixed point $$q^*$$.
+
+Set
+
+$$
+D_m=\operatorname{diam}(F^m(Z)).
+$$
+
+Since $$q^*$$ is fixed,
+
+$$
+q^*\in F^m(Z).
+$$
+
+For every $$n\ge m$$,
+
+$$
+\operatorname{diam}(F^n(Z))
+\le
+\lambda^{n-m}D_m.
+$$
+
+If $$x\in P(F)$$, then $$x,q^*\in F^n(Z)$$ for all $$n$$.
+
+Thus
+
+$$
+d(x,q^*)
+\le
+\lambda^{n-m}D_m.
+$$
+
+Letting $$n\to\infty$$ gives $$x=q^*$$.
+
+For a complete backward orbit
+
+$$
+(x_0,x_1,\ldots),
+$$
+
+every $$x_i$$ belongs to $$P(F)$$, so every coordinate equals $$q^*$$. $$\square$$
+
+### Why this is stronger
+
+Take
+
+$$
+Z=\mathbb R,\qquad F(x)=\frac12\tanh x.
+$$
+
+The entire space is unbounded, but $$F(Z)$$ is bounded.
+
+The theorem applies.
+
+In contrast,
+
+$$
+F(x)=x/2
+$$
+
+on $$\mathbb R$$ has
+
+$$
+F^n(\mathbb R)=\mathbb R
+$$
+
+for every $$n$$.
+
+Thus completeness and contraction alone are insufficient, while whole-space boundedness is not universally necessary.
+
+**Recommended correction to the R6 draft:**
+
+Replace the statement that boundedness is necessary by:
+
+> Boundedness, or more generally eventual boundedness of the image tower, is a sufficient hypothesis for persistent-image collapse. Completeness and contractivity alone do not imply that conclusion.
+
+---
+
+## 21. Theorem R6.5 — hidden-residual cyclic realization
+
+Let
+
+$$
+Z_i,\ D_i,\qquad i\in\mathbb Z/n\mathbb Z
+$$
+
+be observable and extended carriers.
+
+Suppose there are sections and projections
+
+$$
+E_i:Z_i\to D_i,
+\qquad
+P_i:D_i\to Z_i
+$$
+
+such that
+
+$$
+P_iE_i=\operatorname{id}_{Z_i}.
+$$
+
+Let
+
+$$
+T_i:Z_{i-1}\to Z_i,
+\qquad
+A_i:D_{i-1}\to D_i.
+$$
+
+Assume
+
+$$
+\boxed{
+A_iE_{i-1}=E_iT_i.
+}
+$$
+
+Define
+
+$$
+F=T_n\cdots T_1,
+\qquad
+\widehat F=A_n\cdots A_1.
+$$
+
+Then
+
+$$
+\widehat FE_0=E_0F.
+$$
+
+Moreover, defining
+
+$$
+D_i^{\rm real}=E_i(Z_i),
+$$
+
+there is an isomorphism of cyclic diagrams
+
+$$
+(Z_i,T_i)
+\cong
+(D_i^{\rm real},A_i|_{D_{i-1}^{\rm real}}).
+$$
+
+Consequently,
+
+$$
+\boxed{
+\operatorname{Fix}(F)
+\cong
+\operatorname{Fix}(\widehat F)
+\cap E_0(Z_0).
+}
+$$
+
+### Proof
+
+Repeated substitution establishes
+
+$$
+\begin{aligned}
+\widehat FE_0
+&=A_n\cdots A_2E_1T_1\\
+&=\cdots\\
+&=E_0T_n\cdots T_1\\
+&=E_0F.
+\end{aligned}
+$$
+
+Each section $$E_i$$ is injective because
+
+$$
+P_iE_i=\operatorname{id}.
+$$
+
+Each restricted projection
+
+$$
+P_i|_{D_i^{\rm real}}
+$$
+
+is inverse to $$E_i$$.
+
+The strong commuting equations give compatibility with every stage, hence an isomorphism of diagrams.
+
+Limits of isomorphic diagrams are isomorphic.
+
+Applying Theorem R6.1 gives the displayed fixed-point correspondence. $$\square$$
+
+---
+
+## 22. Theorem R6.6 — elimination of hidden fixed points by transverse contraction
+
+The earlier formulation required the additional assumption
+
+$$
+\operatorname{Fix}(\widehat F)\subseteq E_0(Z_0).
+$$
+
+That is correct but not independently informative.
+
+The following gives a verifiable sufficient condition.
+
+### Statement
+
+Under the hypotheses of Theorem R6.5, suppose there exist residual defect functions
+
+$$
+\delta_i:D_i\to[0,\infty)
+$$
+
+such that
+
+$$
+\delta_i(d)=0
+\iff
+d\in E_i(Z_i).
+$$
+
+Suppose further that
+
+$$
+\delta_i(A_id)
+\le
+\alpha_i\delta_{i-1}(d)
+$$
+
+for all $$d\in D_{i-1}$$, where
+
+$$
+\alpha_i\ge0,
+\qquad
+\prod_{i=1}^{n}\alpha_i=\alpha<1.
+$$
+
+Then
+
+$$
+\boxed{
+\operatorname{Fix}(\widehat F)
+=
+E_0(\operatorname{Fix}(F)).
+}
+$$
+
+More generally, for every $$k\ge1$$,
+
+$$
+\boxed{
+\operatorname{Fix}(\widehat F^k)
+=
+E_0(\operatorname{Fix}(F^k)).
+}
+$$
+
+### Proof
+
+The one-cycle defect bound is
+
+$$
+\delta_0(\widehat Fd)
+\le
+\alpha\delta_0(d).
+$$
+
+By iteration,
+
+$$
+\delta_0(\widehat F^kd)
+\le
+\alpha^k\delta_0(d).
+$$
+
+If $$\widehat F^kd=d$$, then
+
+$$
+\delta_0(d)
+\le
+\alpha^k\delta_0(d).
+$$
+
+Since $$\alpha^k<1$$, necessarily
+
+$$
+\delta_0(d)=0.
+$$
+
+Thus
+
+$$
+d=E_0(z)
+$$
+
+for a unique $$z=P_0d$$.
+
+Strong intertwining gives
+
+$$
+E_0(F^kz)
+=
+\widehat F^kE_0(z)
+=
+E_0(z).
+$$
+
+Injectivity of $$E_0$$ implies
+
+$$
+F^kz=z.
+$$
+
+The converse follows immediately by intertwining. $$\square$$
+
+### Significance
+
+This establishes a general criterion under which no hidden residual can create an additional periodic orbit.
+
+It is stronger than a merely conditional fixed-point correspondence.
+
+It also separates two questions:
+
+- whether the residual affects one-step observable evolution;
+- whether any nonzero residual can persist on a periodic orbit.
+
+The second may have a negative answer even when the first has a positive answer.
+
+---
+
+## 23. Theorem R6.7 — quantitative robustness with residual leakage
+
+Suppose the exact defect decrease is weakened to
+
+$$
+\delta_i(A_id)
+\le
+\alpha_i\delta_{i-1}(d)+\varepsilon_i.
+$$
+
+Define
+
+$$
+\alpha=\prod_{i=1}^n\alpha_i<1,
+$$
+
+and
+
+$$
+\varepsilon_{\rm cyc}
+=
+\sum_{j=1}^{n}
+\varepsilon_j
+\prod_{k=j+1}^{n}\alpha_k.
+$$
+
+Then every extended fixed point $$d^*$$ satisfies
+
+$$
+\boxed{
+\delta_0(d^*)
+\le
+\frac{\varepsilon_{\rm cyc}}{1-\alpha}.
+}
+$$
+
+### Proof
+
+Composition of the stage inequalities gives
+
+$$
+\delta_0(\widehat Fd)
+\le
+\alpha\delta_0(d)+\varepsilon_{\rm cyc}.
+$$
+
+Substitute $$d=d^*$$ and rearrange. $$\square$$
+
+### Observable error
+
+Now assume $$Z_0$$ is metric, $$F$$ is a contraction with constant $$L<1$$, and
+
+$$
+d_Z(P_0\widehat Fd,F(P_0d))
+\le
+K\delta_0(d)+\varepsilon_{\rm obs}.
+$$
+
+Let $$q^*$$ be the observable fixed point.
+
+For an extended fixed point $$d^*$$,
+
+$$
+\begin{aligned}
+d_Z(P_0d^*,q^*)
+&\le
+d_Z(P_0\widehat Fd^*,F(P_0d^*))\\
+&\quad+
+d_Z(F(P_0d^*),F(q^*))\\
+&\le
+K\delta_0(d^*)+\varepsilon_{\rm obs}
++
+L\,d_Z(P_0d^*,q^*).
+\end{aligned}
+$$
+
+Therefore
+
+$$
+\boxed{
+d_Z(P_0d^*,q^*)
+\le
+\frac{
+K\varepsilon_{\rm cyc}/(1-\alpha)
++\varepsilon_{\rm obs}
+}{1-L}.
+}
+$$
+
+For the seven-stage scalar construction,
+
+$$
+L\le\frac18,
+$$
+
+so
+
+$$
+\boxed{
+d_Z(P_0d^*,q^*)
+\le
+\frac87
+\left(
+\frac{K\varepsilon_{\rm cyc}}{1-\alpha}
++\varepsilon_{\rm obs}
+\right).
+}
+$$
+
+This is a quantitative hidden-residual bridge theorem. It provides a way to state exactly what must be controlled before transferring a scalar fixed-point claim to a more complicated realization.
+
+It does not assume biological identification.
+
+---
+
+## 24. Direct application to the coherence lift
+
+Theorems Q.1–Q.2 and R6.6 combine particularly cleanly.
+
+Set
+
+$$
+D=\mathscr D_Z,
+$$
+
+$$
+E(q)=(q,0),
+$$
+
+$$
+P(q,c)=q,
+$$
+
+$$
+\delta(q,c)=|c|.
+$$
+
+Then
+
+$$
+PE=\operatorname{id}_Z,
+$$
+
+$$
+F_cE=EF,
+$$
+
+and
+
+$$
+\delta(F_c(q,c))
+=
+\frac12\delta(q,c).
+$$
+
+Taking
+
+$$
+\alpha=\frac12
+$$
+
+in Theorem R6.6 gives
+
+$$
+\boxed{
+\operatorname{Fix}(F_c^k)
+=
+E(\operatorname{Fix}(F^k))
+}
+$$
+
+for every $$k\ge1$$.
+
+Since $$F$$ is contractive,
+
+$$
+\operatorname{Fix}(F^k)=\{q^*\}
+$$
+
+for all $$k\ge1$$.
+
+Therefore
+
+$$
+\boxed{
+\operatorname{Per}(F_c)=\{(q^*,0)\}.
+}
+$$
+
+This supplies a concrete nontrivial hidden-residual application directly within the existing mathematical framework.
+
+---
+
+# Part IV — Two-object variance and non-discrete Day verification
+
+## 25. Why the existing one-object test is insufficient
+
+A one-object group test can establish composition of an action, but it cannot reliably detect a reversal between source and target objects.
+
+There is also a correction to make to the previous review: in the ordered category
+
+$$
+0\longrightarrow1,
+$$
+
+one must not automatically demand a map
+
+$$
+A(1,0)\longrightarrow A(0,1).
+$$
+
+Indeed,
+
+$$
+A(1,0)=\operatorname{Hom}(0,1)
+$$
+
+is nonempty, while
+
+$$
+A(0,1)=\operatorname{Hom}(1,0)
+$$
+
+is empty.
+
+There cannot be a function from the former to the latter.
+
+The correct orientation supplies maps from the empty set to the nonempty set where appropriate. This is an excellent negative control.
+
+---
+
+## 26. Complete executable two-object test
+
+The following verifier does more than the original request:
+
+- two distinct objects;
+- a nonidentity noninvertible arrow;
+- genuinely contravariant presheaf action;
+- identity and composition laws;
+- ordinary coend quotienting by nonidentity residual arrows;
+- independent direct Day-convolution evaluation;
+- comparison with the cartesian normal form;
+- a negative control for the false representable formula.
+
+Use the monoidal category
+
+$$
+\mathcal V=\{0<1\}
+$$
+
+with tensor
+
+$$
+x\otimes y=\min(x,y),
+$$
+
+whose unit is $$1$$.
+
+Recommended path:
+
+```text
+higher_optics/verify_two_object_day.py
+```
+
+```python
+from itertools import product
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+V = (0, 1)
+E = tuple(product(V, repeat=2))
+UNIT = (1, 1)
+
+
+def hom(x, y):
+    # An arrow is represented by its typed endpoints.
+    return {(x, y)} if x <= y else set()
+
+
+def compose(f, g):
+    # f after g
+    require(g[1] == f[0], ("bad composition", f, g))
+    return (g[0], f[1])
+
+
+def tensor(x, y):
+    return min(x, y)
+
+
+def etensor(x, y):
+    return (
+        tensor(x[0], y[0]),
+        tensor(x[1], y[1]),
+    )
+
+
+def e_le(x, y):
+    # E = V^op x V
+    return y[0] <= x[0] and x[1] <= y[1]
+
+
+def A(x):
+    M, C = x
+    return hom(C, M)
+
+
+def presheaf_action(x, y, u):
+    # x -> y in E; A(y) -> A(x).
+    require(e_le(x, y), ("no E arrow", x, y))
+    require(u in A(y), ("bad presheaf input", x, y, u))
+
+    M, C = x
+    Mp, Cp = y
+
+    f = (Mp, M)
+    g = (C, Cp)
+
+    out = compose(f, compose(u, g))
+
+    require(out in A(x), ("bad presheaf output", out))
+    return out
+
+
+def check_variance():
+    arrows = 0
+    composites = 0
+    asymmetric = 0
+
+    for x, y in product(E, repeat=2):
+        if not e_le(x, y):
+            continue
+
+        arrows += 1
+
+        for u in A(y):
+            out = presheaf_action(x, y, u)
+            require(out in A(x), "presheaf direction")
+
+            if x == y:
+                require(out == u, "identity law")
+
+        if A(x) and not A(y):
+            asymmetric += 1
+
+            # Reversed action would require a map from
+            # a nonempty set to the empty set.
+            require(
+                len(A(x)) > 0 and len(A(y)) == 0,
+                "missing variance witness"
+            )
+
+    for x, y, z in product(E, repeat=3):
+        if not (e_le(x, y) and e_le(y, z)):
+            continue
+
+        require(e_le(x, z), "E composition")
+
+        for u in A(z):
+            direct = presheaf_action(x, z, u)
+
+            iterated = presheaf_action(
+                x, y,
+                presheaf_action(y, z, u)
+            )
+
+            require(
+                direct == iterated,
+                ("contravariant composition", x, y, z)
+            )
+
+            composites += 1
+
+    require(arrows == 9, ("E arrow count", arrows))
+    require(asymmetric > 0, "variance negative control absent")
+    require(composites > 0, "no nonempty composition tests")
+
+    return arrows, composites, asymmetric
+
+
+def components(vertices, related):
+    vertices = list(vertices)
+    remaining = set(vertices)
+    output = []
+
+    while remaining:
+        seed = remaining.pop()
+        block = {seed}
+        work = [seed]
+
+        while work:
+            x = work.pop()
+
+            for y in list(remaining):
+                if related(x, y) or related(y, x):
+                    remaining.remove(y)
+                    block.add(y)
+                    work.append(y)
+
+        output.append(frozenset(block))
+
+    return output
+
+
+def optic_representatives(X, Y):
+    M, C = X
+    Mp, Cp = Y
+
+    return {
+        R for R in V
+        if tensor(M, R) <= Mp
+        and Cp <= tensor(C, R)
+    }
+
+
+def optic_coend(X, Y):
+    reps = optic_representatives(X, Y)
+
+    # In this thin category, a relation exists along
+    # R -> S precisely when both representatives exist
+    # and R <= S.
+    return components(reps, lambda R, S: R <= S)
+
+
+def direct_day(X, Y):
+    # Direct, unreduced Day convolution:
+    # integral^(a,b) E(a,X) x A(b) x E(Y,a tensor b)
+    reps = {
+        (a, b)
+        for a, b in product(E, repeat=2)
+        if e_le(a, X)
+        and A(b)
+        and e_le(Y, etensor(a, b))
+    }
+
+    def related(left, right):
+        a, b = left
+        ap, bp = right
+        return e_le(a, ap) and e_le(b, bp)
+
+    return components(reps, related)
+
+
+def normal_form(X, Y):
+    M, C = X
+    Mp, Cp = Y
+
+    return int(
+        tensor(M, Cp) <= Mp
+        and Cp <= C
+    )
+
+
+def check_day():
+    pairs = 0
+    genuine_quotients = 0
+    false_reduction_witnesses = 0
+
+    for X, Y in product(E, repeat=2):
+        optic = optic_coend(X, Y)
+        day = direct_day(X, Y)
+        normal = normal_form(X, Y)
+
+        require(
+            len(optic) == len(day) == normal,
+            ("Day/optic mismatch", X, Y, optic, day, normal)
+        )
+
+        if len(optic_representatives(X, Y)) > len(optic):
+            genuine_quotients += 1
+
+        # Incorrect old formula would evaluate A(Y tensor X).
+        false_formula = len(A(etensor(Y, X)))
+
+        if false_formula != len(day):
+            false_reduction_witnesses += 1
+
+        pairs += 1
+
+    require(pairs == 16, "interface-pair count")
+    require(genuine_quotients > 0, "no genuine coend quotient")
+    require(
+        false_reduction_witnesses > 0,
+        "false Day formula not distinguished"
+    )
+
+    # Explicit quotient witness.
+    X = (0, 0)
+    Y = (0, 0)
+
+    require(
+        optic_representatives(X, Y) == {0, 1},
+        "expected two residual representatives"
+    )
+
+    require(
+        len(optic_coend(X, Y)) == 1,
+        "residual arrow must identify representatives"
+    )
+
+    return pairs, genuine_quotients, false_reduction_witnesses
+
+
+if __name__ == "__main__":
+    print("Variance:", check_variance())
+    print("Day comparison:", check_day())
+    print("Two-object Day regression checks passed.")
+```
+
+### Why this is materially stronger
+
+The finite word fixture has distinct residual witnesses but no nonidentity residual morphisms.
+
+The new fixture has the opposite phenomenon:
+
+$$
+X=Y=(0,0)
+$$
+
+admits two representatives with residuals $$0$$ and $$1$$, but the morphism
+
+$$
+0\to1
+$$
+
+identifies them in the ordinary coend.
+
+Thus the test detects both of the following incorrect implementations:
+
+1. collapsing all residual information to Boolean support;
+2. treating a non-discrete coend as an unquotiented coproduct.
+
+These are complementary regression fixtures.
+
+### Scope limitation
+
+The checker computes ordinary Set-valued coends of a finite category. It is not a general-purpose homotopy-coend evaluator.
+
+In this example the nonempty optic representative posets are intervals in a two-element chain, hence have contractible nerves; the cartesian normal form also gives the corresponding space-valued conclusion analytically.
+
+The Python test itself should continue to be labelled as a finite ordinary-category regression.
+
+---
+
+# Part V — Manuscript synchronization and meta-commentary
+
+## 27. Meta-commentary exclusion
+
+The following material should remain outside the mathematical manuscript:
+
+- review disposition tables;
+- branch promotion decisions;
+- audit acceptance/rejection statistics;
+- verbatim reviewer quotations;
+- reviewer identities and evaluation narratives;
+- dependency-management tables;
+- discussions of how an assistant or external reviewer repaired an error.
+
+The mathematical manuscript should instead state:
+
+- definitions;
+- hypotheses;
+- propositions and theorems;
+- proofs;
+- counterexamples;
+- limitations;
+- precisely formulated open problems.
+
+A substantive limitation is not meta-commentary.
+
+For example:
+
+> The construction does not identify the seven semantic domains with physiological state spaces.
+
+is appropriate manuscript content.
+
+By contrast:
+
+> The previous independent review rejected the original theorem.
+
+belongs in the decision record.
+
+---
+
+## 28. Results of the accessible manuscript text inspection
+
+The public manuscript snapshot returned no literal matches for:
+
+- `Astra`;
+- `disposition`;
+- `promotion`;
+- `dependency hierarchy`;
+- `dependency-hierarchy`;
+- `audit quotation`.
+
+However, it does contain pending-review language, as well as statements treating a conjectural selected-feedback construction as already constructed. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+This is therefore a **partial pass**, not a complete source-and-PDF exclusion certificate.
+
+---
+
+## 29. Meta-commentary and proof-language checker
+
+Recommended addition:
+
+```text
+checks/verify_manuscript_language.py
+```
+
+```python
+import re
+import sys
+from pathlib import Path
+
+
+def fail(message):
+    raise SystemExit(message)
+
+
+if len(sys.argv) != 2:
+    fail(
+        "Usage: python3 checks/verify_manuscript_language.py "
+        "manuscript/companion_categorical_v54.tex"
+    )
+
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+
+
+def remove_comment(line):
+    for i, char in enumerate(line):
+        if char != "%":
+            continue
+
+        backslashes = 0
+        j = i - 1
+
+        while j >= 0 and line[j] == "\\":
+            backslashes += 1
+            j -= 1
+
+        if backslashes % 2 == 0:
+            return line[:i]
+
+    return line
+
+
+clean = "\n".join(
+    remove_comment(line)
+    for line in source.splitlines()
+)
+
+begin = r"\begin{document}"
+end = r"\end{document}"
+
+if begin not in clean or end not in clean:
+    fail("Missing document boundaries")
+
+body = clean.split(begin, 1)[1].split(end, 1)[0]
+
+flat = re.sub(r"[\s~-]+", " ", body)
+
+
+forbidden = {
+    "reviewer attribution":
+        r"\bastra\b",
+
+    "review disposition":
+        r"\breview disposition\b",
+
+    "promotion status":
+        r"\bpromotion status\b",
+
+    "promotion decision":
+        r"\bpromotion decision\b",
+
+    "dependency hierarchy":
+        r"\bdependency hierarchy\b",
+
+    "audit quotation":
+        r"\b(?:verbatim )?audit quotation\b",
+
+    "pending Day review":
+        r"\bpending(?: independent)? day review\b",
+
+    "branch ratification":
+        r"\bbranch (?:promotion|ratification)\b",
+
+    "revision-plan identifier":
+        r"ASTRA_SECOND_INDEPENDENT_REVIEW",
+
+    "internal review metadata":
+        r"no_new_mathematics_reliably_provable"
+        r"|v53_excludes_meta_commentary",
+}
+
+
+errors = []
+
+for name, pattern in forbidden.items():
+    for match in re.finditer(pattern, flat, re.I):
+        context = flat[
+            max(0, match.start()-70):
+            match.end()+70
+        ]
+        errors.append((name, context))
+
+
+labels = [
+    "thm:monoidal-homotopy-optics",
+    "thm:higher-cartesian-coend-normal",
+    "conj:general-selected-higher-feedback",
+]
+
+for label in labels:
+    token = "\\label{" + label + "}"
+    count = body.count(token)
+
+    if count != 1:
+        errors.append((
+            "label count",
+            f"{label}: expected 1, found {count}"
+        ))
+
+
+# A conjecture must not be described as proving or constructing
+# its own conjectured conclusion.
+conjecture_claim = (
+    r"Conjecture\s*\\ref\{"
+    r"conj:general-selected-higher-feedback"
+    r"\}\s*(?:also\s+)?"
+    r"(?:constructs|proves|establishes|settles)\b"
+)
+
+for match in re.finditer(conjecture_claim, flat, re.I):
+    errors.append((
+        "conjecture stated as proved",
+        flat[max(0, match.start()-60):match.end()+90]
+    ))
+
+
+if errors:
+    for name, context in errors:
+        print(f"[FAIL] {name}: {context}")
+    fail(f"{len(errors)} manuscript language issue(s)")
+
+
+print("Manuscript language checks passed.")
+```
+
+For the final PDF, use an additional extracted-text check:
+
+```bash
+set -eu
+
+tex=manuscript/companion_categorical_v54.tex
+pdf=manuscript/companion_categorical_v54.pdf
+
+python3 checks/verify_manuscript_language.py "$tex"
+
+test -s "$pdf"
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+
+pdftotext "$pdf" "$tmp"
+
+python3 - "$tmp" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+text = Path(sys.argv[1]).read_text(
+    encoding="utf-8",
+    errors="replace"
+)
+
+text = re.sub(r"[\s-]+", " ", text)
+
+patterns = [
+    r"\bastra\b",
+    r"\breview disposition\b",
+    r"\bpromotion status\b",
+    r"\bdependency hierarchy\b",
+    r"\bpending(?: independent)? day review\b",
+    r"\bbranch ratification\b",
+]
+
+problems = [
+    p for p in patterns
+    if re.search(p, text, re.I)
+]
+
+if problems:
+    raise SystemExit(
+        "PDF contains excluded language: " + repr(problems)
+    )
+
+print("PDF language checks passed.")
+PY
+```
+
+These are lexical safeguards. A final semantic read is still required because a paraphrased audit quotation or an unsupported mathematical assertion cannot always be detected by a regular expression.
+
+---
+
+## 30. Proof-status synchronization
+
+The publicly accessible manuscript contains an actual conflict:
+
+- the abstract describes the monoidal construction as pending review;
+- the higher-level discussion contains similar pending language;
+- later passages describe the general construction as completed;
+- the conclusion describes the selected-feedback conjecture as constructing the comparison. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/manuscript/companion_categorical_v53.tex))
+
+The following replacements remove that conflict, assuming the Day proof above is adopted and independently accepted.
+
+### 30.1 Abstract replacement
+
+```latex
+The Set-level coend optic normal form and the finite
+selected-feedback comparison are established. For a small
+monoidal $\infty$-category, we construct the homotopy-coend
+optic category as the opposite of a full subcategory of
+free right modules over a canonical Day-convolution algebra.
+The cartesian specialization admits an explicit mapping-space
+normal form. The general selected-feedback comparison and
+the identification of the seven native semantic interfaces
+remain separate problems.
+```
+
+### 30.2 Introduction replacement
+
+```latex
+For a small monoidal $\infty$-category $\mathcal V$,
+Theorem~\ref{thm:monoidal-homotopy-optics} constructs the
+homotopy-coend optic target by a Day-convolution module
+model. The construction requires neither a symmetry nor a
+cartesian tensor product. The cartesian specialization has
+the additional normal form of
+Theorem~\ref{thm:higher-cartesian-coend-normal}.
+Conjecture~\ref{conj:general-selected-higher-feedback}
+concerns a separate selected-feedback construction and
+its coherent comparison with this target.
+```
+
+### 30.3 Higher-feedback section replacement
+
+```latex
+The monoidal optic target is constructed in
+Theorem~\ref{thm:monoidal-homotopy-optics}.
+The selected-feedback problem is distinct: the homotopy
+coend imposes relations induced by arbitrary residual
+morphisms, whereas selected representatives may retain
+residual automorphisms. Consequently, constructing the
+optic target does not establish a general selected-feedback
+comparison or an equivalence of the two models.
+```
+
+### 30.4 Cartesian normal-form replacement
+
+```latex
+The mapping-space equivalence follows directly from the
+cartesian product decomposition and the homotopy
+co-Yoneda lemma. Its assembly into an $\infty$-category
+is obtained by specializing the Day-module construction
+of Theorem~\ref{thm:monoidal-homotopy-optics} and transporting
+the resulting structure across these natural equivalences.
+```
+
+### 30.5 Conclusion replacement
+
+```latex
+The general monoidal homotopy-coend optic target is
+constructed through a canonical Day algebra and its free
+right modules. The cartesian normal form identifies its
+mapping spaces explicitly. The finite selected-feedback
+comparison does not extend to an equivalence in general,
+as residual automorphisms may survive in the selected
+model. A coherent general selected-feedback construction,
+its comparison, and a domain-derived identification of
+the seven semantic interfaces remain distinct questions.
+```
+
+### 30.6 If independent acceptance has not yet occurred
+
+Until the exact integrated proof has passed the project's independent-review requirement, use a mathematically neutral formulation:
+
+```latex
+We formulate a Day-module construction for the general
+monoidal homotopy-coend optic target. The independently
+established cartesian mapping-space normal form and finite
+selected-feedback results do not depend on accepting a
+general selected-feedback comparison.
+```
+
+This avoids putting editorial review status into the manuscript while also avoiding a premature unconditional assertion.
+
+---
+
+# Part VI — Decision-record synchronization
+
+## 31. Newly identified BA inconsistency
+
+The retrieved decision record's BA reconciliation section states that the fresh-source and sequential BA kernels coincide at $$q=1/2$$.
+
+This is false.
+
+It also assigns the sequential matrix to the fresh-source name. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/decision_record/DECISION_RECORD_PROPOSED.md))
+
+The correct matrices are:
+
+### Fresh-source kernel
+
+$$
+W_q=
+\begin{pmatrix}
+1-\dfrac q{2-q}
+&
+1-\dfrac{2q}{1+q}\\[2mm]
+\dfrac q{2-q}
+&
+\dfrac{2q}{1+q}
+\end{pmatrix}.
+$$
+
+At $$q=1/2$$,
+
+$$
+\boxed{
+W_{1/2}=
+\begin{pmatrix}
+2/3&1/3\\
+1/3&2/3
+\end{pmatrix}.
+}
+$$
+
+### Sequential kernel
+
+$$
+K_q=
+\begin{pmatrix}
+1-a(q)&1-b(q)\\
+a(q)&b(q)
+\end{pmatrix},
+$$
+
+where
+
+$$
+a(q)=\frac q{2(1+q)},
+$$
+
+$$
+b(q)=1-\frac{1-q}{2(2-q)}.
+$$
+
+At $$q=1/2$$,
+
+$$
+\boxed{
+K_{1/2}=
+\begin{pmatrix}
+5/6&1/6\\
+1/6&5/6
+\end{pmatrix}.
+}
+$$
+
+Both produce the uniform output when applied to the uniform input.
+
+They are not equal.
+
+### Stronger distinction
+
+For $$q\in Z$$,
+
+$$
+W_q(1\mid0)-K_q(1\mid0)
+=
+\frac q{2-q}-\frac q{2(1+q)}
+=
+\frac{3q^2}{2(2-q)(1+q)}>0.
+$$
+
+Therefore
+
+$$
+\boxed{
+W_q\ne K_q
+\quad\text{for every }q\in Z.
+}
+$$
+
+This is stronger than just a half-point counterexample.
+
+The record should use the following replacement:
+
+```markdown
+The scalar BA population update admits two distinct
+channel realizations.
+
+The fresh-source family W(q) acts on the uniform input law.
+The sequential proposal family K(q) acts on law(q).
+
+For every admissible q, both constructions have output
+law(T5(q)) under their respective declared input laws.
+
+The channel matrices are distinct throughout Z.
+At q = 1/2 the fresh-source matrix has diagonal entries
+2/3, while the sequential proposal matrix has diagonal
+entries 5/6. Their common uniform output does not imply
+equality of their conditional laws.
+
+The sequential seven-stage path law uses K(q), not W(q).
+```
+
+This is a release-relevant correction because the distinction affects R9, R12, posterior semantics and the controlled CPTP realization.
+
+---
+
+## 32. Other traceability corrections
+
+The decision record currently distinguishes its historical verification table from the branch-relative reproduction commands, which is an improvement.
+
+However, it still attributes current mathematical results to historically external scripts and uses the phrase “current commit” for the historical identifier `597b5e8`. It also describes the WCIG input $$q=1/4$$ as uniform in one passage. Both should be corrected. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/decision_record/DECISION_RECORD_PROPOSED.md))
+
+The input law
+
+$$
+\operatorname{law}(1/4)=(3/4,1/4)^T
+$$
+
+is nonuniform.
+
+### Replacement traceability structure
+
+Keep the following table **only in the decision record**, not the manuscript.
+
+| Claim identifier | Canonical source | Computational evidence | Scope |
+|---|---|---|---|
+| DAY-01 | `drafts/day_algebra_free_module_proof.md` | Word and two-object fixtures | General proof; finite regressions |
+| DAY-02 | `thm:monoidal-homotopy-optics` | No finite higher-coherence certificate | Higher-algebra proof |
+| R6-01 | `drafts/r6_finite_equalizer.md` | Finite endomap enumeration | Finite and categorical equalizer theorem |
+| R6-02 | Hidden-residual theorem | Transverse contraction fixtures | Conditional extended-carrier theorem |
+| Q-01 | Coherence lift proposition | Variance/coherence verifier | Positive state-space map |
+| Q-02 | Sharp coherence capacity theorem | Choi-block inequalities | CPTP extension theorem |
+| Q-03 | Controlled channel construction | `verify_cptp_coherence.py` | Externally controlled channels |
+| R9 | BA reconciliation | Phase 2 verifier | Conditional-law distinction |
+| R11 | Fisher quantities | Variance verifier | Exact rational fixture |
+| R12 | Path-law theorem | Phase 2 verifier | Finite and algebraic scope as implemented |
+| BUILD | Current manuscript | Build log | Compilation, not proof certification |
+| MANIFEST | Current branch manifest | Digest checker | File integrity, not mathematical correctness |
+
+### Required historical qualification
+
+```markdown
+Historical source evidence
+
+The v52 reference manifest and verification records refer
+to the historical source snapshot identified by commit
+597b5e8. They are retained solely for provenance.
+
+They are not the manifest of the present revision and do
+not establish that current files, current proofs, or
+current verifier implementations were independently
+validated at that historical commit.
+```
+
+### Required current-revision qualification
+
+```markdown
+Current revision evidence
+
+The current branch manifest covers the selected tracked
+artifacts of this revision. Its entry count is determined
+from the manifest itself, not copied from a previous release.
+
+The independent review applies to the identified source
+snapshot and its stated scope. Passing regression checks
+and a successful manuscript build establish computational
+and build reproducibility, not a general proof of the
+mathematical claims.
+```
+
+---
+
+## 33. Duplicate file synchronization
+
+The public README lists multiple convenience copies, including copies of the mathematical drafts and verifiers. It also still identifies itself as the older `drafts-for-independent-review` branch despite being served under `post-sync-branch`. ([raw.githubusercontent.com](https://raw.githubusercontent.com/MIKEAA2020/metabolic-curvature-measure/post-sync-branch/README.md))
+
+Your latest local tree may have corrected this; nevertheless the release gate should enforce consistency.
+
+Use:
+
+```python
+from pathlib import Path
+
+
+groups = [
+    [
+        "drafts/day_algebra_free_module_proof.md",
+        "day_algebra_free_module_proof.md",
+    ],
+    [
+        "drafts/r6_finite_equalizer.md",
+        "r6_finite_equalizer.md",
+    ],
+    [
+        "drafts/variance_and_coherence_audit.md",
+        "variance_and_coherence_audit.md",
+    ],
+    [
+        "higher_optics/residual_composition_fixture.py",
+        "residual_composition_fixture.py",
+    ],
+    [
+        "drafts/verifiers/verify_phase2_ro_rri_r12.py",
+        "drafts/verify_phase2_ro_rri_r12.py",
+        "higher_optics/verify_phase2_ro_rri_r12.py",
+    ],
+    [
+        "drafts/regression_checker.py",
+        "drafts/verifiers/regression_checker.py",
+    ],
+    [
+        "attestation/V52_ATTESTATION.json",
+        "V52_ATTESTATION.json",
+    ],
+    [
+        "higher_optics/day_fixture_results.json",
+        "day_fixture_results.json",
+    ],
+]
+
+
+for group in groups:
+    canonical = Path(group[0])
+
+    if not canonical.is_file():
+        raise SystemExit(
+            f"Missing canonical file: {canonical}"
+        )
+
+    expected = canonical.read_bytes()
+
+    for name in group[1:]:
+        candidate = Path(name)
+
+        # Copies may be deliberately retired.
+        if not candidate.exists():
+            continue
+
+        if candidate.read_bytes() != expected:
+            raise SystemExit(
+                f"Unsynchronized copy: {candidate} "
+                f"!= {canonical}"
+            )
+
+print("All retained convenience copies match.")
+```
+
+Designate one canonical source for each artifact. If two implementations are intentionally independent, do not include them in a duplication group; name them distinctly and state their intended independent coverage.
+
+---
+
+# Part VII — Additional R6 executable checks
+
+## 34. Hidden-residual regression and negative controls
+
+Recommended file:
+
+```text
+drafts/verifiers/verify_r6_hidden_residual.py
+```
+
+```python
+from fractions import Fraction as Q
+from itertools import product
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+def compose_chain(stages, x):
+    for stage in stages:
+        x = stage(x)
+    return x
+
+
+def test_cyclic_equalizer():
+    # All pairs of maps on a two-element carrier.
+    X = (0, 1)
+    maps = list(product(X, repeat=2))
+
+    for f, g in product(maps, repeat=2):
+        cyclic = {
+            (x, y)
+            for x, y in product(X, repeat=2)
+            if y == f[x] and x == g[y]
+        }
+
+        fixed = {
+            x for x in X
+            if g[f[x]] == x
+        }
+
+        reconstructed = {
+            (x, f[x]) for x in fixed
+        }
+
+        require(
+            reconstructed == cyclic,
+            ("cyclic equalizer failure", f, g)
+        )
+
+
+def test_weak_residual_failure():
+    def E(x):
+        return (x, 0)
+
+    def P(d):
+        return d[0]
+
+    def A1(d):
+        x, h = d
+        return (x, 1)
+
+    def A2(d):
+        x, h = d
+        return (x ^ h, h)
+
+    for x in (0, 1):
+        require(P(A1(E(x))) == x, "weak stage one")
+        require(P(A2(E(x))) == x, "weak stage two")
+
+        require(
+            P(A2(A1(E(x)))) == 1-x,
+            "weak condition unexpectedly composed"
+        )
+
+
+def test_extra_fixed_points():
+    # Strong commuting squares alone do not eliminate
+    # fixed points outside the embedded image.
+    D = tuple(product((0, 1), repeat=2))
+
+    def E(x):
+        return (x, 0)
+
+    def A(d):
+        return d
+
+    embedded = {E(x) for x in (0, 1)}
+    fixed = {d for d in D if A(d) == d}
+
+    require(
+        embedded < fixed,
+        "extra fixed-point negative control"
+    )
+
+
+def test_transverse_contraction():
+    # Observable F(x) = x/2.
+    # Hidden dynamics h -> h/2.
+    # Off-image hidden state may affect the observable.
+    def E(x):
+        return (x, Q(0))
+
+    def P(d):
+        return d[0]
+
+    def F(x):
+        return x/2
+
+    def A(d):
+        x, h = d
+        return (x/2 + h/4, h/2)
+
+    def defect(d):
+        return abs(d[1])
+
+    samples = [Q(i, 8) for i in range(-8, 9)]
+
+    for x in samples:
+        require(A(E(x)) == E(F(x)), "strong square")
+        require(P(E(x)) == x, "section/retraction")
+
+    for x, h in product(samples, repeat=2):
+        d = (x, h)
+
+        require(
+            defect(A(d)) == defect(d)/2,
+            "transverse contraction"
+        )
+
+        for k in range(1, 6):
+            out = d
+
+            for _ in range(k):
+                out = A(out)
+
+            require(
+                defect(out) == defect(d)/2**k,
+                "iterated defect"
+            )
+
+            if out == d:
+                require(
+                    d == (Q(0), Q(0)),
+                    "spurious periodic point"
+                )
+
+
+def test_metric_controls():
+    # Bounded-image formula for F(x)=x/2 on [0,1].
+    lo, hi = Q(0), Q(1)
+
+    for n in range(21):
+        require(
+            (lo, hi) == (Q(0), Q(1, 2**n)),
+            ("bounded image", n)
+        )
+        lo, hi = lo/2, hi/2
+
+    # Explicit preimages on the unbounded carrier.
+    for x in [Q(-7), Q(0), Q(3, 5), Q(11)]:
+        for n in range(15):
+            preimage = (2**n)*x
+            image = preimage
+
+            for _ in range(n):
+                image /= 2
+
+            require(
+                image == x,
+                ("unbounded preimage failure", x, n)
+            )
+
+
+if __name__ == "__main__":
+    test_cyclic_equalizer()
+    test_weak_residual_failure()
+    test_extra_fixed_points()
+    test_transverse_contraction()
+    test_metric_controls()
+
+    print("R6 hidden-residual regression checks passed.")
+```
+
+This tests distinct mathematical phenomena rather than merely printing a theorem statement:
+
+- finite cyclic equalizer reconstruction;
+- failure of weak observable compatibility;
+- extra fixed points under strong intertwining alone;
+- transverse decay even with hidden-to-observable coupling;
+- explicit bounded and unbounded image behavior.
+
+---
+
+# Part VIII — Final integration and promotion
+
+## 35. Recommended manuscript structure
+
+The additional mathematics can be incorporated without adding review narratives or disposition tables.
+
+### Higher-categorical section
+
+```text
+Homotopy-coherent optics and feedback
+    Finite strict-feedback construction
+    The canonical optic Day algebra
+    Free modules and homotopy-coend optics
+    Residual composition and units
+    Cartesian normal form
+    Selected-feedback comparison and its limitations
+```
+
+### Binary realization section
+
+```text
+Restricted binary realization
+    Scalar population maps
+    Distinct BA channel realizations
+    Fisher quantities
+    Positive real-coherence lift
+    Sharp CPTP coherence capacity
+    Controlled realization and autonomous-channel obstruction
+```
+
+### Fixed-point section
+
+```text
+Cyclic equalizers and fixed points
+    Ordinary cyclic limit
+    Homotopy equalizer
+    Persistent image and inverse limit
+    Hidden-residual realization
+    Transverse contraction
+    Quantitative residual leakage
+    Application to the coherence lift
+```
+
+The physiological-kinetics and biological-identification scope restriction should remain in place.
+
+---
+
+## 36. Corrected manuscript-level limitations
+
+Recommended mathematical wording:
+
+```latex
+\begin{remark}[Scope of the binary and quantum realizations]
+The coherence lift is a positive state-space map on the
+declared real-coherence carrier. Its controlled realization
+uses a family of CPTP maps parameterized by a synchronized
+classical population value. The nonlinear population update
+is not an autonomous linear quantum channel on unknown
+single-copy inputs. The construction neither identifies
+the seven native semantic domains nor derives physiological
+kinetics or an experimentally validated biological mechanism.
+\end{remark}
+```
+
+Recommended hidden-residual limitation:
+
+```latex
+\begin{remark}[Observable and extended fixed points]
+Strong intertwining identifies the observable cyclic
+equalizer with the equalizer on the embedded realization.
+Identification with the full extended equalizer requires
+an additional exclusion of persistent off-image residuals.
+The transverse contraction criterion supplies a sufficient
+condition. Without such a condition, extra extended fixed
+points may occur.
+\end{remark}
+```
+
+Recommended higher-categorical limitation:
+
+```latex
+\begin{remark}[Selected versus coend feedback]
+The free-module construction provides a homotopy-coherent
+optic target with arbitrary residual morphisms. It does
+not identify that target with a model retaining only
+residual equivalences, and it does not supply a
+domain-derived residual selector.
+\end{remark}
+```
+
+---
+
+## 37. Promotion verification sequence
+
+Your reported six-verifier success remains useful baseline evidence. The new revision adds three mathematical regression scripts and a language checker.
+
+A proposed full run is:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+unset PYTHONOPTIMIZE
+
+python3 - <<'PY'
+if not __debug__:
+    raise SystemExit("Python assertions are disabled")
+PY
+
+# Existing canonical checks.
+python3 drafts/verifiers/verify_variance_coherence.py
+python3 drafts/verifiers/verify_phase2_ro_rri_r12.py
+python3 drafts/verifiers/verify_bayes_inversion.py
+python3 drafts/verifiers/verify_r6_finite_metric.py
+python3 drafts/verifiers/regression_checker.py
+python3 higher_optics/residual_composition_fixture.py
+
+# New mathematical checks.
+python3 higher_optics/verify_two_object_day.py
+python3 drafts/verifiers/verify_cptp_coherence.py
+python3 drafts/verifiers/verify_r6_hidden_residual.py
+
+# Manuscript and file synchronization.
+python3 checks/verify_manuscript_language.py \
+    manuscript/companion_categorical_v54.tex
+
+python3 checks/verify_copy_consistency.py
+
+# JSON validation.
+python3 -m json.tool \
+    attestation/V52_ATTESTATION.json >/dev/null
+
+python3 -m json.tool \
+    higher_optics/day_fixture_results.json >/dev/null
+
+# Existing manifest, after regeneration for this revision.
+sha256sum --check manifest/SHA256SUMS_branch.txt
+
+# Verify tracked outputs were not unexpectedly rewritten.
+git diff --exit-code
+git diff --cached --exit-code
+
+echo "Revision verification sequence completed."
+```
+
+The original six checks should not be counted again through duplicate file paths.
+
+### Clean build
+
+Assuming the same PDFLaTeX/BibTeX workflow as your current build, run the project's established build process against the v54 file and inspect for:
+
+- undefined references;
+- undefined citations;
+- multiply defined labels;
+- missing files;
+- unresolved bibliography entries;
+- duplicate theorem labels;
+- LaTeX errors.
+
+Do not make **207 pages** a permanent acceptance condition. That was the successful v53 build size; the new mathematical material will legitimately change pagination.
+
+---
+
+## 38. Branch identity and manifest procedure
+
+After all changes have been committed:
+
+```bash
+git fetch origin post-sync-branch
+
+git rev-parse HEAD
+git rev-parse origin/post-sync-branch
+
+git diff --exit-code HEAD origin/post-sync-branch --
+
+git status --porcelain
+```
+
+The expected result for a synchronized clean revision is:
+
+- identical local and remote commit IDs, if literal commit identity is intended;
+- empty tracked-tree diff;
+- empty working-tree status.
+
+For a manifest based on tracked files:
+
+```bash
+set -euo pipefail
+
+manifest=manifest/SHA256SUMS_branch.txt
+
+git ls-files -z |
+    python3 -c '
+import sys
+
+excluded = {
+    b"manifest/SHA256SUMS_branch.txt",
+}
+
+for name in sys.stdin.buffer.read().split(b"\0"):
+    if name and name not in excluded:
+        sys.stdout.buffer.write(name + b"\0")
+' |
+    LC_ALL=C sort -z |
+    xargs -0 sha256sum > "$manifest"
+
+sha256sum --check "$manifest"
+```
+
+If the current approval attestation is mutable, exclude it from the manifest it signs. An immutable historical attestation may instead be treated as an ordinary archival input.
+
+Do not hardcode 30 entries after adding the new files. Recompute the count from the actual declared release scope.
+
+---
+
+# Part IX — Final mathematical adjudication
+
+The following is an **external review ledger**, not material for inclusion in the manuscript.
+
+| Mathematical claim | Independent determination |
+|---|---|
+| Original representable Day reduction | False |
+| Correct representable Day coend | Established |
+| Multiplication $$A\star A\to A$$ | Established as an algebra map, not an isomorphism |
+| Strong monoidality of the free-module assignment | Not required; false in general as originally stated |
+| Correct variance $$\mathcal V^{op}\times\mathcal V$$ | Established |
+| General space-valued Day/free-module comparison | Proof supplied |
+| General monoidal homotopy-coend optic category | Constructed by the opposite free-module model |
+| Higher coherence of that construction | Inherited from the module $$\infty$$-category |
+| Equivalence to a separately specified higher model | Requires an actual coherent comparison functor |
+| General selected-feedback equivalence | Not established; false without further restrictions |
+| Positive coherence lift $$c\mapsto c/2$$ | Established |
+| Exact trace-distance contraction $$1/2$$ on the real-coherence carrier | Established |
+| Single autonomous CPTP realization of nonlinear $$F$$ | Impossible |
+| Fixed finite-copy deterministic CPTP realization of nonlinear $$F$$ | Impossible |
+| Sharp binary real-coherence capacity $$\kappa(a,b)$$ | Established |
+| Original depolarization followed by exact coherence preservation through stage three | Impossible |
+| Controlled CPTP seven-stage realization with total $$c/2$$ | Constructed |
+| Finite cyclic limit as an equalizer | Established |
+| Homotopy cyclic limit as a homotopy equalizer | Established for the free directed cycle |
+| Finite persistent image equals periodic points | Established |
+| Eventual boundedness contraction theorem | Established |
+| General hidden-residual fixed-point equivalence under transverse contraction | Established |
+| Quantitative residual leakage bound | Established |
+| Physiological kinetics and biological identification | Not established by these results |
+
+---
+
+# Final recommendation
+
+The most substantial mathematical additions for v54 are:
+
+1. **The canonical associative optic Day algebra and its opposite free-right-module construction.**
+2. **The sharp real-coherence capacity theorem**
+   $$
+   \kappa(a,b)=\sqrt{(1-a)b}+\sqrt{a(1-b)}.
+   $$
+3. **The controlled seven-stage CPTP realization with exact total coherence multiplier $$1/2$$.**
+4. **The autonomous and finite-copy quantum-channel impossibility theorem.**
+5. **The hidden-residual transverse contraction theorem, including all periodic points.**
+6. **The quantitative residual leakage and observable fixed-point error bound.**
+7. **The eventual-boundedness strengthening of the persistent-image theorem.**
+
+These are substantive mathematical derivations, not merely editorial corrections. I am not claiming priority or publication novelty for them without a separate literature review.
+
+The remaining release decision is procedural but important: incorporate the proofs, synchronize every copy and assertion, execute the additional checkers, rebuild the manuscript, regenerate the manifest, and obtain independent acceptance of the exact integrated Day proof.
+
+**There is no mathematical reason to retain the disproved Day identities, to require cartesianness for the general Day construction, or to abandon the $$c/2$$ coherence result. There is, however, a mathematical requirement to distinguish the controlled realization from an autonomous CPTP channel, and the ordinary observable fixed point from a general hidden-residual or homotopy fixed point.**
