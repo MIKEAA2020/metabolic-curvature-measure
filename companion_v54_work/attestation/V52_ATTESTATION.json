@@ -1,0 +1,24 @@
+{
+  "commit": "597b5e8",
+  "manifest_sha256": "16bb0aa52c0d6f92abfc4dfe7c9d2df1bad9cf83e9e0cb0aa6891bb405625dbf",
+  "root_hash": "778a96c87407c323722184a87f5533f763da89a985f32e0079faf6c14561ee3d",
+  "verifiers": {
+    "variance_coherence": "passed",
+    "phase2_ro_rri_r12": "passed",
+    "bayes_inversion": "passed",
+    "r6_finite_metric": "passed",
+    "residual_composition": "passed"
+  },
+  "fishers": {
+    "transport_sq": "8/7",
+    "derivative_sq": "1/4",
+    "fixture_norm_sq": "7/32",
+    "fixed_norm_sq": "approx 0.249442",
+    "phase7_norm_sq": "approx 0.247761"
+  },
+  "r6": {
+    "endomaps_checked": 3413,
+    "fixed_point_theorem": "boundedness_required"
+  },
+  "notes": "Attestation excluded from manifest; digest recorded externally (review \u00a713.2)"
+}

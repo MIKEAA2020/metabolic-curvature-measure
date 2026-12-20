@@ -1,0 +1,14 @@
+{
+  "base": "words over {a,b} under concatenation, discrete strict monoidal (nonsymmetric)",
+  "interfaces_checked": 2401,
+  "hom_agree_count": 2401,
+  "hom_mismatches": [],
+  "composition_checks": 97,
+  "composition_mismatches": [],
+  "order_witness_a_then_b": "ab",
+  "order_is_concat_not_reverse": true,
+  "algebra_multiplication_ok": true,
+  "algebra_associativity_ok": true,
+  "algebra_unit_ok": true,
+  "all_passed": true
+}
