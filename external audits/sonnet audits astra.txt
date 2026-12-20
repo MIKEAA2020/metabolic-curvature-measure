@@ -1,0 +1,72 @@
+# Additions and corrections to astra remaining improvements.txt
+
+I ran its three proposed verifiers, which pass. I rechecked its mathematics by hand and numerically, and cross-checked it against the current `post-sync-branch` (34 tracked files, manuscript, decision record, verifiers). I took its cited higher-algebra sources (Lurie HA §4.2.4, Chu–Haugseng) as stated and did not open them.
+
+## 1. What holds up
+
+- **Day algebra and free modules.**
+  - Variance E = 𝒱^op × 𝒱 is correct.
+  - The diagonal coend, the co-Yoneda step and the evaluation F_X(Y) all check by hand and give the optic coend.
+  - The residual order R⊗S is right.
+  - The current manuscript text still has E = 𝒱×𝒱^op (line ~9226), so the audit's variance complaint applies to the branch.
+- **Quantum material.**
+  - The capacity theorem κ(a,b) holds. I brute-forced it against Choi positivity.
+  - The seven-stage controlled construction holds. I applied the actual Choi matrices to ρ(q,c) over a (q,c) grid and got max error 2×10⁻¹⁶ against ρ(F(q), c/2).
+  - The stage-5 identity and the F′ formula are exact symbolically.
+- **BA kernels.** Fresh-source and sequential kernels are different. At q=1/2 they are [[2/3,1/3],[1/3,2/3]] and [[5/6,1/6],[1/6,5/6]]. The branch's decision record calls them equal.
+- **R6.1–R6.7.** All check.
+
+## 2. Corrections to the audit itself
+
+**1. "c/2" is not canonical.** Stage 3 has η = 3/4 and stage 5 has η = 2/3, chosen so the product hits 1/2. Theorem Q.4 shows the realizable total multiplier is any value in [−∏κᵢ, ∏κᵢ]. That is κ₃ = 0.9811 times κ₅(q) ∈ [0.9648, 1] times 1 for the other stages. The real result is the capacity interval; "c/2" is one point in it. It also helps to say why stages 2, 4, 6 and 7 are lossless-capable: a+b=1 means the population map commutes with the bit flip. Stages 3 and 5 are not symmetric, so they necessarily lose coherence.
+
+**2. The impossibility theorem hides a stronger positive statement.** The seven-stage F is exactly non-affine, but it is within 1.83×10⁻⁴ of the affine map T(q) = 0.51515 − 0.09008q on Z.
+- T is a valid population channel, with a = 0.515 and b = 0.425, and capacity κ = 0.9982.
+- So one autonomous CPTP channel reproduces the whole cycle population to 1.8×10⁻⁴, with any coherence multiplier up to 0.998 (including 1/2).
+- Its fixed point is off by 1.46×10⁻⁴, inside the R6.7-type bound of 1.68×10⁻⁴.
+- I would state Q.3 as an approximation theorem with that explicit error. "Exact realization is impossible" overstates the practical obstruction.
+
+**3. The determinant bound 3/64 is loose.** F(Z) ⊂ [0.436, 0.504], so det ρ(F(q), c/2) ≥ 0.183.
+
+**4. "8/7" is the wrong regime for this F.** F is strictly decreasing with |F′| ∈ [0.0889, 0.0927]. The fixed-point shift bound is therefore δ/(1+4/45) = 45δ/49 ≈ 0.918δ, an attenuation. The audit's R6.7 specialization (boxed 8/7) and the decision record both inherit the generic contraction bound.
+
+**5. Real coherence only is an artificial restriction.** Stages act on complex coherence as z ↦ uz + v z̄, with norm |u|+|v|. The lift, the contraction and R6.6 extend to complex z with the same constants (all u, v ≥ 0 here), so state the full-qubit version.
+
+**6. The language checker enforces style rather than truth.** On the current branch it fails 3 times, on "pending Day review" at lines ~9037 and ~9635. Once those phrases are removed it passes whether or not review happened. Couple it to a machine-readable status registry holding the theorem hash, reviewer and date. Make the build fail if the abstract calls a theorem "constructed" while the registry says unreviewed. The audit's own §30.6 shows the conflict: its replacement abstract assumes acceptance that it says has not occurred.
+
+**7. The Day proof needs explicit lemmas and positioning.**
+- B.3's "expanding the resulting arrow gives exactly f̃, g̃" is asserted. Make it a lemma with the diagram.
+- Optics-as-free-modules is established in the 1-categorical setting (Pastro–Street, Riley, Clarke et al.). Attribute it, and verify citations before use.
+- The two-object test only counts π₀ on a thin category. It cannot detect failures in composition or in algebra structure. Add a non-thin, non-cartesian finite case, for example B(ℤ/2) with tensor = group multiplication.
+
+## 3. Defects the audit missed (verified on the branch)
+
+**Bayes-inversion verifier (`verify_bayes_inversion.py`).**
+- `K_fresh` is hard-coded as K_seq(1/2), so `assert K_seq == K_fresh` is circular. This encodes the BA error rather than testing it.
+- `bayes_inverse` returns rows summing to 1, yet `check_column_stochastic` asserts columns sum to 1. On generic data it fails (K3 with law(1/4) gives column sum 210/143). It passes only because the fixtures are symmetric with a uniform prior.
+- With symmetric channels, uniform prior and commuting matrices, the composition-law test passes with the multiplication order reversed. I confirmed this, and it passed reversed in 625/625 non-symmetric grid cases under the repo's own indexing.
+- With a column-stochastic convention, the law (LK)†ₚ = K†ₚ L†_{Kp} holds on all 625 non-symmetric pairs with 0 failures. Fix the convention and use non-symmetric channels and non-uniform priors.
+- The "112/56 counts" are returned constants. `assert cnt112 == 112` tests nothing.
+
+**Decision record.**
+- The line-137 reproduction command `json.tool manifest/… || echo "manifest present"` always succeeds, because the manifest is not JSON. Replace it with `sha256sum --check`.
+- That check currently fails for 2 of 30 entries (both `regression_checker.py` copies; the manifest hash is stale).
+- The root `day_algebra_free_module_proof.md` differs from the `drafts/` copy (the audit's own copy check fails).
+- DR-02 still claims Kraus completeness for K2, K3, K4 and K6. The script checks only the depolarizing K2.
+- Amendments 2 and 4 still claim "type labels" and error propagation under composition. No branch script contains `ERROR_*` tags or witness types.
+- It still says "pinned to the current commit 597b5e8", and it describes a q=1/4 input as uniform.
+
+**Manuscript.**
+- Theorem (iii) g_ij = h_i⁻¹h_j still conflicts with (iv) ẽ_i = e_i h_i. I tested it: (iv) fails as printed and holds with h_i⁻¹. The descent theorem uses the opposite convention.
+- The weak-Stokes step "L¹ convergence ⇒ σ\*D_ε → σ\*D" is still a non sequitur, because σ(Δ²) is a null set. A pointwise density-point argument repairs it. Condition (T2) is still there, and I believe it is redundant given (T1) plus continuity up to closed cells.
+- The Remark's propagation formula was fixed to H_j = g_ij⁻¹H_i, consistent with the verifier.
+- Proposition falsification-matrix cites "committed scripts" and `incidence_descent/certificates/…`, none of which exist on this branch. On the arena branch two of those scripts crash off the author's machine.
+
+## 4. Highest-value upgrades, in order
+
+1. State the capacity interval and approximation theorem in place of "c/2 exactly" and "impossible". Combine them with R6.7 and the 45/49 bound.
+2. Repair the Bayes-inversion verifier. Use a single column-stochastic convention, non-symmetric channels, non-uniform priors, and the true fresh kernel. Test the order-reversed law as a negative control.
+3. Make the language gate depend on a status registry. Regenerate the manifest, delete or generate the duplicate copies, and replace the vacuous manifest command.
+4. Rewrite Theorem B's proof around the Day module, with the lemmas and the attribution described above.
+5. Fix the gauge convention and the weak-Stokes step, and drop (T2) if it is redundant.
+6. Align the decision-record claims (Kraus, amendments 2 and 4, commit wording) with what the scripts actually check.
