@@ -1,0 +1,265 @@
+The biggest improvement is to distinguish **what the audits propose, what has been verified, and what is ready to publish**. The plan currently labels several claims as settled when one is false as printed and others need narrower hypotheses. I would revise it in this order.
+
+1. **Correct the approximation claim in Part I, row 2.** For the printed affine map \(T(q)=0.51515-0.09008q\), exact arithmetic at the admissible endpoint \(q=1/8\) gives
+   \[
+   |F(1/8)-T(1/8)|=\frac{77183}{414700000}\approx 1.86118\times10^{-4},
+   \]
+   already above the claimed uniform bound of \(1.83\times10^{-4}\). This does **not** disprove the approximation idea; it disproves that bound for those coefficients. Keep Audit A’s exact impossibility theorem. Add Audit B’s approximation as a **separate** result only after specifying exact coefficients and bounding the error over the whole interval, including endpoints and interior extrema.
+
+2. **Separate real-coherence capacity from the full-qubit channel in rows 1 and 5.** For the seven stages printed in Q.5, a stage maps \(x+iy\) to \((u+v)x+i(u-v)y\). Multiplying the listed coefficients gives the cycle map
+   \[
+   x+iy\longmapsto \tfrac12x-\tfrac{13}{150}iy,
+   \]
+   **not** \(z\mapsto z/2\). The transverse norm bound of \(1/2\) survives; the isotropic channel identity does not. Add a purely imaginary input to the verifier. Also distinguish the capacity interval **at a fixed incoming population** from a single multiplier guaranteed for **every** population. Stage 5 is lossless-capable at \(q=1/2\), so “stages 3 and 5 necessarily lose coherence” is too broad.
+
+3. **Qualify the numerical bounds in rows 3 and 4.** Call \(0.183\) a *uniform lower bound*, not a *sharp* one: separately minimizing the output population variance and maximizing the input coherence does not show both extrema occur at the same input. For \(45/49\), state exactly what it bounds: if \(F'\le -4/45\), then \(|x-q^*|\le(45/49)|x-F(x)|\) in the scalar population coordinate. It does not replace the generic metric perturbation bound or the unrelated, exact Fisher transport factor \(8/7\).
+
+4. **Give the unresolved proofs explicit fallback decisions.** For weak Stokes, ambient \(L^1\) convergence does not control a trace on the integration surface; saying “use density points” is not yet a repair. Require a trace or pullback argument under the printed hypotheses; otherwise retain the extra hypothesis or narrow the theorem. For Theorem B, require the typed composition diagram and a check of the cited higher-algebra results before promotion. The thin two-object fixture tests variance, and \(B(\mathbb Z/2)\) tests parallel arrows, but its commutativity makes it blind to reversed tensor order. Keep a separate order-sensitive fixture.
+
+5. **Replace snapshot targets with release tests that can detect the wrong artifact.** “30 checksums pass” can miss an omitted file; “207 pages” can reject a legitimate revision. Instead, pin the reviewed source commit, compare the manifest’s *path set* with the intended release inventory, build from the declared inputs, check unresolved references, then hash the final artifacts. Record page and entry counts as diagnostics. For Bayes inversion, require one named noncommuting fixture where the correct composition law passes and the reversed law demonstrably fails.
+
+I would also replace the opening “both audits’ proposed verifiers pass” with a small evidence table: **claim | source snapshot | reproduced result or audit-reported result | remaining gate**. That prevents an audit-reported grid run from being mistaken for an independent proof and makes clear which changes actually block release.
+
+**Priority:** fix rows 2 and 5 first. They change what the manuscript can truthfully claim; another checklist or provenance tag would not catch either error. No files were changed or copied for this review.
+
+Three gaps can be closed constructively. The first recovers the audit’s advertised approximation tolerance. The second gives an **exact controlled realization of \(z/2\) for complex coherence**, with a precise statement of which population data it preserves. The third proves the manuscript’s weak-Stokes theorem **without the separate trace hypothesis (T2)**.
+
+**1. Certified affine approximation**
+
+On \(Z=[1/8,7/8]\), keep the manuscript’s scalar cycle
+\[
+F(q)=\frac3{10}+\frac{13-6q}{5}
+\left(\frac1{35+6q}+\frac2{37-6q}\right).
+\]
+The audit’s rounded affine coefficients miss its claimed tolerance, but the following rational coefficients recover it:
+\[
+T(q)=\frac{515146}{10^6}-\frac{900757}{10^7}q,
+\qquad
+\boxed{\ \|F-T\|_{\infty,Z}<\frac{183}{10^6}\ }.
+\]
+
+**Proof.** Put \(e=F-T\). Differentiating gives
+\[
+e''(q)=\frac{3456}{5}
+\left((35+6q)^{-3}-(37-6q)^{-3}\right).
+\]
+Both denominators exceed \(31\) on \(Z\), so \(\|e''\|_\infty<1\). Divide \(Z\) into 1,024 equal intervals of length \(h=3/4096\). I evaluated the 1,025 nodal errors with exact rational arithmetic; their maximum absolute value is
+\[
+M=\frac{60597681}{331760000000}.
+\]
+On each interval, linear interpolation has absolute value at most \(M\), and its error is at most \(h^2\|e''\|_\infty/8\). Thus
+\[
+\|e\|_\infty\le M+\frac18(3/4096)^2<\frac{183}{10^6}.
+\]
+This is a **uniform certificate**, not a grid estimate: the second-derivative bound covers every point between nodes.
+
+There is also a fixed-point certificate. Writing \(s=35+6q,\ t=37-6q\), we have \(s+t=72\). Convexity of \(x^{-2}\) gives
+\[
+-F'(q)=\frac{288}{5}(s^{-2}+t^{-2})\ge\frac4{45}.
+\]
+Hence \(q-F(q)\) has derivative at least \(49/45\). At the fixed point \(q_T\) of \(T\), its absolute value is at most \(\|T-F\|_\infty\). Therefore
+\[
+\boxed{\ |q_T-q_F|\le\frac{45}{49}\|T-F\|_\infty<1.681\times10^{-4}\ }.
+\]
+The exact no-go result and the approximation theorem should stand **side by side**: no autonomous linear qubit channel realizes the nonaffine \(F\) exactly on diagonal inputs, yet one can approximate its population action with this certified error.
+
+**2. Exact complex-coherence realization**
+
+The audited seven-stage construction does not send arbitrary \(z\) to \(z/2\). But that does **not** make exact isotropic halving impossible. Here is a different controlled construction.
+
+For each externally supplied incoming population \(q\in Z\), set
+\[
+a_q=F(q)-q/4,\qquad b_q=a_q+1/4.
+\]
+Use the frozen channel with unnormalized Choi matrix, in input-then-output order,
+\[
+J_q=
+\begin{pmatrix}
+1-a_q&0&0&1/2\\
+0&a_q&0&0\\
+0&0&1-b_q&0\\
+1/2&0&0&b_q
+\end{pmatrix}.
+\]
+Its output partial trace is the identity. To prove positivity, monotonicity of \(F\) and exact endpoint evaluation give
+\[
+F(7/8)=\frac{89179}{204470},\qquad
+F(1/8)=\frac{104443}{207350}.
+\]
+These imply \(1/5<a_q<1/2\), so all diagonal entries are positive. The only remaining condition is \((1-a_q)b_q\ge1/4\). Indeed,
+\[
+(1-a_q)b_q-\tfrac14
+=(1-a_q)(a_q+\tfrac14)-\tfrac14
+=a_q(\tfrac34-a_q)>0.
+\]
+Thus every frozen channel is CPTP. On a state with population \(r\) and complex off-diagonal entry \(z\), it acts as
+\[
+(r,z)\longmapsto(a_q+r/4,\ z/2).
+\]
+Synchronizing the control, \(r=q\), proves
+\[
+\boxed{\ (q,z)\longmapsto(F(q),z/2)\quad\text{for every }|z|^2\le q(1-q)\ }.
+\]
+
+**What this closes:** the entire cycle’s input-output law, including both coherence quadratures, has an exact controlled CPTP realization. Its trace-distance Lipschitz constant on this carrier is exactly \(1/2\): trace distance here is \(\sqrt{|\Delta q|^2+|\Delta z|^2}\), the scalar derivative has magnitude below \(1/2\), and varying only \(z\) attains equality. Its unique periodic state is \((q_F,0)\), since any period \(k\) requires \(z=2^{-k}z\) and \(F^k(q)=q\).
+
+**What it does not claim:** this is a cycle-level channel family, not the original seven conditional kernels and not a channel that obtains \(q\) from a single unknown input copy. Those distinctions are why the construction is compatible with the exact no-go theorem.
+
+**3. Weak Stokes with (T1) alone**
+
+For `thm:weak-stokes-matched` in `companion_v54_work/manuscript/companion_categorical_v53.tex:1241–1282`, the printed hypotheses give more than the proof uses. With the stated finite polyhedral decomposition, continuity up to each closed cell, and \(dB_i=D_i\) distributionally inside each chamber, **matching tangential traces of \(B_i\) imply matching tangential traces of \(D_i\)**.
+
+**Trace lemma.** Let \(S\) be a face of a chamber \(K\), and write \(i:S^\circ\hookrightarrow\overline K\) for inclusion of its relative interior. Then, distributionally on \(S^\circ\),
+\[
+d_S(i^*B_K)=i^*D_K.
+\]
+To see this, work on a compact patch in \(S^\circ\). Translate it a distance \(t\) in a fixed inward direction. The translated patch is interior to \(K\). Mollify there at radius smaller than its distance to the chamber boundary. For the smooth forms, pullback to the translated patch commutes with \(d\). First let the mollification radius tend to zero: continuity gives uniform convergence of both forms on the patch, so the identity passes distributionally. Then let \(t\downarrow0\); continuity on the closed cell again gives uniform convergence. This proves the lemma. By (T1), the left side is independent of the incident chamber, so the right side is too. As the traces are continuous, their distributional equality is pointwise on the face. This proves (T2), rather than assuming it.
+
+**Passage to a Lipschitz simplex.** Cellwise integration by parts now yields the ambient identity \(dB=D\): the face jumps of \(B\) have zero tangential part by (T1). The cellwise integration by parts itself follows by applying smooth Stokes on inward-shrunken polyhedra and passing to the boundary by closed-cell continuity. Mollify the ambient identity near the compact image of \(\sigma\), obtaining \(dB_\varepsilon=D_\varepsilon\).
+
+The crucial point is **tangential convergence, not ambient \(L^1\) convergence**. For almost every parameter point \(x\) mapped into a stratum \(S\), \(D\sigma_x\) takes values in \(TS\): the normal coordinate functions of \(\sigma\) are constant on \(\sigma^{-1}(S)\), and a Lipschitz function has derivative zero almost everywhere on each level set. At such \(x\), all chambers incident to \(\sigma(x)\) give the same value of \(D\) on the two derivative vectors. Closed-cell continuity and finiteness of the incident chambers therefore imply convergence of the mollified form **on those vectors**, even if its normal components jump. The same argument applies to \(B\) on the three boundary curves. The pullbacks are dominated by constants times \(\operatorname{Lip}(\sigma)^2\) and \(\operatorname{Lip}(\sigma)\), respectively. Apply smooth-form Stokes on the Lipschitz simplex and pass by dominated convergence:
+\[
+\boxed{\ \int_{\partial\Delta^2}\sigma^*B=\int_{\Delta^2}\sigma^*D\ }.
+\]
+This covers simplices lying **in** an interface as well as those crossing one. No transversality assumption or stronger ambient norm is needed.
+
+These are proof-level revisions, not grounds for blanket promotion. In particular, they do not establish the separate higher-categorical comparison in Theorem B. No manuscript, plan, or branch was modified.
+
+There are two comparisons here, with different conclusions. **The full residual homotopy-coend model is equivalent to the opposite free-right-module model. The selected-feedback model admits a coherent comparison functor to that target over a cartesian base, but that functor is not generally an equivalence.** The second statement is the one formulated in `companion_categorical_v53.tex:9347–9375`.
+
+The key to proving the second statement is to construct a **map of Segal spaces**, not merely to check that the proposed map preserves binary composition up to homotopy.
+
+**1. Full residuals**
+
+Let \(\mathcal V\) be a small monoidal \(\infty\)-category, not necessarily symmetric. Put
+\[
+E=\mathcal V^{op}\times\mathcal V,\qquad
+\mathcal P=\operatorname{Fun}(E^{op},\mathcal S),
+\qquad A(M,C)=\operatorname{Map}_{\mathcal V}(C,M).
+\]
+Use the Day algebra structure on \(A\) induced by tensoring arrows. Write \(d_R=(R,R)\) and \(y\) for Yoneda. The diagonal coend equivalence
+\[
+\int^R y(d_R)\simeq A
+\]
+is induced, at \(R\), by the map \(j_R:y(d_R)\to A\) classified by \(\mathrm{id}_R\). Evaluated at \((M,C)\), this is exactly co-Yoneda applied to
+\(\int^R\operatorname{Map}(R,M)\times\operatorname{Map}(C,R)\).
+
+The extra fact needed for **composition**, rather than just for mapping spaces, is the following generator identity:
+\[
+\mu^{(n)}(j_{R_1}\star\cdots\star j_{R_n})
+\simeq j_{R_1\otimes\cdots\otimes R_n}
+\]
+under monoidal Yoneda. Indeed, the left side is classified by
+\(\mathrm{id}_{R_1}\otimes\cdots\otimes\mathrm{id}_{R_n}\). This also holds at arity zero. These identifications are compatible with substitution: they are the images of the identity arrows under the *given associative monoidal structure* of \(\mathcal V\), not independently chosen homotopies for each \(n\).
+
+Now take the monad \(T(P)=P\star A\). Form its Kleisli \(\infty\)-category, restrict to representables, and take the opposite. Its arrows \(X\to Y\) have space
+\[
+\begin{aligned}
+\operatorname{Map}_{\mathcal P}(yY,T(yX))
+&\simeq (yX\star A)(Y)\\
+&\simeq \int^R
+\operatorname{Map}_{\mathcal V}(M\otimes R,M')
+\times\operatorname{Map}_{\mathcal V}(C',C\otimes R),
+\end{aligned}
+\]
+where \(X=(M,C)\) and \(Y=(M',C')\). The generator identity shows that Kleisli substitution sends successive residuals \(R,S\) to \(R\otimes S\), **in that order**, and that the empty composite uses \(\mathbb 1\).
+
+The comparison to free right modules is the **Kleisli comparison functor** of the free-forgetful adjunction. Before taking opposites, it sends \(P\) to \(P\star A\) and a Kleisli arrow \(u:P\to Q\star A\) to its free extension
+\[
+P\star A\xrightarrow{u\star A}(Q\star A)\star A
+ \simeq Q\star(A\star A)\xrightarrow{Q\star\mu}Q\star A.
+\]
+It is fully faithful by the free-module adjunction and essentially surjective onto the specified free modules by definition. Thus it is an equivalence onto that subcategory. **This supplies an actual coherent functor and identifies its composition with residual substitution.** It does not assert uniqueness of an arbitrary higher category from a list of mapping spaces.
+
+**2. Selected feedback**
+
+Let \(\mathcal C\) be a small \(\infty\)-category with finite products. For interfaces \(X_i=(M_i,C_i)\), use the manuscript’s selected generators
+\[
+f_i:M_{i-1}\times R_i\to M_i,\qquad
+g_i:R_i\times C_i\to C_{i-1},\qquad
+r_i:C_i\to R_i.
+\]
+Here is a way to construct *all* the higher coherence data at once.
+
+For each \(n\), let \(L_n\) be the **free finite-product theory** on the \(n+1\) interfaces, the \(n\) residual sorts and the displayed generators. Concretely, its objects are finite contexts of sorts and its arrows are tuples of well-typed terms, modulo the product projection and pairing identities. Use context concatenation for products and the empty context for the terminal object. Define
+\[
+S_n=\operatorname{Fun}^{\times}(L_n,\mathcal C)^{\simeq},
+\]
+the space of finite-product-preserving models and equivalences of models. The relevant universal property is that a model of this free theory is a choice of its generating objects and arrows in \(\mathcal C\); the product cones used to interpret the terms have contractible choice. In particular, this definition uses **spaces of interpretations**, not sets of isomorphism classes.
+
+To define the simplicial operators, it suffices to give the substitution for a consecutive block \(I=[a,b]\). Put \(R_I=(R_a,\ldots,R_b)\), regarded as a product context. Let \(F_I\) apply the \(f_i\) in forward order and \(G_I\) apply the \(g_i\) in reverse order, using the corresponding residual coordinates. Write
+\[
+v_i(c)=g_i(r_i(c),c).
+\]
+Define the \(i\)-th component of the block selector by
+\[
+(s_I)_i=r_i\,v_{i+1}\cdots v_b,\qquad a\le i\le b .
+\]
+An empty block has empty residual context and identity forward and backward operations.
+
+The essential check is **strict substitution of terms**. Evaluating the block backward operation at its selector gives the term identity
+\[
+G_I(s_I(c),c)=v_a\cdots v_b(c).
+\]
+This follows by substitution starting at \(b\). Consequently, for adjacent blocks \(I,J\),
+\[
+s_{IJ}=\bigl(s_I\circ(v_j\cdots v_k),\,s_J\bigr),
+\qquad J=[j,k].
+\]
+The two sides have literally the same coordinate terms. The forward and backward block operations likewise flatten to the same nested terms whether a block is formed in one step or two. Empty blocks give the unit identities. Thus any monotone map \([m]\to[n]\) defines a block-substitution interpretation \(L_m\to L_n\), and these interpretations compose in the free theories. Precomposition makes \(S_\bullet\) a simplicial space. **This is where higher coherence enters:** strict identities in the indexing theories produce a simplicial object in spaces without any inference from a binary pentagon.
+
+Moreover, \(L_n\) is freely generated by \(n\) copies of the one-edge data joined at their interface sorts. By the same free universal property,
+\[
+S_n \simeq S_1\times_{S_0}\cdots\times_{S_0} S_1
+\]
+with homotopy fiber products. Hence \(S_\bullet\) is a Segal space. Take its Rezk completion to obtain the selected-feedback \(\infty\)-category; completion preserves the mapping spaces between the displayed objects. The fiber of \(S_1\to S_0\times S_0\) at \(X=(M,C),Y=(M',C')\) is exactly
+\[
+\operatorname*{colim}_{R\in\mathcal C^\simeq}
+\operatorname{Map}(M\times R,M')
+\times\operatorname{Map}(R\times C',C)
+\times\operatorname{Map}(C',R).
+\]
+Indeed, projection to the residual sort has the indicated product as fiber, and taking the total space over the residual **groupoid** is its homotopy sum. Omitting \(r_i\) and the selector terms gives the unselected category by the identical argument.
+
+**3. The comparison functor**
+
+Construct the cartesian normal-form Segal space \(N_\bullet\) in the same way, with one-edge generators
+\[
+u:M\times C'\to M',\qquad v:C'\to C.
+\]
+Its substitution for successive arrows is
+\[
+(u_2,v_2)(u_1,v_1)
+=\bigl((m,c)\mapsto u_2(u_1(m,v_2(c)),c),\ v_1v_2\bigr).
+\]
+Interpret these generators in the selected theory by
+\[
+u(m,c)=f(m,r(c)),\qquad v(c)=g(r(c),c).
+\]
+This interpretation commutes with **every** block substitution: on the backward generator the assertion is the identity for \(G_I(s_I(c),c)\) above; on the forward generator both sides insert the residual coordinate \(r_i v_{i+1}\cdots v_b(c)\) at stage \(i\). Thus interpretation gives a **simplicial map** \(S_\bullet\to N_\bullet\), and completion gives an \(\infty\)-functor.
+
+To identify \(N_\bullet\) with the full-coend target of part 1, use the canonical representative of a normal form:
+\[
+R=C',\qquad f=u,\qquad b=\langle v,\mathrm{id}_{C'}\rangle:C'\to C\times C'.
+\]
+For a chain of such representatives, residual substitution uses \(C_1\times\cdots\times C_n\). The canonical representative of the composite uses \(C_n\). The residual map relating them is
+\[
+t\longmapsto
+\bigl(v_2\cdots v_n(t),\,v_3\cdots v_n(t),\,\ldots,\,v_n(t),\,t\bigr).
+\]
+It intertwines both legs by projection. For a subdivision into blocks these residual maps compose to the very same tuple, and for an empty block the map is the unique map to the terminal residual. In the simplicial bar model of the coend, a nested sequence of subdivisions therefore supplies a **chain of residual maps**, hence the corresponding higher simplex: deleting a subdivision composes adjacent maps and repeating one inserts an identity. This supplies the coherence for the canonical-representative comparison, including the unit. On each mapping space that comparison is the inverse of cartesian co-Yoneda,
+\[
+\int^R\operatorname{Map}(M\times R,M')
+                 \times\operatorname{Map}(C',C\times R)
+\simeq
+\operatorname{Map}(M\times C',M')\times\operatorname{Map}(C',C).
+\]
+It is identity on interface labels, hence an equivalence. Composing with \(S_\bullet\to N_\bullet\) gives the requested selected-to-Day-module comparison.
+
+Finally, the selected comparison has the claimed **mapping-space section**:
+\[
+(u,v)\longmapsto(C',\,u,\,v\pi_{C'},\,\mathrm{id}_{C'}).
+\]
+Evaluation returns \((u,v)\). This does **not** make the comparison fully faithful. For a concrete obstruction take finite sets and \(M=C=M'=C'=1\). The target mapping space is a point. In the selected source a three-element residual with one selected element has stabilizer \(S_2\): the two unselected elements can be exchanged. Its component is \(BS_2\), so the comparison kills a nontrivial loop.
+
+Thus the stronger conclusion is **a coherent comparison functor for every small cartesian base, split on each mapping space, together with a proof that a general equivalence is impossible**. For full residuals, as opposed to selected residuals, the Kleisli-to-free-module comparison *is* an equivalence. No manuscript or branch was changed.
