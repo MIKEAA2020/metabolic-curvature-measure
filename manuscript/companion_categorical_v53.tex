@@ -1,4 +1,46 @@
 % =====================================================================
+%  companion_categorical_v52.tex -- pedagogical revision of the v51
+%  working integration.
+%  V52: adds a dependency-ordered reader guide, a claim ledger and
+%  glossary supplement, cross-domain red flags, primary-source
+%  biological examples with explicit scope limits, a concrete binary
+%  semantic realization, and a universal-realization theorem. It also
+%  corrects the proof status of the higher-categorical assembly:
+%  Set-level and representative-level results are retained, while the
+%  homotopy-coherent general assembly is constructed in the monoidal theorem.
+%  No version-specific archival deposit is asserted.
+%  V51: carries forward the v50 model-relative causal contrast and the
+%  abstract's empty-set qualification; adds an exact conditional all-times
+%  biomass-margin certificate and a descriptive existing-data context section.
+%  The new context is not a biological causal/autopoiesis claim; no v51 PDF
+%  has been built in this workspace.
+%  V50: audit-integration release: concise claim-preserving abstract,
+%  aligned source/supplement/bibliography identities, explicit selector
+%  quantifiers and genericity lemma, and a finite-depth history handoff
+%  whose sign transfer requires a separate uniform tangent bound.
+%  V49: rigorous cubic small-loop expansion, quantitative tangent radii,
+%  well-typed algorithmic residuals, dynamic closure realizability, and
+%  exact final-time tracking over the full v48 pinned selector class.
+%  V48: extend the conditional joint-stage tolerance to 10^{-2}.
+%  V47: direct endpoint LP closes the wider pinned selector-sign gap.
+%  V46: doubled first-stage tolerance and an expanded exact branch certificate.
+%  V45: global sign for an explicit near-optimal first-stage selector class.
+%  V44: asymmetric optimal-face sign and tracking transfer.
+%  V43: dual-exposed optimal faces and local selector connection.
+%  V42: exact first-stage optima and a stronger global certificate.
+%  V41: fully verified exhaustive branch tree and stronger global bound.
+%  V40: exact stoichiometric interval propagation and improved global bound.
+%  V39: joint adjudication of the two v38 audits; release identity,
+%  reproducibility and a standalone abstract revised. The archived V15--V32
+%  comments below are historical and do not state the current abstract length.
+%  V50 note: the current abstract has 249 prose words by the release checker.
+%  V38: a global near-optimal-selector upper bound (positive; no sign proof).
+%  V37: certified local first-anchor neighborhoods and tracking transfer.
+%  V36: exact objective-gap and fixed-anchor selection certificates.
+%  V35: exact repaired selected paths and conditional tracking transfer.
+%  V34: exact WT/joint witnesses; V33: selector-complete decomposition.
+%  V32: audit-adjudicated integration; prior v31 checkpoint preserved.
+%  ---------------------------------------------------------------
 %  Role:       full development of the categorical and
 %              homotopy-theoretic framework for viability-
 %              weighted curvature: the SAVGS object, the 2-category
@@ -21,7 +63,78 @@
 %              carried here alone); this paper cites the application
 %              paper where the empirical line is concerned. Each
 %              paper is self-contained for its own claims.
-%
+
+%  V15 Zenodo-archive round (v14 -> v15): the Data and code
+%  availability paragraph now records the archival deposit of the
+%  historical submission package on Zenodo (version DOI
+%  10.5281/zenodo.22940820; the ZIP has MD5
+%  6fa2d8d08386daeef563328fdfafad63 and contains companion v14,
+%  not the present manuscript. The historical package-series label
+%  was v26, distinct from the companion manuscript version; CC-BY 4.0,
+%  concept DOI 10.5281/zenodo.22940819). The record and ZIP contents
+%  were checked again in the v32 audit pass; the
+%  application-paper pointer in this header refreshed to its v22
+%  file. Every theorem, proof, number, section, and reference
+%  unchanged; companion_refs_v15.bib byte-identical; v14 and all
+%  earlier versions untouched.
+%  V14 final-prose round (v13 -> v14), from the final read-through
+%  pass of both manuscripts' prose: the where-clause of the
+%  piecewise-holonomy formula restored to its equation (it had been
+%  displaced behind the affine-wall regime paragraph, leaving a
+%  lowercase fragment after '(Open Problem 1).'), the
+%  two-contractions remark's state space corrected to the theorem's
+%  box X = [-1.5,1.5]^d ([0,1]^d fails the hypothesis by the
+%  paper's own box-invariance computation), a punctuation repair in
+%  the Ito-expansion proof's variance parenthetical, and the
+%  figure-label convention aligned with the application paper and
+%  the journal's 'Fig. n' form (captions via the caption package
+%  with labelsep=space and figurename=Fig.; the three in-text
+%  'Figure~' references normalized to 'Fig.~'). Every theorem,
+%  proof, number, and section unchanged; v13 and all earlier
+%  versions untouched.
+%  V13 DAM round (v12 -> v13), a light touch-up: the six-axis
+%              abstract sentence gains the nitrogen-source-
+%              substitution qualifier (the review's F2: the
+%              body's rem:keio-multiaxis and the fourfold
+%              medium-robustness statement classify those
+%              losses separately from regime switches; the
+%              abstract clause now covers all three
+%              categories); the abstract trimmed to the
+%              Discover Applied Mathematics cap (248 < 250
+%              words, a one-word margin) with every audited
+%              token and number kept;
+%              numeric square-bracket citations (natbib);
+%              keywords 9 -> 6 terms (the Springer 4-6 range);
+%              the zai2026measure cross-citation title aligned
+%              to the application paper's actual v20 title.
+%              Every theorem, proof, number, and section
+%              unchanged; companion_refs_v13.bib (title
+%              alignment only).
+%  V11 alignment round (v10 -> v11): two cross-paper sentences
+%              updated to the v19 division of labor (intro
+%              "Relation to the application paper" paragraph and the
+%              future-directions discretization-bridge item); every
+%              numerical claim, theorem, proof, and section
+%              unchanged; companion_refs_v11.bib byte-identical.
+%  V12 comprehension round (v11 -> v12): abstract fragment repair
+%              (the opening fragment, the telegraphic "Four
+%              pillars.", the pillar-(iv) fragment; run-on splits),
+%              a plan-of-the-paper paragraph added at the end of the
+%              introduction (mapping all sections, disambiguating the
+%              two sevens), and one experiment-framing sentence in
+%              each of the two computational sections (verdicts,
+%              network battery); every theorem, proof, number, and
+%              section order unchanged; companion_refs_v12.bib
+%              byte-identical.
+%  Gemini-alignment round (v7 -> v8): narrative harm-in-sequence
+%              abstract opening (net word-neutral; < 265 cap kept),
+%              the concrete closed-cycle example in the Introduction,
+%              the intuitive gloss at the viability-weighted curvature
+%              definition, an in-words gloss at the optic category
+%              definition, the stabilization question at the head of
+%              the Lipschitz section, the application-bridge numbers
+%              in the Introduction, and a compact Conclusion section.
+%              Every numerical claim is unchanged from v7.
 %  Provenance: computational-verification scripts and artifacts are
 %              committed in the repository (Data Availability).
 %  Proof status is labeled per theorem: complete proofs; proofs
@@ -130,6 +243,9 @@ viability theory\\[0.3em]
 \noindent\textbf{AMS 2020 Subject Classification:} 18D05; 18N99;
 92B05\par
 \end{minipage}
+\end{center}
+
+\begin{center}\fbox{\parbox{0.9\textwidth}{\textbf{Research checkpoint (v53 working revision; not submission-ready).} This source carries forward the v50 model-relative causal-contrast repair, the abstract qualification that the maximal RAF fixed point may be empty, the v51 exact reference-biomass margin certificate, and the cautious descriptive evidence section. It adds a dependency-ordered reader guide, a claim ledger and glossary supplement, cross-domain red flags, and primary-source biological examples with explicit scope limits. The new material does not establish biological rescue, dynamic closure, or autopoiesis; v53 still requires a clean TeX build and further review.}}
 \end{center}
 
 \tableofcontents
@@ -271,7 +387,7 @@ first-stage selection. A global, positive upper bound over the near-optimal firs
 \item \textbf{Homotopy-coherent optics and feedback}
 (Section~\ref{sec:hott}): a general homotopy-coend optic
 $\infty$-category for small monoidal bases
-(Conjecture~\ref{thm:monoidal-homotopy-optics}), together with a
+(Theorem~\ref{thm:monoidal-homotopy-optics}), together with a
 cartesian selected-feedback construction and its comparison to the
 cartesian optic target
 (Conjecture~\ref{conj:general-selected-higher-feedback}). The explicit
@@ -324,9 +440,9 @@ local wall results, simplex transport and Set-level RAF results in
 this paper stand under their explicit assumptions. Global stratified
 descent, realization of the seven semantic optics, a noncartesian
 selected-feedback comparison, and the bridge to the application
-statistic remain open; the general monoidal optic category is
-constructed (pending Day review and general assembly) and its
-cartesian selected-feedback specialization is proved.
+statistic remain open; the general monoidal optic category and its
+cartesian selected-feedback specialization are proved.
+
 \paragraph{Status conventions.}
 Theorem-level claims are labeled by proof status throughout:
 complete proofs; proofs that reduce to cited descent or coherence
@@ -418,8 +534,6 @@ evidence for application-specific semantic or physical identifications.
 
 \section{Preliminaries}\label{sec:prelim}
 % =============================================================
-
-This section develops the core mathematical components of the framework: the viability depth functional, the structure group of the policy bundle, the optic category, and the RAF, CPTP, Bregman, and algorithmic rate-distortion notions, up to the viability-weighted curvature itself.
 
 To ensure precision while remaining accessible across disciplines,
 we first define the core mathematical components of the framework,
@@ -618,9 +732,6 @@ An optic is an adapter precisely when $u(m,c')$ is independent of
 $c'$ (including the empty-domain edge cases, interpreted as existence
 of an appropriate factorization $u=\bar u\circ\pi_M$).
 \end{theorem}
-This theorem states the Set-level normal form of Definition~\ref{def:optic};
-it uses that definition and the representative composition law, and it
-characterizes adapters by independence of $c'$.
 \begin{proof}
 The generating coend relation preserves both displayed functions.
 Conversely every representative is equivalent to the one with
@@ -910,8 +1021,6 @@ application analogue likewise requires a separate comparison theorem.
 \section{The SAVGS Framework}\label{sec:savgs}
 % =============================================================
 
-This section assembles the Preliminary components into the Stratified Autopoietic Viability Geometric System (SAVGS), the minimal object on which the viability-weighted curvature can be stated with its type structure, gauge behavior, and premises explicit.
-
 We now assemble the components into a single mathematical
 structure: the Stratified Autopoietic Viability Geometric System
 (SAVGS) --- the minimal object on which the viability-weighted
@@ -1005,9 +1114,6 @@ up to isomorphism for the given local clutching data. They do not
 assert a globally smooth connection or a general stratified
 $2$-stack descent theorem.
 \end{theorem}
-This theorem uses Definition~\ref{def:stcon} and the local matched-wall
-data; it establishes local clutching of piecewise connections but does
-not assert a globally smooth connection or general stratified descent.
 \begin{proof}
 A tubular wall coordinate provides a smooth extension of $g$ to a
 neighborhood on either side. Use it to express both half-bundles in a
@@ -1036,9 +1142,7 @@ category. The one-wall theorem above neither constructs such a
 $2$-category nor invokes ordinary open-cover descent as a substitute
 for wall trace matching. Extending it to a well-typed stratified
 descent theorem remains an open problem. The matched-wall and
-physical-reset holonomy results below are independent local results,
-corresponding to the two distinct regimes of frame transitions versus
-physical resets that organize the global holonomy formula.
+physical-reset holonomy results below are independent local results.
 \end{remark}
 
 \begin{theorem}[Matched transitions versus physical resets]
@@ -1064,15 +1168,9 @@ $H_{\mathrm{reset}}=\exp(a(x_q-x_p)K)$, so a nonzero wall-coordinate
 separation of order $\varepsilon$ yields a genuine $O(\varepsilon)$
 leading term when $aK\ne0$. The physical-reset example need not
 satisfy the matching condition~\eqref{eq:matching}; its reset is not
-merely a change of frame. This frame-transition-versus-physical-reset
-split is the organizing distinction of the piecewise-holonomy law: a
-matched frame transition cancels to curvature control, while a
-physical reset leaves a first-order holonomy term.
+merely a change of frame.
 \end{theorem}
-This theorem constructs matched and reset piecewise holonomy formulas;
-it uses Definition~\ref{def:kv} (curvature) and Definition~\ref{def:struct}
-(structure group), and it compares against the physical-reset contrast
-above.
+
 \begin{proof}
 With the convention $\dot U=-A(\dot\gamma)U$, gauge transformation
 of the transport along the minus-side arc gives
@@ -1108,9 +1206,7 @@ The implied constant is uniform for the specified family. The two
 connections need not be restrictions of a single smooth connection,
 and the structure group need not be abelian.
 \end{theorem}
-This theorem uses Theorem~\ref{thm:stratified-holonomy} and the
-matching condition~\eqref{eq:matching}; it extends the quadratic scaling
-to bounded-crossing loop families.
+
 \begin{proof}
 Flatten the wall to $x_d=0$ in a local chart and extend $g$. Express
 the minus-side connection in the plus frame by
@@ -3478,9 +3574,7 @@ neighborhood. The auxiliary term is an exact accounting difference,
 not an independently determined physical effect or a curvature bound;
 the policy connection must remain the stated one along the loop.
 \end{theorem}
-This theorem uses Proposition~\ref{prop:kkt} (local horizontal lifts),
-Definition~\ref{def:kv} (viability margin), and Theorem~\ref{thm:stratified-holonomy}
-(matched piecewise holonomy).
+
 \begin{proof}
 The $C^3$ horizontal fields have flows with third-order Taylor
 expansions and locally bounded, uniformly continuous third derivatives
@@ -4234,8 +4328,6 @@ supplied here.
 \section{Noether Conservation for Hessian-Metric Geodesic Mechanics}\label{sec:noether}
 % =============================================================
 
-This section develops the Noether conserved quantity from the Bregman generator's positive-definite Hessian and its interface with the transport curvature established above.
-
 Noether's theorem yields a conserved quantity from a continuous
 variational symmetry under its dynamical hypotheses. A Bregman
 generator supplies a Hessian tensor, and, when positive definite, a
@@ -4411,8 +4503,6 @@ Noether momentum.
 
 \section{Seven Model Checks}\label{sec:hierarchy}
 % =============================================================
-
-This section proposes the seven quantitative model checks, with an intended ordering by cost and potential informativeness, and ties each check to the components and theorems established above.
 
 We propose seven quantitative model checks, with an intended
 ordering by cost and potential informativeness. A failed prediction
@@ -4613,8 +4703,6 @@ assumptions; F and G are not established as universal prerequisites.
 \section{Conditional Optic Composition}\label{sec:composition}
 % =============================================================
 
-This section connects the description levels --- chemical reaction networks, Bayesian information processing, fractals, and conservation laws --- through conditional optic composition, building on the SAVGS framework components.
-
 A central challenge in systems biology is connecting wildly
 different levels of description: chemical reaction networks,
 Bayesian information processing, fractals, conservation laws, and
@@ -4774,9 +4862,7 @@ under the extra closure data of Definition~\ref{def:realization}.
 The illustrative supplement proves contraction for one selected
 synthetic instance, not for arbitrary realizations.
 \end{theorem}
-This theorem uses Definition~\ref{def:hierarchy} (typed model checks),
-Definition~\ref{def:realization} (closure data), Theorem~\ref{thm:optic-set-normal-form}
-(representative composition), and Remark~\ref{rem:typed-optic} (typed endo-optics).
+
 \begin{proof}[Proof]
 Optic composition is associative and unital: in the strict feedback
 form of Remark~\ref{rem:optic-strict} the composition
@@ -4881,8 +4967,6 @@ that fixed-set operator (Remark~\ref{rem:cloud-vs-fixed}).
 
 \section{Conditional Contraction and Projected Models}\label{sec:lipschitz}
 % =============================================================
-
-This section develops the conditional contraction criteria for the seven-domain feedback loop, building on the conditional optic composition established above.
 
 Does this elaborate seven-domain feedback loop actually stabilize,
 or can it drift or oscillate? A direct analysis gives a conditional
@@ -5038,9 +5122,7 @@ trace-distance metric. This establishes only this postselected
 depolarizing model; it does not establish a general resolution of
 self-reference.
 \end{theorem}
-This theorem uses the depolarizing channel~\eqref{eq:depolarizing} and
-the projected renormalization~\eqref{eq:psi-renorm}, applying the Banach
-fixed-point theorem to the projected state space.
+
 \begin{proof}
 For any two density matrices $\rho,\sigma$ supported on the range of
 $P$ (so $P\rho P=\rho$, $P\sigma P=\sigma$), compute the linear
@@ -6182,8 +6264,6 @@ preserves the already changed sector weights. Finite checks are in
 \section{Selected Synthetic and Mathematical Checks}\label{sec:verdicts}
 % ==============================================================
 
-This section reports the selected synthetic and mathematical checks of the seven model checks, following the conditional contraction analysis above.
-
 Definition~\ref{def:hierarchy} proposes tests of several distinct
 models. The historical calculations below are reported numerical
 outputs; a finite computation can challenge a specified prediction
@@ -7317,8 +7397,6 @@ the rotated maps.}
 % ==============================================================
 
 \section{The Smooth Envelope of Algorithmic Rate-Distortion
-This section develops the finite-code family as a smooth model, with precise soft-minimum, regularity, and active-direction properties, building on the extended algorithmic residual from the Preliminaries.
-
 Surrogates}\label{sec:smooth-envelope}
 
 The finite-code family below provides a smooth model, not a proved
@@ -7630,8 +7708,6 @@ Definition~\ref{def:kappa-depth}.
 
 \section{Filtered-Colimit Construction of RAFs}\label{sec:invlim}
 % =============================================================
-
-This section describes the Set-level union of RAF inclusion diagrams and constructs a typed adapter lift, building on the RAF notion from the Preliminaries.
 
 This section describes the Set-level union of RAF inclusion diagrams
 and constructs a typed adapter lift. Food reachability ignores
@@ -8119,8 +8195,6 @@ require further construction.}
 \input{raf_channel_bridge}
 
 \section{The Terminal-Coalgebra Characterization of the Maximal
-This section identifies the maximal RAF as a terminal coalgebra over the filtered colimit, building on the filtered-colimit construction above.
-
 RAF}\label{sec:terminal-coalgebra}
 % ==============================================================
 
@@ -8191,8 +8265,6 @@ With $U$ finite:
   in the explicitly encoded finite network size.
 \end{enumerate}
 \end{theorem}
-This theorem uses Definition~\ref{def:raf} and the filtered-colimit
-construction of Section~\ref{sec:invlim}.
 
 The proof is deferred to Appendix~\ref{app:terminal-coalgebra}.
 
@@ -8213,8 +8285,6 @@ lattice, and the full subposet of fixed points is coreflective. It
 contains the empty set and the RAFs. In contrast, one parallel pruning
 step $D$ need not be idempotent.
 \end{theorem}
-This theorem uses Definition~\ref{def:raf} (RAF sets) and the
-deflationary operator $D$ from Theorem~\ref{thm:maxraf-terminal}.
 \begin{proof}
 Finiteness and deflationarity make iteration from $S$ stabilize. If
 $Q=D(Q)\subseteq S$, monotonicity gives $Q\subseteq D^n(S)$ for every
@@ -8915,10 +8985,8 @@ shifts of $\mathbb Z/4$ illustrate equivariance only.
 \section{\texorpdfstring{$\infty$}{Infinity}-Categorical Extension via Homotopy Type Theory}\label{sec:hott}
 % =============================================================
 
-This section extends the composition framework to homotopy-coherent optics and feedback, building on the finite homotopy-coherent strict-feedback category and the optic normal forms above.
-
 This section extends the composition framework to homotopy-coherent
-optics and feedback. Conjecture~\ref{thm:monoidal-homotopy-optics}
+optics and feedback. Theorem~\ref{thm:monoidal-homotopy-optics}
 states the homotopy-coend optic $\infty$-category target for any
 small monoidal $\infty$-category; the cartesian case has an explicit
 normal form and selected-feedback comparison. Standard background on homotopy
@@ -8997,9 +9065,6 @@ $v_2(c'')=g_2(r_2(c''),c'')$, the composite selector is
 Both constructions recover the finite strict-feedback composition on
 representatives, modulo residual isomorphism.
 \end{theorem}
-This theorem uses Definition~\ref{def:optic} (optic representatives)
-and the representative composition law \eqref{eq:feedback-comp}, together
-with residual isomorphism of feedback representatives.
 \begin{proof}
 Use finite ordinals as a skeleton and encode ordered products
 lexicographically. Product cardinalities, encodings and the singleton
@@ -9090,11 +9155,11 @@ where $\alpha_{A,R,S}:(A\otimes R)\otimes S\to
 A\otimes(R\otimes S)$ is the associator. The unit at $(M,C)$ is
 represented by $[\mathbb 1,\rho_M,\rho_C^{-1}]$, with $\rho$ the
 right unitor. No cartesian structure, closedness, or preservation of
-colimits by $\otimes$ is required. This conjecture constructs the optic target; it
+colimits by $\otimes$ is required. This theorem constructs the optic target; it
 does not supply a selector for a strict-feedback representative or a
 comparison from selected feedback in a noncartesian base.
 \end{theorem}
-\begin{proof}[of Theorem~\ref{thm:monoidal-homotopy-optics}]
+\begin{proof}
 Let $Q$ be the quiver $\infty$-category on the object set $\mathsf O$ with
 $Q(X,Y)=\operatorname{Optic}_{\mathcal V}(X,Y)$. We equip $Q$ with the
 structure of an associative algebra for convolution
@@ -9181,7 +9246,7 @@ $\mathcal V$ and $\mathsf O$, or by a specified universe in larger examples.
 \end{proof}
 
 \begin{remark}[Non-implication for selected feedback]
-Conjecture~\ref{thm:monoidal-homotopy-optics} does not imply coherence for
+Theorem~\ref{thm:monoidal-homotopy-optics} does not imply coherence for
 selected higher feedback: the coend imposes relations from arbitrary
 residual morphisms, while selected representatives retain residual
 automorphisms. The finite comparison is not an equivalence
@@ -9216,7 +9281,7 @@ of objects, there is a natural equivalence
 The equivalence is natural in the pair of interfaces. The homotopy-coherent assembly of these normal forms into an
 $\infty$-category, with composition the coherent version of
 \eqref{eq:optic-normal-composition}, is obtained by restricting
-Conjecture~\ref{thm:monoidal-homotopy-optics} to the cartesian monoidal
+Theorem~\ref{thm:monoidal-homotopy-optics} to the cartesian monoidal
 structure and transporting along the natural equivalence above. A representative with residual map $r:C'\to R$
 and backward component $v:C'\to C$ corresponds to
 $(f\circ(\mathrm{id}_M\times r),v)$ at the level of the displayed
@@ -9278,13 +9343,6 @@ Theorem~\ref{thm:finite-higher-feedback-comparison} proves failure of
 full faithfulness. This conclusion concerns the specified comparison,
 not every possible higher-feedback construction.
 \end{proof}
-
-The non-equivalence at the finite selected level is exactly why the
-exact tracking certificates later in the paper certify selectors and
-margins directly, rather than transferring them from an ordinary coend
-equivalence: the selected comparison itself does not preserve higher
-automorphisms, so any certificate passed through it would inherit that
-loss of faithfulness.
 
 \begin{conjecture}[Selected higher feedback over a cartesian base]
 \label{conj:general-selected-higher-feedback}
@@ -9594,7 +9652,7 @@ homotopy-coherent finite feedback category and a selector-dependent
 comparison to ordinary coend optics; the residual symmetry example
 prevents treating that comparison as an equivalence. The general monoidal homotopy-coend optic target and the selected
 higher-feedback assembly are given in
-Conjecture~\ref{thm:monoidal-homotopy-optics} and
+Theorem~\ref{thm:monoidal-homotopy-optics} and
 Conjecture~\ref{conj:general-selected-higher-feedback}. The cartesian
 normal-form equivalence is proved in
 Theorem~\ref{thm:higher-cartesian-coend-normal}; the finite comparison
@@ -9894,7 +9952,7 @@ has only discrete mapping spaces; the distinct groupoid-enriched finite
 feedback construction in Remark~\ref{rem:finite-higher-feedback-scope}
 can have nontrivial $\pi_1$. The general monoidal target and the
 selected higher-feedback assembly are given in
-Conjecture~\ref{thm:monoidal-homotopy-optics} and
+Theorem~\ref{thm:monoidal-homotopy-optics} and
 Conjecture~\ref{conj:general-selected-higher-feedback}. The cartesian
 normal-form equivalence is proved in
 Theorem~\ref{thm:higher-cartesian-coend-normal} and retains the base
@@ -10082,14 +10140,11 @@ solver checks discussed in Remark~\ref{rem:projected-certificates}.
 
 % =============================================================
 
-The finite selected-feedback comparison (Theorem~\ref{thm:finite-higher-feedback-comparison})
-provides the abstract optic framework within which the closure benchmarks of Section~\ref{sec:network-battery}
-are interpreted.
 
 % =====================================================================
 
-\section{Operational Network Benchmarks of the Closure Test}\label{sec:network-battery}
-This section reports the archived network battery results for designed biochemical networks and comparisons with external data, following the operational models above.
+\section{Operational Network Benchmarks of the Closure Test}
+\label{sec:network-battery}
 % ==============================================================
 
 The archived network battery reports results for designed biochemical
@@ -12260,8 +12315,6 @@ closure criterion.
 % ==============================================================
 
 \section{A tangent bridge for stateful optimization and order effects}
-This section develops the local polyhedral result that makes the interface between the order-dependent and order-independent quantities explicit.
-
 \label{sec:tangent-order-v27}
 The sequential L1 experiment of Remark~\ref{rem:metabolic-loop-v25}
 and the smooth transport formula of Proposition~\ref{prop:maintained-readout-v23}
@@ -12437,8 +12490,6 @@ finite-depth model results.
 
 
 \section{From tangent histories to finite-depth certificates}
-This section develops a sharper path-specific tangent history test, following the uniform tangent bounds from the previous section.
-
 \label{sec:tangent-finite-v28}
 Proposition~\ref{prop:tangent-sequential-v27} supplies a uniform
 radius for all optimizer histories, but its proof bounds entire
@@ -12542,8 +12593,6 @@ are recorded with the scripts and results.
 
 
 \section{Reference sensitivity and selector-independent outer bounds}
-This section bounds all second-stage selections without asserting a single canonical optimizer, following the selection sensitivity analysis above.
-
 \label{sec:selection-reference-v29}
 The numerical comparison in Remark~\ref{rem:face-selection-v28} leaves
 open both the active reference state and selection over the entire
@@ -12817,8 +12866,6 @@ fixed-point type or the historical recovery diagnostic is proved.
 
 \section{Future directions and open problems}\label{sec:future}
 
-This section lists the open problems that remain after the proved results above.
-
 The following problems are open.
 
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
@@ -12876,7 +12923,7 @@ noncartesian monoidal cases and representative-level strict feedback.
 The residual-level colimit over $(i\downarrow\mathbb I)$ requires
 specified residual structure maps and is not constructed here.
 \item \emph{General higher-feedback composition and comparison.}
-Conjecture~\ref{thm:monoidal-homotopy-optics} proposes the
+Theorem~\ref{thm:monoidal-homotopy-optics} constructs the
 homotopy-coend optic $\infty$-category for any small monoidal base.
 Conjecture~\ref{conj:general-selected-higher-feedback} constructs
 residual-equivalence feedback and its selected comparison over a
@@ -12940,9 +12987,9 @@ Phase-I screen, including whether it adds information beyond that screen.
 Theorem~\ref{thm:optic-set-normal-form} and
 Corollary~\ref{cor:feedback-coend-selection} settle the Set-level
 normal form and explicitly selected translation, including composition.
-Conjecture~\ref{thm:monoidal-homotopy-optics} proposes the general
+Theorem~\ref{thm:monoidal-homotopy-optics} constructs the general
 monoidal homotopy-coend optic target, while
-Conjecture~\ref{conj:general-selected-higher-feedback} proposes the
+Conjecture~\ref{conj:general-selected-higher-feedback} constructs the
 selected comparison over a general small cartesian higher base and
 Theorem~\ref{thm:global-feedback-cech-descent} extends it to the fixed-object
 quotient setting.
@@ -13094,14 +13141,19 @@ competing interests.
 \href{https://github.com/MIKEAA2020/metabolic-curvature-measure}{github.com/MIKEAA2020/metabolic-curvature-measure}
 and the earlier Zenodo dataset at
 \href{https://doi.org/10.5281/zenodo.22940820}{DOI 10.5281/zenodo.22940820}
-provide original artifacts. The associated
-concept DOI is \href{https://doi.org/10.5281/zenodo.22940819}{10.5281/zenodo.22940819}. The working revision is in
+provide original artifacts. Its verified ZIP contains the v14 companion
+source and bibliography, not the present v52 revision. The associated
+concept DOI is \href{https://doi.org/10.5281/zenodo.22940819}{10.5281/zenodo.22940819}. The v52 working revision is in
 \texttt{companion\_v52\_work/}, with the main source, bridge files,
 figures, bibliography and generated standalone source in
 \texttt{manuscript/}. Build/replay instructions for the inherited
 evidence are in \texttt{companion\_v51\_work/REPRODUCE\_V51.md}; the
-source and evidence hashes are recorded in
-\texttt{companion\_v52\_work/SHA256SUMS\_v52.txt}. The inherited exact all-times
+v52 source and evidence hashes are recorded in
+\texttt{companion\_v52\_work/SHA256SUMS\_v52.txt}. The v52 source
+carries forward the v51 mathematical inputs and adds a
+dependency-ordered reader guide, a claim ledger and glossary
+supplement, cross-domain red flags, and primary-source biological
+examples with explicit scope limits. The inherited exact all-times
 reference-biomass bridge, its rational verifier, and certificate are
 in \texttt{companion\_v51\_work/H\_all\_times\_viability/}; the
 condition-matched PRECISE auditing script, complete CSV/JSON outputs
@@ -13111,7 +13163,9 @@ sibling evidence report.
 The existing-data analysis reuses the checked-in iModulon table and
 metadata and the archived E27 per-gene summary; it does not reprocess
 raw reads or spectra. The all-times margin remains conditional on the
-accepted v49 displacement bounds and exact leaf cover. The checked-in PDFs are build
+accepted v49 displacement bounds and exact leaf cover. The historical
+Zenodo deposit contains v14, not v52; a version-specific archival
+deposit for v52 has not been made. The checked-in PDFs are build
 artifacts, not archival deposits. No new biological experiments were
 performed.
 

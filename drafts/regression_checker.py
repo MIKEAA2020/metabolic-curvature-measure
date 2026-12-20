@@ -49,6 +49,8 @@ def check_fixed_point_polynomial():
     Unique fixed point q* ≈ 0.4727239376491819 in Z.
     Exact enclosure: [558093919701164160581/1180591620717411303424, 2232375678804656642327/4722366482869645213696]
     Width = 3/2^72 = 3/4722366482869645213696.
+    Verify sign changes: P(lo) >= 0, P(hi) <= 0 (since F(q)-q = P(q)/denom, denom>0 on Z).
+    At lo, F(lo)-lo >= 0; at hi, F(hi)-hi <= 0.
     """
     def P(q):
         return 360*q**3 - 300*q**2 - 14042*q + 6667
@@ -58,10 +60,14 @@ def check_fixed_point_polynomial():
     width = hi - lo
     assert width == Q(3, 4722366482869645213696)
 
-    # Verify sign changes: P(lo) >= 0, P(hi) <= 0 (since F(q)-q = P(q)/denom, denom>0 on Z)
-    # Actually F(q)-q = P(q)/(10*(35+6q)*(37-6q)), denom > 0 on Z.
-    # At lo, F(lo)-lo >= 0; at hi, F(hi)-hi <= 0.
-    # Since P(lo) >= 0 and P(hi) <= 0.
+    # Verify sign changes
+    assert P(lo) >= 0, f"P(lo) = {P(lo)} should be >= 0"
+    assert P(hi) <= 0, f"P(hi) = {P(hi)} should be <= 0"
+    # Denominator positivity: F(q)-q = P(q) / (10*(35+6q)*(37-6q)), denom > 0 on Z
+    den_lo = 10 * (35 + 6*lo) * (37 - 6*lo)
+    assert den_lo > 0, f"Denominator should be positive at lo, got {den_lo}"
+    den_hi = 10 * (35 + 6*hi) * (37 - 6*hi)
+    assert den_hi > 0, f"Denominator should be positive at hi, got {den_hi}"
     return lo, hi, width
 
 
@@ -195,27 +201,66 @@ def check_path_law():
     K6 = ((Q(9, 10), Q(1, 10)), (Q(1, 10), Q(9, 10)))
     K7 = ((Q(3, 4), Q(1, 4)), (Q(1, 4), Q(3, 4)))  # T_7(q) = 1/4 + q/2 => channel?
 
-    channels = [K2, K3, K4, K5, K6, K7]
+    # Seven stage kernels K_1..K_7 (review §5.1): K_1 = identity (T_1 = id)
+    K1 = ((Q(1), Q(0)), (Q(0), Q(1)))
+    channels = [K1, K2, K3, K4, K5, K6, K7]
+    assert len(channels) == 7
     q = Q(1, 2)  # initial q0
     marginals = [q]
     for K in channels:
         q = marginal(K, (1 - q, q))[1]  # q_{i+1} = marginal_y
         marginals.append(q)
 
-    assert len(marginals) == 7  # q0..q6
-    # q7 = T_7(q_6) = 1/4 + q_6/2
-    # Full path law: 2^8 = 256 entries
-    # This is a sanity check — exact enumeration not required here
+    assert len(marginals) == 8  # q0..q7
+    # q7 = T_7(q_6) = 1/4 + q_6/2 verified by the loop above via K7
+    # Full path law: 2^8 = 256 entries — exact enumeration lives in verify_phase2_ro_rri_r12.py
     return marginals
 
 
 def check_permutation_invariance():
-    """Permutation-invariance/enumeration consistency.
+    """Permutation-invariance/enumeration consistency (§8).
     R6 finite dynamics: endomap enumeration (3413 maps) yields
     P(F)=Per(F), Fix(F)⊆P(F), (P(F)=Fix(F))⇔all fixed on P(F).
     """
-    # This is verified by verify_r6_finite_metric.py
-    return True
+    def persistent_image(f):
+        n = len(f)
+        current = set(range(n))
+        while True:
+            nxt = {f[x] for x in current}
+            if nxt == current:
+                return current
+            current = nxt
+
+    def periodic_points(f):
+        n = len(f)
+        out = set()
+        for x in range(n):
+            y = x
+            for _ in range(n):
+                y = f[y]
+                if y == x:
+                    out.add(x)
+                    break
+        return out
+
+    from itertools import product
+    total = 0
+    for n in range(1, 6):
+        for f in product(range(n), repeat=n):
+            f = list(f)
+            persistent = persistent_image(f)
+            periodic = periodic_points(f)
+            fixed = {x for x in range(n) if f[x] == x}
+
+            assert persistent == periodic, \
+                f"P(F)={persistent} != Per(F)={periodic} for f={f}"
+            assert fixed <= persistent, f"Fix(F)={fixed} not subset P(F)={persistent}"
+            assert (persistent == fixed) == all(
+                f[x] == x for x in persistent
+            ), f"Fixed-point-on-persistent mismatch for f={f}"
+            total += 1
+    assert total == 3413, f"expected 3413 endomaps, got {total}"
+    return total
 
 
 def main():
@@ -250,7 +295,7 @@ def main():
 
     # Path law marginals
     marginals = check_path_law()
-    print(f"Path law marginals (7 stages): {[float(m) for m in marginals]}")
+    print(f"Path law marginals (8 values q0..q7): {[float(m) for m in marginals]}")
 
     # Permutation invariance
     check_permutation_invariance()
@@ -265,7 +310,7 @@ def main():
         'fixed_point_fisher': {'lo': '0.24944', 'hi': '0.24945'},
         'phase7_fisher': {'lo': '0.2477', 'hi': '0.2478'},
         'ba_separation': '2/9',
-        'path_law_marginals': 7,
+        'path_law_marginals': 8,
         'permutation_invariance': True,
     })
 
