@@ -6,14 +6,7 @@ coordinate checks.
 
 ## Finite Dynamics (Review S7.2–S7.3)
 
-For arbitrary sets/maps, the left Kan extension `L_{←}(F)` is the eventual
-permutation on each cycle; `L_{cyc}(F) ≅ Fix(F)` is a projection/section
-bijection (no finiteness or contraction needed).
-
-### Finite sets
-
-For finite `X`, the stabilized persistent image `P(F)` (not `set(X)`) equals
-`Per(F)`, the periodic points:
+The stabilized persistent image `P(F)` — the forward image iterated until stabilization — equals `Per(F)`, the periodic points, on finite sets:
 
 - `P(F) = Per(F)` via endomap enumeration of all 3413 maps on sets of size 1..5:
   `persistent_image(F)` iterates until stabilization; verified `P(F) = Per(F)`.

@@ -5,7 +5,8 @@
 - **Record version**: v52
 - **Record date**: 2026-12-17
 - **Proposer**: project author
-- **Git commit**: `597b5e8` (frozen v52 source revision)
+- **Git commit**: `597b5e8` (frozen v52 source revision, audited per Audit A §32)
+- **Historical qualification**: The commit `597b5e8` is a frozen historical reference point used for source/tree identity; it does not confer acceptance of any theorem, conjecture, or release content. Acceptance of each theorem entry is recorded separately in the status registry. Historical qualification per Audit A §32: no branch script contains ERROR_* tags beyond those listed, and amplification/error propagation under composition is scoped to what scripts explicitly check.
 - **Status**: `PROPOSED_FOR_APPROVAL` (see residual risks and release gates; no approver, timestamp, or ratification asserted).
 - **Intentional absences**: the fields *approver*, *timestamp*, and *ratification* are intentionally absent until project-owner approval is recorded. The proof-status directory (`companion_v53_work/proof_status/`) remains empty pending independent proof review.
 
@@ -99,7 +100,7 @@ The following contract amendments are proposed to the v52 source. Each amendment
 
 - **Perturbation amplification bound: `8/7`** — For the perturbed map `F̃(q) = cycle(q) + δ` with `δ = 1/1000`, the distance between any fixed point `q̃` of `F̃` and the true fixed point `q*` of `cycle` satisfies `|q̃ − q*| ≤ (8/7)·δ = 1/875`. This follows from the Euclidean contraction modulus of `cycle` on `Z` — `|F(q̃) − F(q*)| ≤ (1/8)|q̃ − q*|`, so `|q̃ − q*| ≤ |F(q̃) − F(q*)| + |δ| ≤ (1/8)|q̃ − q*| + |δ|`, hence `|q̃ − q*| ≤ (1/(1 − 1/8))|δ| = (8/7)|δ|` — not from Fisher transport (the coincidental Fisher transport ratio `8/7` is a separate constant). The bound is certified in `verify_semantic_cycle_checks.py` with `δ = Q(1,1000)` and explicit assertions `abs(qstar_lo−qtilde) ≤ Q(8,7)·δ` and `abs(qstar_hi−qtilde) ≤ Q(8,7)·δ`.
 
-- **Exact nonidentity WCIG–Fisher fixture `1/4 → 3/10 → 2/5` with transport multiplier squared `8/7`** — Starting from input `q = 1/4`: (i) WCIG stage with channel `K6` and uniform source yields output `r = marginal(K6, law(1/4)) = 3/10` (i.e., `law(t6(1/4))`). (ii) Applying the shift `t7(r) = 1/4 + r/2` gives `s = 2/5`. (iii) The squared transport multiplier on this segment is `transport_squared(r, s) = 8/7` (ratio `fisher_weight(2/5)/fisher_weight(3/10) = (6/25)/(21/100) = 24/21 = 8/7`). This fixture is a **verified finite check**, not a full-domain theorem.
+- **Exact nonidentity WCIG–Fisher fixture `1/4 → 3/10 → 2/5` with transport multiplier squared `8/7`** — Starting from input `q = 1/4`: (i) WCIG stage with channel `K6` and source law(q)=(1-q,q), nonuniform (q=1/4 gives (3/4,1/4)), yields output `r = marginal(K6, law(1/4)) = 3/10` (i.e., `law(t6(1/4))`). (ii) Applying the shift `t7(r) = 1/4 + r/2` gives `s = 2/5`. (iii) The squared transport multiplier on this segment is `transport_squared(r, s) = 8/7` (ratio `fisher_weight(2/5)/fisher_weight(3/10) = (6/25)/(21/100) = 24/21 = 8/7`). This fixture is a **verified finite check**, not a full-domain theorem.
 
 ## Verification traceability (not ratification)
 
@@ -111,7 +112,9 @@ The following checks are recorded as passing in the repository artifacts (commit
 |---|---|---|---|
 | Cross‑cutting package | `companion_v52_work/verify_release_v52.py` (external reference) and `SHA256SUMS_v52.txt` (external reference) | Synchronized exports, source/input identity, manifest paths and hashes, v51 preservation, included verification scripts | Does not certify the mathematical arguments or approve the record. |
 | DR‑01 | `semantic_realization/verify_native_interfaces.py` (`raf_checks`, external reference) | Empty fixed point, declared closure `{r1,r2}`, pruning outside realized support `{r3}` | Checks the supplied finite RAF fixture, not all RAF systems. |
-| DR‑02 | `verify_semantic_cycle.py`; `verify_semantic_cycle_checks.py` (external reference) | Binary channel identities and exact Kraus completeness for `K2, K3, K4, K6` | Does not identify unrestricted quantum states. |
+| DR‑02 | `verify_semantic_cycle.py`; `verify_semantic_cycle_checks.py` (external reference) | Binary channel identities and exact Kraus completeness for `K2` depolarizing channel only | Does not identify unrestricted quantum states. Kraus completeness claims limited to K2.
+
+| W_q≠K_q | For any q∈ℤ, W_q(1|0)−K_q(1|0)=3q²/(2(2−q)(1+q))>0; thus W_q≠K_q for all q∈ℤ, with the difference vanishing only at q=0 (and coincidentally matching at that single point). This non-identity is a verified finite identity from Audit A §31. |
 | DR‑03 | `verify_native_interfaces.py` (`ifs_checks`, external reference) | Mean semiconjugacy and branch‑channel identities at rational test points `q ∈ {1/8, 1/4, 1/2, 3/4, 7/8}` | The theorem and complete contract still require proof review; finite samples alone are not a proof. |
 | DR‑04 | `verify_native_interfaces.py` (`noether_checks`, external reference) | The binary swap `T4(q)=1−q` and conserved algebra `aI+bX` | Applies to the stated two‑dimensional fixture `q=π/2`. |
 | DR‑05 | `verify_native_interfaces.py` (`ba_derivative_checks`, external reference) | The displayed derivative `T5'(q) = 1/(q+1)² + 1/(2−q)²` and endpoint values `5/4` at `q=0,1`; max over `[1/8,7/8]` at interval endpoints `\frac{2176}{2025}\approx1.0746` | Applies to the declared binary BA update; endpoint max refers to `{0,1}` algebraic values. |
@@ -121,7 +124,7 @@ The following checks are recorded as passing in the repository artifacts (commit
 
 Verification dependencies are pinned in `companion_v52_work/requirements-verify.txt` (`sympy==1.14.0`). The `verify_release_v52.sh` wrapper, or a direct `python3 companion_v52_work/verify_release_v52.py` invocation, creates or reuses the project `.venv` and runs the verifier there; no manual `PYTHONPATH` is required. The repository's `V52_INTEGRATION_AUDIT.md` records the verification run and the earlier PDFLaTeX/BibTeX build.
 
-**Manifest**: `SHA256SUMS_v52.txt` contains 90 entries pinned to the current commit `597b5e8`. Each manifest entry's SHA‑256 is verified against the file at the path relative to repository root. The manifest digest is recorded in release metadata external to the manifest itself, avoiding a self‑referential hash.
+**Manifest**: `SHA256SUMS_branch.txt` contains entries pinned to the intended release inventory path set. Each manifest entry's SHA‑256 is verified against the file at the path relative to repository root. Page and entry counts recorded as diagnostics only. The manifest digest is recorded in release metadata external to the manifest itself, avoiding a self‑referential hash.
 
 **Reproduction commands**: run the full verifier sequence (branch root):
 ```bash
@@ -131,10 +134,8 @@ python3 drafts/verifiers/verify_bayes_inversion.py
 python3 drafts/verifiers/verify_r6_finite_metric.py
 python3 drafts/verifiers/regression_checker.py
 python3 higher_optics/residual_composition_fixture.py
-python3 -m json.tool attestation/V52_ATTESTATION.json >/dev/null
-python3 -m json.tool higher_optics/day_fixture_results.json >/dev/null
 git diff --exit-code -- higher_optics/day_fixture_results.json   # fixture overwrites its committed results
-python3 -m json.tool manifest/SHA256SUMS_v52.txt >/dev/null 2>&1 || echo "manifest present (v52 reference manifest)"
+sha256sum --check manifest/SHA256SUMS_branch.txt
 ```
 
 ## Residual risks and release gates

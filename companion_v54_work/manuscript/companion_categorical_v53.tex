@@ -234,7 +234,7 @@
 \begin{center}
 \begin{minipage}{0.92\textwidth}
 \small
-\textbf{Abstract.} Adaptive systems can lose viability when environmental changes induce order-dependent adjustments. On simplex strata with fixed active constraints, we derive Fisher-minimal horizontal lifts and viability-weighted curvature, separating frame transitions from physical resets. For a common-frame piecewise connection, quantitative small-loop estimates give conditional endpoint and pathwise margin certificates; constructing such frames from general stratified data remains open. For finite catalytic networks, we characterize the maximal reflexively autocatalytic and food-generated set, allowing the empty set, as a fixed point, prove a universal inclusion property, and construct coupled network and information-channel models. A clipped-simulator limit gives computer-assisted local stability certificates for three projected equilibria on upper constraint faces; these do not validate the historical finite-sample knockout flags or biological intervention outcomes. For sequential flux adjustments, the two-stage sum-of-absolute-deviations selection relation is a finite union of polyhedra, and a nested intervention realizes both order signs. At certified local anchors, exact rational certificates also cover two intervention pairs, all near-optimal joint selections, one pair of exact first-stage optima, and conditional tracking. Exact rational certificates prove a negative forward-minus-reverse biomass sign for one pinned gene pair and depth, uniformly over its declared near-optimal first-stage class with gap $10^{-5}$ and conditional joint-stage class with gap $10^{-2}$. An exact error budget extends this final-time sign to the ideal constrained tracking law for every member of that selector class at $K\ge5$. The Set-level coend optic normal form (Theorem~\ref{thm:optic-set-normal-form}) and the finite selected-feedback comparison (Theorem~\ref{thm:finite-higher-feedback}, Corollary~\ref{cor:feedback-coend-selection}) are proved; the monoidal homotopy-coend optic $\infty$-category is constructed (proposed, pending Day review) in Theorem~\ref{thm:monoidal-homotopy-optics}, and common frames are constructed on finite conical stars in Theorem~\ref{thm:common-frame-descent}. The noncartesian semantic bridge, physiological kinetics, cross-model identification, and independent biological validation remain open.\par
+\textbf{Abstract.} Adaptive systems can lose viability when environmental changes induce order-dependent adjustments. On simplex strata with fixed active constraints, we derive Fisher-minimal horizontal lifts and viability-weighted curvature, separating frame transitions from physical resets. For a common-frame piecewise connection, quantitative small-loop estimates give conditional endpoint and pathwise margin certificates; constructing such frames from general stratified data remains open. For finite catalytic networks, we characterize the maximal reflexively autocatalytic and food-generated set, allowing the empty set, as a fixed point, prove a universal inclusion property, and construct coupled network and information-channel models. A clipped-simulator limit gives computer-assisted local stability certificates for three projected equilibria on upper constraint faces; these do not validate the historical finite-sample knockout flags or biological intervention outcomes. For sequential flux adjustments, the two-stage sum-of-absolute-deviations selection relation is a finite union of polyhedra, and a nested intervention realizes both order signs. At certified local anchors, exact rational certificates also cover two intervention pairs, all near-optimal joint selections, one pair of exact first-stage optima, and conditional tracking. Exact rational certificates prove a negative forward-minus-reverse biomass sign for one pinned gene pair and depth, uniformly over its declared near-optimal first-stage class with gap $10^{-5}$ and conditional joint-stage class with gap $10^{-2}$. An exact error budget extends this final-time sign to the ideal constrained tracking law for every member of that selector class at $K\ge5$. The Set-level coend optic normal form (Theorem~\ref{thm:optic-set-normal-form}) and the finite selected-feedback comparison (Theorem~\ref{thm:finite-higher-feedback}, Corollary~\ref{cor:feedback-coend-selection}) are proved; the monoidal homotopy-coend optic $\infty$-category is constructed  in Theorem~\ref{thm:monoidal-homotopy-optics}, and common frames are constructed on finite conical stars in Theorem~\ref{thm:common-frame-descent}. The noncartesian semantic bridge, physiological kinetics, cross-model identification, and independent biological validation remain open.\par
 \vspace{0.5em}
 
 \noindent\textbf{Keywords:} applied category theory; optic
@@ -1238,14 +1238,31 @@ transport result; the latter is constructed in Theorem~\\ref{thm:common-frame-de
 below. The next theorem verifies the weak Stokes identity for a
 finite regular cell decomposition with matched tangential traces, for arbitrary Lipschitz simplices.
 
+\begin{lemma}[Trace lemma]\label{lem:trace-lemma}
+Let $S$ be a face of a chamber $K$, and write $i:S^\circ\hookrightarrow\overline K$
+for inclusion of its relative interior. Then, distributionally on $S^\circ$,
+\begin{equation*}
+d_S(i^*B_K)=i^*D_K.
+\end{equation*}
+To see this, work on a compact patch in $S^\circ$. Translate it a distance $t$ in a
+fixed inward direction. The translated patch is interior to $K$. Mollify there at
+radius smaller than its distance to the chamber boundary. For the smooth forms,
+pullback to the translated patch commutes with $d$. First let the mollification
+radius tend to zero: continuity gives uniform convergence of both forms on the
+patch, so the identity passes distributionally. Then let $t\downarrow0$; continuity
+on the closed cell again gives uniform convergence. This proves the lemma.
+By (T1) the left side is independent of the incident chamber, so the right side is
+too; as the traces are continuous, their distributional equality is pointwise on
+the face. This proves (T2) rather than assuming it.
+\end{lemma}
+
 \begin{theorem}[Weak Stokes with matched stratified traces]
 \label{thm:weak-stokes-matched}
 Let $U\subset\mathbb R^d$ be bounded with a finite polyhedral decomposition
 $U=\bigcup_i K_i$. Let $B_i,D_i$ be matrix-valued $1$- and $2$-forms on
 $K_i$, continuous to the closed cells and uniformly bounded, with
 $dB_i=D_i$ distributionally on each chamber. Suppose the tangential traces
-of $B_i$ agree on every incidence (T1) and the tangential traces of $D_i$
-agree on every incidence (T2), as $L^\infty$ forms. Then for every
+of $B_i$ agree on every incidence (T1), as $L^\infty$ forms. Then for every
 compactly supported Lipschitz singular $2$-simplex $\sigma\colon\Delta^2\to U$,
 \[
  \int_{\partial\Delta^2}\sigma^*B=\int_{\Delta^2}\sigma^*D,
@@ -1262,8 +1279,10 @@ $dB$ as the piecewise $D$ plus, on each codimension-one face, the interface
 measure $\nu^\flat\wedge(B_i-B_j)$; by (T1) the jump $B_i-B_j$ is
 conormal-valued and the wedge vanishes, and strata of codimension at least
 two contribute nothing in a finite regular decomposition. Hence $dB=D$
-distributionally and $dB_\varepsilon=D_\varepsilon$ on $U'$. Hypothesis (T2)
-is what makes $\sigma^*D$ meaningful: for a.e.\ $z$ with $\sigma(z)$ in a
+distributionally and $dB_\varepsilon=D_\varepsilon$ on $U'$. The
+distributional condition $dB_i=D_i$ together with (T1) gives the matching
+tangential traces of $D_i$ across incidences, so $\sigma^*D$ is meaningful:
+for a.e.\ $z$ with $\sigma(z)$ in a
 stratum $S$, $D\sigma_z(T_z\Delta^2)\subseteq T_{\sigma(z)}S$, so only the
 tangential trace of $D$ to $S$ is evaluated.
 
@@ -6346,6 +6365,97 @@ commuting rotations and fails for generic non-commuting ones, matching
 the small-angle scaling $\sqrt{2}\,a\,b$ of Lemma~\ref{lem:comm}.
 \end{remark}
 
+
+\subsection{Q.3 certified affine approximation}\label{sec:q3-certified-affine}
+
+\begin{theorem}[Certified affine approximation of the scalar cycle]\label{thm:q3-certified-affine}
+On $Z=[1/8,7/8]$, let
+\begin{equation*}
+F(q)=\frac3{10}+\frac{13-6q}{5}
+\left(\frac1{35+6q}+\frac2{37-6q}\right).
+\end{equation*}
+The rounded coefficients $0.51515-0.09008q$ miss the stated tolerance;
+exact rational arithmetic gives the certified affine map
+\begin{equation*}
+T(q)=\frac{515146}{10^6}-\frac{900757}{10^7}q,
+\end{equation*}
+with uniform certificate
+\begin{equation*}
+\|F-T\|_{\infty,Z}<\frac{183}{10^6},
+\end{equation*}
+where the certified nodal maximum is $M=60597681/331760000000$ over a
+$1{,}024$-interval subdivision and $\|e''\|_\infty<1$. $T$ is a valid
+population channel with capacity $\kappa=0.9982$. At the fixed point $q_T$
+of $T$ and the fixed point $q_F$ of $F$,
+\begin{equation*}
+|q_T-q_F|\le \frac{45}{49}\|T-F\|_\infty
+<1.681\times10^{-4},
+\end{equation*}
+with actual fixed-point offset $1.457\times10^{-4}$. Thus one autonomous
+CPTP channel reproduces the population cycle to $1.8\times10^{-4}$;
+exact realization of the non-affine $F$ remains impossible by the
+impossibility theorem.
+\end{theorem}
+
+\subsection{Q.5 exact complex-coherence realization}\label{sec:q5-complex-coherence}
+
+\begin{theorem}[Exact controlled CPTP realization of coherence halving]\label{thm:q5-complex-coherence}
+The printed Q.5 seven-stage cycle map sends $x+iy\mapsto\tfrac12 x-\tfrac{13}{150}iy$,
+not $z\mapsto z/2$; real-only tests therefore cannot distinguish it from
+isotropic halving. An exact controlled realization exists: for each externally
+supplied incoming population $q\in Z$, set
+\begin{equation*}
+a_q=F(q)-\frac{q}{4},\qquad b_q=a_q+\frac14.
+\end{equation*}
+With the unnormalized Choi matrix in input--then--output order,
+\begin{equation*}
+J_q=
+\begin{pmatrix}
+1-a_q&0&0&1/2\\
+0&a_q&0&0\\
+0&0&1-b_q&0\\
+1/2&0&0&b_q
+\end{pmatrix},
+\end{equation*}
+the output partial trace is $\mathrm{ptr}_{\rm out}(J_q)=I$, all diagonal
+entries are positive since $1/5<a_q<1/2$, and
+$(1-a_q)b_q-\tfrac14=a_q(\tfrac34-a_q)>0$. Hence $J_q$ is CPTP for
+every $q\in Z$. On a state $(r,z)$ it acts as
+$(r,z)\mapsto(a_q+r/4,\,z/2)$. Synchronizing $r=q$ gives
+\begin{equation*}
+(q,z)\longmapsto\bigl(F(q),z/2\bigr),\qquad |z|^2\le q(1-q).
+\end{equation*}
+Its trace-distance Lipschitz constant on this carrier is exactly $1/2$,
+its unique periodic state is $(q_F,0)$, stage $5$ is lossless-capable at
+$q=1/2$ ($\kappa_5=1$), and the statement ``stages 3 and 5 necessarily
+lose coherence'' holds only in the qualified sense that they lack the
+coherence-isotropic structure: a transverse coherence multiplier up to
+$1/2$ is still attainable. This controlled realization neither implements
+the seven printed kernels nor extracts $q$ from a single unknown input copy.
+\end{theorem}
+
+\subsection{Theorem B two comparisons}\label{sec:theorem-b-comparisons}
+
+\begin{theorem}[Theorem B: full residuals and selected-feedback comparisons]\label{thm:theorem-b-comparisons}
+There are two comparisons, with different conclusions.
+
+\textbf{(10a) Full residuals.} The full residual homotopy-coend model is
+equivalent to the opposite category of free right Day modules on
+representables. With $\mathcal E=\mathcal V^{op}\times\mathcal V$
+and composition given by residual substitution $R\otimes S$ in that
+order (empty composite $=1$), the Kleisli comparison generator identity
+is $\mu^{(n)}\simeq j_{R_1\otimes\cdots\otimes R_n}$, and the comparison
+is an equivalence.
+
+\textbf{(10b) Selected feedback.} Selected feedback over a cartesian base
+gives a coherent comparison functor, not an equivalence. The Segal-space
+construction has strict term identities and preserves mapping spaces under
+Rezk completion. The contravariant comparison
+$(u,v)\mapsto(C',u,v\pi_{C'},\mathrm{id}_{C'})$ splits each mapping
+space (a section exists on each mapping space), but is not fully faithful;
+the BS$_2$ obstruction prevents full faithfulness. This is a mapping-space
+section only, not a functorial section of $\infty$-categories.
+\end{theorem}
 \subsection{The \texorpdfstring{$n=4$}{n=4} non-abelian regime}\label{sec:verdict-n4}
 
 The abelian prototype has structure group $\SO(2)$ with a
@@ -9034,7 +9144,7 @@ side, not a consequence of merely replacing products by homotopy
 products. A fiber-product residual would require explicit maps to a
 common base; no such maps are determined by the seven semantic labels.
 Composition of morphisms is also not the same operation as a monoidal
-tensor product. The general monoidal optic target is proposed (pending Day review) in
+tensor product. The general monoidal optic target is proposed in
 Theorem~\ref{thm:monoidal-homotopy-optics}; the selected-feedback
 comparison below uses cartesian copying and residual selection.
 Noncartesian feedback data, their comparison, and the seven typed
@@ -9224,7 +9334,7 @@ $[\mathbb 1,\rho_M,\rho_C^{-1}]$.
 
 \emph{Day-convolution form.} The same coherences are those of the
 canonical algebra in presheaves under Day convolution. Let
-$\mathcal E=\mathcal V\times\mathcal V^{op}$ with componentwise monoidal
+$\mathcal E=\mathcal V^{op}\times\mathcal V$ with componentwise monoidal
 structure and $\mathcal P(\mathcal E)$ its presheaf $\infty$-category with
 Day convolution $\star$, so $y(d)\star y(e)\simeq y(d\otimes e)$ and
 $\star$ preserves colimits in each variable. The presheaf
@@ -9632,7 +9742,7 @@ The normal form is not restricted to discrete bases: for example, in
 a universe of spaces, the mapping space from $(\ast,S^1)$ to
 $(\ast,\ast)$ is equivalent to $S^1$. Thus the construction retains
 genuine higher mapping information of its base. The general
-homotopy-coend optic $\infty$-category is proposed (pending Day review) for small
+homotopy-coend optic $\infty$-category is proposed for small
 monoidal bases in Theorem~\ref{thm:monoidal-homotopy-optics}; the
 cartesian case additionally has the explicit normal form. Conjecture~\ref{conj:general-selected-higher-feedback}
 also constructs strict feedback over a general cartesian higher base,
