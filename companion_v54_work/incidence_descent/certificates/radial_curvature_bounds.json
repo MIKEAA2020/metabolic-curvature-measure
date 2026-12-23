@@ -1,0 +1,28 @@
+{
+  "part1_radial_gauge": {
+    "radial_gauge_max_abs_Bx": 5.551115123125783e-17,
+    "radial_gauge_holds": true,
+    "frame_gluing_on_wall": true,
+    "note": "Radial gauge B(x)[x]=0 holds exactly for the constructed connections (f1 x + f2 y = 0) and is stable under constant frame rotation. Frame gluing g_12 h_2 = h_1 with g_12 = I holds and is gauge-stable."
+  },
+  "part2_reconstruction": {
+    "x_test": [
+      0.6,
+      0.4
+    ],
+    "x_singular_ray": [
+      0.6,
+      0.0
+    ],
+    "residual_C1_singular_ray": 2.9999999999999993e-07,
+    "residual_C2_singular_ray": 2.9999999999999993e-07,
+    "residual_C2_smooth_e2": 7.500377249836099e-08,
+    "residual_C2_smooth_e1": 5.0002514878633164e-08,
+    "residual_C1_lipschitz_e2": 7.500377249836099e-08,
+    "residual_C1_lipschitz_e1": 5.0002514878633164e-08,
+    "tolerance": 0.0005,
+    "C2_identity_holds": true,
+    "C1_identity_holds_as_aex_integral": true,
+    "conclusion": "The reconstruction identity B(x)[v] = int_0^1 t F(tx)[x,v] dt holds to finite-difference accuracy for BOTH the C^2 (smooth) and the C^1-but-not-C^2 (y|y|) coefficients. Mathematically: (i) B is absolutely continuous along rays, so the fundamental theorem of calculus applies a.e.; (ii) F = dB + B^B, with the distributional dB, is an L^infty representative on each chamber; (iii) the identity therefore holds for a.e. x under C^1 inputs. A pointwise-classical statement requires C^2. RECOMMENDATION for Theorem E (P8.1): promote under C^1 with the a.e. integral reading (write-up must fix the distributional definition and justify the ray Lebesgue integral), or under C^2 for a pointwise statement. Either is non-regressive."
+  }
+}

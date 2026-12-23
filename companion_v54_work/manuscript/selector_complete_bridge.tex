@@ -1,0 +1,34 @@
+\section{Exact selection-complete analysis of sequential L1 adjustment}\label{sec:selection-complete-v33}
+The selected trajectories and the inexpensive outer relaxation above do not decide what happens over \emph{all} admissible ties. We now close that logical gap at the level of a finite exact formulation. The construction uses classical linear-programming optimality and complementarity; its contribution here is an explicit selection-complete formulation for the sequential adjustment problem, not a claim of a new general LP algorithm. It requires no arbitrary big-$M$ bound. It is potentially exponentially large and has not been solved for the genome-scale model.
+
+\begin{theorem}[Finite polyhedral decomposition of all sequential L1 selections]\label{thm:selection-complete-v33}
+Let $C_1\subseteq\mathbb R^n$ and $C_2=\{y:By\le b\}$ be nonempty closed polyhedra, let $a\in\mathbb R^n$, and put $d_1=\min_{x\in C_1}\|x-a\|_1$. Define the complete two-stage relation
+\[
+ \mathcal G=\{(x,y):x\in\operatorname{argmin}_{u\in C_1}\|u-a\|_1,\quad y\in\operatorname{argmin}_{v\in C_2}\|v-x\|_1\}.
+\]
+Then $\mathcal G$ is a finite union of polyhedra, obtained as follows. Introduce $s,t\in\mathbb R^n$, $\lambda\in\mathbb R^r_{\ge0}$ and $\alpha,\beta\in\mathbb R^n_{\ge0}$, where $r$ is the number of rows of $B$. Impose
+\begin{align*}
+ &x\in C_1,\quad s\ge x-a,\quad s\ge a-x,\quad \mathbf1^Ts\le d_1,\\
+ &By\le b,\quad t\ge y-x,\quad t\ge x-y,\\
+ &B^T\lambda+\alpha-\beta=0,\quad \alpha+\beta=\mathbf1,
+\end{align*}
+and the complementary equations
+\[
+ \lambda_i(b-By)_i=0,\quad
+ \alpha_j(t_j-y_j+x_j)=0,\quad
+ \beta_j(t_j+y_j-x_j)=0.
+\]
+For each complementary pair choose either the multiplier to be zero or the corresponding slack to be zero. Each choice gives a linear system; the union of its projections onto $(x,y)$ is exactly $\mathcal G$. For any affine readout, minimizing or maximizing over all possible endpoints is therefore a finite family of LPs, with infeasible branches discarded. The exact range extrema are the extrema across those branches, allowing infinite values. For two independently selected protocol orders, the extrema of their difference are obtained by subtracting opposite endpoint extrema. If all data are rational, finite extrema and feasible witnesses can be represented rationally.
+\end{theorem}
+\begin{proof}
+Existence of the first minimum follows because the L1 objective is coercive and $C_1$ is nonempty and closed. The constraints on $s$ hold exactly when $\|x-a\|_1\le d_1$, hence characterize the whole first optimal face. For fixed $x$, the second minimization is the feasible LP minimizing $\mathbf1^Tt$ subject to the stated inequalities; it has a finite attained optimum. Its dual stationarity and nonnegativity are precisely the displayed multiplier equations. Strong LP duality and complementary slackness show that a feasible $(y,t)$ is optimal if and only if some such multipliers satisfy the complementary equations. The two absolute-value inequalities imply $t\ge0$, so no extra $t$-constraint or multiplier is needed. Replacing each zero product of two nonnegative factors by the disjunction that one factor is zero yields finitely many linear systems. Their union, after projection, is exactly the graph, not merely an outer bound. Projection preserves polyhedrality. Optimizing a linear objective on the finite union reduces to the family of LPs. For two orders with no coupling between their choices, the product of their feasible selection sets gives the difference extrema. With rational input, LP optimal values and a finite attained optimum have rational representatives; the first-stage optimum is likewise rational. The number of branches can grow as $2^{r+2n}$, where $r$ is the number of rows of $B$; no tractability or numerical certification is asserted.
+\end{proof}
+The exact formulation permits rigorous LP certificates or exact rational branch computations, but the exponential count makes a direct genome-scale enumeration impractical without additional structure. Floating-point solver outputs alone are not such a certificate. Extending the result to any fixed finite number of stages follows by applying the same first-order LP conditions at each stage and enumerating all complementary patterns; this remains finite but may be much larger. The release steps are identities only when the current state belongs to the release set.
+
+\begin{proposition}[A nested intervention with both order signs under legitimate ties]\label{prop:both-order-signs-v33}
+In $\mathbb R^2$ with L1 distance, start from $a=(0,0)$. Let the first intervention sets be $C_A=\{(u,v):u,v\ge0,\ u+v\ge1\}$ and $C_B=\{(u,v):u,v\ge\tfrac12\}$, and let the joint set be $C_{AB}=C_B\subset C_A$. At each stage choose \emph{any} L1 nearest point to the preceding state. For the readout $q(u,v)=u-v$, the range of forward-minus-reverse endpoint differences for $A$ then $B$ versus $B$ then $A$ is exactly $[-\tfrac12,\tfrac12]$. The values of either sign and zero are attained. Releasing the interventions to supersets preserves the endpoints.
+\end{proposition}
+\begin{proof}
+The first $A$-projection set is exactly $x=(h,1-h)$, $0\le h\le1$. Its unique projection onto $C_{AB}$ is $(\max\{h,\tfrac12\},\max\{1-h,\tfrac12\})$. In the reverse order, the unique projection onto $C_B$ is $(\tfrac12,\tfrac12)$, which already lies in $C_{AB}$, so the second projection is the identity. The reverse readout is zero; the forward readout varies continuously from $-\tfrac12$ to $\tfrac12$, attaining both endpoints. A distance-minimizing release to any set containing the current point has unique minimizer equal to that point.
+\end{proof}
+This witness rules out a universal selector-independent sign under nested polyhedral interventions and L1 minimization alone. It does \emph{not} establish that opposite signs are achievable in either archived metabolic pair. The complete-graph theorem supplies a principled route to decide that separate model-specific question; branch explosion, exact input provenance, solver certificates, and the model's biological interpretation remain substantive obstacles.

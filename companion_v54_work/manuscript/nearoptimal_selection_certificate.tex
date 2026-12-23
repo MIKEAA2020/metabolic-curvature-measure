@@ -1,0 +1,52 @@
+\section{Exact near-optimality and conditional selection robustness}\label{sec:certified-nearoptimal-v36}
+The repaired states of Section~\ref{sec:selected-repair-v35} are feasible, but feasibility alone says nothing about whether they implement the adjustment objective. We now give exact rational objective-gap certificates and a stronger \emph{conditional} robustness result. The first-stage anchors remain the twelve specified repaired points; we do not quantify over all first-stage ties.
+
+\begin{lemma}[Box-dual bounds for L1 adjustment and its sublevels]\label{lem:box-dual-l1-v36}
+Let $C=\{v:Sv=0,\ l\le v\le u\}$, with finite real bounds, and fix an anchor $a$. For $h\in[-1,1]^n$ and arbitrary $\lambda$, let $q=h+S^T\lambda$. Then every $v\in C$ obeys
+\[
+ \|v-a\|_1\ge \sum_j\min\{q_jl_j,q_ju_j\}-h^Ta.
+\]
+If $v\in C$ additionally satisfies $\|v-a\|_1\le L$, then, for any $\rho\ge0$, any $h$ with $|h_j|\le\rho$, arbitrary $\lambda$, and any readout vector $c$,
+\[
+ c^Tv\le\rho L+h^Ta+\sum_j\max\{p_jl_j,p_ju_j\},\qquad p=c-h+S^T\lambda.
+\]
+\end{lemma}
+\begin{proof}
+For the first inequality, $\|v-a\|_1\ge h^T(v-a)$, $h^Tv=q^Tv$ because $Sv=0$, and the box gives a coordinatewise lower bound. For the second, $h^T(v-a)\le\rho\|v-a\|_1\le\rho L$, while $c^Tv=p^Tv+h^Tv$ because $Sv=0$; take the coordinatewise box maximum. No optimality or numerical solver assumption enters either inequality.
+\end{proof}
+
+\begin{computationalresult}[Exact objective gaps and fixed-anchor robust order signs]\label{result:nearoptimal-selection-v36}
+For the twelve repaired paths and exact input interpretation of Section~\ref{sec:selected-repair-v35}, the accompanying rational certificates and Lemma~\ref{lem:box-dual-l1-v36} prove the following.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Each of the twelve repaired first-stage states has an L1 objective at most $6\cdot10^{-6}$ above the exact optimum from the repaired initial state. Each repaired joint-stage state has objective at most $32\cdot10^{-6}$ above the exact joint-stage optimum \emph{from its own repaired first-stage anchor}. All $24$ primal--dual inequalities are checked exactly; the maxima of the certified gaps are approximately $5.057\cdot10^{-6}$ and $31.376\cdot10^{-6}$, respectively. Release steps are exact zero-cost projections.
+\item Fix the repaired first-stage anchor separately for each order. Allow \emph{every} feasible joint-stage state whose L1 objective is at most $10^{-5}$ above the exact optimum for that fixed anchor, including all exact minimizers. For each of the six pair/depth cases, every forward choice and every reverse choice have forward-minus-reverse biomass difference strictly below $-0.000374$. The joint box is contained in the release and baseline boxes, so exact release projections preserve every such selected joint state. Table~\ref{tab:nearoptimal-v36} gives case-specific certified upper bounds.
+\end{enumerate}
+\end{computationalresult}
+The checker uses rational primal feasibility, arbitrary rational dual vectors, and the inequalities of Lemma~\ref{lem:box-dual-l1-v36}; it independently parses Boolean gene rules and does not trust an LP solver's optimality status. For part (ii), if $U$ is the repaired joint state's objective and $m$ the unknown optimum, $m\le U$. Thus the tested sublevel $\|v-a\|_1\le U+10^{-5}$ contains \emph{all} $10^{-5}$-near-optimal states. Dual certificates for the maximum forward and the minimum reverse biomass bound every comparison in that superset. Full rational duals and the independent verifier are in \texttt{optimality\_certificates/}. These absolute tolerances use the model's flux units and L1 objective, not a universal biological tolerance.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrr}\hline
+Pair & $\varepsilon$ & Certified upper bound on $\Delta$\\\hline
+sdhD--nuoG & $1/8$ & $-0.0099217$\\
+ & $1/16$ & $-0.0049681$\\
+ & $1/32$ & $-0.0024980$\\
+zwf--gnd & $1/8$ & $-0.0015223$\\
+ & $1/16$ & $-0.0007552$\\
+ & $1/32$ & $-0.0003745$\\\hline
+\end{tabular}
+\caption{Bounds rounded upward; $\Delta$ is forward minus reverse biomass. The first-stage anchors are fixed, while all joint-stage choices in the stated near-optimal class are allowed. Exact rational comparisons determine the conclusion.}\label{tab:nearoptimal-v36}
+\end{table}
+
+\begin{corollary}[Conditional robust order transfer to constrained tracking]\label{cor:nearoptimal-tracking-v36}
+For any forward and reverse joint-stage selections in Computational result~\ref{result:nearoptimal-selection-v36}(ii), use the repaired initial and first-stage states, the selected joint state, and identity releases; interpolate states and bounds with common smoothstep weights over four equal stages of duration $T>0$. With zero disturbance and the same initial reference, the corresponding uniquely defined constrained tracking trajectories have strictly negative forward-minus-reverse final biomass difference for every $K=kT\ge5$. For $K\ge88$, all trajectories also retain positive biomass margin throughout.
+\end{corollary}
+\begin{proof}
+The exact set-inclusion checks make both releases feasible for every selected joint state. Convex interpolation and the moving-polyhedron theorem give feasible references and unique tracking solutions. The first changing-stage displacement has L2 norm $<8$; for each order the second is at most its certified sublevel radius $L=U+10^{-5}<21$ in L1, hence also in L2. Rational lower biomass certificates show that all possible endpoints have margin $>0.36$; their interpolations do too.
+
+At $K=5$ put $q=e^{-5}$. The positive exponential series through degree six gives $q<1/100$. Moreover $J(5)=\frac6{125}(3+7q)<3/20$, where $J$ is defined in Corollary~\ref{cor:selected-order-transfer-v35}. Summing the two final tracking errors is therefore strictly below
+\[
+ \frac3{20}\left(\frac{16}{10^6}+\frac{L_{\rm F}+L_{\rm R}}{10^4}\right).
+\]
+The verifier checks this rational bound is smaller than the absolute certified worst-case endpoint-order bound in every case. The convolution error decreases for larger $K$, proving the sign claim. For all times, reference speed is $<\frac{3}{2}(21)/T$; at $K\ge88$, the zero-initial-error tracking estimate is $<31.5/88<0.36$, so the biomass margin stays positive.
+\end{proof}
+The robustness is over second-stage selections only, conditional on specified $6\cdot10^{-6}$-near-optimal first-stage anchors. It does not establish a sign for every first-stage optimizer or every alternative intervention/reference convention, and it does not identify a biological controller or validate a physiological rate. Unlike the six particular repaired trajectories of Corollary~\ref{cor:selected-order-transfer-v35}, the enlarged near-optimal selection class need not lie close to the archived endpoints.

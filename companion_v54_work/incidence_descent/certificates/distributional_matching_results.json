@@ -1,0 +1,33 @@
+{
+  "case_A_matched": {
+    "g1": "y**2",
+    "g2": "y**2",
+    "T1_holds": true,
+    "lhs_boundary": "0",
+    "rhs_area": "0",
+    "interface_term": "0",
+    "distributional_identity_lhs_eq_rhs_plus_iface": true,
+    "weak_stokes_identity_holds": true
+  },
+  "case_B_value_mismatch": {
+    "g1": "y**2",
+    "g2": "y**2 + 1",
+    "T1_holds": false,
+    "lhs_boundary": "1",
+    "rhs_area": "0",
+    "interface_term": "1",
+    "distributional_identity_lhs_eq_rhs_plus_iface": true,
+    "weak_stokes_identity_holds": false
+  },
+  "case_C_general_mismatch": {
+    "g1": "y**2",
+    "g2": "y**3",
+    "T1_holds": false,
+    "lhs_boundary": "-1/12",
+    "rhs_area": "0",
+    "interface_term": "-1/12",
+    "distributional_identity_lhs_eq_rhs_plus_iface": true,
+    "weak_stokes_identity_holds": false
+  },
+  "conclusion": "The distributional Stokes identity holds as LHS = RHS + interface term in every case. The weak Stokes identity LHS = RHS holds exactly when the tangential traces match (T1)."
+}

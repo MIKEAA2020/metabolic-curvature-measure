@@ -91,3 +91,14 @@ scripts/zipcheck_v23/
 scripts/overleaf_stage_v24/
 scripts/zipcheck_v24/
 .venv/
+
+# companion_v54_work LaTeX build artifacts, local backups, and bytecode
+companion_v54_work/**/*.aux
+companion_v54_work/**/*.log
+companion_v54_work/**/*.out
+companion_v54_work/**/*.toc
+companion_v54_work/**/*.bbl
+companion_v54_work/**/*.blg
+companion_v54_work/**/*.pyc
+companion_v54_work/**/__pycache__/
+companion_v54_work/manuscript/.backup_before_si_reorg/

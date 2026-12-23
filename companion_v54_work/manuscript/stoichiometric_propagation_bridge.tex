@@ -1,0 +1,40 @@
+\section{Exact propagation of selector intervals}\label{sec:stoich-propagation-v40}
+The global bound of Computational result~\ref{result:global-selector-v38} used individually certified coordinate bounds but left many other coordinates at conservative values. Stoichiometric equalities allow certified interval information to propagate across coordinates without a separate optimization certificate for every new bound.
+
+\begin{lemma}[Interval propagation along a linear equality]\label{lem:exact-row-propagation-v40}
+Let $\sum_{i=1}^n c_i x_i=0$ and $L_i\le x_i\le H_i$ for all $i$. For $c_j\ne0$ put
+\[
+ A_j=\sum_{i\ne j}\min\{c_iL_i,c_iH_i\},\qquad
+ B_j=\sum_{i\ne j}\max\{c_iL_i,c_iH_i\}.
+\]
+Then every such $x$ satisfies
+\[
+ \min\{-A_j/c_j,-B_j/c_j\}\le x_j\le
+ \max\{-A_j/c_j,-B_j/c_j\}.
+\]
+Intersecting this interval with $[L_j,H_j]$, or replacing its endpoints by outward rational roundings before intersection, preserves every feasible $x$. Any finite sequence of such updates, including updates from different equality rows and in any order, is valid.
+\end{lemma}
+\begin{proof}
+The sum over $i\ne j$ lies in $[A_j,B_j]$ by the coordinate bounds. The equality identifies it with $-c_jx_j$; division gives the stated interval with the order adjusted for the sign of $c_j$. Intersections and outward rounding preserve containment. Induction applies the same implication to every subsequent box.
+\end{proof}
+
+\begin{computationalresult}[Sharpened global selector bound by exact propagation]\label{result:global-selector-v40}
+Under the same model, intervention pair, depth $\varepsilon=1/8$, first-stage sublevels and joint-stage tolerance $10^{-5}$ as Computational result~\ref{result:global-selector-v38}, every forward--reverse combination satisfies the stronger exact bound
+\[
+ \Delta_{\mathrm{biomass}}\le
+ \frac{362419216553}{200000000000000}
+ =0.001812096082765<0.002.
+\]
+This positive upper bound is more than eleven times smaller than the preceding certified global upper bound, but it still proves neither global negativity nor a sign-changing counterexample.
+\end{computationalresult}
+\begin{proof}
+Start from the rationally certified boxes in Computational result~\ref{result:global-selector-v38}, round outward to a $10^{-8}$ grid, and apply Lemma~\ref{lem:exact-row-propagation-v40} to the exact stoichiometric rows. The recorded finite sequences tighten 2015 forward and 2007 reverse coordinates relative to those initial rounded boxes. An independent exact checker replays 4101 and 4063 individual deductions, respectively, reconstructing each row and verifying its implication from the current box; hence every point in the declared first-stage sublevel remains covered. These counts describe coordinates with at least one tightened endpoint, not new independent experimental measurements.
+
+Using the resulting boxes, the same feasible competitors, secant relaxation, joint readout inequalities, and finite-box dual-residual method as in Computational result~\ref{result:global-selector-v38}, the independent rational checker obtains
+\[
+ c_{\rm F}\le\frac{34888309929003}{40000000000000},\qquad
+ -c_{\rm R}\le-\frac{87039565214231}{100000000000000}.
+\]
+Their sum is the displayed fraction. Candidate multipliers are not accepted as exact LP optima; nonnegative multiplier clipping and exact residual correction yield the rigorous bounds. The propagation trace, exact source checks and outer-bound verifier are provided under \texttt{global\_selector\_explore/stoichiometric\_propagation/}. No convergence or global sign assertion is inferred from the numerical candidate generation.
+\end{proof}
+The propagation lemma applies to arbitrary real linear equalities and valid finite coordinate boxes; the decimal grid is only an implementation device. Iterating to a fixed point is not needed for validity, and interval propagation alone need not recover exact coordinate extrema. The certified bound is conditional on the stated model and near-optimality, not evidence of biological causation or a physiological tracking mechanism.

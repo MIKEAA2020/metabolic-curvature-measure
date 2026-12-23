@@ -1,0 +1,103 @@
+% v51 bridge: flatness of Fisher-minimal transport for fixed constraint
+% normals, and the endpoint/Bregman formulation. Requires
+% amsmath/amssymb/amsthm and the manuscript theorem environments.
+
+\section{Fixed constraint normals: flat transport and Bregman endpoints}
+\label{sec:fixed-normal-flatness-v51}
+
+The Fisher-minimal lift can have curvature when the constraint
+subspace rotates with the control. The following theorem isolates a
+broad class where it is exactly flat, even though the selected state
+and the response graph are nonlinear.
+
+\begin{theorem}[Flatness for fixed constraint normals]
+\label{thm:fixed-normal-flatness-v51}
+Let the policy fiber be an open convex set $U\subseteq\mathbb R^n$ with
+metric $G(y)=\nabla^2\psi(y)$, where $\psi\in C^3$ is strictly convex
+and independent of the base. Let $A$ be a constant $m\times n$ matrix
+of full row rank, let $b(\theta)$ be smooth, and impose
+\[
+ Ay=b(\theta).
+\]
+In the zero-background specialization of the Fisher-minimal lift,
+the minimum-$G$-norm horizontal velocity satisfies
+$G(y)\dot y=A^T\lambda$. Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item[(i)] in dual coordinates $\eta=\nabla\psi(y)$,
+$\dot\eta=A^T\lambda$; hence $z^T\eta$ is constant for every
+$z\in\ker A$;
+\item[(ii)] if the columns of $Z$ span $\ker A$, transport from $y_0$
+is characterized by
+\[
+ Ay=b(\theta),\qquad
+ Z^T\nabla\psi(y)=Z^T\nabla\psi(y_0);
+\]
+\item[(iii)] the endpoint is locally unique and depends only on
+$b(\theta)$ and the initial invariants. Transport is therefore
+path-independent and has zero holonomy: a closed base loop in the
+regular neighborhood returns to $y_0$;
+\item[(iv)] the same endpoint is the unique minimizer of the Bregman
+divergence
+\[
+ D_\psi(y,y_0)=\psi(y)-\psi(y_0)-\nabla\psi(y_0)^T(y-y_0)
+\]
+subject to $Ay=b(\theta)$. Continuous horizontal transport and the
+finite Bregman adjustment are exactly the same map in this class.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The minimum-norm stationarity condition for
+$A\dot y=\dot b$ is $G(y)\dot y=A^T\lambda$. Applying
+$\nabla\psi(y)=\eta$ gives $\dot\eta=A^T\lambda$, and therefore
+$z^T\dot\eta=(Az)^T\lambda=0$ for $z\in\ker A$, proving (i).
+
+For (ii), the invariants are constant by (i). Conversely, if $y$
+satisfies the two displayed equations, then
+$\nabla\psi(y)-\nabla\psi(y_0)$ annihilates $\ker A$, hence lies in
+$(\ker A)^\perp=\operatorname{im}A^T$. The endpoint equations therefore
+coincide with the integrated transport equations.
+
+For (iii), the Jacobian of the endpoint map with respect to $y$ is
+the stacked operator $(A;Z^TG)$. If $u$ lies in its kernel, then
+$Au=0$, so $u=Zv$; and $Z^TGu=0$ gives
+$u^TGu=v^TZ^TGZv=0$. Positive definiteness gives $u=0$. The implicit
+function theorem makes $y$ a local function of $b(\theta)$ and the
+initial invariants only. A closed base loop restores $b$ and hence
+the same endpoint.
+
+For (iv), strict convexity makes the Bregman minimizer unique. Its
+KKT condition is
+$\nabla\psi(y)-\nabla\psi(y_0)=A^T\nu$, which is equivalent to the
+invariant in (ii). The continuous and finite transports therefore
+coincide.
+\end{proof}
+
+\begin{remark}[Response curvature is not transport curvature]
+\label{rem:response-vs-transport-v51}
+Take $A=I$ and the constraint $y=b(\theta)$ with nonlinear $b$. No
+vertical freedom remains, transport is path-independent, and the
+response graph $\theta\mapsto y(\theta)$ can have arbitrarily large
+ordinary Hessian. A nonlinear response slope is therefore not
+evidence of transport holonomy.
+\end{remark}
+
+\begin{remark}[The rotating-normal example and row operations]
+\label{rem:rotating-normal-v51}
+In the manuscript's positive example
+$x-\theta_1-\theta_2y=0$, the fiber normal is $(1,-\theta_2)$, so the
+constraint subspace rotates with $\theta$ and the theorem does not
+apply. Replacing $A$ by $L(\theta)A$ with invertible $L$ does not
+change the constraint subspace and can be absorbed into the
+right-hand side; it is a change of the rotating normal that produces
+the nonzero bracket.
+\end{remark}
+
+\begin{remark}[Scope]
+\label{rem:fixed-normal-scope-v51}
+The theorem covers zero background velocity, a base-independent
+Hessian metric, and a fixed constraint row space. A freely chosen
+vertical background, a base-dependent metric, or a changing row space
+is not covered. Sequential $L_1$ projection onto changing
+inequalities is a different relation and is not asserted to be a
+transport.
+\end{remark}
