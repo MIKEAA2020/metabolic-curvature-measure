@@ -946,14 +946,15 @@ intersection. \qed
 The set definition is part of the claim: the exact primary-biomass
 face, the exact growth-and-parsimony face, and a tolerance-banded
 implemented face are different objects. The accompanying iJO1366
-numerical audit concerns only the $(\mathrm{PGI},\mathrm{G6PDH2r})$
-projection at one fixed environment $(5,22)$, pinned to the
-solver-reported primary objective and resolved at its declared
-floating-point tolerance. It is not an exact-rational description of
-$P_{\rm bio}$, a full reaction-space normal fan, or an environmental
-fan. The manuscript's certified flux-map statements therefore remain
-about the declared selector on $\mathcal D$; universal optimal-set
-geometry is not inferred from them.
+numerical fan audit examines the $(\mathrm{PGI},\mathrm{G6PDH2r})$
+projection of the solver-pinned primary-biomass face over
+$q_{\mathrm{glc}}\in[1,5]$ and $q_{\mathrm{O_2}}\in[5,22]$. It
+enumerates the two-dimensional projected outer normal fan to the
+declared solver tolerances; it is not an exact-rational description of
+$P_{\rm bio}$ or a full reaction-space normal fan. This separate audit
+does not enlarge or alter the manuscript's certified flux-map
+statements, which remain about the declared selector on $\mathcal D$;
+universal exact optimal-set geometry is not inferred from them.
 
 \subsection{The value--flux coupling}
 
@@ -1693,6 +1694,23 @@ carry flux $\ell_1$ slope jumps up to $1.6\times10^4$, while
 $|c^\top\Delta v'|\le1.51\times10^{-7}$; the event-level comparison
 is consistent with objective contraction at the reported precision,
 not a global identity certificate.
+
+\subsection{Solver-pinned projected-fan audit}
+A separate iJO1366 analysis projected the solver-pinned primary-biomass
+face to $(\mathrm{PGI},\mathrm{G6PDH2r})$ over
+$q_{\mathrm{glc}}\in[1,5]$ and $q_{\mathrm{O_2}}\in[5,22]$.
+The pinned rerun regenerates 10 primary triangles and 187 closed
+environmental cells. Exact pair-region geometry yields 2,101
+positive-area regions; a separate LP-based
+attainment pass checks all 8,323 pair-region vertices and adds 4,645
+unique support-LP cache entries. Face nonemptiness passes at all 384/384
+unique primary-triangle/environment-vertex pairs, with zero
+declared-tolerance failures. An independent geometry replay tests
+51,612 support-plane pairs, finds no missing or mismatched regions, and
+passes the area-cover check. Together these checks enumerate the
+two-dimensional projected outer normal fan to the declared solver
+tolerances. They do not certify the exact-rational primary-optimal set
+or the full 2,583-reaction-coordinate fan.
 
 % =====================================================================
 \section{Transcriptional and protein evidence}
@@ -2815,6 +2833,35 @@ experiments of \S\ref{sec:empirical}, iML1515 for the computational
 batteries of \S\ref{sec:computational} and the value--flux coupling
 verification cut --- and are
 loaded from the local BiGG JSON copies with SHA-256 manifests.
+
+\paragraph{Computational reproducibility of the projected fan.}
+The separate iJO1366 fan audit used the public iJO1366 model and the
+primary-biomass face before the pFBA/final tie-break, projected to
+$(\mathrm{PGI},\mathrm{G6PDH2r})$ over
+$q_{\mathrm{glc}}\in[1,5]$ and $q_{\mathrm{O_2}}\in[5,22]$. The initial
+environmental-fan construction, interior-centroid probes, tighter
+normal recheck, and adaptive-refinement rounds were rerun from the pinned
+model, plan, and scripts. Face-feasibility and outer-vertex LPs,
+pair-region geometry, and projected-fan enumeration were rerun from the
+resulting partition.
+LPs were solved by \texttt{scipy.optimize.linprog} using Python~3.11.2,
+COBRApy~0.32.1, NumPy~2.4.6, SciPy~1.17.1, and bundled HiGHS~1.12.0
+(\texttt{method="highs"}, presolve enabled). Explicit primal- and
+dual-feasibility tolerances were both $10^{-10}$; HiGHS'
+\texttt{ipm\_optimality\_tolerance} remained at its default $10^{-8}$.
+Acceptance gates were $10^{-6}$ for primary/support gaps, projected
+dimension, and outer-vertex matching, and $2\times10^{-7}$ for primal
+equality and bound residuals; the adaptive-refinement scripts use a
+$10^{-7}$ centroid support-gap and $10^{-3}$ direction-distance
+threshold. On a failed support LP, the pinned retry sequence disables
+presolve and uses primal/dual tolerances $10^{-8}/10^{-9}$, first with
+\texttt{highs} and then with \texttt{highs-ds}. Enumeration processed
+primary triangles in ascending index order, cells in generated round-two
+list order, support pairs in
+lexicographic $i<j$ order, and distinct feasibility points in sorted
+$(\text{triangle},q_{\mathrm{glc}},q_{\mathrm{O_2}})$ order. No random
+sampling was used; the runner set \texttt{PYTHONHASHSEED=0} and HiGHS'
+unmodified \texttt{random\_seed} default was $0$.
 
 \paragraph{M3D microarray compendium.} Transcriptional profiles were
 obtained from the Many Microbe Microarrays Database (M3D)
@@ -4168,6 +4215,24 @@ unstructured mesh. \qed
 The inherited scripts and result artifacts are available in the
 public repository at
 \url{https://github.com/MIKEAA2020/metabolic-curvature-measure}.
+For the tolerance-scoped iJO1366 $(\mathrm{PGI},\mathrm{G6PDH2r})$
+projected-fan audit, the public model file
+\texttt{data/bigg\_models/iJO1366.json} (SHA-256
+\texttt{2ae842782a7321a29389eb668eb397939a048c7d1e1aa27958375e8ecb61871f})
+and the pinned source scripts are identified at repository
+\href{https://github.com/MIKEAA2020/metabolic-curvature-measure/commit/2f87a11d09e32b7bef72526feafd4b28a55551c2}{commit \texttt{2f87a11}}.
+The source-input archive has SHA-256
+\texttt{5cd1ff4d00526c22759f3730d80fb9e8bfaa7789e7350aceaad291f658a56c98}.
+The environment lock, executable replay command, fresh replay outputs,
+per-output hashes, run summary, and \texttt{MANIFEST.sha256} are in
+\texttt{arena agent main workspace/audit\_package/optimal\_set\_fan/reproducibility\_run\_2f87a11\_2026-12-07/};
+individual script and output digests are recorded in that bundle's
+\texttt{MANIFEST.json}. The archived records are included as
+hash-verified comparison references; the replay runner regenerates the
+adaptive-refinement stages from the pinned model and scripts. No
+version-specific
+Zenodo DOI, \texttt{v53} tag, or repository release is assigned to this
+replay record; no external deposit is claimed.
 The 440-reaction count is generated by
 \texttt{scripts/e24\_measure\_kappa.py} and summarized in
 \texttt{download/deepseek\_bridge/v5\_e24\_recalibration.json}; both

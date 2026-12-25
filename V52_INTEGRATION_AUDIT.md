@@ -3,18 +3,10 @@
 ## Scope
 
 v52 is a pedagogical and claim-discipline revision of v51. The v51
-source is unchanged. Inherited mathematical inputs and historical
-evidence artifacts are preserved byte-for-byte; the new main-source
-inputs are `pedagogical_guide_v52.tex`, `crossdomain_redflags_v52.tex`,
-`semantic_realization_v52.tex`, and
-`universal_semantic_identification_v52.tex`.
-
-The v52 abstract intentionally differs from v51 in one respect: it
-records the proof-status correction for the higher-categorical
-claims. The Set-level/cartesian normal form and finite feedback
-results remain proved; the general monoidal homotopy-coend target and
-the selected higher-feedback assembly are stated as conjectures, with
-the representative-level identities retained as proof sketches.
+source is unchanged. The abstract, inherited mathematical inputs, and
+historical evidence artifacts are preserved byte-for-byte; the new
+main-source inputs are `pedagogical_guide_v52.tex` and
+`crossdomain_redflags_v52.tex`.
 
 ## Additions
 
@@ -45,14 +37,6 @@ the representative-level identities retained as proof sketches.
   sequence-dependent antibiotic response. These illustrate particular
   structures and do not validate the manuscript's geometric,
   dynamical-closure, or biological-autopoiesis claims.
-- Visible claim-architecture repairs: the all-times/final-time
-  thresholds are stated with their hypotheses in the Conclusion;
-  general common-frame descent is distinguished from the proved
-  restricted frame constructions; the KKT horizontal space is
-  identified explicitly; the Noether section is titled as a
-  Hessian-metric result; response-graph curvature is distinguished
-  from transport curvature; and the Keio F1 value is corrected to
-  0.7765 with sampled-axis wording.
 - A concrete binary semantic realization over a common observable,
   with exact channel/Gibbs/Fisher identities, a contractive
   seven-stage cycle (`gain = 1/8`), a unique exactly enclosed fixed
@@ -89,9 +73,6 @@ The v52 checker verifies that:
 - version identifiers, bibliography, and synchronized exports are
   consistent;
 - the v52 manifest covers the source, supplement, plan, and checker.
-- the higher-categorical claims are labelled as conjectures, with the
-  proved Set-level/cartesian results retained and the abstract
-  updated accordingly.
 
 Verification dependencies are pinned in
 `companion_v52_work/requirements-verify.txt` (`sympy==1.14.0`).

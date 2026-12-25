@@ -8,6 +8,7 @@ verify_direct_selector_lp.py --joint-stage-tolerance 1/100.
 """
 from pathlib import Path
 from fractions import Fraction as F
+import argparse
 import json
 import math
 
@@ -17,6 +18,15 @@ V41 = ROOT / "companion_v41"
 SUMMARY_PATH = WORK / "verified_direct_selector_lp_joint_1e-2.json"
 WITNESS_PATH = WORK / "verified_first_stage_witnesses.json"
 OUTPUT_PATH = WORK / "verified_v49_global_tracking.json"
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--output", type=Path, default=OUTPUT_PATH,
+    help="write the verification JSON here (default: saved release summary)",
+)
+OUTPUT_PATH = parser.parse_args().output
+if not OUTPUT_PATH.is_absolute():
+    OUTPUT_PATH = Path.cwd() / OUTPUT_PATH
 
 
 def require(condition, message):

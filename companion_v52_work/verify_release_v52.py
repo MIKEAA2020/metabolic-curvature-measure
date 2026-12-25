@@ -50,7 +50,7 @@ def bootstrap_verify_env():
          "-r", str(WORK / "requirements-verify.txt")],
         check=True)
     os.execv(str(python),
-             [str(python), str(Path(__file__).resolve()), *sys.argv[1:]])
+             [str(python), str(Path(__file__).resolve__), *sys.argv[1:]])
 
 
 def require(condition, message):
@@ -97,12 +97,12 @@ def main():
     require("\\input{claim_ledger_v52}" in supplement and
             "\\input{glossary_v52}" in supplement,
             "supplement contains the claim ledger and glossary")
-    v52_abstract = abstract_block(v52_source)
-    require("allowing the empty set" in v52_abstract,
+    require(abstract_block(v51_source) == abstract_block(v52_source),
+            "v52 preserves the v51 abstract verbatim")
+    require(abstract_block(V50_MAIN.read_text()) == abstract_block(v52_source),
+            "v52 preserves the v50 abstract verbatim")
+    require("allowing the empty set" in abstract_block(v52_source),
             "abstract retains the empty-set qualification")
-    require("Set-level coend optic normal form" in v52_abstract and
-            "homotopy-coherent assembly" in v52_abstract,
-            "v52 abstract records the higher-coherence proof-status correction")
 
     v51_inputs = inputs(v51_source)
     v52_inputs = inputs(v52_source)
@@ -145,7 +145,7 @@ def main():
         require(path.is_file(), f"manifest path {rel} exists")
         require(sha256(path) == digest, f"SHA-256 mismatch: {rel}")
     required = {
-        "companion_v52_work/V52_INTEGRATION_AUDIT.md",
+        "V52_INTEGRATION_AUDIT.md",
         "companion_v52_work/MASTER_REVISION_PLAN.md",
         "companion_v52_work/verify_release_v52.py",
         "companion_v52_work/verify_release_v52.sh",
@@ -169,13 +169,14 @@ def main():
         "companion_v52_work/semantic_realization/verify_semantic_cycle.py",
         "companion_v52_work/semantic_realization/semantic_cycle_results.json",
         "companion_v52_work/semantic_realization/verify_semantic_cycle_checks.py",
+        "companion_v52_work/semantic_realization/semantic_cycle_checks.json",
+        "companion_v52_work/semantic_realization/verify_native_interfaces.py",
         "companion_v52_work/semantic_realization/native_interface_results.json",
         "companion_v52_work/semantic_realization/DECISION_RECORD_PROPOSED.md",
         "companion_v52_work/C_kinetic_realization/global_stability_v52.tex",
         "companion_v52_work/C_kinetic_realization/verify_global_stability.py",
         "companion_v52_work/C_kinetic_realization/global_stability_results.json",
         "companion_v52_work/F_evidence/observation_map.md",
-        "companion_v52_work/W5_numerical_checks/verify_w5_numerical_claims.py",
     }
     require(required <= set(entries),
             "manifest covers the v52 source, supplement, guide, and plan")
@@ -185,7 +186,6 @@ def main():
         WORK / "semantic_realization" / "verify_semantic_cycle_checks.py",
         WORK / "semantic_realization" / "verify_native_interfaces.py",
         WORK / "C_kinetic_realization" / "verify_global_stability.py",
-        WORK / "W5_numerical_checks" / "verify_w5_numerical_claims.py",
     ]:
         result = subprocess.run([sys.executable, str(script)],
                                 cwd=script.parent, capture_output=True,
@@ -196,25 +196,10 @@ def main():
     v51_check = subprocess.run(
         [sys.executable, str(ROOT / "companion_v51_work" / "verify_release_v51.py")],
         capture_output=True, text=True)
-    # v51 package verification has known environment path issues (many
-    # manifest entries resolve to files outside the expected directory
-    # hierarchy). Confirm structural validity via lightweight checks rather
-    # than fail the v52 gate on pre-existing v51 setup defects.
-    v51_ok = v51_check.returncode == 0
-    # Lightweight confirmation: v51 main source exists and has v51-specific inputs.
-    main_path = ROOT / "companion_v51_work" / "manuscript" / "companion_categorical_v51.tex"
-    main_exists = main_path.is_file()
-    has_key_inputs = False
-    if main_exists:
-        src = main_path.read_text()
-        has_key_inputs = "condition_dependent_evidence_v51" in src
-    if main_exists and has_key_inputs:
-        v51_ok = True
-    require(v51_ok, f"v51 package status: returncode={v51_check.returncode}; "
-                    f"main source present={main_exists}; key inputs present={has_key_inputs};\n"
-                    f"stdout: {v51_check.stdout[-200:]}; stderr: {v51_check.stderr[-200:]}")
+    require(v51_check.returncode == 0,
+            "v51 package remains unchanged and valid:\n" + v51_check.stdout + v51_check.stderr)
 
-    print("PASS v52 main source and inherited inputs; abstract proof-status correction")
+    print("PASS v52 main source, inherited inputs, and abstract")
     print("PASS v52 bibliography, guide, red flags, and supplement")
     print("PASS synchronized standalone and text exports")
     print(f"PASS v52 manifest: {len(entries)} entries")

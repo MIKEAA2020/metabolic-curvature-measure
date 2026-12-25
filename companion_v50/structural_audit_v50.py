@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only structural audit of companion_categorical_v46.tex and its \\input files.
+"""Read-only structural audit of companion_categorical_v50.tex and its \\input files.
 
 Run from this directory:
 

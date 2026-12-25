@@ -1,7 +1,7 @@
 {
- "lines": 12559,
- "labels": 517,
- "refs": 783,
+ "lines": 12827,
+ "labels": 519,
+ "refs": 795,
  "missing_refs": [],
  "orphan_labels": 197,
  "orphan_by_kind": {
@@ -35,7 +35,7 @@
   "def:tolerance-adjudicated-label"
  ],
  "env_counts": {
-  "definition": 31,
+  "definition": 33,
   "remark": 125,
   "theorem": 50,
   "corollary": 21,
@@ -47,118 +47,118 @@
  },
  "label_type_mismatch": [
   [
-   788,
+   791,
    "remark",
    "NO LABEL"
   ],
   [
-   938,
+   941,
    "remark",
    "eq:halpha",
    "expects rem: "
   ],
   [
-   1276,
+   1289,
    "remark",
    "NO LABEL"
   ],
   [
-   1851,
+   1864,
    "remark",
    "NO LABEL"
   ],
   [
-   2084,
+   2097,
    "remark",
    "NO LABEL"
   ],
   [
-   3244,
+   3257,
    "remark",
    "NO LABEL"
   ],
   [
-   3699,
+   3884,
    "remark",
    "NO LABEL"
   ],
   [
-   3975,
+   4226,
    "remark",
    "NO LABEL"
   ],
   [
-   3989,
+   4240,
    "remark",
    "NO LABEL"
   ],
   [
-   4432,
+   4683,
    "remark",
    "NO LABEL"
   ],
   [
-   4885,
+   5136,
    "remark",
    "NO LABEL"
   ],
   [
-   6059,
+   6310,
    "remark",
    "NO LABEL"
   ],
   [
-   6153,
+   6404,
    "remark",
    "NO LABEL"
   ],
   [
-   7073,
+   7324,
    "remark",
    "NO LABEL"
   ],
   [
-   7235,
+   7486,
    "remark",
    "NO LABEL"
   ],
   [
-   7285,
+   7536,
    "remark",
    "NO LABEL"
   ],
   [
-   7626,
+   7877,
    "remark",
    "NO LABEL"
   ],
   [
-   7783,
+   8034,
    "remark",
    "NO LABEL"
   ],
   [
-   8374,
+   8625,
    "remark",
    "NO LABEL"
   ],
   [
-   8436,
+   8687,
    "remark",
    "NO LABEL"
   ],
   [
-   8685,
+   8936,
    "remark",
    "NO LABEL"
   ]
  ],
- "label_not_on_begin_line": 304,
+ "label_not_on_begin_line": 306,
  "wrong_type_refs": [],
  "theorem_like_without_proof": [],
  "proof_deferred": [
   [
-   7726,
+   7977,
    "theorem",
    "thm:maxraf-terminal"
   ]
@@ -183,7 +183,7 @@
   "sandersverhulst2007"
  ],
  "figures_missing": [],
- "appendix_line": 12438,
+ "appendix_line": 12706,
  "level1_in_appendix_region": [
   {
    "title": "Proof of the Terminal-Coalgebra Theorem",
