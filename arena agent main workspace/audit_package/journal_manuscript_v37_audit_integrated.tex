@@ -368,7 +368,7 @@ pathwise score is not an estimate of the ambient Hessian.}
 
 \paragraph{What the mathematics establishes.}
 A parametric LP has a finite polyhedral chamber structure under standard
-feasibility and boundedness conditions \citep{borrelli2003}. The selected
+feasibility and boundedness conditions \citep{gal1972, borrelli2003}. The selected
 optimizer need not inherit that structure automatically: we prove
 piecewise affinity for a fixed finite lexicographic selector when its
 final optimizer is unique on each parameter fiber. Within this
@@ -447,7 +447,7 @@ Sv = 0, \;\; \ell(\theta) \le v \le \bar u(\theta),
 where $c \in \RR^m$ selects the biological objective (typically
 biomass production), with ties resolved by the three-stage engine of
 \S\ref{sec:methods}. From the theory of multi-parametric linear
-programming \citep{borrelli2003}, the parameter space $\Theta$ is
+programming \citep{gal1972, borrelli2003}, the parameter space $\Theta$ is
 divided into a collection of polyhedral regions called
 \emph{chambers}. Within each chamber $\tau$, the subset of binding
 constraints --- the network's \emph{active set} --- is fixed, and the
@@ -1354,6 +1354,21 @@ the event-point share rises to $0.999996$. The labels are non-nested;
 this residual is an operational-threshold sensitivity, not evidence of
 threshold-invariant curvature outside events.
 
+\paragraph{Sampled value-visible and flux-only jumps.}
+A finite-grid pilot on the same thirteen M1 sweeps asked whether
+thresholded flux-slope jumps coincide with biomass-value kinks at the
+same sampled node. At threshold $10^{-6}$ (13 sweep families;
+1,934 interior nodes; flux label defined by the summed absolute
+secant-slope jump and value label by the biomass-growth secant-slope
+jump), 91 nodes carried a flux-slope jump: 41 also carried a
+biomass-value kink, 50 were flux-only at the same node, and none were
+value-only. These are sampled-node co-locations of a finite-difference
+diagnostic, not certified event rates or selector-only events
+(Supplementary Information, Section~S1). The presence of flux-only
+nodes and absence of value-only nodes are consistent with the
+distinction in \S\ref{sec:valueflux} between the value layer and a
+selected flux map.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{m1_m3/fig_m1_summary.png}
@@ -1712,6 +1727,27 @@ two-dimensional projected outer normal fan to the declared solver
 tolerances. They do not certify the exact-rational primary-optimal set
 or the full 2,583-reaction-coordinate fan.
 
+\paragraph{Finite-grid and fan-chord event frequencies.}
+A paired random-cut study of 120 common cuts per model with 17 sampled
+points per cut in iJO1366, iML1515, and iAF1260 \citep{orth2011,
+monk2017, feist2007} (360 model--cut rows; 30,600 LP solves) passed the
+$10^{-6}$ residual gate on every row. At the $10^{-6}$ threshold,
+biomass-value kinks were detected on 20, 62, and 39 of 120 cuts, and
+projected flux-variability-analysis (FVA) endpoint kinks
+\citep{mahadevan2003} on 20, 62, and 115 cuts, respectively;
+the iAF1260 endpoint count fell to 39 at $10^{-5}$. An exact-fraction
+chord sweep across the iJO1366 projected fan (5,000 chords) changed the
+primary envelope cell on 706 cuts (14.12\%, Wilson 95\% CI
+13.18--15.11\%) and the projected polygon's vertex-incidence
+(support-pair) set on 3,188 cuts (63.76\%, 62.42--65.08\%). On the 120
+matched iJO1366 cuts, exact envelope-cell changes agreed with sampled
+biomass-value kinks at all three tested thresholds (both 20/120),
+whereas support-pair incidence changed on 77/120 cuts and the
+FVA-endpoint rule on 20/120. These are model- and design-specific
+event frequencies, not biological prevalence; the chord geometry is
+exact only over the stored tolerance-attained fan, not an
+exact-rational LP certificate (Supplementary Information, Section~S2).
+
 % =====================================================================
 \section{Transcriptional and protein evidence}
 \label{sec:empirical}
@@ -1851,7 +1887,14 @@ those controls raises $R^2$ to $0.559$; $\kmu$ remains associated
 (coefficient $0.181$, 95\% CI $[0.059,0.304]$). These are
 same-model, in-sample sensitivities, not independent biological
 controls. However, the deposited $\log_{10}\kmu$ is almost rank-identical
-to gene-level maximum absolute-flux burden ($\rho_S=0.99993$). In the
+to gene-level maximum absolute-flux burden ($\rho_S=0.99993$). On the
+P0 reference path, the score is numerically the glucose-sensitivity
+feature multiplied by the prescribed input-velocity change (maximum
+replay error $5.9\times10^{-11}$ across the 433-gene roster), and
+glucose sensitivity and maximum flux burden are nearly rank-identical
+(median absolute percentile-rank gap $0$; 90th percentile
+$4.7\times10^{-3}$; Supplementary Information, Section~S3), so this
+path has little leverage to separate those predictors. In the
 independent pointwise rerun, the argmax sets for peak curvature and
 maximum absolute flux intersect for all 424 nonzero-score genes;
 deterministic first-argmax identities agree for 423, and the
@@ -2496,6 +2539,21 @@ cross-study association. Row-bootstrap intervals treat genes as
 exchangeable; operon resampling is a dependence sensitivity only and
 does not capture pathway/regulon dependence.
 
+\paragraph{External-transfer test in GSE4706.}
+We also tested whether adding the locked $\kmu$ score to a
+controls-only model containing maximum associated-reaction flux burden
+and baseline expression improved out-of-fold prediction of
+transcript-response magnitude in the public GSE4706 glucose-limited
+series. This retrospective, unblinded post hoc test showed no positive
+out-of-fold gain: the primary 40-h paired mean-squared-error
+difference
+$\mathrm{MSE}_{\mathrm{controls}}-\mathrm{MSE}_{\mathrm{score}}$
+was $-0.01260$ ($n=236$; 95\% operon-bootstrap interval
+$[-0.02963,-0.00101]$), and the secondary 500-h difference was
+$-0.00119$ ($n=422$; interval $[-0.00436,0.00167]$). The analysis is
+not a matched-cohort replication or confirmatory validation
+(Supplementary Information, Section~S3).
+
 \subsubsection{Protein abundance versus protein change}
 \label{sec:e26}
 We analyzed baseline protein abundance and condition-dependent protein
@@ -2737,6 +2795,13 @@ not identify the empirical score with an integral of the ambient
 measure without an additional result. Neither manuscript supplies
 biological validation for the other's mathematical claims.
 
+Parametric flux-balance studies construct explicit critical-region
+solutions and handle degenerate or multiple optima with generalized
+inverses and auxiliary objectives \citep{akbari2018}; here the
+selection rule is fixed, and the questions concern its distributional
+curvature and a sampled path score rather than enumeration of all
+critical regions.
+
 \paragraph{Scope of the contribution.}
 The mathematics is classical: parametric linear programming (chamber
 complexes, active sets, Danskin duality \citep{danskin1967}), Alexandrov's theorem \citep{alexandrov1939}, and
@@ -2747,10 +2812,11 @@ models \citep{varma1994, orth2010, lewis2010} --- the two-layer measure structur
 the distributional decomposition with its tolerance residual, the signed extension to arbitrary GPR
 structure --- together with the empirical association and its layer
 decision. No new measure-theoretic theorem is claimed; the nearest
-prior art (phenotype phase planes \citep{edwards2001, ibarra2002}, mpLP
-value-function theory \citep{borrelli2003},
-discrete Monge--Amp\`ere \citep{gutierrez2001}, Regge-type defect measures \citep{regge1961, cheeger1984}) is cited where
-it applies.
+prior art (phenotype phase planes \citep{edwards2001, ibarra2002},
+multi-parametric FBA and mpLP value-function theory
+\citep{gal1972, borrelli2003, akbari2018}, discrete Monge--Amp\`ere
+\citep{gutierrez2001}, Regge-type defect measures
+\citep{regge1961, cheeger1984}) is cited where it applies.
 
 % =====================================================================
 \section{Methods}\label{sec:methods}
@@ -2795,8 +2861,10 @@ from the lexicographic bands above. The weight vector $w \in \RR^m$
 was sampled from
 $w \sim U(0.5, 1.5)$ using fixed seed 20240901 and held fixed
 thereafter.
-Stage 3 exists for a reason: plain pFBA is vertex-degenerate on these
-models, with repeated warm-started solves of the same LP flipping
+Stage 3 exists for a reason: plain pFBA \citep{lewis2010}, the
+parsimonious flux-minimization principle \citep{holzhuetter2004}, is
+vertex-degenerate on these models, with repeated warm-started solves of
+the same LP flipping
 $0.69$ reactions on average between vertices of the optimal face. The
 LPs are solved with HiGHS
 \citep{huangfu2018} via \texttt{scipy.optimize.linprog}, cold-started
@@ -2820,19 +2888,26 @@ including the full reference path and corner neighborhoods. Boundary
 matching is automatic given uniqueness in this fixed-matrix class. The
 global fixed-seed flux-uniqueness question remains open outside
 $\mathcal D$, in particular on the rest of the full parameter domain
-(Assumption~\ref{ass:lex}). The tie-break is part of the metric's
+(Assumption~\ref{ass:lex}). A separate numerical two-probe screen of
+the iML1515 wild type and 1,516 single-gene knockouts under the
+three-stage selector (1,517 tasks) found no alternate witness at the
+declared tolerance; because each face is probed with two generic
+directions, this is a numerical screen, not an exact-uniqueness
+certificate (Supplementary Information, Section~S4). The tie-break is part of the metric's
 definition (Remark~\ref{rem:lock}), and its robustness is measured in \S\ref{sec:v8}. The active-reaction census of the reference physiology is the one plain-FBA computation retained (kept for comparability with the geometric metric $\kk$); it is solver-version-sensitive at the $\pm 1$-reaction
 level, while the gene-level panel is stable.
 
 \subsection{Models and data provenance}\label{sec:data}
 
 \paragraph{Models.} The genome-scale models \emph{E.~coli} iJO1366
-(2{,}583 reactions) \citep{orth2011} and iML1515 \citep{monk2017}
-were retrieved from the BiGG database --- iJO1366 for the association
-experiments of \S\ref{sec:empirical}, iML1515 for the computational
-batteries of \S\ref{sec:computational} and the value--flux coupling
-verification cut --- and are
-loaded from the local BiGG JSON copies with SHA-256 manifests.
+(2{,}583 reactions) \citep{orth2011}, iML1515 \citep{monk2017}, and
+iAF1260 \citep{feist2007} were retrieved from the BiGG Models database
+\citep{king2016bigg} --- iJO1366 for the association experiments of
+\S\ref{sec:empirical}, iML1515 for the computational batteries of
+\S\ref{sec:computational} and the value--flux coupling verification
+cut, and all three for the finite-grid random-cut sensitivity study
+--- and are loaded from the local BiGG JSON copies with SHA-256
+manifests.
 
 \paragraph{Computational reproducibility of the projected fan.}
 The separate iJO1366 fan audit used the public iJO1366 model and the
@@ -2845,7 +2920,8 @@ model, plan, and scripts. Face-feasibility and outer-vertex LPs,
 pair-region geometry, and projected-fan enumeration were rerun from the
 resulting partition.
 LPs were solved by \texttt{scipy.optimize.linprog} using Python~3.11.2,
-COBRApy~0.32.1, NumPy~2.4.6, SciPy~1.17.1, and bundled HiGHS~1.12.0
+COBRApy~0.32.1 \citep{ebrahim2013}, NumPy~2.4.6 \citep{harris2020},
+SciPy~1.17.1 \citep{virtanen2020}, and bundled HiGHS~1.12.0
 (\texttt{method="highs"}, presolve enabled). Explicit primal- and
 dual-feasibility tolerances were both $10^{-10}$; HiGHS'
 \texttt{ipm\_optimality\_tolerance} remained at its default $10^{-8}$.
@@ -3021,7 +3097,8 @@ manuscript test.
 
 \subsection{Analysis-to-artifact map}
 \label{sec:artifact-map}
-Table~\ref{tab:artifact-map} maps principal empirical units to current
+Table~\ref{tab:artifact-map} (continued in
+Table~\ref{tab:artifact-map-cont}) maps principal empirical units to current
 repository anchors. It is a navigation aid, not the complete
 number-level crosswalk required for a frozen release. Paths beginning
 with \texttt{scripts/}, \texttt{download/}, or \texttt{data/} are
@@ -3035,7 +3112,7 @@ source snapshot before submission.
 
 \begin{table}[t]
 \centering
-\small
+\footnotesize
 \caption{Principal analysis-to-artifact map. Repository paths identify
 current working anchors; this table does not certify byte identity or
 re-derive every manuscript value.}
@@ -3052,6 +3129,19 @@ Text: M3 epistasis / order & Five double-knockout panels and sequential MOMA pro
 Fig.~\ref{fig:coupling} & iML1515 M4c cut plus two-dimensional PWL atom and semiconvexity examples & \url{scripts/alexandrov_coupling_verify.py}; \url{download/alexandrov_bridge/coupling_results.json}; \url{download/alexandrov_bridge/coupling_figures.png} \\
 Tab.~\ref{tab:event-regimes} & iML1515 M1 sweeps and certified iJO1366 reference path in $\mathcal D$ & \url{scripts/m1_active_set_curvature.py}; \url{download/m1_m3/m1_summary.json}; \url{verify_v6_glc_o2_lshaped_global_certificate.py}; \url{v6_glc_o2_lshaped_global_certificate.json}; \url{v6_reference_path_segment_certificates.json} \\
 Fig.~\ref{fig:v5} & E.~coli expression panel; locked reference-path score & \url{scripts/audit_v5_numbers.py}; \url{download/deepseek_bridge/v5_number_audit.json}; M3D data and score-join artifacts under \url{revision_reproducibility/}; \url{download/association_robustness/v5_e24_recalibration.png} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Principal analysis-to-artifact map (continued).}
+\label{tab:artifact-map-cont}
+\begin{tabular}{p{0.20\linewidth}p{0.25\linewidth}p{0.45\linewidth}}
+\toprule
+Figure/table or result & Model / protocol & Current repository anchors \\
+\midrule
 Text: M3D response/overlap audits & Locked M3D E24 score-response panel; response aggregation alternatives; TRN/iModulon influence diagnostics & \url{audit_package/v37_m3d_response_aggregation.py}; \url{audit_package/V37_M3D_RESPONSE_AGGREGATION_AUDIT.json}; \url{audit_package/V37_M3D_RESPONSE_AGGREGATION_PER_GENE.csv}; \url{audit_package/v37_m3d_annotation_dependence.py}; \url{audit_package/V37_M3D_ANNOTATION_DEPENDENCE_AUDIT.json}; \url{audit_package/V37_M3D_RESPONSE_PER_GENE.csv}; \url{audit_package/V37_M3D_ANNOTATION_LEAVEOUT.csv}; \url{download/deepseek_bridge/v6_layer_decision.csv}; \url{download/novelty_v20_e27_schmidt_replication.csv}; \url{download/novelty_v17_option_a_e24.csv}; \url{data/precise/data/TRN.csv}; \url{data/precise/data/imodulon_gene_bnumbers.txt}; \url{data/precise/data/gene_info.csv} \\
 Fig.~\ref{fig:conceptual-map} & Three-object conceptual schematic & \url{audit_package/figures/conceptual_map.py}; \url{audit_package/figures/conceptual_map.pdf} \\
 Tab.~\ref{tab:regulons} & Top-quartile PRECISE regulon enrichment & \url{audit_package/v37_regulon_score_join.py}; \url{audit_package/V37_REGULON_SCORE_JOIN_AUDIT.json}; \url{audit_package/V37_REGULON_SCORE_JOINED_GENES.csv}; \url{audit_package/V37_REGULON_SCORE_JOIN_MEMBERSHIPS.csv}; \url{download/deepseek_bridge/v7_P0_glucose_decline.csv}; \url{data/precise/data/TRN.csv}; \url{download/v17_insight_substantiation.json} \\
@@ -3062,6 +3152,24 @@ Fig.~\ref{fig:e32} & Event-measure stabilization & \url{scripts/e32_event_measur
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{sloppypar}
+\noindent Additional anchors for the analyses reported in the
+Supplementary Information are:
+M1 value-visibility pilot,
+\url{external_audits/4th wave/M1_SWEEP_VALUE_VISIBILITY_PILOT_2026-12-07.json};
+projected-fan enumeration, chord sweep, and crosswalk,
+\url{audit_package/optimal_set_fan/} and
+\url{external_audits/4th wave/IJO1366_EXACT_FAN_VS_FINITE_GRID_CROSSWALK_2026-12-07.json};
+three-model random-cut study,
+\url{external_audits/4th wave/MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.json};
+P0 replay and GSE4706 external transfer,
+\url{external_audits/4th wave/P0_GLCO2_SENSITIVITY_REANALYSIS_2026-12-07.json} and
+\url{external_audits/4th wave/GSE4706_EXTERNAL_TRANSFER_2026-12-07.json};
+and genome-wide selector screen,
+\url{companion_v51_work/selector_uniqueness/GENOME_WIDE_SCREEN_COMPLETION_AUDIT_2026-12-07.json}.
+Sections~S1--S4 give the corresponding scripts, inputs, and full tables.
+\end{sloppypar}
 
 \subsection{Reproducibility}
 
@@ -4233,6 +4341,14 @@ adaptive-refinement stages from the pinned model and scripts. No
 version-specific
 Zenodo DOI, \texttt{v53} tag, or repository release is assigned to this
 replay record; no external deposit is claimed.
+The Supplementary Information accompanies this manuscript as
+\texttt{journal\_manuscript\_v37\_audit\_integrated\_SI.tex}. It
+provides detailed protocols, threshold sweeps, per-gene and per-sweep
+tables, and reproducibility anchors for the M1 value-visibility pilot
+(Section~S1), the projected-fan chord and three-model random-cut
+studies (Section~S2), the P0 sensitivity replay and GSE4706 external
+transfer (Section~S3), and the genome-wide numerical selector screen
+(Section~S4).
 The 440-reaction count is generated by
 \texttt{scripts/e24\_measure\_kappa.py} and summarized in
 \texttt{download/deepseek\_bridge/v5\_e24\_recalibration.json}; both
@@ -4258,7 +4374,7 @@ version-specific release with updated figures/tables, ledger, source
 package, and environment record. The earlier Zenodo package at
 \href{https://doi.org/10.5281/zenodo.22941018}{DOI 10.5281/zenodo.22941018}
 archives an earlier version and is not this v37 revision. Models
-(iJO1366, iML1515) were obtained from BiGG; expression data include
+(iJO1366, iML1515, iAF1260) were obtained from BiGG; expression data include
 M3D, PRECISE, and GSE64021 (GEO accession GSE64021; associated study
 \citep{zhao2023antisense}); proteomics include PaxDb, GSE64021
 (PRIDE PXD001640, DOI 10.6019/PXD001640), and Schmidt et~al.

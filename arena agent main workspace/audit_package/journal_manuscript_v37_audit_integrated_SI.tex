@@ -1,0 +1,529 @@
+% =====================================================================
+% journal_manuscript_v37_audit_integrated_SI.tex
+% Supplementary Information for journal_manuscript_v37_audit_integrated.tex
+% Verified protocols, threshold sweeps, per-gene/per-sweep tables, and
+% reproducibility anchors for the main manuscript's secondary analyses.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!45!black,urlcolor=blue!55!black,bookmarks=true,bookmarksnumbered=true,unicode=true]{hyperref}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcommand{\kmu}{\kappa^{\mu}}
+\setlength{\emergencystretch}{3em}
+
+\title{Supplementary Information for\\[2pt]
+Pathwise flux response in parametric FBA and its association with
+transcription in \emph{Escherichia coli}}
+\author{Amin Abaee\thanks{Independent Researcher, Tehran, Iran.\\
+  Email: \href{mailto:amin_abaee@ut.ac.ir}{amin\_abaee@ut.ac.ir}; ORCID:
+  \href{https://orcid.org/0000-0002-0019-1842}{0000-0002-0019-1842}.}}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This Supplementary Information (SI) supports the main
+manuscript with protocols, threshold sensitivities, per-sweep and
+per-gene summaries, and reproducibility anchors for the finite-grid
+value-visibility pilot (Section~S1), the projected-fan chord and
+three-model random-cut studies (Section~S2), the P0 sensitivity replay
+and GSE4706 external-transfer test (Section~S3), and the genome-wide
+numerical selector screen (Section~S4). A consolidated anchor list is
+given in Section~S5. All reported quantities are computational,
+model- or data-specific quantities; they are not biological prevalence
+or independent causal validation.
+
+% =====================================================================
+\section{M1 finite-grid value-visibility pilot}\label{sec:si-m1}
+
+\paragraph{Design.}
+We analyzed 13 archived M1 sweep families: three wild-type
+environmental sweeps with 250 points (iJO1366 glucose decline and
+iML1515 glucose and oxygen sweeps) and ten iML1515 gene-capacity
+knockdown sweeps with 121 points. At each interior sampled node, the
+flux-layer statistic is the sum over reactions of the absolute
+difference between right and left secant slopes; the value-layer
+statistic is the absolute difference between right and left secant
+slopes of the biomass-growth value. A site is labelled in the
+respective layer when its statistic exceeds the shared absolute
+threshold $10^{-6}$. Both labels therefore refer to the same sampled
+node and threshold.
+
+These are finite-difference secant labels, not the thresholded
+support/bound-mask stencil labels used elsewhere in the main text, and
+they are not exact LP-basis or chamber certificates.
+
+\paragraph{Results.}
+Across the 1,934 interior sample nodes, 91 carried a thresholded
+flux-slope jump. Of these, 41 also carried a biomass-value kink, 50
+were flux-only at the same node, and none were value-only. Eleven of
+the 13 sweeps had at least one flux-slope-jump site and at least one
+value-kink site; the iJO1366 glucose sweep and the aceA knockdown
+sweep had no site in either layer at this threshold. Per-sweep counts
+are given in Table~\ref{tab:si-m1}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{M1 finite-grid value-visibility pilot at threshold
+$10^{-6}$. Columns give interior sampled nodes, flux-slope-jump sites,
+biomass-value-kink sites, sites positive in both layers, flux-only
+sites, and value-only sites. A single underlying transition can
+produce adjacent stencil labels; these are sampled-node counts, not
+distinct certified events.}
+\label{tab:si-m1}
+\begin{tabular}{lrrrrrr}
+\toprule
+Sweep & Nodes & Flux jumps & Value kinks & Both & Flux-only & Value-only \\
+\midrule
+iJO1366 glucose & 248 & 0 & 0 & 0 & 0 & 0 \\
+iML1515 glucose & 248 & 6 & 2 & 2 & 4 & 0 \\
+iML1515 oxygen & 248 & 14 & 7 & 7 & 7 & 0 \\
+aceA knockdown & 119 & 0 & 0 & 0 & 0 & 0 \\
+eno knockdown & 119 & 24 & 11 & 11 & 13 & 0 \\
+gltA knockdown & 119 & 17 & 6 & 6 & 11 & 0 \\
+gnd knockdown & 119 & 4 & 2 & 2 & 2 & 0 \\
+pfkA knockdown & 119 & 7 & 2 & 2 & 5 & 0 \\
+pgi knockdown & 119 & 8 & 2 & 2 & 6 & 0 \\
+ppc knockdown & 119 & 2 & 2 & 2 & 0 & 0 \\
+rpe knockdown & 119 & 2 & 2 & 2 & 0 & 0 \\
+tktA knockdown & 119 & 3 & 3 & 3 & 0 & 0 \\
+zwf knockdown & 119 & 4 & 2 & 2 & 2 & 0 \\
+\midrule
+All sweeps & 1,934 & 91 & 41 & 41 & 50 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Limits.}
+These are sampled finite-difference node labels. A single underlying
+event may create multiple adjacent stencil labels, and events between
+grid points are phase-dependent. Co-location means coincidence at the
+same sampled node only; it is not proof of exact event alignment. The
+sweep panel is purposive and small (13 families) and is not a random
+sample of models, conditions, or genes. The 50 flux-only labels are
+not FVA-only events and do not establish a selector-only mechanism.
+No alternate-optimum or LP-basis analysis is performed here, and the
+counts are not biological prevalence or exact event rates.
+
+\paragraph{Reproducibility.}
+The analysis script is
+\url{external_audits/4th wave/analyze_m1_sweep_value_visibility_pilot_2026-12-07.py};
+the machine-readable report is
+\url{external_audits/4th wave/M1_SWEEP_VALUE_VISIBILITY_PILOT_2026-12-07.json}.
+Inputs are the archived sweep arrays
+\url{download/m1_m3/m1_*.npz}; their SHA-256 digests are recorded in the
+report. The per-sweep flux and value counts cross-check the deposited
+E32 M1 summary at the same $10^{-6}$ threshold.
+
+% =====================================================================
+\section{Projected-fan chord sweep and three-model random-cut study}\label{sec:si-fan-random}
+
+\subsection{Three-model finite-grid random-cut study}\label{sec:si-multimodel}
+
+\paragraph{Design.}
+The study used 120 common straight cuts per model with 17 sampled
+points per cut (seed 20261207). Each cut is a straight chord with
+independent uniform endpoints over $q_{\mathrm{glc}}\in[1,5]$ and
+$q_{\mathrm{O_2}}\in[5,22]$; the same cut endpoints are paired across
+models. The models are iJO1366 \citep{orth2011}, iML1515
+\citep{monk2017}, and iAF1260 \citep{feist2007}. At each sampled point
+the primary value is the maximum biomass objective and the projected
+range readouts are the FVA minima and maxima of PGI and G6PDH2r on the
+biomass-optimal face (four scalar endpoints).
+
+At an interior node, adjacent secant slopes in the normalized chord
+parameter are compared for each channel. An event is recorded when the
+absolute slope jump exceeds a relative threshold times
+$\max(1,\max|\text{channel value}|)$. Thresholds are $10^{-6}$,
+$10^{-5}$, and $10^{-4}$. The cut-level denominator is 120 cuts per
+model; a cut is counted once for a channel if at least one interior
+node has a detected event in that channel.
+
+\paragraph{Coverage and numerical gates.}
+All 360 model--cut rows (6,120 sampled model points; 30,600 LP solves)
+passed the declared $10^{-6}$ residual gate. Maximum equality residual
+and bound violation were, respectively, $1.48\times10^{-11}$ and
+$3.05\times10^{-10}$ for iJO1366, $5.64\times10^{-11}$ and
+$2.24\times10^{-10}$ for iML1515, and $2.96\times10^{-7}$ and
+$1.32\times10^{-7}$ for iAF1260. The biomass pin residual was zero in
+all three model summaries. Cut-level event counts are given in
+Table~\ref{tab:si-multimodel}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Three-model random-cut event counts out of 120 common cuts
+per model at three relative thresholds. ``Value'' is a biomass-value
+kink; ``FVA endpoint'' is any of the four projected PGI/G6PDH2r FVA
+endpoint kinks; ``Both'' counts cuts with both event types; columns
+``Endpoint only'' and ``Value only'' are the non-overlapping
+remainders.}
+\label{tab:si-multimodel}
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Threshold & Value & FVA endpoint & Both & Endpoint only & Value only \\
+\midrule
+iJO1366 & $10^{-6}$ & 20 & 20 & 20 & 0 & 0 \\
+iJO1366 & $10^{-5}$ & 20 & 20 & 20 & 0 & 0 \\
+iJO1366 & $10^{-4}$ & 20 & 20 & 20 & 0 & 0 \\
+iML1515 & $10^{-6}$ & 62 & 62 & 62 & 0 & 0 \\
+iML1515 & $10^{-5}$ & 62 & 62 & 62 & 0 & 0 \\
+iML1515 & $10^{-4}$ & 61 & 62 & 61 & 1 & 0 \\
+iAF1260 & $10^{-6}$ & 39 & 115 & 39 & 76 & 0 \\
+iAF1260 & $10^{-5}$ & 39 & 39 & 39 & 0 & 0 \\
+iAF1260 & $10^{-4}$ & 38 & 39 & 38 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Limits.}
+These are computational model-level cut frequencies, not biological
+prevalence or experimental validation. Only three related
+\emph{E.~coli} reconstructions were examined; they are not a random
+sample of model organisms. Even 17-node secant labels can miss or
+alias nearby walls and are not a certified wall census. Coordinate FVA
+ranges are not the full joint projected polygon or a selector-only
+readout. Face pins and LP endpoints are floating-point and do not
+certify the exact-rational primary face. Paired cross-model intervals
+(not tabulated here) condition on the sampled cuts, and the associated
+McNemar tests are exploratory and unadjusted.
+
+\paragraph{Reproducibility.}
+The runner is
+\url{external_audits/4th wave/run_multimodel_projected_range_random_cut_extended_2026-12-07.py}.
+Per-row results and summaries are
+\url{external_audits/4th wave/MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.jsonl}
+and \url{external_audits/4th wave/MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.json}.
+Model files and SHA-256 digests are recorded in the summary JSON.
+
+\subsection{Exact-fan random-chord sweep and matched crosswalk}\label{sec:si-chords}
+
+\paragraph{Design.}
+The exact-fraction sweep drew 5,000 random chords (seed 20261207) with
+independent uniform endpoints on the same uptake rectangle. Each chord
+was clipped against every positive-area region of the stored
+solver-pinned iJO1366 projected fan using exact \texttt{Fraction}
+geometry. The first 40 cuts (405 open-interval midpoints) were
+independently replayed by exact point-in-polygon membership tests; all
+replays passed. All chord segments partitioned exactly, every open
+interval had one primary solver triangle, and the mean number of exact
+region intersections was 58.95 per cut. The input fan is the
+tolerance-attained, stored finite fan, not an exact-rational LP
+certificate.
+
+\paragraph{Results.}
+A change of the primary envelope cell occurred on 706 of 5,000 chords:
+14.12\% (Wilson 95\% CI 13.18--15.11\%). A change in the projected
+polygon's vertex-incidence (support-pair) set occurred on 3,188 of
+5,000 chords: 63.76\% (Wilson 95\% CI 62.42--65.08\%). The
+finite-grid crosswalk matched the 120 iJO1366 cuts endpoint-for-endpoint
+to the 17-node LP study. At each of $10^{-6}$, $10^{-5}$, and
+$10^{-4}$, exact envelope-cell changes and sampled biomass-value kinks
+flagged the same 20/120 cuts (agreement 100\%, Wilson 95\% CI
+96.90--100\%). Exact support-pair changes flagged 77/120 cuts while the
+sampled FVA-endpoint rule flagged 20/120: 20 were positive in both, 57
+were exact-only, none were sampled-only, and 43 were negative in both
+(agreement 52.5\%, Wilson 95\% CI 43.63--61.22\%; Table~\ref{tab:si-crosswalk}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Matched 120-cut crosswalk between exact projected-fan
+geometry and the 17-node LP labels. The counts and agreement are
+identical at thresholds $10^{-6}$, $10^{-5}$, and $10^{-4}$.}
+\label{tab:si-crosswalk}
+\begin{tabular}{lrrrrr}
+\toprule
+Comparison & Both & Exact only & Sampled only & Neither & Agreement \\
+\midrule
+Envelope cell vs.\ sampled biomass kink & 20 & 0 & 0 & 100 & 100.0\% \\
+Support pair vs.\ sampled FVA endpoint kink & 20 & 57 & 0 & 43 & 52.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Limits.}
+This is exact geometry over the finite, tolerance-attained fan
+certificate; it does not upgrade the LP face to an exact-rational
+certificate. Cut frequencies are conditional on the endpoint-sampling
+law and the single iJO1366 model, and are not biological prevalence.
+The signature covers the projected polygon's vertex incidence and
+affine vertex maps, not all 2,583 reaction coordinates. The crosswalk
+is a resolution/estimand agreement diagnostic, not a judgment that one
+label is biologically correct and the other wrong.
+
+\paragraph{Reproducibility.}
+The chord script is
+\url{arena agent main workspace/audit_package/optimal_set_fan/analyze_ijo1366_exact_fan_random_chords_2026-12-07.py};
+outputs are
+\url{arena agent main workspace/audit_package/optimal_set_fan/IJO1366_PGI_G6PDH2R_EXACT_FAN_RANDOM_CHORD_PREVALENCE_2026-12-07.json}
+and \url{external_audits/4th wave/IJO1366_EXACT_FAN_VS_FINITE_GRID_CROSSWALK_2026-12-07.json}
+with the crosswalk script
+\url{external_audits/4th wave/compare_exact_fan_and_finite_grid_cut_labels_2026-12-07.py}.
+
+% =====================================================================
+\section{P0 sensitivity--burden replay and GSE4706 external transfer}\label{sec:si-p0-gse}
+
+\subsection{P0 glucose-sensitivity replay}\label{sec:si-p0}
+
+The P0 replay used the frozen 433-gene roster (424 nonzero deposited
+scores, nine zero scores), the archived arithmetic mean of the eight
+stage-3 corner Jacobians, and the 57-point P0 input schedule. It did
+not refit an outcome model. On this sampled affine path the deposited
+score is numerically the product of the glucose-sensitivity feature and
+the prescribed input-velocity change: the maximum absolute replay error
+is $5.886\times10^{-11}$, the maximum absolute associated oxygen
+sensitivity is $1.65\times10^{-12}$, and the upper bound on the oxygen
+schedule contribution is $1.16\times10^{-11}$.
+
+On the 424 positive-score genes, log-scale Pearson correlations are
+$0.9999999999999998$ between glucose sensitivity and score,
+$0.9999609$ between score and maximum associated-flux burden, and
+$0.9999609$ between glucose sensitivity and burden. Spearman
+coefficients are $0.999889$, $0.999981$, and $0.999877$, respectively.
+The absolute percentile-rank gap between glucose sensitivity and
+maximum flux burden has median $0$, 90th percentile $0.004717$, and
+maximum $0.02712$ (Table~\ref{tab:si-p0}). Against the M3D
+carbon-depletion response, Pearson correlations on these 424 genes are
+$0.39535$ for glucose sensitivity, $0.39535$ for the deposited score,
+and $0.39655$ for maximum flux burden (Spearman $0.4290$, $0.4296$,
+and $0.4300$). Against GSE4706, Spearman correlations with the
+transcript-response outcome are $0.0791$, $0.0793$, and $0.0800$ at
+40~h ($n=236$), and $-0.0497$, $-0.0499$, and $-0.0496$ at 500~h
+($n=422$), for sensitivity, score, and burden respectively.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{P0 sensitivity--burden replay on the 424 positive-score genes.
+All correlation summaries are descriptive; gene rows share operons and
+response compilation and are not independent validation.}
+\label{tab:si-p0}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+Maximum absolute score replay error & $5.886\times10^{-11}$ \\
+Glucose sensitivity vs.\ score, Spearman $\rho$ & $0.999889$ \\
+Score vs.\ maximum flux burden, Spearman $\rho$ & $0.999981$ \\
+Glucose sensitivity vs.\ burden, Spearman $\rho$ & $0.999877$ \\
+Absolute percentile-rank gap, median & $0$ \\
+Absolute percentile-rank gap, 90th percentile & $0.004717$ \\
+Absolute percentile-rank gap, maximum & $0.02712$ \\
+M3D response Pearson $r$ (sensitivity/score/burden) & $0.3954/0.3954/0.3966$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Limits.}
+The glucose-sensitivity feature is algebraically tied to the P0 score
+on this affine path and is not an independent predictor. The
+positive-score P0 panel has almost no sensitivity-versus-burden rank
+discordance, so it has little leverage to distinguish those
+hypotheses. The M3D response is retrospective and shares the original
+compendium context; these correlations do not remove gene-level
+dependence. GSE4706 is retrospective and post hoc and has no measured
+uptake trajectory for matching P0. The P0 reference path has no
+resolved selected-flux Jacobian change, so no flux-crease-specific
+biological prediction is testable on this path. This replay does not
+fit new prediction models, reprocess raw reads, or certify a full
+optimal-set or environmental fan.
+
+\paragraph{Reproducibility.}
+The script is
+\url{external_audits/4th wave/analyze_p0_glucose_sensitivity_2026-12-07.py};
+outputs are
+\url{external_audits/4th wave/P0_GLCO2_SENSITIVITY_REANALYSIS_2026-12-07.json}
+and \url{external_audits/4th wave/P0_GLCO2_SENSITIVITY_PER_GENE_2026-12-07.csv}.
+
+\subsection{GSE4706 external-transfer test}\label{sec:si-gse4706}
+
+\paragraph{Question and design.}
+The test asked whether adding the locked $\kmu$ score to a
+controls-only model improved prediction of transcript-response
+magnitude in the public GSE4706 glucose-limited series (GPL534). The
+frozen predictor roster was the 433-gene P0 panel; the GPL534 mapping
+lacks probes for \texttt{b4407} and \texttt{b4467}, and no imputation
+was performed. Genes were eligible at a time point when at least two
+of three array-level gene means were observed. At 40~h this yielded
+$n=236$ genes (135 with three arrays, 101 with two; 197 roster genes
+without an eligible outcome); at 500~h it yielded $n=422$ genes (193
+with three arrays, 229 with two; 11 without). The outcome is
+$\log(1+|\text{mean signed }\log_2\text{FC}|)$ from the GEO-deposited
+log ratio, keeping the 40-h and 500-h contrasts separate.
+
+The controls-only model was an ordinary least-squares regression with
+intercept, training-fold-standardized maximum absolute
+associated-reaction flux on the locked P0 path, and
+training-fold-standardized M3D WT\_MOPS\_glucose baseline expression.
+The score-augmented model added an unscaled nonzero-score indicator and
+$\log_{10}\kmu$ for nonzero genes, standardized using nonzero training
+genes within each fold; zero-score genes kept a predictor value of
+exactly zero. Five frozen outer folds grouped genes by operon.
+
+\paragraph{Primary metric and result.}
+The primary metric is the paired out-of-fold mean-squared-error
+improvement $\mathrm{MSE}_{\mathrm{controls}}-\mathrm{MSE}_{\mathrm{score}}$;
+positive values favor adding the score. The screen required the
+cluster-bootstrap 95\% interval to lie wholly above zero and every
+leave-one-operon-out improvement to be strictly positive. Neither
+condition was met (Table~\ref{tab:si-gse}). At 40~h, adding the score
+increased MSE ($0.19176$ to $0.20436$; difference $-0.01260$, 95\%
+operon-cluster interval $[-0.02963,-0.00101]$). At 500~h the difference
+was $-0.00119$ (MSE $0.22128$ to $0.22247$; interval
+$[-0.00436,0.00167]$).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{GSE4706 out-of-fold external-transfer test. The primary
+metric is $\mathrm{MSE}_{\mathrm{controls}}-\mathrm{MSE}_{\mathrm{score}}$;
+negative values indicate worse out-of-fold prediction after adding the
+score. Intervals are 10,000-replicate operon-cluster percentile
+intervals conditional on fixed out-of-fold predictions.}
+\label{tab:si-gse}
+\begin{tabular}{lrrrrr}
+\toprule
+Time point & $n$ & MSE controls & MSE score & Difference & 95\% interval \\
+\midrule
+40~h (primary) & 236 & 0.19176 & 0.20436 & $-0.01260$ & $[-0.02963,-0.00101]$ \\
+500~h (secondary) & 422 & 0.22128 & 0.22247 & $-0.00119$ & $[-0.00436,0.00167]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Disclosure and limits.}
+This analysis is retrospective and post hoc. The evaluator was not
+blinded, earlier raw target values had been visible, and a preliminary
+partial three-of-five-fold fit preceded the final eligibility rule;
+the result is therefore exploratory and not confirmatory. GSE4706 is
+a separate public study but does not provide the measured uptake
+trajectory required for a matched P0-path replication, and its
+platform and condition metadata differ from the discovery panels.
+M3D/GSE4706 aliquot overlap is strongly disfavored by metadata but is
+not categorically excluded. The endpoint is transcript-response
+magnitude, not a causal mechanism, a metabolic-control coefficient, or
+a crease-specific biological prediction. The bootstrap interval is
+conditional on fixed out-of-fold predictions and does not quantify
+between-study variation.
+
+\paragraph{Reproducibility.}
+The frozen specification is
+\url{external_audits/4th wave/GSE4706_EXTERNAL_TRANSFER_PLAN_2026-12-07.md};
+the runner is \url{external_audits/4th wave/run_gse4706_external_transfer.py};
+results are
+\url{external_audits/4th wave/GSE4706_EXTERNAL_TRANSFER_2026-12-07.json}
+and \url{external_audits/4th wave/GSE4706_EXTERNAL_TRANSFER_PER_GENE_2026-12-07.csv}.
+Frozen folds, model features, platform maps, and audit outputs are
+under \url{arena agent main workspace/audit_package/prediction_test/gse4706/}.
+
+% =====================================================================
+\section{Genome-wide numerical selector screen}\label{sec:si-genome}
+
+\paragraph{Design.}
+The deposited screen uses the iML1515 model (1,516 genes) and the
+three-stage lexicographic selector under its declared tolerances and
+seeded weight vector. The task set is the wild type plus all 1,516
+single-gene knockouts, giving 1,517 tasks. For each solved instance,
+the stage-3 weighted objective is fixed at the selected value and the
+resulting numerical optimal face is probed with two generic objective
+directions. A materially different feasible flux is a numerical
+non-uniqueness witness. If neither probe finds a different flux, the
+result is only that no alternate point was found by those two probes.
+
+\paragraph{Results.}
+The consolidated historical JSON contains 1,517 rows, all with solver
+status \texttt{ok}. No task had an alternate witness in the two-probe
+screen, and there were no nonunique, inconclusive, lexicographically
+infeasible, duplicate, missing, or error rows (Table~\ref{tab:si-genome}).
+The recorded elapsed time was 1,486.7~s. The append-only JSONL stream
+has the same task keys; its \texttt{b0116} row is a stale record of an
+earlier solver failure, while the consolidated JSON contains the
+successful retry (12 retries succeeded with probe changes below
+$4.4\times10^{-9}$). The consolidated JSON is the authoritative
+completed record.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Genome-wide numerical selector screen summary. The screen is
+a two-probe numerical test, not an exact-uniqueness certificate and not
+a bound on optimal-face diameter.}
+\label{tab:si-genome}
+\begin{tabular}{lr}
+\toprule
+Quantity & Count \\
+\midrule
+Expected tasks (wild type + 1,516 single-gene knockouts) & 1,517 \\
+Rows in consolidated JSON & 1,517 \\
+Solver status \texttt{ok} & 1,517 \\
+No alternate witness found in two probes & 1,517 \\
+Alternate witness found & 0 \\
+Inconclusive / lexicographically infeasible / error & 0 / 0 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Limits.}
+This is a numerical/tolerance screen only; it does not rerun the LPs
+in this verification and does not certify exact rational uniqueness of
+the stage-3 selector or of the exact primary-optimal set. A two-probe
+test does not bound the diameter of the optimal face, and the result is
+specific to the frozen iML1515 model, media instances, selector
+tolerances, and seeded weight vector. The screen is not a biological
+stability or empirical-validation result.
+
+\paragraph{Reproducibility.}
+The verification script and machine-readable audit are
+\url{companion_v51_work/selector_uniqueness/verify_genome_wide_screen_completion_2026-12-07.py}
+and \url{companion_v51_work/selector_uniqueness/GENOME_WIDE_SCREEN_COMPLETION_AUDIT_2026-12-07.json};
+the reviewed artifacts are
+\url{companion_v51_work/selector_uniqueness/genome_wide_screen_v51.json} and
+\url{companion_v51_work/selector_uniqueness/genome_wide_screen_v51.jsonl},
+with the review in
+\url{companion_v51_work/selector_uniqueness/E_SELECTOR_UNIQUENESS_REPORT.md}.
+The screen scripts are
+\url{companion_v51_work/selector_uniqueness/screen_genome_wide.py} and
+\url{companion_v51_work/selector_uniqueness/screen_lex_uniqueness.py}.
+
+% =====================================================================
+\section{Reproducibility anchors}\label{sec:si-repro}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Principal SI analyses and their repository anchors. All paths
+are relative to the public repository root; input and output SHA-256
+digests are recorded in the named machine-readable reports where
+available.}
+\label{tab:si-anchors}
+\begin{tabularx}{\linewidth}{p{0.14\linewidth}p{0.36\linewidth}X}
+\toprule
+SI section & Scripts & Primary result files \\
+\midrule
+S1 & \url{external_audits/4th wave/analyze_m1_sweep_value_visibility_pilot_2026-12-07.py} & \url{external_audits/4th wave/M1_SWEEP_VALUE_VISIBILITY_PILOT_2026-12-07.json} \\
+S2 & \url{external_audits/4th wave/run_multimodel_projected_range_random_cut_extended_2026-12-07.py}; \url{arena agent main workspace/audit_package/optimal_set_fan/analyze_ijo1366_exact_fan_random_chords_2026-12-07.py}; \url{external_audits/4th wave/compare_exact_fan_and_finite_grid_cut_labels_2026-12-07.py} & \url{external_audits/4th wave/MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.json}; \url{external_audits/4th wave/MULTIMODEL_PROJECTED_RANGE_RANDOM_CUT_EXTENDED_2026-12-07.jsonl}; \url{arena agent main workspace/audit_package/optimal_set_fan/IJO1366_PGI_G6PDH2R_EXACT_FAN_RANDOM_CHORD_PREVALENCE_2026-12-07.json}; \url{external_audits/4th wave/IJO1366_EXACT_FAN_VS_FINITE_GRID_CROSSWALK_2026-12-07.json} \\
+S3 & \url{external_audits/4th wave/analyze_p0_glucose_sensitivity_2026-12-07.py}; \url{external_audits/4th wave/run_gse4706_external_transfer.py} & \url{external_audits/4th wave/P0_GLCO2_SENSITIVITY_REANALYSIS_2026-12-07.json}; \url{external_audits/4th wave/P0_GLCO2_SENSITIVITY_PER_GENE_2026-12-07.csv}; \url{external_audits/4th wave/GSE4706_EXTERNAL_TRANSFER_2026-12-07.json}; \url{external_audits/4th wave/GSE4706_EXTERNAL_TRANSFER_PER_GENE_2026-12-07.csv}; \url{external_audits/4th wave/GSE4706_EXTERNAL_TRANSFER_PLAN_2026-12-07.md} \\
+S4 & \url{companion_v51_work/selector_uniqueness/verify_genome_wide_screen_completion_2026-12-07.py} & \url{companion_v51_work/selector_uniqueness/GENOME_WIDE_SCREEN_COMPLETION_AUDIT_2026-12-07.json}; \url{companion_v51_work/selector_uniqueness/genome_wide_screen_v51.json}; \url{companion_v51_work/selector_uniqueness/genome_wide_screen_v51.jsonl}; \url{companion_v51_work/selector_uniqueness/E_SELECTOR_UNIQUENESS_REPORT.md} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The main-manuscript analysis-to-artifact map gives the corresponding
+anchors for the primary M3D, PRECISE, protein, M1, M3, and projected-fan
+analyses. The scripts and reports above are working-repository anchors;
+they do not constitute an archival versioned release.
+
+\input{journal_manuscript_v25_dam_refs}
+
+\end{document}
